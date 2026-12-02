@@ -63,7 +63,7 @@ export async function setGuardDutyCookie(
     maxAge: MAX_AGE_SECONDS,
     path: '/',
     sameSite: 'lax',
-    secure: process.env.NEXT_PUBLIC_APP_ENV !== 'local',
+    secure: serverEnvironment.public.NEXT_PUBLIC_APP_ENV !== 'local',
   });
 }
 

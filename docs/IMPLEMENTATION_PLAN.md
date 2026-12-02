@@ -3855,6 +3855,17 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 
 **Prerequisites and scheduling:** the owner asks to start detailed planning. P63 is not a prerequisite for P61 or P62 review, and no release date or batch has been assigned. Before application code, migrations or tests are changed, complete P63.1–P63.2, present the proposed contracts and batches, and receive the owner's explicit go-ahead. Obtain separate approval for sensitive error-handling batches, protected paths, file deletion, dependencies and hosted or release actions.
 
+**Detailed inventory and target contracts (2026-12-02, P63.1–P63.2):**
+
+- `src/modules/` remains a target, not a parallel implementation. Visitor, Delivery, Billing and Service Requests stay in `src/core/<domain>/` and `src/components/<domain>/` until their individual move batch. The route/action entry points stay in `src/app/`, and the one registry stays in `src/core/modules/index.ts`.
+- Oversized service files are split by job, not mechanically by line count. Visitor separates resident approval, gate entry and admin concerns; Delivery separates resident/pre-announcement behaviour from guard collection and overrides; Billing separates setup/reports from money-changing payment/ledger workflows; Service Requests separates lifecycle/settings from escalation, rounds and reports.
+- The first shared boundary is an in-process chain: Action/Route Handler → request context and validation → one service operation → query or transactional RPC. Existing response envelopes and closed error codes stay unchanged; no second API server or internal HTTP layer is added.
+- No global state library and no proven dead code were found. Persisted data stays server-owned, filters/pages stay in the URL, and temporary interaction stays in local React state/context. Visitor/Delivery realtime and retry/form helpers are candidates for later extraction only after contract comparison.
+- Problem labels use one stable `DOMAIN_ACTION_FAILED` contract. P63.3 derives them from operation/route names, keeps the unique `ERR-…` reference, stores the nullable `problem_label`, sends a Sentry tag, scrubs all descriptions and retries without the column before the migration is applied. The Developer Error Logs show the label.
+- Configuration reads are centralized in `core/config/`: validated public/server settings, routing and framework-runtime facts. Proxy, cookie and browser-client callers keep the same values; public and server-only settings are not mixed.
+- Direct moves use `src/modules/<domain>/{server,actions,schemas,components,hooks}/index.ts`. There are no old-path re-exports at the end of each module move. The compatibility plan is "one coherent import/caller batch per commit"; rollback is the normal Git revert of that local batch, not a runtime alias.
+- Protected `src/core/privileged/` edits are limited to the behavior-preserving logging adapter. The forward-only migration is tested locally and is not applied to testdb. No generated database type is hand-edited.
+
 **Planning boundaries:**
 
 - Inventory the whole project, including routes, domain services, shared components, configuration, tests and relevant tooling. Verify possible dead code and duplication against callers, dynamic entry points and tests; an automated report alone is not proof.
@@ -3869,10 +3880,10 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 
 | ID                        | Task                                                                                                                                                                          | Size | Depends on | Status |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---------- | ------ |
-| <a id="p63-1"></a>P63.1   | Inventory the current structure, dependencies, state, logs, configuration, naming, oversized files and candidate duplication or dead code; record baseline checks and risks   | TBD  | None       | ⬜     |
-| <a id="p63-2"></a>P63.2   | Prepare the target boundaries, diagnostic-ID contract, module move order, compatibility and rollback plans, tests, estimates and proposed document changes for owner approval | TBD  | P63.1      | ⬜     |
-| <a id="p63-3"></a>P63.3   | Improve approved error-handling batches and developer logs with named problem labels, unique references and safe descriptions                                                 | TBD  | P63.2      | ⬜     |
-| <a id="p63-4"></a>P63.4   | Bring configuration access into the approved public/server boundaries without changing deployment, cookie or host behaviour                                                   | TBD  | P63.2      | ⬜     |
+| <a id="p63-1"></a>P63.1   | Inventory the current structure, dependencies, state, logs, configuration, naming, oversized files and candidate duplication or dead code; record baseline checks and risks   | S    | None       | 🟠     |
+| <a id="p63-2"></a>P63.2   | Prepare the target boundaries, diagnostic-ID contract, module move order, compatibility and rollback plans, tests, estimates and proposed document changes for owner approval | S    | P63.1      | 🟠     |
+| <a id="p63-3"></a>P63.3   | Improve approved error-handling batches and developer logs with named problem labels, unique references and safe descriptions                                                 | M    | P63.2      | 🟠     |
+| <a id="p63-4"></a>P63.4   | Bring configuration access into the approved public/server boundaries without changing deployment, cookie or host behaviour                                                   | S    | P63.2      | 🟠     |
 | <a id="p63-5"></a>P63.5   | Improve reusable components and state handling where existing behaviour and accessibility can be preserved                                                                    | TBD  | P63.2      | ⬜     |
 | <a id="p63-6"></a>P63.6   | Improve shared API and service boundaries, request context, validation and error mapping without changing existing contracts                                                  | TBD  | P63.2      | ⬜     |
 | <a id="p63-7"></a>P63.7   | Separate and organize Visitor code in approved, independently tested batches                                                                                                  | TBD  | P63.2      | ⬜     |
@@ -3900,7 +3911,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 - **State:** add no state library. Use server data for saved records, the web address for filters and pages, and React state or context for temporary screen details. Add small shared hooks where screens repeat logic.
 - **Release:** commit each finished batch locally on the feature branch and stop before any push.
 
-**Status:** ⬜ Planned for a future kickoff. A high-level read-only assessment has been made; detailed planning, implementation, verification and release for P63 have not started.
+**Status:** 🟠 In progress. P63.1–P63.2 are recorded; P63.3–P63.4 are implemented locally. The logging label migration was applied in the disposable PostgreSQL migration baseline before that exhaustive sweep was stopped after 20 suites (all green); unit label/writer/Sentry tests and config/host/cookie tests pass. Module moves have not started. No hosted database or release action has run.
 
 ---
 

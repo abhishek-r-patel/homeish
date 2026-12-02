@@ -8,11 +8,17 @@ features. It follows [PRD LOG-1–LOG-8](./PRD.md) and [API 3.2, 3.5 and 14](./A
 - Every unexpected server failure gets a UUID request ID and a short user-facing
   reference ID. Return `INTERNAL_ERROR`; never return exception text, SQL, stack
   traces or another user's record identifiers.
+- Each incident also gets a stable problem label such as
+  `VISITOR_PRE_APPROVAL_RECORD_SHARE_FAILED`. The label groups failures by
+  problem type; the `ERR-…` reference identifies one occurrence.
 - Expected failures use the closed codes and conflict reasons in
   `src/core/errors/`. They are not reported as unexpected exceptions.
 - Error-log writes are best effort. If the database is unavailable, scrubbed
   context goes to the platform logger and Sentry; logging failure never replaces
   the original response.
+- The privileged writer tries the nullable `problem_label` column and retries
+  without that column when an older database has not applied the P63 migration.
+  Sentry and platform logs always receive the label.
 - Error logs are retained for 90 days. Audit logs are retained for two years.
   Retention cleanup is handled by the scheduled-job foundation.
 - Browser reports are optional-auth, same-origin requests capped at 8 KB with a
@@ -22,9 +28,9 @@ features. It follows [PRD LOG-1–LOG-8](./PRD.md) and [API 3.2, 3.5 and 14](./A
 ## Required context
 
 Store only fields supported by `error_logs`: reference ID, society and user IDs
-when verified, role, module, route (without query parameters), source, severity,
-scrubbed message and stack, app version, a scrubbed device summary, request ID
-and creation time.
+when verified, role, module, route (without query parameters), stable problem
+label, source, severity, scrubbed message and stack, app version, a scrubbed
+device summary, request ID and creation time.
 
 Never attach request or response bodies, headers, cookies, authorization data,
 uploaded files, document/photo contents, or raw database results. Do not copy
@@ -57,12 +63,12 @@ events; it must not replace the transactional database-function path.
 
 ## Severity
 
-| Severity   | Use                                                                  |
-| ---------- | -------------------------------------------------------------------- |
+| Severity   | Use                                                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `critical` | Gate, payment or tenant-isolation failure, or daily-job failure leaving scheduled work incomplete; requires immediate action |
-| `error`    | An operation failed and no safe fallback completed it                |
-| `warning`  | A recoverable failure or degraded path needing review                |
-| `info`     | Operational event useful for diagnosis without user impact           |
+| `error`    | An operation failed and no safe fallback completed it                                                                        |
+| `warning`  | A recoverable failure or degraded path needing review                                                                        |
+| `info`     | Operational event useful for diagnosis without user impact                                                                   |
 
 Critical events are sent through Sentry's configured alert rules. Do not build a
 separate alerting engine.

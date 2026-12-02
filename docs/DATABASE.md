@@ -361,6 +361,7 @@ P59 adds `society_workspace_settings.committee_change_history_enabled` (default 
 | role                                   | text        | yes  |                                                              |
 | module_key                             | text        | yes  |                                                              |
 | route                                  | text        | yes  | Route or action name                                         |
+| problem_label                          | text        | yes  | Stable `DOMAIN_ACTION_FAILED` grouping label                 |
 | source                                 | text        | no   | `server`, `client`, `job`                                    |
 | severity                               | text        | no   | `critical`, `error`, `warning`, `info`                       |
 | message                                | text        | no   | Scrubbed (LOG-5)                                             |
@@ -371,7 +372,7 @@ P59 adds `society_workspace_settings.committee_change_history_enabled` (default 
 | resolved_by, resolved_at, resolve_note |             | yes  |                                                              |
 | created_at                             | timestamptz | no   |                                                              |
 
-Only the developer can read or update `status`/`resolve_*` columns. Inserted by the privileged log writer (best effort, never throws). Retention 90 days.
+Only the developer can read or update `status`/`resolve_*` columns. Inserted by the privileged log writer (best effort, never throws). P63 migration `20261224110000_core_error_problem_label.sql` adds the nullable indexed `problem_label`; the writer retries without it on an older database. Retention 90 days.
 
 ### 3.15 `jobs`
 

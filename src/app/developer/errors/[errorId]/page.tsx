@@ -89,6 +89,12 @@ export default async function DeveloperErrorDetailPage({
             </dd>
           </div>
           <div>
+            <dt className="text-caption text-ink-muted">Problem</dt>
+            <dd className="break-all font-mono text-body">
+              {error.problem_label ?? 'Unlabelled'}
+            </dd>
+          </div>
+          <div>
             <dt className="text-caption text-ink-muted">Route</dt>
             <dd className="break-all font-mono text-body">
               {error.route ?? 'Not recorded'}

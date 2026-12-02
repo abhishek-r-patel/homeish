@@ -1,10 +1,11 @@
 // Validate the server environment before the Next.js server accepts requests.
 import type { Instrumentation } from 'next';
 import { createRequestId, REQUEST_ID_HEADER } from './core/errors/request-id';
+import { runtimeEnvironment } from './core/config/runtime-env';
 
 export async function register(): Promise<void> {
   await import('./core/config/server-env');
-  if (process.env.NEXT_RUNTIME === 'nodejs') {
+  if (runtimeEnvironment.isNodeRuntime) {
     const { initializeSentry } = await import('./core/logging/sentry');
     initializeSentry();
   }

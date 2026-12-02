@@ -5,6 +5,7 @@ import { writeErrorLog } from '../privileged';
 import { createReferenceId } from './reference-id';
 import { scrubLogData, scrubLogText } from './scrub';
 import { captureSentryException } from './sentry';
+import { normalizeProblemLabel, problemLabelFromRoute } from './problem-label';
 
 function scrubDevice(device: unknown): Json | null {
   const scrubbed = scrubLogData(device);
@@ -27,6 +28,7 @@ export interface UnexpectedErrorContext {
   userId?: string;
   role?: string;
   moduleKey?: string;
+  problemLabel?: string;
   device?: unknown;
 }
 
@@ -44,7 +46,11 @@ export async function logUnexpectedError(
   const stack = error instanceof Error ? error.stack : undefined;
   const route = scrubLogText(context.route.split('?')[0] ?? '');
   const severity = context.severity ?? 'error';
+  const problemLabel = context.problemLabel
+    ? normalizeProblemLabel(context.problemLabel)
+    : problemLabelFromRoute(context.route);
   const safeContext = {
+    problemLabel,
     referenceId,
     requestId: scrubLogText(context.requestId),
     source: context.source,
@@ -67,6 +73,7 @@ export async function logUnexpectedError(
       user_id: context.userId ?? null,
       role: context.role ?? null,
       module_key: context.moduleKey ?? null,
+      problem_label: problemLabel,
       route,
       device: context.device === undefined ? null : scrubDevice(context.device),
     });
@@ -80,6 +87,7 @@ export async function logUnexpectedError(
       route,
       source: context.source,
       severity,
+      problemLabel,
     });
   } catch {
     console.error('Homeish Sentry reporting failed.', {

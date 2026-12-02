@@ -9,7 +9,9 @@ import type { ProductStatus } from '@/components/ui/data-display';
 import type { Database } from '@/core/db/database.types';
 import { ErrorStatusControl } from './console-controls';
 
-type ErrorRow = Database['public']['Tables']['error_logs']['Row'];
+type ErrorRow = Database['public']['Tables']['error_logs']['Row'] & {
+  problem_label?: string | null;
+};
 
 const severityStatus: Record<string, ProductStatus> = {
   critical: 'severity.critical',
@@ -66,6 +68,15 @@ export function ErrorList({
       render: (row) => row.module_key ?? 'Core',
     },
     {
+      header: 'Problem',
+      id: 'problem',
+      render: (row) => (
+        <span className="font-mono text-caption">
+          {row.problem_label ?? 'Unlabelled'}
+        </span>
+      ),
+    },
+    {
       header: 'Route',
       id: 'route',
       render: (row) => row.route ?? 'Not recorded',
@@ -116,6 +127,7 @@ export function ErrorList({
       mobileSecondary={(row) => (
         <span>
           {formatTime(row.created_at)} · {row.route ?? 'Route not recorded'}
+          {row.problem_label ? ` · ${row.problem_label}` : ''}
         </span>
       )}
       mobileStatus={(row) => severityStatus[row.severity] ?? 'severity.error'}

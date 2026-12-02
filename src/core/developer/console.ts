@@ -792,7 +792,10 @@ export async function listDeveloperErrors(filters: ErrorFilters) {
       .maybeSingle();
     if (error)
       throw new Error('Could not look up the error.', { cause: error });
-    return { rows: data ? [data] : [], total: data ? 1 : 0 };
+    return {
+      rows: data ? [errorRowWithProblemLabel(data)] : [],
+      total: data ? 1 : 0,
+    };
   }
 
   let query = client
@@ -820,7 +823,20 @@ export async function listDeveloperErrors(filters: ErrorFilters) {
     start + filters.pageSize - 1,
   );
   if (error) throw new Error('Could not load error logs.', { cause: error });
-  return { rows: data ?? [], total: count ?? 0 };
+  return {
+    rows: (data ?? []).map(errorRowWithProblemLabel),
+    total: count ?? 0,
+  };
+}
+
+function errorRowWithProblemLabel<
+  Row extends Database['public']['Tables']['error_logs']['Row'],
+>(row: Row) {
+  const problemLabel =
+    'problem_label' in row && typeof row.problem_label === 'string'
+      ? row.problem_label
+      : null;
+  return { ...row, problem_label: problemLabel };
 }
 
 function istMidnight(date: string): string {
@@ -837,7 +853,7 @@ export async function getDeveloperError(errorId: string) {
   if (error)
     throw new Error('Could not load the error details.', { cause: error });
   if (!data) throw new AppError('NOT_FOUND');
-  return data;
+  return errorRowWithProblemLabel(data);
 }
 
 export async function listDeveloperAudit(filters: AuditFilters) {
