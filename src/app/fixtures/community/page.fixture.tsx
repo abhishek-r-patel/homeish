@@ -8,7 +8,7 @@ import {
   CommunityAdminMutesView,
   CommunityAdminQueueView,
   type CommunityAdminActions,
-} from '@/components/community/admin';
+} from '@/modules/community/components/admin';
 import {
   CommunityGroupView,
   CommunityHomeView,
@@ -18,8 +18,8 @@ import {
   CommunityNewListingView,
   CommunityPostView,
   type CommunityResidentActions,
-} from '@/components/community/resident';
-import { CommunityRouteState } from '@/components/community/shared';
+} from '@/modules/community/components/resident';
+import { CommunityRouteState } from '@/modules/community/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 import type { ServerActionResult } from '@/core/actions/server-action';
@@ -29,7 +29,7 @@ import type {
   CommunityHome,
   CommunityListingDetail,
   CommunityPostDetail,
-} from '@/core/community/validation';
+} from '@/modules/community/schemas/validation';
 
 const roleSchema = z.enum(['resident', 'admin', 'guard']);
 const scenarioSchema = z.enum([

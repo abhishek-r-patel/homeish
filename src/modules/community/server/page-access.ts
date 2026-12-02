@@ -1,8 +1,8 @@
 // Rebuild current access before rendering a Community & Marketplace page.
 import 'server-only';
-import { AppError, createRequestId } from '../errors';
-import type { SocietyRole } from '../permissions';
-import { buildRequestContext } from '../tenancy/request-context';
+import { AppError, createRequestId } from '../../../core/errors';
+import type { SocietyRole } from '../../../core/permissions';
+import { buildRequestContext } from '../../../core/tenancy/request-context';
 
 type CommunityPageState = 'disabled' | 'denied' | 'not-found';
 

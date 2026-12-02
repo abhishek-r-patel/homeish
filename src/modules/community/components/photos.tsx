@@ -14,7 +14,7 @@ import {
   COMMUNITY_PHOTO_CONTENT_TYPES,
   COMMUNITY_PHOTO_MAX_BYTES,
   communityPhotoUploadResultSchema,
-} from '@/core/community/validation';
+} from '@/modules/community/schemas/validation';
 
 export type CommunityPhotoUrls = Readonly<Record<string, string>>;
 

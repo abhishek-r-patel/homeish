@@ -1,7 +1,7 @@
 // Let a resident create a marketplace listing that waits for administrator review.
-import { CommunityNewListingView } from '@/components/community/resident';
-import { CommunityRouteState } from '@/components/community/shared';
-import { loadCommunityPage } from '@/core/community/page-access';
+import { CommunityNewListingView } from '@/modules/community/components/resident';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityResidentActions } from '../../action-set';
 
 export const metadata = {

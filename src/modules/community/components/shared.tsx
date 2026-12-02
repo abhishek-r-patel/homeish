@@ -13,16 +13,16 @@ import {
   formatCommunityDateTime as englishDateTime,
   formatCommunityPrice as englishPrice,
   authorLine as englishAuthorLine,
-} from '@/core/community/presentation';
+} from '@/modules/community/server/presentation';
 import type { ReactNode } from 'react';
 import { StatusChip } from '@/components/ui/data-display';
 import { EmptyState, ErrorPanel } from '@/components/ui/feedback';
-import type { CommunityListingState } from '@/core/community/presentation';
+import type { CommunityListingState } from '@/modules/community/server/presentation';
 import type {
   CommunityMute,
   CommunityItemStatus,
   CommunityReplyStatus,
-} from '@/core/community/validation';
+} from '@/modules/community/schemas/validation';
 import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
 
 export type CommunityRouteStateKind =

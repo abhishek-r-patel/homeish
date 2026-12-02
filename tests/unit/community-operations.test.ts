@@ -26,7 +26,7 @@ vi.mock('../../src/core/permissions/authorize', () => ({
 vi.mock('../../src/core/privileged/notification-delivery', () => ({
   sendNotificationPushesForRequest: mocks.sendPushes,
 }));
-vi.mock('../../src/core/community/photos', () => ({
+vi.mock('../../src/modules/community/server/photos', () => ({
   issueCommunityPhotoUpload: vi.fn(),
   signCommunityPhotos: mocks.signCommunityPhotos,
 }));
@@ -41,7 +41,7 @@ import {
   reportCommunityItem,
   unmuteCommunityMember,
   updateCommunitySettings,
-} from '../../src/core/community/operations';
+} from '../../src/modules/community/server/operations';
 
 const id = (number: string) =>
   `f0000000-0000-4000-8000-${number.padStart(12, '0')}`;

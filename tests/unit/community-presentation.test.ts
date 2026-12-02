@@ -9,7 +9,7 @@ import {
   muteEndsText,
   paiseFromRupeeText,
   rupeeTextFromPaise,
-} from '../../src/core/community/presentation';
+} from '../../src/modules/community/server/presentation';
 
 const NOW = '2099-06-01T00:00:00.000Z';
 

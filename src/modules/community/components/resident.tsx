@@ -26,7 +26,7 @@ import {
   listingStateFromFlags,
   paiseFromRupeeText,
   rupeeTextFromPaise,
-} from '@/core/community/presentation';
+} from '@/modules/community/server/presentation';
 import {
   COMMUNITY_LISTING_DESCRIPTION_MAX,
   COMMUNITY_LISTING_TITLE_MAX,
@@ -61,7 +61,7 @@ import {
   type CommunityReply,
   type CommunityReplyTargetType,
   type CommunityTargetType,
-} from '@/core/community/validation';
+} from '@/modules/community/schemas/validation';
 import {
   CommunityPhotoField,
   CommunityPhotoGallery,

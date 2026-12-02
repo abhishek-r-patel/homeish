@@ -20,7 +20,7 @@ import {
   COMMUNITY_REPORT_REASON_LABELS,
   COMMUNITY_TARGET_LABELS,
   excerpt,
-} from '@/core/community/presentation';
+} from '@/modules/community/server/presentation';
 import {
   COMMUNITY_ADMIN_QUEUES,
   COMMUNITY_GROUP_DESCRIPTION_MAX,
@@ -46,7 +46,7 @@ import {
   type CommunityMuteDuration,
   type CommunitySettingsResult,
   type CommunityTargetType,
-} from '@/core/community/validation';
+} from '@/modules/community/schemas/validation';
 import { CommunityPhotoGallery, type CommunityPhotoUrls } from './photos';
 import {
   COMMUNITY_LINK_CLASS,

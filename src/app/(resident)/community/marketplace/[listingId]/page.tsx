@@ -1,10 +1,10 @@
 // Show one marketplace listing with photos, the shared phone, replies and the poster's actions.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { CommunityListingView } from '@/components/community/resident';
-import { CommunityRouteState } from '@/components/community/shared';
-import { getCommunityListing } from '@/core/community/operations';
-import { loadCommunityPage } from '@/core/community/page-access';
+import { CommunityListingView } from '@/modules/community/components/resident';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { getCommunityListing } from '@/modules/community/server/operations';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityResidentActions } from '../../action-set';
 
 export const metadata = {

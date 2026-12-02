@@ -75,7 +75,7 @@ import {
 import {
   DEFAULT_COMMUNITY_SETTINGS,
   communitySettingsSchema,
-} from '../community/validation';
+} from '@/modules/community/schemas/validation';
 import {
   DEFAULT_MAJOR_WORKS_SETTINGS,
   majorWorksSettingsSchema,

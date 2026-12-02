@@ -1,10 +1,10 @@
 // Show the Community review queues: waiting, hidden by reports, reported and removed.
 import { z } from 'zod';
-import { CommunityAdminQueueView } from '@/components/community/admin';
-import { CommunityRouteState } from '@/components/community/shared';
-import { getCommunityAdminQueue } from '@/core/community/operations';
-import { loadCommunityPage } from '@/core/community/page-access';
-import { communityAdminQueueSchema } from '@/core/community/validation';
+import { CommunityAdminQueueView } from '@/modules/community/components/admin';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { getCommunityAdminQueue } from '@/modules/community/server/operations';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
+import { communityAdminQueueSchema } from '@/modules/community/schemas/validation';
 
 export const metadata = {
   title: 'Community review | Homeish',

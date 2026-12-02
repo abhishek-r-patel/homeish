@@ -7,7 +7,7 @@ import type {
   CommunityMuteDuration,
   CommunityReportReason,
   CommunityTargetType,
-} from './validation';
+} from '../schemas/validation';
 
 export const COMMUNITY_LISTING_TYPE_LABELS: Readonly<
   Record<CommunityListingType, string>

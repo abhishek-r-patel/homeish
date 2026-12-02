@@ -53,8 +53,8 @@ vi.mock(
 vi.mock('@/modules/poll/server/results', () => import('../../src/modules/poll/server/results'));
 vi.mock('@/modules/meeting/server/quorum', () => import('../../src/modules/meeting/server/quorum'));
 vi.mock(
-  '@/core/community/presentation',
-  () => import('../../src/core/community/presentation'),
+  '@/modules/community/server/presentation',
+  () => import('../../src/modules/community/server/presentation'),
 );
 vi.mock('@/lib/money', () => import('../../src/lib/money'));
 vi.mock(
@@ -134,7 +134,7 @@ import {
   muteEndsText,
   CommunityPageHeader,
   CommunityPager,
-} from '../../src/components/community/shared';
+} from '../../src/modules/community/components/shared';
 import { PatrolPrintSheetView } from '../../src/modules/patrol/components/print-sheet';
 import { HomeServicesDirectoryView } from '../../src/modules/home-services/components/resident';
 import type { EventMemberList } from '../../src/modules/event/schemas/validation';

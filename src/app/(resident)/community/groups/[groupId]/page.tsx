@@ -1,10 +1,10 @@
 // Show a group's approved posts and the new post form, or a join prompt for non-members.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { CommunityGroupView } from '@/components/community/resident';
-import { CommunityRouteState } from '@/components/community/shared';
-import { getCommunityGroupPage } from '@/core/community/operations';
-import { loadCommunityPage } from '@/core/community/page-access';
+import { CommunityGroupView } from '@/modules/community/components/resident';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { getCommunityGroupPage } from '@/modules/community/server/operations';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityResidentActions } from '../../action-set';
 
 export const metadata = {

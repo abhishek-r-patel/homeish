@@ -1,18 +1,18 @@
 // Authorize Community & Marketplace operations, call their RPC contracts and deliver follow-up pushes.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
+import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
 import {
   AppError,
   ConflictError,
   createRequestId,
   ValidationError,
-} from '../errors';
-import { authorizeRequest } from '../permissions/authorize';
-import { sendNotificationPushesForRequest } from '../privileged/notification-delivery';
-import { enforceRateLimit } from '../rate-limit';
-import { canAdminEditAllModuleSettings } from '../modules/setting-access';
-import { buildRequestContext } from '../tenancy/request-context';
+} from '../../../core/errors';
+import { authorizeRequest } from '../../../core/permissions/authorize';
+import { sendNotificationPushesForRequest } from '../../../core/privileged/notification-delivery';
+import { enforceRateLimit } from '../../../core/rate-limit';
+import { canAdminEditAllModuleSettings } from '../../../core/modules/setting-access';
+import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { issueCommunityPhotoUpload, signCommunityPhotos } from './photos';
 import {
   COMMUNITY_PAGE_SIZE,
@@ -68,7 +68,7 @@ import {
   communityUnmuteResultSchema,
   type CommunityAdminQueue,
   type CommunityListingType,
-} from './validation';
+} from '../schemas/validation';
 
 type CommunityPermission = 'community:participate' | 'community:moderate';
 

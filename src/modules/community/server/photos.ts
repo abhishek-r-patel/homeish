@@ -1,14 +1,14 @@
 // Issue private community photo upload links and sign view links only for photos the caller may see.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
-import { AppError } from '../errors';
-import type { RequestContext } from '../tenancy/request-context';
+import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import { AppError } from '../../../core/errors';
+import type { RequestContext } from '../../../core/tenancy/request-context';
 import {
   communityPhotoPathSchema,
   communityPhotoUploadInputSchema,
   type CommunityPhotoUploadResult,
-} from './validation';
+} from '../schemas/validation';
 
 export const COMMUNITY_PHOTO_BUCKET = 'community-photos';
 const VIEW_SECONDS = 300;
