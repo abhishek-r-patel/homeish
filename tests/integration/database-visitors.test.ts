@@ -347,22 +347,109 @@ describe.skipIf(!hasDatabase)('database visitors', () => {
       );
       expect(forbiddenUnit.code).toBe('42501');
 
-      const code = await database.asRole(
+      const preApproval = await database.asRole(
         'authenticated',
         { sub: fixture.residentId },
         async (client) => {
-          const result = await client.query<{ code: string }>(
-            `select (public.visitor_pre_approval_create(
+          const result = await client.query<{ id: string; code: string }>(
+            `select id, code from public.visitor_pre_approval_create(
               $1, 'Pre-approved Guest', now(), now() + interval '1 hour',
               null, 'visitor-preapproval-create'
-            )).code as code`,
+            )`,
             [fixture.unitId],
           );
-          return result.rows[0]?.code;
+          return result.rows[0];
         },
         { commit: true },
       );
-      expect(code).toMatch(/^[0-9]{6}$/);
+      expect(preApproval?.code).toMatch(/^[0-9]{6}$/);
+      if (!preApproval)
+        throw new Error('Pre-approval fixture was not created.');
+
+      await database.asRole(
+        'authenticated',
+        { sub: fixture.residentId },
+        (client) =>
+          client.query(
+            `select public.visitor_pre_approval_share_start(
+              $1, $2, 'copy', 'visitor-preapproval-share'
+            )`,
+            [fixture.societyId, preApproval.id],
+          ),
+        { commit: true },
+      );
+      const shareAudit = await database.asSuperuser((client) =>
+        client.query<{
+          action: string;
+          actor_id: string;
+          after: Record<string, unknown>;
+          entity_id: string;
+        }>(
+          `select action, actor_id, "after", entity_id
+           from public.audit_logs
+           where society_id = $1
+             and action = 'visitor.preapproval.share_started'`,
+          [fixture.societyId],
+        ),
+      );
+      expect(shareAudit.rows[0]).toMatchObject({
+        action: 'visitor.preapproval.share_started',
+        actor_id: fixture.residentId,
+        after: {
+          channel: 'copy',
+          visitor_name: 'Pre-approved Guest',
+        },
+        entity_id: preApproval.id,
+      });
+
+      for (const deniedId of [
+        fixture.adminId,
+        fixture.guardId,
+        fixture.otherResidentId,
+      ]) {
+        const deniedShare = await dbError(
+          database.asRole('authenticated', { sub: deniedId }, (client) =>
+            client.query(
+              `select public.visitor_pre_approval_share_start(
+                $1, $2, 'share_sheet', 'visitor-preapproval-denied'
+              )`,
+              [fixture.societyId, preApproval.id],
+            ),
+          ),
+        );
+        expect(deniedShare.code).toBe('42501');
+      }
+
+      const invalidChannel = await dbError(
+        database.asRole(
+          'authenticated',
+          { sub: fixture.residentId },
+          (client) =>
+            client.query(
+              `select public.visitor_pre_approval_share_start(
+                $1, $2, 'sms', 'visitor-preapproval-channel'
+              )`,
+              [fixture.societyId, preApproval.id],
+            ),
+        ),
+      );
+      expect(invalidChannel.code).toBe('22023');
+
+      const crossSociety = await dbError(
+        database.asRole(
+          'authenticated',
+          { sub: fixture.residentId },
+          (client) =>
+            client.query(
+              `select public.visitor_pre_approval_share_start(
+                '00000000-0000-0000-0000-000000000000', $1,
+                'copy', 'visitor-preapproval-cross-society'
+              )`,
+              [preApproval.id],
+            ),
+        ),
+      );
+      expect(crossSociety.code).toBe('42501');
 
       const validatedCode = await database.asRole(
         'service_role',
@@ -373,13 +460,68 @@ describe.skipIf(!hasDatabase)('database visitors', () => {
              from public.visitor_pre_approval_validate(
                $1, $2, $3, 'visitor-preapproval-validate'
              )`,
-            [fixture.guardId, fixture.societyId, code],
+            [fixture.guardId, fixture.societyId, preApproval.code],
           ),
       );
       expect(validatedCode.rows[0]).toMatchObject({
         reason: 'valid',
         visitor_name: 'Pre-approved Guest',
       });
+
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.visitor_pre_approvals
+           set valid_from = clock_timestamp() - interval '2 hours',
+               valid_to = clock_timestamp() - interval '1 hour'
+           where id = $1`,
+          [preApproval.id],
+        ),
+      );
+      const expiredShare = await dbError(
+        database.asRole(
+          'authenticated',
+          { sub: fixture.residentId },
+          (client) =>
+            client.query(
+              `select public.visitor_pre_approval_share_start(
+                $1, $2, 'copy', 'visitor-preapproval-expired'
+              )`,
+              [fixture.societyId, preApproval.id],
+            ),
+        ),
+      );
+      expect(expiredShare.code).toBe('42501');
+
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.module_configs
+           set enabled = false
+           where society_id = $1 and module_key = 'visitor'`,
+          [fixture.societyId],
+        ),
+      );
+      const disabledModuleShare = await dbError(
+        database.asRole(
+          'authenticated',
+          { sub: fixture.residentId },
+          (client) =>
+            client.query(
+              `select public.visitor_pre_approval_share_start(
+                $1, $2, 'copy', 'visitor-preapproval-disabled'
+              )`,
+              [fixture.societyId, preApproval.id],
+            ),
+        ),
+      );
+      expect(disabledModuleShare.code).toBe('42501');
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.module_configs
+           set enabled = true
+           where society_id = $1 and module_key = 'visitor'`,
+          [fixture.societyId],
+        ),
+      );
 
       await database.asRole(
         'authenticated',

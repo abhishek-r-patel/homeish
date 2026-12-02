@@ -338,7 +338,7 @@ describe('shared UI controls', () => {
 
     expect(card).toContain('<section');
     expect(card).toContain('Visitors');
-    expect(card).not.toContain('shadow-');
+    expect(card).toContain('shadow-card');
     expect(listItem).toContain('href="/visitors/123"');
     expect(listItem).toContain('Maplewood · Unit 101');
     expect(listItem).toContain('Pending');
