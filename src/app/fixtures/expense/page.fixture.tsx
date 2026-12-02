@@ -3,22 +3,26 @@
 'use client';
 import { useState } from 'react';
 import {
-  ExpenseAccountForm,
-  ExpenseDecisionForm,
   ExpenseRecordForm,
+  ExpenseDecisionForm,
   ExpenseReverseForm,
+} from '@/modules/expense/components/book-entry-forms';
+import { ExpenseAccountForm } from '@/modules/expense/components/account-setup-forms';
+import {
   ExpenseTransferForm,
   ExpenseTransferReverseForm,
-} from '@/modules/expense/components/controls';
+} from '@/modules/expense/components/transfer-forms';
 import {
-  ExpenseFundAllocationCorrectionForm,
-  ExpenseFundActivationForm,
-  ExpenseFundBulkSuggestionsForm,
   ExpenseFundForm,
-  ExpenseFundOpeningCorrectionForm,
   ExpenseFundTargetForm,
   ExpenseStatementBalanceForm,
-} from '@/modules/expense/components/funds';
+  ExpenseFundActivationForm,
+} from '@/modules/expense/components/fund-setup-forms';
+import { ExpenseFundBulkSuggestionsForm } from '@/modules/expense/components/fund-allocation-forms';
+import {
+  ExpenseFundOpeningCorrectionForm,
+  ExpenseFundAllocationCorrectionForm,
+} from '@/modules/expense/components/fund-correction-forms';
 import {
   CashCountForm,
   PettyCashAssignForm,
@@ -26,11 +30,11 @@ import {
   StatementItemForm,
   StatementMatchForm,
 } from '@/modules/expense/components/reconciliation-controls';
+import { ExpenseAuditQueryForm } from '@/modules/expense/components/audit-review-forms';
 import {
-  ExpenseAuditQueryForm,
   ExpenseAuditWarningForm,
   ExpenseAuditYearForm,
-} from '@/modules/expense/components/audit';
+} from '@/modules/expense/components/audit-period-forms';
 import {
   ExpenseAgmDraftForm,
   ExpenseAgmSettingsForm,
@@ -38,37 +42,51 @@ import {
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
-  cashCountInputSchema,
-  cashDifferenceKind,
+  DEFAULT_EXPENSE_APPROVAL_THRESHOLD_PAISE,
+  expenseAccountInputSchema,
+  expenseDecisionInputSchema,
+  expenseRecordInputSchema,
+  expenseReverseInputSchema,
+} from '@/modules/expense/schemas/account-validation';
+import {
   expenseAgmDraftInputSchema,
   expenseAgmSettingsInputSchema,
   expenseAuditAcknowledgeInputSchema,
   expenseAuditQueryInputSchema,
   expenseAuditYearInputSchema,
-  DEFAULT_EXPENSE_APPROVAL_THRESHOLD_PAISE,
-  expenseAccountInputSchema,
-  expenseDecisionInputSchema,
+} from '@/modules/expense/schemas/audit-input-validation';
+import {
+  ExpenseAccount,
+  ExpenseCategory,
+} from '@/modules/expense/schemas/book-read-validation';
+import {
+  ExpenseFund,
+  ExpenseFundActivityEntry,
+} from '@/modules/expense/schemas/fund-activity-validation';
+import {
+  expenseTransferInputSchema,
+  expenseTransferReverseInputSchema,
+} from '@/modules/expense/schemas/fund-deposit-validation';
+import {
   expenseFundActivationInputSchema,
   expenseFundAllocationCorrectionInputSchema,
   expenseFundAllocationInputSchema,
   expenseFundInputSchema,
   expenseFundOpeningCorrectionInputSchema,
+} from '@/modules/expense/schemas/fund-input-validation';
+import {
   expenseFundTargetInputSchema,
   expenseStatementBalanceInputSchema,
-  expenseRecordInputSchema,
-  expenseReverseInputSchema,
-  expenseTransferInputSchema,
-  expenseTransferReverseInputSchema,
+} from '@/modules/expense/schemas/fund-work-validation';
+import {
+  cashCountInputSchema,
+  cashDifferenceKind,
   pettyCashAssignInputSchema,
   statementItemCancelInputSchema,
   statementItemInputSchema,
   statementItemMatchInputSchema,
-  type ExpenseAccount,
-  type ExpenseCategory,
-  type ExpenseFund,
-  type ExpenseFundActivityEntry,
-} from '@/modules/expense/schemas/validation';
-import { formatSignedRupees } from '@/modules/expense/server/documents';
+} from '@/modules/expense/schemas/reconciliation-validation';
+import { formatSignedRupees } from '@/modules/expense/server/export-format';
 
 const today = new Date().toISOString().slice(0, 10);
 const financialYear =

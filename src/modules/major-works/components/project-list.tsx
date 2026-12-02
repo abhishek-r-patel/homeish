@@ -16,7 +16,7 @@ import {
   MajorWorksSpendTagForm,
   MajorWorksSpendTagRemoveForm,
 } from './spend-forms';
-import type { MajorWorksAdminList } from '@/modules/major-works/schemas/validation';
+import { MajorWorksAdminList } from '@/modules/major-works/schemas/summary-validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

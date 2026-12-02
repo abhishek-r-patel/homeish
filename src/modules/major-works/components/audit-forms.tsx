@@ -15,8 +15,8 @@ import { useUiTranslator } from '@/components/ui/language';
 import {
   MAJOR_WORKS_AUDIT_RATINGS,
   MAJOR_WORKS_AUDIT_REPAIR_STATUSES,
-  type MajorWorksAudits,
-} from '@/modules/major-works/schemas/validation';
+  MajorWorksAudits,
+} from '@/modules/major-works/schemas/audit-validation';
 import { MajorWorksAuditFileUpload } from './audit-file-upload';
 
 const RATING_LABELS = {

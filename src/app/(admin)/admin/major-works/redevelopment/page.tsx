@@ -9,7 +9,7 @@ import {
   MajorWorksProposalStageForm,
   STAGE_LABELS,
 } from '@/modules/major-works/components/proposal-forms';
-import { listMajorWorksProposals } from '@/modules/major-works/server/operations';
+import { listMajorWorksProposals } from '@/modules/major-works/server/proposal-lifecycle-operations';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

@@ -1,13 +1,16 @@
 // Show P40.8b-c reconciliation evidence, account balances and fund targets.
 import { StatusChip } from '@/components/ui/data-display';
-import type { ExpenseFundReconciliation } from '@/modules/expense/schemas/validation';
+import type { ExpenseFundReconciliation } from '@/modules/expense/schemas/fund-work-validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { ExpenseFundTargetForm, ExpenseStatementBalanceForm } from './funds';
+import {
+  ExpenseFundTargetForm,
+  ExpenseStatementBalanceForm,
+} from './fund-setup-forms';
 
 function reasonText(
   reason: ExpenseFundReconciliation['reasons'][number],

@@ -1,7 +1,7 @@
 // Show residents only the P50.1 simplified repair-project list.
 import { Card } from '@/components/ui/data-display';
-import { listResidentMajorWorksProjects } from '@/modules/major-works/server/operations';
-import { listMyMajorWorksConsents } from '@/modules/major-works/server/operations';
+import { listResidentMajorWorksProjects } from '@/modules/major-works/server/project-operations';
+import { listMyMajorWorksConsents } from '@/modules/major-works/server/proposal-consent-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { formatLocalizedDate } from '@/core/i18n/format';

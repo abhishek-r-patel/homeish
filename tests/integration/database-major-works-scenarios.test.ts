@@ -5,7 +5,7 @@ import {
   hasDatabase,
   newAuthUser,
 } from './support/database';
-import { majorWorksScenariosSchema } from '../../src/modules/major-works/schemas/validation';
+import { majorWorksScenariosSchema } from '@/modules/major-works/schemas/scoring-validation';
 
 describe.skipIf(!hasDatabase)('database major works scenarios', () => {
   it('keeps calculations read-only and flags missing unit areas', async () => {

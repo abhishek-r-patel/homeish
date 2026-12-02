@@ -41,32 +41,40 @@ import {
   expenseRepairForecastItemInputSchema,
   type ExpenseRepairForecast,
 } from '@/modules/expense/schemas/repair-forecast-validation';
+import { majorWorksAuditInputSchema } from '@/modules/major-works/schemas/audit-validation';
 import {
-  majorWorksBudgetInputSchema,
-  majorWorksAuditInputSchema,
-  majorWorksProjectInputSchema,
-  majorWorksProjectStatusInputSchema,
-  majorWorksChosenQuoteInputSchema,
-  majorWorksCriteriaInputSchema,
-  majorWorksQuoteInputSchema,
-  majorWorksScoresInputSchema,
-  majorWorksScoringTransitionInputSchema,
-  majorWorksScenarioInputSchema,
-  majorWorksProposalInputSchema,
-  majorWorksProposalStageInputSchema,
-  majorWorksProposalArchiveInputSchema,
   majorWorksConsentMethodInputSchema,
   majorWorksConsentPollInputSchema,
   majorWorksConsentRecordInputSchema,
+  MajorWorksConsentView,
   majorWorksMilestoneInputSchema,
+} from '@/modules/major-works/schemas/consent-validation';
+import {
+  majorWorksBudgetInputSchema,
+  majorWorksProjectInputSchema,
+  majorWorksProjectStatusInputSchema,
   majorWorksSpendTagInputSchema,
-  type MajorWorksAdminList,
-  type MajorWorksProject,
-  type MajorWorksScoring,
-  type MajorWorksScenarios,
-  type MajorWorksConsentView,
-  type MajorWorksSummary,
-} from '@/modules/major-works/schemas/validation';
+} from '@/modules/major-works/schemas/project-validation';
+import {
+  majorWorksProposalInputSchema,
+  majorWorksProposalStageInputSchema,
+} from '@/modules/major-works/schemas/proposal-validation';
+import {
+  majorWorksChosenQuoteInputSchema,
+  majorWorksCriteriaInputSchema,
+  majorWorksQuoteInputSchema,
+  majorWorksScenarioInputSchema,
+  MajorWorksScenarios,
+  majorWorksScoresInputSchema,
+  MajorWorksScoring,
+  majorWorksScoringTransitionInputSchema,
+} from '@/modules/major-works/schemas/scoring-validation';
+import {
+  MajorWorksAdminList,
+  MajorWorksProject,
+  majorWorksProposalArchiveInputSchema,
+  MajorWorksSummary,
+} from '@/modules/major-works/schemas/summary-validation';
 
 const forecastItemId = '00000000-0000-4000-8000-000000000501';
 const projectId = '00000000-0000-4000-8000-000000000502';

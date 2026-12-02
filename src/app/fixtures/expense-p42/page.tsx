@@ -4,12 +4,12 @@
 import type { ZodType } from 'zod';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
-import { ExpenseCategoryDetailsForm } from '@/modules/expense/components/controls';
+import { ExpenseCategoryDetailsForm } from '@/modules/expense/components/account-setup-forms';
 import {
   ExpenseBudgetApprovalForm,
   ExpenseBudgetChangeForm,
-  ExpenseBudgetSettingsForm,
-} from '@/modules/expense/components/budget-change-controls';
+} from '@/modules/expense/components/budget-approval-forms';
+import { ExpenseBudgetSettingsForm } from '@/modules/expense/components/budget-governance-forms';
 import { ExpenseBudgetDraftForm } from '@/modules/expense/components/budget-draft-controls';
 import { ExpenseBudgetReportTable } from '@/modules/expense/components/budget-report-table';
 import { ExpensePayeeMappingForm } from '@/modules/expense/components/vendor-spend-controls';
@@ -18,25 +18,29 @@ import {
   expenseBudgetChangeInputSchema,
   expenseBudgetDraftInputSchema,
   expenseBudgetSettingsInputSchema,
-  type ExpenseBudget,
-  type ExpenseBudgetReport,
-} from '@/modules/expense/schemas/budget-validation';
+} from '@/modules/expense/schemas/budget-input-validation';
 import {
-  ExpenseSavingsEvidenceForm,
+  ExpenseBudget,
+  ExpenseBudgetReport,
+} from '@/modules/expense/schemas/budget-read-validation';
+import { ExpenseSavingsEvidenceForm } from '@/modules/expense/components/savings-evidence-forms';
+import {
   ExpenseSavingsForm,
   ExpenseSavingsStatusForm,
-} from '@/modules/expense/components/savings-controls';
+} from '@/modules/expense/components/savings-plan-forms';
+import {
+  ExpenseCategory,
+  ExpenseWorkspace,
+} from '@/modules/expense/schemas/book-read-validation';
 import {
   expenseCategoryDetailsInputSchema,
   expensePayeeMappingInputSchema,
+  ExpenseSavings,
+  ExpenseSavingsDetail,
   expenseSavingsEvidenceInputSchema,
   expenseSavingsInputSchema,
   expenseSavingsStatusInputSchema,
-  type ExpenseCategory,
-  type ExpenseSavings,
-  type ExpenseSavingsDetail,
-  type ExpenseWorkspace,
-} from '@/modules/expense/schemas/validation';
+} from '@/modules/expense/schemas/vendor-savings-validation';
 
 const today = new Date().toISOString().slice(0, 10);
 const category: ExpenseCategory = {

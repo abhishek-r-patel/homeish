@@ -3,15 +3,15 @@
 
 import { useId } from 'react';
 import {
-  saveExpensePayeeMappingAction,
   removeExpensePayeeMappingAction,
-} from '@/app/(admin)/admin/expenses/actions';
+  saveExpensePayeeMappingAction,
+} from '@/modules/expense/actions/reporting-actions';
 import { useUiTranslator } from '@/components/ui/language';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
-import type { ExpenseVendorSpend } from '@/modules/expense/schemas/validation';
+import { ExpenseVendorSpend } from '@/modules/expense/schemas/vendor-savings-validation';
 
 export function ExpensePayeeMappingForm({
   payee,

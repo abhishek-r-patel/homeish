@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Card, StatTile } from '@/components/ui/data-display';
 import { LanguageProvider } from '@/components/language-provider';
 import { CashCountForm } from '@/modules/expense/components/reconciliation-controls';
-import { getPettyCash } from '@/modules/expense/server/operations';
-import { cashDifferenceKind } from '@/modules/expense/schemas/validation';
+import { getPettyCash } from '@/modules/expense/server/reconciliation-operations';
+import { cashDifferenceKind } from '@/modules/expense/schemas/reconciliation-validation';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { createRequestId } from '@/core/errors';
 import {

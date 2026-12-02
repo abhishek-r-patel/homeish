@@ -6,11 +6,9 @@ import {
   StatementMatchForm,
 } from '@/modules/expense/components/reconciliation-controls';
 import { ExpenseNav, ExpensePager } from '@/modules/expense/components/nav';
-import {
-  EXPENSE_PAGE_SIZE,
-  getExpenseWorkspace,
-  getReconciliation,
-} from '@/modules/expense/server/operations';
+import { getExpenseWorkspace } from '@/modules/expense/server/book-read-operations';
+import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
+import { getReconciliation } from '@/modules/expense/server/reconciliation-operations';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

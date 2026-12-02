@@ -29,7 +29,7 @@ import {
 import {
   DEFAULT_EXPENSE_SETTINGS,
   expenseSettingsSchema,
-} from '@/modules/expense/schemas/validation';
+} from '@/modules/expense/schemas/account-validation';
 import {
   DEFAULT_TENANCY_SETTINGS,
   tenancySettingsSchema,
@@ -85,7 +85,7 @@ import {
 import {
   DEFAULT_MAJOR_WORKS_SETTINGS,
   majorWorksSettingsSchema,
-} from '@/modules/major-works/schemas/validation';
+} from '@/modules/major-works/schemas/project-validation';
 
 export { MODULE_KEYS };
 export type { ModuleKey };

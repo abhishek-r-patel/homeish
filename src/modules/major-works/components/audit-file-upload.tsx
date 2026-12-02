@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
 import { publicEnvironment } from '@/core/config/public-env';
 import { FILE_CONTENT_TYPES } from '@/core/files/constraints';
-import { MAJOR_WORKS_FILE_BYTES } from '@/modules/major-works/schemas/validation';
+import { MAJOR_WORKS_FILE_BYTES } from '@/modules/major-works/schemas/project-validation';
 
 type UploadEnvelope = {
   ok: boolean;

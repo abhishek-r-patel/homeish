@@ -2,7 +2,7 @@
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { ExpenseAgmDraftForm } from '@/modules/expense/components/agm';
-import { ExpenseAuditWarningForm } from '@/modules/expense/components/audit';
+import { ExpenseAuditWarningForm } from '@/modules/expense/components/audit-period-forms';
 import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   getExpenseAgmDraft,
@@ -11,8 +11,8 @@ import {
   getExpenseMultiYear,
   getExpenseStatements,
   getExpenseWorkspace,
-} from '@/modules/expense/server/operations';
-import { expenseFinancialYearStart } from '@/modules/expense/schemas/validation';
+} from '@/modules/expense/server/book-read-operations';
+import { expenseFinancialYearStart } from '@/modules/expense/schemas/book-read-validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

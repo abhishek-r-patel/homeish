@@ -3,19 +3,19 @@ import { notFound } from 'next/navigation';
 import { Card } from '@/components/ui/data-display';
 import {
   ExpenseAccountForm,
-  ExpenseCategoryDetailsForm,
   ExpenseCategoryForm,
-  ExpenseSettingsForm,
-} from '@/modules/expense/components/controls';
+  ExpenseCategoryDetailsForm,
+} from '@/modules/expense/components/account-setup-forms';
+import { ExpenseSettingsForm } from '@/modules/expense/components/period-forms';
 import { ExpenseAgmSettingsForm } from '@/modules/expense/components/agm';
 import { PettyCashAssignForm } from '@/modules/expense/components/reconciliation-controls';
 import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   getExpenseAgmDraft,
   getExpenseWorkspace,
-  getPettyCash,
-} from '@/modules/expense/server/operations';
-import { expenseFinancialYearStart } from '@/modules/expense/schemas/validation';
+} from '@/modules/expense/server/book-read-operations';
+import { getPettyCash } from '@/modules/expense/server/reconciliation-operations';
+import { expenseFinancialYearStart } from '@/modules/expense/schemas/book-read-validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

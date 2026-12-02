@@ -12,18 +12,20 @@ import { getModuleSettingAccess } from '../../../core/modules/setting-access';
 import {
   expenseBudgetApproveInputSchema,
   expenseBudgetChangeInputSchema,
-  expenseBudgetCopyPreviewInputSchema,
-  expenseBudgetCopyPreviewSchema,
   expenseBudgetDiscardInputSchema,
   expenseBudgetDraftInputSchema,
-  expenseBudgetFinancialYearSchema,
+  expenseBudgetSettingsInputSchema,
+  expenseBudgetVoidInputSchema,
+} from '../schemas/budget-input-validation';
+import { expenseBudgetFinancialYearSchema } from '../schemas/budget-common-validation';
+import {
+  expenseBudgetCopyPreviewInputSchema,
+  expenseBudgetCopyPreviewSchema,
   expenseBudgetReportInputSchema,
   expenseBudgetReportSchema,
   expenseBudgetResidentSummarySchema,
   expenseBudgetSchema,
-  expenseBudgetSettingsInputSchema,
-  expenseBudgetVoidInputSchema,
-} from '../schemas/budget-validation';
+} from '../schemas/budget-read-validation';
 
 type Access = 'read' | 'manage';
 const PERMISSIONS: Record<Access, string> = {

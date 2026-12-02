@@ -62,7 +62,7 @@ This is not a greenfield scaffold. Inspect the current implementation and [root 
 
 ### 03.3 Phase workflow
 
-Update the implementation plan before starting each phase or subphase and after each activity, recording actual progress and verification even when the status mark stays the same. Keep task rows, overview rows and status summaries consistent; beta is not owner acceptance.
+Update the implementation plan one subphase at a time, as work happens. Record planning and approval, set the active row to 🔵 **In progress** before editing implementation files, and record build, verification, local commit, push, beta checks, release and owner acceptance separately as they occur. Use the plan's legend and add short evidence when the mark stays the same (for example, the commit hash or the remote branch). A local commit or feature-branch push is not Beta/TestDB; beta is not release or owner acceptance. Keep the task row, overview and status summary consistent, without advancing other rows that have not reached the same milestone.
 
 1. In the planning slice, identify the phase scope and blocked tasks, gather foreseeable owner decisions with plain-language options, recommendations and examples, and prepare the implementation plan and affected contract changes. Do not reopen approved decisions; mark proposals and open questions as such.
 2. Present the completed plan and proposed contracts, then pause for the owner's explicit go-ahead before writing application code, migrations or tests. Allow the owner to change models before confirming. Record approved decisions in the governing documents; do not make intermediate commits while planning or building.
@@ -73,11 +73,11 @@ Update the implementation plan before starting each phase or subphase and after 
 
 ## 04 Project and Folder Structure
 
-ARCHITECTURE Section 9 describes the target structure. The current domain services live under `src/core/<domain>/`, domain UI under `src/components/<domain>/`, and the central registry and permission maps in `src/core/modules/index.ts`; there is no `src/modules/` tree today. Preserve the existing locations for focused changes. A move to the target structure needs a separately approved task, not a second implementation alongside existing code.
+ARCHITECTURE Section 9 describes the target structure. P63 moved product domains into `src/modules/<domain>/`; shared platform code and the central registry and permission maps remain in `src/core/`. Some domain UI still lives in `src/components/`. Preserve existing locations for focused changes; any further structural move needs separately approved scope, not a second implementation alongside existing code.
 
 Key boundaries still apply:
 
-- **Modular monolith.** One Next.js app. The target separates the always-on platform from toggleable modules; a domain's current location in `src/core/` does not exempt it from module-toggle checks. `src/components/ui/` holds shared controls; `src/app/` contains thin routing, layout and operation entry points.
+- **Modular monolith.** One Next.js app. The separation between the always-on platform and toggleable modules does not change module-toggle checks. `src/components/ui/` holds shared controls; `src/app/` contains thin routing, layout and operation entry points.
 - **Layers inside a module** (ARCHITECTURE 6.1): screens → server operations (thin) → service (business rules) → queries (database access). Each layer calls only the one below it. Screens never touch the database; queries contain no business rules.
 - **Modules never import other modules.** Cross-module needs go through `core` (units, notifications, memberships) or a route link. A module imports only from `core`, `components/ui` and `lib`.
 - **Adding a module** = one folder, one registry entry, its migrations, its navigation items, its permission map. Touch nothing else.

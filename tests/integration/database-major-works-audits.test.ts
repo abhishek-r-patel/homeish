@@ -6,7 +6,7 @@ import {
   hasDatabase,
   newAuthUser,
 } from './support/database';
-import { majorWorksAuditsSchema } from '../../src/modules/major-works/schemas/validation';
+import { majorWorksAuditsSchema } from '@/modules/major-works/schemas/audit-validation';
 
 describe.skipIf(!hasDatabase)('database major works audits', () => {
   it('keeps private audit history and sends each due reminder once', async () => {

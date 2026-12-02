@@ -7,7 +7,7 @@ import {
 } from '@/components/app-shells';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { createRequestId } from '@/core/errors';
-import { isPettyCashCustodian } from '@/modules/expense/server/operations';
+import { isPettyCashCustodian } from '@/modules/expense/server/reconciliation-operations';
 import {
   authorizeRequest,
   type AuthorizationRequirement,

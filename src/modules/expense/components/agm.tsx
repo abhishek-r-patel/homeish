@@ -1,10 +1,8 @@
 // Edit P41 AGM section switches and the admin-written draft sections.
 'use client';
 import { useId, useState } from 'react';
-import {
-  saveExpenseAgmDraftAction,
-  saveExpenseAgmSettingsAction,
-} from '@/app/(admin)/admin/expenses/actions';
+import { saveExpenseAgmSettingsAction } from '@/modules/expense/actions/account-actions';
+import { saveExpenseAgmDraftAction } from '@/modules/expense/actions/audit-actions';
 import { Button } from '@/components/ui/button';
 import { CheckboxInput } from '@/components/ui/choice-controls';
 import {
@@ -14,10 +12,8 @@ import {
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
-import {
-  EXPENSE_AGM_SECTION_KEYS,
-  type ExpenseAgmDraft,
-} from '@/modules/expense/schemas/validation';
+import { EXPENSE_AGM_SECTION_KEYS } from '@/modules/expense/schemas/audit-input-validation';
+import { ExpenseAgmDraft } from '@/modules/expense/schemas/report-validation';
 
 const SECTION_LABELS = {
   finances: "Year's finances",

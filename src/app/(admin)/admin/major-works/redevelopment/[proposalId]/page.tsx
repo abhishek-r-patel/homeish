@@ -9,11 +9,9 @@ import {
   MajorWorksConsentRecordForm,
   MajorWorksMilestoneForm,
 } from '@/modules/major-works/components/consent-forms';
-import {
-  getMajorWorksConsents,
-  listMajorWorksMilestones,
-  listMajorWorksProposals,
-} from '@/modules/major-works/server/operations';
+import { getMajorWorksConsents } from '@/modules/major-works/server/proposal-consent-operations';
+import { listMajorWorksProposals } from '@/modules/major-works/server/proposal-lifecycle-operations';
+import { listMajorWorksMilestones } from '@/modules/major-works/server/proposal-milestone-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { formatLocalizedDate } from '@/core/i18n/format';

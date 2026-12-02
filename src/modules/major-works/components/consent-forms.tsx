@@ -7,10 +7,10 @@ import {
   saveMajorWorksMilestoneAction,
   setMajorWorksConsentMethodAction,
 } from '@/app/(admin)/admin/major-works/actions';
-import type {
+import {
   MajorWorksConsentView,
   MajorWorksMilestones,
-} from '@/modules/major-works/schemas/validation';
+} from '@/modules/major-works/schemas/consent-validation';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { CheckboxInput } from '@/components/ui/choice-controls';

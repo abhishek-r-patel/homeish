@@ -6,7 +6,7 @@ import {
   hasDatabase,
   newAuthUser,
 } from './support/database';
-import { majorWorksProposalsSchema } from '../../src/modules/major-works/schemas/validation';
+import { majorWorksProposalsSchema } from '@/modules/major-works/schemas/proposal-validation';
 
 describe.skipIf(!hasDatabase)('database major works proposals', () => {
   it('keeps offer terms factual and enforces proposal stage transitions', async () => {

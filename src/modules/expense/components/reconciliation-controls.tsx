@@ -15,7 +15,7 @@ import {
   matchStatementItemAction,
   recordCashCountAction,
   recordStatementItemAction,
-} from '@/app/(admin)/admin/expenses/actions';
+} from '@/modules/expense/actions/period-actions';
 
 export function StatementItemForm({
   accountId,

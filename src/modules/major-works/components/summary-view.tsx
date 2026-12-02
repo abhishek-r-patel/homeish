@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import type { MajorWorksSummary } from '@/modules/major-works/schemas/validation';
+import { MajorWorksSummary } from '@/modules/major-works/schemas/summary-validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

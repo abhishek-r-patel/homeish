@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/data-display';
 import { formatLocalizedCurrency } from '@/core/i18n/format';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { getMajorWorksScoring } from '@/modules/major-works/server/operations';
+import { getMajorWorksScoring } from '@/modules/major-works/server/quote-scoring-operations';
 import {
   MajorWorksChosenQuoteForm,
   MajorWorksQuoteForm,

@@ -3,11 +3,11 @@
 import { useId } from 'react';
 import { saveMajorWorksProjectAction } from '@/app/(admin)/admin/major-works/actions';
 import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
+import { MAJOR_WORKS_PRIORITIES } from '@/modules/major-works/schemas/project-validation';
 import {
-  MAJOR_WORKS_PRIORITIES,
-  type MajorWorksAdminList,
-  type MajorWorksProject,
-} from '@/modules/major-works/schemas/validation';
+  MajorWorksAdminList,
+  MajorWorksProject,
+} from '@/modules/major-works/schemas/summary-validation';
 import { EXPENSE_REPAIR_FORECAST_CATEGORIES } from '@/modules/expense/schemas/repair-forecast-validation';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';

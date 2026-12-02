@@ -6,7 +6,7 @@ import {
   hasDatabase,
   newAuthUser,
 } from './support/database';
-import { majorWorksScoringSchema } from '../../src/modules/major-works/schemas/validation';
+import { majorWorksScoringSchema } from '@/modules/major-works/schemas/scoring-validation';
 
 describe.skipIf(!hasDatabase)('database major works scoring', () => {
   it('returns own scores while open and only aggregates after close', async () => {

@@ -6,7 +6,7 @@ import {
   chooseMajorWorksQuoteAction,
   removeMajorWorksQuoteAction,
 } from '@/app/(admin)/admin/major-works/actions';
-import type { MajorWorksScoring } from '@/modules/major-works/schemas/validation';
+import { MajorWorksScoring } from '@/modules/major-works/schemas/scoring-validation';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';

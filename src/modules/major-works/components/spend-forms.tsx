@@ -6,10 +6,10 @@ import {
   removeMajorWorksSpendTagAction,
 } from '@/app/(admin)/admin/major-works/actions';
 import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
-import type {
+import {
   MajorWorksAdminList,
   MajorWorksProject,
-} from '@/modules/major-works/schemas/validation';
+} from '@/modules/major-works/schemas/summary-validation';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';

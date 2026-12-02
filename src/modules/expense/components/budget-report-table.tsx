@@ -1,6 +1,6 @@
 // Show P41.3 budget comparisons with P42.2 warning and projection signals.
 import { StatusChip } from '@/components/ui/data-display';
-import type { ExpenseBudgetReport } from '@/modules/expense/schemas/budget-validation';
+import { ExpenseBudgetReport } from '@/modules/expense/schemas/budget-read-validation';
 import { formatLocalizedCurrency } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
 import { translateMessage } from '@/core/i18n/messages';

@@ -3,14 +3,14 @@ import { Card, StatTile } from '@/components/ui/data-display';
 import {
   ExpenseMonthCloseForm,
   ExpenseMonthReopenForm,
-} from '@/modules/expense/components/controls';
+} from '@/modules/expense/components/period-forms';
 import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   getExpenseReport,
   getExpenseWorkspace,
-} from '@/modules/expense/server/operations';
-import { expenseRangeOrDefault } from '@/modules/expense/schemas/validation';
-import { incomeSourceLabel } from '@/modules/expense/server/documents';
+} from '@/modules/expense/server/book-read-operations';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
+import { incomeSourceLabel } from '@/modules/expense/server/export-format';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

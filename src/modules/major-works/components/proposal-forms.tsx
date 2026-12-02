@@ -8,7 +8,7 @@ import {
   setMajorWorksProposalStageAction,
 } from '@/app/(admin)/admin/major-works/actions';
 import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
-import type { MajorWorksProposals } from '@/modules/major-works/schemas/validation';
+import { MajorWorksProposals } from '@/modules/major-works/schemas/proposal-validation';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';

@@ -6,11 +6,11 @@ import {
   hasDatabase,
   newAuthUser,
 } from './support/database';
+import { majorWorksSummarySchema } from '@/modules/major-works/schemas/consent-validation';
 import {
   majorWorksAdminListSchema,
   majorWorksResidentListSchema,
-  majorWorksSummarySchema,
-} from '../../src/modules/major-works/schemas/validation';
+} from '@/modules/major-works/schemas/summary-validation';
 
 describe.skipIf(!hasDatabase)('database major works projects', () => {
   it('keeps approval external and Accounts-linked spend authoritative', async () => {

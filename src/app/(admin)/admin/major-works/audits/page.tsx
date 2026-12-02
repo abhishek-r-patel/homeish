@@ -8,7 +8,7 @@ import {
   RATING_LABELS,
   REPAIR_LABELS,
 } from '@/modules/major-works/components/audit-forms';
-import { listMajorWorksAudits } from '@/modules/major-works/server/operations';
+import { listMajorWorksAudits } from '@/modules/major-works/server/audit-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { formatLocalizedDate } from '@/core/i18n/format';

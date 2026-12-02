@@ -5,7 +5,7 @@ import {
   archiveExpenseRepairForecastItemAction,
   saveExpenseRepairForecastItemAction,
   setExpenseRepairForecastFundAction,
-} from '@/app/(admin)/admin/expenses/actions';
+} from '@/modules/expense/actions/forecast-actions';
 import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import type {
   ExpenseRepairForecast,

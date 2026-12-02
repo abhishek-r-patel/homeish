@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Banner } from '@/components/ui/feedback';
 import { MajorWorksProjectList } from '@/modules/major-works/components/project-list';
-import { listMajorWorksProjects } from '@/modules/major-works/server/operations';
+import { listMajorWorksProjects } from '@/modules/major-works/server/project-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
