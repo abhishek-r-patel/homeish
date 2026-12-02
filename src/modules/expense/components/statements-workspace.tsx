@@ -1,24 +1,24 @@
 // Load the P41 statement data and compose module-owned report sections.
+import { Banner } from '@/components/ui/feedback';
+import { Card, StatTile } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ExpenseNav } from '@/modules/expense/components/nav';
+import { StatementHeadsSection } from '@/modules/expense/components/statement-heads-section';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
 import {
   getExpenseFinancialPosition,
   getExpenseMultiYear,
   getExpenseStatements,
   getExpenseWorkspace,
 } from '@/modules/expense/server/book-read-operations';
-import { Banner } from '@/components/ui/feedback';
-import { Card, StatTile } from '@/components/ui/data-display';
-import { ExpenseNav } from '@/modules/expense/components/nav';
-import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { incomeSourceLabel } from '@/modules/expense/server/export-format';
-import { StatementHeadsSection } from '@/modules/expense/components/statement-heads-section';
-import { translateMessage } from '@/core/i18n/messages';
 import { z } from 'zod';
-import type { Locale } from '@/core/i18n/locale';
 
 export async function ExpenseStatementsWorkspace({
   searchParams,

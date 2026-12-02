@@ -1,6 +1,11 @@
 // Record and review monthly vendor staff-day checks.
 'use client';
-import { useId, useState } from 'react';
+import { EmptyState } from '@/components/ui/feedback';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
+import { TextInput } from '@/components/ui/text-input';
 import { vendorStaffDayCheckInputSchema } from '@/modules/vendor/schemas/register-inputs';
 import type {
   VendorContract,
@@ -8,12 +13,8 @@ import type {
   VendorStaffDayChecks,
 } from '@/modules/vendor/schemas/register-read-models';
 import { paiseToRupeesInput } from '@/modules/vendor/server/presentation';
-import { Card } from '@/components/ui/data-display';
-import { EmptyState } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
-import { TextInput } from '@/components/ui/text-input';
+import { useId, useState } from 'react';
+import { useVendorPresentation } from './presentation';
 import {
   MoreForm,
   RegisterError,
@@ -28,7 +29,6 @@ import {
   type RegisterLoad,
 } from './register-shared';
 import type { VendorActions } from './shared';
-import { useVendorPresentation } from './presentation';
 
 function StaffCheckForm({
   check,

@@ -1,10 +1,10 @@
 // Compose and publish a new notice.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { NoticeForm } from '@/modules/notices/components/notice-form';
 import { getNoticeComposeOptions } from '@/modules/notices/server/reads';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
+import Link from 'next/link';
 import { getNoticeReachAction } from '../actions';
 
 export const metadata = {

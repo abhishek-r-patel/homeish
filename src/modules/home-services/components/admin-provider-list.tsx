@@ -1,11 +1,12 @@
 // Render Home Services provider forms, approval controls and provider lists.
 'use client';
-import { useId } from 'react';
+import { StatusChip } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
-import {
-  HOME_SERVICE_TYPE_LABELS,
-  homeServicesManagedState,
-} from '@/modules/home-services/server/presentation';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import { TextInput } from '@/components/ui/text-input';
 import {
   HOME_SERVICES_AREA_MAX,
   HOME_SERVICES_NAME_MAX,
@@ -17,11 +18,11 @@ import {
   homeServicesSuggestionInputSchema,
   type HomeServicesManagedProvider,
 } from '@/modules/home-services/schemas/validation';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
-import { TextInput } from '@/components/ui/text-input';
+import {
+  HOME_SERVICE_TYPE_LABELS,
+  homeServicesManagedState,
+} from '@/modules/home-services/server/presentation';
+import { useId } from 'react';
 import {
   HOME_SERVICES_LINK_CLASS,
   HomeServicesPhone,

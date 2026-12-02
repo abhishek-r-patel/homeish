@@ -1,8 +1,6 @@
 // Edit transfer case decisions, handovers, parties and certificate requests.
 'use client';
 
-import { useId, useState } from 'react';
-import { z } from 'zod';
 import {
   advanceTransferCaseAction,
   draftClearanceHandoverAction,
@@ -11,6 +9,15 @@ import {
   saveTransferCaseAction,
   supersedeTenancyCertificateAction,
 } from '@/app/(resident)/tenancy/actions';
+import { DatePicker } from '@/components/ui/date-time-inputs';
+import { Banner } from '@/components/ui/feedback';
+import {
+  ModuleActionForm,
+  type ModuleFormAction,
+} from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { TextInput } from '@/components/ui/text-input';
 import type { TenancyWorkspace } from '@/modules/tenancy/schemas/moves/validation';
 import {
   advanceTransferCaseInputSchema,
@@ -23,15 +30,8 @@ import {
   type TransferCaseDetail,
 } from '@/modules/tenancy/schemas/transfers/validation';
 import { TRANSFER_DECISION_LABELS } from '@/modules/tenancy/server/transfers/presentation';
-import { Banner } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
-import { SelectInput } from '@/components/ui/select-input';
-import { TextInput } from '@/components/ui/text-input';
-import {
-  ModuleActionForm,
-  type ModuleFormAction,
-} from '@/components/ui/module-action-form';
-import { DatePicker } from '@/components/ui/date-time-inputs';
+import { useId, useState } from 'react';
+import { z } from 'zod';
 import { useTenancyPresentation } from './presentation';
 
 export function DecisionForm({

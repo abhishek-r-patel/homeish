@@ -1,23 +1,8 @@
 // Collect one validated move request without changing household access.
 'use client';
 
-import { useId, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { z } from 'zod';
 import { createTenancyAction } from '@/app/(resident)/tenancy/actions';
-import { ValidationError } from '@/core/errors';
-import {
-  TENANCY_KIND_LABELS,
-  tenancyTenantChoices,
-} from '@/modules/tenancy/server/moves/presentation';
-import {
-  tenancyKindSchema,
-  tenancyMoveInputSchema,
-  type TenancyWorkspace,
-} from '@/modules/tenancy/schemas/moves/validation';
-import { localTimeToIso } from '@/lib/local-time';
 import { Combobox } from '@/components/ui/combobox';
-import { Card } from '@/components/ui/data-display';
 import {
   DatePicker,
   TimePicker,
@@ -27,7 +12,22 @@ import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
+import { ValidationError } from '@/core/errors';
+import { localTimeToIso } from '@/lib/local-time';
+import {
+  tenancyKindSchema,
+  tenancyMoveInputSchema,
+  type TenancyWorkspace,
+} from '@/modules/tenancy/schemas/moves/validation';
+import {
+  TENANCY_KIND_LABELS,
+  tenancyTenantChoices,
+} from '@/modules/tenancy/server/moves/presentation';
+import { useRouter } from 'next/navigation';
+import { useId, useState } from 'react';
+import { z } from 'zod';
 import { useTenancyPresentation } from './presentation';
 
 function localInstant(date: string, time: TimeParts, timezone: string) {

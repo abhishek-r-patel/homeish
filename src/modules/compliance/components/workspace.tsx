@@ -1,20 +1,20 @@
 // Show factual compliance records with an accepted-risk acknowledgement gate.
 'use client';
 
-import { useId } from 'react';
-import Link from 'next/link';
 import {
   acknowledgeComplianceAction,
   saveComplianceEntryAction,
   saveComplianceRemindersAction,
 } from '@/app/(admin)/admin/compliance/actions';
-import type { ComplianceWorkspace } from '@/modules/compliance/schemas/validation';
-import { Card } from '@/components/ui/data-display';
+import { documentDownloadAction } from '@/app/(resident)/documents/actions';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
-import { documentDownloadAction } from '@/app/(resident)/documents/actions';
+import type { ComplianceWorkspace } from '@/modules/compliance/schemas/validation';
 import { DocumentDownloadButton } from '@/modules/document/components/files';
+import Link from 'next/link';
+import { useId } from 'react';
 
 const control =
   'min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3';

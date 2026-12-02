@@ -1,13 +1,13 @@
 // Search and page the same-society resident choices used by directory forms.
 'use client';
 
-import type { DirectoryPage, DirectoryResident } from '../schemas/validation';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
-import { TextInput } from '@/components/ui/text-input';
-import { Pagination, type PageSize } from '@/components/ui/table-controls';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { Pagination, type PageSize } from '@/components/ui/table-controls';
+import { TextInput } from '@/components/ui/text-input';
+import type { DirectoryPage, DirectoryResident } from '../schemas/validation';
 
 export function ManagementResidentList({
   page,

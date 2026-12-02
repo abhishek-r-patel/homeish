@@ -1,13 +1,13 @@
 // Show local-date availability with anonymous occupied slots and private household bookings.
-import { Card } from '@/components/ui/data-display';
-import { RiTimeLine } from '@remixicon/react';
+import { Card } from '@/components/ui/record-display';
+import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 import {
-  AmenityForm,
-  AmenityBookingForm,
-  AmenityCancellationForm,
-} from './controls';
-import { AmenityCalendarView } from './calendar';
-import { AmenityFacilitiesView } from './facilities';
+  formatLocalizedCurrency,
+  formatLocalizedDateTime,
+  formatLocalizedNumber,
+} from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   getAmenityCalendarMonth,
   getAmenityFacilitiesReport,
@@ -17,15 +17,15 @@ import {
   formatBillingTimestamp,
   formatRupees,
 } from '@/modules/billing/server/format';
+import { RiTimeLine } from '@remixicon/react';
+import { AmenityCalendarView } from './calendar';
 import {
-  formatLocalizedCurrency,
-  formatLocalizedDateTime,
-  formatLocalizedNumber,
-} from '@/core/i18n/format';
-import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
+  AmenityBookingForm,
+  AmenityCancellationForm,
+  AmenityForm,
+} from './controls';
 import { AmenityDepositControls } from './deposit-controls';
+import { AmenityFacilitiesView } from './facilities';
 
 function amenityFee(paise: number, locale: 'en' | 'hi') {
   return locale === 'hi'

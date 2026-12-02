@@ -1,8 +1,8 @@
 // Render the resident-owned posts and marketplace listings.
 'use client';
-import { ListItem } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
+import { ListItem } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import { type CommunityMyItems } from '@/modules/community/schemas/read-validation';

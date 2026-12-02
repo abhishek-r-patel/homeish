@@ -1,12 +1,12 @@
 // Show move request facts and progress without mixing in access-changing controls.
 'use client';
 
+import { Card } from '@/components/ui/record-display';
 import type {
   TenancyMoveDetail,
   TenancyMoveProgress,
   TenancyWorkspace,
 } from '@/modules/tenancy/schemas/moves/validation';
-import { Card } from '@/components/ui/data-display';
 import { useTenancyPresentation } from './presentation';
 
 export function TenancyMoveOverview({

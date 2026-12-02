@@ -1,14 +1,14 @@
 // Let residents browse listed home-service providers by type or search, open one and rate it.
 'use client';
-import { useId, useState } from 'react';
+import { RadioGroup } from '@/components/ui/choice-controls';
+import { StatusChip } from '@/components/ui/data-display';
+import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { SearchInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { formatLocalizedNumber } from '@/core/i18n/format';
-import {
-  HOME_SERVICES_STAR_LABELS,
-  HOME_SERVICE_TYPE_LABELS,
-  filterHomeServicesProviders,
-  homeServicesStarLabel,
-} from '@/modules/home-services/server/presentation';
 import {
   HOME_SERVICES_COMMENT_MAX,
   HOME_SERVICE_TYPES,
@@ -18,17 +18,18 @@ import {
   type HomeServicesProvider,
   type HomeServicesProviderDetail,
 } from '@/modules/home-services/schemas/validation';
-import { RadioGroup } from '@/components/ui/choice-controls';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { Banner, EmptyState } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { SearchInput, TextAreaInput } from '@/components/ui/specialized-inputs';
+import {
+  HOME_SERVICES_STAR_LABELS,
+  HOME_SERVICE_TYPE_LABELS,
+  filterHomeServicesProviders,
+  homeServicesStarLabel,
+} from '@/modules/home-services/server/presentation';
+import { useId, useState } from 'react';
 import {
   HOME_SERVICES_ACTIONS,
   HOME_SERVICES_LINK_CLASS,
-  HomeServicesPhone,
   HomeServicesCommentText,
+  HomeServicesPhone,
   HomeServicesQuickAction,
   HomeServicesRating,
   HomeServicesTruncatedNote,

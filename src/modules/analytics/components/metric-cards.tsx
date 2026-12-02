@@ -1,7 +1,7 @@
 // Render the committee analytics dashboard: range links, admin actions and one accessible card per metric.
 'use client';
-import { StatTile } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
+import { StatTile } from '@/components/ui/record-display';
 import {
   type AnalyticsBreakdown,
   type AnalyticsMetric,

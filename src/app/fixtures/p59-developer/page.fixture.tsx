@@ -1,9 +1,9 @@
 // Exercise P59 developer-only controls without a hosted society or database.
 'use client';
 
-import { useState } from 'react';
-import { CommitteeHistoryControl } from '@/components/developer/console-controls';
 import { DeveloperAuditSocietyPrompt } from '@/components/developer/audit-society-prompt';
+import { CommitteeHistoryControl } from '@/components/developer/society-controls';
+import { useState } from 'react';
 
 export default function P59DeveloperFixture() {
   const [enabled, setEnabled] = useState(false);

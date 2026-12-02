@@ -1,17 +1,17 @@
 // Resident notice detail; opening it records a read receipt.
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedDateTime } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { NoticeStatusChips } from '@/modules/notices/components/notice-list-item';
 import {
   getNoticeDetail,
   markNoticeRead,
 } from '@/modules/notices/server/reads';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
-import { formatLocalizedDateTime } from '@/core/i18n/format';
-import type { Locale } from '@/core/i18n/locale';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { z } from 'zod';
 
 export const metadata = {
   title: 'Notice | Homeish',

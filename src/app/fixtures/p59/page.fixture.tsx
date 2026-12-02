@@ -1,12 +1,12 @@
 // Exercise P59 synthetic history, undo and role-preview states without hosted data.
 'use client';
 
-import { useState } from 'react';
 import { AuditHistoryList } from '@/components/audit/history-list';
-import { Card } from '@/components/ui/data-display';
-import { buildRolePreview } from '@/core/home/role-preview';
-import type { RolePreviewRole } from '@/core/home/role-preview';
+import { Card } from '@/components/ui/record-display';
 import type { AuditHistoryRow } from '@/core/audit/history';
+import type { RolePreviewRole } from '@/core/home/role-preview';
+import { buildRolePreview } from '@/core/home/role-preview';
+import { useState } from 'react';
 
 const rows: AuditHistoryRow[] = [
   {

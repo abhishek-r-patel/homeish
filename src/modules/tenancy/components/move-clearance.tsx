@@ -1,13 +1,20 @@
 // Extend P18 move detail with conditional handover and new numbered-certificate controls.
 'use client';
 
-import { useId, useState } from 'react';
 import {
   approveClearanceHandoverAction,
   consentClearanceHandoverAction,
   draftClearanceHandoverAction,
   issueTenancyCertificateAction,
 } from '@/app/(resident)/tenancy/actions';
+import { Banner } from '@/components/ui/feedback';
+import {
+  ModuleActionForm,
+  type ModuleFormAction,
+} from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { TextInput } from '@/components/ui/text-input';
 import type {
   TenancyMoveDetail,
   TenancyWorkspace,
@@ -20,14 +27,7 @@ import {
   type ClearanceHandover,
   type ClearanceHandoverDetail,
 } from '@/modules/tenancy/schemas/transfers/validation';
-import { Card } from '@/components/ui/data-display';
-import { SelectInput } from '@/components/ui/select-input';
-import { TextInput } from '@/components/ui/text-input';
-import {
-  ModuleActionForm,
-  type ModuleFormAction,
-} from '@/components/ui/module-action-form';
-import { Banner } from '@/components/ui/feedback';
+import { useId, useState } from 'react';
 import { useTenancyPresentation } from './presentation';
 import {
   ClearanceAgreementUpload,

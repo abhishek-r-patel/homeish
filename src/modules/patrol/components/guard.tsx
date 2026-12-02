@@ -1,8 +1,8 @@
 // Let guards follow patrol rounds, scan checkpoints, report incidents and hand over shifts on a phone.
 'use client';
-import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import {
   patrolHandoverInputSchema,

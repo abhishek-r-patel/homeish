@@ -1,26 +1,26 @@
 // Render Billing collection reports and controlled CSV exports.
 
-import Link from 'next/link';
-import { ReportExportButtons } from './payment-recording';
-import { MonthlyCollectionPanel } from './collection-reports';
-import { Card, StatTile } from '@/components/ui/data-display';
-import { textLinkClass } from './styles';
-import {
-  REPORT_PERIODS,
-  type ReportPeriod,
-} from '@/modules/analytics/server/report-period';
+import { Card, StatTile } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
   formatLocalizedNumber,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import {
+  REPORT_PERIODS,
+  type ReportPeriod,
+} from '@/modules/analytics/server/report-period';
 import { getBillingMonthlyCollection } from '@/modules/billing/server/collection-operations';
 import {
   getBillingDashboard,
   getBillingReportSummary,
 } from '@/modules/billing/server/operations';
+import Link from 'next/link';
+import { MonthlyCollectionPanel } from './collection-reports';
+import { ReportExportButtons } from './payment-recording';
+import { textLinkClass } from './styles';
 
 const dateInputClass =
   'min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body font-normal';

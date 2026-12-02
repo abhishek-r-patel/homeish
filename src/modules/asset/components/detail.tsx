@@ -1,22 +1,22 @@
 // Show one asset with its details, AMC link and combined maintenance history.
 'use client';
-import { useId, useState } from 'react';
+import { DatePicker } from '@/components/ui/date-time-inputs';
+import { Banner, EmptyState } from '@/components/ui/feedback';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
+import { TextInput } from '@/components/ui/text-input';
 import { ValidationError } from '@/core/errors';
+import {
+  assetMaintenanceInputSchema,
+  type AssetDetail,
+} from '@/modules/asset/schemas/validation';
 import {
   ASSET_STATUS_LABELS,
   assetHistory,
   rupeesToPaise,
 } from '@/modules/asset/server/presentation';
-import {
-  assetMaintenanceInputSchema,
-  type AssetDetail,
-} from '@/modules/asset/schemas/validation';
-import { Card } from '@/components/ui/data-display';
-import { DatePicker } from '@/components/ui/date-time-inputs';
-import { Banner, EmptyState } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
-import { TextInput } from '@/components/ui/text-input';
+import { useId, useState } from 'react';
 import {
   ASSET_ACTIONS,
   ASSET_BASE_HREF,

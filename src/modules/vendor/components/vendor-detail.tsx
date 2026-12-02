@@ -1,30 +1,30 @@
 // Show one vendor with its private documents, ratings and quotes to the admin and committee.
 'use client';
-import { useId, useState } from 'react';
-import { VENDOR_REQUEST_STATUS_LABELS } from '@/modules/vendor/server/presentation';
+import { Banner } from '@/components/ui/feedback';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import { TextInput } from '@/components/ui/text-input';
 import {
   vendorBlacklistInputSchema,
   vendorDocumentInputSchema,
   vendorRatingInputSchema,
 } from '@/modules/vendor/schemas/vendor-inputs';
 import type { VendorDetail } from '@/modules/vendor/schemas/vendor-read-models';
-import { Card } from '@/components/ui/data-display';
-import { Banner } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
-import { TextInput } from '@/components/ui/text-input';
+import { VENDOR_REQUEST_STATUS_LABELS } from '@/modules/vendor/server/presentation';
+import { useId, useState } from 'react';
+import { VendorFileLink, VendorFilePicker } from './file-controls';
+import { useVendorPresentation } from './presentation';
+import { VENDOR_REGISTER_ANCHORS, VendorSummaryStrip } from './register-shared';
+import { VendorRegisters, type VendorRegisterLoads } from './registers';
 import {
   VENDOR_ACTIONS,
   VENDOR_BASE_HREF,
   VendorQuickAction,
   type VendorActions,
 } from './shared';
-import { VendorFileLink, VendorFilePicker } from './file-controls';
 import { VendorForm } from './workspace-forms';
-import { useVendorPresentation } from './presentation';
-import { VendorRegisters, type VendorRegisterLoads } from './registers';
-import { VENDOR_REGISTER_ANCHORS, VendorSummaryStrip } from './register-shared';
 
 function DocumentForm({
   vendorId,

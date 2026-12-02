@@ -1,13 +1,15 @@
 // Show vendor contracts and their renewal and termination controls.
 'use client';
+import { StatusChip } from '@/components/ui/data-display';
+import { EmptyState } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import type {
   VendorContract,
   VendorContracts,
 } from '@/modules/vendor/schemas/register-read-models';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { EmptyState } from '@/components/ui/feedback';
-import { VendorFileLink } from './file-controls';
 import { ContractForm, TerminateForm, contractChip } from './contract-forms';
+import { VendorFileLink } from './file-controls';
+import { useVendorPresentation } from './presentation';
 import {
   FREQUENCY_LABELS,
   MoreForm,
@@ -19,7 +21,6 @@ import {
   type VendorOption,
 } from './register-shared';
 import { VENDOR_BASE_HREF, type VendorActions } from './shared';
-import { useVendorPresentation } from './presentation';
 
 function ContractItem({
   contract,

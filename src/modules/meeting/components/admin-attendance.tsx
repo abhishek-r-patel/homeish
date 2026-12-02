@@ -1,28 +1,28 @@
 // Render meeting quorum and administrator attendance controls.
 'use client';
-import { useId, useState } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card } from '@/components/ui/data-display';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
+import { formatLocalizedNumber } from '@/core/i18n/format';
+import {
+  meetingAttendanceRemoveInputSchema,
+  meetingAttendanceSetInputSchema,
+} from '@/modules/meeting/schemas/input-validation';
 import {
   MEETING_ADMIN_MODES,
   MEETING_PROXY_NAME_MAX,
   isUnitMeeting,
   type MeetingAdminDetail,
 } from '@/modules/meeting/schemas/validation';
-import {
-  meetingAttendanceRemoveInputSchema,
-  meetingAttendanceSetInputSchema,
-} from '@/modules/meeting/schemas/input-validation';
+import { useId, useState } from 'react';
+import type { MeetingAdminActions, MeetingAdminDetailModel } from './admin';
 import {
   MEETING_MODE_LABELS,
   QuorumIndicator,
   formatMeetingDateTime,
 } from './shared';
-import type { MeetingAdminActions, MeetingAdminDetailModel } from './admin';
 
 const ATTENDANCE_PAGE_SIZE = 100;
 

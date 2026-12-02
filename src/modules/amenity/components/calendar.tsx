@@ -1,11 +1,11 @@
 // Show a privacy-filtered month calendar of confirmed society amenity bookings.
 'use client';
-import { Card } from '@/components/ui/data-display';
-import { formatBillingTimestamp } from '@/modules/billing/server/format';
-import type { AmenityCalendar } from '@/modules/amenity/schemas/validation';
-import { formatLocalizedDateTime } from '@/core/i18n/format';
-import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
+import { formatLocalizedDateTime } from '@/core/i18n/format';
+import type { AmenityCalendar } from '@/modules/amenity/schemas/validation';
+import { formatBillingTimestamp } from '@/modules/billing/server/format';
 
 function moveMonth(month: string, amount: number) {
   const [year, monthNumber] = month.split('-').map(Number);

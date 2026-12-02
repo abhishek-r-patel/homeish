@@ -1,6 +1,12 @@
 // Issue and manage work orders created from approved purchase requests.
 'use client';
-import { useId } from 'react';
+import { StatusChip } from '@/components/ui/data-display';
+import { EmptyState } from '@/components/ui/feedback';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
+import { TextInput } from '@/components/ui/text-input';
 import {
   vendorWorkOrderCreateInputSchema,
   vendorWorkOrderStatusInputSchema,
@@ -10,12 +16,8 @@ import type {
   VendorWorkOrder,
   VendorWorkOrders,
 } from '@/modules/vendor/schemas/register-read-models';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { EmptyState } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
-import { TextInput } from '@/components/ui/text-input';
+import { useId } from 'react';
+import { useVendorPresentation } from './presentation';
 import {
   MoreForm,
   RegisterError,
@@ -31,7 +33,6 @@ import {
   VendorQuickAction,
   type VendorActions,
 } from './shared';
-import { useVendorPresentation } from './presentation';
 
 function WorkOrderCreateForm({
   data,

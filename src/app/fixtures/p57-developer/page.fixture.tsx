@@ -1,13 +1,13 @@
 // Exercise P57 developer website settings and private enquiry controls with synthetic data.
 'use client';
 
-import { useState } from 'react';
 import {
   DeveloperWebsiteEnquiries,
   DeveloperWebsiteSettings,
-} from '@/components/developer/console-controls';
-import { DeveloperShell } from '@/components/app-shells';
-import { Card } from '@/components/ui/data-display';
+} from '@/components/developer/website-controls';
+import { DeveloperShell } from '@/components/shell-views';
+import { Card } from '@/components/ui/record-display';
+import { useState } from 'react';
 
 export default function P57DeveloperFixture() {
   const [handled, setHandled] = useState(false);

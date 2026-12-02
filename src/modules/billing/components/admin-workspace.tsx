@@ -1,6 +1,12 @@
 // Admin billing workspace: bills, payment review, fines, reports and setup.
-import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { BulkImportControl } from '@/components/home/bulk-import';
+import { FeatureTabs } from '@/components/home/feature-tabs';
+import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { getFeatureTabs } from '@/core/home/feature-tabs';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { readReportPeriod } from '@/modules/analytics/server/report-period';
 import {
   BillsSection,
   FinesSection,
@@ -8,31 +14,25 @@ import {
 } from '@/modules/billing/components/admin-list-sections';
 import { ReportsSection } from '@/modules/billing/components/admin-report-section';
 import { CollectionEfficiencyPanel } from '@/modules/billing/components/collection-efficiency';
+import { DuesFollowUpPanel } from '@/modules/billing/components/collection-reports';
+import { BillingEstimatePanel } from '@/modules/billing/components/estimate';
 import { PaymentPlansPanel } from '@/modules/billing/components/payment-plans';
 import { RecoveryActionsPanel } from '@/modules/billing/components/recovery-actions';
 import { BillingSetup } from '@/modules/billing/components/setup';
-import { DuesFollowUpPanel } from '@/modules/billing/components/collection-reports';
-import { BillingEstimatePanel } from '@/modules/billing/components/estimate';
-import { Card } from '@/components/ui/data-display';
-import { Banner } from '@/components/ui/feedback';
-import { readReportPeriod } from '@/modules/analytics/server/report-period';
-import { todayInTimeZone } from '@/modules/billing/server/format';
 import { getBillingDuesFollowUp } from '@/modules/billing/server/collection-operations';
+import { todayInTimeZone } from '@/modules/billing/server/format';
 import {
   getBillingAdminContext,
   getBillingCollectionEfficiency,
-  listBillingEstimateCharges,
   getBillingSetup,
+  listBillingEstimateCharges,
   listBillingPaymentPlanBills,
   listBillingPaymentPlans,
   listBillingRecoveryActions,
   listBillingUnits,
 } from '@/modules/billing/server/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { FeatureTabs } from '@/components/home/feature-tabs';
-import { getFeatureTabs } from '@/core/home/feature-tabs';
-import { translateMessage } from '@/core/i18n/messages';
-import { BulkImportControl } from '@/components/home/bulk-import';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 const TABS = [
   { id: 'bills', label: 'Bills' },

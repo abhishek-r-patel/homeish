@@ -1,16 +1,16 @@
 // Render resident pending and pre-approved visitor controls.
 'use client';
 
-import { Card } from '@/components/ui/data-display';
-import { VisitorActionForm } from './action-form';
-import type { VisitorEntry, VisitorUnitOption } from '../schemas/visitor';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
   createVisitorPreApprovalAction,
   decideVisitorAction,
   recordVisitorPreApprovalShareAction,
 } from '@/app/(resident)/visitors/actions';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedNumber } from '@/core/i18n/format';
+import type { VisitorEntry, VisitorUnitOption } from '../schemas/visitor';
+import { VisitorActionForm } from './action-form';
 
 function unitLabel(unit: VisitorUnitOption) {
   return unit.block ? `${unit.block} · ${unit.number}` : unit.number;

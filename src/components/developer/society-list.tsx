@@ -2,10 +2,11 @@
 'use client';
 
 import type { ProductStatus } from '@/components/ui/data-display';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
+import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
 import { EmptyState } from '@/components/ui/feedback';
-import type { DataTableColumn, PageSize } from '@/components/ui/table-controls';
-import { DataTable, Pagination } from '@/components/ui/table-controls';
+import { Card } from '@/components/ui/record-display';
+import { Pagination, type PageSize } from '@/components/ui/table-controls';
 import { societyStatusSchema } from '@/core/developer/status';
 import { type getDeveloperSocieties } from '@/core/developer/workspace-operations';
 import { INDIA_TIME_ZONE } from '@/lib/india-time';

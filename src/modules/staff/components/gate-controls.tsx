@@ -1,15 +1,16 @@
 // Provide touch-friendly, privacy-limited staff entry and exit controls.
 'use client';
 
-import { useUiTranslator } from '@/components/ui/language';
-import { Avatar, Card } from '@/components/ui/data-display';
-import { StaffActionForm, type StaffFormAction } from './action-form';
 import {
   checkInDomesticStaffAction,
   checkOutDomesticStaffAction,
 } from '@/app/(guard)/guard/staff/actions';
-import type { GateStaffWorkspaceMember } from '@/modules/staff/server/operation-context';
+import { Avatar } from '@/components/ui/identity-display';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import type { StaffUnit } from '@/modules/staff/schemas/validation';
+import type { GateStaffWorkspaceMember } from '@/modules/staff/server/operation-context';
+import { StaffActionForm, type StaffFormAction } from './action-form';
 
 export function GateUnitSelector({
   units,

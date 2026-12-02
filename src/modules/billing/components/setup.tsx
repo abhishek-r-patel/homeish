@@ -1,26 +1,26 @@
 // Provide charge configuration and confirmed, audited payment-detail changes.
 'use client';
 
-import Image from 'next/image';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState, useTransition } from 'react';
 import {
   saveBillingChargeAction,
-  updateBillingSettingsAction,
   updateBillingPaymentDetailsAction,
+  updateBillingSettingsAction,
 } from '@/app/(admin)/admin/billing/actions';
+import { Button } from '@/components/ui/button';
+import { Banner } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import {
   rupeesFromPaise,
-  type BillingSettings,
   type BillingInterestSettings,
+  type BillingSettings,
   type ChargeType,
   type PaymentDetails,
 } from '@/modules/billing/schemas/validation';
+import Image from 'next/image';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState, useTransition } from 'react';
 import { BillingInterestSettings as InterestSettings } from './interest-settings';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
-import { Banner } from '@/components/ui/feedback';
-import { useUiTranslator } from '@/components/ui/language';
 import { billingMoney, billingTimestamp } from './presentation';
 import { PaymentSettingsForm } from './setup-payment-form';
 import { BillingSetupRules } from './setup-rules';

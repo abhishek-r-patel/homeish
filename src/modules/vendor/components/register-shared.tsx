@@ -1,13 +1,13 @@
 // Share vendor register layout, errors, helpers and summary values.
 'use client';
-import type { ReactNode } from 'react';
+import { ErrorPanel } from '@/components/ui/feedback';
+import { StatTile } from '@/components/ui/record-display';
 import { ValidationError } from '@/core/errors';
 import { formatLocalizedDate } from '@/core/i18n/format';
 import { VENDOR_PAYMENT_FREQUENCIES } from '@/modules/vendor/schemas/register-common';
 import type { VendorSummary } from '@/modules/vendor/schemas/register-read-models';
 import { rupeesToPaise } from '@/modules/vendor/server/presentation';
-import { StatTile } from '@/components/ui/data-display';
-import { ErrorPanel } from '@/components/ui/feedback';
+import type { ReactNode } from 'react';
 import { useVendorPresentation } from './presentation';
 import { readRupees } from './workspace-forms';
 

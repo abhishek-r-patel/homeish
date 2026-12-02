@@ -1,30 +1,31 @@
 // Load and render the Society budget workspace from module-owned controls and data.
+import { StatusChip } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import {
+  formatLocalizedCurrency,
+  formatLocalizedDate,
+} from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ExpenseBudgetChangeForm } from '@/modules/expense/components/budget-approval-forms';
+import { BudgetDraftSection } from '@/modules/expense/components/budget-draft-section';
+import {
+  ExpenseBudgetChangeVoidForm,
+  ExpenseBudgetSettingsForm,
+} from '@/modules/expense/components/budget-governance-forms';
+import { BudgetPlan } from '@/modules/expense/components/budget-plan';
+import { BudgetReportCards } from '@/modules/expense/components/budget-report-cards';
+import { ExpenseNav } from '@/modules/expense/components/nav';
+import { EXPENSE_BUDGET_MONTHS } from '@/modules/expense/schemas/budget-common-validation';
+import { ExpenseBudget } from '@/modules/expense/schemas/budget-read-validation';
+import { getExpenseWorkspace } from '@/modules/expense/server/book-read-operations';
 import {
   getExpenseBudget,
   getExpenseBudgetCopyPreview,
   getExpenseBudgetReport,
 } from '@/modules/expense/server/budget-operations';
-import { BudgetDraftSection } from '@/modules/expense/components/budget-draft-section';
-import { BudgetPlan } from '@/modules/expense/components/budget-plan';
-import { BudgetReportCards } from '@/modules/expense/components/budget-report-cards';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { EXPENSE_BUDGET_MONTHS } from '@/modules/expense/schemas/budget-common-validation';
-import { ExpenseBudget } from '@/modules/expense/schemas/budget-read-validation';
-import { ExpenseBudgetChangeForm } from '@/modules/expense/components/budget-approval-forms';
-import {
-  ExpenseBudgetChangeVoidForm,
-  ExpenseBudgetSettingsForm,
-} from '@/modules/expense/components/budget-governance-forms';
-import { ExpenseNav } from '@/modules/expense/components/nav';
-import {
-  formatLocalizedCurrency,
-  formatLocalizedDate,
-} from '@/core/i18n/format';
-import { getExpenseWorkspace } from '@/modules/expense/server/book-read-operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
 import { z } from 'zod';
-import type { Locale } from '@/core/i18n/locale';
 
 function financialYearFrom(today: string) {
   const year = Number(today.slice(0, 4));

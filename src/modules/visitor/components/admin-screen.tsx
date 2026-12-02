@@ -1,28 +1,28 @@
 // Show the society visitor log, blacklist and module settings.
-import { Card } from '@/components/ui/data-display';
-import { VisitorActionForm } from '@/modules/visitor/components/action-form';
-import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
-import {
-  getVisitorAdminAccess,
-  getVisitorRealtimeSocietyId,
-  getVisitorSocietyTimezone,
-  getVisitorSettings,
-  listVisitorBlacklist,
-  listVisitorEntries,
-} from '@/modules/visitor/server/operations';
-import {
-  formatLocalizedDateTime,
-  formatLocalizedNumber,
-} from '@/core/i18n/format';
 import {
   addVisitorBlacklistAction,
   removeVisitorBlacklistAction,
   updateVisitorSettingsAction,
 } from '@/app/(admin)/admin/visitors/actions';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
 import { FeatureTabs } from '@/components/home/feature-tabs';
+import { Card } from '@/components/ui/record-display';
 import { getFeatureTabs } from '@/core/home/feature-tabs';
+import {
+  formatLocalizedDateTime,
+  formatLocalizedNumber,
+} from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { VisitorActionForm } from '@/modules/visitor/components/action-form';
+import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
+import {
+  getVisitorAdminAccess,
+  getVisitorRealtimeSocietyId,
+  getVisitorSettings,
+  getVisitorSocietyTimezone,
+  listVisitorBlacklist,
+  listVisitorEntries,
+} from '@/modules/visitor/server/operations';
 
 function dateTime(value: string, locale: 'en' | 'hi', timeZone: string) {
   return formatLocalizedDateTime(new Date(value), locale, {

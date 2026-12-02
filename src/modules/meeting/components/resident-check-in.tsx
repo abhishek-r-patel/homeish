@@ -1,13 +1,13 @@
 // Render unit-level resident self check-in state and its form action.
 'use client';
 import { useUiTranslator } from '@/components/ui/language';
-import { Card } from '@/components/ui/data-display';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
-import type { MeetingMemberDetail } from '@/modules/meeting/schemas/validation';
+import { Card } from '@/components/ui/record-display';
 import { meetingSelfCheckinInputSchema } from '@/modules/meeting/schemas/input-validation';
+import type { MeetingMemberDetail } from '@/modules/meeting/schemas/validation';
 import { MEETING_MODE_LABELS } from './shared';
 export function SelfCheckIn({
   detail,

@@ -1,13 +1,13 @@
 // Render P41 receipts, payments, monthly heads and category shares.
-import { Card } from '@/components/ui/data-display';
-import { getExpenseStatements } from '@/modules/expense/server/book-read-operations';
-import { incomeSourceLabel } from '@/modules/expense/server/export-format';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getExpenseStatements } from '@/modules/expense/server/book-read-operations';
+import { incomeSourceLabel } from '@/modules/expense/server/export-format';
 
 export function StatementHeadsSection({
   locale,

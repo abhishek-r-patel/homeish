@@ -1,13 +1,13 @@
 // Render the resident Community home and membership controls.
 'use client';
 import { CheckboxInput } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import { communityPreferencesInputSchema } from '@/modules/community/schemas/input-validation';
 import { type CommunityHome } from '@/modules/community/schemas/read-validation';

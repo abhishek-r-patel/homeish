@@ -1,23 +1,23 @@
 // Render P40 fund transfers and manual corpus records.
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedCurrency } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
 import {
   ExpenseFundCorpusForm,
   ExpenseFundReceiptLinkForm,
 } from '@/modules/expense/components/fund-corpus-forms';
-import {
-  ExpenseFundTransferForm,
-  ExpenseFundTransferReverseForm,
-  ExpenseFundTransferRuleForm,
-} from '@/modules/expense/components/fund-transfer-forms';
+import { localizedFundDate } from '@/modules/expense/components/fund-display';
 import type {
   ExpenseFundCorpus,
   ExpenseFundTransfers,
   ExpenseFunds,
 } from '@/modules/expense/components/fund-section-types';
-import { localizedFundDate } from '@/modules/expense/components/fund-display';
-import { formatLocalizedCurrency } from '@/core/i18n/format';
-import type { Locale } from '@/core/i18n/locale';
-import { translateMessage } from '@/core/i18n/messages';
+import {
+  ExpenseFundTransferForm,
+  ExpenseFundTransferReverseForm,
+  ExpenseFundTransferRuleForm,
+} from '@/modules/expense/components/fund-transfer-forms';
 
 export function FundAllocationRecordsSection({
   corpus,

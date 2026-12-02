@@ -1,16 +1,16 @@
 // Render staff approvals, registration settings and society shift controls.
 'use client';
 
-import { useId } from 'react';
-import { Card } from '@/components/ui/data-display';
-import { useUiTranslator } from '@/components/ui/language';
 import {
   markSocietyStaffShiftAction,
   reviewStaffRegistrationAction,
   updateStaffSettingsAction,
 } from '@/app/(admin)/admin/staff/actions';
-import type { StaffWorkspaceMember } from '@/modules/staff/server/operation-context';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import type { StaffShiftAttendance } from '@/modules/staff/schemas/validation';
+import type { StaffWorkspaceMember } from '@/modules/staff/server/operation-context';
+import { useId } from 'react';
 import { StaffActionForm, type StaffFormAction } from './action-form';
 
 export function StaffApprovalForm({

@@ -1,21 +1,15 @@
 // Capture a confirmed resident or guard SOS raise request.
 'use client';
 
-import { useId, useRef, useState } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
 import { Button } from '@/components/ui/button';
 import { RadioGroup } from '@/components/ui/choice-controls';
 import { Combobox } from '@/components/ui/combobox';
-import { Card } from '@/components/ui/data-display';
 import { ConfirmDialog } from '@/components/ui/dialog';
+import { useUiTranslator } from '@/components/ui/language';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
-import {
-  SOS_CATEGORY_LABELS,
-  SOS_EMERGENCY_NOTICE,
-  sosRecipientSummary,
-} from '@/modules/sos/server/presentation';
 import {
   SOS_CATEGORIES,
   SOS_NOTE_MAX,
@@ -24,8 +18,14 @@ import {
   type SosCategory,
   type SosWorkspace,
 } from '@/modules/sos/schemas/validation';
-import type { SosAudience } from './workspace';
+import {
+  SOS_CATEGORY_LABELS,
+  SOS_EMERGENCY_NOTICE,
+  sosRecipientSummary,
+} from '@/modules/sos/server/presentation';
+import { useId, useRef, useState } from 'react';
 import { ActionMessage, useSosAction } from './action-state';
+import type { SosAudience } from './workspace';
 
 export function SosRaiseForm({
   workspace,

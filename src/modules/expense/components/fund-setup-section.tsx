@@ -1,23 +1,23 @@
 // Render P40 fund names, opening review and tracking activation.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import {
-  ExpenseFundActivationForm,
-  ExpenseFundForm,
-} from '@/modules/expense/components/fund-setup-forms';
-import { ExpenseFundOpeningCorrectionForm } from '@/modules/expense/components/fund-correction-forms';
-import type { ExpenseFunds } from '@/modules/expense/components/fund-section-types';
-import {
-  fundFieldClass,
-  localizedFundDate,
-} from '@/modules/expense/components/fund-display';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDateTime,
 } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { ExpenseFundOpeningCorrectionForm } from '@/modules/expense/components/fund-correction-forms';
+import {
+  fundFieldClass,
+  localizedFundDate,
+} from '@/modules/expense/components/fund-display';
+import type { ExpenseFunds } from '@/modules/expense/components/fund-section-types';
+import {
+  ExpenseFundActivationForm,
+  ExpenseFundForm,
+} from '@/modules/expense/components/fund-setup-forms';
+import Link from 'next/link';
 
 export function FundSetupSection({
   locale,

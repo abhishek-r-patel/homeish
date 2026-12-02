@@ -1,25 +1,25 @@
 // Render draft, publish and Documents-copy controls for meeting minutes.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
-import { MEETING_MINUTES_MAX } from '@/modules/meeting/schemas/validation';
 import {
   meetingDocumentCopyInputSchema,
   meetingMinutesPublishInputSchema,
   meetingMinutesSaveInputSchema,
 } from '@/modules/meeting/schemas/input-validation';
-import { MEETING_LINK_CLASS, formatMeetingDateTime } from './shared';
+import { MEETING_MINUTES_MAX } from '@/modules/meeting/schemas/validation';
+import Link from 'next/link';
+import { useId } from 'react';
 import type {
   MeetingAdminActions,
   MeetingAdminDetailModel,
   MeetingDocumentFolders,
 } from './admin';
+import { MEETING_LINK_CLASS, formatMeetingDateTime } from './shared';
 
 function formText(form: FormData, key: string) {
   return String(form.get(key) ?? '');

@@ -1,20 +1,20 @@
 // Render P40 fixed-deposit, interest and TDS registers.
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedCurrency } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
 import {
   ExpenseFixedDepositForm,
   ExpenseFundInterestForm,
 } from '@/modules/expense/components/fund-deposit-forms';
+import { localizedFundDate } from '@/modules/expense/components/fund-display';
 import type {
   ExpenseAccountsWorkspace,
   ExpenseFixedDeposits,
   ExpenseFundInterest,
   ExpenseFunds,
 } from '@/modules/expense/components/fund-section-types';
-import { localizedFundDate } from '@/modules/expense/components/fund-display';
-import { formatLocalizedCurrency } from '@/core/i18n/format';
-import type { Locale } from '@/core/i18n/locale';
-import { translateMessage } from '@/core/i18n/messages';
 
 export function FundInvestmentSection({
   accountsWorkspace,

@@ -1,24 +1,24 @@
 // Let admins put a unit on a free spot in a building layout, or take it off its spot.
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useRef, useState, useTransition } from 'react';
 import { placeBuildingUnitAction } from '@/app/(admin)/admin/structure/actions';
+import { Button } from '@/components/ui/button';
+import { Dialog } from '@/components/ui/dialog';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
 import {
   BuildingDrawing,
   LayoutLegend,
   useLayoutNames,
 } from '@/modules/structure/components/building-drawing';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
-import { Dialog } from '@/components/ui/dialog';
-import { useUiTranslator } from '@/components/ui/language';
-import { SelectInput } from '@/components/ui/select-input';
 import {
   draftFromLayout,
   type BuildingLayout,
 } from '@/modules/structure/server/building-layout-model';
 import type { UnitRecords } from '@/modules/structure/server/unit-records';
+import { useRouter } from 'next/navigation';
+import { useRef, useState, useTransition } from 'react';
 
 export function UnitPlacement({
   unitId,

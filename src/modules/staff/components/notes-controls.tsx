@@ -1,15 +1,15 @@
 // Render and edit society-staff performance notes.
 'use client';
 
-import { useId } from 'react';
-import { Card } from '@/components/ui/data-display';
-import { useUiTranslator } from '@/components/ui/language';
-import { TextInput } from '@/components/ui/text-input';
 import {
   deleteStaffNoteAction,
   saveStaffNoteAction,
 } from '@/app/(admin)/admin/staff/actions';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { TextInput } from '@/components/ui/text-input';
 import type { StaffNote } from '@/modules/staff/schemas/validation';
+import { useId } from 'react';
 import { StaffActionForm, type StaffFormAction } from './action-form';
 
 const selectClass =

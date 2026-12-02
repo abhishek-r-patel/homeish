@@ -1,14 +1,16 @@
 // Compose the Home Services administration workspace and moderation panel.
 'use client';
 
-import { useUiTranslator } from '@/components/ui/language';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import type { HomeServicesAdminWorkspace } from '@/modules/home-services/schemas/validation';
 import {
   homeServicesManagedState,
   homeServicesStarLabel,
 } from '@/modules/home-services/server/presentation';
-import type { HomeServicesAdminWorkspace } from '@/modules/home-services/schemas/validation';
+import { ProviderForm, ProviderList, SuggestForm } from './admin-provider-list';
 import {
   HOME_SERVICES_ACTIONS,
   HomeServicesCommentText,
@@ -17,7 +19,6 @@ import {
   formatHomeServicesUiDate,
   type HomeServicesActions,
 } from './shared';
-import { ProviderForm, ProviderList, SuggestForm } from './admin-provider-list';
 
 const SUMMARY_CLASS =
   'min-h-12 cursor-pointer content-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus';

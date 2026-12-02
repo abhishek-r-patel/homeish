@@ -1,20 +1,20 @@
 // Manage the society directory as an administrator or review it as committee.
-import { DirectoryManagementWorkspace } from '@/modules/directory/components/management-workspace';
+import { BulkImportControl } from '@/components/home/bulk-import';
+import { FeatureTabs } from '@/components/home/feature-tabs';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { AppError } from '@/core/errors';
+import { getFeatureTabs } from '@/core/home/feature-tabs';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
+import { DirectoryManagementWorkspace } from '@/modules/directory/components/management-workspace';
 import {
   getDirectoryEmergencyContacts,
   getDirectoryManagementAccess,
   getDirectoryResidents,
   getDirectoryVehicles,
 } from '@/modules/directory/server/read-operations';
-import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { FeatureTabs } from '@/components/home/feature-tabs';
-import { getFeatureTabs } from '@/core/home/feature-tabs';
-import { BulkImportControl } from '@/components/home/bulk-import';
-import { Card } from '@/components/ui/data-display';
 
 export const metadata = {
   title: 'Resident & vehicle directory | Homeish',

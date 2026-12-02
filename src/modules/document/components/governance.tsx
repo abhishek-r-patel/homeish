@@ -1,6 +1,17 @@
 // Manage factual document-governance records inside the existing Documents workspace.
 'use client';
-import { useId } from 'react';
+import {
+  saveGovernanceRecordAction,
+  setGovernanceRecordArchivedAction,
+  updateDocumentReminderSettingsAction,
+} from '@/app/(admin)/admin/documents/actions';
+import { Button } from '@/components/ui/button';
+import { CheckboxInput } from '@/components/ui/choice-controls';
+import { Banner, EmptyState } from '@/components/ui/feedback';
+import type { ModuleFormAction } from '@/components/ui/module-action-form';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
 import { documentSettingsInputSchema } from '@/modules/document/schemas/document-validation';
 import {
   DOCUMENT_GOVERNANCE_KINDS,
@@ -9,31 +20,20 @@ import {
   type DocumentGovernanceRecord,
   type DocumentGovernanceSource,
 } from '@/modules/document/schemas/governance-validation';
-import {
-  saveGovernanceRecordAction,
-  setGovernanceRecordArchivedAction,
-  updateDocumentReminderSettingsAction,
-} from '@/app/(admin)/admin/documents/actions';
-import { Button } from '@/components/ui/button';
-import { CheckboxInput } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
-import { Banner, EmptyState } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { useDocumentPresentation } from './presentation';
-import type { ModuleFormAction } from '@/components/ui/module-action-form';
+import { useId } from 'react';
 import { GovernanceRecordForm } from './governance-form';
 import {
-  GovernanceArchiveForm,
-  GovernanceRecordSummary,
-} from './governance-records';
-import {
-  GOVERNANCE_LINK_CLASS as linkClass,
   GOVERNANCE_PAGE_SIZE,
   KIND_LABELS,
   SOURCE_LABELS,
   governanceHref,
+  GOVERNANCE_LINK_CLASS as linkClass,
 } from './governance-presentation';
+import {
+  GovernanceArchiveForm,
+  GovernanceRecordSummary,
+} from './governance-records';
+import { useDocumentPresentation } from './presentation';
 
 export type GovernanceSelection = {
   kind: DocumentGovernanceKind;

@@ -1,18 +1,18 @@
 // Show the building layout to admins and committee; admins also manage blocks and units here.
-import { BuildingLayoutDesigner } from '@/modules/structure/components/building-layout-designer';
-import { Card } from '@/components/ui/data-display';
+import { BulkImportControl } from '@/components/home/bulk-import';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { AppError } from '@/core/errors';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { BuildingLayoutDesigner } from '@/modules/structure/components/building-layout-designer';
 import {
   CreateBlockForm,
   CreateUnitForm,
 } from '@/modules/structure/components/structure-create-controls';
 import { StructureRows } from '@/modules/structure/components/structure-rows';
-import { BulkImportControl } from '@/components/home/bulk-import';
 import { getBuildingLayout } from '@/modules/structure/server/building-layout-operations';
 import { getStructure } from '@/modules/structure/server/operations';
-import { AppError } from '@/core/errors';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
   title: 'Society Structure | Homeish',

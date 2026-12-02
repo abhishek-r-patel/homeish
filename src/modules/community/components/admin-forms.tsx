@@ -1,16 +1,14 @@
 // Capture Community moderation, muting, group and mute-setting decisions.
 'use client';
-import { useId, useState } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
 import { CheckboxInput, RadioGroup } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
-import { COMMUNITY_MUTE_DURATION_LABELS } from '@/modules/community/server/presentation';
 import {
   communityGroupSaveInputSchema,
   communityModerateInputSchema,
@@ -29,6 +27,8 @@ import {
   type CommunitySettingsResult,
   type CommunityTargetType,
 } from '@/modules/community/schemas/validation-common';
+import { COMMUNITY_MUTE_DURATION_LABELS } from '@/modules/community/server/presentation';
+import { useId, useState } from 'react';
 
 function text(form: FormData, name: string) {
   const value = form.get(name);

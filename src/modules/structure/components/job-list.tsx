@@ -1,17 +1,16 @@
 // Responsive job-history list for import and operational tasks.
 'use client';
 
-import Link from 'next/link';
-import type { listSocietyJobs } from '@/core/jobs/operations';
 import type { ProductStatus } from '@/components/ui/data-display';
 import { StatusChip } from '@/components/ui/data-display';
-import { DataTable } from '@/components/ui/table-controls';
-import type { DataTableColumn } from '@/components/ui/table-controls';
+import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   formatLocalizedDateTime,
   formatLocalizedNumber,
 } from '@/core/i18n/format';
+import type { listSocietyJobs } from '@/core/jobs/operations';
+import Link from 'next/link';
 import { JOB_TYPE_LABELS } from './job-labels';
 
 type JobRow = Awaited<ReturnType<typeof listSocietyJobs>>['rows'][number];

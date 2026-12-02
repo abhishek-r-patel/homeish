@@ -1,9 +1,5 @@
 // Raise, follow and respond to emergency SOS alerts, with tap-to-call contacts for every role.
 'use client';
-import { useUiTranslator } from '@/components/ui/language';
-import { useId, useTransition, type ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
-import { z } from 'zod';
 import {
   acknowledgeSosAction,
   addSosUpdateAction,
@@ -14,24 +10,28 @@ import {
   saveSosContactAction,
   saveSosSettingsAction,
 } from '@/app/(resident)/sos/actions';
-import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
-import {
-  SOS_EMERGENCY_NOTICE,
-  sosTelHref,
-} from '@/modules/sos/server/presentation';
-import {
-  type SosContact,
-  type SosWorkspace,
-} from '@/modules/sos/schemas/validation';
-import { Card } from '@/components/ui/data-display';
 import {
   Banner,
   EmptyState,
   ErrorPanel,
   Skeleton,
 } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { Pagination, type PageSize } from '@/components/ui/table-controls';
+import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
+import {
+  type SosContact,
+  type SosWorkspace,
+} from '@/modules/sos/schemas/validation';
+import {
+  SOS_EMERGENCY_NOTICE,
+  sosTelHref,
+} from '@/modules/sos/server/presentation';
+import { useRouter } from 'next/navigation';
+import { useId, useTransition, type ReactNode } from 'react';
+import { z } from 'zod';
 import { SosAlertCard } from './alert-card';
 import { SosRaiseForm } from './raise-form';
 import { SosContactManager, SosSettingsForm } from './settings';

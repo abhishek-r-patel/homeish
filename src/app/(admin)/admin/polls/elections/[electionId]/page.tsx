@@ -1,24 +1,24 @@
 // Manage a P46 official election without changing everyday P22 polls.
-import { Card } from '@/components/ui/data-display';
-import { PollRouteState } from '@/modules/poll/components/shared';
-import { PollElectionEditorForm } from '@/modules/poll/components/election-admin-forms';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedCurrency } from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   PollElectionCancelForm,
   PollElectionOfficerForm,
   PollElectionStageForm,
 } from '@/modules/poll/components/election-admin-actions';
+import { PollElectionVotersCard } from '@/modules/poll/components/election-admin-detail';
+import { PollElectionEditorForm } from '@/modules/poll/components/election-admin-forms';
 import {
   PollElectionExpenseForm,
   PollElectionHelpersForm,
   PollElectionScheduleForm,
   PollElectionSourceForm,
 } from '@/modules/poll/components/election-admin-sources';
-import { PollElectionVotersCard } from '@/modules/poll/components/election-admin-detail';
+import { PollRouteState } from '@/modules/poll/components/shared';
 import { getPollElection } from '@/modules/poll/server/election-operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
-import { formatLocalizedCurrency } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
   title: 'Official election | Homeish',

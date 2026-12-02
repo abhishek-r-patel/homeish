@@ -1,17 +1,19 @@
 // Show one purchase request with quotes, approvals and lifecycle actions.
 'use client';
-import {
-  VENDOR_EXPENSE_DRAFT_LABELS,
-  VENDOR_REQUEST_STATUS_LABELS,
-} from '@/modules/vendor/server/presentation';
+import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import {
   vendorRequestCancelInputSchema,
   vendorRequestRejectInputSchema,
 } from '@/modules/vendor/schemas/vendor-inputs';
 import type { VendorRequestDetail } from '@/modules/vendor/schemas/vendor-read-models';
-import { Card } from '@/components/ui/data-display';
-import { Banner } from '@/components/ui/feedback';
+import {
+  VENDOR_EXPENSE_DRAFT_LABELS,
+  VENDOR_REQUEST_STATUS_LABELS,
+} from '@/modules/vendor/server/presentation';
 import { VendorFileLink } from './file-controls';
+import { useVendorPresentation } from './presentation';
+import { OverrideForm, QuoteForm, ReasonForm } from './request-forms';
 import {
   VENDOR_ACTIONS,
   VENDOR_BASE_HREF,
@@ -19,8 +21,6 @@ import {
   type VendorActions,
 } from './shared';
 import { PurchaseRequestForm } from './workspace-forms';
-import { useVendorPresentation } from './presentation';
-import { OverrideForm, QuoteForm, ReasonForm } from './request-forms';
 
 function Lifecycle({ detail }: { detail: VendorRequestDetail }) {
   const { t, time } = useVendorPresentation();

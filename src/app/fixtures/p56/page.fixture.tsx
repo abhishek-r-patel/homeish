@@ -1,11 +1,11 @@
 // Exercise P56 multi-flat place switching and the atomic CSV stepper with synthetic data.
 'use client';
 
-import { useState } from 'react';
-import { ResidentShell } from '@/components/app-shells';
 import { BulkImportControl } from '@/components/home/bulk-import';
 import { LanguageProvider } from '@/components/language-provider';
-import { Card } from '@/components/ui/data-display';
+import { ResidentShell } from '@/components/shell-views';
+import { Card } from '@/components/ui/record-display';
+import { useState } from 'react';
 
 const SOCIETY_ID = 'c56ab6d1-0000-4000-8000-000000000001';
 const FLAT_A = 'a56ab6d1-0000-4000-8000-000000000001';

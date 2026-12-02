@@ -2,17 +2,17 @@
 'use client';
 
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card } from '@/components/ui/data-display';
+import type { CommunityAdminItem } from '@/modules/community/schemas/read-validation';
+import type { CommunityTargetType } from '@/modules/community/schemas/validation-common';
 import {
   COMMUNITY_REPORT_REASON_LABELS,
   COMMUNITY_TARGET_LABELS,
 } from '@/modules/community/server/presentation';
-import type { CommunityAdminItem } from '@/modules/community/schemas/read-validation';
-import type { CommunityTargetType } from '@/modules/community/schemas/validation-common';
-import { formatCommunityDateTime, muteEndsText } from './shared';
-import { CommunityMuteForm, ModerateForm, UnmuteForm } from './admin-forms';
 import type { CommunityAdminActions } from './admin';
+import { CommunityMuteForm, ModerateForm, UnmuteForm } from './admin-forms';
+import { formatCommunityDateTime, muteEndsText } from './shared';
 
 export function CommunityAdminItemPanels({
   detail,

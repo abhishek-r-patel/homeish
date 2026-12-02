@@ -1,11 +1,11 @@
 // Show residents only the P50.1 simplified repair-project list.
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedDate } from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { STATUS_LABELS } from '@/modules/major-works/components/project-forms';
 import { listResidentMajorWorksProjects } from '@/modules/major-works/server/project-operations';
 import { listMyMajorWorksConsents } from '@/modules/major-works/server/proposal-consent-operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { formatLocalizedDate } from '@/core/i18n/format';
-import { STATUS_LABELS } from '@/modules/major-works/components/project-forms';
 
 export const metadata = {
   title: 'Major works | Homeish',

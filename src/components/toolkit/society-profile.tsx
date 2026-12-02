@@ -1,13 +1,14 @@
 // Show the society reference profile with its advisory setup checklist, and let admins edit the reference fields.
 'use client';
 import { Button } from '@/components/ui/button';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
 import {

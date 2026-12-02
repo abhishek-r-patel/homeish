@@ -1,7 +1,11 @@
 // Administration workspace for request triage, logging, categories, reports and daily checks.
-import Link from 'next/link';
-import { z } from 'zod';
-import { Card, StatTile, StatusChip } from '@/components/ui/data-display';
+import { FeatureTabs } from '@/components/home/feature-tabs';
+import { StatusChip } from '@/components/ui/data-display';
+import { Card, StatTile } from '@/components/ui/record-display';
+import { getFeatureTabs } from '@/core/home/feature-tabs';
+import { formatLocalizedDate, formatLocalizedNumber } from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   ServiceRequestCategoryManager,
   ServiceRequestEscalationSettingsForm,
@@ -18,6 +22,7 @@ import {
   ServiceRequestInspectionPointManager,
   ServiceRequestRoundsChecklist,
 } from '@/modules/service-requests/components/rounds';
+import { serviceRequestStatusSchema } from '@/modules/service-requests/schemas/validation';
 import {
   getServiceRequestEscalationSettings,
   getServiceRequestLogOptions,
@@ -26,12 +31,8 @@ import {
   getServiceRequestTargets,
   getServiceRequestWorkspace,
 } from '@/modules/service-requests/server/operations';
-import { serviceRequestStatusSchema } from '@/modules/service-requests/schemas/validation';
-import { formatLocalizedDate, formatLocalizedNumber } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { FeatureTabs } from '@/components/home/feature-tabs';
-import { getFeatureTabs } from '@/core/home/feature-tabs';
+import Link from 'next/link';
+import { z } from 'zod';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

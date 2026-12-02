@@ -1,23 +1,23 @@
 // Phone-first daily common-area checklist shared by guards, supervisors and admins.
 'use client';
 
-import { useUiTranslator } from '@/components/ui/language';
-import { useState } from 'react';
 import {
   recordServiceRequestRoundCheckAction,
   saveServiceRequestInspectionPointAction,
 } from '@/app/(resident)/requests/actions';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import type {
+  ServiceRequestIntakeOptions,
+  ServiceRequestRoundsToday,
+} from '@/modules/service-requests/schemas/report-validation';
+import { useState } from 'react';
 import {
   ServiceRequestActionForm,
   type RequestFormAction,
 } from './action-form';
 import { PRIORITY_OPTIONS } from './priority-field';
-import type {
-  ServiceRequestIntakeOptions,
-  ServiceRequestRoundsToday,
-} from '@/modules/service-requests/schemas/report-validation';
 
 const fieldClass =
   'min-h-12 w-full min-w-0 rounded-md border border-rule-strong bg-surface px-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus';

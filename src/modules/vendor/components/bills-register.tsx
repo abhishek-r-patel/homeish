@@ -1,6 +1,12 @@
 // Record vendor bills and link or unlink cash-book payments.
 'use client';
-import { useId } from 'react';
+import { StatusChip } from '@/components/ui/data-display';
+import { EmptyState } from '@/components/ui/feedback';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
+import { TextInput } from '@/components/ui/text-input';
 import {
   vendorBillCancelInputSchema,
   vendorBillInputSchema,
@@ -12,12 +18,8 @@ import type {
   VendorBills,
 } from '@/modules/vendor/schemas/register-read-models';
 import { paiseToRupeesInput } from '@/modules/vendor/server/presentation';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { EmptyState } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
-import { TextInput } from '@/components/ui/text-input';
+import { useId } from 'react';
+import { useVendorPresentation } from './presentation';
 import {
   MoreForm,
   RegisterError,
@@ -30,7 +32,6 @@ import {
 } from './register-shared';
 import type { VendorActions } from './shared';
 import { readRupees } from './workspace-forms';
-import { useVendorPresentation } from './presentation';
 
 function BillForm({
   bill,

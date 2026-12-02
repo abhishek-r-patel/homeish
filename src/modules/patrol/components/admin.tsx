@@ -1,9 +1,9 @@
 // Let administrators manage patrol checkpoints, schedules and incidents and review missed rounds; committee members read only.
 'use client';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import {

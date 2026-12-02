@@ -1,23 +1,15 @@
 // Render meeting resolutions, outcomes and optional poll links.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card } from '@/components/ui/data-display';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
-import {
-  MEETING_OUTCOMES,
-  MEETING_RESOLUTION_BODY_MAX,
-  MEETING_RESOLUTION_TITLE_MAX,
-  type MeetingAdminDetail,
-} from '@/modules/meeting/schemas/validation';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
   meetingResolutionDeleteInputSchema,
   meetingResolutionOutcomeInputSchema,
@@ -25,8 +17,16 @@ import {
   meetingResolutionPollLinkInputSchema,
   meetingResolutionSaveInputSchema,
 } from '@/modules/meeting/schemas/input-validation';
-import { MEETING_LINK_CLASS, MEETING_OUTCOME_LABELS } from './shared';
+import {
+  MEETING_OUTCOMES,
+  MEETING_RESOLUTION_BODY_MAX,
+  MEETING_RESOLUTION_TITLE_MAX,
+  type MeetingAdminDetail,
+} from '@/modules/meeting/schemas/validation';
+import Link from 'next/link';
+import { useId } from 'react';
 import type { MeetingAdminActions, MeetingAdminDetailModel } from './admin';
+import { MEETING_LINK_CLASS, MEETING_OUTCOME_LABELS } from './shared';
 
 function formText(form: FormData, key: string) {
   return String(form.get(key) ?? '');

@@ -1,19 +1,19 @@
 // Render P40 fund totals, source movements and reconciliation evidence.
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedCurrency } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
+import {
+  fundFieldClass,
+  localizedFundDate,
+} from '@/modules/expense/components/fund-display';
 import { ExpenseFundReconciliation } from '@/modules/expense/components/fund-reconciliation';
 import type {
   ExpenseFundReconciliationData,
   ExpenseFundReport,
   ExpenseFunds,
 } from '@/modules/expense/components/fund-section-types';
-import {
-  fundFieldClass,
-  localizedFundDate,
-} from '@/modules/expense/components/fund-display';
-import { formatLocalizedCurrency } from '@/core/i18n/format';
-import type { Locale } from '@/core/i18n/locale';
-import { translateMessage } from '@/core/i18n/messages';
 
 export function FundReportSection({
   cutover,

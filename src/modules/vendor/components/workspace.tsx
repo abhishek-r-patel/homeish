@@ -1,14 +1,14 @@
 // Show the vendor directory, purchase requests and approval settings.
 'use client';
-import { useRouter } from 'next/navigation';
-import { VENDOR_REQUEST_STATUS_LABELS } from '@/modules/vendor/server/presentation';
-import type { VendorWorkspace } from '@/modules/vendor/schemas/vendor-read-models';
-import { Card } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
-import { VENDOR_ACTIONS, VENDOR_BASE_HREF, type VendorActions } from './shared';
+import { Card } from '@/components/ui/record-display';
+import type { VendorWorkspace } from '@/modules/vendor/schemas/vendor-read-models';
+import { VENDOR_REQUEST_STATUS_LABELS } from '@/modules/vendor/server/presentation';
+import { useRouter } from 'next/navigation';
 import { useVendorPresentation } from './presentation';
-import { VendorRegisters, type VendorRegisterLoads } from './registers';
 import { VENDOR_REGISTER_ANCHORS, VendorSummaryStrip } from './register-shared';
+import { VendorRegisters, type VendorRegisterLoads } from './registers';
+import { VENDOR_ACTIONS, VENDOR_BASE_HREF, type VendorActions } from './shared';
 import {
   PurchaseRequestForm,
   SettingsForm,

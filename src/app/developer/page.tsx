@@ -1,12 +1,12 @@
 // List societies and begin new Core Platform setup.
+import { DeveloperFeatureRequests } from '@/components/developer/onboarding-controls';
+import { SocietyList } from '@/components/developer/society-list';
 import {
-  DeveloperFeatureRequests,
   DeveloperWebsiteEnquiries,
   DeveloperWebsiteSettings,
-} from '@/components/developer/console-controls';
-import { SocietyList } from '@/components/developer/society-list';
-import { Card } from '@/components/ui/data-display';
+} from '@/components/developer/website-controls';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { pageSchema } from '@/core/developer/schemas';
 import {
   getDeveloperFeatureRequests,

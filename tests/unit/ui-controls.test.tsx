@@ -10,16 +10,12 @@ import {
   SwitchInput,
 } from '../../src/components/ui/choice-controls';
 import { Combobox } from '../../src/components/ui/combobox';
+import { StatusChip, statusMap } from '../../src/components/ui/data-display';
+import { DataTable, SortHeader } from '../../src/components/ui/data-table';
 import {
-  Avatar,
-  Card,
-  CodeDisplay,
-  ListItem,
-  StatTile,
-  StatusChip,
-  statusMap,
-  Timeline,
-} from '../../src/components/ui/data-display';
+  DatePicker,
+  TimePicker,
+} from '../../src/components/ui/date-time-inputs';
 import { ConfirmDialog, Dialog } from '../../src/components/ui/dialog';
 import {
   Banner,
@@ -30,29 +26,23 @@ import {
   Spinner,
   Toast,
 } from '../../src/components/ui/feedback';
-import {
-  DatePicker,
-  TimePicker,
-} from '../../src/components/ui/date-time-inputs';
 import { FileUpload } from '../../src/components/ui/file-upload';
 import {
   FormLayout,
   FormSection,
   UnsavedChangesPrompt,
 } from '../../src/components/ui/forms';
+import {
+  Avatar,
+  CodeDisplay,
+  Timeline,
+} from '../../src/components/ui/identity-display';
+import {
+  Card,
+  ListItem,
+  StatTile,
+} from '../../src/components/ui/record-display';
 import { SelectInput } from '../../src/components/ui/select-input';
-import {
-  DataTable,
-  FilterBar,
-  Pagination,
-  SortHeader,
-} from '../../src/components/ui/table-controls';
-import {
-  DateRangePresets,
-  SegmentedControl,
-  Tabs,
-} from '../../src/components/ui/tabs';
-import { UnitPicker } from '../../src/components/ui/unit-picker';
 import {
   AmountInput,
   CodeInput,
@@ -63,7 +53,14 @@ import {
   SearchInput,
   TextAreaInput,
 } from '../../src/components/ui/specialized-inputs';
+import { FilterBar, Pagination } from '../../src/components/ui/table-controls';
+import {
+  DateRangePresets,
+  SegmentedControl,
+  Tabs,
+} from '../../src/components/ui/tabs';
 import { TextInput } from '../../src/components/ui/text-input';
+import { UnitPicker } from '../../src/components/ui/unit-picker';
 
 const options = [
   { label: 'Admin', value: 'admin' },

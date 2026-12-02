@@ -1,7 +1,7 @@
 // Let guards find a meter by unit, label or serial and record its reading quickly on a phone.
 'use client';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
 import type { MeteringGuardBoard } from '@/modules/metering/schemas/validation';
 import { METERING_UNIT_LABELS } from '@/modules/metering/server/presentation';

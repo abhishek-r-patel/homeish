@@ -1,14 +1,12 @@
 // Let administrators edit all mutable draft settings and ballot configuration.
 'use client';
-import { useId, useState } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
-import Link from 'next/link';
 import { CheckboxInput } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
@@ -17,12 +15,14 @@ import {
   pollDraftSaveInputSchema,
 } from '@/modules/poll/schemas/poll-inputs';
 import type { PollAdminVote } from '@/modules/poll/schemas/validation';
+import Link from 'next/link';
+import { useId, useState } from 'react';
 import { PollDateTimePicker } from './admin-date-time';
-import { PollPublicOptionsEditor } from './editor-public-options';
 import {
   PollPrivateOfficesEditor,
   type OfficeDraft,
 } from './editor-private-offices';
+import { PollPublicOptionsEditor } from './editor-public-options';
 
 function ballotDraftFormValue(form: FormData, offices: readonly OfficeDraft[]) {
   const opensAt = String(form.get('opensAt') ?? '');

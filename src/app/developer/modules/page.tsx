@@ -3,11 +3,12 @@ import {
   ModuleSettingAccessControl,
   ModuleSettingsControl,
   ModuleToggleControl,
-  QuickActionDefaultsControls,
   ResidentModuleVisibilityControl,
-} from '@/components/developer/console-controls';
-import { Card, StatusChip } from '@/components/ui/data-display';
+} from '@/components/developer/module-controls';
+import { QuickActionDefaultsControls } from '@/components/developer/quick-action-controls';
+import { StatusChip } from '@/components/ui/data-display';
 import { EmptyState, ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import {
   getDeveloperModules,
   getDeveloperSocieties,

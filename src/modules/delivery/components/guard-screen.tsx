@@ -1,25 +1,25 @@
 // Show the guard delivery workflow, expected deliveries, waiting responses and parcels.
-import { Card } from '@/components/ui/data-display';
-import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
-import { DeliveryPhotoUpload } from '@/modules/delivery/components/photo-upload';
-import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
-import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
-import {
-  getDeliveryRealtimeSocietyId,
-  getDeliverySocietyTimezone,
-  getDeliverySettings,
-  listDeliveryEntries,
-  listDeliveryPreAnnouncements,
-  listDeliveryUnits,
-} from '@/modules/delivery/server/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
-import { formatLocalizedDateTime } from '@/core/i18n/format';
 import {
   collectDeliveryAsGuardAction,
   createDeliveryEntryAction,
   overrideDeliveryAction,
 } from '@/app/(guard)/guard/deliveries/actions';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedDateTime } from '@/core/i18n/format';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
+import { DeliveryPhotoUpload } from '@/modules/delivery/components/photo-upload';
+import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
+import {
+  getDeliveryRealtimeSocietyId,
+  getDeliverySettings,
+  getDeliverySocietyTimezone,
+  listDeliveryEntries,
+  listDeliveryPreAnnouncements,
+  listDeliveryUnits,
+} from '@/modules/delivery/server/operations';
+import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
 
 function unitLabel(unit: { block: string | null; number: string }) {
   return unit.block ? `${unit.block} · ${unit.number}` : unit.number;

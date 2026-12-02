@@ -1,5 +1,21 @@
 // Present role-scoped schedules, private move history and truthful access-changing decisions.
 'use client';
+import { StatusChip } from '@/components/ui/data-display';
+import { Banner } from '@/components/ui/feedback';
+import type { ModuleFormAction } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { UnitHandoverSummary } from '@/modules/structure/components/unit-handover-summary';
+import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
+import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
+import {
+  type TenancyMoveDetail,
+  TenancyMoveProgress,
+  type TenancyWorkspace,
+} from '@/modules/tenancy/schemas/moves/validation';
+import type {
+  ClearanceHandover,
+  ClearanceHandoverDetail,
+} from '@/modules/tenancy/schemas/transfers/validation';
 import {
   TENANCY_DOCUMENT_LABELS,
   TENANCY_EVENT_LABELS,
@@ -7,29 +23,14 @@ import {
   isTenancyOpen,
   tenancyProofsReady,
 } from '@/modules/tenancy/server/moves/presentation';
-import {
-  type TenancyMoveDetail,
-  TenancyMoveProgress,
-  type TenancyWorkspace,
-} from '@/modules/tenancy/schemas/moves/validation';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { Banner } from '@/components/ui/feedback';
-import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { DEFAULT_TENANCY_ACTIONS, type TenancyActions } from './action-config';
 import { TenancyDecisionControl } from './decision-control';
-import type { TenancyAudience } from './route-state';
-import { TenancyMoveOverview } from './move-overview';
 import { TenancyDocumentLink, TenancyProofUpload } from './documents';
 import { TenancyMetadataControls } from './metadata';
-import { useTenancyPresentation } from './presentation';
-import type {
-  ClearanceHandover,
-  ClearanceHandoverDetail,
-} from '@/modules/tenancy/schemas/transfers/validation';
 import { MoveClearancePanel } from './move-clearance';
-import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
-import { UnitHandoverSummary } from '@/modules/structure/components/unit-handover-summary';
-import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
+import { TenancyMoveOverview } from './move-overview';
+import { useTenancyPresentation } from './presentation';
+import type { TenancyAudience } from './route-state';
 
 function TenancyDues({
   detail,

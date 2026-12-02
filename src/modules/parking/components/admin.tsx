@@ -1,8 +1,8 @@
 // Let administrators manage slots, allocations, waitlists, reports and photo retention; committee members read only.
 'use client';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { formatLocalizedNumber } from '@/core/i18n/format';

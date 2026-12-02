@@ -1,7 +1,6 @@
 // Render admin helpdesk controls: priority, hold, feedback follow-up and escalation responses.
 'use client';
 
-import { useUiTranslator } from '@/components/ui/language';
 import {
   changeServiceRequestPriorityAction,
   holdServiceRequestAction,
@@ -9,14 +8,15 @@ import {
   respondToServiceRequestEscalationAction,
   setServiceRequestFollowUpAction,
 } from '@/app/(resident)/requests/actions';
-import { Card } from '@/components/ui/data-display';
-import { ServiceRequestActionForm } from './action-form';
-import { PRIORITY_OPTIONS } from './priority-field';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import type { ServiceRequestEscalationStep } from '@/modules/service-requests/schemas/record-validation';
 import type {
   ServiceRequestPriority,
   ServiceRequestStatus,
 } from '@/modules/service-requests/schemas/validation';
-import type { ServiceRequestEscalationStep } from '@/modules/service-requests/schemas/record-validation';
+import { ServiceRequestActionForm } from './action-form';
+import { PRIORITY_OPTIONS } from './priority-field';
 
 const fieldClass =
   'min-h-12 w-full min-w-0 rounded-md border border-rule-strong bg-surface px-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus';

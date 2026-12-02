@@ -1,29 +1,29 @@
 // Render meeting action assignments, status updates and owner search.
 'use client';
-import { useId, useState } from 'react';
+import { DatePicker } from '@/components/ui/date-time-inputs';
 import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card } from '@/components/ui/data-display';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
-import { DatePicker } from '@/components/ui/date-time-inputs';
+import { formatLocalizedNumber } from '@/core/i18n/format';
+import {
+  meetingActionSaveInputSchema,
+  meetingActionStatusInputSchema,
+  meetingOwnerSearchInputSchema,
+} from '@/modules/meeting/schemas/input-validation';
 import {
   MEETING_ACTION_TITLE_MAX,
   meetingOwnerOptionsSchema,
   type MeetingActionItem,
   type MeetingOwnerOption,
 } from '@/modules/meeting/schemas/validation';
-import {
-  meetingActionSaveInputSchema,
-  meetingActionStatusInputSchema,
-  meetingOwnerSearchInputSchema,
-} from '@/modules/meeting/schemas/input-validation';
-import { MeetingActionChip, formatMeetingDate } from './shared';
+import { useId, useState } from 'react';
 import type { MeetingAdminActions, MeetingAdminDetailModel } from './admin';
+import { MeetingActionChip, formatMeetingDate } from './shared';
 
 function formText(form: FormData, key: string) {
   return String(form.get(key) ?? '');

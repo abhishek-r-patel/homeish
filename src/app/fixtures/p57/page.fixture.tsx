@@ -1,18 +1,18 @@
 // P57 development-only role previews captured for the public website with synthetic data.
 'use client';
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { LanguageProvider } from '@/components/language-provider';
 import {
   AdminShell,
   CommitteeShell,
   GuardShell,
   HousekeepingShell,
   ResidentShell,
-} from '@/components/app-shells';
-import { LanguageProvider } from '@/components/language-provider';
-import { Card, StatTile } from '@/components/ui/data-display';
+} from '@/components/shell-views';
+import { Card, StatTile } from '@/components/ui/record-display';
 import type { ModuleKey } from '@/core/modules';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
 const modules: ModuleKey[] = [
   'core',

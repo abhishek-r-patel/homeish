@@ -1,7 +1,7 @@
 // List asynchronous and completed jobs for the active society.
 import { QueryPagination } from '@/components/developer/query-pagination';
-import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { pageSchema } from '@/core/developer/schemas';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import { translateMessage } from '@/core/i18n/messages';

@@ -1,20 +1,20 @@
 // Edit tenancy proof and conditional-handover settings for authorized admins.
 'use client';
 
-import { useId, useState } from 'react';
-import { z } from 'zod';
 import { saveTenancySettingsAction } from '@/app/(resident)/tenancy/actions';
+import { CheckboxInput } from '@/components/ui/choice-controls';
+import { Banner } from '@/components/ui/feedback';
+import type { ModuleFormAction } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
 import {
   tenancySettingsInputSchema,
   type TenancyWorkspace,
 } from '@/modules/tenancy/schemas/moves/validation';
-import { CheckboxInput } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
-import { Banner } from '@/components/ui/feedback';
-import type { ModuleFormAction } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { useTenancyPresentation } from './presentation';
+import { useId, useState } from 'react';
+import { z } from 'zod';
 import { TenancyConfirmation } from './confirmation-control';
+import { useTenancyPresentation } from './presentation';
 
 export function TenancySettingsControl({
   workspace,

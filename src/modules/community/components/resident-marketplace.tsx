@@ -1,9 +1,9 @@
 // Render the resident marketplace list, filters and paging.
 'use client';
 import { Button } from '@/components/ui/button';
-import { ListItem } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
+import { ListItem } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import { type CommunityMarketplace } from '@/modules/community/schemas/read-validation';

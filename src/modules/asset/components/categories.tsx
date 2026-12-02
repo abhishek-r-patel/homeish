@@ -1,16 +1,16 @@
 // Let admins add, rename and deactivate the society's asset categories; committee views them.
 'use client';
-import { useId } from 'react';
+import { EmptyState } from '@/components/ui/feedback';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { TextInput } from '@/components/ui/text-input';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
   assetCategoryActiveInputSchema,
   assetCategoryInputSchema,
   type AssetWorkspace,
 } from '@/modules/asset/schemas/validation';
-import { Card } from '@/components/ui/data-display';
-import { EmptyState } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { TextInput } from '@/components/ui/text-input';
-import { formatLocalizedNumber } from '@/core/i18n/format';
+import { useId } from 'react';
 import {
   ASSET_ACTIONS,
   ASSET_BASE_HREF,

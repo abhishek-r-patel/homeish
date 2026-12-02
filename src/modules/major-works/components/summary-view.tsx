@@ -1,15 +1,15 @@
 // Render the P50.6 summary for admins and committee without consent details.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { MajorWorksSummary } from '@/modules/major-works/schemas/summary-validation';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
 import { translateMessage } from '@/core/i18n/messages';
-import { STAGE_LABELS } from './proposal-forms';
+import { MajorWorksSummary } from '@/modules/major-works/schemas/summary-validation';
+import Link from 'next/link';
 import { STATUS_LABELS } from './project-forms';
+import { STAGE_LABELS } from './proposal-forms';
 
 export function MajorWorksSummaryView({
   locale,

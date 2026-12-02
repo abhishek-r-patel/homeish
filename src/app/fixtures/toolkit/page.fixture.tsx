@@ -1,7 +1,7 @@
 // Exercise the P35 society profile, adoption and action-plan screens with synthetic records and injected actions.
 'use client';
+import { ActionPlansWorkspace } from '@/components/toolkit/action-plan-workspace';
 import {
-  ActionPlansWorkspace,
   MyTasksView,
   type ActionPlanActions,
 } from '@/components/toolkit/action-plans';

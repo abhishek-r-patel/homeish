@@ -1,13 +1,13 @@
 // List one capability adoption row per Homeish module with summaries; admins edit, committee members read.
 'use client';
 import { Button } from '@/components/ui/button';
-import { StatTile } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { StatTile } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';

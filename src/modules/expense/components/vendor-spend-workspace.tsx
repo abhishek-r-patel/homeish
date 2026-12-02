@@ -1,22 +1,22 @@
 // Load the P42 vendor-spend data and compose filters, rows and mappings.
-import {
-  ExpensePayeeMappingForm,
-  ExpensePayeeMappingRemoveForm,
-} from '@/modules/expense/components/vendor-spend-controls';
+import { Card, StatTile } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ExpenseNav } from '@/modules/expense/components/nav';
+import {
+  ExpensePayeeMappingForm,
+  ExpensePayeeMappingRemoveForm,
+} from '@/modules/expense/components/vendor-spend-controls';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
 import {
   getExpenseVendorSpend,
   getExpenseWorkspace,
 } from '@/modules/expense/server/book-read-operations';
-import { Card, StatTile } from '@/components/ui/data-display';
-import { ExpenseNav } from '@/modules/expense/components/nav';
-import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import type { Locale } from '@/core/i18n/locale';
 
 const fieldClass =
   'min-h-12 min-w-0 rounded-md border border-rule-strong bg-surface px-space-3';

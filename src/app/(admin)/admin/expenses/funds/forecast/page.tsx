@@ -1,7 +1,9 @@
 // Show the P40.9 estimate-only major-repair forecast and manage its inputs.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedCurrency } from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   EXPENSE_REPAIR_FORECAST_CATEGORY_LABELS,
@@ -10,9 +12,7 @@ import {
   RepairForecastItemForm,
 } from '@/modules/expense/components/repair-forecast';
 import { getExpenseRepairForecast } from '@/modules/expense/server/repair-forecast-operations';
-import { formatLocalizedCurrency } from '@/core/i18n/format';
-import { translateMessage } from '@/core/i18n/messages';
-import { getRequestLocale } from '@/core/i18n/request-locale';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Repair forecast | Accounts | Homeish',

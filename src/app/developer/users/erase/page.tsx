@@ -1,7 +1,7 @@
 // Provide an MFA-protected interface for account erasure.
-import Link from 'next/link';
 import { UserErasureForm } from '@/components/developer/user-erasure-form';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Erase User | Developer Console | Homeish',

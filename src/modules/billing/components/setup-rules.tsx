@@ -1,14 +1,14 @@
 // Show developer Billing rules and editable society preferences.
 'use client';
 
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
-import { billingMoney } from './presentation';
+import { Card } from '@/components/ui/record-display';
 import {
   rupeesFromPaise,
   type BillingSettings,
 } from '@/modules/billing/schemas/validation';
+import { billingMoney } from './presentation';
 import { SocietyBillingPreferencesForm } from './setup-preferences-form';
 import type { SettingsAction } from './setup-shared';
 

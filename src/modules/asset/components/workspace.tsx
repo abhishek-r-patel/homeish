@@ -1,6 +1,16 @@
 // Show the society's asset register with search and filters to the admin and committee.
 'use client';
-import { useId, useState } from 'react';
+import { BulkImportControl } from '@/components/home/bulk-import';
+import { EmptyState } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { FilterBar } from '@/components/ui/table-controls';
+import { formatLocalizedNumber } from '@/core/i18n/format';
+import {
+  ASSET_STATUSES,
+  type AssetStatus,
+  type AssetWorkspace,
+} from '@/modules/asset/schemas/validation';
 import {
   ASSET_STATUS_LABELS,
   EMPTY_ASSET_FILTERS,
@@ -9,16 +19,7 @@ import {
   type AssetFilters,
   type WarrantyState,
 } from '@/modules/asset/server/presentation';
-import {
-  ASSET_STATUSES,
-  type AssetStatus,
-  type AssetWorkspace,
-} from '@/modules/asset/schemas/validation';
-import { Card } from '@/components/ui/data-display';
-import { BulkImportControl } from '@/components/home/bulk-import';
-import { EmptyState } from '@/components/ui/feedback';
-import { SelectInput } from '@/components/ui/select-input';
-import { FilterBar } from '@/components/ui/table-controls';
+import { useId, useState } from 'react';
 import {
   ASSET_BASE_HREF,
   ASSET_LINK_CLASS,
@@ -26,7 +27,6 @@ import {
   assetWarrantyText,
   useAssetCopy,
 } from './shared';
-import { formatLocalizedNumber } from '@/core/i18n/format';
 
 const WARRANTY_STATES: readonly WarrantyState[] = [
   'active',

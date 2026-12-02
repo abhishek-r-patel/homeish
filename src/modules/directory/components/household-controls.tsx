@@ -3,6 +3,15 @@
 
 import { useState, useTransition } from 'react';
 import * as defaultActions from '../../../app/directory/actions';
+import { Button } from '../../../components/ui/button';
+import { EmptyState, ErrorPanel } from '../../../components/ui/feedback';
+import { useUiTranslator } from '../../../components/ui/language';
+import { Card } from '../../../components/ui/record-display';
+import { SelectInput } from '../../../components/ui/select-input';
+import {
+  Pagination,
+  type PageSize,
+} from '../../../components/ui/table-controls';
 import type {
   DirectoryEmergencyContact,
   DirectoryHousehold,
@@ -10,15 +19,6 @@ import type {
   DirectoryVehicle,
   DirectoryVisibility,
 } from '../schemas/validation';
-import { Button } from '../../../components/ui/button';
-import { Card } from '../../../components/ui/data-display';
-import { EmptyState, ErrorPanel } from '../../../components/ui/feedback';
-import { SelectInput } from '../../../components/ui/select-input';
-import {
-  Pagination,
-  type PageSize,
-} from '../../../components/ui/table-controls';
-import { useUiTranslator } from '../../../components/ui/language';
 import { DIRECTORY_LABELS } from './labels';
 
 import {

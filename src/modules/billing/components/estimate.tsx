@@ -1,13 +1,13 @@
 // Preview recurring charges without creating a unit or bill.
 'use client';
 
-import type { FormEvent } from 'react';
 import { estimateBillingAction } from '@/app/(admin)/admin/billing/actions';
-import { Card } from '@/components/ui/data-display';
 import { Button } from '@/components/ui/button';
-import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { TextInput } from '@/components/ui/text-input';
 import type { ChargeType } from '@/modules/billing/schemas/validation';
+import type { FormEvent } from 'react';
 import { ActionResult, useBillingAction } from './action-state';
 import { billingMoney } from './presentation';
 

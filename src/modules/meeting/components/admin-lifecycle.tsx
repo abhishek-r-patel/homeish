@@ -1,25 +1,25 @@
 // Render administrator lifecycle controls for draft and scheduled meetings.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
-import { Card } from '@/components/ui/data-display';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
-import {
-  MEETING_REASON_MAX,
-  isUnitMeeting,
-} from '@/modules/meeting/schemas/validation';
 import {
   meetingCancelInputSchema,
   meetingCheckinSetInputSchema,
   meetingVersionInputSchema,
 } from '@/modules/meeting/schemas/input-validation';
-import { MEETING_LINK_CLASS } from './shared';
+import {
+  MEETING_REASON_MAX,
+  isUnitMeeting,
+} from '@/modules/meeting/schemas/validation';
+import Link from 'next/link';
+import { useId } from 'react';
 import type { MeetingAdminActions, MeetingAdminDetailModel } from './admin';
+import { MEETING_LINK_CLASS } from './shared';
 
 function formText(form: FormData, key: string) {
   return String(form.get(key) ?? '');

@@ -1,5 +1,16 @@
 // Show unit delivery preferences, expected deliveries, pending decisions and history.
-import { Card } from '@/components/ui/data-display';
+import {
+  cancelDeliveryPreAnnouncementAction,
+  collectDeliveryAction,
+  preAnnounceDeliveryAction,
+  respondToDeliveryAction,
+  setDeliveryPreferenceAction,
+} from '@/app/(resident)/deliveries/actions';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedDateTime } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
 import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
 import {
@@ -12,17 +23,6 @@ import {
   listDeliveryUnits,
   requireDeliveryResident,
 } from '@/modules/delivery/server/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
-import { formatLocalizedDateTime } from '@/core/i18n/format';
-import type { Locale } from '@/core/i18n/locale';
-import {
-  cancelDeliveryPreAnnouncementAction,
-  collectDeliveryAction,
-  preAnnounceDeliveryAction,
-  respondToDeliveryAction,
-  setDeliveryPreferenceAction,
-} from '@/app/(resident)/deliveries/actions';
 
 function unitLabel(unit: { block: string | null; number: string }) {
   return unit.block ? `${unit.block} · ${unit.number}` : unit.number;

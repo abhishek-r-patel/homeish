@@ -3,13 +3,13 @@
 
 import { useState, useTransition } from 'react';
 import { lookupDirectoryVehicleAction } from '../../../app/directory/actions';
+import { Button } from '../../../components/ui/button';
+import { ErrorPanel } from '../../../components/ui/feedback';
+import { useUiTranslator } from '../../../components/ui/language';
+import { Card } from '../../../components/ui/record-display';
+import { TextInput } from '../../../components/ui/text-input';
 import type { ServerActionResult } from '../../../core/actions/server-action';
 import type { DirectoryGuardVehicle } from '../schemas/validation';
-import { Button } from '../../../components/ui/button';
-import { Card } from '../../../components/ui/data-display';
-import { ErrorPanel } from '../../../components/ui/feedback';
-import { TextInput } from '../../../components/ui/text-input';
-import { useUiTranslator } from '../../../components/ui/language';
 import { DIRECTORY_LABELS } from './labels';
 
 export function GuardVehicleLookup({

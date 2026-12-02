@@ -1,23 +1,25 @@
 // Compose resident meeting, detail and personal action-item screens.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import { formatLocalizedNumber } from '@/core/i18n/format';
+import { meetingActionStatusInputSchema } from '@/modules/meeting/schemas/input-validation';
 import {
   MEETING_ACTION_NOTE_MAX,
   type MeetingMemberDetail,
   type MeetingMemberList,
   type MeetingMyAction,
 } from '@/modules/meeting/schemas/validation';
-import { meetingActionStatusInputSchema } from '@/modules/meeting/schemas/input-validation';
+import Link from 'next/link';
+import { useId } from 'react';
+import { SelfCheckIn } from './resident-check-in';
+import { MeetingList, isUpcoming } from './resident-list';
 import {
   MEETING_LINK_CLASS,
   MEETING_OUTCOME_LABELS,
@@ -28,8 +30,6 @@ import {
   formatMeetingDate,
   formatMeetingDateTime,
 } from './shared';
-import { MeetingList, isUpcoming } from './resident-list';
-import { SelfCheckIn } from './resident-check-in';
 
 function formText(form: FormData, key: string) {
   return String(form.get(key) ?? '');

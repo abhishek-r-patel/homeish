@@ -1,9 +1,9 @@
 // Exercise P60 developer release notes and counts-only usage with synthetic data.
 'use client';
 
-import { Card } from '@/components/ui/data-display';
-import { DeveloperPlatformUpdates } from '@/components/updates/developer-updates';
 import { DeveloperUsageTable } from '@/components/developer/usage-table';
+import { Card } from '@/components/ui/record-display';
+import { DeveloperPlatformUpdates } from '@/components/updates/developer-updates';
 
 export default function P60DeveloperFixture() {
   return (

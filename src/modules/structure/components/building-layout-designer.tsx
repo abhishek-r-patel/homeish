@@ -1,23 +1,25 @@
 // Let admins draw and save building layouts; committee members see the same drawing read-only.
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useRef, useState, useTransition } from 'react';
 import {
   saveBuildingLayoutAction,
   setBlockActiveAction,
 } from '@/app/(admin)/admin/structure/actions';
+import { Button } from '@/components/ui/button';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import { TextInput } from '@/components/ui/text-input';
+import type { ServerActionResult } from '@/core/actions/server-action';
 import {
   BuildingDrawing,
   LayoutLegend,
   useLayoutNames,
 } from '@/modules/structure/components/building-drawing';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
-import { useUiTranslator } from '@/components/ui/language';
-import { SelectInput } from '@/components/ui/select-input';
-import { TextInput } from '@/components/ui/text-input';
-import type { ServerActionResult } from '@/core/actions/server-action';
+import {
+  addFloor,
+  addSpace,
+} from '@/modules/structure/server/building-layout-edits';
 import {
   createDraft,
   draftFromLayout,
@@ -27,13 +29,11 @@ import {
   type Notice,
 } from '@/modules/structure/server/building-layout-model';
 import {
-  addFloor,
-  addSpace,
-} from '@/modules/structure/server/building-layout-edits';
-import {
   layoutProblem,
   toSavePayload,
 } from '@/modules/structure/server/building-layout-validation';
+import { useRouter } from 'next/navigation';
+import { useRef, useState, useTransition } from 'react';
 import {
   BuildingFloorEditor,
   BuildingSpaceEditor,

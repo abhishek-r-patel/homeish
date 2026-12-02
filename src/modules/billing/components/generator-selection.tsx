@@ -1,13 +1,13 @@
 // Render Billing generation period and unit/charge selection steps.
 'use client';
 
-import Link from 'next/link';
-import type { Dispatch, SetStateAction } from 'react';
+import { Button } from '@/components/ui/button';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import type { BillingPreview } from '@/modules/billing/schemas/generation-validation';
 import type { ChargeType } from '@/modules/billing/schemas/validation';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
-import { useUiTranslator } from '@/components/ui/language';
+import Link from 'next/link';
+import type { Dispatch, SetStateAction } from 'react';
 
 type GeneratorUnit = { id: string; number: string; areaSqft: string | null };
 type GeneratorInput = {

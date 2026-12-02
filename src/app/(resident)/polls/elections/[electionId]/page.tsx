@@ -1,17 +1,17 @@
 // Let a listed resident nominate, vote, raise a dispute and read declared results.
-import { Card } from '@/components/ui/data-display';
-import { PollRouteState } from '@/modules/poll/components/shared';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { PollElectionDisputeForm } from '@/modules/poll/components/election-dispute';
 import {
   PollElectionBallotForm,
   PollElectionNominationForm,
   PollElectionNominationList,
   PollElectionPostChoiceForm,
 } from '@/modules/poll/components/election-resident';
-import { PollElectionDisputeForm } from '@/modules/poll/components/election-dispute';
+import { PollRouteState } from '@/modules/poll/components/shared';
 import { getPollMemberElection } from '@/modules/poll/server/election-operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
   title: 'Official election | Homeish',

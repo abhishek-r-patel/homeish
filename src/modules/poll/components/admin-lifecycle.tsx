@@ -1,14 +1,11 @@
 // Render regular poll draft, schedule and active-voting administrator actions.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
-import { z } from 'zod';
 import { useUiTranslator } from '@/components/ui/language';
-import { Card } from '@/components/ui/data-display';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import {
   pollDeadlineExtendInputSchema,
@@ -17,6 +14,9 @@ import {
   pollVoteInputSchema,
 } from '@/modules/poll/schemas/poll-inputs';
 import type { PollAdminVote } from '@/modules/poll/schemas/validation';
+import Link from 'next/link';
+import { useId } from 'react';
+import { z } from 'zod';
 import { PollDateTimePicker } from './admin-date-time';
 
 function formText(form: FormData, key: string) {

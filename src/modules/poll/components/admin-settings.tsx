@@ -1,15 +1,15 @@
 // Render and save the society-wide regular poll voting setting.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
-import { Card } from '@/components/ui/data-display';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { pollSettingsInputSchema } from '@/modules/poll/schemas/poll-inputs';
+import Link from 'next/link';
+import { useId } from 'react';
 
 export function PollSettingsView({
   settings,

@@ -1,17 +1,17 @@
 // Gate and display append-only annual interest settings.
 'use client';
 
-import { useId, useState, useTransition } from 'react';
 import {
   acknowledgeBillingInterestAction,
   saveBillingInterestRateAction,
 } from '@/app/(admin)/admin/billing/actions';
-import type { BillingInterestSettings } from '@/modules/billing/schemas/validation';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
+import type { BillingInterestSettings } from '@/modules/billing/schemas/validation';
+import { useId, useState, useTransition } from 'react';
 
 export function BillingInterestSettings({
   interest,

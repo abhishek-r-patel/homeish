@@ -1,5 +1,8 @@
 // Render P42.5 budget creation, copy preview and draft approval states.
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
 import {
   ExpenseBudgetApprovalForm,
   ExpenseBudgetDiscardForm,
@@ -10,8 +13,6 @@ import {
   ExpenseBudget,
   ExpenseBudgetCopyPreview,
 } from '@/modules/expense/schemas/budget-read-validation';
-import type { Locale } from '@/core/i18n/locale';
-import { translateMessage } from '@/core/i18n/messages';
 
 export function BudgetDraftSection({
   editingDraft,

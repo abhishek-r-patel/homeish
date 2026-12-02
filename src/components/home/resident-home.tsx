@@ -1,22 +1,10 @@
 // Show the resident's household balance, enabled shortcuts and recent activity.
 'use client';
 
-import Link from 'next/link';
-import { MotionConfig, motion } from 'motion/react';
 import { StatusChip, type ProductStatus } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleIconTile } from '@/components/ui/module-icon';
-import { CallGate } from '@/modules/guards/components/call-gate';
-import type { GateContact } from '@/modules/guards/server/gate-contacts';
-import {
-  billDisplayStatus,
-  todayInTimeZone,
-} from '@/modules/billing/server/format';
-import {
-  residentNextDueDate,
-  residentOutstandingTotal,
-} from '@/modules/billing/server/resident-summary';
 import type { ResidentHomeData } from '@/core/home/operations';
 import type { ResidentHomeActivity } from '@/core/home/validation';
 import {
@@ -27,10 +15,19 @@ import {
   formatLocalizedTime,
 } from '@/core/i18n/format';
 import {
-  ComingUp,
-  QuickActionTiles,
-  ResidentGraph,
-} from './dashboard-sections';
+  billDisplayStatus,
+  todayInTimeZone,
+} from '@/modules/billing/server/format';
+import {
+  residentNextDueDate,
+  residentOutstandingTotal,
+} from '@/modules/billing/server/resident-summary';
+import { CallGate } from '@/modules/guards/components/call-gate';
+import type { GateContact } from '@/modules/guards/server/gate-contacts';
+import { MotionConfig, motion } from 'motion/react';
+import Link from 'next/link';
+import { ComingUp, ResidentGraph } from './dashboard-graphs';
+import { QuickActionTiles } from './dashboard-sections';
 import {
   DuesCard,
   HomeGreeting,

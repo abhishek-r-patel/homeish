@@ -1,16 +1,26 @@
 // Let admins and committee prepare, preview and download an unsaved letter from a chosen record.
 'use client';
 
-import { useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Card, ListItem } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card, ListItem } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { formatBillingDate } from '@/modules/billing/server/format';
+import {
+  isLetterType,
+  LETTER_FOOTER,
+  LETTER_LIMITS,
+  LETTER_SOURCE_LABELS,
+  LETTER_TYPE_CONFIG,
+  letterDraftSchema,
+  type LetterDraft,
+  type LetterGenerationLog,
+  type LetterSourceType,
+  type LetterType,
+} from '@/modules/letters/schemas/validation';
 import {
   buildLetterText,
   hasPlaceholders,
@@ -19,18 +29,8 @@ import {
   type LetterSociety,
   type LetterSource,
 } from '@/modules/letters/server/content';
-import {
-  LETTER_FOOTER,
-  LETTER_LIMITS,
-  LETTER_SOURCE_LABELS,
-  LETTER_TYPE_CONFIG,
-  isLetterType,
-  letterDraftSchema,
-  type LetterDraft,
-  type LetterGenerationLog,
-  type LetterSourceType,
-  type LetterType,
-} from '@/modules/letters/schemas/validation';
+import { useRouter } from 'next/navigation';
+import { useMemo, useState } from 'react';
 import {
   downloadFromServer,
   saveBlob,

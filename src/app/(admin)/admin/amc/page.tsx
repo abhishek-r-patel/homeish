@@ -1,25 +1,26 @@
 // Show administrator AMC management and committee read-only contract history.
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { FeatureTabs } from '@/components/home/feature-tabs';
+import { StatusChip } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { AppError } from '@/core/errors';
+import { getFeatureTabs } from '@/core/home/feature-tabs';
+import {
+  formatLocalizedCurrency,
+  formatLocalizedDate,
+} from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   AmcContractForm,
   AmcExpirySettingsForm,
   AmcScheduleForm,
   AmcVisitForm,
 } from '@/modules/amc/components/controls';
-import { getAssetFormOptions } from '@/modules/asset/server/operations';
-import { AppError } from '@/core/errors';
 import {
-  getAmcWorkspace,
   filterAmcContracts,
+  getAmcWorkspace,
 } from '@/modules/amc/server/operations';
-import {
-  formatLocalizedCurrency,
-  formatLocalizedDate,
-} from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { FeatureTabs } from '@/components/home/feature-tabs';
-import { getFeatureTabs } from '@/core/home/feature-tabs';
+import { getAssetFormOptions } from '@/modules/asset/server/operations';
 export const metadata = {
   title: 'AMC | Homeish',
   robots: { index: false, follow: false },

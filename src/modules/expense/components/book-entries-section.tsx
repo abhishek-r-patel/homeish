@@ -1,17 +1,5 @@
 // Render the P16 cash-and-bank book filters, entries and reversal forms.
-import { Card } from '@/components/ui/data-display';
-import { ExpenseReverseForm } from '@/modules/expense/components/book-entry-forms';
-import { ExpenseTransferReverseForm } from '@/modules/expense/components/transfer-forms';
-import { ExpensePager } from '@/modules/expense/components/nav';
-import {
-  getExpenseWorkspace,
-  listExpenseEntries,
-} from '@/modules/expense/server/book-read-operations';
-import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
-import {
-  entrySourceLabel,
-  incomeSourceLabel,
-} from '@/modules/expense/server/export-format';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
@@ -19,6 +7,18 @@ import {
 } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { ExpenseReverseForm } from '@/modules/expense/components/book-entry-forms';
+import { ExpensePager } from '@/modules/expense/components/nav';
+import { ExpenseTransferReverseForm } from '@/modules/expense/components/transfer-forms';
+import {
+  getExpenseWorkspace,
+  listExpenseEntries,
+} from '@/modules/expense/server/book-read-operations';
+import {
+  entrySourceLabel,
+  incomeSourceLabel,
+} from '@/modules/expense/server/export-format';
+import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
 
 export function ExpenseBookEntries({
   account,

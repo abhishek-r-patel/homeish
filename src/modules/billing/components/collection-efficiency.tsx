@@ -2,10 +2,10 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, StatTile } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
-import { billingDate, billingMoney } from './presentation';
+import { Card, StatTile } from '@/components/ui/record-display';
 import type { BillingCollectionEfficiency } from '@/modules/billing/schemas/recovery-validation';
+import { billingDate, billingMoney } from './presentation';
 export function CollectionEfficiencyPanel({
   report,
 }: {

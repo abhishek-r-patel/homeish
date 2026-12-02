@@ -1,23 +1,23 @@
 // Exercise the P43.2 monthly collection, P43.3 dues follow-up and P43.5 meeting summary views with synthetic data.
 'use client';
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { AdminShell } from '@/components/app-shells';
+import { LanguageProvider } from '@/components/language-provider';
+import { AdminShell } from '@/components/shell-views';
+import { Banner } from '@/components/ui/feedback';
+import type { ModuleKey } from '@/core/modules';
+import type { ReportPeriod } from '@/modules/analytics/server/report-period';
 import {
   DuesFollowUpPanel,
   MonthlyCollectionPanel,
 } from '@/modules/billing/components/collection-reports';
-import { LanguageProvider } from '@/components/language-provider';
-import { MeetingSummaryView } from '@/modules/meeting/components/summary';
-import { Banner } from '@/components/ui/feedback';
-import type { ReportPeriod } from '@/modules/analytics/server/report-period';
 import type {
   BillingDuesFollowUp,
   BillingMonthlyCollection,
 } from '@/modules/billing/schemas/collection-validation';
+import { MeetingSummaryView } from '@/modules/meeting/components/summary';
 import type { MeetingGovernanceSummary } from '@/modules/meeting/schemas/summary-validation';
-import type { ModuleKey } from '@/core/modules';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
 const enabledModules: ModuleKey[] = ['core', 'billing', 'meeting'];
 const periodHrefs: Record<ReportPeriod, string> = {

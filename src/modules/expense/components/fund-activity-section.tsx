@@ -1,23 +1,23 @@
 // Render P40 balances, suggested mappings and entry allocations.
-import { Card } from '@/components/ui/data-display';
-import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
-import { ExpenseFundAllocationCorrectionForm } from '@/modules/expense/components/fund-correction-forms';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedCurrency } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
 import {
   ExpenseFundAllocationForm,
   ExpenseFundBulkSuggestionsForm,
 } from '@/modules/expense/components/fund-allocation-forms';
-import { ExpenseFundMappingForm } from '@/modules/expense/components/fund-setup-forms';
-import { ExpensePager } from '@/modules/expense/components/nav';
-import { formatLocalizedCurrency } from '@/core/i18n/format';
+import { ExpenseFundAllocationCorrectionForm } from '@/modules/expense/components/fund-correction-forms';
 import { localizedFundDate } from '@/modules/expense/components/fund-display';
-import { translateMessage } from '@/core/i18n/messages';
 import type {
   ExpenseFundActivity,
   ExpenseFundBillingMappings,
   ExpenseFundBillingSuggestions,
   ExpenseFunds,
 } from '@/modules/expense/components/fund-section-types';
-import type { Locale } from '@/core/i18n/locale';
+import { ExpenseFundMappingForm } from '@/modules/expense/components/fund-setup-forms';
+import { ExpensePager } from '@/modules/expense/components/nav';
+import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
 
 export function FundActivitySection({
   activity,

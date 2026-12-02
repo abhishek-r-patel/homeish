@@ -1,6 +1,5 @@
 // Show a resident's slots, linked vehicles, waitlist requests, visitor passes and wrong-parking reports.
 'use client';
-import { Card } from '@/components/ui/data-display';
 import {
   DatePicker,
   TimePicker,
@@ -8,6 +7,7 @@ import {
 } from '@/components/ui/date-time-inputs';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';

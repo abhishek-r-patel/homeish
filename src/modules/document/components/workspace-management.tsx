@@ -1,8 +1,7 @@
 // Render the writable document publishing and folder-management panels.
 'use client';
 
-import { Card } from '@/components/ui/data-display';
-import type { DocumentSelection } from './workspace';
+import { Card } from '@/components/ui/record-display';
 import type { DocumentWorkspace } from '@/modules/document/schemas/document-validation';
 import {
   DocumentFolderArchiveForm,
@@ -11,6 +10,7 @@ import {
 } from './admin';
 import type { DocumentActions } from './files';
 import { useDocumentPresentation } from './presentation';
+import type { DocumentSelection } from './workspace';
 
 export function DocumentWorkspaceManagement({
   workspace,

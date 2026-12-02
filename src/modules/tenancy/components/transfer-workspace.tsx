@@ -1,40 +1,42 @@
 // Present the transfer tab, one-society warning and privacy-scoped case list.
 'use client';
 
-import { useId, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import {
   acknowledgeClearanceWarningAction,
   saveTransferCaseAction,
 } from '@/app/(resident)/tenancy/actions';
+import { Button } from '@/components/ui/button';
+import { Combobox } from '@/components/ui/combobox';
+import { DatePicker } from '@/components/ui/date-time-inputs';
+import { Banner, EmptyState } from '@/components/ui/feedback';
+import {
+  ModuleActionForm,
+  type ModuleFormAction,
+} from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { Pagination, type PageSize } from '@/components/ui/table-controls';
+import { TextInput } from '@/components/ui/text-input';
+import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
+import type { TenancyWorkspace } from '@/modules/tenancy/schemas/moves/validation';
+import type { ClearanceDues } from '@/modules/tenancy/schemas/transfers/validation';
 import {
   CLEARANCE_WARNING,
   clearanceAcknowledgementInputSchema,
   transferCaseInputSchema,
   transferStageSchema,
+  type TenancyCertificate,
   type TransferCaseDetail,
   type TransferCasesPage,
-  type TenancyCertificate,
 } from '@/modules/tenancy/schemas/transfers/validation';
-import type { ClearanceDues } from '@/modules/tenancy/schemas/transfers/validation';
-import type { TenancyWorkspace } from '@/modules/tenancy/schemas/moves/validation';
-import { TRANSFER_STAGE_LABELS } from '@/modules/tenancy/server/transfers/presentation';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
-import { DatePicker } from '@/components/ui/date-time-inputs';
-import { Banner, EmptyState } from '@/components/ui/feedback';
-import { Combobox } from '@/components/ui/combobox';
 import {
-  ModuleActionForm,
-  type ModuleFormAction,
-} from '@/components/ui/module-action-form';
-import { TextInput } from '@/components/ui/text-input';
-import { Pagination, type PageSize } from '@/components/ui/table-controls';
+  CERTIFICATE_KIND_LABELS,
+  TRANSFER_STAGE_LABELS,
+} from '@/modules/tenancy/server/transfers/presentation';
+import { useRouter } from 'next/navigation';
+import { useId, useState } from 'react';
 import { useTenancyPresentation } from './presentation';
 import { TransferCaseView } from './transfer-detail';
-import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import { TransferDocumentLink } from './transfer-files';
-import { CERTIFICATE_KIND_LABELS } from '@/modules/tenancy/server/transfers/presentation';
 import { TenancyAdminTabs } from './transfer-tabs';
 
 export function TransferCreateForm({

@@ -1,8 +1,8 @@
 // Let guards see active visitor passes, look up a slot holder and report wrong parking.
 'use client';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
 import type { ParkingGuardBoard } from '@/modules/parking/schemas/validation';
 import {

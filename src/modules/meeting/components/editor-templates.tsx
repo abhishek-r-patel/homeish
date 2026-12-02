@@ -1,27 +1,27 @@
 // Manage society agenda templates without changing existing meeting copies.
 'use client';
-import { useId, useState } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
 import { CheckboxInput } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
-import {
-  MEETING_TEMPLATE_NAME_MAX,
-  MEETING_TYPES,
-  type MeetingType,
-} from '@/modules/meeting/schemas/validation';
 import {
   meetingAgendaTemplateArchiveInputSchema,
   meetingAgendaTemplateInputSchema,
   type MeetingAgendaTemplate,
 } from '@/modules/meeting/schemas/template-validation';
-import { MEETING_TYPE_NAMES } from './shared';
+import {
+  MEETING_TEMPLATE_NAME_MAX,
+  MEETING_TYPES,
+  type MeetingType,
+} from '@/modules/meeting/schemas/validation';
+import { useId, useState } from 'react';
 import { AgendaEditor, type AgendaDraft } from './editor-agenda';
+import { MEETING_TYPE_NAMES } from './shared';
 export function AgendaTemplateManager({
   saveAction,
   archiveAction,

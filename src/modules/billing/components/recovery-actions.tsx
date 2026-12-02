@@ -1,19 +1,19 @@
 // Record internal recovery follow-ups without sending messages or notices.
 'use client';
 
-import { useState, type FormEvent } from 'react';
 import { saveBillingRecoveryActionAction } from '@/app/(admin)/admin/billing/actions';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { DatePicker } from '@/components/ui/date-time-inputs';
-import { SelectInput, type SelectOption } from '@/components/ui/select-input';
 import { useUiTranslator } from '@/components/ui/language';
-import { billingDate } from './presentation';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput, type SelectOption } from '@/components/ui/select-input';
 import type {
   BillingRecoveryAction,
   BillingRecoveryAdmin,
 } from '@/modules/billing/schemas/recovery-validation';
+import { useState, type FormEvent } from 'react';
 import { ActionResult, useBillingAction } from './action-state';
+import { billingDate } from './presentation';
 
 type UnitOption = { id: string; number: string };
 

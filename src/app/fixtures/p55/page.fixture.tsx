@@ -4,11 +4,11 @@
 import {
   DeveloperFeatureRequests,
   DeveloperOnboardingForm,
-} from '@/components/developer/console-controls';
+} from '@/components/developer/onboarding-controls';
 import { FeatureList } from '@/components/home/feature-list';
 import { SocietyCalendar } from '@/components/home/society-calendar';
 import { LanguageProvider } from '@/components/language-provider';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
 
 const month = '2026-11';
 

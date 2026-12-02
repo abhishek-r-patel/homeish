@@ -1,20 +1,20 @@
 // Adjust published bills through audited waiver and cancellation flows.
 'use client';
 
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
-import { ConfirmDialog, Dialog } from '@/components/ui/dialog';
-import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
-import { useUiTranslator } from '@/components/ui/language';
 import { waiveBillingBillAction } from '@/app/(admin)/admin/billing/actions';
-import { billingMoney } from './presentation';
+import { Button } from '@/components/ui/button';
+import { ConfirmDialog, Dialog } from '@/components/ui/dialog';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import type { BillingBillDetails } from '@/modules/billing/schemas/validation';
+import { useState } from 'react';
 import {
   ActionResult,
-  useBillingFieldError,
   useBillingAction,
+  useBillingFieldError,
 } from './action-state';
+import { billingMoney } from './presentation';
 export function BillAdminActions({ bill }: { bill: BillingBillDetails }) {
   const { locale, translate: t, translateFeedback } = useUiTranslator();
   const fieldError = useBillingFieldError();

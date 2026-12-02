@@ -1,18 +1,18 @@
 // Render public and private unit ballots without exposing private choices.
 'use client';
-import { useId, useState } from 'react';
 import { CheckboxInput, RadioInput } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import {
   pollPrivateBallotInputSchema,
   pollPublicBallotInputSchema,
 } from '@/modules/poll/schemas/poll-inputs';
 import type { PollMemberVote } from '@/modules/poll/schemas/validation';
+import { useId, useState } from 'react';
 
 function ballotActionInput(form: FormData, name: string) {
   return form.getAll(name).map((value) => String(value));

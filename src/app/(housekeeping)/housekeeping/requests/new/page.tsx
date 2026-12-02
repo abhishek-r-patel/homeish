@@ -1,9 +1,9 @@
 // Let housekeeping supervisors log a request reported by a resident or found on site.
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { ServiceRequestLogForm } from '@/modules/service-requests/components/log-form';
 import { getServiceRequestLogOptions } from '@/modules/service-requests/server/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
   title: 'Log a request | Homeish',

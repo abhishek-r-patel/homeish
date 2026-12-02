@@ -1,15 +1,15 @@
 // Render resident pre-approval cards and visitor history.
 'use client';
 
-import { Card } from '@/components/ui/data-display';
-import { VisitorActionForm } from './action-form';
-import { GuestPassShare } from './guest-pass-share';
-import type { VisitorEntry, VisitorPreApproval } from '../schemas/visitor';
-import { useUiTranslator } from '@/components/ui/language';
 import {
   cancelVisitorPreApprovalAction,
   recordVisitorPreApprovalShareAction,
 } from '@/app/(resident)/visitors/actions';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import type { VisitorEntry, VisitorPreApproval } from '../schemas/visitor';
+import { VisitorActionForm } from './action-form';
+import { GuestPassShare } from './guest-pass-share';
 
 export function ResidentVisitorHistory({
   entries,

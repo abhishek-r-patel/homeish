@@ -1,11 +1,11 @@
 // Show the current resident's household and approver controls.
-import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
-import { HouseholdDirectory } from '@/modules/members/components/household-controls';
+import { Card } from '@/components/ui/record-display';
 import { AppError } from '@/core/errors';
-import { getHouseholdMembers } from '@/modules/members/server/household-operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { HouseholdDirectory } from '@/modules/members/components/household-controls';
+import { getHouseholdMembers } from '@/modules/members/server/household-operations';
 
 export const metadata = {
   title: 'My Household | Homeish',

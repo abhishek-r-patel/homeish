@@ -1,13 +1,14 @@
 // Show only the current party's D-85 unit handovers and acknowledgement control.
 'use client';
 import { acknowledgeUnitHandoverAction } from '@/app/(resident)/tenancy/actions';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
-import { useUiTranslator } from '@/components/ui/language';
 import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import { UnitHandoverFileLink } from './handover-file-link';
 

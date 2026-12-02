@@ -4,30 +4,30 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import * as defaultActions from '../../../app/directory/actions';
+import { Button } from '../../../components/ui/button';
+import { EmptyState, ErrorPanel } from '../../../components/ui/feedback';
+import { useUiTranslator } from '../../../components/ui/language';
+import { Card } from '../../../components/ui/record-display';
+import { SelectInput } from '../../../components/ui/select-input';
+import {
+  Pagination,
+  type PageSize,
+} from '../../../components/ui/table-controls';
 import type {
   DirectoryEmergencyContact,
   DirectoryPage,
   DirectoryResident,
   DirectoryVehicle,
 } from '../schemas/validation';
-import { Button } from '../../../components/ui/button';
-import { Card } from '../../../components/ui/data-display';
-import { EmptyState, ErrorPanel } from '../../../components/ui/feedback';
-import { SelectInput } from '../../../components/ui/select-input';
-import {
-  Pagination,
-  type PageSize,
-} from '../../../components/ui/table-controls';
-import { useUiTranslator } from '../../../components/ui/language';
 import { DIRECTORY_LABELS } from './labels';
 
+import { ManagementResidentList } from './management-resident-list';
 import {
   AdminContactForm,
   AdminVehicleForm,
   DeactivateContactForm,
   DeactivateVehicleForm,
 } from './management-write-forms';
-import { ManagementResidentList } from './management-resident-list';
 type SocietyUnit = { id: string; number: string };
 type ReadRetry = { pageSize: PageSize } & (
   | {

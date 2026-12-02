@@ -1,5 +1,11 @@
 // Show the society delivery log and administrator-only delivery settings.
-import { Card } from '@/components/ui/data-display';
+import { updateDeliverySettingsAction } from '@/app/(admin)/admin/deliveries/actions';
+import { FeatureTabs } from '@/components/home/feature-tabs';
+import { Card } from '@/components/ui/record-display';
+import { getFeatureTabs } from '@/core/home/feature-tabs';
+import { formatLocalizedDateTime } from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
 import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
 import {
@@ -10,12 +16,6 @@ import {
   listDeliveryEntries,
   listDeliveryUnits,
 } from '@/modules/delivery/server/operations';
-import { formatLocalizedDateTime } from '@/core/i18n/format';
-import { updateDeliverySettingsAction } from '@/app/(admin)/admin/deliveries/actions';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { FeatureTabs } from '@/components/home/feature-tabs';
-import { getFeatureTabs } from '@/core/home/feature-tabs';
 
 function dateTime(value: string, locale: 'en' | 'hi', timeZone: string) {
   return formatLocalizedDateTime(new Date(value), locale, {

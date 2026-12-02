@@ -1,19 +1,19 @@
 // Render paginated Billing bill, payment and fine sections for admins.
 
-import Link from 'next/link';
-import { AddFineForm, RecordPaymentButton } from './payment-recording';
-import { PaymentReviewQueue } from './payment-review';
-import { BillsTable, PaymentsTable } from './tables';
-import { Card } from '@/components/ui/data-display';
-import { primaryLinkClass, textLinkClass } from './styles';
+import { Card } from '@/components/ui/record-display';
 import { formatLocalizedNumber } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   listBillingBills,
   listBillingPayments,
   listBillingUnits,
 } from '@/modules/billing/server/operations';
+import Link from 'next/link';
+import { AddFineForm, RecordPaymentButton } from './payment-recording';
+import { PaymentReviewQueue } from './payment-review';
+import { primaryLinkClass, textLinkClass } from './styles';
+import { BillsTable, PaymentsTable } from './tables';
 
 type TabId =
   | 'bills'

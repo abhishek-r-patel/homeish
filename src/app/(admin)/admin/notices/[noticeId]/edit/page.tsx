@@ -1,15 +1,15 @@
 // Edit a notice: published ones without notifying residents again, planned ones before posting.
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { NoticeForm } from '@/modules/notices/components/notice-form';
 import {
   getNoticeComposeOptions,
   getNoticeDetail,
 } from '@/modules/notices/server/reads';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { z } from 'zod';
 import { getNoticeReachAction } from '../../actions';
 
 export const metadata = {

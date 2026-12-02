@@ -1,16 +1,14 @@
 // Show resident polls, own-unit ballots, results and representative choices.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card, ListItem } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card, ListItem } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import { pollRepresentativeSetInputSchema } from '@/modules/poll/schemas/poll-inputs';
 import type {
   PollMemberList,
@@ -18,8 +16,10 @@ import type {
   PollRepresentatives,
   PollResults,
 } from '@/modules/poll/schemas/validation';
-import { PollResultsView, PollStatus, formatPollDateTime } from './shared';
+import Link from 'next/link';
+import { useId } from 'react';
 import { ResidentPollBallots } from './resident-ballots';
+import { PollResultsView, PollStatus, formatPollDateTime } from './shared';
 
 export function ResidentPollListView({ polls }: { polls: PollMemberList }) {
   const { locale, translate: t } = useUiTranslator();

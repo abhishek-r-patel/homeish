@@ -1,31 +1,31 @@
 // Load the P16 Accounts book data and compose module-owned sections.
-import {
-  ExpenseDecisionForm,
-  ExpenseIncomeForm,
-  ExpenseRecordForm,
-} from '@/modules/expense/components/book-entry-forms';
+import { FeatureTabs } from '@/components/home/feature-tabs';
+import { Card, StatTile } from '@/components/ui/record-display';
+import { getFeatureTabs } from '@/core/home/feature-tabs';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
   formatLocalizedNumber,
 } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ExpenseBookEntries } from '@/modules/expense/components/book-entries-section';
+import {
+  ExpenseDecisionForm,
+  ExpenseIncomeForm,
+  ExpenseRecordForm,
+} from '@/modules/expense/components/book-entry-forms';
+import { ExpenseNav, ExpensePager } from '@/modules/expense/components/nav';
+import { ExpenseTransferForm } from '@/modules/expense/components/transfer-forms';
+import { EXPENSE_STATUSES } from '@/modules/expense/schemas/account-validation';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
 import {
   getExpenseWorkspace,
   listExpenseEntries,
   listExpenses,
 } from '@/modules/expense/server/book-read-operations';
-import { Card, StatTile } from '@/components/ui/data-display';
 import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
-import { EXPENSE_STATUSES } from '@/modules/expense/schemas/account-validation';
-import { ExpenseBookEntries } from '@/modules/expense/components/book-entries-section';
-import { ExpenseNav, ExpensePager } from '@/modules/expense/components/nav';
-import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
-import { ExpenseTransferForm } from '@/modules/expense/components/transfer-forms';
-import { FeatureTabs } from '@/components/home/feature-tabs';
-import { getFeatureTabs } from '@/core/home/feature-tabs';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import type { Locale } from '@/core/i18n/locale';
 import Link from 'next/link';
 
 function pageNumber(value: string | undefined) {

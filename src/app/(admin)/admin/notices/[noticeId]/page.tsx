@@ -1,8 +1,7 @@
 // Manager view of one notice with its reach, read count and controls.
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { NoticeManageControls } from '@/modules/notices/components/manage-controls';
 import {
   NoticeStatusChips,
@@ -14,13 +13,14 @@ import {
   NoticePlanForm,
   NoticePlanProposals,
 } from '@/modules/notices/components/plan-form';
-import { getNoticeDetail } from '@/modules/notices/server/reads';
 import type {
   NoticePlanningStatus,
   NoticePriority,
 } from '@/modules/notices/schemas/validation';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
+import { getNoticeDetail } from '@/modules/notices/server/reads';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { z } from 'zod';
 
 const PLANNING_STATUS_LABELS: Record<NoticePlanningStatus, string> = {
   draft: 'Draft',

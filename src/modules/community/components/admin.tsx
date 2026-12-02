@@ -1,16 +1,10 @@
 // Render the administrator's Community review queue, item decisions, groups and muted residents.
 'use client';
-import Link from 'next/link';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card, ListItem } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
-import {
-  COMMUNITY_LISTING_TYPE_LABELS,
-  COMMUNITY_TARGET_LABELS,
-  excerpt,
-} from '@/modules/community/server/presentation';
+import { Card, ListItem } from '@/components/ui/record-display';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
   type CommunityAdminGroups,
   type CommunityAdminItem,
@@ -25,6 +19,19 @@ import {
   type CommunitySettingsResult,
   type CommunityTargetType,
 } from '@/modules/community/schemas/validation-common';
+import {
+  COMMUNITY_LISTING_TYPE_LABELS,
+  COMMUNITY_TARGET_LABELS,
+  excerpt,
+} from '@/modules/community/server/presentation';
+import Link from 'next/link';
+import { CommunityMuteSettingsCard, GroupForm } from './admin-forms';
+import { CommunityAdminItemPanels } from './admin-item-panels';
+import {
+  CommunityAdminGroupList,
+  CommunityMemberMuteSearch,
+  CommunityMutedResidentList,
+} from './admin-panels';
 import { CommunityPhotoGallery, type CommunityPhotoUrls } from './photos';
 import {
   COMMUNITY_LINK_CLASS,
@@ -35,13 +42,6 @@ import {
   formatCommunityDateTime,
   formatCommunityPrice,
 } from './shared';
-import { CommunityMuteSettingsCard, GroupForm } from './admin-forms';
-import {
-  CommunityAdminGroupList,
-  CommunityMemberMuteSearch,
-  CommunityMutedResidentList,
-} from './admin-panels';
-import { CommunityAdminItemPanels } from './admin-item-panels';
 
 export type CommunityAdminActions = {
   moderate: ModuleFormAction;

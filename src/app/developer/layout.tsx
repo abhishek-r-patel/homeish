@@ -1,9 +1,9 @@
 // Developer route boundary with its isolated dark shell.
-import type { ReactNode } from 'react';
-import { redirect } from 'next/navigation';
+import { DeveloperShell } from '@/components/shell-views';
 import { AppError, createRequestId } from '@/core/errors';
 import { buildRequestContext } from '@/core/tenancy/request-context';
-import { DeveloperShell } from '@/components/app-shells';
+import { redirect } from 'next/navigation';
+import type { ReactNode } from 'react';
 
 export default async function DeveloperLayout({
   children,

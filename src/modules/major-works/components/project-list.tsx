@@ -1,7 +1,13 @@
 // Present P50.1 project, budget and spend details with role-gated controls.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import {
+  formatLocalizedCurrency,
+  formatLocalizedDate,
+} from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { MajorWorksAdminList } from '@/modules/major-works/schemas/summary-validation';
+import Link from 'next/link';
 import {
   CATEGORY_LABELS,
   MajorWorksProjectForm,
@@ -9,19 +15,13 @@ import {
   STATUS_LABELS,
 } from './project-forms';
 import {
-  MajorWorksBudgetForm,
-  MajorWorksStatusForm,
-} from './status-budget-forms';
-import {
   MajorWorksSpendTagForm,
   MajorWorksSpendTagRemoveForm,
 } from './spend-forms';
-import { MajorWorksAdminList } from '@/modules/major-works/schemas/summary-validation';
 import {
-  formatLocalizedCurrency,
-  formatLocalizedDate,
-} from '@/core/i18n/format';
-import { translateMessage } from '@/core/i18n/messages';
+  MajorWorksBudgetForm,
+  MajorWorksStatusForm,
+} from './status-budget-forms';
 
 export function MajorWorksProjectList({
   locale,

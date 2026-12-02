@@ -1,13 +1,13 @@
 // Render P42.5 actuals, month-by-head and cash-flow report cards.
-import { Card } from '@/components/ui/data-display';
-import { ExpenseBudgetReportTable } from '@/modules/expense/components/budget-report-table';
-import { ExpenseBudgetReport } from '@/modules/expense/schemas/budget-read-validation';
-import type { Locale } from '@/core/i18n/locale';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { ExpenseBudgetReportTable } from '@/modules/expense/components/budget-report-table';
+import { ExpenseBudgetReport } from '@/modules/expense/schemas/budget-read-validation';
 
 export function BudgetReportCards({
   budgetExport,

@@ -1,8 +1,27 @@
 // Load the P40 fund data and compose the module-owned screen sections.
+import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedCurrency } from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { FundActivitySection } from '@/modules/expense/components/fund-activity-section';
+import { FundAllocationRecordsSection } from '@/modules/expense/components/fund-allocation-records-section';
+import { localizedFundDate } from '@/modules/expense/components/fund-display';
+import { FundInvestmentSection } from '@/modules/expense/components/fund-investment-section';
+import { FundReportSection } from '@/modules/expense/components/fund-report-section';
+import type {
+  ExpenseFundWorks,
+  ExpenseFunds,
+} from '@/modules/expense/components/fund-section-types';
+import { FundSetupSection } from '@/modules/expense/components/fund-setup-section';
 import {
   ExpenseFundWorkForm,
   ExpenseFundWorkLinkForm,
 } from '@/modules/expense/components/fund-work-forms';
+import { ExpenseNav } from '@/modules/expense/components/nav';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
+import { EXPENSE_FUND_WARNING } from '@/modules/expense/schemas/fund-input-validation';
 import {
   getExpenseBillingCollectionSuggestions,
   getExpenseFundActivity,
@@ -21,25 +40,6 @@ import {
   getExpenseFundReconciliation,
   getExpenseFundReport,
 } from '@/modules/expense/server/fund-report-operations';
-import { Banner } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
-import { EXPENSE_FUND_WARNING } from '@/modules/expense/schemas/fund-input-validation';
-import { ExpenseNav } from '@/modules/expense/components/nav';
-import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
-import { formatLocalizedCurrency } from '@/core/i18n/format';
-import { FundActivitySection } from '@/modules/expense/components/fund-activity-section';
-import { FundAllocationRecordsSection } from '@/modules/expense/components/fund-allocation-records-section';
-import { FundInvestmentSection } from '@/modules/expense/components/fund-investment-section';
-import { FundReportSection } from '@/modules/expense/components/fund-report-section';
-import { FundSetupSection } from '@/modules/expense/components/fund-setup-section';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { localizedFundDate } from '@/modules/expense/components/fund-display';
-import { translateMessage } from '@/core/i18n/messages';
-import type {
-  ExpenseFundWorks,
-  ExpenseFunds,
-} from '@/modules/expense/components/fund-section-types';
-import type { Locale } from '@/core/i18n/locale';
 
 function pageNumber(value: string | undefined) {
   const page = Number(value);

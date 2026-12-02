@@ -1,27 +1,27 @@
 // Resident billing home: amount due, bills, unit ledger and receipts.
-import Link from 'next/link';
+import { Banner, EmptyState } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import {
+  formatLocalizedCurrency,
+  formatLocalizedDate,
+} from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ResidentBillsTotalCard } from '@/modules/billing/components/resident-total-card';
 import { textLinkClass } from '@/modules/billing/components/styles';
 import {
   BillsTable,
   LedgerTable,
   PaymentsTable,
 } from '@/modules/billing/components/tables';
-import { Card } from '@/components/ui/data-display';
-import { ResidentBillsTotalCard } from '@/modules/billing/components/resident-total-card';
-import { Banner, EmptyState } from '@/components/ui/feedback';
 import { todayInTimeZone } from '@/modules/billing/server/format';
+import { getResidentBilling } from '@/modules/billing/server/operations';
 import {
   residentNextDueDate,
   residentOutstandingTotal,
 } from '@/modules/billing/server/resident-summary';
-import {
-  formatLocalizedCurrency,
-  formatLocalizedDate,
-} from '@/core/i18n/format';
-import type { Locale } from '@/core/i18n/locale';
-import { getResidentBilling } from '@/modules/billing/server/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import Link from 'next/link';
 
 const TABS = [
   { id: 'bills', label: 'Bills' },

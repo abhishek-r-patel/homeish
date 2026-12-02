@@ -1,21 +1,21 @@
 // Reconcile a bank account: statement items against book entries, never posting differences.
-import { Card } from '@/components/ui/data-display';
-import {
-  StatementCancelForm,
-  StatementItemForm,
-  StatementMatchForm,
-} from '@/modules/expense/components/reconciliation-controls';
-import { ExpenseNav, ExpensePager } from '@/modules/expense/components/nav';
-import { getExpenseWorkspace } from '@/modules/expense/server/book-read-operations';
-import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
-import { getReconciliation } from '@/modules/expense/server/reconciliation-operations';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
   formatLocalizedNumber,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ExpenseNav, ExpensePager } from '@/modules/expense/components/nav';
+import {
+  StatementCancelForm,
+  StatementItemForm,
+  StatementMatchForm,
+} from '@/modules/expense/components/reconciliation-controls';
+import { getExpenseWorkspace } from '@/modules/expense/server/book-read-operations';
+import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
+import { getReconciliation } from '@/modules/expense/server/reconciliation-operations';
 
 export const metadata = {
   title: 'Bank reconciliation | Homeish',

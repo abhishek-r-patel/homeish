@@ -1,14 +1,14 @@
 // Admin route boundary with its responsive navigation shell.
-import type { ReactNode } from 'react';
-import { AdminShell, CommitteeShell } from '@/components/app-shells';
-import { buildRequestContext } from '@/core/tenancy/request-context';
-import { AppError, createRequestId } from '@/core/errors';
-import { LanguageProvider } from '@/components/language-provider';
-import { getShellData } from '@/core/tenancy/shell-data';
 import { switchPlaceAction, switchSocietyAction } from '@/app/(auth)/actions';
-import { getAllowedQuickActions } from '@/core/home/workspace-operations';
+import { LanguageProvider } from '@/components/language-provider';
+import { AdminShell, CommitteeShell } from '@/components/shell-views';
 import { getAuditHistoryAccess } from '@/core/audit/history';
+import { AppError, createRequestId } from '@/core/errors';
+import { getAllowedQuickActions } from '@/core/home/workspace-operations';
 import { PERMISSION_MAPS } from '@/core/permissions';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import { getShellData } from '@/core/tenancy/shell-data';
+import type { ReactNode } from 'react';
 
 export default async function AdminLayout({
   children,

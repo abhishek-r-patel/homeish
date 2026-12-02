@@ -1,8 +1,9 @@
 // Show P50.5 per-unit consent and redevelopment milestones.
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { Banner } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedDate } from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   MajorWorksConsentMethodForm,
   MajorWorksConsentPollForm,
@@ -12,9 +13,8 @@ import {
 import { getMajorWorksConsents } from '@/modules/major-works/server/proposal-consent-operations';
 import { listMajorWorksProposals } from '@/modules/major-works/server/proposal-lifecycle-operations';
 import { listMajorWorksMilestones } from '@/modules/major-works/server/proposal-milestone-operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { formatLocalizedDate } from '@/core/i18n/format';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 export const metadata = {
   title: 'Consent and milestones | Major works | Homeish',

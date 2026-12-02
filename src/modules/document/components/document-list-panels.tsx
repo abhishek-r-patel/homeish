@@ -1,18 +1,16 @@
 // Render document rows and the audited version-history panel.
 'use client';
-import { Card } from '@/components/ui/data-display';
-import {
-  DOCUMENT_UNIT_AUDIENCE_LABELS,
-  documentFileKind,
-  formatDocumentFileSize,
-} from '@/modules/document/server/presentation';
+import { Card } from '@/components/ui/record-display';
 import type {
   DocumentDetail,
   DocumentItem,
   DocumentWorkspace,
 } from '@/modules/document/schemas/document-validation';
-import type { DocumentMode, DocumentSelection } from './workspace';
-import { documentHref } from './workspace';
+import {
+  DOCUMENT_UNIT_AUDIENCE_LABELS,
+  documentFileKind,
+  formatDocumentFileSize,
+} from '@/modules/document/server/presentation';
 import {
   DocumentArchiveForm,
   DocumentDetailsForm,
@@ -21,6 +19,8 @@ import {
 } from './admin';
 import { DocumentDownloadButton, type DocumentActions } from './files';
 import { useDocumentPresentation } from './presentation';
+import type { DocumentMode, DocumentSelection } from './workspace';
+import { documentHref } from './workspace';
 
 const linkClass =
   'inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus';

@@ -1,14 +1,14 @@
 // Show the read-only helpdesk report and daily-check summary as tables with simple bars.
 'use client';
 
-import { useUiTranslator } from '@/components/ui/language';
-import { Card, StatTile } from '@/components/ui/data-display';
 import { serviceRequestStageData } from '@/components/ui/chart-data';
-import { PRIORITY_OPTIONS } from './priority-field';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card, StatTile } from '@/components/ui/record-display';
 import type {
   ServiceRequestReport,
   ServiceRequestRoundsReport,
 } from '@/modules/service-requests/schemas/report-validation';
+import { PRIORITY_OPTIONS } from './priority-field';
 
 const cellClass = 'border-b border-rule px-space-2 py-space-2 text-left';
 

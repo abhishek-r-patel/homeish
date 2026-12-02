@@ -1,16 +1,16 @@
 // Responsive billing tables shared by admin and resident screens.
 'use client';
 
-import { DataTable } from '@/components/ui/table-controls';
 import { StatusChip } from '@/components/ui/data-display';
-import { billDisplayStatus } from '@/modules/billing/server/format';
-import { formatLocalizedDate } from '@/core/i18n/format';
+import { DataTable } from '@/components/ui/data-table';
 import { useUiTranslator } from '@/components/ui/language';
+import { formatLocalizedDate } from '@/core/i18n/format';
+import type { BillingPayment } from '@/modules/billing/schemas/payment-validation';
 import type {
   BillingBill,
   BillingLedgerEntry,
 } from '@/modules/billing/schemas/validation';
-import type { BillingPayment } from '@/modules/billing/schemas/payment-validation';
+import { billDisplayStatus } from '@/modules/billing/server/format';
 import { billingMoney as rupees } from './presentation';
 import { textLinkClass } from './styles';
 

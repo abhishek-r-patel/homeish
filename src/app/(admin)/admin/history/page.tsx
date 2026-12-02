@@ -1,10 +1,10 @@
 // Show allow-listed, redacted change history for the active society.
-import { Card } from '@/components/ui/data-display';
 import { AuditHistoryList } from '@/components/audit/history-list';
+import { Card } from '@/components/ui/record-display';
 import { getAuditHistory, getAuditHistoryAccess } from '@/core/audit/history';
-import { undoAuditSettingAction } from './actions';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { undoAuditSettingAction } from './actions';
 
 export const metadata = {
   title: 'Change history | Homeish',

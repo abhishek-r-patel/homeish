@@ -1,9 +1,9 @@
 // Render an event's per-flat RSVP table and contribution totals.
 'use client';
+import { DataTable } from '@/components/ui/data-table';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card } from '@/components/ui/data-display';
-import { DataTable } from '@/components/ui/table-controls';
 import type { EventAdminDetail } from '@/modules/event/schemas/validation';
 import { EventRsvpChip, formatEventDateTime, formatEventMoney } from './shared';
 

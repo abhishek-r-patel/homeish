@@ -1,19 +1,19 @@
 // Render saved frequent visitors and one-step pre-approval controls.
 'use client';
 
-import { Card } from '@/components/ui/data-display';
-import { VisitorActionForm } from './action-form';
-import type {
-  VisitorFrequentVisitor,
-  VisitorUnitOption,
-} from '../schemas/visitor';
-import { useUiTranslator } from '@/components/ui/language';
 import {
   preApproveFrequentVisitorAction,
   recordVisitorPreApprovalShareAction,
   removeFrequentVisitorAction,
   saveFrequentVisitorAction,
 } from '@/app/(resident)/visitors/actions';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import type {
+  VisitorFrequentVisitor,
+  VisitorUnitOption,
+} from '../schemas/visitor';
+import { VisitorActionForm } from './action-form';
 
 function unitLabel(unit: VisitorUnitOption) {
   return unit.block ? `${unit.block} · ${unit.number}` : unit.number;

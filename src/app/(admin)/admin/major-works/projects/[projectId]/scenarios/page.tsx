@@ -1,12 +1,12 @@
 // Show P50.3 what-if-only funding scenarios without creating a levy or bill.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedCurrency } from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { MajorWorksScenarioForm } from '@/modules/major-works/components/scenario-form';
 import { listMajorWorksScenarios } from '@/modules/major-works/server/scenario-operations';
-import { formatLocalizedCurrency } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Funding scenarios | Major works | Homeish',

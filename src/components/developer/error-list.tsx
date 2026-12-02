@@ -1,13 +1,12 @@
 // Responsive, developer-only view of scrubbed operational error records.
 'use client';
 
-import Link from 'next/link';
-import { DataTable } from '@/components/ui/table-controls';
-import type { DataTableColumn } from '@/components/ui/table-controls';
-import { StatusChip } from '@/components/ui/data-display';
 import type { ProductStatus } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
+import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
 import type { Database } from '@/core/db/database.types';
-import { ErrorStatusControl } from './console-controls';
+import Link from 'next/link';
+import { ErrorStatusControl } from './error-controls';
 
 type ErrorRow = Database['public']['Tables']['error_logs']['Row'] & {
   problem_label?: string | null;

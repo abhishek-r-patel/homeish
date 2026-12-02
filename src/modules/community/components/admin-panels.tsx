@@ -1,13 +1,13 @@
 // Render Community administrator group lists and muted-resident panels.
 'use client';
 
-import { useId } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
 import { Button } from '@/components/ui/button';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
+import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import { communityGroupArchiveInputSchema } from '@/modules/community/schemas/input-validation';
 import {
   type CommunityAdminGroups,
@@ -15,9 +15,10 @@ import {
   type CommunityMemberOption,
 } from '@/modules/community/schemas/read-validation';
 import { COMMUNITY_SEARCH_MAX } from '@/modules/community/schemas/validation-common';
-import { authorLine, formatCommunityDateTime, muteEndsText } from './shared';
-import { CommunityMuteForm, GroupForm, UnmuteForm } from './admin-forms';
+import { useId } from 'react';
 import type { CommunityAdminActions } from './admin';
+import { CommunityMuteForm, GroupForm, UnmuteForm } from './admin-forms';
+import { authorLine, formatCommunityDateTime, muteEndsText } from './shared';
 
 export function CommunityAdminGroupList({
   groups,

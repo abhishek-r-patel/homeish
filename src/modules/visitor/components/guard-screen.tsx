@@ -1,20 +1,4 @@
 // Show the guard's active visitor workflow and short, touch-friendly actions.
-import { Card } from '@/components/ui/data-display';
-import { VisitorActionForm } from '@/modules/visitor/components/action-form';
-import { VisitorCodeControl } from '@/modules/visitor/components/code-control';
-import { VisitorPhotoUpload } from '@/modules/visitor/components/photo-upload';
-import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
-import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
-import {
-  listVisitorEntries,
-  getVisitorSettings,
-  getVisitorRealtimeSocietyId,
-  getVisitorSocietyTimezone,
-  listVisitorUnits,
-} from '@/modules/visitor/server/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
-import { formatLocalizedTime } from '@/core/i18n/format';
 import {
   checkInPreApprovedVisitorAction,
   checkOutVisitorAction,
@@ -22,6 +6,22 @@ import {
   overrideVisitorAction,
   validateVisitorCodeAction,
 } from '@/app/(guard)/guard/visitors/actions';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedTime } from '@/core/i18n/format';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
+import { VisitorActionForm } from '@/modules/visitor/components/action-form';
+import { VisitorCodeControl } from '@/modules/visitor/components/code-control';
+import { VisitorPhotoUpload } from '@/modules/visitor/components/photo-upload';
+import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
+import {
+  getVisitorRealtimeSocietyId,
+  getVisitorSettings,
+  getVisitorSocietyTimezone,
+  listVisitorEntries,
+  listVisitorUnits,
+} from '@/modules/visitor/server/operations';
 
 function unitLabel(unit: { block: string | null; number: string }) {
   return unit.block ? `${unit.block} · ${unit.number}` : unit.number;

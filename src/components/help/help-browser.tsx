@@ -1,13 +1,11 @@
 // Searchable, filterable help articles and the getting-started path for the viewer's roles.
 'use client';
 
-import Link from 'next/link';
-import { useMemo, useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { Accordion } from '@/components/ui/accordion';
-import { Card } from '@/components/ui/data-display';
+import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { SearchInput } from '@/components/ui/specialized-inputs';
 import {
@@ -15,6 +13,8 @@ import {
   type HelpFilters,
   type HelpView,
 } from '@/core/help/filter';
+import Link from 'next/link';
+import { useMemo, useState } from 'react';
 
 const EMPTY_FILTERS: HelpFilters = {
   query: '',

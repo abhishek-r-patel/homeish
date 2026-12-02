@@ -1,8 +1,8 @@
 // Render the resident meeting list and classify upcoming meetings.
 'use client';
-import { useUiTranslator } from '@/components/ui/language';
-import { ListItem } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
+import { ListItem } from '@/components/ui/record-display';
 import type { MeetingMemberList } from '@/modules/meeting/schemas/validation';
 import { formatMeetingDateTime } from './shared';
 export function isUpcoming(

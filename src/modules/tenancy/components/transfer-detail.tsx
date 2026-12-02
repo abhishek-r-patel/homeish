@@ -6,6 +6,12 @@ import {
   approveClearanceHandoverAction,
   consentClearanceHandoverAction,
 } from '@/app/(resident)/tenancy/actions';
+import { Banner } from '@/components/ui/feedback';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { UnitHandoverSummary } from '@/modules/structure/components/unit-handover-summary';
+import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
+import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import type { TenancyWorkspace } from '@/modules/tenancy/schemas/moves/validation';
 import {
   advanceTransferCaseInputSchema,
@@ -20,17 +26,7 @@ import {
   TRANSFER_DECISION_LABELS,
   TRANSFER_STAGE_LABELS,
 } from '@/modules/tenancy/server/transfers/presentation';
-import { Banner } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { useTenancyPresentation } from './presentation';
-import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
-import { UnitHandoverSummary } from '@/modules/structure/components/unit-handover-summary';
-import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
-import {
-  ClearanceAgreementUpload,
-  TransferDocumentLink,
-} from './transfer-files';
 import {
   CaseEditForm,
   CertificateForm,
@@ -39,6 +35,10 @@ import {
   HandoverDraftForm,
   SupersedeForm,
 } from './transfer-case-forms';
+import {
+  ClearanceAgreementUpload,
+  TransferDocumentLink,
+} from './transfer-files';
 
 export function ClearanceDuesPanel({
   dues,

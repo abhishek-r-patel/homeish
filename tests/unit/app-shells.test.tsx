@@ -34,7 +34,7 @@ import {
   DeveloperShell,
   GuardShell,
   ResidentShell,
-} from '../../src/components/app-shells';
+} from '../../src/components/shell-views';
 
 describe('application shells', () => {
   it('renders resident bottom navigation and the expanded left rail', () => {

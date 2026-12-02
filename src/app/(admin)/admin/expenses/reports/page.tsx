@@ -1,22 +1,22 @@
 // Summarize income and expenditure, export the books and close finished months.
-import { Card, StatTile } from '@/components/ui/data-display';
-import {
-  ExpenseMonthCloseForm,
-  ExpenseMonthReopenForm,
-} from '@/modules/expense/components/period-forms';
-import { ExpenseNav } from '@/modules/expense/components/nav';
-import {
-  getExpenseReport,
-  getExpenseWorkspace,
-} from '@/modules/expense/server/book-read-operations';
-import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
-import { incomeSourceLabel } from '@/modules/expense/server/export-format';
+import { Card, StatTile } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ExpenseNav } from '@/modules/expense/components/nav';
+import {
+  ExpenseMonthCloseForm,
+  ExpenseMonthReopenForm,
+} from '@/modules/expense/components/period-forms';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
+import {
+  getExpenseReport,
+  getExpenseWorkspace,
+} from '@/modules/expense/server/book-read-operations';
+import { incomeSourceLabel } from '@/modules/expense/server/export-format';
 
 export const metadata = {
   title: 'Accounts reports | Homeish',

@@ -1,15 +1,13 @@
 // Render the regular poll administration list, details and draft entry screen.
 'use client';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card, ListItem } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card, ListItem } from '@/components/ui/record-display';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
   pollWriteResultSchema,
   type PollAdminList,
@@ -17,13 +15,15 @@ import {
   type PollParticipation,
   type PollResults,
 } from '@/modules/poll/schemas/validation';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { PollLifecycle, type PollAdminActions } from './admin-lifecycle';
 import {
   PollParticipationView,
   PollResultsView,
   PollStatus,
   formatPollDateTime,
 } from './shared';
-import { PollLifecycle, type PollAdminActions } from './admin-lifecycle';
 
 const READINESS_MESSAGES: Readonly<Record<string, string>> = {
   title_missing: 'Add a poll title.',

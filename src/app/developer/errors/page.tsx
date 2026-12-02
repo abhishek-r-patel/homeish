@@ -1,8 +1,8 @@
 // Search error records and resolve or ignore actionable diagnostics.
 import { ErrorList } from '@/components/developer/error-list';
 import { QueryPagination } from '@/components/developer/query-pagination';
-import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { listDeveloperErrors } from '@/core/developer/log-operations';
 import { errorFilterSchema } from '@/core/developer/schemas';
 import { getDeveloperSocieties } from '@/core/developer/workspace-operations';

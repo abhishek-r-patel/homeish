@@ -1,22 +1,22 @@
 // Exercise the administrative category workflow with synthetic in-memory data.
 'use client';
 
-import { useState } from 'react';
+import { Card } from '@/components/ui/record-display';
+import type { ServerActionResult } from '@/core/actions/server-action';
+import type { RequestFormAction } from '@/modules/service-requests/components/action-form';
 import {
   ServiceRequestCategoryManager,
   ServiceRequestEscalationSettingsForm,
 } from '@/modules/service-requests/components/category-manager';
-import type { RequestFormAction } from '@/modules/service-requests/components/action-form';
-import { Card } from '@/components/ui/data-display';
-import type { ServerActionResult } from '@/core/actions/server-action';
+import { ServiceRequestReportView } from '@/modules/service-requests/components/report';
 import {
   serviceRequestCategoryInputSchema,
   serviceRequestEscalationSettingsInputSchema,
   type ServiceRequestCategory,
   type ServiceRequestEscalationSettings,
 } from '@/modules/service-requests/schemas/record-validation';
-import { ServiceRequestReportView } from '@/modules/service-requests/components/report';
 import type { ServiceRequestReport } from '@/modules/service-requests/schemas/report-validation';
+import { useState } from 'react';
 
 const report = {
   from_month: '2026-10',

@@ -1,18 +1,15 @@
 // Compose meeting list, detail and settings screens and their injected actions.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
-import { z } from 'zod';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card, ListItem } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card, ListItem } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
   MEETING_STATUSES,
   isUnitMeeting,
@@ -22,6 +19,14 @@ import {
   type MeetingSettings,
   type MeetingStatus,
 } from '@/modules/meeting/schemas/validation';
+import Link from 'next/link';
+import { useId } from 'react';
+import { z } from 'zod';
+import { ActionItems } from './admin-actions';
+import { AttendanceBoard } from './admin-attendance';
+import { MeetingLifecycle } from './admin-lifecycle';
+import { Minutes } from './admin-minutes';
+import { Resolutions } from './admin-resolutions';
 import {
   MEETING_LINK_CLASS,
   MEETING_PRIMARY_LINK_CLASS,
@@ -31,11 +36,6 @@ import {
   NoticeWarning,
   formatMeetingDateTime,
 } from './shared';
-import { MeetingLifecycle } from './admin-lifecycle';
-import { AttendanceBoard } from './admin-attendance';
-import { Resolutions } from './admin-resolutions';
-import { Minutes } from './admin-minutes';
-import { ActionItems } from './admin-actions';
 
 export type MeetingAdminWorkspace = MeetingAdminList & { canManage: boolean };
 

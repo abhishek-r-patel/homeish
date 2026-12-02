@@ -1,8 +1,15 @@
 // Shared resident and administrator service request detail.
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { setServiceRequestUpvoteAction } from '@/app/(resident)/requests/actions';
+import { StatusChip } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import {
+  formatLocalizedDateTime,
+  formatLocalizedNumber,
+} from '@/core/i18n/format';
+import type { Locale } from '@/core/i18n/locale';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { AmcRequestLinkForm } from '@/modules/amc/components/controls';
 import { ServiceRequestDetailControls } from '@/modules/service-requests/components/detail-controls';
 import {
   ESCALATION_RESPONSE_LABELS,
@@ -10,19 +17,13 @@ import {
 } from '@/modules/service-requests/components/helpdesk-controls';
 import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/log-form';
 import { ServiceRequestUpvote } from '@/modules/service-requests/components/upvote';
-import { AmcRequestLinkForm } from '@/modules/amc/components/controls';
 import {
   getServiceRequestAssignees,
   getServiceRequestDetail,
 } from '@/modules/service-requests/server/operations';
-import { setServiceRequestUpvoteAction } from '@/app/(resident)/requests/actions';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
-import {
-  formatLocalizedDateTime,
-  formatLocalizedNumber,
-} from '@/core/i18n/format';
-import type { Locale } from '@/core/i18n/locale';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { z } from 'zod';
 
 function dateTime(value: string, locale: Locale) {
   return formatLocalizedDateTime(new Date(value), locale, {

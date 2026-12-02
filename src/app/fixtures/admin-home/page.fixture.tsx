@@ -1,16 +1,16 @@
 // Exercise the admin home (A-01) with synthetic data without accessing hosted services.
 'use client';
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { AdminShell, CommitteeShell } from '@/components/app-shells';
-import { AdminHome } from '@/components/home/admin-home';
 import { AdminGroupCards } from '@/components/home/admin-group-cards';
+import { AdminHome } from '@/components/home/admin-home';
 import { LanguageProvider } from '@/components/language-provider';
+import { AdminShell, CommitteeShell } from '@/components/shell-views';
 import { Banner, Skeleton } from '@/components/ui/feedback';
 import type { AdminActionsFeed } from '@/core/home/admin-operations';
 import type { AdminHomeSnapshot } from '@/core/home/admin-validation';
 import type { ModuleKey } from '@/core/modules';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
 const enabledModules: ModuleKey[] = [
   'core',

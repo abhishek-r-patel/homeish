@@ -1,24 +1,24 @@
 // Render resident event lists, event details and the per-flat RSVP form with a contribution preview.
 'use client';
-import Link from 'next/link';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card, ListItem } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
-import { memberRsvpStatus } from '@/modules/event/server/summary';
+import { Card, ListItem } from '@/components/ui/record-display';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
   type EventMemberDetail,
   type EventMemberFilter,
   type EventMemberList,
 } from '@/modules/event/schemas/validation';
+import { memberRsvpStatus } from '@/modules/event/server/summary';
+import Link from 'next/link';
+import { UnitRsvp } from './resident-rsvp';
 import {
   EVENT_LINK_CLASS,
   EventStatusChip,
   describeContribution,
   formatEventDateTime,
 } from './shared';
-import { UnitRsvp } from './resident-rsvp';
 
 const FILTER_LABELS: Readonly<Record<EventMemberFilter, string>> = {
   upcoming: 'Upcoming',

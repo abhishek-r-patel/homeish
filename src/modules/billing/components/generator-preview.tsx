@@ -1,12 +1,12 @@
 // Render the exact Billing preview before the publish confirmation.
 'use client';
 
-import type { Dispatch, SetStateAction } from 'react';
-import type { BillingPreview } from '@/modules/billing/schemas/generation-validation';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import type { BillingPreview } from '@/modules/billing/schemas/generation-validation';
+import type { Dispatch, SetStateAction } from 'react';
 import { billingDate, billingMoney, billingPeriod } from './presentation';
 
 export function BillingGeneratorPreview({

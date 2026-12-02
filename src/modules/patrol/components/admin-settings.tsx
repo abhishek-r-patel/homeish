@@ -1,10 +1,9 @@
 // Render the Guard Patrol photo-retention setting.
 'use client';
 
-import { useId } from 'react';
-import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
@@ -13,6 +12,7 @@ import {
   patrolSettingsInputSchema,
   type PatrolAdminWorkspace,
 } from '@/modules/patrol/schemas/validation';
+import { useId } from 'react';
 import type { PatrolActions } from './shared';
 
 export function PatrolPhotoRetention({

@@ -1,14 +1,14 @@
 // Show server-action validation and status feedback beside visitor forms.
 'use client';
 
-import Image from 'next/image';
-import { useRef, useState, useTransition } from 'react';
-import type { ReactNode, FormEvent } from 'react';
-import type { ServerActionResult } from '@/core/actions/server-action';
-import { CodeDisplay } from '@/components/ui/data-display';
 import { useLanguage } from '@/components/language-provider';
+import { CodeDisplay } from '@/components/ui/identity-display';
+import type { ServerActionResult } from '@/core/actions/server-action';
 import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
+import Image from 'next/image';
+import type { FormEvent, ReactNode } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { GuestPassShare, type GuestPassShareAction } from './guest-pass-share';
 
 export type VisitorFormAction = (

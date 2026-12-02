@@ -1,8 +1,8 @@
 // Manage meters, rates, the reading approval queue, utility billing and the consumption report.
 'use client';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import {

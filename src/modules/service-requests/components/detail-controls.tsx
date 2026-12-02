@@ -1,8 +1,6 @@
 // Render request actions permitted to the current requester or assignee.
 'use client';
 
-import { useUiTranslator } from '@/components/ui/language';
-import { useState } from 'react';
 import {
   addServiceRequestCommentAction,
   assignServiceRequestAction,
@@ -12,10 +10,12 @@ import {
   reopenServiceRequestAction,
   updateServiceRequestStatusAction,
 } from '@/app/(resident)/requests/actions';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ServiceRequestActionForm } from './action-form';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import type { ServiceRequestStatus } from '@/modules/service-requests/schemas/validation';
+import { useState } from 'react';
+import { ServiceRequestActionForm } from './action-form';
 
 type Assignee = {
   membership_id: string;

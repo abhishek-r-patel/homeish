@@ -1,18 +1,18 @@
 // Manage factual official correspondence and its private-from-creation evidence.
 'use client';
 
-import { useId } from 'react';
 import {
   linkOfficialCaseEvidenceAction,
   saveOfficialCaseAction,
   saveOfficialCaseRemindersAction,
 } from '@/app/(admin)/admin/documents/case-actions';
-import type { OfficialCaseWorkspace } from '@/modules/document/schemas/official-cases-validation';
-import { Card } from '@/components/ui/data-display';
+import { documentDownloadAction } from '@/app/(resident)/documents/actions';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
-import { documentDownloadAction } from '@/app/(resident)/documents/actions';
+import type { OfficialCaseWorkspace } from '@/modules/document/schemas/official-cases-validation';
+import { useId } from 'react';
 import { DocumentDownloadButton } from './files';
 
 const control =

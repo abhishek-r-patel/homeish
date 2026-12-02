@@ -1,20 +1,23 @@
 // Create and edit one meeting through details, agenda and invitee controls.
 'use client';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useId, useState } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
 import { RadioGroup } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
-import { noticeCheck } from '@/modules/meeting/server/quorum';
+import {
+  meetingCreateInputSchema,
+  meetingInputSchema,
+  meetingUpdateInputSchema,
+} from '@/modules/meeting/schemas/input-validation';
+import { meetingWriteResultSchema } from '@/modules/meeting/schemas/result-validation';
+import type { MeetingAgendaTemplate } from '@/modules/meeting/schemas/template-validation';
 import {
   MEETING_DESCRIPTION_MAX,
   MEETING_ONLINE_URL_MAX,
@@ -27,26 +30,23 @@ import {
   type MeetingSettings,
   type MeetingType,
 } from '@/modules/meeting/schemas/validation';
-import {
-  meetingCreateInputSchema,
-  meetingInputSchema,
-  meetingUpdateInputSchema,
-} from '@/modules/meeting/schemas/input-validation';
-import { meetingWriteResultSchema } from '@/modules/meeting/schemas/result-validation';
-import type { MeetingAgendaTemplate } from '@/modules/meeting/schemas/template-validation';
-import {
-  MEETING_LINK_CLASS,
-  MEETING_TYPE_NAMES,
-  NoticeWarning,
-} from './shared';
+import { noticeCheck } from '@/modules/meeting/server/quorum';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useId, useState } from 'react';
 import {
   AgendaEditor,
   TemplatePicker,
   type AgendaDraft,
 } from './editor-agenda';
 import { MeetingDateTimePicker, requiredNoticeDays } from './editor-date-time';
-import { UnitInviteePicker, MemberInviteePicker } from './editor-invitees';
+import { MemberInviteePicker, UnitInviteePicker } from './editor-invitees';
 import { AgendaTemplateManager } from './editor-templates';
+import {
+  MEETING_LINK_CLASS,
+  MEETING_TYPE_NAMES,
+  NoticeWarning,
+} from './shared';
 export function MeetingEditor({
   detail,
   options,

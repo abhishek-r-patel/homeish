@@ -1,21 +1,21 @@
 // Exercise UPI payment submission and admin review with in-memory synthetic data.
 'use client';
 
-import { Suspense, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { PaymentReviewQueue } from '@/modules/billing/components/payment-review';
-import { BillingPayForm } from '@/modules/billing/components/pay-form';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import { formatRupees } from '@/modules/billing/server/format';
+import { publicEnvironment } from '@/core/config/public-env';
+import { BillingPayForm } from '@/modules/billing/components/pay-form';
+import { PaymentReviewQueue } from '@/modules/billing/components/payment-review';
 import {
   billingPaymentConfirmInputSchema,
   billingPaymentRejectInputSchema,
   billingPaymentSubmitInputSchema,
   type BillingPayment,
 } from '@/modules/billing/schemas/payment-validation';
-import { publicEnvironment } from '@/core/config/public-env';
+import { formatRupees } from '@/modules/billing/server/format';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useState } from 'react';
 
 const unitId = '0f8f5a3e-9f43-4d0e-8e8c-7d3b0c9a1e21';
 const residentId = '5d0c1f6e-3a2b-4c8d-9e7f-1a2b3c4d5e6f';

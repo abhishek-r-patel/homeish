@@ -1,23 +1,23 @@
 // Editable account profile fields, including the saved font preference.
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import type { FormEvent } from 'react';
-import Link from 'next/link';
 import {
   saveDefaultFlatAction,
   saveStartingPlaceAction,
   updateProfileAction,
 } from '@/app/profile/actions';
+import { useLanguage } from '@/components/language-provider';
+import { LanguageSelector } from '@/components/language-selector';
+import { Button } from '@/components/ui/button';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import { TextInput } from '@/components/ui/text-input';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import type { getProfile } from '@/modules/members/server/operations';
-import { Card } from '@/components/ui/data-display';
-import { Button } from '@/components/ui/button';
-import { TextInput } from '@/components/ui/text-input';
-import { LanguageSelector } from '@/components/language-selector';
-import { useLanguage } from '@/components/language-provider';
-import { useUiTranslator } from '@/components/ui/language';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import type { FormEvent } from 'react';
+import { useState, useTransition } from 'react';
 import { ThemePreferenceControl } from './theme-preference';
 
 type Profile = Awaited<ReturnType<typeof getProfile>>;

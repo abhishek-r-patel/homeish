@@ -1,14 +1,14 @@
 // Review and update one society's Core Platform configuration.
+import { DeveloperOnboardingForm } from '@/components/developer/onboarding-controls';
 import {
   CommitteeHistoryControl,
-  DeveloperOnboardingForm,
   FirstAdminForm,
   SocietyForm,
   SocietyStatusControl,
-} from '@/components/developer/console-controls';
+} from '@/components/developer/society-controls';
 import { BulkImportControl } from '@/components/home/bulk-import';
-import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { societyStatusSchema } from '@/core/developer/status';
 import {
   getDeveloperCommitteeHistorySetting,

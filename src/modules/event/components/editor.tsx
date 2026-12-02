@@ -1,21 +1,18 @@
 // Create and edit an event's details, limits, contribution and audience, entered in India time.
 'use client';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useId, useState } from 'react';
-import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
 import { CheckboxInput, RadioGroup } from '@/components/ui/choice-controls';
 import { Banner, EmptyState } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { ValidationError } from '@/core/errors';
-import { paiseFromRupeeText } from '@/modules/event/server/pricing';
+import { formatLocalizedNumber } from '@/core/i18n/format';
+import { rupeesFromPaise } from '@/lib/money';
 import {
   EVENT_CAPACITY_MAX,
   EVENT_DESCRIPTION_MAX,
@@ -30,9 +27,12 @@ import {
   type EventBlockOption,
   type EventContributionTypeValue,
 } from '@/modules/event/schemas/validation';
-import { rupeesFromPaise } from '@/lib/money';
-import { EVENT_LINK_CLASS, describeContribution } from './shared';
+import { paiseFromRupeeText } from '@/modules/event/server/pricing';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useId, useState } from 'react';
 import { EventDateTimePicker } from './editor-date-time';
+import { EVENT_LINK_CLASS, describeContribution } from './shared';
 
 const CONTRIBUTION_OPTIONS = [
   { value: 'none', label: 'Free', description: 'No charge on any bill.' },

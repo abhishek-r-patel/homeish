@@ -1,7 +1,8 @@
 // Inspect one scrubbed error record by its internal record identifier.
-import { ErrorStatusControl } from '@/components/developer/console-controls';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { ErrorStatusControl } from '@/components/developer/error-controls';
+import { StatusChip } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { getDeveloperError } from '@/core/developer/log-operations';
 import Link from 'next/link';
 

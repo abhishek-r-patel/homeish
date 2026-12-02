@@ -1,14 +1,14 @@
 // Exercise P60 reports, updates, visibility and five-slot phone navigation.
 'use client';
 
-import { useState } from 'react';
-import { AdminShell, ResidentShell } from '@/components/app-shells';
-import { LanguageProvider } from '@/components/language-provider';
+import { ResidentModuleVisibilityControl } from '@/components/developer/module-controls';
 import { ReportsHub } from '@/components/home/reports-hub';
+import { LanguageProvider } from '@/components/language-provider';
+import { AdminShell, ResidentShell } from '@/components/shell-views';
 import { PlatformUpdateList } from '@/components/updates/update-list';
-import { ResidentModuleVisibilityControl } from '@/components/developer/console-controls';
 import { getAllowedReports } from '@/core/home/reports';
 import type { PlatformUpdate } from '@/core/updates/operations';
+import { useState } from 'react';
 
 const updates: PlatformUpdate[] = [
   {

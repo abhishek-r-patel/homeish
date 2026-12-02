@@ -1,9 +1,17 @@
 // Show the role-scoped moving schedule and optional creation/settings controls.
 'use client';
 
-import { useId, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
-import { TENANCY_KIND_LABELS } from '@/modules/tenancy/server/moves/presentation';
+import { Button } from '@/components/ui/button';
+import { StatusChip, statusMap } from '@/components/ui/data-display';
+import { DataTable } from '@/components/ui/data-table';
+import { Banner, EmptyState } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { SelectInput } from '@/components/ui/select-input';
+import {
+  FilterBar,
+  Pagination,
+  type PageSize,
+} from '@/components/ui/table-controls';
 import {
   TENANCY_STATUSES,
   tenancyListSearchSchema,
@@ -12,21 +20,14 @@ import {
   type TenancyStatus,
   type TenancyWorkspace,
 } from '@/modules/tenancy/schemas/moves/validation';
-import { Button } from '@/components/ui/button';
-import { Card, StatusChip, statusMap } from '@/components/ui/data-display';
-import { Banner, EmptyState } from '@/components/ui/feedback';
-import { SelectInput } from '@/components/ui/select-input';
-import {
-  DataTable,
-  FilterBar,
-  Pagination,
-  type PageSize,
-} from '@/components/ui/table-controls';
+import { TENANCY_KIND_LABELS } from '@/modules/tenancy/server/moves/presentation';
+import { useRouter } from 'next/navigation';
+import { useId, useTransition } from 'react';
 import { DEFAULT_TENANCY_ACTIONS, type TenancyActions } from './action-config';
 import { TenancyCreateForm } from './create-move-form';
-import { TenancySettingsControl } from './settings-control';
 import { useTenancyPresentation } from './presentation';
 import type { TenancyAudience } from './route-state';
+import { TenancySettingsControl } from './settings-control';
 
 export function TenancyWorkspaceView({
   workspace,

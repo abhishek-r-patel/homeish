@@ -1,17 +1,18 @@
 // Show a finished or in-progress job and any bounded row-level errors.
-import Link from 'next/link';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { ErrorPanel } from '@/components/ui/feedback';
-import { getSocietyJob } from '@/core/jobs/operations';
 import type { ProductStatus } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
+import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedDateTime,
   formatLocalizedNumber,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { getSocietyJob } from '@/core/jobs/operations';
 import { JOB_TYPE_LABELS } from '@/modules/structure/components/job-labels';
 import { JobResult } from '@/modules/structure/components/job-result';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Job Details | Homeish',

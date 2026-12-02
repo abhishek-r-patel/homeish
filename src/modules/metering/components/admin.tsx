@@ -1,7 +1,7 @@
 // Manage meters, rates, the reading approval queue, utility billing and the consumption report.
 'use client';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import { type MeteringAdminWorkspace } from '@/modules/metering/schemas/validation';
 import {

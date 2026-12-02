@@ -1,23 +1,23 @@
 // Record and report factual facility activity linked to an existing source.
 'use client';
-import { useId } from 'react';
 import { recordAmenityActivityAction } from '@/app/(resident)/amenities/actions';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
+import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
+import { formatLocalizedDateTime } from '@/core/i18n/format';
 import {
   amenityActivityInputSchema,
   type AmenityFacilitiesReport,
 } from '@/modules/amenity/schemas/validation';
-import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
-import { formatLocalizedDateTime } from '@/core/i18n/format';
+import { useId } from 'react';
 
 const sourceLabels = {
   amenity_booking: 'Amenity booking',

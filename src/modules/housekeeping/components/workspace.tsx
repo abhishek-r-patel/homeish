@@ -1,21 +1,21 @@
 // Show authorized current stock, usage reports and append-only transaction history.
-import { Card } from '@/components/ui/data-display';
-import { InventoryItemForm, StockTransactionForm } from './controls';
-import {
-  getInventoryReport,
-  getInventoryWorkspace,
-} from '@/modules/housekeeping/server/operations';
-import {
-  quantityThousandths,
-  formatStockQuantity,
-} from '@/modules/housekeeping/schemas/validation';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
   formatLocalizedNumber,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import {
+  formatStockQuantity,
+  quantityThousandths,
+} from '@/modules/housekeeping/schemas/validation';
+import {
+  getInventoryReport,
+  getInventoryWorkspace,
+} from '@/modules/housekeeping/server/operations';
+import { InventoryItemForm, StockTransactionForm } from './controls';
 
 const CATEGORY_LABELS = {
   cleaning: 'Cleaning',

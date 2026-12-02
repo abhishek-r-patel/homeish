@@ -1,15 +1,15 @@
 // Show the P43.5 meeting and committee summary: meetings, quorum, attendance, resolutions and follow-up per person.
 'use client';
 
-import Link from 'next/link';
-import { ReportPeriodLinks } from '@/modules/analytics/components/report-period-links';
-import { Card, StatTile } from '@/components/ui/data-display';
+import { DataTable } from '@/components/ui/data-table';
 import { EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
-import { DataTable } from '@/components/ui/table-controls';
-import type { ReportPeriod } from '@/modules/analytics/server/report-period';
+import { Card, StatTile } from '@/components/ui/record-display';
 import { formatLocalizedNumber } from '@/core/i18n/format';
+import { ReportPeriodLinks } from '@/modules/analytics/components/report-period-links';
+import type { ReportPeriod } from '@/modules/analytics/server/report-period';
 import type { MeetingGovernanceSummary } from '@/modules/meeting/schemas/summary-validation';
+import Link from 'next/link';
 import { MEETING_LINK_CLASS, formatMeetingDate } from './shared';
 
 type Owner = MeetingGovernanceSummary['owners'][number];

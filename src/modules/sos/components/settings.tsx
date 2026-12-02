@@ -1,18 +1,15 @@
 // Manage SOS recipients and society emergency contacts.
 'use client';
-import { useId, useState } from 'react';
-import { z } from 'zod';
-import { useUiTranslator } from '@/components/ui/language';
 import { Button } from '@/components/ui/button';
 import { SwitchInput } from '@/components/ui/choice-controls';
-import { Card } from '@/components/ui/data-display';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
-import { SOS_SCOPE_LABELS } from '@/modules/sos/server/presentation';
 import {
   SOS_RESIDENT_SCOPES,
   sosContactInputSchema,
@@ -21,8 +18,11 @@ import {
   type SosResidentScope,
   type SosWorkspace,
 } from '@/modules/sos/schemas/validation';
-import type { SosActions } from './workspace';
+import { SOS_SCOPE_LABELS } from '@/modules/sos/server/presentation';
+import { useId, useState } from 'react';
+import { z } from 'zod';
 import { ActionMessage, useSosAction } from './action-state';
+import type { SosActions } from './workspace';
 export function SosSettingsForm({
   workspace,
   action,

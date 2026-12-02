@@ -1,7 +1,7 @@
 // Show a resident's unit meters, send readings with a photo, and follow their review and billing status.
 'use client';
-import { Card } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import type {
   MeteringResidentReading,
   MeteringResidentWorkspace,

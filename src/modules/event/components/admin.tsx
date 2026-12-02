@@ -1,12 +1,11 @@
 // Render the events workspace for administrators and committee: list, details, totals, RSVPs and lifecycle.
 'use client';
-import Link from 'next/link';
+import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card, ListItem } from '@/components/ui/record-display';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { Card, ListItem } from '@/components/ui/data-display';
-import { Banner, EmptyState } from '@/components/ui/feedback';
 import {
   EVENT_ADMIN_FILTERS,
   type EventAdminDetail,
@@ -14,6 +13,9 @@ import {
   type EventAdminList,
   type EventBlockOption,
 } from '@/modules/event/schemas/validation';
+import Link from 'next/link';
+import { EventLifecycle, type EventAdminActions } from './admin-lifecycle';
+import { AdminRsvpTable } from './admin-rsvp-table';
 import {
   EVENT_LINK_CLASS,
   EVENT_PRIMARY_LINK_CLASS,
@@ -22,8 +24,6 @@ import {
   formatEventDateTime,
   formatEventMoney,
 } from './shared';
-import { EventLifecycle, type EventAdminActions } from './admin-lifecycle';
-import { AdminRsvpTable } from './admin-rsvp-table';
 
 export type { EventAdminActions } from './admin-lifecycle';
 

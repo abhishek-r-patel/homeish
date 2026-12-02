@@ -1,10 +1,9 @@
 // Load the P35 society profile, adoption and action-plan screens and map failures to safe route states.
-import 'server-only';
 import {
-  saveActionPlanAction,
   createSampleActionPlanAction,
-  saveActionTaskAction,
   deleteActionTaskAction,
+  saveActionPlanAction,
+  saveActionTaskAction,
   setActionPlanArchivedAction,
 } from '@/app/(admin)/admin/action-plans/actions';
 import { saveCapabilityAdoptionAction } from '@/app/(admin)/admin/adoption/actions';
@@ -17,7 +16,8 @@ import {
   getSocietyProfile,
   getToolkitMemberOptions,
 } from '@/core/toolkit/operations';
-import { ActionPlansWorkspace } from './action-plans';
+import 'server-only';
+import { ActionPlansWorkspace } from './action-plan-workspace';
 import { AdoptionScreen } from './adoption';
 import { ToolkitRouteState } from './shared';
 import { SocietyProfileScreen } from './society-profile';

@@ -1,18 +1,18 @@
 // Share or copy an active resident guest pass without claiming delivery.
 'use client';
 
-import Image from 'next/image';
-import { useState } from 'react';
+import { useLanguage } from '@/components/language-provider';
+import { CodeDisplay } from '@/components/ui/identity-display';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
+import { linkButtonClass } from '@/modules/billing/components/styles';
 import {
   buildGuestPassShareText,
   type GuestPassShareDetails,
 } from '@/modules/visitor/guest-pass-share';
-import { useLanguage } from '@/components/language-provider';
-import { CodeDisplay } from '@/components/ui/data-display';
-import { linkButtonClass } from '@/modules/billing/components/styles';
+import Image from 'next/image';
+import { useState } from 'react';
 
 export type GuestPassShareChannel =
   'share_sheet' | 'copy' | 'whatsapp' | 'email';

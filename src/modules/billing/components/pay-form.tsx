@@ -1,33 +1,33 @@
 // Resident UPI pay screen: society payee details plus payment-detail submission.
 'use client';
 
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
-import { z } from 'zod';
 import { submitBillingPaymentAction } from '@/app/(resident)/bills/actions';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { DatePicker } from '@/components/ui/date-time-inputs';
+import { Banner } from '@/components/ui/feedback';
 import { FileUpload, type UploadFile } from '@/components/ui/file-upload';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { AmountInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
-import { Banner } from '@/components/ui/feedback';
-import { useUiTranslator } from '@/components/ui/language';
-import { billingMoney, billingTimestamp } from './presentation';
+import { publicEnvironment } from '@/core/config/public-env';
 import {
   MAX_MONEY_PAISE,
   rupeesFromPaise,
   rupeesSchema,
 } from '@/modules/billing/schemas/validation';
-import { publicEnvironment } from '@/core/config/public-env';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { z } from 'zod';
 import {
   ActionResult,
   type BillingFormAction,
-  useBillingFieldError,
   useBillingAction,
+  useBillingFieldError,
 } from './action-state';
+import { billingMoney, billingTimestamp } from './presentation';
 import { primaryLinkClass } from './styles';
 
 const uploadResponseSchema = z.object({

@@ -1,14 +1,14 @@
 // Guard route boundary with its action-home frame.
-import type { ReactNode } from 'react';
-import { GuardShell } from '@/components/app-shells';
-import { HandledByControl } from '@/modules/guards/components/handled-by-control';
-import { LanguageProvider } from '@/components/language-provider';
-import { getGuardDutyState } from '@/modules/guards/server/operations';
-import { buildRequestContext } from '@/core/tenancy/request-context';
-import { createRequestId } from '@/core/errors';
-import { getShellData } from '@/core/tenancy/shell-data';
 import { switchPlaceAction, switchSocietyAction } from '@/app/(auth)/actions';
+import { LanguageProvider } from '@/components/language-provider';
+import { GuardShell } from '@/components/shell-views';
+import { createRequestId } from '@/core/errors';
 import { getAllowedQuickActions } from '@/core/home/workspace-operations';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import { getShellData } from '@/core/tenancy/shell-data';
+import { HandledByControl } from '@/modules/guards/components/handled-by-control';
+import { getGuardDutyState } from '@/modules/guards/server/operations';
+import type { ReactNode } from 'react';
 
 export default async function GuardLayout({
   children,

@@ -1,10 +1,11 @@
 // Render optional governance, official-case and published-rule sections in Documents.
 'use client';
 
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
 import type { DocumentWorkspace } from '@/modules/document/schemas/document-validation';
 import type {
   DocumentGovernanceRecord,
+  DocumentGovernanceSource,
   DocumentPublishedHouseRule,
 } from '@/modules/document/schemas/governance-validation';
 import type { OfficialCaseWorkspace } from '@/modules/document/schemas/official-cases-validation';
@@ -16,7 +17,6 @@ import {
 } from './governance';
 import { OfficialCasesWorkspace } from './official-cases';
 import { useDocumentPresentation } from './presentation';
-import type { DocumentGovernanceSource } from '@/modules/document/schemas/governance-validation';
 
 type GovernancePanel = {
   records: { total: number; items: DocumentGovernanceRecord[] };

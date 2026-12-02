@@ -1,13 +1,11 @@
 // Render an event's publish, cancel and draft lifecycle actions.
 'use client';
-import Link from 'next/link';
-import { useId } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
-import { Card } from '@/components/ui/data-display';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import {
   EVENT_REASON_MAX,
@@ -15,6 +13,8 @@ import {
   eventVersionInputSchema,
   type EventAdminDetail,
 } from '@/modules/event/schemas/validation';
+import Link from 'next/link';
+import { useId } from 'react';
 import { EVENT_LINK_CLASS } from './shared';
 
 export type EventAdminActions = {

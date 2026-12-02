@@ -1,26 +1,26 @@
 // Track non-ledger payment plans without changing bill balances.
 'use client';
 
-import { useState, type FormEvent } from 'react';
 import {
   cancelBillingPaymentPlanAction,
   saveBillingPaymentPlanAction,
 } from '@/app/(admin)/admin/billing/actions';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { DatePicker } from '@/components/ui/date-time-inputs';
 import { ConfirmDialog } from '@/components/ui/dialog';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput, type SelectOption } from '@/components/ui/select-input';
 import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
-import { useUiTranslator } from '@/components/ui/language';
-import { billingDate, billingMoney } from './presentation';
+import { rupeesFromPaise } from '@/lib/money';
 import type {
   BillingPaymentPlan,
   BillingPaymentPlanBillOption,
 } from '@/modules/billing/schemas/recovery-validation';
-import { rupeesFromPaise } from '@/lib/money';
+import { useState, type FormEvent } from 'react';
 import { ActionResult, useBillingAction } from './action-state';
+import { billingDate, billingMoney } from './presentation';
 function paymentPlanInput(
   plan: BillingPaymentPlan,
   fields: {

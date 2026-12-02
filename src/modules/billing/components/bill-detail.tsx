@@ -1,14 +1,15 @@
 // Show bill line items as a definition list with totals and a PDF download.
 'use client';
 
-import Link from 'next/link';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { billDisplayStatus } from '@/modules/billing/server/format';
+import { StatusChip } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
-import { billingDate, billingMoney, billingPeriod } from './presentation';
+import { Card } from '@/components/ui/record-display';
 import type { BillingBillDetails } from '@/modules/billing/schemas/validation';
-import { linkButtonClass } from './styles';
+import { billDisplayStatus } from '@/modules/billing/server/format';
+import Link from 'next/link';
 import { BillShare, type RecordBillShareAction } from './bill-share';
+import { billingDate, billingMoney, billingPeriod } from './presentation';
+import { linkButtonClass } from './styles';
 
 export function BillDetail({
   backHref,

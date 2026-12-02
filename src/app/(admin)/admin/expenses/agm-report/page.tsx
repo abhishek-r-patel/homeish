@@ -1,9 +1,16 @@
 // Preview and edit the source-linked, non-statutory P41 AGM draft.
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import {
+  formatLocalizedCurrency,
+  formatLocalizedDate,
+} from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import { ExpenseAgmDraftForm } from '@/modules/expense/components/agm';
 import { ExpenseAuditWarningForm } from '@/modules/expense/components/audit-period-forms';
 import { ExpenseNav } from '@/modules/expense/components/nav';
+import { expenseFinancialYearStart } from '@/modules/expense/schemas/book-read-validation';
 import {
   getExpenseAgmDraft,
   getExpenseAudit,
@@ -12,13 +19,6 @@ import {
   getExpenseStatements,
   getExpenseWorkspace,
 } from '@/modules/expense/server/book-read-operations';
-import { expenseFinancialYearStart } from '@/modules/expense/schemas/book-read-validation';
-import {
-  formatLocalizedCurrency,
-  formatLocalizedDate,
-} from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
 import { z } from 'zod';
 
 export const metadata = {

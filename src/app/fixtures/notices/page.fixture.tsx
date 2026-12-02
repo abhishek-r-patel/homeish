@@ -1,18 +1,17 @@
 // Exercise notice composing, drafts, scheduling, planning details and the board with synthetic in-memory data.
 'use client';
 
-import { useState } from 'react';
+import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import type { ServerActionResult } from '@/core/actions/server-action';
+import { publicEnvironment } from '@/core/config/public-env';
+import type { NoticeFormAction } from '@/modules/notices/components/action-form';
 import { NoticeForm } from '@/modules/notices/components/notice-form';
 import { NoticeListItem } from '@/modules/notices/components/notice-list-item';
 import {
   NoticePlanForm,
   NoticePlanProposals,
 } from '@/modules/notices/components/plan-form';
-import type { NoticeFormAction } from '@/modules/notices/components/action-form';
-import { Card } from '@/components/ui/data-display';
-import { Banner } from '@/components/ui/feedback';
-import { publicEnvironment } from '@/core/config/public-env';
-import type { ServerActionResult } from '@/core/actions/server-action';
 import {
   noticeCreateInputSchema,
   noticeDraftInputSchema,
@@ -22,6 +21,7 @@ import {
   type Notice,
   type NoticePlanProposal,
 } from '@/modules/notices/schemas/validation';
+import { useState } from 'react';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const authorId = '8a696d6f-774c-41d1-ae47-6254d4a8f4cf';

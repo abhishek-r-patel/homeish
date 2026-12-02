@@ -1,31 +1,31 @@
 // Show the P43.2 monthly collection report and the P43.3 admin-only dues follow-up list.
 'use client';
 
-import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { collectionComparisonData } from '@/components/ui/chart-data';
+import { ComparisonChart } from '@/components/ui/charts';
+import { DataTable } from '@/components/ui/data-table';
+import { ConfirmDialog } from '@/components/ui/dialog';
+import { Banner, EmptyState } from '@/components/ui/feedback';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card, StatTile } from '@/components/ui/record-display';
+import type { Locale } from '@/core/i18n/locale';
 import { ReportPeriodLinks } from '@/modules/analytics/components/report-period-links';
+import type { ReportPeriod } from '@/modules/analytics/server/report-period';
 import {
   billingDate,
   billingMoney,
   billingPeriod,
 } from '@/modules/billing/components/presentation';
 import { textLinkClass } from '@/modules/billing/components/styles';
-import { Button } from '@/components/ui/button';
-import { Card, StatTile } from '@/components/ui/data-display';
-import { ConfirmDialog } from '@/components/ui/dialog';
-import { Banner, EmptyState } from '@/components/ui/feedback';
-import { useUiTranslator } from '@/components/ui/language';
-import { DataTable } from '@/components/ui/table-controls';
-import { ComparisonChart } from '@/components/ui/charts';
-import { collectionComparisonData } from '@/components/ui/chart-data';
-import type { ReportPeriod } from '@/modules/analytics/server/report-period';
 import {
   billingMonthlyCollectionTotals,
   type BillingDuesFollowUp,
+  type BillingDuesFollowUpRow,
   type BillingMonthlyCollection,
   type BillingMonthlyCollectionRow,
-  type BillingDuesFollowUpRow,
 } from '@/modules/billing/schemas/collection-validation';
-import type { Locale } from '@/core/i18n/locale';
+import { useState } from 'react';
 
 function percent(value: number | null, locale: Locale | null) {
   if (value === null) return null;
