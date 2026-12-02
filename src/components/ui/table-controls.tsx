@@ -113,9 +113,10 @@ export function DataTable<Row>({
     () => (sort ? [{ id: sort.key, desc: sort.direction === 'desc' }] : []),
     [sort],
   );
+  const data = useMemo(() => [...rows], [rows]);
   const table = useReactTable({
     columns: tableColumns,
-    data: [...rows],
+    data,
     getCoreRowModel: getCoreRowModel(),
     getRowId,
     manualSorting: true,

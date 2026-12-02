@@ -9,7 +9,7 @@ import { MODULE_KEYS, type ModuleKey } from './module-types';
 import {
   billingSettingsSchema,
   DEFAULT_BILLING_SETTINGS,
-} from '../billing/validation';
+} from '@/modules/billing/schemas/validation';
 import {
   DEFAULT_SERVICE_REQUEST_SETTINGS,
   serviceRequestSettingsSchema,

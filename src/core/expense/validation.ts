@@ -1,6 +1,9 @@
 // Validate P16/P39/P41/P42 expense inputs, RPC payloads and module settings.
 import { z } from 'zod';
-import { nonnegativeRupeesSchema, rupeesSchema } from '../billing/validation';
+import {
+  nonnegativeRupeesSchema,
+  rupeesSchema,
+} from '@/modules/billing/schemas/validation';
 
 const timestamp = z.iso.datetime({ offset: true });
 const text = (max: number) => z.string().trim().min(1).max(max);

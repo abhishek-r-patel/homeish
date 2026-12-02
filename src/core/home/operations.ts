@@ -1,6 +1,6 @@
 // Authorize the resident home and load only the active household's enabled modules.
 import 'server-only';
-import { readResidentOutstanding } from '../billing/queries';
+import { readResidentOutstanding } from '@/modules/billing/server/queries';
 import { AppError, createRequestId } from '../errors';
 import { getRoleNavigation } from '../modules';
 import { authorizeRequest } from '../permissions/authorize';

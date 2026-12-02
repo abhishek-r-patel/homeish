@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/data-display';
 import { Button } from '@/components/ui/button';
 import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
-import type { ChargeType } from '@/core/billing/validation';
+import type { ChargeType } from '@/modules/billing/schemas/validation';
 import { ActionResult, useBillingAction } from './action-state';
 import { billingMoney } from './presentation';
 

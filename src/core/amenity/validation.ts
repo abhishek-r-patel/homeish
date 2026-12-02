@@ -1,6 +1,9 @@
 // Validate recurring exclusive amenity slots, fee snapshots and resident booking requests.
 import { z } from 'zod';
-import { nonnegativeRupeesSchema, rupeesSchema } from '../billing/validation';
+import {
+  nonnegativeRupeesSchema,
+  rupeesSchema,
+} from '@/modules/billing/schemas/validation';
 const time = z
   .string()
   .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Enter a valid local time.');

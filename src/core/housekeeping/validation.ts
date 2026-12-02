@@ -1,6 +1,6 @@
 // Validate exact inventory quantities, immutable stock requests and report rows.
 import { z } from 'zod';
-import { nonnegativeRupeesSchema } from '../billing/validation';
+import { nonnegativeRupeesSchema } from '@/modules/billing/schemas/validation';
 
 export const stockQuantitySchema = z
   .string()

@@ -17,7 +17,7 @@ import {
 import { SelectInput } from '@/components/ui/select-input';
 import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import type {
   ExpenseSavings,
   ExpenseSavingsDetail,

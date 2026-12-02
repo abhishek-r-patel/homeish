@@ -20,7 +20,7 @@ import {
 import {
   nonnegativeRupeesSchema,
   rupeesFromPaise,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 
 const PHASING_LABELS = {
   equal_monthly: 'Equal monthly',

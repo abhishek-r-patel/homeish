@@ -2,8 +2,11 @@
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { ResultScreen } from '@/components/ui/result-screen';
-import { getBillingGenerationCompletion } from '@/core/billing/operations';
-import { formatBillingPeriod, formatRupees } from '@/core/billing/format';
+import { getBillingGenerationCompletion } from '@/modules/billing/server/operations';
+import {
+  formatBillingPeriod,
+  formatRupees,
+} from '@/modules/billing/server/format';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

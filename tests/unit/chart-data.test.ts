@@ -6,7 +6,7 @@ import {
   collectionTrendData,
   serviceRequestStageData,
 } from '../../src/components/ui/chart-data';
-import type { BillingMonthlyCollectionRow } from '../../src/core/billing/collection-validation';
+import type { BillingMonthlyCollectionRow } from '../../src/modules/billing/schemas/collection-validation';
 
 function row(
   month: string,

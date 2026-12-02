@@ -21,7 +21,7 @@ import {
   type BillingInterestSettings,
   type ChargeType,
   type PaymentDetails,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 import { BillingInterestSettings as InterestSettings } from './interest-settings';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/data-display';

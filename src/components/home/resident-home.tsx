@@ -9,11 +9,14 @@ import { useUiTranslator } from '@/components/ui/language';
 import { ModuleIconTile } from '@/components/ui/module-icon';
 import { CallGate } from '@/components/guards/call-gate';
 import type { GateContact } from '@/core/guards/gate-contacts';
-import { billDisplayStatus, todayInTimeZone } from '@/core/billing/format';
+import {
+  billDisplayStatus,
+  todayInTimeZone,
+} from '@/modules/billing/server/format';
 import {
   residentNextDueDate,
   residentOutstandingTotal,
-} from '@/core/billing/resident-summary';
+} from '@/modules/billing/server/resident-summary';
 import type { ResidentHomeData } from '@/core/home/operations';
 import type { ResidentHomeActivity } from '@/core/home/validation';
 import {

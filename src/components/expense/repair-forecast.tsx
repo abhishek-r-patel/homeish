@@ -6,7 +6,7 @@ import {
   saveExpenseRepairForecastItemAction,
   setExpenseRepairForecastFundAction,
 } from '@/app/(admin)/admin/expenses/actions';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import type {
   ExpenseRepairForecast,
   ExpenseRepairForecastItem,

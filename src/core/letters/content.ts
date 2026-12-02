@@ -3,7 +3,7 @@ import {
   formatBillingDate,
   formatBillingPeriod,
   formatRupees,
-} from '../billing/format';
+} from '@/modules/billing/server/format';
 import type { LetterSourceType, LetterType } from './validation';
 
 export interface LetterSociety {

@@ -20,7 +20,7 @@ vi.mock('../../src/core/logging/error-logger', () => ({
 vi.mock('../../src/core/rate-limit', () => ({
   enforceRateLimit: mocks.enforceRateLimit,
 }));
-vi.mock('../../src/core/billing/operations', () => ({
+vi.mock('../../src/modules/billing/server/operations', () => ({
   getBillingBill: mocks.getBillingBill,
   listBillingBills: vi.fn(),
 }));

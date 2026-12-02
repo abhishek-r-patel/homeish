@@ -12,7 +12,7 @@ import {
 } from '@/modules/visitor/guest-pass-share';
 import { useLanguage } from '@/components/language-provider';
 import { CodeDisplay } from '@/components/ui/data-display';
-import { linkButtonClass } from '@/components/billing/styles';
+import { linkButtonClass } from '@/modules/billing/components/styles';
 
 export type GuestPassShareChannel =
   'share_sheet' | 'copy' | 'whatsapp' | 'email';

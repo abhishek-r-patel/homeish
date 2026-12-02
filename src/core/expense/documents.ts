@@ -7,9 +7,12 @@ import {
   type PDFPage,
 } from 'pdf-lib';
 import { toCsv } from '../csv/serialize';
-import { formatBillingDate, formatBillingPeriod } from '../billing/format';
-import { pdfSafeText } from '../billing/documents';
-import { rupeesFromPaise } from '../billing/validation';
+import {
+  formatBillingDate,
+  formatBillingPeriod,
+} from '@/modules/billing/server/format';
+import { pdfSafeText } from '@/modules/billing/server/documents';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import type {
   ExpenseAgmDraft,
   ExpenseAudit,

@@ -1,7 +1,7 @@
 // Validate the P43.2 monthly collection report and the P43.3 admin dues follow-up list, and build their CSVs (client-safe).
 import { z } from 'zod';
-import { toCsv } from '../csv/serialize';
-import { REPORT_PERIODS } from '../analytics/report-period';
+import { toCsv } from '../../../core/csv/serialize';
+import { REPORT_PERIODS } from '../../../core/analytics/report-period';
 import { rupeesFromPaise } from './validation';
 
 const isoDate = z.iso.date();

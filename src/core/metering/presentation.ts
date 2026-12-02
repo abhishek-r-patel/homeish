@@ -3,7 +3,7 @@ import {
   formatBillingDate,
   formatBillingPeriod,
   formatRupees,
-} from '../billing/format';
+} from '@/modules/billing/server/format';
 import type { MeteringReport, MeteringScope, MeteringType } from './validation';
 
 export const METERING_TIME_ZONE = 'Asia/Kolkata';

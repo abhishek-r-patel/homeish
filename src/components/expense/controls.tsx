@@ -30,7 +30,7 @@ import type {
   ExpenseCategory,
   ExpenseWorkspace,
 } from '@/core/expense/validation';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import { formatLocalizedCurrency } from '@/core/i18n/format';
 import type { MessageValues } from '@/core/i18n/messages';
 

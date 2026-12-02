@@ -2,7 +2,7 @@
 'use client';
 import { useId } from 'react';
 import { saveMajorWorksProjectAction } from '@/app/(admin)/admin/major-works/actions';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import {
   MAJOR_WORKS_PRIORITIES,
   type MajorWorksAdminList,

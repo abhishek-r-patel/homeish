@@ -3,18 +3,18 @@
 
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { PaymentReviewQueue } from '@/components/billing/admin-panels';
-import { BillingPayForm } from '@/components/billing/pay-form';
+import { PaymentReviewQueue } from '@/modules/billing/components/admin-panels';
+import { BillingPayForm } from '@/modules/billing/components/pay-form';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import { formatRupees } from '@/core/billing/format';
+import { formatRupees } from '@/modules/billing/server/format';
 import {
   billingPaymentConfirmInputSchema,
   billingPaymentRejectInputSchema,
   billingPaymentSubmitInputSchema,
   type BillingPayment,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 import { publicEnvironment } from '@/core/config/public-env';
 
 const unitId = '0f8f5a3e-9f43-4d0e-8e8c-7d3b0c9a1e21';

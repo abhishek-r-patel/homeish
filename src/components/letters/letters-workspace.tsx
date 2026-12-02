@@ -10,7 +10,7 @@ import { useUiTranslator } from '@/components/ui/language';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
-import { formatBillingDate } from '@/core/billing/format';
+import { formatBillingDate } from '@/modules/billing/server/format';
 import {
   buildLetterText,
   hasPlaceholders,

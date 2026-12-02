@@ -13,7 +13,10 @@ import {
   getAmenityFacilitiesReport,
   getAmenityWorkspace,
 } from '@/core/amenity/operations';
-import { formatBillingTimestamp, formatRupees } from '@/core/billing/format';
+import {
+  formatBillingTimestamp,
+  formatRupees,
+} from '@/modules/billing/server/format';
 import {
   formatLocalizedCurrency,
   formatLocalizedDateTime,

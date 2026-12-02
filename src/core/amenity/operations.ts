@@ -5,7 +5,7 @@ import { AppError, createRequestId } from '../errors';
 import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
 import { authorizeRequest } from '../permissions/authorize';
 import { buildRequestContext } from '../tenancy/request-context';
-import { todayInTimeZone } from '../billing/format';
+import { todayInTimeZone } from '@/modules/billing/server/format';
 import { sendNotificationPushesForRequest } from '../privileged/notification-delivery';
 import { getModuleSettingAccess } from '../modules/setting-access';
 import {

@@ -1,6 +1,6 @@
 // Validate AMC dates, private details, audited visit inputs and developer reminders.
 import { z } from 'zod';
-import { nonnegativeRupeesSchema } from '../billing/validation';
+import { nonnegativeRupeesSchema } from '@/modules/billing/schemas/validation';
 
 const timestamp = z.iso.datetime({ offset: true });
 const text = (max: number) => z.string().trim().min(1).max(max);

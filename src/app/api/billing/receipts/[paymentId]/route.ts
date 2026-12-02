@@ -1,6 +1,6 @@
 // Download a confirmed payment receipt as a PDF for an authorized viewer.
-import { getBillingReceipt } from '../../../../../core/billing/operations';
-import { renderReceiptPdf } from '../../../../../core/billing/documents';
+import { getBillingReceipt } from '@/modules/billing/server/operations';
+import { renderReceiptPdf } from '@/modules/billing/server/documents';
 import { runDownloadRoute } from '../../../../../core/files/download';
 
 export async function GET(

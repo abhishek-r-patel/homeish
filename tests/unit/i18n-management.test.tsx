@@ -13,12 +13,12 @@ import {
   billingMoney,
   billingPeriod,
   billingTimestamp,
-} from '../../src/components/billing/presentation';
+} from '../../src/modules/billing/components/presentation';
 import { useTenancyPresentation } from '../../src/components/tenancy/presentation';
 import {
   paymentDetailsInputSchema,
   rupeesSchema,
-} from '../../src/core/billing/validation';
+} from '../../src/modules/billing/schemas/validation';
 import {
   translateFeedbackMessage,
   translateMessage,

@@ -6,7 +6,7 @@ import {
   acknowledgeBillingInterestAction,
   saveBillingInterestRateAction,
 } from '@/app/(admin)/admin/billing/actions';
-import type { BillingInterestSettings } from '@/core/billing/validation';
+import type { BillingInterestSettings } from '@/modules/billing/schemas/validation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';

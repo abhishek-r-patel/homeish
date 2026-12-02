@@ -1,6 +1,6 @@
 // Download a bill as a PDF for an authorized viewer.
-import { getBillingBill } from '../../../../../core/billing/operations';
-import { renderBillPdf } from '../../../../../core/billing/documents';
+import { getBillingBill } from '@/modules/billing/server/operations';
+import { renderBillPdf } from '@/modules/billing/server/documents';
 import { runDownloadRoute } from '../../../../../core/files/download';
 
 export async function GET(

@@ -9,8 +9,8 @@ import {
   previewBillingBillsAction,
 } from '@/app/(admin)/admin/billing/actions';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import type { ChargeType } from '@/core/billing/validation';
-import type { BillingPreview } from '@/core/billing/validation';
+import type { ChargeType } from '@/modules/billing/schemas/validation';
+import type { BillingPreview } from '@/modules/billing/schemas/validation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/data-display';
 import { ConfirmDialog } from '@/components/ui/dialog';

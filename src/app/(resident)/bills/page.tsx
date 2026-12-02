@@ -1,25 +1,25 @@
 // Resident billing home: amount due, bills, unit ledger and receipts.
 import Link from 'next/link';
-import { textLinkClass } from '@/components/billing/styles';
+import { textLinkClass } from '@/modules/billing/components/styles';
 import {
   BillsTable,
   LedgerTable,
   PaymentsTable,
-} from '@/components/billing/tables';
+} from '@/modules/billing/components/tables';
 import { Card } from '@/components/ui/data-display';
-import { ResidentBillsTotalCard } from '@/components/billing/resident-total-card';
+import { ResidentBillsTotalCard } from '@/modules/billing/components/resident-total-card';
 import { Banner, EmptyState } from '@/components/ui/feedback';
-import { todayInTimeZone } from '@/core/billing/format';
+import { todayInTimeZone } from '@/modules/billing/server/format';
 import {
   residentNextDueDate,
   residentOutstandingTotal,
-} from '@/core/billing/resident-summary';
+} from '@/modules/billing/server/resident-summary';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
-import { getResidentBilling } from '@/core/billing/operations';
+import { getResidentBilling } from '@/modules/billing/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 

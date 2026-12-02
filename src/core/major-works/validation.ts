@@ -1,6 +1,9 @@
 // Validate P50 module settings, project inputs and read models.
 import { z } from 'zod';
-import { nonnegativeRupeesSchema, rupeesSchema } from '../billing/validation';
+import {
+  nonnegativeRupeesSchema,
+  rupeesSchema,
+} from '@/modules/billing/schemas/validation';
 import { EXPENSE_REPAIR_FORECAST_CATEGORIES } from '../expense/repair-forecast-validation';
 
 const timestamp = z.iso.datetime({ offset: true });

@@ -6,7 +6,7 @@ import {
   type PDFFont,
   type PDFPage,
 } from 'pdf-lib';
-import { formatBillingDate } from '../billing/format';
+import { formatBillingDate } from '@/modules/billing/server/format';
 import { ValidationError } from '../errors';
 import { letterheadLines, type LetterSociety } from './content';
 import { LETTER_FOOTER, type LetterDraft } from './validation';

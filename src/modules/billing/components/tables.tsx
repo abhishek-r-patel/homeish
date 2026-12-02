@@ -3,14 +3,14 @@
 
 import { DataTable } from '@/components/ui/table-controls';
 import { StatusChip } from '@/components/ui/data-display';
-import { billDisplayStatus } from '@/core/billing/format';
+import { billDisplayStatus } from '@/modules/billing/server/format';
 import { formatLocalizedDate } from '@/core/i18n/format';
 import { useUiTranslator } from '@/components/ui/language';
 import type {
   BillingBill,
   BillingLedgerEntry,
   BillingPayment,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 import { billingMoney as rupees } from './presentation';
 import { textLinkClass } from './styles';
 

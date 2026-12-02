@@ -1,6 +1,6 @@
 // Validate P40.9 repair forecast forms and database read models.
 import { z } from 'zod';
-import { nonnegativeRupeesSchema } from '../billing/validation';
+import { nonnegativeRupeesSchema } from '@/modules/billing/schemas/validation';
 
 const timestamp = z.iso.datetime({ offset: true });
 const text = (maximum: number) => z.string().trim().min(1).max(maximum);

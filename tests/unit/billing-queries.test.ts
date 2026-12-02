@@ -10,7 +10,7 @@ vi.mock('server-only', () => ({}));
 import {
   billingRpc,
   readBillingPaymentDetails,
-} from '../../src/core/billing/queries';
+} from '../../src/modules/billing/server/queries';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const fetchMock = vi.fn<typeof fetch>();

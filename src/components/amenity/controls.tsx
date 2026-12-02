@@ -9,7 +9,7 @@ import {
   formatLocalizedCurrency,
   formatLocalizedNumber,
 } from '@/core/i18n/format';
-import { formatRupees } from '@/core/billing/format';
+import { formatRupees } from '@/modules/billing/server/format';
 import {
   ModuleActionForm,
   type ModuleFormAction,
@@ -19,7 +19,7 @@ import {
   bookAmenityAction,
   cancelAmenityAction,
 } from '@/app/(resident)/amenities/actions';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import type {
   Amenity,
   AmenitySlot,

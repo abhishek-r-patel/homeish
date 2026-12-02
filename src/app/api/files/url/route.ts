@@ -6,7 +6,7 @@ import {
   isBillingQrPath,
   isSocietyLogoPath,
 } from '../../../../core/files/attachments';
-import { readBillingPaymentDetails } from '../../../../core/billing/queries';
+import { readBillingPaymentDetails } from '@/modules/billing/server/queries';
 import { runFileRoute } from '../../../../core/files/http';
 import { authorizeRequest } from '../../../../core/permissions/authorize';
 import type { RequestContext } from '../../../../core/tenancy/request-context';

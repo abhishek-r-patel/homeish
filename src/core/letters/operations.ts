@@ -2,8 +2,11 @@
 import 'server-only';
 import { z } from 'zod';
 import { getAmenityWorkspace } from '../amenity/operations';
-import { todayInTimeZone } from '../billing/format';
-import { getBillingBill, listBillingBills } from '../billing/operations';
+import { todayInTimeZone } from '@/modules/billing/server/format';
+import {
+  getBillingBill,
+  listBillingBills,
+} from '@/modules/billing/server/operations';
 import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
 import { AppError, createRequestId } from '../errors';
 import { listSocietyMembers } from '../members/operations';

@@ -1,7 +1,7 @@
 // Show a privacy-filtered month calendar of confirmed society amenity bookings.
 'use client';
 import { Card } from '@/components/ui/data-display';
-import { formatBillingTimestamp } from '@/core/billing/format';
+import { formatBillingTimestamp } from '@/modules/billing/server/format';
 import type { AmenityCalendar } from '@/core/amenity/validation';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
 import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';

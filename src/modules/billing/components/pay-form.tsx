@@ -20,7 +20,7 @@ import {
   MAX_MONEY_PAISE,
   rupeesFromPaise,
   rupeesSchema,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 import { publicEnvironment } from '@/core/config/public-env';
 import {
   ActionResult,

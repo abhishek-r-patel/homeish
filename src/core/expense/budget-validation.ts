@@ -1,6 +1,9 @@
 // Validate P42.5 budget plans, approvals, changes and read models.
 import { z } from 'zod';
-import { nonnegativeRupeesSchema, rupeesSchema } from '../billing/validation';
+import {
+  nonnegativeRupeesSchema,
+  rupeesSchema,
+} from '@/modules/billing/schemas/validation';
 
 const timestamp = z.iso.datetime({ offset: true });
 const text = (min: number, max: number) => z.string().trim().min(min).max(max);

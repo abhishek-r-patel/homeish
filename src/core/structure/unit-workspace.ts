@@ -1,7 +1,7 @@
 // Compose a single unit's current records through existing module permissions.
 import 'server-only';
 import { z } from 'zod';
-import { getBillingLedger } from '../billing/operations';
+import { getBillingLedger } from '@/modules/billing/server/operations';
 import { listDocuments } from '../document/operations';
 import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
 import { AppError, createRequestId } from '../errors';

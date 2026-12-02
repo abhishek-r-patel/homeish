@@ -30,7 +30,7 @@ import {
   collectionRingData,
   collectionTrendData,
 } from '@/components/ui/chart-data';
-import type { BillingMonthlyCollectionRow } from '@/core/billing/collection-validation';
+import type { BillingMonthlyCollectionRow } from '@/modules/billing/schemas/collection-validation';
 
 type QuickAction = {
   key: string;

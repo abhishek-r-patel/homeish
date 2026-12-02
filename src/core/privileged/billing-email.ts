@@ -6,9 +6,9 @@ import {
   formatBillingDate,
   formatBillingPeriod,
   formatRupees,
-} from '../billing/format';
-import { renderBillPdf } from '../billing/documents';
-import { billingBillDetailsSchema } from '../billing/validation';
+} from '@/modules/billing/server/format';
+import { renderBillPdf } from '@/modules/billing/server/documents';
+import { billingBillDetailsSchema } from '@/modules/billing/schemas/validation';
 import { invokeUntypedRpc } from '../db/untyped-rpc';
 import { privilegedClient } from './server-client';
 import { sendTransactionalEmail } from './transactional-email';

@@ -4,7 +4,10 @@
 import type { ReactNode } from 'react';
 import type { Json } from '../../core/db/database.types';
 import { formatLocalizedNumber } from '../../core/i18n/format';
-import { billingDate, billingMoney } from '../billing/presentation';
+import {
+  billingDate,
+  billingMoney,
+} from '@/modules/billing/components/presentation';
 import { useUiTranslator } from '../ui/language';
 
 const FIELD_LABELS: Readonly<Record<string, string>> = {

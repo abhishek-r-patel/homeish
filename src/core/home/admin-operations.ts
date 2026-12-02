@@ -9,7 +9,7 @@ import {
   adminHomeSnapshotSchema,
   type AdminHomeAction,
 } from './admin-validation';
-import { getBillingMonthlyCollection } from '../billing/collection-operations';
+import { getBillingMonthlyCollection } from '@/modules/billing/server/collection-operations';
 import { getComingUp } from './dashboard-reads';
 import {
   getAllowedQuickActions,

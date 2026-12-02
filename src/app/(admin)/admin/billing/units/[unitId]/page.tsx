@@ -1,16 +1,16 @@
 // Admin view of one unit's running billing ledger.
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { LedgerTable } from '@/components/billing/tables';
-import { TenantMoveInForm } from '@/components/billing/tenant-move-in';
+import { LedgerTable } from '@/modules/billing/components/tables';
+import { TenantMoveInForm } from '@/modules/billing/components/tenant-move-in';
 import { Card } from '@/components/ui/data-display';
-import { isUuid, todayInTimeZone } from '@/core/billing/format';
+import { isUuid, todayInTimeZone } from '@/modules/billing/server/format';
 import {
   getBillingAdminContext,
   getBillingLedger,
   listBillingUnits,
   listUnconfirmedTenantMoves,
-} from '@/core/billing/operations';
+} from '@/modules/billing/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

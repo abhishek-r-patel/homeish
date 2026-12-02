@@ -10,7 +10,7 @@ vi.mock('server-only', () => ({}));
 vi.mock('../../src/core/tenancy/request-context', () => ({
   buildRequestContext: vi.fn(),
 }));
-vi.mock('../../src/core/billing/collection-operations', () => ({
+vi.mock('../../src/modules/billing/server/collection-operations', () => ({
   getBillingMonthlyCollection: vi.fn(),
 }));
 vi.mock('../../src/core/home/workspace-operations', () => ({

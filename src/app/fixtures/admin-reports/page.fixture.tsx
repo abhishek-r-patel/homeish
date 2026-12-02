@@ -7,7 +7,7 @@ import { AdminShell } from '@/components/app-shells';
 import {
   DuesFollowUpPanel,
   MonthlyCollectionPanel,
-} from '@/components/billing/collection-reports';
+} from '@/modules/billing/components/collection-reports';
 import { LanguageProvider } from '@/components/language-provider';
 import { MeetingSummaryView } from '@/components/meeting/summary';
 import { Banner } from '@/components/ui/feedback';
@@ -15,7 +15,7 @@ import type { ReportPeriod } from '@/core/analytics/report-period';
 import type {
   BillingDuesFollowUp,
   BillingMonthlyCollection,
-} from '@/core/billing/collection-validation';
+} from '@/modules/billing/schemas/collection-validation';
 import type { MeetingGovernanceSummary } from '@/core/meeting/summary-validation';
 import type { ModuleKey } from '@/core/modules';
 

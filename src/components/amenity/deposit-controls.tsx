@@ -7,8 +7,8 @@ import {
   recordAmenityDepositEventAction,
   voidAmenityDepositEventAction,
 } from '@/app/(resident)/amenities/actions';
-import { formatRupees } from '@/core/billing/format';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { formatRupees } from '@/modules/billing/server/format';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import type { AmenityBooking } from '@/core/amenity/validation';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { TextInput } from '@/components/ui/text-input';

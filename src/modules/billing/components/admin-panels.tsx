@@ -23,7 +23,7 @@ import type {
   BillingBillDetails,
   BillingPayment,
   BillingReport,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 import {
   ActionResult,
   type BillingFormAction,

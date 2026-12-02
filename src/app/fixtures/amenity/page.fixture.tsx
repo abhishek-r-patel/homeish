@@ -21,7 +21,7 @@ import {
   type AmenityBooking,
   type AmenitySlot,
 } from '@/core/amenity/validation';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const slotId = '7a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const unitId = '6a696d6f-774c-41d1-ae47-6254d4a8f4cf';

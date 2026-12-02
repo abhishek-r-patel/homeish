@@ -4,7 +4,7 @@ import {
   reportPeriodRange,
   type ReportPeriod,
 } from '../analytics/report-period';
-import { todayInTimeZone } from '../billing/format';
+import { todayInTimeZone } from '@/modules/billing/server/format';
 import { callModuleRpc } from '../db/validated-rpc';
 import { AppError, createRequestId } from '../errors';
 import { authorizeRequest } from '../permissions/authorize';

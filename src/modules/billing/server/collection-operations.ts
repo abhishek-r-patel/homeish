@@ -4,17 +4,20 @@ import { z } from 'zod';
 import {
   reportPeriodRange,
   type ReportPeriod,
-} from '../analytics/report-period';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
-import { AppError, createRequestId } from '../errors';
-import { authorizeRequest } from '../permissions/authorize';
-import { enforceRateLimit } from '../rate-limit';
-import { buildRequestContext } from '../tenancy/request-context';
+} from '../../../core/analytics/report-period';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
+import { AppError, createRequestId } from '../../../core/errors';
+import { authorizeRequest } from '../../../core/permissions/authorize';
+import { enforceRateLimit } from '../../../core/rate-limit';
+import { buildRequestContext } from '../../../core/tenancy/request-context';
 import {
   billingDuesFollowUpSchema,
   billingMonthlyCollectionExportInputSchema,
   billingMonthlyCollectionSchema,
-} from './collection-validation';
+} from '../schemas/collection-validation';
 import { todayInTimeZone } from './format';
 
 type CollectionPermission =

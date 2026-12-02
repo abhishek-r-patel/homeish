@@ -6,11 +6,11 @@ import {
   CONFLICT_REASONS,
   ValidationError,
   type ConflictReason,
-} from '../errors';
-import { invokeUntypedRpc } from '../db/untyped-rpc';
-import { authorizeRequest } from '../permissions/authorize';
-import type { RequestContext } from '../tenancy/request-context';
-import { paymentDetailsSchema } from './validation';
+} from '../../../core/errors';
+import { invokeUntypedRpc } from '../../../core/db/untyped-rpc';
+import { authorizeRequest } from '../../../core/permissions/authorize';
+import type { RequestContext } from '../../../core/tenancy/request-context';
+import { paymentDetailsSchema } from '../schemas/validation';
 
 const residentOutstandingSchema = z.array(
   z.object({

@@ -15,14 +15,17 @@ import { SelectInput, type SelectOption } from '@/components/ui/select-input';
 import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
-import { billingDate, billingMoney } from '@/components/billing/presentation';
+import {
+  billingDate,
+  billingMoney,
+} from '@/modules/billing/components/presentation';
 import type {
   BillingCollectionEfficiency,
   BillingPaymentPlan,
   BillingPaymentPlanBillOption,
   BillingRecoveryAction,
   BillingRecoveryAdmin,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 import { rupeesFromPaise } from '@/lib/money';
 import { ActionResult, useBillingAction } from './action-state';
 

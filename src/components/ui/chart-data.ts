@@ -1,5 +1,5 @@
 // Shape existing report values for the P62 chart cards without changing the queries.
-import type { BillingMonthlyCollectionRow } from '@/core/billing/collection-validation';
+import type { BillingMonthlyCollectionRow } from '@/modules/billing/schemas/collection-validation';
 
 export function collectionTrendData(
   rows: readonly BillingMonthlyCollectionRow[],

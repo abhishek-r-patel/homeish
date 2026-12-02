@@ -3,10 +3,10 @@
 
 import Link from 'next/link';
 import { Card, StatusChip } from '@/components/ui/data-display';
-import { billDisplayStatus } from '@/core/billing/format';
+import { billDisplayStatus } from '@/modules/billing/server/format';
 import { useUiTranslator } from '@/components/ui/language';
 import { billingDate, billingMoney, billingPeriod } from './presentation';
-import type { BillingBillDetails } from '@/core/billing/validation';
+import type { BillingBillDetails } from '@/modules/billing/schemas/validation';
 import { linkButtonClass } from './styles';
 import { BillShare, type RecordBillShareAction } from './bill-share';
 

@@ -1,6 +1,6 @@
 // Load the authorized charge and unit choices for the bill generator.
-import { BillingGenerator } from '@/components/billing/generator';
-import { getBillingGeneratorOptions } from '@/core/billing/operations';
+import { BillingGenerator } from '@/modules/billing/components/generator';
+import { getBillingGeneratorOptions } from '@/modules/billing/server/operations';
 
 export const metadata = {
   title: 'Generate bills | Homeish',

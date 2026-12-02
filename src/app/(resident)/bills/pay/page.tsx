@@ -1,9 +1,9 @@
 // Resident UPI payment screen with optional resubmission of a rejected payment.
 import Link from 'next/link';
-import { BillingPayForm } from '@/components/billing/pay-form';
+import { BillingPayForm } from '@/modules/billing/components/pay-form';
 import { EmptyState } from '@/components/ui/feedback';
-import { todayInTimeZone } from '@/core/billing/format';
-import { getResidentBilling } from '@/core/billing/operations';
+import { todayInTimeZone } from '@/modules/billing/server/format';
+import { getResidentBilling } from '@/modules/billing/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 

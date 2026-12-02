@@ -36,7 +36,7 @@ import { EXPENSE_FUND_WARNING } from '@/core/expense/validation';
 import {
   nonnegativeRupeesSchema,
   rupeesFromPaise,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 import { formatLocalizedCurrency } from '@/core/i18n/format';
 import {
   ModuleActionForm,

@@ -20,7 +20,7 @@ import {
   type AmcContract,
   type AmcVisit,
 } from '@/core/amc/validation';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 import { formatLocalizedDate } from '@/core/i18n/format';
 

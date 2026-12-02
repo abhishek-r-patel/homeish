@@ -4,12 +4,12 @@
 import { useState } from 'react';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import { publicEnvironment } from '@/core/config/public-env';
-import type { BillingBillDetails } from '@/core/billing/validation';
+import type { BillingBillDetails } from '@/modules/billing/schemas/validation';
 import {
   formatBillingDate,
   formatBillingPeriod,
   formatRupees,
-} from '@/core/billing/format';
+} from '@/modules/billing/server/format';
 import { useUiTranslator } from '@/components/ui/language';
 import { Button } from '@/components/ui/button';
 import { linkButtonClass } from './styles';

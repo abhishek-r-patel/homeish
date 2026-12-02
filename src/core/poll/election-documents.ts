@@ -1,8 +1,8 @@
 // Render the P46 election summary without voter names or ballot choices.
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
-import { formatBillingDate } from '../billing/format';
-import { rupeesFromPaise } from '../billing/validation';
-import { pdfSafeText } from '../billing/documents';
+import { formatBillingDate } from '@/modules/billing/server/format';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
+import { pdfSafeText } from '@/modules/billing/server/documents';
 import type { PollElectionDetail } from './election-read-model';
 
 export async function pollElectionSummaryPdf(

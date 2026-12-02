@@ -7,8 +7,8 @@ import {
   billingDate,
   billingMoney,
   billingPeriod,
-} from '@/components/billing/presentation';
-import { textLinkClass } from '@/components/billing/styles';
+} from '@/modules/billing/components/presentation';
+import { textLinkClass } from '@/modules/billing/components/styles';
 import { Button } from '@/components/ui/button';
 import { Card, StatTile } from '@/components/ui/data-display';
 import { ConfirmDialog } from '@/components/ui/dialog';
@@ -24,7 +24,7 @@ import {
   type BillingMonthlyCollection,
   type BillingMonthlyCollectionRow,
   type BillingDuesFollowUpRow,
-} from '@/core/billing/collection-validation';
+} from '@/modules/billing/schemas/collection-validation';
 import type { Locale } from '@/core/i18n/locale';
 
 function percent(value: number | null, locale: Locale | null) {

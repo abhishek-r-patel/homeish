@@ -6,20 +6,23 @@ import {
   PaymentReviewQueue,
   RecordPaymentButton,
   ReportExportButtons,
-} from '@/components/billing/admin-panels';
+} from '@/modules/billing/components/admin-panels';
 import {
   CollectionEfficiencyPanel,
   PaymentPlansPanel,
   RecoveryActionsPanel,
-} from '@/components/billing/arrears';
-import { BillingSetup } from '@/components/billing/setup';
+} from '@/modules/billing/components/arrears';
+import { BillingSetup } from '@/modules/billing/components/setup';
 import {
   DuesFollowUpPanel,
   MonthlyCollectionPanel,
-} from '@/components/billing/collection-reports';
-import { BillingEstimatePanel } from '@/components/billing/estimate';
-import { primaryLinkClass, textLinkClass } from '@/components/billing/styles';
-import { BillsTable, PaymentsTable } from '@/components/billing/tables';
+} from '@/modules/billing/components/collection-reports';
+import { BillingEstimatePanel } from '@/modules/billing/components/estimate';
+import {
+  primaryLinkClass,
+  textLinkClass,
+} from '@/modules/billing/components/styles';
+import { BillsTable, PaymentsTable } from '@/modules/billing/components/tables';
 import { Card, StatTile } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import {
@@ -27,11 +30,11 @@ import {
   REPORT_PERIODS,
   type ReportPeriod,
 } from '@/core/analytics/report-period';
-import { todayInTimeZone } from '@/core/billing/format';
+import { todayInTimeZone } from '@/modules/billing/server/format';
 import {
   getBillingDuesFollowUp,
   getBillingMonthlyCollection,
-} from '@/core/billing/collection-operations';
+} from '@/modules/billing/server/collection-operations';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
@@ -50,7 +53,7 @@ import {
   listBillingBills,
   listBillingPayments,
   listBillingUnits,
-} from '@/core/billing/operations';
+} from '@/modules/billing/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { FeatureTabs } from '@/components/home/feature-tabs';
 import { getFeatureTabs } from '@/core/home/feature-tabs';

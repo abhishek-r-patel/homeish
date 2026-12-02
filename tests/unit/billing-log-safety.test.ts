@@ -22,7 +22,7 @@ vi.mock('../../src/core/logging/sentry', () => ({
 }));
 
 import { AppError } from '../../src/core/errors';
-import { billingRpc } from '../../src/core/billing/queries';
+import { billingRpc } from '../../src/modules/billing/server/queries';
 import { logUnexpectedError } from '../../src/core/logging/error-logger';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';

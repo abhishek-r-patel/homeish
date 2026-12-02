@@ -1,11 +1,11 @@
 // Download the monthly collection report (P43.2) as CSV; administrators only, audited before the file is built.
 import { parseModuleInput } from '@/core/db/validated-rpc';
 import { runDownloadRoute } from '@/core/files/download';
-import { exportBillingMonthlyCollection } from '@/core/billing/collection-operations';
+import { exportBillingMonthlyCollection } from '@/modules/billing/server/collection-operations';
 import {
   billingMonthlyCollectionCsv,
   billingMonthlyCollectionExportInputSchema,
-} from '@/core/billing/collection-validation';
+} from '@/modules/billing/schemas/collection-validation';
 
 export const runtime = 'nodejs';
 

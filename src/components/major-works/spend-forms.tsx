@@ -5,7 +5,7 @@ import {
   addMajorWorksSpendTagAction,
   removeMajorWorksSpendTagAction,
 } from '@/app/(admin)/admin/major-works/actions';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import type {
   MajorWorksAdminList,
   MajorWorksProject,

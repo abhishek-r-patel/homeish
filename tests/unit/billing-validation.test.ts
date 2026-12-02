@@ -21,12 +21,12 @@ import {
   paymentDetailsInputSchema,
   rupeesFromPaise,
   rupeesSchema,
-} from '../../src/core/billing/validation';
+} from '../../src/modules/billing/schemas/validation';
 import {
   billingDuesFollowUpCsv,
   billingMonthlyCollectionTotals,
   billingMonthlyCollectionCsv,
-} from '../../src/core/billing/collection-validation';
+} from '../../src/modules/billing/schemas/collection-validation';
 
 function monthRow(month: string, net: string, collected: string) {
   return {

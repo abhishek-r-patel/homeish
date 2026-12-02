@@ -1,5 +1,5 @@
 // Format billing dates and money identically on the server, client and PDFs.
-import { rupeesFromPaise } from './validation';
+import { rupeesFromPaise } from '../schemas/validation';
 
 const MONTHS = [
   'Jan',

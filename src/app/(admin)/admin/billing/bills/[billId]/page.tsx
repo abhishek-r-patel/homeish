@@ -1,12 +1,12 @@
 // Admin bill detail with PDF download and audited waive or cancel actions.
 import { notFound } from 'next/navigation';
-import { BillAdminActions } from '@/components/billing/admin-panels';
-import { BillDetail } from '@/components/billing/bill-detail';
-import { isUuid, todayInTimeZone } from '@/core/billing/format';
+import { BillAdminActions } from '@/modules/billing/components/admin-panels';
+import { BillDetail } from '@/modules/billing/components/bill-detail';
+import { isUuid, todayInTimeZone } from '@/modules/billing/server/format';
 import {
   getBillingAdminContext,
   getBillingBill,
-} from '@/core/billing/operations';
+} from '@/modules/billing/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { recordBillShareAction } from '../../actions';

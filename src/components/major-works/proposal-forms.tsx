@@ -7,7 +7,7 @@ import {
   saveMajorWorksProposalAction,
   setMajorWorksProposalStageAction,
 } from '@/app/(admin)/admin/major-works/actions';
-import { rupeesFromPaise } from '@/core/billing/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 import type { MajorWorksProposals } from '@/core/major-works/validation';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
