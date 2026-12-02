@@ -5,6 +5,7 @@ import { AppError, createRequestId, ValidationError } from '../errors';
 import { authorizeRequest } from '../permissions/authorize';
 import { buildRequestContext } from '../tenancy/request-context';
 import { listSocietyMembers } from '../members/operations';
+import { gateContactsSchema, type GateContact } from './gate-contacts';
 import { readGuardDutyCookie, setGuardDutyCookie } from './session';
 
 const guardIdSchema = z.string().uuid();
@@ -33,7 +34,6 @@ const gateSettingsSchema = z
     guardIdentification: z.enum(['pick_name', 'pin']),
   })
   .strict();
-
 export interface GuardRosterItem {
   id: string;
   name: string;
@@ -55,6 +55,8 @@ async function guardContext(
     | 'guards:manage'
     | 'guards:read'
     | 'gate:settings'
+    | 'gate_contacts:read'
+    | 'gate_contacts:manage'
     | 'guard:identify'
     | 'contacts:read',
   write = false,
@@ -264,6 +266,43 @@ export async function updateGateSettings(
     p_request_id: requestId,
   });
   raiseGuardRpcError('Could not update gate settings.', error);
+}
+
+function parseGateContacts(input: unknown): GateContact[] {
+  const result = gateContactsSchema.safeParse(input);
+  if (!result.success) {
+    throw new ValidationError({ form: 'The gate contacts are invalid.' });
+  }
+  return result.data.toSorted(
+    (left, right) => left.sort_order - right.sort_order,
+  );
+}
+
+export async function listGateContacts(): Promise<GateContact[]> {
+  const { context, societyId } = await guardContext('gate_contacts:read');
+  const { data, error } = await context.db.rpc('society_gate_contacts_get', {
+    p_society_id: societyId,
+  });
+  raiseGuardRpcError('Could not load the gate contacts.', error);
+  return parseGateContacts(data);
+}
+
+export async function saveGateContacts(
+  input: unknown,
+  requestId: string,
+): Promise<GateContact[]> {
+  const { context, societyId } = await guardContext(
+    'gate_contacts:manage',
+    true,
+  );
+  const parsed = parseGateContacts(input);
+  const { data, error } = await context.db.rpc('society_gate_contacts_save', {
+    p_society_id: societyId,
+    p_contacts: parsed.map(({ label, phone }) => ({ label, phone })),
+    p_request_id: requestId,
+  });
+  raiseGuardRpcError('Could not save the gate contacts.', error);
+  return parseGateContacts(data);
 }
 
 export async function getGuardDutyState(): Promise<GuardDutyState> {

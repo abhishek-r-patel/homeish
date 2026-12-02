@@ -341,7 +341,7 @@ Current delivery is the marketing page, host allow-list, beta entry and a browse
 - `VIS-8` Resident sees visitor history (own unit). Guard sees today's log for the society. Admin sees all with filters (date, unit, status).
 - `VIS-9` Overstay highlight: visitors checked in longer than N hours (default 12) shown as "Still inside" on the admin dashboard.
 - `VIS-10` Blacklist: Admin can add a phone number to society blacklist; guard sees a warning when matched (MVP: warn only). **[A-12]**
-- `VIS-11` (P62.7, planned under D-98) **Share a guest pass.** After creating a pre-approval (VIS-5), and from each active approval card, the resident can press **Share** to open the phone's own share sheet with a short message: visitor name, society name, valid window in IST, the 6-digit code and, where the device can share images, the QR image. Where the browser has no share sheet, **Copy** puts the same message on the clipboard. It sends nothing from Homeish's servers: no WhatsApp or SMS provider (D-41), no public pass link, and the code stays single-use.
+- `VIS-11` (P62.7, planned under D-98) **Share a guest pass.** After creating a pre-approval (VIS-5), and from each active approval card, the resident can press **Share** to open the phone's own share sheet with a short message: visitor name, society name, valid window in IST, the 6-digit code and, where the device can share images, the QR image. Where the browser has no share sheet, **Copy** puts the same message on the clipboard, and **WhatsApp** and **Email** links open the person's own app with the message filled in. Each time a share starts, an audit record notes the pass, the channel, who shared it, when, and the visitor's name (owner-approved 2026-11-27; the name then stays in the audit history for its 2-year retention, about a year longer than the pass itself). It sends nothing from Homeish's servers: no WhatsApp or SMS provider (D-41), no public pass link, and the code stays single-use.
 
 **Module settings**: approval timeout, overstay hours, photo required (yes/no), guard-override allowed (yes/no).
 
@@ -1075,8 +1075,8 @@ A native Homeish module ported from the Civic Pulse voting design (D-40). Civic 
 
 **Look and gate contact (D-98 approved for planning 2026-11-26; P62 planned before the P61 seed and UAT):**
 
-- `CORE-51` (P62.6) **Light or dark look.** Everyone can choose **Light**, **Dark** or **Same as my phone** from their profile. A new person starts on Same as my phone. The choice changes appearance only (DESIGN 2.6, DD-13); every screen, status and amount reads the same in both. Where the choice is stored, and whether guard and housekeeping screens follow it, is decided at the P62 kickoff.
-- `CORE-52` (P62.8, kickoff questions open) **Call the gate.** An admin can save the society's gate or security desk phone number(s) in society settings. Residents then see a **Call gate** button on their Home and visitor screens that opens the phone's dialler (a normal `tel:` link). Nothing is routed through Homeish: no intercom, call masking or phone provider (D-41, §14.3). Whether there can be more than one named gate number and which other roles see the button are decided at the P62 kickoff.
+- `CORE-51` (P62.6) **Light or dark look.** Everyone can choose **Light**, **Dark** or **Same as my phone** on their profile page (the only place to change it). A new person starts on Same as my phone; guard and housekeeping screens start on Light, because dark screens are harder to read in sunlight, and can be switched. The choice is saved on the device only, not in the database, so it is set again on a new phone or browser. It changes appearance only (DESIGN 2.6, DD-13); every screen, status and amount reads the same in both.
+- `CORE-52` (P62.8) **Call the gate.** An admin can save up to three named gate or security desk phone numbers (for example Main gate, Back gate) with the society's gate settings. Each change is audited. Residents then see a **Call gate** button on their Home and Visitors screens, and admins, committee members and housekeeping supervisors see it on their Home; guards do not. Pressing it opens the phone's dialler (a normal `tel:` link); with more than one number the person picks which gate. Nothing is routed through Homeish: no intercom, call masking or phone provider (D-41, §14.3).
 
 <a id="prd-major-works"></a>
 
@@ -1280,6 +1280,8 @@ How to read it:
 | `core`            | `guards:read`                    | ✓     | ✓         | ✓     | –             | –        |
 | `core`            | `guards:manage`                  | ✓     | –         | –     | –             | –        |
 | `core`            | `gate:settings`                  | ✓     | –         | –     | –             | –        |
+| `core`            | `gate_contacts:read`             | ✓     | ✓         | –     | ✓             | ✓        |
+| `core`            | `gate_contacts:manage`           | ✓     | –         | –     | –             | –        |
 | `core`            | `guard:identify`                 | –     | –         | ✓     | –             | –        |
 | `core`            | `contacts:read`                  | ✓     | –         | ✓     | –             | –        |
 | `core`            | `household:read`                 | –     | –         | –     | –             | ✓        |
@@ -2078,7 +2080,7 @@ The free plan keeps only two databases running at once. Once live runs, testdb a
 
 **Earlier rules this changes, by owner choice:** DESIGN DD-01 (light theme only) and DD-06 (blue "Gate Register" look) are replaced by DD-13. No permission, module key or out-of-scope rule changes; the call button stays inside D-41 (a plain `tel:` link, no phone provider).
 
-CORE-52 still needs its kickoff answer (listed in the [implementation plan](./IMPLEMENTATION_PLAN.md#p62)) before coding. This decision does not approve coding beyond the resident-home slice already built, hosted migrations, release to beta or main, or live use.
+**Kickoff answers (owner, 2026-11-27):** the resident-home slice is the approved baseline. The look covers every screen: resident, admin and committee, guard, housekeeping, developer console, sign-in, profile and the public homepage. Holographic cards sit on resident home dues, the resident Bills total and the admin home collections figure. Every page rises in except guard and housekeeping screens, which get no entrance animation. The developer console follows the Light/Dark choice and stays visibly different from admin screens through a green/teal holo, a teal top edge and a teal badge. CORE-51, CORE-52 and VIS-11 above record the theme, call-gate and share answers. Unforeseen consequential questions during the build stop for the owner. This decision does not approve hosted migrations, release to beta or main, or live use.
 
 ## 18. Glossary
 

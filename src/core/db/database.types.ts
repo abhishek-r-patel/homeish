@@ -16420,6 +16420,65 @@ export type Database = {
           },
         ];
       };
+      society_gate_contacts: {
+        Row: {
+          created_at: string;
+          created_by: string;
+          id: string;
+          label: string;
+          phone: string;
+          society_id: string;
+          sort_order: number;
+          updated_at: string;
+          updated_by: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          label: string;
+          phone: string;
+          society_id: string;
+          sort_order: number;
+          updated_at?: string;
+          updated_by?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          label?: string;
+          phone?: string;
+          society_id?: string;
+          sort_order?: number;
+          updated_at?: string;
+          updated_by?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'society_gate_contacts_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'society_gate_contacts_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'society_gate_contacts_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       society_import_runs: {
         Row: {
           actor_id: string;
@@ -27008,6 +27067,14 @@ export type Database = {
           status: string;
         }[];
       };
+      society_gate_contacts_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      society_gate_contacts_save: {
+        Args: { p_contacts: Json; p_request_id: string; p_society_id: string };
+        Returns: Json;
+      };
       society_getting_started_dismiss: {
         Args: { p_dismissed: boolean; p_society_id: string };
         Returns: undefined;
@@ -28665,6 +28732,15 @@ export type Database = {
           isOneToOne: true;
           isSetofReturn: false;
         };
+      };
+      visitor_pre_approval_share_start: {
+        Args: {
+          p_approval_id: string;
+          p_channel: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
       };
       visitor_pre_approval_validate: {
         Args: {
