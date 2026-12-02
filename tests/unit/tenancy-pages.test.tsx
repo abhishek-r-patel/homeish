@@ -25,17 +25,24 @@ vi.mock('../../src/modules/tenancy/server/moves/operations', () => ({
   getTenancyMove: mocks.detail,
   getTenancyMoveProgress: mocks.progress,
 }));
-vi.mock('../../src/modules/tenancy/server/transfers/operations', () => ({
-  listClearanceHandovers: mocks.handovers,
-  getClearanceHandover: mocks.handoverDetail,
-}));
+vi.mock(
+  '../../src/modules/tenancy/server/transfers/clearance-operations',
+  () => ({
+    listClearanceHandovers: mocks.handovers,
+    getClearanceHandover: mocks.handoverDetail,
+  }),
+);
 vi.mock('../../src/modules/structure/server/handover-operations', () => ({
   getUnitHandoverWorkspace: mocks.unitHandovers,
 }));
 vi.mock('../../src/modules/tenancy/components/workspace', () => ({
-  TenancyRouteState: mocks.routeState,
-  TenancyWorkspaceView: mocks.workspaceView,
   TenancyMoveView: mocks.moveView,
+}));
+vi.mock('../../src/modules/tenancy/components/schedule', () => ({
+  TenancyWorkspaceView: mocks.workspaceView,
+}));
+vi.mock('../../src/modules/tenancy/components/route-state', () => ({
+  TenancyRouteState: mocks.routeState,
 }));
 import {
   TenancyDetailPage,

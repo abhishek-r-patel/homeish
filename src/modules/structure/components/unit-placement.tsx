@@ -17,7 +17,7 @@ import { SelectInput } from '@/components/ui/select-input';
 import {
   draftFromLayout,
   type BuildingLayout,
-} from '@/modules/structure/server/building-layout';
+} from '@/modules/structure/server/building-layout-model';
 import type { UnitRecords } from '@/modules/structure/server/unit-records';
 
 export function UnitPlacement({

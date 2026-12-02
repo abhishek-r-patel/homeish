@@ -4,7 +4,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { identifyGuardAction } from '@/app/(guard)/actions';
-import type { GuardDutyState } from '@/modules/guards/server/operations';
+import type { GuardDutyState } from '@/modules/guards/server/operation-context';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import { Banner } from '@/components/ui/feedback';
 import { Button } from '@/components/ui/button';

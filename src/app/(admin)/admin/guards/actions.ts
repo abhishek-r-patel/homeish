@@ -6,10 +6,10 @@ import { runServerAction } from '@/core/actions/server-action';
 import {
   addGuard,
   setGuardPin,
-  saveGateContacts,
   updateGateSettings,
   updateGuard,
-} from '@/modules/guards/server/operations';
+} from '@/modules/guards/server/roster-operations';
+import { saveGateContacts } from '@/modules/guards/server/operations';
 
 export async function addGuardAction(formData: FormData) {
   return runServerAction('guards.add', async (requestId) => {

@@ -7,7 +7,7 @@ import {
   getDirectoryManagementAccess,
   getDirectoryResidents,
   getDirectoryVehicles,
-} from '@/modules/directory/server/operations';
+} from '@/modules/directory/server/read-operations';
 import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';

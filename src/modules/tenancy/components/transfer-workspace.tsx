@@ -3,7 +3,6 @@
 
 import { useId, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import {
   acknowledgeClearanceWarningAction,
   saveTransferCaseAction,
@@ -36,38 +35,7 @@ import { TransferCaseView } from './transfer-detail';
 import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import { TransferDocumentLink } from './transfer-files';
 import { CERTIFICATE_KIND_LABELS } from '@/modules/tenancy/server/transfers/presentation';
-
-export function TenancyAdminTabs({
-  selected,
-}: {
-  selected: 'moves' | 'transfers';
-}) {
-  const { t } = useTenancyPresentation();
-  return (
-    <nav
-      aria-label={t('Tenancy views')}
-      className="flex border-b border-rule"
-      role="tablist"
-    >
-      <Link
-        aria-selected={selected === 'moves'}
-        className={`inline-flex min-h-12 items-center border-b-2 px-space-4 ${selected === 'moves' ? 'border-brand font-semibold text-brand' : 'border-transparent text-ink-muted'}`}
-        href="/admin/tenancy?tab=moves"
-        role="tab"
-      >
-        {t('Moves')}
-      </Link>
-      <Link
-        aria-selected={selected === 'transfers'}
-        className={`inline-flex min-h-12 items-center border-b-2 px-space-4 ${selected === 'transfers' ? 'border-brand font-semibold text-brand' : 'border-transparent text-ink-muted'}`}
-        href="/admin/tenancy?tab=transfers"
-        role="tab"
-      >
-        {t('Transfers')}
-      </Link>
-    </nav>
-  );
-}
+import { TenancyAdminTabs } from './transfer-tabs';
 
 export function TransferCreateForm({
   workspace,

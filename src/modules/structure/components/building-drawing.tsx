@@ -14,7 +14,7 @@ import {
   type LayoutFloor,
   type LayoutSpace,
   type SpaceKind,
-} from '@/modules/structure/server/building-layout';
+} from '@/modules/structure/server/building-layout-model';
 
 export const KIND_STYLES: Record<SpaceKind, string> = {
   unit: 'rounded-t-md border-2 border-b-4 border-rule-strong bg-surface',

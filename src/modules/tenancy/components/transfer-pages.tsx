@@ -8,11 +8,12 @@ import {
   getClearanceAcknowledgement,
   getTransferCase,
   listTransferCases,
-  listTenancyCertificates,
-} from '../server/transfers/operations';
+} from '../server/transfers/case-operations';
+import { listTenancyCertificates } from '../server/transfers/certificate-operations';
 import { transferStageSchema } from '../schemas/transfers/validation';
-import { TenancyAdminTabs, TransferWorkspaceView } from './transfer-workspace';
-import { TenancyRouteState } from './workspace';
+import { TransferWorkspaceView } from './transfer-workspace';
+import { TenancyAdminTabs } from './transfer-tabs';
+import { TenancyRouteState } from './route-state';
 import { TransferCaseView } from './transfer-detail';
 import { getUnitHandoverWorkspace } from '@/modules/structure/server/handover-operations';
 

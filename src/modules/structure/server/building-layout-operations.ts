@@ -16,11 +16,11 @@ import {
   buildRequestContext,
   type RequestContext,
 } from '../../../core/tenancy/request-context';
+import { buildingLayoutSchema } from './building-layout-model';
 import {
   buildingLayoutInput,
-  buildingLayoutSchema,
   buildingPlacementInput,
-} from './building-layout';
+} from './building-layout-validation';
 
 export function loadBuildingLayout(
   context: RequestContext & { societyId: string },

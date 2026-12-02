@@ -1,7 +1,6 @@
 // Let admins draw and save building layouts; committee members see the same drawing read-only.
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useRef, useState, useTransition } from 'react';
 import {
@@ -15,37 +14,31 @@ import {
 } from '@/modules/structure/components/building-drawing';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/data-display';
-import { Dialog } from '@/components/ui/dialog';
 import { useUiTranslator } from '@/components/ui/language';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import {
-  MAX_BASEMENTS,
-  MAX_FLOORS,
-  MAX_SPACES,
-  SPACE_KINDS,
-  addFloor,
-  addSpace,
-  copyFloor,
   createDraft,
   draftFromLayout,
-  layoutProblem,
-  moveSpace,
-  removeFloor,
-  removeSpace,
-  setFloorUse,
-  setSpaceKind,
-  toSavePayload,
-  toggleDuplex,
-  updateFloor,
   type BuildingLayout,
   type EditResult,
   type LayoutDraft,
   type Notice,
-  type SpaceKind,
-  type WholeUse,
-} from '@/modules/structure/server/building-layout';
+} from '@/modules/structure/server/building-layout-model';
+import {
+  addFloor,
+  addSpace,
+} from '@/modules/structure/server/building-layout-edits';
+import {
+  layoutProblem,
+  toSavePayload,
+} from '@/modules/structure/server/building-layout-validation';
+import {
+  BuildingFloorEditor,
+  BuildingSpaceEditor,
+} from './building-layout-editors';
+import { BuildingSetupDialog } from './building-setup-dialog';
 
 type Feedback = { tone: 'success' | 'danger'; text: string } | null;
 
@@ -68,8 +61,7 @@ export function BuildingLayoutDesigner({
   canOpenUnits: boolean;
   basePath: string;
 }) {
-  const { t, floorName, defaultFloorName, kindName, spaceName } =
-    useLayoutNames();
+  const { t } = useLayoutNames();
   const { translateFeedback } = useUiTranslator();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -362,393 +354,42 @@ export function BuildingLayoutDesigner({
         <LayoutLegend />
       </div>
 
-      <Dialog
-        id="designer-floor"
-        open={Boolean(floor && !space)}
-        onOpenChange={(open) => (open ? null : closeEditor())}
-        title={floor ? floorName(floor) : t('Floor')}
-        description={
-          floor
-            ? `${floor.whole ? t('Whole floor: {use}', { use: spaceName(floor.spaces[0]!) }) : t('{count} spaces', { count: floor.spaces.length })} · ${t('{count} units placed', { count: floor.spaces.filter(({ unit }) => unit).length })}`
-            : undefined
-        }
-      >
-        {floor && !space ? (
-          <div className="grid gap-space-4">
-            {draft ? (
-              <>
-                <TextInput
-                  id="floor-label"
-                  label={t('Floor name')}
-                  maxLength={30}
-                  placeholder={defaultFloorName(floor.level)}
-                  helpText={t(
-                    'Leave blank for the automatic name. Use it for refuge floors, podiums or skipped numbers.',
-                  )}
-                  value={floor.label}
-                  onChange={(event) => {
-                    const label = event.currentTarget.value;
-                    setDraft(
-                      updateFloor(draft, floor.key, (item) => ({
-                        ...item,
-                        label,
-                      })),
-                    );
-                  }}
-                />
-                <SelectInput
-                  id="floor-use"
-                  label={t('Floor use')}
-                  value={floor.whole ? floor.spaces[0]!.kind : 'separate'}
-                  options={[
-                    { value: 'separate', label: t('Separate spaces') },
-                    { value: 'parking', label: t('Whole floor: Parking') },
-                    { value: 'amenity', label: t('Whole floor: Amenity') },
-                    {
-                      value: 'shop',
-                      label: t('Whole floor: Shop / commercial'),
-                    },
-                    {
-                      value: 'service',
-                      label: t('Whole floor: Service room'),
-                    },
-                  ]}
-                  onChange={(event) =>
-                    apply(
-                      setFloorUse(
-                        draft,
-                        floor.key,
-                        event.currentTarget.value as WholeUse | 'separate',
-                      ),
-                    )
-                  }
-                />
-                {floor.whole ? (
-                  <TextInput
-                    id="floor-whole-name"
-                    label={t('Name shown on the layout')}
-                    maxLength={40}
-                    placeholder={
-                      floor.spaces[0]!.kind === 'upper'
-                        ? undefined
-                        : kindName(floor.spaces[0]!.kind)
-                    }
-                    value={floor.spaces[0]!.name}
-                    onChange={(event) => {
-                      const name = event.currentTarget.value;
-                      setDraft(
-                        updateFloor(draft, floor.key, (item) => ({
-                          ...item,
-                          spaces: [{ ...item.spaces[0]!, name }],
-                        })),
-                      );
-                    }}
-                  />
-                ) : null}
-                <fieldset className="grid gap-space-3 rounded-md border border-rule p-space-3">
-                  <legend className="px-space-1 text-body-strong">
-                    {t('Copy this floor’s layout')}
-                  </legend>
-                  <div className="grid gap-space-3 medium:grid-cols-2">
-                    {(['from', 'to'] as const).map((end) => (
-                      <SelectInput
-                        key={end}
-                        id={`copy-${end}`}
-                        label={t(end === 'from' ? 'From floor' : 'To floor')}
-                        value={copyRange[end]}
-                        options={[
-                          { value: '', label: t('Choose a floor') },
-                          ...[...floors].reverse().map((item) => ({
-                            value: String(item.level),
-                            label: floorName(item),
-                          })),
-                        ]}
-                        onChange={(event) =>
-                          setCopyRange({
-                            ...copyRange,
-                            [end]: event.currentTarget.value,
-                          })
-                        }
-                      />
-                    ))}
-                  </div>
-                  <p className="text-caption text-ink-muted">
-                    {t(
-                      'Floors with placed units or duplexes are never overwritten.',
-                    )}
-                  </p>
-                  <div>
-                    <Button
-                      variant="secondary"
-                      onClick={() =>
-                        apply(
-                          copyFloor(
-                            draft,
-                            floor.key,
-                            copyRange.from,
-                            copyRange.to,
-                          ),
-                        )
-                      }
-                    >
-                      {t('Copy layout to floors')}
-                    </Button>
-                  </div>
-                </fieldset>
-                {dialogFeedback}
-                <div className="flex flex-wrap justify-between gap-space-2">
-                  <Button
-                    variant="tertiary"
-                    onClick={() => {
-                      const result = removeFloor(draft, floor.key);
-                      apply(result);
-                      if (!('error' in result)) setSelection(null);
-                    }}
-                  >
-                    {t('Remove floor')}
-                  </Button>
-                  <Button onClick={closeEditor}>{t('Done')}</Button>
-                </div>
-              </>
-            ) : (
-              readOnlyNote
-            )}
-          </div>
-        ) : null}
-      </Dialog>
-
-      <Dialog
-        id="designer-space"
-        open={Boolean(floor && space)}
-        onOpenChange={(open) => (open ? null : closeEditor())}
-        title={
-          floor && space
-            ? t('{floor} · spot {spot}', {
-                floor: floorName(floor),
-                spot: spaceIndex + 1,
-              })
-            : t('Spot')
-        }
-        description={
-          floor && space
-            ? space.duplex
-              ? t('Duplex with {floor}, {space}', {
-                  floor: floorName(floors[floorIndex - 1] ?? floor),
-                  space: spaceName(space),
-                })
-              : spaceName(space)
-            : undefined
-        }
-      >
-        {floor && space ? (
-          <div className="grid gap-space-4">
-            {space.unit ? (
-              <>
-                <p className="text-caption text-ink-muted">
-                  {t(
-                    'This unit was placed in Unit 360. Move it there before changing or removing this spot.',
-                  )}
-                </p>
-                {canOpenUnits && !draft ? (
-                  <Link
-                    className="inline-flex min-h-11 items-center justify-self-start text-brand underline"
-                    href={`/admin/structure/units/${space.unit.id}`}
-                  >
-                    {t('Open Unit 360')}
-                  </Link>
-                ) : null}
-              </>
-            ) : null}
-            {draft ? (
-              <>
-                <SelectInput
-                  id="space-kind"
-                  label={t('Space type')}
-                  value={space.kind === 'upper' ? 'unit' : space.kind}
-                  options={SPACE_KINDS.map((kind) => ({
-                    value: kind,
-                    label: kindName(kind),
-                  }))}
-                  onChange={(event) =>
-                    apply(
-                      setSpaceKind(
-                        draft,
-                        floor.key,
-                        space.key,
-                        event.currentTarget.value as SpaceKind,
-                      ),
-                    )
-                  }
-                />
-                {space.kind !== 'unit' &&
-                space.kind !== 'upper' &&
-                space.kind !== 'gap' ? (
-                  <TextInput
-                    id="space-name"
-                    label={t('Name shown on the layout')}
-                    maxLength={40}
-                    placeholder={kindName(space.kind)}
-                    value={space.name}
-                    onChange={(event) => {
-                      const name = event.currentTarget.value;
-                      setDraft(
-                        updateFloor(draft, floor.key, (item) => ({
-                          ...item,
-                          spaces: item.spaces.map((current) =>
-                            current.key === space.key
-                              ? { ...current, name }
-                              : current,
-                          ),
-                        })),
-                      );
-                    }}
-                  />
-                ) : null}
-                {space.kind === 'unit' ? (
-                  <label className="flex items-start gap-space-2 text-body">
-                    <input
-                      type="checkbox"
-                      className="mt-space-1 size-5"
-                      checked={space.duplex}
-                      onChange={(event) =>
-                        apply(
-                          toggleDuplex(
-                            draft,
-                            floor.key,
-                            space.key,
-                            event.currentTarget.checked,
-                          ),
-                        )
-                      }
-                    />
-                    {t(
-                      'Duplex: this unit also uses the same spot on the floor above',
-                    )}
-                  </label>
-                ) : null}
-                <div className="flex flex-wrap gap-space-2">
-                  <Button
-                    variant="secondary"
-                    disabled={spaceIndex === 0}
-                    onClick={() =>
-                      apply(moveSpace(draft, floor.key, space.key, -1))
-                    }
-                  >
-                    {t('Move left')}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    disabled={spaceIndex === floor.spaces.length - 1}
-                    onClick={() =>
-                      apply(moveSpace(draft, floor.key, space.key, 1))
-                    }
-                  >
-                    {t('Move right')}
-                  </Button>
-                </div>
-                {dialogFeedback}
-                <div className="flex flex-wrap justify-between gap-space-2">
-                  <Button
-                    variant="tertiary"
-                    onClick={() => {
-                      const result = removeSpace(draft, floor.key, space.key);
-                      apply(result);
-                      if (!('error' in result)) setSelection(null);
-                    }}
-                  >
-                    {t('Remove spot')}
-                  </Button>
-                  <Button onClick={closeEditor}>{t('Done')}</Button>
-                </div>
-              </>
-            ) : (
-              readOnlyNote
-            )}
-          </div>
-        ) : null}
-      </Dialog>
-
-      <Dialog
-        id="designer-add-building"
+      <BuildingFloorEditor
+        apply={apply}
+        closeEditor={closeEditor}
+        copyRange={copyRange}
+        draft={draft}
+        feedback={dialogFeedback}
+        floor={floor}
+        floors={floors}
+        readOnlyNote={readOnlyNote}
+        setCopyRange={setCopyRange}
+        setDraft={setDraft}
+        setSelection={setSelection}
+        space={space}
+      />
+      <BuildingSpaceEditor
+        apply={apply}
+        canOpenUnits={canOpenUnits}
+        closeEditor={closeEditor}
+        draft={draft}
+        feedback={dialogFeedback}
+        floor={floor}
+        floorIndex={floorIndex}
+        floors={floors}
+        readOnlyNote={readOnlyNote}
+        setDraft={setDraft}
+        setSelection={setSelection}
+        space={space}
+        spaceIndex={spaceIndex}
+      />
+      <BuildingSetupDialog
+        onCreate={createBuilding}
         open={creating}
-        onOpenChange={setCreating}
-        title={t('Add building')}
-        description={t(
-          'Start with a regular shape, then adjust single floors and spots on the drawing.',
-        )}
-      >
-        <div className="grid gap-space-4">
-          <TextInput
-            id="setup-name"
-            label={t('Building name')}
-            maxLength={60}
-            value={setup.name}
-            onChange={(event) =>
-              setSetup({ ...setup, name: event.currentTarget.value })
-            }
-          />
-          <SelectInput
-            id="setup-ground"
-            label={t('Ground floor')}
-            value={setup.ground}
-            options={[
-              { value: 'parking', label: t('Parking (whole floor)') },
-              { value: 'units', label: t('Unit spots') },
-              { value: 'shop', label: t('Shops') },
-            ]}
-            onChange={(event) =>
-              setSetup({
-                ...setup,
-                ground: event.currentTarget.value as typeof setup.ground,
-              })
-            }
-          />
-          <div className="grid gap-space-3 medium:grid-cols-3">
-            <TextInput
-              id="setup-floors"
-              label={t('Floors (0–99)')}
-              inputMode="numeric"
-              type="number"
-              min={0}
-              max={MAX_FLOORS}
-              value={setup.floors}
-              onChange={(event) =>
-                setSetup({ ...setup, floors: event.currentTarget.value })
-              }
-            />
-            <TextInput
-              id="setup-spaces"
-              label={t('Spots per floor')}
-              inputMode="numeric"
-              type="number"
-              min={1}
-              max={MAX_SPACES}
-              value={setup.spaces}
-              onChange={(event) =>
-                setSetup({ ...setup, spaces: event.currentTarget.value })
-              }
-            />
-            <TextInput
-              id="setup-basements"
-              label={t('Basements (0–5)')}
-              inputMode="numeric"
-              type="number"
-              min={0}
-              max={MAX_BASEMENTS}
-              value={setup.basements}
-              onChange={(event) =>
-                setSetup({ ...setup, basements: event.currentTarget.value })
-              }
-            />
-          </div>
-          <div className="flex flex-col-reverse gap-space-2 medium:flex-row medium:justify-end">
-            <Button variant="secondary" onClick={() => setCreating(false)}>
-              {t('Cancel')}
-            </Button>
-            <Button onClick={createBuilding}>{t('Create draft layout')}</Button>
-          </div>
-        </div>
-      </Dialog>
+        setOpen={setCreating}
+        setSetup={setSetup}
+        setup={setup}
+      />
     </Card>
   );
 }

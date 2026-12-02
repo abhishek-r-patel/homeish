@@ -8,7 +8,7 @@ import {
   getDirectoryMyPreferences,
   getDirectoryResidents,
   getDirectoryVehicles,
-} from '@/modules/directory/server/operations';
+} from '@/modules/directory/server/read-operations';
 import { AppError, createRequestId } from '../../../core/errors';
 import { ModuleDisabledPage } from '../../../core/modules/module-disabled-page';
 import { buildRequestContext } from '../../../core/tenancy/request-context';

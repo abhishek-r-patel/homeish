@@ -9,14 +9,12 @@ import {
   changeMemberRolesAction,
   deactivateMemberAction,
   endOccupancyAction,
-  inviteResidentAction,
   moveOccupantAction,
 } from '@/app/(admin)/admin/members/actions';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import type { listSocietyMembers } from '@/modules/members/server/operations';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
-import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
 import { MEMBER_LABELS } from './presentation';
 
@@ -94,101 +92,6 @@ function RoleOptions({ selected = ['resident'] }: { selected?: string[] }) {
         ))}
       </div>
     </fieldset>
-  );
-}
-
-export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
-  const { translate: t } = useUiTranslator();
-  const { pending, result, submit } = useAction(inviteResidentAction, true);
-  const [relationship, setRelationship] = useState<
-    'owner' | 'tenant' | 'family'
-  >('owner');
-  const [isApprover, setIsApprover] = useState(true);
-  if (!units.length) {
-    return (
-      <p className="text-body text-ink-muted">
-        {t(
-          'Add an active unit in Society Structure before inviting residents.',
-        )}
-      </p>
-    );
-  }
-  return (
-    <form className="grid gap-space-4" onSubmit={submit}>
-      <TextInput
-        id="invite-email"
-        label={t('Email address')}
-        name="email"
-        required
-        type="email"
-      />
-      <label
-        className="grid gap-space-1 text-body-strong"
-        htmlFor="invite-unit"
-      >
-        {t('Unit')}
-        <select
-          className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-focus"
-          id="invite-unit"
-          name="unitId"
-          required
-        >
-          <option value="">{t('Choose a unit')}</option>
-          {units.map((unit) => (
-            <option key={unit.id} value={unit.id}>
-              {unit.number}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label
-        className="grid gap-space-1 text-body-strong"
-        htmlFor="invite-relationship"
-      >
-        {t('Relationship')}
-        <select
-          className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-focus"
-          id="invite-relationship"
-          name="relationship"
-          onChange={(event) => {
-            const value = event.currentTarget.value;
-            if (value === 'owner' || value === 'tenant' || value === 'family') {
-              setRelationship(value);
-              setIsApprover(value !== 'family');
-            }
-          }}
-          value={relationship}
-        >
-          <option value="owner">{t('Owner')}</option>
-          <option value="tenant">{t('Tenant')}</option>
-          <option value="family">{t('Family')}</option>
-        </select>
-      </label>
-      <RoleOptions />
-      <div className="flex flex-wrap gap-space-4">
-        <label className="inline-flex min-h-10 items-center gap-space-2">
-          <input
-            disabled={relationship === 'family'}
-            name="isPrimary"
-            type="checkbox"
-          />
-          {t('Primary resident')}
-        </label>
-        <label className="inline-flex min-h-10 items-center gap-space-2">
-          <input
-            checked={isApprover}
-            name="isApprover"
-            onChange={(event) => setIsApprover(event.currentTarget.checked)}
-            type="checkbox"
-          />
-          {t('Can approve visitors')}
-        </label>
-      </div>
-      <Button disabled={pending} loading={pending} type="submit">
-        {t('Send invitation')}
-      </Button>
-      <ActionMessage result={result} />
-    </form>
   );
 }
 

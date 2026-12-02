@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { setHouseholdApproverAction } from '@/app/(resident)/household/actions';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import type { getHouseholdMembers } from '@/modules/members/server/operations';
+import type { getHouseholdMembers } from '@/modules/members/server/household-operations';
 import { useUiTranslator } from '@/components/ui/language';
 import { MEMBER_LABELS } from './presentation';
 

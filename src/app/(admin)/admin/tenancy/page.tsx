@@ -5,7 +5,7 @@ import {
   type TenancyPageSearch,
 } from '@/modules/tenancy/components/server-pages';
 import { TenancyTransferIndexPage } from '@/modules/tenancy/components/transfer-pages';
-import { TenancyAdminTabs } from '@/modules/tenancy/components/transfer-workspace';
+import { TenancyAdminTabs } from '@/modules/tenancy/components/transfer-tabs';
 export const metadata = TENANCY_PAGE_METADATA;
 export default async function Page({
   searchParams,

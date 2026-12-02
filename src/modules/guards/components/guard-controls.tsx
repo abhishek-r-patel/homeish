@@ -11,7 +11,7 @@ import {
   updateGuardAction,
 } from '@/app/(admin)/admin/guards/actions';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import type { GuardRosterItem } from '@/modules/guards/server/operations';
+import type { GuardRosterItem } from '@/modules/guards/server/operation-context';
 import type { GateContact } from '@/modules/guards/server/gate-contacts';
 import { Banner } from '@/components/ui/feedback';
 import { Button } from '@/components/ui/button';

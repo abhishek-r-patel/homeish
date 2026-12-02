@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
 import { HouseholdDirectory } from '@/modules/members/components/household-controls';
 import { AppError } from '@/core/errors';
-import { getHouseholdMembers } from '@/modules/members/server/operations';
+import { getHouseholdMembers } from '@/modules/members/server/household-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

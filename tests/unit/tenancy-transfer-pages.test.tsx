@@ -16,24 +16,31 @@ vi.mock('server-only', () => ({}));
 vi.mock('../../src/modules/tenancy/server/moves/operations', () => ({
   getTenancyWorkspace: mocks.workspace,
 }));
-vi.mock('../../src/modules/tenancy/server/transfers/operations', () => ({
+vi.mock('../../src/modules/tenancy/server/transfers/case-operations', () => ({
   listTransferCases: mocks.list,
   getTransferCase: mocks.detail,
   checkClearanceDues: mocks.dues,
-  listTenancyCertificates: mocks.certificates,
   getClearanceAcknowledgement: mocks.acknowledgement,
 }));
+vi.mock(
+  '../../src/modules/tenancy/server/transfers/certificate-operations',
+  () => ({
+    listTenancyCertificates: mocks.certificates,
+  }),
+);
 vi.mock('../../src/modules/structure/server/handover-operations', () => ({
   getUnitHandoverWorkspace: mocks.unitHandovers,
 }));
 vi.mock('../../src/modules/tenancy/components/transfer-workspace', () => ({
   TransferWorkspaceView: mocks.view,
+}));
+vi.mock('../../src/modules/tenancy/components/transfer-tabs', () => ({
   TenancyAdminTabs: vi.fn(() => null),
 }));
 vi.mock('../../src/modules/tenancy/components/transfer-detail', () => ({
   TransferCaseView: vi.fn(() => null),
 }));
-vi.mock('../../src/modules/tenancy/components/workspace', () => ({
+vi.mock('../../src/modules/tenancy/components/route-state', () => ({
   TenancyRouteState: vi.fn(() => null),
 }));
 

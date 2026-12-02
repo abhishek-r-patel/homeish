@@ -1,10 +1,8 @@
 // Society member directory and household occupancy management.
 import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
-import {
-  MemberDirectory,
-  InviteResidentForm,
-} from '@/modules/members/components/member-controls';
+import { MemberDirectory } from '@/modules/members/components/member-controls';
+import { InviteResidentForm } from '@/modules/members/components/invite-resident-form';
 import { BulkImportControl } from '@/components/home/bulk-import';
 import { PendingRegistrations } from '@/modules/members/components/registration-controls';
 import { AppError } from '@/core/errors';

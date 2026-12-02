@@ -27,12 +27,14 @@ vi.mock('../../src/core/privileged/notification-delivery', () => ({
 }));
 
 import {
-  assignOccupant,
   approveSocietyRegistration,
-  moveOccupant,
   rejectSocietyRegistration,
-  updateLanguagePreference,
-} from '../../src/modules/members/server/operations';
+} from '../../src/modules/members/server/membership-operations';
+import {
+  assignOccupant,
+  moveOccupant,
+} from '../../src/modules/members/server/household-operations';
+import { updateLanguagePreference } from '../../src/modules/members/server/operations';
 
 const membershipId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const requestId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';

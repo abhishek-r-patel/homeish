@@ -25,9 +25,9 @@ vi.mock('../../src/core/db/untyped-rpc', () => ({
 import {
   getDirectoryResidents,
   lookupDirectoryVehicle,
-  saveDirectoryVehicle,
-  setDirectoryVisibility,
-} from '../../src/modules/directory/server/operations';
+} from '../../src/modules/directory/server/read-operations';
+import { saveDirectoryVehicle } from '../../src/modules/directory/server/write-operations';
+import { setDirectoryVisibility } from '../../src/modules/directory/server/privacy-operations';
 
 const societyId = 'b0d55fc3-0751-4b79-86c1-5b3e25942392';
 const requestId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';

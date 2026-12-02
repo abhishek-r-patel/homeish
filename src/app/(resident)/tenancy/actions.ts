@@ -18,16 +18,20 @@ import {
 import {
   acknowledgeClearanceWarning,
   advanceTransferCase,
-  approveClearanceHandover,
-  attachClearanceFile,
   checkClearanceDues,
-  consentClearanceHandover,
-  draftClearanceHandover,
-  issueTenancyCertificate,
   recordTransferDecision,
   saveTransferCase,
+} from '@/modules/tenancy/server/transfers/case-operations';
+import {
+  approveClearanceHandover,
+  attachClearanceFile,
+  consentClearanceHandover,
+  draftClearanceHandover,
+} from '@/modules/tenancy/server/transfers/clearance-operations';
+import {
+  issueTenancyCertificate,
   supersedeTenancyCertificate,
-} from '@/modules/tenancy/server/transfers/operations';
+} from '@/modules/tenancy/server/transfers/certificate-operations';
 import { acknowledgeUnitHandover } from '@/modules/structure/server/handover-operations';
 
 export async function createTenancyAction(form: FormData) {

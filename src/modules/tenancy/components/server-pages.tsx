@@ -13,14 +13,11 @@ import { tenancyListSearchSchema } from '../schemas/moves/validation';
 import {
   getClearanceHandover,
   listClearanceHandovers,
-} from '../server/transfers/operations';
+} from '../server/transfers/clearance-operations';
 import { getUnitHandoverWorkspace } from '@/modules/structure/server/handover-operations';
-import {
-  TenancyMoveView,
-  TenancyRouteState,
-  TenancyWorkspaceView,
-  type TenancyAudience,
-} from './workspace';
+import { TenancyMoveView } from './workspace';
+import { TenancyWorkspaceView } from './schedule';
+import { TenancyRouteState, type TenancyAudience } from './route-state';
 
 export type TenancyPageSearch = Record<string, string | string[] | undefined>;
 export const TENANCY_PAGE_METADATA = {

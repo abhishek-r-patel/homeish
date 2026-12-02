@@ -5,8 +5,8 @@ import { ErrorPanel } from '@/components/ui/feedback';
 import {
   CreateBlockForm,
   CreateUnitForm,
-  StructureRows,
-} from '@/modules/structure/components/structure-controls';
+} from '@/modules/structure/components/structure-create-controls';
+import { StructureRows } from '@/modules/structure/components/structure-rows';
 import { BulkImportControl } from '@/components/home/bulk-import';
 import { getBuildingLayout } from '@/modules/structure/server/building-layout-operations';
 import { getStructure } from '@/modules/structure/server/operations';

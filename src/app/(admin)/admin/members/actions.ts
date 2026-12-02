@@ -5,16 +5,18 @@ import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
 import { ValidationError } from '@/core/errors';
 import {
-  assignOccupant,
   approveSocietyRegistration,
   changeMemberRoles,
   deactivateMember,
-  endOccupancy,
   inviteResident,
-  moveOccupant,
   previewResidentsImport,
   rejectSocietyRegistration,
-} from '@/modules/members/server/operations';
+} from '@/modules/members/server/membership-operations';
+import {
+  assignOccupant,
+  endOccupancy,
+  moveOccupant,
+} from '@/modules/members/server/household-operations';
 import { saveBulkImport } from '@/core/csv/bulk-import-operations';
 
 export async function inviteResidentAction(formData: FormData) {

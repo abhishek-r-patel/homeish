@@ -37,10 +37,10 @@ vi.mock('../../src/modules/tenancy/server/transfers/files', () => ({
 import {
   acknowledgeClearanceWarning,
   checkClearanceDues,
-  issueTenancyCertificate,
   listTransferCases,
   saveTransferCase,
-} from '../../src/modules/tenancy/server/transfers/operations';
+} from '../../src/modules/tenancy/server/transfers/case-operations';
+import { issueTenancyCertificate } from '../../src/modules/tenancy/server/transfers/certificate-operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const userId = 'b0d55fc3-0751-4b79-86c1-5b3e25942392';

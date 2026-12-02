@@ -18,14 +18,14 @@ import {
 } from '@/modules/tenancy/schemas/moves/validation';
 import { tenancyProofsReady } from '@/modules/tenancy/server/moves/presentation';
 import { certificatePrepareInputSchema } from '@/modules/tenancy/schemas/transfers/validation';
-import type { TenancyActions } from '@/modules/tenancy/components/controls';
+import type { TenancyActions } from '@/modules/tenancy/components/action-config';
 import { TransferWorkspaceView } from '@/modules/tenancy/components/transfer-workspace';
+import { TenancyMoveView } from '@/modules/tenancy/components/workspace';
+import { TenancyWorkspaceView } from '@/modules/tenancy/components/schedule';
 import {
-  TenancyMoveView,
   TenancyRouteState,
-  TenancyWorkspaceView,
   type TenancyRouteStateKind,
-} from '@/modules/tenancy/components/workspace';
+} from '@/modules/tenancy/components/route-state';
 import { Banner } from '@/components/ui/feedback';
 import { CheckboxInput } from '@/components/ui/choice-controls';
 import { SelectInput } from '@/components/ui/select-input';
