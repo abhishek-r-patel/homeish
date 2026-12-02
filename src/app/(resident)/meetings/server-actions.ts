@@ -4,10 +4,8 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import {
-  selfCheckInToMeeting,
-  setMeetingActionStatus,
-} from '@/modules/meeting/server/operations';
+import { selfCheckInToMeeting } from '@/modules/meeting/server/attendance-operations';
+import { setMeetingActionStatus } from '@/modules/meeting/server/action-operations';
 
 export async function selfCheckInToMeetingAction(form: FormData) {
   return runServerAction('/meetings/check-in', async (requestId) => {

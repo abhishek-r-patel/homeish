@@ -9,9 +9,9 @@ import { getVendorContext } from './operations';
 import { vendorUploadPath } from './presentation';
 import {
   vendorFileInputSchema,
-  vendorFileIssueSchema,
   vendorUploadInputSchema,
-} from '../schemas/validation';
+} from '../schemas/vendor-inputs';
+import { vendorFileIssueSchema } from '../schemas/vendor-read-models';
 
 export const VENDOR_BUCKET = 'vendor-files';
 export const VENDOR_LINK_SECONDS = 300;

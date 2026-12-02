@@ -2,7 +2,7 @@
 import { PollRouteState } from '@/modules/poll/components/shared';
 import { PollRepresentativesView } from '@/modules/poll/components/resident';
 import { setPollRepresentativeAction } from '@/app/(admin)/admin/polls/actions';
-import { getPollRepresentatives } from '@/modules/poll/server/operations';
+import { getPollRepresentatives } from '@/modules/poll/server/poll-read-operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {

@@ -1,18 +1,21 @@
 // Load vendor screens through authorised operations and map failures to safe route states.
 import 'server-only';
 import { AppError } from '../../../core/errors';
+import { getPurchaseRequestDetail } from '../server/purchase-request-operations';
 import {
-  getPurchaseRequestDetail,
   getVendorBills,
   getVendorContracts,
-  getVendorDetail,
   getVendorStaffDayChecks,
   getVendorSummary,
-  getVendorWorkOrders,
+} from '../server/register-operations';
+import { getVendorDetail } from '../server/vendor-operations';
+import {
   getVendorWorkspace,
+  getVendorWorkOrders,
   type VendorRegisterScope,
 } from '../server/operations';
-import type { RegisterLoad, VendorRegisterLoads } from './registers';
+import type { VendorRegisterLoads } from './registers';
+import type { RegisterLoad } from './register-shared';
 import { PurchaseRequestView } from './request-detail';
 import { VENDOR_BASE_HREF, VendorRouteState } from './shared';
 import { VendorDetailView } from './vendor-detail';

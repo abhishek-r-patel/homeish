@@ -45,13 +45,13 @@ import { AppError } from '../../src/core/errors';
 import {
   cancelMeeting,
   archiveMeetingAgendaTemplate,
-  createMeetingResolutionPoll,
-  mapMeetingError,
-  publishMeetingMinutes,
   saveMeetingAgendaTemplate,
-  saveMeetingAction,
   scheduleMeeting,
-} from '../../src/modules/meeting/server/operations';
+} from '../../src/modules/meeting/server/lifecycle-operations';
+import { createMeetingResolutionPoll } from '../../src/modules/meeting/server/resolution-operations';
+import { publishMeetingMinutes } from '../../src/modules/meeting/server/minutes-operations';
+import { saveMeetingAction } from '../../src/modules/meeting/server/action-operations';
+import { mapMeetingError } from '../../src/modules/meeting/server/operation-support';
 
 const id = (number: string) =>
   `e0000000-0000-4000-8000-${number.padStart(12, '0')}`;

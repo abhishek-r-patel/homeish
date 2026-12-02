@@ -176,8 +176,6 @@ async function pushFor(context: Context) {
   await sendNotificationPushesForRequest(context.requestId);
 }
 
-// Reads
-
 export async function getEventAdminList(filter: unknown = 'upcoming') {
   const { context, societyId } = await getContext('event:list');
   const list = await callEventRpc(
@@ -250,8 +248,6 @@ export async function getEventMemberDetail(eventId: unknown) {
     'Could not load this event. Refresh and retry.',
   );
 }
-
-// Manager writes
 
 export async function createEvent(input: unknown, requestId: string) {
   const { context, societyId } = await getContext(
@@ -371,8 +367,6 @@ export async function cancelEvent(input: unknown, requestId: string) {
   await pushFor(context);
   return result;
 }
-
-// Resident RSVP
 
 export async function setEventRsvp(input: unknown, requestId: string) {
   const { context, societyId } = await getContext(

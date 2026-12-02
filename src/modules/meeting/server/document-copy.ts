@@ -12,11 +12,8 @@ import { documentUploadPath } from '../../document/server/presentation';
 import { ValidationError } from '../../../core/errors';
 import type { RequestContext } from '../../../core/tenancy/request-context';
 import { meetingMinutesFileName, meetingMinutesPdf } from './minutes-pdf';
-import {
-  meetingAdminGetSchema,
-  meetingDocumentLinkResultSchema,
-  type MeetingType,
-} from '../schemas/validation';
+import { meetingAdminGetSchema, type MeetingType } from '../schemas/validation';
+import { meetingDocumentLinkResultSchema } from '../schemas/result-validation';
 
 const MAX_PDF_BYTES = 5 * 1024 * 1024;
 

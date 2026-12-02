@@ -2,10 +2,8 @@
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { EventRouteState } from '@/modules/event/components/shared';
-import {
-  EventAdminDetailView,
-  type EventAdminActions,
-} from '@/modules/event/components/admin';
+import { EventAdminDetailView } from '@/modules/event/components/admin';
+import type { EventAdminActions } from '@/modules/event/components/admin-lifecycle';
 import {
   cancelEventAction,
   deleteEventDraftAction,

@@ -7,14 +7,16 @@ import {
 } from '../../../core/db/validated-rpc';
 import { getElectionContext } from './election-context';
 import {
-  pollElectionActivityInputSchema,
-  pollElectionHelpersInputSchema,
   pollElectionSettingsInputSchema,
   pollElectionSettingsSchema,
-  pollElectionSourceInputSchema,
-  pollElectionSourceRemoveInputSchema,
   pollOfficialVotingInputSchema,
 } from './election-inputs';
+import {
+  pollElectionActivityInputSchema,
+  pollElectionHelpersInputSchema,
+  pollElectionSourceInputSchema,
+  pollElectionSourceRemoveInputSchema,
+} from './election-management-inputs';
 import { DEFAULT_POLL_SETTINGS } from '../schemas/validation';
 
 export async function getPollElectionSettings() {

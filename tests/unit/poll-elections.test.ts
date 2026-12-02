@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import {
   POLL_OFFICIAL_CONFIRMATION,
   pollElectionBallotInputSchema,
-  pollElectionDisputeInputSchema,
   pollElectionSaveInputSchema,
   pollOfficialVotingInputSchema,
 } from '../../src/modules/poll/server/election-inputs';
+import { pollElectionDisputeInputSchema } from '../../src/modules/poll/server/election-result-inputs';
 import { pollElectionSummaryPdf } from '../../src/modules/poll/server/election-documents';
 import type { PollElectionDetail } from '../../src/modules/poll/server/election-read-model';
 

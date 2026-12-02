@@ -2,7 +2,7 @@
 import { MeetingRouteState } from '@/modules/meeting/components/shared';
 import { MeetingSettingsView } from '@/modules/meeting/components/admin';
 import { updateMeetingSettingsAction } from '@/app/(admin)/admin/meetings/server-actions';
-import { getMeetingSettings } from '@/modules/meeting/server/operations';
+import { getMeetingSettings } from '@/modules/meeting/server/settings-operations';
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {

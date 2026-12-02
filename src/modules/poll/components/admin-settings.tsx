@@ -1,0 +1,63 @@
+// Render and save the society-wide regular poll voting setting.
+'use client';
+import Link from 'next/link';
+import { useId } from 'react';
+import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/data-display';
+import {
+  ModuleActionForm,
+  type ModuleFormAction,
+} from '@/components/ui/module-action-form';
+import { SelectInput } from '@/components/ui/select-input';
+import { pollSettingsInputSchema } from '@/modules/poll/schemas/poll-inputs';
+
+export function PollSettingsView({
+  settings,
+  action,
+}: {
+  settings: { tenant_voting_default: boolean };
+  action: ModuleFormAction;
+}) {
+  const { translate: t } = useUiTranslator();
+  const id = useId();
+  return (
+    <section className="grid gap-space-4">
+      <Link
+        className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
+        href="/admin/polls"
+      >
+        {t('Back to Polls')}
+      </Link>
+      <h1 className="text-title font-semibold">{t('Poll settings')}</h1>
+      <Card
+        title={t('Tenant voting')}
+        description={t(
+          'This default applies when a vote is scheduled or opened. Each draft can override it until that point.',
+        )}
+      >
+        <ModuleActionForm
+          action={action}
+          submitLabel={t('Save settings')}
+          input={(form) =>
+            pollSettingsInputSchema.parse({
+              tenant_voting_default: form.get('tenantVotingDefault') === 'true',
+            })
+          }
+        >
+          <SelectInput
+            id={`${id}-tenant-voting`}
+            name="tenantVotingDefault"
+            label={t(
+              'Allow eligible tenants to represent their unit by default',
+            )}
+            value={String(settings.tenant_voting_default)}
+            options={[
+              { value: 'false', label: t('No — owners only') },
+              { value: 'true', label: t('Yes — owners and tenants') },
+            ]}
+          />
+        </ModuleActionForm>
+      </Card>
+    </section>
+  );
+}

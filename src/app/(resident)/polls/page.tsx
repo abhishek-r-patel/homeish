@@ -1,7 +1,7 @@
 // Show the resident's frozen-electorate poll list.
 import { PollRouteState } from '@/modules/poll/components/shared';
 import { ResidentPollListView } from '@/modules/poll/components/resident';
-import { getPollMemberList } from '@/modules/poll/server/operations';
+import { getPollMemberList } from '@/modules/poll/server/poll-read-operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
 import Link from 'next/link';
 import { getRequestLocale } from '@/core/i18n/request-locale';

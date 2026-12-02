@@ -12,11 +12,13 @@ import {
 } from './election-context';
 import type { RequestContext } from '../../../core/tenancy/request-context';
 import {
-  pollElectionCancelInputSchema,
   pollElectionIdSchema,
   pollElectionSaveInputSchema,
-  pollElectionStageInputSchema,
 } from './election-inputs';
+import {
+  pollElectionCancelInputSchema,
+  pollElectionStageInputSchema,
+} from './election-management-inputs';
 import {
   getPollOfficerAssignments,
   getPollOfficerElection,

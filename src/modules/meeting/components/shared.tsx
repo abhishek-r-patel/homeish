@@ -34,6 +34,13 @@ export const MEETING_TYPE_NAMES: Readonly<Record<MeetingType, string>> = {
   committee: 'Committee meeting',
 };
 
+export const MEETING_STATUS_LABELS: Readonly<Record<MeetingStatus, string>> = {
+  draft: 'Drafts',
+  scheduled: 'Scheduled',
+  held: 'Held',
+  cancelled: 'Cancelled',
+};
+
 export const MEETING_MODE_LABELS: Readonly<
   Record<MeetingAttendanceMode, string>
 > = {

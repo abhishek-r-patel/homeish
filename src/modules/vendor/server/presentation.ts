@@ -2,7 +2,7 @@
 import type {
   VendorRequestDetail,
   VendorWorkspace,
-} from '../schemas/validation';
+} from '../schemas/vendor-read-models';
 
 type RequestStatus = VendorWorkspace['requests'][number]['status'];
 type QuoteRule = VendorWorkspace['requests'][number]['rule'];

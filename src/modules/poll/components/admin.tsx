@@ -1,9 +1,7 @@
-// Render the poll-management workspace, lifecycle controls and tenant voting setting.
+// Render the regular poll administration list, details and draft entry screen.
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useId, useState } from 'react';
-import { z } from 'zod';
 import { useUiTranslator } from '@/components/ui/language';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import { Card, ListItem } from '@/components/ui/data-display';
@@ -13,18 +11,6 @@ import {
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
 import {
-  DatePicker,
-  TimePicker,
-  type TimeParts,
-} from '@/components/ui/date-time-inputs';
-import { SelectInput } from '@/components/ui/select-input';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
-import {
-  pollDeadlineExtendInputSchema,
-  pollReasonInputSchema,
-  pollScheduleInputSchema,
-  pollSettingsInputSchema,
-  pollVoteInputSchema,
   pollWriteResultSchema,
   type PollAdminList,
   type PollAdminVote,
@@ -37,6 +23,7 @@ import {
   PollStatus,
   formatPollDateTime,
 } from './shared';
+import { PollLifecycle, type PollAdminActions } from './admin-lifecycle';
 
 const READINESS_MESSAGES: Readonly<Record<string, string>> = {
   title_missing: 'Add a poll title.',
@@ -51,94 +38,6 @@ const READINESS_MESSAGES: Readonly<Record<string, string>> = {
   instructions_missing: 'Add instructions for this private election.',
   electorate_empty: 'No eligible voting units were found.',
 };
-
-function formText(form: FormData, key: string) {
-  return String(form.get(key) ?? '');
-}
-
-function timeParts(value: string | null): { date: string; time: TimeParts } {
-  if (!value) {
-    return {
-      date: '',
-      time: { hour: '12', minute: '00', period: 'AM' },
-    };
-  }
-  const dateParts = new Intl.DateTimeFormat('en-CA', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    timeZone: 'Asia/Kolkata',
-  }).formatToParts(new Date(value));
-  const dateValues = Object.fromEntries(
-    dateParts.map(({ type, value: part }) => [type, part]),
-  );
-  const clockParts = new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-    timeZone: 'Asia/Kolkata',
-  }).formatToParts(new Date(value));
-  const clockValues = Object.fromEntries(
-    clockParts.map(({ type, value: part }) => [type, part]),
-  );
-  const period = clockValues.dayPeriod?.toUpperCase();
-  return {
-    date: `${dateValues.year}-${dateValues.month}-${dateValues.day}`,
-    time: {
-      hour: clockValues.hour ?? '12',
-      minute: clockValues.minute ?? '00',
-      period: period === 'PM' ? 'PM' : 'AM',
-    },
-  };
-}
-
-function combineIstDateTime(date: string, time: TimeParts) {
-  if (!date) return null;
-  const hour12 = Number(time.hour);
-  const hour24 = (hour12 % 12) + (time.period === 'PM' ? 12 : 0);
-  const hour = String(hour24).padStart(2, '0');
-  return new Date(`${date}T${hour}:${time.minute}:00+05:30`).toISOString();
-}
-
-export function PollDateTimePicker({
-  id,
-  label,
-  value,
-  fieldName,
-  required = false,
-}: {
-  id: string;
-  label: string;
-  value: string | null;
-  fieldName: string;
-  required?: boolean;
-}) {
-  const { translate: t } = useUiTranslator();
-  const initial = timeParts(value);
-  const [date, setDate] = useState(initial.date);
-  const [time, setTime] = useState(initial.time);
-  const combined = combineIstDateTime(date, time);
-  return (
-    <div className="grid gap-space-2">
-      <DatePicker
-        id={`${id}-date`}
-        label={t('{label} date', { label })}
-        value={date}
-        onChange={setDate}
-        required={required}
-      />
-      <TimePicker
-        id={`${id}-time`}
-        label={t('{label} time', { label })}
-        value={time}
-        onChange={setTime}
-        required={required}
-        timeZone="Asia/Kolkata (IST)"
-      />
-      <input type="hidden" name={fieldName} value={combined ?? ''} />
-    </div>
-  );
-}
 
 export function PollAdminListView({ workspace }: { workspace: PollAdminList }) {
   const { locale, translate: t } = useUiTranslator();
@@ -223,218 +122,6 @@ export function PollAdminListView({ workspace }: { workspace: PollAdminList }) {
     </section>
   );
 }
-
-function ReasonAction({
-  action,
-  voteId,
-  label,
-  confirmMessage,
-}: {
-  action: ModuleFormAction;
-  voteId: string;
-  label: string;
-  confirmMessage: string;
-}) {
-  const { translate: t } = useUiTranslator();
-  const id = useId();
-  return (
-    <ModuleActionForm
-      action={action}
-      submitLabel={label}
-      confirmMessage={confirmMessage}
-      input={(form) =>
-        pollReasonInputSchema.parse({
-          voteId,
-          reason: formText(form, 'reason'),
-        })
-      }
-    >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason')}
-        maxLength={500}
-        required
-      />
-    </ModuleActionForm>
-  );
-}
-
-function PollLifecycle({
-  detail,
-  actions,
-}: {
-  detail: PollAdminVote;
-  actions: PollAdminActions;
-}) {
-  const { translate: t } = useUiTranslator();
-  const { vote } = detail;
-  if (!detail.canManage) return null;
-  if (vote.status === 'draft') {
-    return (
-      <Card title={t('Draft actions')}>
-        <div className="grid gap-space-3">
-          <Link
-            className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
-            href={`/admin/polls/${vote.id}/edit`}
-          >
-            {t('Edit draft')}
-          </Link>
-          <ModuleActionForm
-            action={actions.activate}
-            submitLabel={t('Open voting now')}
-            submitDisabled={!detail.readiness.ready}
-            confirmMessage={t(
-              'Open this poll now? Its voter list will be frozen.',
-            )}
-            input={() =>
-              pollVoteInputSchema
-                .extend({
-                  expectedRevision: z.number().int().min(1),
-                })
-                .parse({
-                  voteId: vote.id,
-                  expectedRevision: vote.revision,
-                })
-            }
-          >
-            <p className="text-caption text-ink-muted">
-              {t(
-                'Opening freezes eligible units, representatives and tenant voting.',
-              )}
-            </p>
-          </ModuleActionForm>
-          <ModuleActionForm
-            action={actions.schedule}
-            submitLabel={t('Schedule opening')}
-            submitDisabled={!detail.readiness.ready}
-            input={(form) => ({
-              ...pollScheduleInputSchema.parse({
-                voteId: vote.id,
-                expectedRevision: vote.revision,
-                opensAt: formText(form, 'opensAt'),
-              }),
-            })}
-          >
-            <PollDateTimePicker
-              id={`schedule-${vote.id}`}
-              label={t('Open voting')}
-              value={vote.opensAt}
-              fieldName="opensAt"
-              required
-            />
-          </ModuleActionForm>
-          <ModuleActionForm
-            action={actions.deleteDraft}
-            submitLabel={t('Delete draft')}
-            confirmMessage={t(
-              'Delete this draft and its setup? This cannot be undone.',
-            )}
-            input={() =>
-              pollVoteInputSchema
-                .extend({
-                  expectedRevision: z.number().int().min(1),
-                })
-                .parse({
-                  voteId: vote.id,
-                  expectedRevision: vote.revision,
-                })
-            }
-          >
-            <p className="text-caption text-ink-muted">
-              {t('Only a draft can be deleted.')}
-            </p>
-          </ModuleActionForm>
-        </div>
-      </Card>
-    );
-  }
-  if (vote.status === 'scheduled') {
-    return (
-      <Card title={t('Scheduled poll actions')}>
-        <div className="grid gap-space-3">
-          <ReasonAction
-            action={actions.withdraw}
-            voteId={vote.id}
-            label={t('Withdraw schedule')}
-            confirmMessage={t(
-              'Return this poll to draft? The frozen voter list will be cleared.',
-            )}
-          />
-          <ReasonAction
-            action={actions.cancel}
-            voteId={vote.id}
-            label={t('Cancel poll')}
-            confirmMessage={t(
-              'Cancel this scheduled poll? Frozen representatives will be notified.',
-            )}
-          />
-        </div>
-      </Card>
-    );
-  }
-  if (vote.status === 'active') {
-    return (
-      <Card title={t('Open poll actions')}>
-        <div className="grid gap-space-3">
-          <ModuleActionForm
-            action={actions.extendDeadline}
-            submitLabel={t('Extend deadline')}
-            input={(form) =>
-              pollDeadlineExtendInputSchema.parse({
-                voteId: vote.id,
-                closesAt: formText(form, 'closesAt'),
-                reason: formText(form, 'reason'),
-              })
-            }
-          >
-            <PollDateTimePicker
-              id={`deadline-${vote.id}`}
-              label={t('New closing time')}
-              value={vote.closesAt}
-              fieldName="closesAt"
-              required
-            />
-            <TextAreaInput
-              id={`deadline-reason-${vote.id}`}
-              name="reason"
-              label={t('Reason for extension')}
-              maxLength={500}
-              required
-            />
-          </ModuleActionForm>
-          <ReasonAction
-            action={actions.completeEarly}
-            voteId={vote.id}
-            label={t('Complete voting early')}
-            confirmMessage={t(
-              'Complete voting now? No more ballots can be submitted.',
-            )}
-          />
-          <ReasonAction
-            action={actions.cancel}
-            voteId={vote.id}
-            label={t('Cancel poll')}
-            confirmMessage={t(
-              'Cancel this poll? Frozen representatives will be notified.',
-            )}
-          />
-        </div>
-      </Card>
-    );
-  }
-  return null;
-}
-
-export type PollAdminActions = {
-  activate: ModuleFormAction;
-  schedule: ModuleFormAction;
-  withdraw: ModuleFormAction;
-  extendDeadline: ModuleFormAction;
-  completeEarly: ModuleFormAction;
-  cancel: ModuleFormAction;
-  deleteDraft: ModuleFormAction;
-};
 
 export function PollAdminDetailView({
   detail,
@@ -660,56 +347,5 @@ function CreatePollDraftForm({
         <p className="text-body text-ink-muted">{description}</p>
       </ModuleActionForm>
     </Card>
-  );
-}
-
-export function PollSettingsView({
-  settings,
-  action,
-}: {
-  settings: { tenant_voting_default: boolean };
-  action: ModuleFormAction;
-}) {
-  const { translate: t } = useUiTranslator();
-  const id = useId();
-  return (
-    <section className="grid gap-space-4">
-      <Link
-        className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
-        href="/admin/polls"
-      >
-        {t('Back to Polls')}
-      </Link>
-      <h1 className="text-title font-semibold">{t('Poll settings')}</h1>
-      <Card
-        title={t('Tenant voting')}
-        description={t(
-          'This default applies when a vote is scheduled or opened. Each draft can override it until that point.',
-        )}
-      >
-        <ModuleActionForm
-          action={action}
-          submitLabel={t('Save settings')}
-          input={(form) =>
-            pollSettingsInputSchema.parse({
-              tenant_voting_default: form.get('tenantVotingDefault') === 'true',
-            })
-          }
-        >
-          <SelectInput
-            id={`${id}-tenant-voting`}
-            name="tenantVotingDefault"
-            label={t(
-              'Allow eligible tenants to represent their unit by default',
-            )}
-            value={String(settings.tenant_voting_default)}
-            options={[
-              { value: 'false', label: t('No — owners only') },
-              { value: 'true', label: t('Yes — owners and tenants') },
-            ]}
-          />
-        </ModuleActionForm>
-      </Card>
-    </section>
   );
 }

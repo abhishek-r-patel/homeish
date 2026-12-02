@@ -30,19 +30,23 @@ import {
 import {
   isValidGstin,
   isValidVendorPan,
+  vendorFilePathSchema,
+} from '../../src/modules/vendor/schemas/common';
+import {
   vendorInputSchema,
   vendorBlacklistInputSchema,
   vendorQuoteOverrideInputSchema,
-  vendorFilePathSchema,
+} from '../../src/modules/vendor/schemas/vendor-inputs';
+import {
   vendorBillInputSchema,
   vendorContractInputSchema,
   vendorStaffDayCheckInputSchema,
   vendorWorkOrderStatusInputSchema,
-} from '../../src/modules/vendor/schemas/validation';
+} from '../../src/modules/vendor/schemas/register-inputs';
 import {
   createVendorWorkOrder,
   setVendorWorkOrderStatus,
-} from '../../src/modules/vendor/server/operations';
+} from '../../src/modules/vendor/server/register-operations';
 import { notificationPath } from '../../src/core/notifications/links';
 
 const ID = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';

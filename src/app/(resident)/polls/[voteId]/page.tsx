@@ -9,7 +9,7 @@ import {
 import {
   getPollMemberVote,
   getPollResults,
-} from '@/modules/poll/server/operations';
+} from '@/modules/poll/server/poll-read-operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
 import { z } from 'zod';
 

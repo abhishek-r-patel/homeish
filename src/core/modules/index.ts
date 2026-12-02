@@ -49,7 +49,7 @@ import {
 import {
   DEFAULT_VENDOR_SETTINGS,
   vendorSettingsSchema,
-} from '../../modules/vendor/schemas/validation';
+} from '@/modules/vendor/schemas/common';
 import {
   DEFAULT_PATROL_SETTINGS,
   patrolSettingsSchema,

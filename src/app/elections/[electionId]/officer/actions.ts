@@ -16,8 +16,8 @@ import {
   decidePollElectionPost,
   extendPollElectionVoting,
   resolvePollElectionTie,
-  updatePollElectionDispute,
-} from '@/modules/poll/server/election-follow-up';
+} from '@/modules/poll/server/election-result-operations';
+import { updatePollElectionDispute } from '@/modules/poll/server/election-dispute-operations';
 
 function officerInput(form: FormData): {
   societyId: string;

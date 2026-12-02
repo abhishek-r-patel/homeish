@@ -26,10 +26,8 @@ import {
   setMeetingCheckinAction,
   setMeetingResolutionOutcomeAction,
 } from '@/app/(admin)/admin/meetings/server-actions';
-import {
-  getMeetingAdminDetail,
-  getMeetingDocumentFolders,
-} from '@/modules/meeting/server/operations';
+import { getMeetingAdminDetail } from '@/modules/meeting/server/operations';
+import { getMeetingDocumentFolders } from '@/modules/meeting/server/minutes-operations';
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {

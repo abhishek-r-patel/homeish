@@ -1,203 +1,26 @@
-// Show one purchase request with its quotes, quote rule, approvals and lifecycle actions.
+// Show one purchase request with quotes, approvals and lifecycle actions.
 'use client';
-import { useId, useState } from 'react';
 import {
   VENDOR_EXPENSE_DRAFT_LABELS,
   VENDOR_REQUEST_STATUS_LABELS,
 } from '@/modules/vendor/server/presentation';
 import {
-  vendorQuoteInputSchema,
-  vendorQuoteOverrideInputSchema,
   vendorRequestCancelInputSchema,
   vendorRequestRejectInputSchema,
-  type VendorRequestDetail,
-} from '@/modules/vendor/schemas/validation';
+} from '@/modules/vendor/schemas/vendor-inputs';
+import type { VendorRequestDetail } from '@/modules/vendor/schemas/vendor-read-models';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { SelectInput } from '@/components/ui/select-input';
-import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
+import { VendorFileLink } from './file-controls';
 import {
   VENDOR_ACTIONS,
   VENDOR_BASE_HREF,
-  VendorFileLink,
-  VendorFilePicker,
   VendorQuickAction,
   type VendorActions,
 } from './shared';
-import { PurchaseRequestForm, readRupees } from './workspace';
+import { PurchaseRequestForm } from './workspace-forms';
 import { useVendorPresentation } from './presentation';
-
-function QuoteForm({
-  detail,
-  actions,
-}: {
-  detail: VendorRequestDetail;
-  actions: VendorActions;
-}) {
-  const { t } = useVendorPresentation();
-  const id = useId();
-  const [path, setPath] = useState<string | null>(null);
-  const [selectedVendorId, setSelectedVendorId] = useState('');
-  const quoted = new Set(detail.quotes.map((quote) => quote.vendor_id));
-  const vendors = detail.vendors.filter((vendor) => !quoted.has(vendor.id));
-  const selectedVendor = vendors.find(
-    (vendor) => vendor.id === selectedVendorId,
-  );
-  if (vendors.length === 0) {
-    return (
-      <p className="text-body text-ink-muted">
-        {t(
-          'Every active vendor has quoted. An admin can add vendors from the Vendors list.',
-        )}
-      </p>
-    );
-  }
-  return (
-    <ModuleActionForm
-      action={actions.addQuote}
-      idempotent
-      submitLabel={t('Add quote')}
-      input={(form, clientRequestId) =>
-        vendorQuoteInputSchema.parse({
-          purchaseRequestId: detail.request.id,
-          vendorId: form.get('vendorId'),
-          amountPaise: readRupees(form, 'amount', 'amountPaise'),
-          note: String(form.get('note') ?? ''),
-          filePath: path,
-          clientRequestId,
-        })
-      }
-    >
-      <SelectInput
-        id={`${id}-vendor`}
-        name="vendorId"
-        label={t('Vendor')}
-        required
-        onChange={(event) => setSelectedVendorId(event.currentTarget.value)}
-        options={vendors.map((vendor) => ({
-          value: vendor.id,
-          label: vendor.blacklisted
-            ? `${vendor.name} · ${t('Blacklisted')}`
-            : vendor.name,
-        }))}
-      />
-      {selectedVendor?.blacklisted ? (
-        <Banner tone="warning" title={t('Blacklisted vendor')}>
-          <p>
-            {t(
-              'This quote can still be added, but review the blacklist reason before continuing.',
-            )}
-          </p>
-          <p>{selectedVendor.blacklist_reason}</p>
-        </Banner>
-      ) : null}
-      <AmountInput
-        id={`${id}-amount`}
-        name="amount"
-        label={t('Quoted amount')}
-        required
-      />
-      <TextAreaInput
-        id={`${id}-note`}
-        name="note"
-        label={t('Note (optional)')}
-        maxLength={500}
-      />
-      <VendorFilePicker
-        label={t('Quote file (optional)')}
-        prepareUpload={actions.prepareQuoteUpload}
-        request={actions.uploadRequest}
-        onChange={setPath}
-      />
-    </ModuleActionForm>
-  );
-}
-
-function OverrideForm({
-  detail,
-  actions,
-}: {
-  detail: VendorRequestDetail;
-  actions: VendorActions;
-}) {
-  const { t } = useVendorPresentation();
-  const id = useId();
-  const request = detail.request;
-  if (request.quote_override_reason) {
-    return (
-      <VendorQuickAction
-        action={actions.overrideRule}
-        input={{
-          purchaseRequestId: request.id,
-          reason: null,
-          expectedVersion: request.version,
-        }}
-        label={t('Remove the override')}
-      />
-    );
-  }
-  return (
-    <ModuleActionForm
-      action={actions.overrideRule}
-      submitLabel={t('Override the quote rule')}
-      confirmMessage={t(
-        'Override the quote rule for this request? Your reason is recorded in the audit log.',
-      )}
-      input={(form) =>
-        vendorQuoteOverrideInputSchema.parse({
-          purchaseRequestId: request.id,
-          reason: String(form.get('reason') ?? ''),
-          expectedVersion: request.version,
-        })
-      }
-    >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason for overriding (required)')}
-        helpText={t('For example: only one supplier stocks this part.')}
-        required
-        minLength={5}
-        maxLength={500}
-      />
-    </ModuleActionForm>
-  );
-}
-
-function ReasonForm({
-  label,
-  submitLabel,
-  confirmMessage,
-  required,
-  action,
-  parse,
-}: {
-  label: string;
-  submitLabel: string;
-  confirmMessage: string;
-  required: boolean;
-  action: VendorActions['reject'];
-  parse: (reason: string) => unknown;
-}) {
-  const id = useId();
-  return (
-    <ModuleActionForm
-      action={action}
-      submitLabel={submitLabel}
-      confirmMessage={confirmMessage}
-      input={(form) => parse(String(form.get('reason') ?? ''))}
-    >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={label}
-        required={required}
-        maxLength={500}
-      />
-    </ModuleActionForm>
-  );
-}
+import { OverrideForm, QuoteForm, ReasonForm } from './request-forms';
 
 function Lifecycle({ detail }: { detail: VendorRequestDetail }) {
   const { t, time } = useVendorPresentation();

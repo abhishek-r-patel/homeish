@@ -2,9 +2,7 @@
 'use client';
 import { useId, useState } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedNumber } from '@/core/i18n/format';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { CheckboxInput } from '@/components/ui/choice-controls';
 import { Card } from '@/components/ui/data-display';
 import {
@@ -17,11 +15,14 @@ import { TextInput } from '@/components/ui/text-input';
 import {
   pollDraftInputSchema,
   pollDraftSaveInputSchema,
-  type PollAdminVote,
-} from '@/modules/poll/schemas/validation';
-import { PollDateTimePicker } from './admin';
-
-type OfficeDraft = { name: string; candidates: string[] };
+} from '@/modules/poll/schemas/poll-inputs';
+import type { PollAdminVote } from '@/modules/poll/schemas/validation';
+import { PollDateTimePicker } from './admin-date-time';
+import { PollPublicOptionsEditor } from './editor-public-options';
+import {
+  PollPrivateOfficesEditor,
+  type OfficeDraft,
+} from './editor-private-offices';
 
 function ballotDraftFormValue(form: FormData, offices: readonly OfficeDraft[]) {
   const opensAt = String(form.get('opensAt') ?? '');
@@ -70,9 +71,7 @@ export function PollDraftEditor({
   blocks: readonly { id: string; name: string }[];
   action: ModuleFormAction;
 }) {
-  const { locale, translate: t } = useUiTranslator();
-  const number = (value: number) =>
-    formatLocalizedNumber(value, locale ?? 'en');
+  const { translate: t } = useUiTranslator();
   const { vote } = detail;
   const id = useId();
   const [optionRows, setOptionRows] = useState(
@@ -164,239 +163,20 @@ export function PollDraftEditor({
             ]}
           />
           {vote.votingType === 'public' ? (
-            <>
-              <SelectInput
-                id={`${id}-selection-mode`}
-                name="selectionMode"
-                label={t('How residents can vote')}
-                value={selectionMode}
-                onChange={(event) => {
-                  const value = event.currentTarget.value;
-                  if (value === 'single' || value === 'multiple')
-                    setSelectionMode(value);
-                }}
-                options={[
-                  { value: 'single', label: t('Choose one option') },
-                  { value: 'multiple', label: t('Choose multiple options') },
-                ]}
-              />
-              {selectionMode === 'multiple' ? (
-                <TextInput
-                  id={`${id}-selection-limit`}
-                  name="selectionLimit"
-                  label={t('Maximum selections (optional)')}
-                  inputMode="numeric"
-                  type="number"
-                  min={2}
-                  max={100}
-                  defaultValue={
-                    vote.selectionMode === 'multiple'
-                      ? (vote.selectionLimit ?? '')
-                      : ''
-                  }
-                />
-              ) : (
-                <input type="hidden" name="selectionLimit" value="1" />
-              )}
-              <fieldset className="grid gap-space-2 border-0 p-0">
-                <legend className="text-body-strong">
-                  {t('Poll options')}
-                </legend>
-                {optionRows.map((label, index) => (
-                  <div
-                    className="flex min-w-0 items-end gap-space-2"
-                    key={`option-${index}`}
-                  >
-                    <TextInput
-                      id={`${id}-option-${index}`}
-                      name="option"
-                      label={t('Option {number}', {
-                        number: number(index + 1),
-                      })}
-                      value={label}
-                      onChange={(event) =>
-                        setOptionRows((current) =>
-                          current.map((item, itemIndex) =>
-                            itemIndex === index
-                              ? event.currentTarget.value
-                              : item,
-                          ),
-                        )
-                      }
-                      maxLength={200}
-                    />
-                    {optionRows.length > 2 ? (
-                      <Button
-                        aria-label={t('Remove option {number}', {
-                          number: number(index + 1),
-                        })}
-                        onClick={() =>
-                          setOptionRows((current) =>
-                            current.filter(
-                              (_, optionIndex) => optionIndex !== index,
-                            ),
-                          )
-                        }
-                        type="button"
-                        variant="tertiary"
-                      >
-                        {t('Remove')}
-                      </Button>
-                    ) : null}
-                  </div>
-                ))}
-                {optionRows.length < 100 ? (
-                  <Button
-                    onClick={() => setOptionRows((current) => [...current, ''])}
-                    type="button"
-                    variant="secondary"
-                  >
-                    {t('Add option')}
-                  </Button>
-                ) : null}
-              </fieldset>
-            </>
+            <PollPublicOptionsEditor
+              vote={vote}
+              id={id}
+              optionRows={optionRows}
+              setOptionRows={setOptionRows}
+              selectionMode={selectionMode}
+              setSelectionMode={setSelectionMode}
+            />
           ) : (
-            <div className="grid gap-space-3">
-              <p className="text-caption text-ink-muted">
-                {t(
-                  'Private elections are single-select and include None of the above for every office.',
-                )}
-              </p>
-              {offices.map((office, officeIndex) => (
-                <fieldset
-                  className="grid gap-space-2 rounded-md border border-rule p-space-3"
-                  key={`office-${officeIndex}`}
-                >
-                  <legend className="px-space-1 text-body-strong">
-                    {t('Office {number}', { number: number(officeIndex + 1) })}
-                  </legend>
-                  <TextInput
-                    id={`${id}-office-${officeIndex}`}
-                    name={`office-${officeIndex}`}
-                    label={t('Office name')}
-                    value={office.name}
-                    onChange={(event) =>
-                      setOffices((current) =>
-                        current.map((item, index) =>
-                          index === officeIndex
-                            ? { ...item, name: event.currentTarget.value }
-                            : item,
-                        ),
-                      )
-                    }
-                    maxLength={120}
-                  />
-                  {office.candidates.map((candidate, candidateIndex) => (
-                    <div
-                      className="flex min-w-0 items-end gap-space-2"
-                      key={`candidate-${candidateIndex}`}
-                    >
-                      <TextInput
-                        id={`${id}-candidate-${officeIndex}-${candidateIndex}`}
-                        name={`candidate-${officeIndex}`}
-                        label={t('Candidate {number}', {
-                          number: number(candidateIndex + 1),
-                        })}
-                        value={candidate}
-                        onChange={(event) =>
-                          setOffices((current) =>
-                            current.map((item, index) =>
-                              index === officeIndex
-                                ? {
-                                    ...item,
-                                    candidates: item.candidates.map(
-                                      (candidateName, itemIndex) =>
-                                        itemIndex === candidateIndex
-                                          ? event.currentTarget.value
-                                          : candidateName,
-                                    ),
-                                  }
-                                : item,
-                            ),
-                          )
-                        }
-                        maxLength={120}
-                      />
-                      {office.candidates.length > 1 ? (
-                        <Button
-                          aria-label={t('Remove candidate {number}', {
-                            number: number(candidateIndex + 1),
-                          })}
-                          onClick={() =>
-                            setOffices((current) =>
-                              current.map((item, index) =>
-                                index === officeIndex
-                                  ? {
-                                      ...item,
-                                      candidates: item.candidates.filter(
-                                        (_, candidateIndexToRemove) =>
-                                          candidateIndexToRemove !==
-                                          candidateIndex,
-                                      ),
-                                    }
-                                  : item,
-                              ),
-                            )
-                          }
-                          type="button"
-                          variant="tertiary"
-                        >
-                          {t('Remove')}
-                        </Button>
-                      ) : null}
-                    </div>
-                  ))}
-                  {office.candidates.length < 50 ? (
-                    <Button
-                      onClick={() =>
-                        setOffices((current) =>
-                          current.map((item, index) =>
-                            index === officeIndex
-                              ? {
-                                  ...item,
-                                  candidates: [...item.candidates, ''],
-                                }
-                              : item,
-                          ),
-                        )
-                      }
-                      type="button"
-                      variant="secondary"
-                    >
-                      {t('Add candidate')}
-                    </Button>
-                  ) : null}
-                  {offices.length > 1 ? (
-                    <Button
-                      onClick={() =>
-                        setOffices((current) =>
-                          current.filter((_, index) => index !== officeIndex),
-                        )
-                      }
-                      type="button"
-                      variant="tertiary"
-                    >
-                      {t('Remove office')}
-                    </Button>
-                  ) : null}
-                </fieldset>
-              ))}
-              {offices.length < 20 ? (
-                <Button
-                  onClick={() =>
-                    setOffices((current) => [
-                      ...current,
-                      { name: '', candidates: [''] },
-                    ])
-                  }
-                  type="button"
-                  variant="secondary"
-                >
-                  {t('Add office')}
-                </Button>
-              ) : null}
-            </div>
+            <PollPrivateOfficesEditor
+              id={id}
+              offices={offices}
+              setOffices={setOffices}
+            />
           )}
           {blocks.length ? (
             <fieldset className="grid gap-space-2 border-0 p-0">

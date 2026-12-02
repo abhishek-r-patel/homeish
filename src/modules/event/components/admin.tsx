@@ -1,7 +1,6 @@
 // Render the events workspace for administrators and committee: list, details, totals, RSVPs and lifecycle.
 'use client';
 import Link from 'next/link';
-import { useId } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
@@ -9,16 +8,7 @@ import { translateMessage } from '@/core/i18n/messages';
 import { Card, ListItem } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import {
-  ModuleActionForm,
-  type ModuleFormAction,
-} from '@/components/ui/module-action-form';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
-import { DataTable } from '@/components/ui/table-controls';
-import {
   EVENT_ADMIN_FILTERS,
-  EVENT_REASON_MAX,
-  eventCancelInputSchema,
-  eventVersionInputSchema,
   type EventAdminDetail,
   type EventAdminFilter,
   type EventAdminList,
@@ -27,12 +17,15 @@ import {
 import {
   EVENT_LINK_CLASS,
   EVENT_PRIMARY_LINK_CLASS,
-  EventRsvpChip,
   EventStatusChip,
   describeContribution,
   formatEventDateTime,
   formatEventMoney,
 } from './shared';
+import { EventLifecycle, type EventAdminActions } from './admin-lifecycle';
+import { AdminRsvpTable } from './admin-rsvp-table';
+
+export type { EventAdminActions } from './admin-lifecycle';
 
 const FILTER_LABELS: Readonly<Record<EventAdminFilter, string>> = {
   upcoming: 'Upcoming',
@@ -43,16 +36,6 @@ const FILTER_LABELS: Readonly<Record<EventAdminFilter, string>> = {
 };
 
 export type EventAdminWorkspace = EventAdminList & { billingEnabled: boolean };
-
-export type EventAdminActions = {
-  publish: ModuleFormAction;
-  cancel: ModuleFormAction;
-  deleteDraft: ModuleFormAction;
-};
-
-function formText(form: FormData, key: string) {
-  return String(form.get(key) ?? '');
-}
 
 function goingSummary(
   item: EventAdminList['items'][number],
@@ -195,152 +178,6 @@ export function EventAdminListView({
   );
 }
 
-function VersionAction({
-  action,
-  eventId,
-  version,
-  label,
-  confirmMessage,
-  note,
-  disabled = false,
-}: {
-  action: ModuleFormAction;
-  eventId: string;
-  version: number;
-  label: string;
-  confirmMessage: string;
-  note: string;
-  disabled?: boolean;
-}) {
-  return (
-    <ModuleActionForm
-      action={action}
-      submitLabel={label}
-      confirmMessage={confirmMessage}
-      submitDisabled={disabled}
-      input={() =>
-        eventVersionInputSchema.parse({ eventId, expectedVersion: version })
-      }
-    >
-      <p className="text-caption text-ink-muted">{note}</p>
-    </ModuleActionForm>
-  );
-}
-
-function CancelAction({
-  action,
-  eventId,
-  version,
-  hasContribution,
-}: {
-  action: ModuleFormAction;
-  eventId: string;
-  version: number;
-  hasContribution: boolean;
-}) {
-  const { translate: t } = useUiTranslator();
-  const id = useId();
-  return (
-    <ModuleActionForm
-      action={action}
-      submitLabel={t('Cancel Event')}
-      confirmMessage={t(
-        hasContribution
-          ? 'Cancel this event? Residents will be notified and every contribution will be credited back.'
-          : 'Cancel this event? Residents will be notified.',
-      )}
-      input={(form) =>
-        eventCancelInputSchema.parse({
-          eventId,
-          expectedVersion: version,
-          reason: formText(form, 'reason'),
-        })
-      }
-    >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason for cancelling')}
-        helpText={t('Residents see this reason.')}
-        maxLength={EVENT_REASON_MAX}
-        rows={2}
-        required
-      />
-    </ModuleActionForm>
-  );
-}
-
-function EventLifecycle({
-  detail,
-  actions,
-}: {
-  detail: EventAdminDetail;
-  actions: EventAdminActions;
-}) {
-  const { translate: t } = useUiTranslator();
-  const { event } = detail;
-  const billingBlocked =
-    event.contributionType !== 'none' && !detail.billingEnabled;
-  if (event.status === 'draft') {
-    return (
-      <Card title={t('Draft actions')}>
-        <div className="grid gap-space-4">
-          <Link
-            className={EVENT_LINK_CLASS}
-            href={`/admin/events/${event.id}/edit`}
-          >
-            {t('Edit draft')}
-          </Link>
-          <VersionAction
-            action={actions.publish}
-            eventId={event.id}
-            version={event.version}
-            label={t('Publish and Notify')}
-            confirmMessage={t(
-              'Publish this event? Residents in the audience will be notified.',
-            )}
-            note={t(
-              billingBlocked
-                ? 'Turn on Billing, or remove the contribution, before publishing.'
-                : 'Publishing notifies residents and opens RSVPs. The contribution cannot be changed afterwards.',
-            )}
-            disabled={billingBlocked}
-          />
-          <VersionAction
-            action={actions.deleteDraft}
-            eventId={event.id}
-            version={event.version}
-            label={t('Delete Draft')}
-            confirmMessage={t('Delete this draft? This cannot be undone.')}
-            note={t('Only a draft can be deleted.')}
-          />
-        </div>
-      </Card>
-    );
-  }
-  if (event.status === 'published' && !event.past) {
-    return (
-      <Card title={t('Event actions')}>
-        <div className="grid gap-space-4">
-          <Link
-            className={EVENT_LINK_CLASS}
-            href={`/admin/events/${event.id}/edit`}
-          >
-            {t('Edit event')}
-          </Link>
-          <CancelAction
-            action={actions.cancel}
-            eventId={event.id}
-            version={event.version}
-            hasContribution={event.contributionType !== 'none'}
-          />
-        </div>
-      </Card>
-    );
-  }
-  return null;
-}
-
 function audienceText(
   audience: EventAdminDetail['event']['audience'],
   blocks: readonly EventBlockOption[],
@@ -356,81 +193,6 @@ function audienceText(
   return names.length === 0
     ? translateMessage(locale ?? 'en', 'No blocks chosen yet')
     : names.join(', ');
-}
-
-type RsvpRow = EventAdminDetail['rsvps'][number];
-
-function RsvpTable({ detail }: { detail: EventAdminDetail }) {
-  const { locale, translate: t } = useUiTranslator();
-  if (detail.rsvps.length === 0) {
-    return (
-      <Card title={t('RSVPs')}>
-        <p className="text-body text-ink-muted">{t('No RSVPs yet.')}</p>
-      </Card>
-    );
-  }
-  const showCharges = detail.event.contributionType !== 'none';
-  return (
-    <Card title={t('RSVPs')} description={t('One response per flat.')}>
-      <DataTable<RsvpRow>
-        caption={t('RSVPs by flat')}
-        rows={detail.rsvps}
-        getRowId={(row) => row.rsvpId}
-        getRowLabel={(row) => row.unitLabel}
-        mobilePrimary={(row) => t('Flat {label}', { label: row.unitLabel })}
-        mobileSecondary={(row) =>
-          [
-            row.status === 'going'
-              ? t('{count} going', {
-                  count: formatLocalizedNumber(row.headcount, locale ?? 'en'),
-                })
-              : null,
-            showCharges ? formatEventMoney(row.netChargePaise, locale) : null,
-            `${row.respondedByName ?? t('A resident')} · ${formatEventDateTime(row.respondedAt, locale)} IST`,
-          ]
-            .filter(Boolean)
-            .join(' · ')
-        }
-        mobileStatus={(row) => `event_rsvp.${row.status}`}
-        columns={[
-          {
-            id: 'unit',
-            header: t('Flat'),
-            render: (row) => row.unitLabel,
-          },
-          {
-            id: 'status',
-            header: t('Response'),
-            render: (row) => <EventRsvpChip status={row.status} />,
-          },
-          {
-            id: 'headcount',
-            header: t('People'),
-            align: 'right',
-            render: (row) =>
-              formatLocalizedNumber(row.headcount, locale ?? 'en'),
-          },
-          ...(showCharges
-            ? [
-                {
-                  id: 'charge',
-                  header: t('Charged'),
-                  align: 'right' as const,
-                  render: (row: RsvpRow) =>
-                    formatEventMoney(row.netChargePaise, locale),
-                },
-              ]
-            : []),
-          {
-            id: 'responded',
-            header: t('Answered by'),
-            render: (row) =>
-              `${row.respondedByName ?? t('A resident')} · ${formatEventDateTime(row.respondedAt, locale)} IST`,
-          },
-        ]}
-      />
-    </Card>
-  );
 }
 
 export function EventAdminDetailView({
@@ -596,7 +358,7 @@ export function EventAdminDetailView({
         </Card>
       ) : null}
       <EventLifecycle detail={detail} actions={actions} />
-      {event.status !== 'draft' ? <RsvpTable detail={detail} /> : null}
+      {event.status !== 'draft' ? <AdminRsvpTable detail={detail} /> : null}
     </section>
   );
 }

@@ -10,34 +10,38 @@ import {
 } from '@/modules/vendor/server/files';
 import {
   addPurchaseQuote,
-  addVendorDocument,
   approvePurchaseRequest,
-  archiveVendorDocument,
   cancelPurchaseRequest,
-  cancelVendorBill,
-  createVendorWorkOrder,
-  linkVendorBillPayment,
   overrideQuoteRule,
   rejectPurchaseRequest,
   removePurchaseQuote,
-  renewVendorContract,
   retryPurchaseExpenseDraft,
   savePurchaseRequest,
+  selectPurchaseQuote,
+  submitPurchaseRequest,
+} from '@/modules/vendor/server/purchase-request-operations';
+import {
+  addVendorDocument,
+  archiveVendorDocument,
   saveVendor,
-  saveVendorBill,
-  saveVendorContract,
   saveVendorRating,
   saveVendorSettings,
-  saveVendorStaffDayCheck,
-  setVendorBlacklisted,
-  selectPurchaseQuote,
   setVendorActive,
+  setVendorBlacklisted,
+} from '@/modules/vendor/server/vendor-operations';
+import {
+  cancelVendorBill,
+  createVendorWorkOrder,
+  linkVendorBillPayment,
+  renewVendorContract,
+  saveVendorBill,
+  saveVendorContract,
+  saveVendorStaffDayCheck,
   setVendorWorkOrderStatus,
-  submitPurchaseRequest,
   terminateVendorContract,
   unlinkVendorBillPayment,
   updateVendorWorkOrder,
-} from '@/modules/vendor/server/operations';
+} from '@/modules/vendor/server/register-operations';
 import { VENDOR_EXPENSE_DRAFT_LABELS } from '@/modules/vendor/server/presentation';
 
 const ROUTE = '/admin/vendors';

@@ -9,8 +9,8 @@ import {
 import {
   getMeetingAgendaTemplates,
   getMeetingInviteeOptions,
-  getMeetingSettings,
 } from '@/modules/meeting/server/operations';
+import { getMeetingSettings } from '@/modules/meeting/server/settings-operations';
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {

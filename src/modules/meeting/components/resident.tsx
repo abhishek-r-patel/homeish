@@ -1,10 +1,10 @@
-// Render resident meeting lists, details, self check-in, published outcomes and personal action items.
+// Compose resident meeting, detail and personal action-item screens.
 'use client';
 import Link from 'next/link';
 import { useId } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
 import { formatLocalizedNumber } from '@/core/i18n/format';
-import { Card, ListItem } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import {
   ModuleActionForm,
@@ -13,15 +13,13 @@ import {
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import {
   MEETING_ACTION_NOTE_MAX,
-  meetingActionStatusInputSchema,
-  meetingSelfCheckinInputSchema,
   type MeetingMemberDetail,
   type MeetingMemberList,
   type MeetingMyAction,
 } from '@/modules/meeting/schemas/validation';
+import { meetingActionStatusInputSchema } from '@/modules/meeting/schemas/input-validation';
 import {
   MEETING_LINK_CLASS,
-  MEETING_MODE_LABELS,
   MEETING_OUTCOME_LABELS,
   MEETING_TYPE_NAMES,
   MeetingActionChip,
@@ -30,53 +28,12 @@ import {
   formatMeetingDate,
   formatMeetingDateTime,
 } from './shared';
+import { MeetingList, isUpcoming } from './resident-list';
+import { SelfCheckIn } from './resident-check-in';
 
 function formText(form: FormData, key: string) {
   return String(form.get(key) ?? '');
 }
-
-function isUpcoming(
-  meeting: { status: string; endsAt: string | null },
-  now: string,
-) {
-  return (
-    meeting.status === 'scheduled' &&
-    meeting.endsAt !== null &&
-    new Date(meeting.endsAt).getTime() >= new Date(now).getTime()
-  );
-}
-
-type ListMeeting = MeetingMemberList['meetings'][number];
-
-function MeetingList({
-  meetings,
-  emptyTitle,
-  emptyDescription,
-}: {
-  meetings: ListMeeting[];
-  emptyTitle: string;
-  emptyDescription: string;
-}) {
-  const { locale, translate: t } = useUiTranslator();
-  if (meetings.length === 0) {
-    return <EmptyState title={emptyTitle} description={emptyDescription} />;
-  }
-  return (
-    <ul className="grid gap-space-2">
-      {meetings.map((meeting) => (
-        <li key={meeting.id}>
-          <ListItem
-            href={`/meetings/${meeting.id}`}
-            title={<span className="break-words">{meeting.title}</span>}
-            secondary={`${formatMeetingDateTime(meeting.startsAt, locale)} IST${meeting.minutesPublished ? ` · ${t('Minutes')}` : ''}`}
-            status={`meeting.${meeting.status}`}
-          />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function MyMeetingActionsList({
   actions,
   action,
@@ -235,67 +192,6 @@ export function ResidentMeetingListView({
         />
       </section>
     </section>
-  );
-}
-
-function SelfCheckIn({
-  detail,
-  action,
-}: {
-  detail: MeetingMemberDetail;
-  action: ModuleFormAction;
-}) {
-  const { translate: t } = useUiTranslator();
-  const { meeting, myUnits } = detail;
-  if (meeting.status !== 'scheduled' || myUnits.length === 0) return null;
-  return (
-    <Card
-      title={t('Attendance')}
-      description={t(
-        meeting.checkinOpen
-          ? 'Check-in is open. Check in each home you are attending for.'
-          : 'Check-in opens close to the start time, when the administrator opens it.',
-      )}
-    >
-      <ul className="grid gap-space-3">
-        {myUnits.map((unit) => (
-          <li key={unit.unitId} className="grid min-w-0 gap-space-2">
-            <p className="text-body-strong break-words">
-              {t('Unit {label}', { label: unit.label })}
-            </p>
-            {unit.present ? (
-              <p role="status" className="text-body text-success">
-                {t('Present')}
-                {unit.mode ? ` · ${t(MEETING_MODE_LABELS[unit.mode])}` : ''}
-              </p>
-            ) : meeting.checkinOpen && unit.canCheckIn ? (
-              <ModuleActionForm
-                action={action}
-                submitLabel={t('Check in unit {label}', { label: unit.label })}
-                input={() =>
-                  meetingSelfCheckinInputSchema.parse({
-                    meetingId: meeting.id,
-                    unitId: unit.unitId,
-                  })
-                }
-              >
-                <p className="text-caption text-ink-muted">
-                  {t('This marks your home as present at the meeting.')}
-                </p>
-              </ModuleActionForm>
-            ) : (
-              <p className="text-body text-ink-muted">
-                {t(
-                  meeting.checkinOpen
-                    ? 'Only an owner or tenant can check this home in.'
-                    : 'Not checked in yet.',
-                )}
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    </Card>
   );
 }
 

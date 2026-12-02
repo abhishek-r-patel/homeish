@@ -6,8 +6,8 @@ import {
   vendorBlacklistInputSchema,
   vendorDocumentInputSchema,
   vendorRatingInputSchema,
-  type VendorDetail,
-} from '@/modules/vendor/schemas/validation';
+} from '@/modules/vendor/schemas/vendor-inputs';
+import type { VendorDetail } from '@/modules/vendor/schemas/vendor-read-models';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
@@ -17,19 +17,14 @@ import { TextInput } from '@/components/ui/text-input';
 import {
   VENDOR_ACTIONS,
   VENDOR_BASE_HREF,
-  VendorFileLink,
-  VendorFilePicker,
   VendorQuickAction,
   type VendorActions,
 } from './shared';
-import { VendorForm } from './workspace';
+import { VendorFileLink, VendorFilePicker } from './file-controls';
+import { VendorForm } from './workspace-forms';
 import { useVendorPresentation } from './presentation';
-import {
-  VENDOR_REGISTER_ANCHORS,
-  VendorRegisters,
-  VendorSummaryStrip,
-  type VendorRegisterLoads,
-} from './registers';
+import { VendorRegisters, type VendorRegisterLoads } from './registers';
+import { VENDOR_REGISTER_ANCHORS, VendorSummaryStrip } from './register-shared';
 
 function DocumentForm({
   vendorId,

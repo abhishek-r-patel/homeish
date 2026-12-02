@@ -11,14 +11,16 @@ import {
 } from './election-context';
 import {
   pollElectionBallotInputSchema,
-  pollElectionNominationDecisionInputSchema,
   pollElectionNominationInputSchema,
+} from './election-inputs';
+import {
+  pollElectionNominationDecisionInputSchema,
   pollElectionSupportersInputSchema,
   pollElectionVoterRemoveInputSchema,
   pollElectionVoterRestoreInputSchema,
   pollElectionVoterSetInputSchema,
   pollElectionVotersInitInputSchema,
-} from './election-inputs';
+} from './election-participation-inputs';
 
 export async function initPollElectionVoters(
   input: unknown,

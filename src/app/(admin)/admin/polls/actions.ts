@@ -8,15 +8,17 @@ import {
   activatePoll,
   cancelPoll,
   completePollEarly,
-  createPollDraft,
   deletePollDraft,
   extendPollDeadline,
-  savePollDraft,
   schedulePoll,
-  setPollRepresentative,
   updatePollSettings,
   withdrawPollSchedule,
+} from '@/modules/poll/server/poll-lifecycle-operations';
+import {
+  createPollDraft,
+  savePollDraft,
 } from '@/modules/poll/server/operations';
+import { setPollRepresentative } from '@/modules/poll/server/poll-participation-operations';
 
 export async function createPollDraftAction(form: FormData) {
   return runServerAction('/admin/polls/new', async (requestId) => ({

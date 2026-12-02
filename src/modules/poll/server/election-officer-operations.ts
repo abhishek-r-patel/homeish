@@ -15,9 +15,9 @@ import {
 import {
   pollElectionOfficerAssignInputSchema,
   pollElectionOfficerConfirmInputSchema,
-  pollElectionOfficerLookupSchema,
   pollElectionOfficerRevokeInputSchema,
-} from './election-inputs';
+} from './election-management-inputs';
+import { pollElectionOfficerLookupSchema } from './election-inputs';
 import {
   pollElectionDetailSchema,
   pollElectionOfficerAssignmentsSchema,

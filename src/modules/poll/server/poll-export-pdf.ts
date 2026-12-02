@@ -1,4 +1,4 @@
-// Render completed poll snapshots as protected CSV and paginated A4 PDF files.
+// Render completed poll snapshots as paginated, font-safe A4 PDF files.
 import {
   PDFDocument,
   StandardFonts,
@@ -7,210 +7,19 @@ import {
   type PDFPage,
 } from 'pdf-lib';
 import { ValidationError } from '../../../core/errors';
-import { toCsv } from '../../../core/csv/serialize';
+import type { PollExport } from '../schemas/validation';
 import { projectPollResults } from './results';
-import type { PollExport, PollResults } from '../schemas/validation';
+import {
+  pollExportFormatIst,
+  pollExportPercentage,
+  pollExportResultSnapshot,
+} from './poll-export-common';
 
 const PAGE_WIDTH = 595.28;
 const PAGE_HEIGHT = 841.89;
 const MARGIN = 42;
 const BOTTOM = 42;
 const LINE_GAP = 5;
-
-export function pollExportFileName(
-  voteId: string,
-  format: 'csv' | 'pdf',
-): string {
-  return `homeish-poll-${voteId}.${format}`;
-}
-
-function percentage(value: number | null) {
-  return value === null ? 'Not available' : `${value.toFixed(1)}%`;
-}
-
-function formatIst(value: string | null) {
-  if (!value) return null;
-  return new Intl.DateTimeFormat('en-IN', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'Asia/Kolkata',
-  }).format(new Date(value));
-}
-
-function pollResultSnapshot(exportData: PollExport): PollResults {
-  return {
-    voteId: exportData.vote.id,
-    votingType: exportData.vote.votingType,
-    status: 'completed',
-    selectionMode: exportData.vote.selectionMode,
-    eligible: exportData.eligible,
-    submitted: exportData.submitted,
-    options: exportData.options,
-    offices: exportData.offices,
-    responses: exportData.responses,
-  };
-}
-
-export function pollExportCsv(exportData: PollExport): string {
-  const projection = projectPollResults(pollResultSnapshot(exportData));
-  type CsvValue = string | number | null;
-  const rows: CsvValue[][] = [];
-  const addRow = (
-    section: CsvValue,
-    item: CsvValue = null,
-    count: CsvValue = null,
-    submittedShare: CsvValue = null,
-    eligibleShare: CsvValue = null,
-    unit: CsvValue = null,
-    representative: CsvValue = null,
-    choices: CsvValue = null,
-  ) => {
-    rows.push([
-      section,
-      item,
-      count,
-      submittedShare,
-      eligibleShare,
-      unit,
-      representative,
-      choices,
-    ]);
-  };
-  addRow('Report', exportData.vote.title);
-  addRow('Society', exportData.societyName);
-  addRow('Voting type', exportData.vote.votingType);
-  addRow('Opening (Asia/Kolkata)', formatIst(exportData.vote.opensAt));
-  addRow('Closing (Asia/Kolkata)', formatIst(exportData.vote.closesAt));
-  addRow('Completed (Asia/Kolkata)', formatIst(exportData.vote.completedAt));
-  addRow('Completion mode', exportData.vote.completionMode);
-  addRow('Eligible units', exportData.eligible);
-  addRow('Submitted units', exportData.submitted);
-  addRow('Turnout', percentage(projection.turnoutPercent));
-
-  if (projection.votingType === 'public') {
-    addRow('Section', 'Option totals');
-    addRow(
-      'Column',
-      'Option',
-      'Selections',
-      'Submitted share',
-      'Eligible share',
-    );
-    for (const option of projection.options) {
-      addRow(
-        'Option',
-        option.label,
-        option.count,
-        percentage(option.submittedPercent),
-        percentage(option.eligiblePercent),
-      );
-    }
-    addRow('Outcome', projection.outcome.kind);
-    if (projection.outcome.kind === 'winner')
-      addRow('Winner', projection.outcome.label);
-    if (projection.outcome.kind === 'tie')
-      addRow('Tied leaders', projection.outcome.labels.join('; '));
-    addRow('Section', 'Named responses');
-    addRow(
-      'Column',
-      'Named response',
-      null,
-      null,
-      null,
-      'Unit',
-      'Representative',
-      'Selections',
-    );
-    const optionLabels = new Map(
-      (exportData.options ?? []).map(({ id, label }) => [id, label]),
-    );
-    for (const response of exportData.responses ?? []) {
-      addRow(
-        'Response',
-        null,
-        null,
-        null,
-        null,
-        response.unitLabel,
-        response.representativeName,
-        response.optionIds
-          .map((optionId) => optionLabels.get(optionId))
-          .filter((label): label is string => label !== undefined)
-          .join('; '),
-      );
-    }
-    if (exportData.responses === null)
-      addRow('Named responses', 'No longer retained');
-  } else {
-    addRow('Section', 'Election results');
-    addRow(
-      'Column',
-      'Office and candidate',
-      'Selections',
-      'Submitted share',
-      'Eligible share',
-    );
-    for (const office of projection.offices) {
-      for (const candidate of office.candidates) {
-        addRow(
-          'Candidate',
-          `${office.name}: ${candidate.name}`,
-          candidate.count,
-          percentage(candidate.submittedPercent),
-          percentage(candidate.eligiblePercent),
-        );
-      }
-      addRow(
-        'Candidate',
-        `${office.name}: None of the above`,
-        office.notaCount,
-        percentage(office.notaSubmittedPercent),
-        percentage(office.notaEligiblePercent),
-      );
-      addRow(`Outcome: ${office.name}`, office.outcome.kind);
-      if (office.outcome.kind === 'winner')
-        addRow(`Winner: ${office.name}`, office.outcome.name);
-      if (office.outcome.kind === 'tie')
-        addRow(`Tied leaders: ${office.name}`, office.outcome.names.join('; '));
-    }
-    addRow('Section', 'Separate submitted-voter roster');
-    addRow(
-      'Column',
-      'Submitted voter',
-      null,
-      null,
-      null,
-      'Unit',
-      'Representative',
-    );
-    for (const voter of exportData.roster ?? []) {
-      addRow(
-        'Voter',
-        null,
-        null,
-        null,
-        null,
-        voter.unitLabel,
-        voter.representativeName,
-      );
-    }
-    if (exportData.roster === null)
-      addRow('Voter roster', 'No longer retained');
-  }
-  return `\uFEFF${toCsv(
-    [
-      'Section',
-      'Item',
-      'Count',
-      'Submitted share',
-      'Eligible share',
-      'Unit',
-      'Representative',
-      'Choices',
-    ],
-    rows,
-  )}`;
-}
 
 type PdfWriter = {
   document: PDFDocument;
@@ -336,7 +145,7 @@ export async function pollExportPdf(
   document.setCreator('Homeish');
   const regular = await document.embedFont(StandardFonts.Helvetica);
   const bold = await document.embedFont(StandardFonts.HelveticaBold);
-  const projection = projectPollResults(pollResultSnapshot(exportData));
+  const projection = projectPollResults(pollExportResultSnapshot(exportData));
 
   const text = [
     exportData.societyName,
@@ -383,23 +192,26 @@ export async function pollExportPdf(
   writeText(writer, exportData.vote.title, { bold: true, size: 13 });
   writeText(
     writer,
-    `${exportData.vote.votingType === 'public' ? 'Public poll' : 'Private election'} · Completed ${formatIst(exportData.vote.completedAt) ?? 'date unavailable'} (Asia/Kolkata)`,
+    `${exportData.vote.votingType === 'public' ? 'Public poll' : 'Private election'} · Completed ${pollExportFormatIst(exportData.vote.completedAt) ?? 'date unavailable'} (Asia/Kolkata)`,
   );
   writeText(
     writer,
-    `Opening: ${formatIst(exportData.vote.opensAt) ?? 'Not scheduled'} · Closing: ${formatIst(exportData.vote.closesAt) ?? 'Not available'} (Asia/Kolkata)`,
+    `Opening: ${pollExportFormatIst(exportData.vote.opensAt) ?? 'Not scheduled'} · Closing: ${pollExportFormatIst(exportData.vote.closesAt) ?? 'Not available'} (Asia/Kolkata)`,
   );
   writeSection(writer, 'Participation');
   writeText(writer, `Eligible units: ${exportData.eligible}`);
   writeText(writer, `Submitted ballots: ${exportData.submitted}`);
-  writeText(writer, `Turnout: ${percentage(projection.turnoutPercent)}`);
+  writeText(
+    writer,
+    `Turnout: ${pollExportPercentage(projection.turnoutPercent)}`,
+  );
 
   if (projection.votingType === 'public') {
     writeSection(writer, 'Option totals');
     for (const option of projection.options) {
       writeText(
         writer,
-        `${option.label}: ${option.count} selections · ${percentage(option.submittedPercent)} of submitted · ${percentage(option.eligiblePercent)} of eligible`,
+        `${option.label}: ${option.count} selections · ${pollExportPercentage(option.submittedPercent)} of submitted · ${pollExportPercentage(option.eligiblePercent)} of eligible`,
         { indent: 8 },
       );
     }
@@ -427,13 +239,13 @@ export async function pollExportPdf(
       for (const candidate of office.candidates) {
         writeText(
           writer,
-          `${candidate.name}: ${candidate.count} · ${percentage(candidate.submittedPercent)} of submitted · ${percentage(candidate.eligiblePercent)} of eligible`,
+          `${candidate.name}: ${candidate.count} · ${pollExportPercentage(candidate.submittedPercent)} of submitted · ${pollExportPercentage(candidate.eligiblePercent)} of eligible`,
           { indent: 8 },
         );
       }
       writeText(
         writer,
-        `None of the above: ${office.notaCount} · ${percentage(office.notaSubmittedPercent)} of submitted · ${percentage(office.notaEligiblePercent)} of eligible`,
+        `None of the above: ${office.notaCount} · ${pollExportPercentage(office.notaSubmittedPercent)} of submitted · ${pollExportPercentage(office.notaEligiblePercent)} of eligible`,
         { indent: 8 },
       );
       writeText(writer, formatOutcome(office.outcome), { bold: true });

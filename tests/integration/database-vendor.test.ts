@@ -13,7 +13,7 @@ import {
   vendorDetailSchema,
   vendorRequestDetailSchema,
   vendorWorkspaceSchema,
-} from '../../src/modules/vendor/schemas/validation';
+} from '../../src/modules/vendor/schemas/vendor-read-models';
 
 const ACTORS = [
   'admin',

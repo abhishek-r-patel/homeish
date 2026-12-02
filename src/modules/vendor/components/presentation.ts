@@ -15,7 +15,7 @@ import {
   quoteRuleText,
   ratingText,
 } from '@/modules/vendor/server/presentation';
-import type { VendorWorkspace } from '@/modules/vendor/schemas/validation';
+import type { VendorWorkspace } from '@/modules/vendor/schemas/vendor-read-models';
 
 type QuoteRule = VendorWorkspace['requests'][number]['rule'];
 

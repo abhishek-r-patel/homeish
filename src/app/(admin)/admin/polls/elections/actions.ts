@@ -28,10 +28,10 @@ import {
   setPollElectionVoter,
 } from '@/modules/poll/server/election-participation';
 import {
-  linkPollElectionExpense,
   recordPollElectionExternalResult,
   savePollElectionOutside,
-} from '@/modules/poll/server/election-follow-up';
+} from '@/modules/poll/server/election-result-operations';
+import { linkPollElectionExpense } from '@/modules/poll/server/election-dispute-operations';
 
 function action(
   path: string,

@@ -1,10 +1,8 @@
 // Show authorized poll setup, participation, results and lifecycle actions.
 import { notFound } from 'next/navigation';
 import { PollRouteState } from '@/modules/poll/components/shared';
-import {
-  PollAdminDetailView,
-  type PollAdminActions,
-} from '@/modules/poll/components/admin';
+import { PollAdminDetailView } from '@/modules/poll/components/admin';
+import type { PollAdminActions } from '@/modules/poll/components/admin-lifecycle';
 import {
   activatePollAction,
   cancelPollAction,
@@ -18,7 +16,7 @@ import {
   getPollAdminVote,
   getPollParticipation,
   getPollResults,
-} from '@/modules/poll/server/operations';
+} from '@/modules/poll/server/poll-read-operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
 import { z } from 'zod';
 
