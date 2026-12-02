@@ -5,7 +5,7 @@ import { getBillingLedger } from '@/modules/billing/server/operations';
 import { listDocuments } from '../document/operations';
 import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
 import { AppError, createRequestId } from '../errors';
-import { getParkingAdminWorkspace } from '../parking/operations';
+import { getParkingAdminWorkspace } from '../../modules/parking/server/operations';
 import { authorizeRequest } from '../permissions/authorize';
 import { enforceRateLimit } from '../rate-limit';
 import { buildRequestContext } from '../tenancy/request-context';

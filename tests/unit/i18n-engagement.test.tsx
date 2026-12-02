@@ -75,20 +75,20 @@ vi.mock(
   () => import('../../src/core/files/constraints'),
 );
 vi.mock(
-  '@/core/patrol/validation',
-  () => import('../../src/core/patrol/validation'),
+  '@/modules/patrol/schemas/validation',
+  () => import('../../src/modules/patrol/schemas/validation'),
 );
 vi.mock(
-  '@/core/patrol/presentation',
-  () => import('../../src/core/patrol/presentation'),
+  '@/modules/patrol/server/presentation',
+  () => import('../../src/modules/patrol/server/presentation'),
 );
 vi.mock(
-  '@/core/home-services/validation',
-  () => import('../../src/core/home-services/validation'),
+  '@/modules/home-services/schemas/validation',
+  () => import('../../src/modules/home-services/schemas/validation'),
 );
 vi.mock(
-  '@/core/home-services/presentation',
-  () => import('../../src/core/home-services/presentation'),
+  '@/modules/home-services/server/presentation',
+  () => import('../../src/modules/home-services/server/presentation'),
 );
 vi.mock('@/app/(guard)/guard/patrol/actions', () => ({
   acknowledgePatrolHandoverAction: vi.fn(),
@@ -135,12 +135,12 @@ import {
   CommunityPageHeader,
   CommunityPager,
 } from '../../src/components/community/shared';
-import { PatrolPrintSheetView } from '../../src/components/patrol/print-sheet';
-import { HomeServicesDirectoryView } from '../../src/components/home-services/resident';
+import { PatrolPrintSheetView } from '../../src/modules/patrol/components/print-sheet';
+import { HomeServicesDirectoryView } from '../../src/modules/home-services/components/resident';
 import type { EventMemberList } from '../../src/core/event/validation';
 import { eventRsvpInputSchema } from '../../src/core/event/validation';
-import { homeServicesRatingInputSchema } from '../../src/core/home-services/validation';
-import { patrolScheduleInputSchema } from '../../src/core/patrol/validation';
+import { homeServicesRatingInputSchema } from '../../src/modules/home-services/schemas/validation';
+import { patrolScheduleInputSchema } from '../../src/modules/patrol/schemas/validation';
 import {
   translateFeedbackMessage,
   translateMessage,

@@ -18,7 +18,7 @@ import {
   saveParkingSlot,
   setParkingCondition,
   setParkingVehicleLink,
-} from '@/core/parking/operations';
+} from '@/modules/parking/server/operations';
 
 export async function saveParkingSettingsAction(form: FormData) {
   return runServerAction('/admin/parking', async (requestId) => {

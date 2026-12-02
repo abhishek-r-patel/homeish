@@ -11,7 +11,7 @@ import {
   saveHomeServicesRating,
   setHomeServicesCommentVisibility,
   suggestHomeServicesProvider,
-} from '@/core/home-services/operations';
+} from '@/modules/home-services/server/operations';
 
 function flag(input: unknown, key: 'approve' | 'hidden') {
   return (

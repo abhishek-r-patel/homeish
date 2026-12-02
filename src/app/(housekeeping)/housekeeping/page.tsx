@@ -2,7 +2,7 @@
 import {
   InventoryWorkspace,
   type InventorySearch,
-} from '@/components/housekeeping/workspace';
+} from '@/modules/housekeeping/components/workspace';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { createRequestId } from '@/core/errors';
 import {

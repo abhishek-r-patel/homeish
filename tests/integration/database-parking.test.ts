@@ -12,7 +12,7 @@ import {
   parkingAdminWorkspaceSchema,
   parkingGuardBoardSchema,
   parkingResidentWorkspaceSchema,
-} from '../../src/core/parking/validation';
+} from '../../src/modules/parking/schemas/validation';
 
 const ACTORS = [
   'admin',

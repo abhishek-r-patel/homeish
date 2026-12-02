@@ -24,15 +24,15 @@ import {
   type ParkingPass,
   type ParkingReport,
   type ParkingResidentWorkspace,
-} from '@/core/parking/validation';
-import { ParkingAdminView } from '@/components/parking/admin';
-import { ParkingGuardView } from '@/components/parking/guard';
-import { ParkingResidentView } from '@/components/parking/resident';
+} from '@/modules/parking/schemas/validation';
+import { ParkingAdminView } from '@/modules/parking/components/admin';
+import { ParkingGuardView } from '@/modules/parking/components/guard';
+import { ParkingResidentView } from '@/modules/parking/components/resident';
 import {
   ParkingRouteState,
   type ParkingActions,
   type ParkingRouteStateKind,
-} from '@/components/parking/shared';
+} from '@/modules/parking/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 

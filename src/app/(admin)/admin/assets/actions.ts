@@ -10,7 +10,7 @@ import {
   saveAsset,
   saveAssetCategory,
   setAssetCategoryActive,
-} from '@/core/asset/operations';
+} from '@/modules/asset/server/operations';
 
 const ROUTE = '/admin/assets';
 

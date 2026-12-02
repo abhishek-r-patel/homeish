@@ -2,7 +2,7 @@
 import {
   InventoryWorkspace,
   type InventorySearch,
-} from '@/components/housekeeping/workspace';
+} from '@/modules/housekeeping/components/workspace';
 import { FeatureTabs } from '@/components/home/feature-tabs';
 import { getFeatureTabs } from '@/core/home/feature-tabs';
 export const metadata = {

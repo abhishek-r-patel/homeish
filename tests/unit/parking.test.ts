@@ -7,12 +7,12 @@ import {
   parkingReportInputSchema,
   parkingSettingsInputSchema,
   parkingSlotInputSchema,
-} from '../../src/core/parking/validation';
+} from '../../src/modules/parking/schemas/validation';
 import {
   parkingPassEnd,
   parkingPassState,
   parkingQueueText,
-} from '../../src/core/parking/presentation';
+} from '../../src/modules/parking/server/presentation';
 
 const UNIT = 'd0d55fc3-0751-4b79-86c1-5b3e25942392';
 const SLOT = '00000000-0000-4000-8000-000000000002';

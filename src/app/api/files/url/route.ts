@@ -14,16 +14,16 @@ import { authoriseTenancyDocumentView } from '../../../../core/tenancy/moves/fil
 import { tenancyDocumentPathSchema } from '../../../../core/tenancy/moves/validation';
 import { authoriseTransferDocumentView } from '../../../../core/tenancy/transfers/files';
 import { transferFilePathSchema } from '../../../../core/tenancy/transfers/validation';
-import { authoriseParkingPhotoView } from '../../../../core/parking/files';
-import { parkingPhotoPathSchema } from '../../../../core/parking/validation';
-import { authorisePatrolPhotoView } from '../../../../core/patrol/files';
-import { patrolPhotoPathSchema } from '../../../../core/patrol/validation';
-import { authoriseMeteringPhotoView } from '../../../../core/metering/files';
-import { meteringPhotoPathSchema } from '../../../../core/metering/validation';
+import { authoriseParkingPhotoView } from '@/modules/parking/server/files';
+import { parkingPhotoPathSchema } from '@/modules/parking/schemas/validation';
+import { authorisePatrolPhotoView } from '@/modules/patrol/server/files';
+import { patrolPhotoPathSchema } from '@/modules/patrol/schemas/validation';
+import { authoriseMeteringPhotoView } from '@/modules/metering/server/files';
+import { meteringPhotoPathSchema } from '@/modules/metering/schemas/validation';
 import { authoriseHandoverFileView } from '../../../../core/structure/handover-files';
 import { handoverFilePathSchema } from '../../../../core/structure/handover-validation';
-import { authoriseAmenityDepositEvidenceView } from '../../../../core/amenity/deposit-files';
-import { amenityDepositEvidencePathSchema } from '../../../../core/amenity/validation';
+import { authoriseAmenityDepositEvidenceView } from '@/modules/amenity/server/deposit-files';
+import { amenityDepositEvidencePathSchema } from '@/modules/amenity/schemas/validation';
 
 const viewSchema = z.discriminatedUnion('bucket', [
   z

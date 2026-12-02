@@ -27,7 +27,7 @@ vi.mock('../../src/modules/billing/server/operations', () => ({
 vi.mock('../../src/core/members/operations', () => ({
   listSocietyMembers: vi.fn(),
 }));
-vi.mock('../../src/core/amenity/operations', () => ({
+vi.mock('../../src/modules/amenity/server/operations', () => ({
   getAmenityWorkspace: vi.fn(),
 }));
 vi.mock('../../src/core/vendor/operations', () => ({

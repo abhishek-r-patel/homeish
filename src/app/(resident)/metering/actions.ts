@@ -11,9 +11,9 @@ import {
   saveMeteringMeter,
   setMeteringRate,
   submitMeteringReading,
-} from '@/core/metering/operations';
-import type { MeteringBillingResult } from '@/core/metering/validation';
-import { formatMeteringPaise } from '@/core/metering/presentation';
+} from '@/modules/metering/server/operations';
+import type { MeteringBillingResult } from '@/modules/metering/schemas/validation';
+import { formatMeteringPaise } from '@/modules/metering/server/presentation';
 
 export async function saveMeteringMeterAction(form: FormData) {
   return runServerAction<string>('/admin/metering', async (requestId) => ({

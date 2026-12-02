@@ -6,7 +6,7 @@ import {
   AmcScheduleForm,
   AmcVisitForm,
 } from '@/modules/amc/components/controls';
-import { getAssetFormOptions } from '@/core/asset/operations';
+import { getAssetFormOptions } from '@/modules/asset/server/operations';
 import { AppError } from '@/core/errors';
 import {
   getAmcWorkspace,

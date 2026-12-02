@@ -25,7 +25,7 @@ import {
 import {
   amenitySettingsSchema,
   DEFAULT_AMENITY_SETTINGS,
-} from '../amenity/validation';
+} from '../../modules/amenity/schemas/validation';
 import {
   DEFAULT_EXPENSE_SETTINGS,
   expenseSettingsSchema,
@@ -41,7 +41,7 @@ import {
 import {
   DEFAULT_PARKING_SETTINGS,
   parkingSettingsSchema,
-} from '../parking/validation';
+} from '../../modules/parking/schemas/validation';
 import { DEFAULT_SOS_SETTINGS, sosSettingsSchema } from '../sos/validation';
 import {
   DEFAULT_VENDOR_SETTINGS,
@@ -50,19 +50,19 @@ import {
 import {
   DEFAULT_PATROL_SETTINGS,
   patrolSettingsSchema,
-} from '../patrol/validation';
+} from '../../modules/patrol/schemas/validation';
 import {
   DEFAULT_METERING_SETTINGS,
   meteringSettingsSchema,
-} from '../metering/validation';
+} from '../../modules/metering/schemas/validation';
 import {
   assetSettingsSchema,
   DEFAULT_ASSET_SETTINGS,
-} from '../asset/validation';
+} from '../../modules/asset/schemas/validation';
 import {
   DEFAULT_HOME_SERVICES_SETTINGS,
   homeServicesSettingsSchema,
-} from '../home-services/validation';
+} from '../../modules/home-services/schemas/validation';
 import { DEFAULT_POLL_SETTINGS, pollSettingsSchema } from '../poll/validation';
 import {
   DEFAULT_MEETING_SETTINGS,

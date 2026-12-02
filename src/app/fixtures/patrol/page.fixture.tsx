@@ -23,14 +23,14 @@ import {
   type PatrolIncident,
   type PatrolScan,
   type PatrolSchedule,
-} from '@/core/patrol/validation';
-import { PatrolAdminView } from '@/components/patrol/admin';
-import { PatrolGuardView } from '@/components/patrol/guard';
+} from '@/modules/patrol/schemas/validation';
+import { PatrolAdminView } from '@/modules/patrol/components/admin';
+import { PatrolGuardView } from '@/modules/patrol/components/guard';
 import {
   PatrolRouteState,
   type PatrolActions,
   type PatrolRouteStateKind,
-} from '@/components/patrol/shared';
+} from '@/modules/patrol/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 

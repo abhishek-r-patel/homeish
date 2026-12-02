@@ -6,7 +6,7 @@ import {
   amenityDepositEventInputSchema,
   amenityInputSchema,
   amenityBookingInputSchema,
-} from '../../src/core/amenity/validation';
+} from '../../src/modules/amenity/schemas/validation';
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const amenity = {
   amenityId: null,

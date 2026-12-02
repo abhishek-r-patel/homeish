@@ -4,10 +4,10 @@ import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
 import { JoinCodeControls } from '@/components/society/join-code-controls';
 import { LanguageSettingsControls } from '@/components/society/language-settings-controls';
-import { AmenityCalendarSettings } from '@/components/amenity/settings';
+import { AmenityCalendarSettings } from '@/modules/amenity/components/settings';
 import { DataCleanupControls } from '@/components/compliance/data-cleanup';
 import { AppError, createRequestId } from '@/core/errors';
-import { getAmenityCalendarSettings } from '@/core/amenity/operations';
+import { getAmenityCalendarSettings } from '@/modules/amenity/server/operations';
 import {
   getHindiAvailability,
   getJoinCodeSettings,

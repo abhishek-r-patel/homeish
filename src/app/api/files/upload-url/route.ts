@@ -20,13 +20,13 @@ import { prepareTenancyProofUpload } from '../../../../core/tenancy/moves/files'
 import { tenancyProofKindSchema } from '../../../../core/tenancy/moves/validation';
 import { prepareClearanceFileUpload } from '../../../../core/tenancy/transfers/files';
 import { clearanceUploadInputSchema } from '../../../../core/tenancy/transfers/validation';
-import { prepareParkingPhotoUpload } from '../../../../core/parking/files';
-import { preparePatrolPhotoUpload } from '../../../../core/patrol/files';
-import { prepareMeteringPhotoUpload } from '../../../../core/metering/files';
+import { prepareParkingPhotoUpload } from '@/modules/parking/server/files';
+import { preparePatrolPhotoUpload } from '@/modules/patrol/server/files';
+import { prepareMeteringPhotoUpload } from '@/modules/metering/server/files';
 import { prepareHandoverFileUpload } from '../../../../core/structure/handover-files';
 import { handoverFileUploadInputSchema } from '../../../../core/structure/handover-validation';
-import { prepareAmenityDepositEvidenceUpload } from '../../../../core/amenity/deposit-files';
-import { amenityDepositUploadInputSchema } from '../../../../core/amenity/validation';
+import { prepareAmenityDepositEvidenceUpload } from '@/modules/amenity/server/deposit-files';
+import { amenityDepositUploadInputSchema } from '@/modules/amenity/schemas/validation';
 import type { RequestContext } from '../../../../core/tenancy/request-context';
 
 const issueSchema = z.discriminatedUnion('bucket', [

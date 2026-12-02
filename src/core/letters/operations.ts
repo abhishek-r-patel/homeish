@@ -1,7 +1,7 @@
 // Load letter sources through existing permission-checked reads and log each unsaved PDF download.
 import 'server-only';
 import { z } from 'zod';
-import { getAmenityWorkspace } from '../amenity/operations';
+import { getAmenityWorkspace } from '../../modules/amenity/server/operations';
 import { todayInTimeZone } from '@/modules/billing/server/format';
 import {
   getBillingBill,
