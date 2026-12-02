@@ -108,6 +108,7 @@ export const HI_UI: Readonly<Record<string, string>> = {
   'Previous month': 'पिछला महीना',
   'Previous page': 'पिछला पेज',
   Published: 'प्रकाशित',
+  'Quick jump': 'त्वरित पहुँच',
   Raised: 'दर्ज',
   Reason: 'कारण',
   'Reference: {id}': 'संदर्भ: {id}',

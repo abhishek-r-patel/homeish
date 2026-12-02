@@ -145,7 +145,7 @@ function Fixture() {
             pages: [
               {
                 kind: 'page',
-                href: '/admin/billing',
+                href: '/fixtures/admin-home?jump=billing',
                 label: 'Billing',
                 moduleKey: 'billing',
                 topic: 'Money',
@@ -162,6 +162,13 @@ function Fixture() {
               },
             ],
             records: [
+              {
+                kind: 'person',
+                record_id: 'f1d55fc3-0751-4b79-86c1-5b3e25942392',
+                title: 'Synthetic Resident',
+                subtitle: 'A-202',
+                href: '/admin/members',
+              },
               {
                 kind: 'flat',
                 record_id: 'd1d55fc3-0751-4b79-86c1-5b3e25942392',

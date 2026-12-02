@@ -567,6 +567,7 @@ function TopBar({
             createOpen={createOpen ?? false}
             onCreateOpenChange={onCreateOpenChange ?? (() => {})}
             quickActions={quickActions}
+            quickJumpEnabled={role === 'admin' || role === 'committee'}
             searchAction={workspaceSearchAction}
           />
         ) : null}
