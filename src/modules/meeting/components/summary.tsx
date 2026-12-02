@@ -2,12 +2,12 @@
 'use client';
 
 import Link from 'next/link';
-import { ReportPeriodLinks } from '@/components/analytics/report-period-links';
+import { ReportPeriodLinks } from '@/modules/analytics/components/report-period-links';
 import { Card, StatTile } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { DataTable } from '@/components/ui/table-controls';
-import type { ReportPeriod } from '@/core/analytics/report-period';
+import type { ReportPeriod } from '@/modules/analytics/server/report-period';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import type { MeetingGovernanceSummary } from '@/modules/meeting/schemas/summary-validation';
 import { MEETING_LINK_CLASS, formatMeetingDate } from './shared';

@@ -10,15 +10,15 @@ import {
   setUnitActive,
   updateBlock,
   updateUnit,
-} from '@/core/structure/operations';
+} from '@/modules/structure/server/operations';
 import { saveBulkImport } from '@/core/csv/bulk-import-operations';
-import { previewUnitsImport } from '@/core/structure/units-csv';
+import { previewUnitsImport } from '@/modules/structure/server/units-csv';
 import { ValidationError } from '@/core/errors';
-import { saveUnitRecord } from '@/core/structure/unit-workspace';
+import { saveUnitRecord } from '@/modules/structure/server/unit-workspace';
 import {
   placeBuildingUnit,
   saveBuildingLayout,
-} from '@/core/structure/building-layout-operations';
+} from '@/modules/structure/server/building-layout-operations';
 import {
   addUnitHandoverPhoto,
   acknowledgeUnitHandover,
@@ -27,7 +27,7 @@ import {
   linkUnitHandoverReading,
   saveUnitHandoverItems,
   saveUnitHandoverTemplate,
-} from '@/core/structure/handover-operations';
+} from '@/modules/structure/server/handover-operations';
 
 export async function saveBuildingLayoutAction(
   blockId: string | null,

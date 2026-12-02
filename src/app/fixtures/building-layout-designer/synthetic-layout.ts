@@ -1,5 +1,5 @@
 // Build synthetic building layouts for local fixtures; no real society data.
-import type { BuildingLayout } from '@/core/structure/building-layout';
+import type { BuildingLayout } from '@/modules/structure/server/building-layout';
 
 export const FIXTURE_UNIT_ID = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const buildings = [

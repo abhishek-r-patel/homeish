@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { ANALYTICS_METRICS } from '../../src/core/analytics/catalogue';
+import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
 import {
   GETTING_STARTED_PATHS,
   HELP_ARTICLES,

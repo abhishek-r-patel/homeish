@@ -4,11 +4,11 @@ import { ErrorPanel } from '@/components/ui/feedback';
 import {
   MemberDirectory,
   InviteResidentForm,
-} from '@/components/members/member-controls';
+} from '@/modules/members/components/member-controls';
 import { BulkImportControl } from '@/components/home/bulk-import';
-import { PendingRegistrations } from '@/components/members/registration-controls';
+import { PendingRegistrations } from '@/modules/members/components/registration-controls';
 import { AppError } from '@/core/errors';
-import { listSocietyMembers } from '@/core/members/operations';
+import { listSocietyMembers } from '@/modules/members/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { FeatureTabs } from '@/components/home/feature-tabs';

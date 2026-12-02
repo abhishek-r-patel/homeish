@@ -3,7 +3,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
-import { setHouseholdApprover } from '@/core/members/operations';
+import { setHouseholdApprover } from '@/modules/members/server/operations';
 
 export async function setHouseholdApproverAction(formData: FormData) {
   return runServerAction('household.members.setApprover', async (requestId) => {

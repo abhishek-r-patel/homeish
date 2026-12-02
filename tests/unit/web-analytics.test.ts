@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   isPublicAnalyticsPath,
   sanitizeWebAnalyticsEvent,
-} from '../../src/core/analytics/web';
+} from '../../src/modules/analytics/server/web';
 
 describe('Vercel Web Analytics', () => {
   it('allows only the approved public routes', () => {

@@ -1,7 +1,7 @@
 // Show the P43.5 meeting and committee summary to administrators and committee members.
 import { MeetingRouteState } from '@/modules/meeting/components/shared';
 import { MeetingSummaryView } from '@/modules/meeting/components/summary';
-import { readReportPeriod } from '@/core/analytics/report-period';
+import { readReportPeriod } from '@/modules/analytics/server/report-period';
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 import { getMeetingGovernanceSummary } from '@/modules/meeting/server/summary-operations';
 

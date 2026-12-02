@@ -23,8 +23,8 @@ import { clearanceUploadInputSchema } from '@/modules/tenancy/schemas/transfers/
 import { prepareParkingPhotoUpload } from '@/modules/parking/server/files';
 import { preparePatrolPhotoUpload } from '@/modules/patrol/server/files';
 import { prepareMeteringPhotoUpload } from '@/modules/metering/server/files';
-import { prepareHandoverFileUpload } from '../../../../core/structure/handover-files';
-import { handoverFileUploadInputSchema } from '../../../../core/structure/handover-validation';
+import { prepareHandoverFileUpload } from '@/modules/structure/server/handover-files';
+import { handoverFileUploadInputSchema } from '@/modules/structure/schemas/handover-validation';
 import { prepareAmenityDepositEvidenceUpload } from '@/modules/amenity/server/deposit-files';
 import { amenityDepositUploadInputSchema } from '@/modules/amenity/schemas/validation';
 import type { RequestContext } from '../../../../core/tenancy/request-context';

@@ -51,9 +51,9 @@ import type {
   ClearanceHandoverDetail,
 } from '@/modules/tenancy/schemas/transfers/validation';
 import { MoveClearancePanel } from './move-clearance';
-import { UnitHandoversPanel } from '@/components/structure/unit-handovers';
-import { UnitHandoverSummary } from '@/components/structure/unit-handover-summary';
-import type { UnitHandoverWorkspace } from '@/core/structure/handover-validation';
+import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
+import { UnitHandoverSummary } from '@/modules/structure/components/unit-handover-summary';
+import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 
 export type TenancyAudience = 'resident' | 'management' | 'guard';
 export type TenancyRouteStateKind =

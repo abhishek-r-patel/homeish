@@ -33,7 +33,7 @@ import { TextInput } from '@/components/ui/text-input';
 import { Pagination, type PageSize } from '@/components/ui/table-controls';
 import { useTenancyPresentation } from './presentation';
 import { TransferCaseView } from './transfer-detail';
-import type { UnitHandoverWorkspace } from '@/core/structure/handover-validation';
+import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import { TransferDocumentLink } from './transfer-files';
 import { CERTIFICATE_KIND_LABELS } from '@/modules/tenancy/server/transfers/presentation';
 

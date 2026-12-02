@@ -1,9 +1,9 @@
 // Show one unit's live records in the admin Structure workspace.
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { UnitRecordPanels } from '@/components/structure/unit-record-panels';
-import { UnitPlacement } from '@/components/structure/unit-placement';
-import { UnitHandoversPanel } from '@/components/structure/unit-handovers';
+import { UnitRecordPanels } from '@/modules/structure/components/unit-record-panels';
+import { UnitPlacement } from '@/modules/structure/components/unit-placement';
+import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
 import { Card } from '@/components/ui/data-display';
 import { Banner, ErrorPanel } from '@/components/ui/feedback';
 import { AppError } from '@/core/errors';
@@ -13,7 +13,7 @@ import {
 } from '@/core/i18n/format';
 import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
-import { getUnitWorkspace } from '@/core/structure/unit-workspace';
+import { getUnitWorkspace } from '@/modules/structure/server/unit-workspace';
 import {
   addUnitHandoverPhotoAction,
   closeUnitHandoverAction,

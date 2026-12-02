@@ -28,7 +28,7 @@ import {
   saveTransferCase,
   supersedeTenancyCertificate,
 } from '@/modules/tenancy/server/transfers/operations';
-import { acknowledgeUnitHandover } from '@/core/structure/handover-operations';
+import { acknowledgeUnitHandover } from '@/modules/structure/server/handover-operations';
 
 export async function createTenancyAction(form: FormData) {
   return runServerAction<string>('/tenancy', async (requestId) => ({

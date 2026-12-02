@@ -32,7 +32,7 @@ import {
   moveOccupant,
   rejectSocietyRegistration,
   updateLanguagePreference,
-} from '../../src/core/members/operations';
+} from '../../src/modules/members/server/operations';
 
 const membershipId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const requestId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';

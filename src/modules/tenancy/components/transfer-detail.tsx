@@ -43,9 +43,9 @@ import {
 } from '@/components/ui/module-action-form';
 import { DatePicker } from '@/components/ui/date-time-inputs';
 import { useTenancyPresentation } from './presentation';
-import { UnitHandoversPanel } from '@/components/structure/unit-handovers';
-import { UnitHandoverSummary } from '@/components/structure/unit-handover-summary';
-import type { UnitHandoverWorkspace } from '@/core/structure/handover-validation';
+import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
+import { UnitHandoverSummary } from '@/modules/structure/components/unit-handover-summary';
+import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import {
   ClearanceAgreementUpload,
   TransferDocumentLink,

@@ -29,7 +29,7 @@ import {
   readReportPeriod,
   REPORT_PERIODS,
   type ReportPeriod,
-} from '@/core/analytics/report-period';
+} from '@/modules/analytics/server/report-period';
 import { todayInTimeZone } from '@/modules/billing/server/format';
 import {
   getBillingDuesFollowUp,

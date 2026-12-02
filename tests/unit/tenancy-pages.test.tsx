@@ -29,7 +29,7 @@ vi.mock('../../src/modules/tenancy/server/transfers/operations', () => ({
   listClearanceHandovers: mocks.handovers,
   getClearanceHandover: mocks.handoverDetail,
 }));
-vi.mock('../../src/core/structure/handover-operations', () => ({
+vi.mock('../../src/modules/structure/server/handover-operations', () => ({
   getUnitHandoverWorkspace: mocks.unitHandovers,
 }));
 vi.mock('../../src/modules/tenancy/components/workspace', () => ({

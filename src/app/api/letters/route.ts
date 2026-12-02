@@ -2,7 +2,7 @@
 import { AppError } from '../../../core/errors';
 import { runDownloadRoute } from '../../../core/files/download';
 import { isSameOrigin, readFileRequestBody } from '../../../core/files/http';
-import { downloadLetter } from '../../../core/letters/operations';
+import { downloadLetter } from '@/modules/letters/server/operations';
 
 const MAX_LETTER_REQUEST_BYTES = 32_768;
 

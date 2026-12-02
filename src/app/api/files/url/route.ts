@@ -20,8 +20,8 @@ import { authorisePatrolPhotoView } from '@/modules/patrol/server/files';
 import { patrolPhotoPathSchema } from '@/modules/patrol/schemas/validation';
 import { authoriseMeteringPhotoView } from '@/modules/metering/server/files';
 import { meteringPhotoPathSchema } from '@/modules/metering/schemas/validation';
-import { authoriseHandoverFileView } from '../../../../core/structure/handover-files';
-import { handoverFilePathSchema } from '../../../../core/structure/handover-validation';
+import { authoriseHandoverFileView } from '@/modules/structure/server/handover-files';
+import { handoverFilePathSchema } from '@/modules/structure/schemas/handover-validation';
 import { authoriseAmenityDepositEvidenceView } from '@/modules/amenity/server/deposit-files';
 import { amenityDepositEvidencePathSchema } from '@/modules/amenity/schemas/validation';
 

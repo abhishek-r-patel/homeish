@@ -18,7 +18,7 @@ import {
   toggleDuplex,
   type EditResult,
   type LayoutDraft,
-} from '../../src/core/structure/building-layout';
+} from '../../src/modules/structure/server/building-layout';
 
 const draftOf = (result: EditResult) => {
   if ('error' in result) throw new Error(result.error.text);

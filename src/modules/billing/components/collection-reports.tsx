@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ReportPeriodLinks } from '@/components/analytics/report-period-links';
+import { ReportPeriodLinks } from '@/modules/analytics/components/report-period-links';
 import {
   billingDate,
   billingMoney,
@@ -17,7 +17,7 @@ import { useUiTranslator } from '@/components/ui/language';
 import { DataTable } from '@/components/ui/table-controls';
 import { ComparisonChart } from '@/components/ui/charts';
 import { collectionComparisonData } from '@/components/ui/chart-data';
-import type { ReportPeriod } from '@/core/analytics/report-period';
+import type { ReportPeriod } from '@/modules/analytics/server/report-period';
 import {
   billingMonthlyCollectionTotals,
   type BillingDuesFollowUp,

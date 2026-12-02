@@ -24,7 +24,7 @@ vi.mock('../../src/modules/billing/server/operations', () => ({
   getBillingBill: mocks.getBillingBill,
   listBillingBills: vi.fn(),
 }));
-vi.mock('../../src/core/members/operations', () => ({
+vi.mock('../../src/modules/members/server/operations', () => ({
   listSocietyMembers: vi.fn(),
 }));
 vi.mock('../../src/modules/amenity/server/operations', () => ({

@@ -1,10 +1,10 @@
 // Show the live committee analytics dashboard for the active society.
-import { AnalyticsDashboardView } from '@/components/analytics/dashboard';
-import { AnalyticsRouteState } from '@/components/analytics/shared';
+import { AnalyticsDashboardView } from '@/modules/analytics/components/dashboard';
+import { AnalyticsRouteState } from '@/modules/analytics/components/shared';
 import { MeetingSummaryHeadline } from '@/modules/meeting/components/summary';
-import { getAnalyticsDashboard } from '@/core/analytics/operations';
-import { loadAnalyticsPage } from '@/core/analytics/page-access';
-import { readAnalyticsRange } from '@/core/analytics/validation';
+import { getAnalyticsDashboard } from '@/modules/analytics/server/operations';
+import { loadAnalyticsPage } from '@/modules/analytics/server/page-access';
+import { readAnalyticsRange } from '@/modules/analytics/schemas/validation';
 import { AppError } from '@/core/errors';
 import { getMeetingGovernanceSummary } from '@/modules/meeting/server/summary-operations';
 

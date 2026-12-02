@@ -9,7 +9,7 @@ vi.mock('../../src/core/tenancy/request-context', () => ({
 import {
   MAX_UNIT_CSV_ROWS,
   parseUnitsCsv,
-} from '../../src/core/structure/units-csv';
+} from '../../src/modules/structure/server/units-csv';
 
 const blocks = [
   { id: '54d0e717-6bcf-47f9-bcb6-26ce66eef2dc', name: 'North, East' },

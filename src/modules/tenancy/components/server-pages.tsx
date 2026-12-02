@@ -14,7 +14,7 @@ import {
   getClearanceHandover,
   listClearanceHandovers,
 } from '../server/transfers/operations';
-import { getUnitHandoverWorkspace } from '@/core/structure/handover-operations';
+import { getUnitHandoverWorkspace } from '@/modules/structure/server/handover-operations';
 import {
   TenancyMoveView,
   TenancyRouteState,

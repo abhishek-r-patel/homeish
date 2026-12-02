@@ -1,9 +1,9 @@
 // Show the current resident's household and approver controls.
 import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
-import { HouseholdDirectory } from '@/components/members/household-controls';
+import { HouseholdDirectory } from '@/modules/members/components/household-controls';
 import { AppError } from '@/core/errors';
-import { getHouseholdMembers } from '@/core/members/operations';
+import { getHouseholdMembers } from '@/modules/members/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

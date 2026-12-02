@@ -3,7 +3,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { LanguageProvider } from '@/components/language-provider';
-import { ThemePreferenceControl } from '@/components/members/theme-preference';
+import { ThemePreferenceControl } from '@/modules/members/components/theme-preference';
 import { Banner } from '@/components/ui/feedback';
 
 function Fixture() {

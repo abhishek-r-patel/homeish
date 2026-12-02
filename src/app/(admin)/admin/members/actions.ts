@@ -14,7 +14,7 @@ import {
   moveOccupant,
   previewResidentsImport,
   rejectSocietyRegistration,
-} from '@/core/members/operations';
+} from '@/modules/members/server/operations';
 import { saveBulkImport } from '@/core/csv/bulk-import-operations';
 
 export async function inviteResidentAction(formData: FormData) {

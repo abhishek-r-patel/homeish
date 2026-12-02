@@ -4,7 +4,7 @@ import { z } from 'zod';
 import {
   reportPeriodRange,
   type ReportPeriod,
-} from '../../../core/analytics/report-period';
+} from '@/modules/analytics/server/report-period';
 import {
   callModuleRpc,
   parseModuleInput,

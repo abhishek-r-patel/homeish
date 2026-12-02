@@ -1,7 +1,7 @@
 // Validate the six P56 CSV lists into server-safe, all-or-nothing import rows.
 import { z } from 'zod';
-import { parseResidentsCsv } from '../members/residents-csv';
-import { parseUnitsCsv } from '../structure/units-csv';
+import { parseResidentsCsv } from '@/modules/members/server/residents-csv';
+import { parseUnitsCsv } from '@/modules/structure/server/units-csv';
 import { parseCsvRecords } from './parse';
 import {
   MAX_BULK_IMPORT_BYTES,

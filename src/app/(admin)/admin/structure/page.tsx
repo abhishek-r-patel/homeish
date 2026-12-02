@@ -1,15 +1,15 @@
 // Show the building layout to admins and committee; admins also manage blocks and units here.
-import { BuildingLayoutDesigner } from '@/components/structure/building-layout-designer';
+import { BuildingLayoutDesigner } from '@/modules/structure/components/building-layout-designer';
 import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
 import {
   CreateBlockForm,
   CreateUnitForm,
   StructureRows,
-} from '@/components/structure/structure-controls';
+} from '@/modules/structure/components/structure-controls';
 import { BulkImportControl } from '@/components/home/bulk-import';
-import { getBuildingLayout } from '@/core/structure/building-layout-operations';
-import { getStructure } from '@/core/structure/operations';
+import { getBuildingLayout } from '@/modules/structure/server/building-layout-operations';
+import { getStructure } from '@/modules/structure/server/operations';
 import { AppError } from '@/core/errors';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';

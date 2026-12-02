@@ -1,15 +1,15 @@
 // Exercise D-85 unit handover forms without hosted writes.
 'use client';
 import type { ZodType } from 'zod';
-import { UnitHandoversPanel } from '@/components/structure/unit-handovers';
-import type { UnitHandoverPayloadAction } from '@/components/structure/handover-forms';
+import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
+import type { UnitHandoverPayloadAction } from '@/modules/structure/components/handover-forms';
 import {
   unitHandoverCreateInputSchema,
   unitHandoverItemsInputSchema,
   unitHandoverReadingInputSchema,
   unitHandoverTemplateInputSchema,
   type UnitHandoverWorkspace,
-} from '@/core/structure/handover-validation';
+} from '@/modules/structure/schemas/handover-validation';
 import { FIXTURE_UNIT_ID } from '../building-layout-designer/synthetic-layout';
 
 function accept(schema: ZodType, message: string): UnitHandoverPayloadAction {

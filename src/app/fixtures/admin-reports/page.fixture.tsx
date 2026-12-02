@@ -11,7 +11,7 @@ import {
 import { LanguageProvider } from '@/components/language-provider';
 import { MeetingSummaryView } from '@/modules/meeting/components/summary';
 import { Banner } from '@/components/ui/feedback';
-import type { ReportPeriod } from '@/core/analytics/report-period';
+import type { ReportPeriod } from '@/modules/analytics/server/report-period';
 import type {
   BillingDuesFollowUp,
   BillingMonthlyCollection,

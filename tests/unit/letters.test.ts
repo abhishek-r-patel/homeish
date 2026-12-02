@@ -7,14 +7,14 @@ import {
   hasPlaceholders,
   type LetterSociety,
   type LetterSource,
-} from '../../src/core/letters/content';
-import { renderLetterPdf } from '../../src/core/letters/pdf';
+} from '../../src/modules/letters/server/content';
+import { renderLetterPdf } from '../../src/modules/letters/server/pdf';
 import {
   LETTER_TYPES,
   LETTER_TYPE_CONFIG,
   findDiscouragedWording,
   letterDraftSchema,
-} from '../../src/core/letters/validation';
+} from '../../src/modules/letters/schemas/validation';
 
 const society: LetterSociety = {
   name: 'Synthetic Greens CHS',

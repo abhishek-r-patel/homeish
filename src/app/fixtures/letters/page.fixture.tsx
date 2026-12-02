@@ -4,15 +4,15 @@ import { useState } from 'react';
 import {
   LettersWorkspace,
   type LettersWorkspaceData,
-} from '@/components/letters/letters-workspace';
+} from '@/modules/letters/components/letters-workspace';
 import { AppError } from '@/core/errors';
-import type { LetterSource } from '@/core/letters/content';
-import { renderLetterPdf } from '@/core/letters/pdf';
+import type { LetterSource } from '@/modules/letters/server/content';
+import { renderLetterPdf } from '@/modules/letters/server/pdf';
 import {
   LETTER_TYPES,
   letterFileName,
   type LetterDraft,
-} from '@/core/letters/validation';
+} from '@/modules/letters/schemas/validation';
 
 const society: LettersWorkspaceData['society'] = {
   name: 'Fixture Heights CHS',

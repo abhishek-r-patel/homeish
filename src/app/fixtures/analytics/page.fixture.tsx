@@ -3,14 +3,14 @@
 
 import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { AnalyticsDashboardView } from '@/components/analytics/dashboard';
-import { AnalyticsSettingsView } from '@/components/analytics/settings';
-import { AnalyticsRouteState } from '@/components/analytics/shared';
+import { AnalyticsDashboardView } from '@/modules/analytics/components/dashboard';
+import { AnalyticsSettingsView } from '@/modules/analytics/components/settings';
+import { AnalyticsRouteState } from '@/modules/analytics/components/shared';
 import { Button } from '@/components/ui/button';
 import { Banner, ErrorPanel } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import { ANALYTICS_METRICS } from '@/core/analytics/catalogue';
+import { ANALYTICS_METRICS } from '@/modules/analytics/server/catalogue';
 import {
   analyticsSettingsInputSchema,
   readAnalyticsRange,
@@ -18,7 +18,7 @@ import {
   type AnalyticsMetric,
   type AnalyticsRange,
   type AnalyticsSettings,
-} from '@/core/analytics/validation';
+} from '@/modules/analytics/schemas/validation';
 
 const TODAY = '2026-11-16';
 const FY_FROM = '2026-04-01';

@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { AppError, createRequestId, ValidationError } from '../errors';
 import { authorizeRequest } from '../permissions/authorize';
 import { buildRequestContext } from '../tenancy/request-context';
-import { listSocietyMembers } from '../members/operations';
+import { listSocietyMembers } from '@/modules/members/server/operations';
 import { gateContactsSchema, type GateContact } from './gate-contacts';
 import { readGuardDutyCookie, setGuardDutyCookie } from './session';
 

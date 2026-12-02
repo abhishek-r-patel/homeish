@@ -7,7 +7,7 @@ import {
   type LanguageContextValue,
 } from '../../src/components/language-context';
 import { ResidentDirectory } from '../../src/modules/directory/components/resident-directory';
-import { JobResult } from '../../src/components/structure/job-result';
+import { JobResult } from '../../src/modules/structure/components/job-result';
 import {
   billingDate,
   billingMoney,

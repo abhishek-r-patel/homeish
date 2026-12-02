@@ -10,8 +10,8 @@ import {
 } from '@/core/i18n/format';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { JOB_TYPE_LABELS } from '@/components/structure/job-labels';
-import { JobResult } from '@/components/structure/job-result';
+import { JOB_TYPE_LABELS } from '@/modules/structure/components/job-labels';
+import { JobResult } from '@/modules/structure/components/job-result';
 
 export const metadata = {
   title: 'Job Details | Homeish',

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   MAX_RESIDENT_CSV_ROWS,
   parseResidentsCsv,
-} from '../../src/core/members/residents-csv';
+} from '../../src/modules/members/server/residents-csv';
 
 const blocks = [{ id: 'block-1', name: 'North, East' }];
 const units = [

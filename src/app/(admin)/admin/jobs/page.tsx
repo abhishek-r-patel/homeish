@@ -1,5 +1,5 @@
 // List asynchronous and completed jobs for the active society.
-import { JobList } from '@/components/structure/job-list';
+import { JobList } from '@/modules/structure/components/job-list';
 import { QueryPagination } from '@/components/developer/query-pagination';
 import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';

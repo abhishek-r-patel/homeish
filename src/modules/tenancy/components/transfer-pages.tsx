@@ -14,7 +14,7 @@ import { transferStageSchema } from '../schemas/transfers/validation';
 import { TenancyAdminTabs, TransferWorkspaceView } from './transfer-workspace';
 import { TenancyRouteState } from './workspace';
 import { TransferCaseView } from './transfer-detail';
-import { getUnitHandoverWorkspace } from '@/core/structure/handover-operations';
+import { getUnitHandoverWorkspace } from '@/modules/structure/server/handover-operations';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

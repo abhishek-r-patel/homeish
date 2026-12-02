@@ -3,7 +3,7 @@ import 'server-only';
 import {
   reportPeriodRange,
   type ReportPeriod,
-} from '../../../core/analytics/report-period';
+} from '@/modules/analytics/server/report-period';
 import { todayInTimeZone } from '@/modules/billing/server/format';
 import { callModuleRpc } from '../../../core/db/validated-rpc';
 import { AppError, createRequestId } from '../../../core/errors';
