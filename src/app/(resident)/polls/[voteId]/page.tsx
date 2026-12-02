@@ -1,13 +1,13 @@
 // Show an authorized poll summary, representative ballot and permitted results.
 import { notFound } from 'next/navigation';
-import { PollRouteState } from '@/components/poll/shared';
-import { ResidentPollDetailView } from '@/components/poll/resident';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { ResidentPollDetailView } from '@/modules/poll/components/resident';
 import {
   submitPollPrivateBallotAction,
   submitPollPublicBallotAction,
 } from '@/app/(resident)/polls/actions';
-import { getPollMemberVote, getPollResults } from '@/core/poll/operations';
-import { loadPollPage } from '@/core/poll/page-access';
+import { getPollMemberVote, getPollResults } from '@/modules/poll/server/operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 import { z } from 'zod';
 
 export const metadata = {

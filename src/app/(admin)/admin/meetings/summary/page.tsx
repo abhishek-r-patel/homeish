@@ -1,9 +1,9 @@
 // Show the P43.5 meeting and committee summary to administrators and committee members.
-import { MeetingRouteState } from '@/components/meeting/shared';
-import { MeetingSummaryView } from '@/components/meeting/summary';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
+import { MeetingSummaryView } from '@/modules/meeting/components/summary';
 import { readReportPeriod } from '@/core/analytics/report-period';
-import { loadMeetingPage } from '@/core/meeting/page-access';
-import { getMeetingGovernanceSummary } from '@/core/meeting/summary-operations';
+import { loadMeetingPage } from '@/modules/meeting/server/page-access';
+import { getMeetingGovernanceSummary } from '@/modules/meeting/server/summary-operations';
 
 export const metadata = {
   title: 'Meeting summary | Homeish',

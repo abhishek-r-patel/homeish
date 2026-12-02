@@ -1,8 +1,8 @@
 // Let administrators edit a draft or scheduled meeting while preserving its version.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { MeetingRouteState } from '@/components/meeting/shared';
-import { MeetingEditor } from '@/components/meeting/editor';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
+import { MeetingEditor } from '@/modules/meeting/components/editor';
 import {
   archiveMeetingAgendaTemplateAction,
   saveMeetingAgendaTemplateAction,
@@ -12,8 +12,8 @@ import {
   getMeetingAgendaTemplates,
   getMeetingAdminDetail,
   getMeetingInviteeOptions,
-} from '@/core/meeting/operations';
-import { loadMeetingPage } from '@/core/meeting/page-access';
+} from '@/modules/meeting/server/operations';
+import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
   title: 'Edit meeting | Homeish',

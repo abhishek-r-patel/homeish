@@ -38,16 +38,16 @@ import {
   type VendorDetail,
   type VendorRequestDetail,
   type VendorWorkspace,
-} from '@/core/vendor/validation';
-import { PurchaseRequestView } from '@/components/vendor/request-detail';
+} from '@/modules/vendor/schemas/validation';
+import { PurchaseRequestView } from '@/modules/vendor/components/request-detail';
 import {
   VendorRouteState,
   type VendorActions,
   type VendorRouteStateKind,
-} from '@/components/vendor/shared';
-import type { VendorRegisterLoads } from '@/components/vendor/registers';
-import { VendorDetailView } from '@/components/vendor/vendor-detail';
-import { VendorWorkspaceView } from '@/components/vendor/workspace';
+} from '@/modules/vendor/components/shared';
+import type { VendorRegisterLoads } from '@/modules/vendor/components/registers';
+import { VendorDetailView } from '@/modules/vendor/components/vendor-detail';
+import { VendorWorkspaceView } from '@/modules/vendor/components/workspace';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 

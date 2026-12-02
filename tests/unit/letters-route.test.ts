@@ -30,7 +30,7 @@ vi.mock('../../src/core/members/operations', () => ({
 vi.mock('../../src/modules/amenity/server/operations', () => ({
   getAmenityWorkspace: vi.fn(),
 }));
-vi.mock('../../src/core/vendor/operations', () => ({
+vi.mock('../../src/modules/vendor/server/operations', () => ({
   getVendorWorkOrders: vi.fn(),
 }));
 vi.mock('../../src/modules/service-requests/server/queries', () => ({

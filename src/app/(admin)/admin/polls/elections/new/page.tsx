@@ -1,8 +1,8 @@
 // Create one P46 official election after the society-level switch is on.
 import { notFound } from 'next/navigation';
 import { Card } from '@/components/ui/data-display';
-import { PollElectionEditorForm } from '@/components/poll/election-admin-forms';
-import { getPollElectionSettings } from '@/core/poll/election-setup-operations';
+import { PollElectionEditorForm } from '@/modules/poll/components/election-admin-forms';
+import { getPollElectionSettings } from '@/modules/poll/server/election-setup-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

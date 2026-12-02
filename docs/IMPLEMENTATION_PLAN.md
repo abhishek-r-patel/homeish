@@ -3911,7 +3911,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 - **State:** add no state library. Use server data for saved records, the web address for filters and pages, and React state or context for temporary screen details. Add small shared hooks where screens repeat logic.
 - **Release:** commit each finished batch locally on the feature branch and stop before any push.
 
-**Status:** 🟠 In progress. P63.1–P63.4 and P63.7–P63.10 are implemented locally; P63.11 continues. Visitor, Delivery, Billing, Service Requests, AMC, Notices, Staff, Directory, Amenity, Parking, Patrol, Metering, Assets, Home Services and Housekeeping now live in `src/modules/`. The latest seven-module move passes 59 unit tests, 4 browser journeys and 46 disposable-PostgreSQL contracts. Oversized UI/schema catalogues and the remaining domains continue in follow-up cleanup batches. No hosted database or release action has run.
+**Status:** 🟠 In progress. P63.1–P63.4 and P63.7–P63.10 are implemented locally; P63.11 continues. Visitor, Delivery, Billing, Service Requests, AMC, Notices, Staff, Directory, Amenity, Parking, Patrol, Metering, Assets, Home Services, Housekeeping, Vendor, Poll, Meeting and Event now live in `src/modules/`. The engagement move passes 96 unit tests, 14 browser journeys and 50 disposable-PostgreSQL contracts. Oversized UI/schema catalogues and the remaining domains continue in follow-up cleanup batches. No hosted database or release action has run.
 
 ---
 

@@ -8,14 +8,14 @@ import {
   MeetingSettingsView,
   type MeetingAdminActions,
   type MeetingAdminDetailModel,
-} from '@/components/meeting/admin';
-import { MeetingEditor } from '@/components/meeting/editor';
+} from '@/modules/meeting/components/admin';
+import { MeetingEditor } from '@/modules/meeting/components/editor';
 import {
   MyMeetingActionsView,
   ResidentMeetingDetailView,
   ResidentMeetingListView,
-} from '@/components/meeting/resident';
-import { MeetingRouteState } from '@/components/meeting/shared';
+} from '@/modules/meeting/components/resident';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 import type { ServerActionResult } from '@/core/actions/server-action';
@@ -27,7 +27,7 @@ import {
   type MeetingMemberList,
   type MeetingMyAction,
   type MeetingStatus,
-} from '@/core/meeting/validation';
+} from '@/modules/meeting/schemas/validation';
 
 const roleSchema = z.enum(['resident', 'admin', 'committee']);
 const scenarioSchema = z.enum([

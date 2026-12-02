@@ -526,13 +526,16 @@ homeish/
 │  │  ├─ <domain>/                Feature UI for domains not yet moved
 │  │  └─ ui/                      Shared design-system components (DESIGN.md Section 6)
 │  ├─ modules/
-│  │  └─ visitor/                 P63 Visitor module: schemas, server jobs and components
-│  │  └─ delivery/                P63 Delivery module: schemas, server jobs and components
-│  │  └─ billing/                 P63 Billing module: schemas, money workflows and UI
-│  │  └─ service-requests/        P63 Service Requests module: lifecycle, helpdesk and rounds
-│  │  └─ amc/, notices/, staff/, directory/  Moved P63 operational modules
+│  │  ├─ <domain>/
+│  │  │  ├─ server/               Domain operations, queries and integration jobs
+│  │  │  ├─ schemas/              Zod schemas and validation
+│  │  │  ├─ components/           Domain UI
+│  │  │  ├─ hooks/                Domain-only React state and browser behaviour
+│  │  │  └─ index.ts              Public domain entry point
+│  │  ├─ visitor/, delivery/, billing/, service-requests/
+│  │  ├─ amc/, notices/, staff/, directory/
 │  │  └─ amenity/, parking/, patrol/, metering/, asset/, home-services/, housekeeping/
-│  │                                               Moved P63 facilities and guard workflows
+│  │     vendor/, poll/, meeting/, event/          Moved P63 modules
 │  ├─ styles/                     Tailwind theme/tokens
 │  └─ lib/                        Pure utilities (money, dates, formatting)
 ├─ tests/
@@ -545,13 +548,13 @@ homeish/
 └─ vitest.integration.config.ts
 ```
 
-Current phase and validation status is recorded in IMPLEMENTATION_PLAN.md. The map above is the real layout. A per-module `src/modules/<module>/` folder (module.ts, permissions.ts, schemas, actions, service, queries, components and tests together) is a target layout only: it does not exist, and code must not be moved into it as cleanup. Implemented or locally verified code is not proof of hosted rollout or society enablement.
+Current phase and validation status is recorded in IMPLEMENTATION_PLAN.md. The map above is the implemented layout as P63 lands. Each completed domain lives in `src/modules/<domain>/`; remaining domains stay in `src/core/` and `src/components/` until their migration batch is complete. Implemented or locally verified code is not proof of hosted rollout or society enablement.
 
 Rules:
 
-- `app/` contains routing and layout only; page files import from `core/*` and `components/*`.
-- A module imports from `core` and `components/ui`, **never from another module**. Cross-module links use Core notifications/units or a route link (PRD A-05).
-- Adding a module = adding one folder, one registry line, its migrations, and its nav entries. No other file changes.
+- `app/` contains routing, layout and thin action entry points; page files import domain code from `modules/*`.
+- Domain modules import from `core` for shared platform services and `components/ui` for shared controls. A deliberate cross-module dependency must stay explicit in the module boundary and be tested; unrelated domains do not depend on each other's UI.
+- Adding a module means adding its domain folder, registry metadata, migrations, nav entries, callers and focused tests.
 
 ### 9.1 Module registry
 

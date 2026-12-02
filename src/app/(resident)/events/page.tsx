@@ -1,9 +1,9 @@
 // Show the resident's upcoming or past events with each home's RSVP state.
-import { EventRouteState } from '@/components/event/shared';
-import { ResidentEventListView } from '@/components/event/resident';
-import { getEventMemberList } from '@/core/event/operations';
-import { loadEventPage } from '@/core/event/page-access';
-import { eventMemberFilterSchema } from '@/core/event/validation';
+import { EventRouteState } from '@/modules/event/components/shared';
+import { ResidentEventListView } from '@/modules/event/components/resident';
+import { getEventMemberList } from '@/modules/event/server/operations';
+import { loadEventPage } from '@/modules/event/server/page-access';
+import { eventMemberFilterSchema } from '@/modules/event/schemas/validation';
 
 export const metadata = {
   title: 'Events | Homeish',

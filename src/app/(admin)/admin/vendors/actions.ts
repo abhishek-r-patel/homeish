@@ -4,7 +4,7 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import { createVendorFileLink, prepareVendorUpload } from '@/core/vendor/files';
+import { createVendorFileLink, prepareVendorUpload } from '@/modules/vendor/server/files';
 import {
   addPurchaseQuote,
   addVendorDocument,
@@ -34,8 +34,8 @@ import {
   terminateVendorContract,
   unlinkVendorBillPayment,
   updateVendorWorkOrder,
-} from '@/core/vendor/operations';
-import { VENDOR_EXPENSE_DRAFT_LABELS } from '@/core/vendor/presentation';
+} from '@/modules/vendor/server/operations';
+import { VENDOR_EXPENSE_DRAFT_LABELS } from '@/modules/vendor/server/presentation';
 
 const ROUTE = '/admin/vendors';
 

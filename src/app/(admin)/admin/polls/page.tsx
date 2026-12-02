@@ -1,9 +1,9 @@
 // Show the administrator and committee poll workspace.
 import Link from 'next/link';
-import { PollRouteState } from '@/components/poll/shared';
-import { PollAdminListView } from '@/components/poll/admin';
-import { getPollAdminList } from '@/core/poll/operations';
-import { loadPollPage } from '@/core/poll/page-access';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { PollAdminListView } from '@/modules/poll/components/admin';
+import { getPollAdminList } from '@/modules/poll/server/operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { FeatureTabs } from '@/components/home/feature-tabs';

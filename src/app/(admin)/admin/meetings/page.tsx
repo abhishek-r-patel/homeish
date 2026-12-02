@@ -1,9 +1,9 @@
 // Show the administrator and committee meetings workspace with a status filter.
-import { MeetingRouteState } from '@/components/meeting/shared';
-import { MeetingAdminListView } from '@/components/meeting/admin';
-import { getMeetingAdminList } from '@/core/meeting/operations';
-import { loadMeetingPage } from '@/core/meeting/page-access';
-import { meetingListFilterSchema } from '@/core/meeting/validation';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
+import { MeetingAdminListView } from '@/modules/meeting/components/admin';
+import { getMeetingAdminList } from '@/modules/meeting/server/operations';
+import { loadMeetingPage } from '@/modules/meeting/server/page-access';
+import { meetingListFilterSchema } from '@/modules/meeting/schemas/validation';
 import { FeatureTabs } from '@/components/home/feature-tabs';
 import { getFeatureTabs } from '@/core/home/feature-tabs';
 

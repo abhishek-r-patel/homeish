@@ -7,7 +7,7 @@ import {
 import {
   selfCheckInToMeeting,
   setMeetingActionStatus,
-} from '@/core/meeting/operations';
+} from '@/modules/meeting/server/operations';
 
 export async function selfCheckInToMeetingAction(form: FormData) {
   return runServerAction('/meetings/check-in', async (requestId) => {

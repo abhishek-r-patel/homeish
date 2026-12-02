@@ -28,7 +28,7 @@ import {
   setMeetingResolutionOutcome,
   updateMeeting,
   updateMeetingSettings,
-} from '@/core/meeting/operations';
+} from '@/modules/meeting/server/operations';
 
 function shortNoticeSuffix(
   notice: { requiredDays: number; givenDays: number; short: boolean } | null,

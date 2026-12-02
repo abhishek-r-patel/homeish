@@ -1,9 +1,9 @@
 // Show the resident's upcoming and past meetings with their own action items.
-import { MeetingRouteState } from '@/components/meeting/shared';
-import { ResidentMeetingListView } from '@/components/meeting/resident';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
+import { ResidentMeetingListView } from '@/modules/meeting/components/resident';
 import { setMyMeetingActionStatusAction } from '@/app/(resident)/meetings/server-actions';
-import { getMeetingMemberList } from '@/core/meeting/operations';
-import { loadMeetingPage } from '@/core/meeting/page-access';
+import { getMeetingMemberList } from '@/modules/meeting/server/operations';
+import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
   title: 'Meetings | Homeish',

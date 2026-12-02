@@ -2,7 +2,7 @@
 import {
   PurchaseRequestPage,
   VENDOR_PAGE_METADATA,
-} from '@/components/vendor/server-pages';
+} from '@/modules/vendor/components/server-pages';
 export const metadata = VENDOR_PAGE_METADATA;
 export default function Page({
   params,

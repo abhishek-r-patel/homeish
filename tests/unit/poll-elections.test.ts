@@ -6,9 +6,9 @@ import {
   pollElectionDisputeInputSchema,
   pollElectionSaveInputSchema,
   pollOfficialVotingInputSchema,
-} from '../../src/core/poll/election-inputs';
-import { pollElectionSummaryPdf } from '../../src/core/poll/election-documents';
-import type { PollElectionDetail } from '../../src/core/poll/election-read-model';
+} from '../../src/modules/poll/server/election-inputs';
+import { pollElectionSummaryPdf } from '../../src/modules/poll/server/election-documents';
+import type { PollElectionDetail } from '../../src/modules/poll/server/election-read-model';
 
 const id = '00000000-0000-4000-8000-000000000201';
 

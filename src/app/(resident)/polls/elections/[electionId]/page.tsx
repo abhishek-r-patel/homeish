@@ -1,15 +1,15 @@
 // Let a listed resident nominate, vote, raise a dispute and read declared results.
 import { Card } from '@/components/ui/data-display';
-import { PollRouteState } from '@/components/poll/shared';
+import { PollRouteState } from '@/modules/poll/components/shared';
 import {
   PollElectionBallotForm,
   PollElectionNominationForm,
   PollElectionNominationList,
   PollElectionPostChoiceForm,
-} from '@/components/poll/election-resident';
-import { PollElectionDisputeForm } from '@/components/poll/election-dispute';
-import { getPollMemberElection } from '@/core/poll/election-operations';
-import { loadPollPage } from '@/core/poll/page-access';
+} from '@/modules/poll/components/election-resident';
+import { PollElectionDisputeForm } from '@/modules/poll/components/election-dispute';
+import { getPollMemberElection } from '@/modules/poll/server/election-operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

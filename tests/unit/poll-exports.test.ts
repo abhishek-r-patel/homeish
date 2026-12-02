@@ -1,11 +1,11 @@
 // Verify poll form limits and privacy-safe, spreadsheet-safe completed exports.
 import { describe, expect, it } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
-import { pollExportCsv, pollExportPdf } from '../../src/core/poll/exports';
+import { pollExportCsv, pollExportPdf } from '../../src/modules/poll/server/exports';
 import {
   pollDraftInputSchema,
   type PollExport,
-} from '../../src/core/poll/validation';
+} from '../../src/modules/poll/schemas/validation';
 
 const draft = {
   title: '',

@@ -2,7 +2,7 @@
 import {
   VENDOR_PAGE_METADATA,
   VendorIndexPage,
-} from '@/components/vendor/server-pages';
+} from '@/modules/vendor/components/server-pages';
 export const metadata = VENDOR_PAGE_METADATA;
 export default function Page() {
   return <VendorIndexPage />;

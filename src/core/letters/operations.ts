@@ -20,7 +20,7 @@ import {
   buildRequestContext,
   type RequestContext,
 } from '../tenancy/request-context';
-import { getVendorWorkOrders } from '../vendor/operations';
+import { getVendorWorkOrders } from '../../modules/vendor/server/operations';
 import type { LetterSociety, LetterSource } from './content';
 import { renderLetterPdf } from './pdf';
 import {

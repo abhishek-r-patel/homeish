@@ -46,7 +46,7 @@ import { DEFAULT_SOS_SETTINGS, sosSettingsSchema } from '../sos/validation';
 import {
   DEFAULT_VENDOR_SETTINGS,
   vendorSettingsSchema,
-} from '../vendor/validation';
+} from '../../modules/vendor/schemas/validation';
 import {
   DEFAULT_PATROL_SETTINGS,
   patrolSettingsSchema,
@@ -63,15 +63,15 @@ import {
   DEFAULT_HOME_SERVICES_SETTINGS,
   homeServicesSettingsSchema,
 } from '../../modules/home-services/schemas/validation';
-import { DEFAULT_POLL_SETTINGS, pollSettingsSchema } from '../poll/validation';
+import { DEFAULT_POLL_SETTINGS, pollSettingsSchema } from '../../modules/poll/schemas/validation';
 import {
   DEFAULT_MEETING_SETTINGS,
   meetingSettingsSchema,
-} from '../meeting/validation';
+} from '../../modules/meeting/schemas/validation';
 import {
   DEFAULT_EVENT_SETTINGS,
   eventSettingsSchema,
-} from '../event/validation';
+} from '../../modules/event/schemas/validation';
 import {
   DEFAULT_COMMUNITY_SETTINGS,
   communitySettingsSchema,

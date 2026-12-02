@@ -1,11 +1,11 @@
 // Show an invited meeting with agenda, self check-in, outcomes and published minutes.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { MeetingRouteState } from '@/components/meeting/shared';
-import { ResidentMeetingDetailView } from '@/components/meeting/resident';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
+import { ResidentMeetingDetailView } from '@/modules/meeting/components/resident';
 import { selfCheckInToMeetingAction } from '@/app/(resident)/meetings/server-actions';
-import { getMeetingMemberDetail } from '@/core/meeting/operations';
-import { loadMeetingPage } from '@/core/meeting/page-access';
+import { getMeetingMemberDetail } from '@/modules/meeting/server/operations';
+import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
   title: 'Meeting | Homeish',

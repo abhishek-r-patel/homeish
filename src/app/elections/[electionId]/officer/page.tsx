@@ -5,15 +5,15 @@ import {
   PollOfficerConfirmation,
   PollOfficerCountControls,
   PollOfficerScrutiny,
-} from '@/components/poll/election-officer';
+} from '@/modules/poll/components/election-officer';
 import {
   PollOfficerDisputes,
   PollOfficerResultForms,
-} from '@/components/poll/election-officer-results';
+} from '@/modules/poll/components/election-officer-results';
 import {
   getPollOfficerAssignments,
   getPollOfficerElection,
-} from '@/core/poll/election-officer-operations';
+} from '@/modules/poll/server/election-officer-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

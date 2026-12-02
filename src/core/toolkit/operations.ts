@@ -6,7 +6,7 @@ import { AppError, createRequestId } from '../errors';
 import {
   getMeetingAdminDetail,
   getMeetingAdminList,
-} from '../meeting/operations';
+} from '../../modules/meeting/server/operations';
 import { authorizeRequest } from '../permissions/authorize';
 import { sendNotificationPushesForRequest } from '../privileged/notification-delivery';
 import { enforceRateLimit } from '../rate-limit';

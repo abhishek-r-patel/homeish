@@ -16,7 +16,7 @@ import {
   setPollRepresentative,
   updatePollSettings,
   withdrawPollSchedule,
-} from '@/core/poll/operations';
+} from '@/modules/poll/server/operations';
 
 export async function createPollDraftAction(form: FormData) {
   return runServerAction('/admin/polls/new', async (requestId) => ({

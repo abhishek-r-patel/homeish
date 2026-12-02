@@ -9,14 +9,14 @@ import {
   MonthlyCollectionPanel,
 } from '@/modules/billing/components/collection-reports';
 import { LanguageProvider } from '@/components/language-provider';
-import { MeetingSummaryView } from '@/components/meeting/summary';
+import { MeetingSummaryView } from '@/modules/meeting/components/summary';
 import { Banner } from '@/components/ui/feedback';
 import type { ReportPeriod } from '@/core/analytics/report-period';
 import type {
   BillingDuesFollowUp,
   BillingMonthlyCollection,
 } from '@/modules/billing/schemas/collection-validation';
-import type { MeetingGovernanceSummary } from '@/core/meeting/summary-validation';
+import type { MeetingGovernanceSummary } from '@/modules/meeting/schemas/summary-validation';
 import type { ModuleKey } from '@/core/modules';
 
 const enabledModules: ModuleKey[] = ['core', 'billing', 'meeting'];

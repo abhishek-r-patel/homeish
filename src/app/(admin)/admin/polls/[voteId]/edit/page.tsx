@@ -1,10 +1,10 @@
 // Let administrators update a draft while preserving its revision contract.
 import { notFound } from 'next/navigation';
-import { PollRouteState } from '@/components/poll/shared';
-import { PollDraftEditor } from '@/components/poll/editor';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { PollDraftEditor } from '@/modules/poll/components/editor';
 import { savePollDraftAction } from '@/app/(admin)/admin/polls/actions';
-import { getPollAdminVote, getPollBlocks } from '@/core/poll/operations';
-import { loadPollPage } from '@/core/poll/page-access';
+import { getPollAdminVote, getPollBlocks } from '@/modules/poll/server/operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 import { z } from 'zod';
 
 export const metadata = {

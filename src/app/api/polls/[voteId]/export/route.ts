@@ -6,8 +6,8 @@ import {
   pollExportCsv,
   pollExportFileName,
   pollExportPdf,
-} from '@/core/poll/exports';
-import { getPollExport } from '@/core/poll/operations';
+} from '@/modules/poll/server/exports';
+import { getPollExport } from '@/modules/poll/server/operations';
 
 export const runtime = 'nodejs';
 

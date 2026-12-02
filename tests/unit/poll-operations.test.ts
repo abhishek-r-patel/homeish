@@ -22,8 +22,8 @@ vi.mock('../../src/core/permissions/authorize', () => ({
 }));
 
 import { ConflictError } from '../../src/core/errors';
-import { extendPollDeadline } from '../../src/core/poll/operations';
-import { pollDeadlineExtendResultSchema } from '../../src/core/poll/validation';
+import { extendPollDeadline } from '../../src/modules/poll/server/operations';
+import { pollDeadlineExtendResultSchema } from '../../src/modules/poll/schemas/validation';
 
 const voteId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const requestId = 'd0d55fc3-0751-4b79-86c1-5b3e25942392';

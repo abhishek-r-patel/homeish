@@ -1,12 +1,12 @@
 // Show the live committee analytics dashboard for the active society.
 import { AnalyticsDashboardView } from '@/components/analytics/dashboard';
 import { AnalyticsRouteState } from '@/components/analytics/shared';
-import { MeetingSummaryHeadline } from '@/components/meeting/summary';
+import { MeetingSummaryHeadline } from '@/modules/meeting/components/summary';
 import { getAnalyticsDashboard } from '@/core/analytics/operations';
 import { loadAnalyticsPage } from '@/core/analytics/page-access';
 import { readAnalyticsRange } from '@/core/analytics/validation';
 import { AppError } from '@/core/errors';
-import { getMeetingGovernanceSummary } from '@/core/meeting/summary-operations';
+import { getMeetingGovernanceSummary } from '@/modules/meeting/server/summary-operations';
 
 export const metadata = {
   title: 'Analytics | Homeish',

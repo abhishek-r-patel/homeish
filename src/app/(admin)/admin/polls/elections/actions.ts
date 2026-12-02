@@ -8,7 +8,7 @@ import {
   advancePollElection,
   cancelPollElection,
   savePollElection,
-} from '@/core/poll/election-operations';
+} from '@/modules/poll/server/election-operations';
 import {
   linkPollElectionSource,
   savePollElectionActivities,
@@ -16,22 +16,22 @@ import {
   setPollOfficialVoting,
   unlinkPollElectionSource,
   updatePollElectionSettings,
-} from '@/core/poll/election-setup-operations';
+} from '@/modules/poll/server/election-setup-operations';
 import {
   assignPollElectionOfficer,
   revokePollElectionOfficer,
-} from '@/core/poll/election-officer-operations';
+} from '@/modules/poll/server/election-officer-operations';
 import {
   initPollElectionVoters,
   removePollElectionVoter,
   restorePollElectionVoter,
   setPollElectionVoter,
-} from '@/core/poll/election-participation';
+} from '@/modules/poll/server/election-participation';
 import {
   linkPollElectionExpense,
   recordPollElectionExternalResult,
   savePollElectionOutside,
-} from '@/core/poll/election-follow-up';
+} from '@/modules/poll/server/election-follow-up';
 
 function action(
   path: string,

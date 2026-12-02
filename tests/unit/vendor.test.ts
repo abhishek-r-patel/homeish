@@ -26,7 +26,7 @@ import {
   quoteRuleText,
   rupeesToPaise,
   vendorUploadPath,
-} from '../../src/core/vendor/presentation';
+} from '../../src/modules/vendor/server/presentation';
 import {
   isValidGstin,
   isValidVendorPan,
@@ -38,11 +38,11 @@ import {
   vendorContractInputSchema,
   vendorStaffDayCheckInputSchema,
   vendorWorkOrderStatusInputSchema,
-} from '../../src/core/vendor/validation';
+} from '../../src/modules/vendor/schemas/validation';
 import {
   createVendorWorkOrder,
   setVendorWorkOrderStatus,
-} from '../../src/core/vendor/operations';
+} from '../../src/modules/vendor/server/operations';
 import { notificationPath } from '../../src/core/notifications/links';
 
 const ID = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';

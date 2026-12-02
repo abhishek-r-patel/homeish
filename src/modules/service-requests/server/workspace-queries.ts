@@ -2,7 +2,7 @@
 import 'server-only';
 
 import { getRequestAmcLink } from '@/modules/amc/server/operations';
-import { getVendorWorkspace } from '../../../core/vendor/operations';
+import { getVendorWorkspace } from '../../vendor/server/operations';
 
 import {
   readServiceRequest,

@@ -8,18 +8,18 @@ import {
   setPollRepresentative,
   submitPollPrivateBallot,
   submitPollPublicBallot,
-} from '@/core/poll/operations';
+} from '@/modules/poll/server/operations';
 import {
   addPollElectionSupporters,
   respondPollElectionSupporter,
   submitPollElectionBallot,
   submitPollElectionNomination,
   withdrawPollElectionNomination,
-} from '@/core/poll/election-participation';
+} from '@/modules/poll/server/election-participation';
 import {
   choosePollElectionPost,
   raisePollElectionDispute,
-} from '@/core/poll/election-follow-up';
+} from '@/modules/poll/server/election-follow-up';
 
 export async function submitPollPublicBallotAction(form: FormData) {
   return runServerAction('/polls', async (requestId) => {

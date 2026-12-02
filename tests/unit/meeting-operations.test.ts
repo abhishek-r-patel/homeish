@@ -31,11 +31,11 @@ vi.mock('../../src/core/privileged/notification-delivery', () => ({
 vi.mock('../../src/core/document/operations', () => ({
   getDocumentWorkspace: vi.fn(),
 }));
-vi.mock('../../src/core/poll/operations', () => ({
+vi.mock('../../src/modules/poll/server/operations', () => ({
   createPollDraft: mocks.createPollDraft,
   savePollDraft: mocks.savePollDraft,
 }));
-vi.mock('../../src/core/meeting/document-copy', () => ({
+vi.mock('../../src/modules/meeting/server/document-copy', () => ({
   copyMinutesToDocuments: mocks.copyMinutes,
   defaultMinutesFolderId: vi.fn(),
   eligibleMinutesFolders: vi.fn(),
@@ -51,7 +51,7 @@ import {
   saveMeetingAgendaTemplate,
   saveMeetingAction,
   scheduleMeeting,
-} from '../../src/core/meeting/operations';
+} from '../../src/modules/meeting/server/operations';
 
 const id = (number: string) =>
   `e0000000-0000-4000-8000-${number.padStart(12, '0')}`;

@@ -19,7 +19,7 @@ vi.mock('../../src/core/rate-limit', () => ({ enforceRateLimit: vi.fn() }));
 vi.mock('../../src/core/permissions/authorize', () => ({
   authorizeRequest: vi.fn(),
 }));
-vi.mock('../../src/core/meeting/operations', () => ({
+vi.mock('../../src/modules/meeting/server/operations', () => ({
   getMeetingAdminList: vi.fn(),
   getMeetingAdminDetail: vi.fn(),
 }));

@@ -1,9 +1,9 @@
 // Let a resident owner choose eligible representatives for their own units.
-import { PollRouteState } from '@/components/poll/shared';
-import { PollRepresentativesView } from '@/components/poll/resident';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { PollRepresentativesView } from '@/modules/poll/components/resident';
 import { setOwnPollRepresentativeAction } from '@/app/(resident)/polls/actions';
-import { getPollRepresentatives } from '@/core/poll/operations';
-import { loadPollPage } from '@/core/poll/page-access';
+import { getPollRepresentatives } from '@/modules/poll/server/operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {
   title: 'Voting representatives | Homeish',
