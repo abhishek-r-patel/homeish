@@ -20,7 +20,10 @@ import {
   EXPENSE_STATUSES,
   expenseRangeOrDefault,
 } from '@/modules/expense/schemas/validation';
-import { entrySourceLabel, incomeSourceLabel } from '@/modules/expense/server/documents';
+import {
+  entrySourceLabel,
+  incomeSourceLabel,
+} from '@/modules/expense/server/documents';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

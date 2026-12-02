@@ -1,7 +1,10 @@
 // Authorize Events & RSVPs operations, call their RPC contracts and deliver follow-up pushes.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import {
   AppError,
   ConflictError,

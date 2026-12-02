@@ -1,6 +1,9 @@
 // Issue private document upload tokens and audited, short-lived download links.
 import 'server-only';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import { enforceRateLimit } from '../../../core/rate-limit';
 import { getDocumentContext } from './operations';
 import { documentUploadPath } from './presentation';

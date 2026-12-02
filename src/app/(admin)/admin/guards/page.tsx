@@ -1,6 +1,9 @@
 // Render the society guard roster and gate identification settings.
 import { GuardSettingsControls } from '@/modules/guards/components/guard-controls';
-import { listGateContacts, listGuards } from '@/modules/guards/server/operations';
+import {
+  listGateContacts,
+  listGuards,
+} from '@/modules/guards/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

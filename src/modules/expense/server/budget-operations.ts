@@ -1,7 +1,10 @@
 // Authorize and validate P42.5 yearly budget reads and mutations.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import { AppError, createRequestId } from '../../../core/errors';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import { buildRequestContext } from '../../../core/tenancy/request-context';

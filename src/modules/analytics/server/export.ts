@@ -20,7 +20,10 @@ import {
   unitLabel,
   type AnalyticsUnit,
 } from './format';
-import type { AnalyticsDashboard, AnalyticsMetric } from '../schemas/validation';
+import type {
+  AnalyticsDashboard,
+  AnalyticsMetric,
+} from '../schemas/validation';
 
 export type AnalyticsExportData = {
   societyName: string;

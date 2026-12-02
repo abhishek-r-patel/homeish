@@ -42,7 +42,10 @@ import {
   DEFAULT_PARKING_SETTINGS,
   parkingSettingsSchema,
 } from '../../modules/parking/schemas/validation';
-import { DEFAULT_SOS_SETTINGS, sosSettingsSchema } from '@/modules/sos/schemas/validation';
+import {
+  DEFAULT_SOS_SETTINGS,
+  sosSettingsSchema,
+} from '@/modules/sos/schemas/validation';
 import {
   DEFAULT_VENDOR_SETTINGS,
   vendorSettingsSchema,
@@ -63,7 +66,10 @@ import {
   DEFAULT_HOME_SERVICES_SETTINGS,
   homeServicesSettingsSchema,
 } from '../../modules/home-services/schemas/validation';
-import { DEFAULT_POLL_SETTINGS, pollSettingsSchema } from '../../modules/poll/schemas/validation';
+import {
+  DEFAULT_POLL_SETTINGS,
+  pollSettingsSchema,
+} from '../../modules/poll/schemas/validation';
 import {
   DEFAULT_MEETING_SETTINGS,
   meetingSettingsSchema,

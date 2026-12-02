@@ -534,7 +534,7 @@ Ending a Core occupancy immediately deactivates that person's unit-scoped record
 
 **P39.5/P39.7/P40 approved scope on beta/testdb (D-73, D-74):** `/admin/expenses/funds` is linked from Accounts and Society Settings. It contains setup, exact entry allocations and reasoned corrections, opening review, Billing/Accounts suggestions, fund allocation transfers, fixed deposits/maturity, interest/TDS, corpus, sanctioned work and the approved partial report. Reads are for admins and committee. Writes are admin-only. Deposit references are admin-only. Every cap or balance-sensitive transaction takes the existing books lock; append-only money history remains authoritative. The Billing estimate extends its original result with a 1–12 month fund breakdown while the original estimate remains available if Accounts is disabled. P39.7 adds paired own-account transfer record/reverse operations to the existing Accounts page. See PRD EXP-12–EXP-20.
 
-Permissions: `expense:list` (admin, committee), `expense:manage` (admin) and `expense:approve` (committee). Residents, guards and supervisors have no access, and navigation shows "Accounts" only to admins and committee members. `src/core/expense/operations.ts` validates inputs, calls the database functions listed in DATABASE.md §9.7 and validates every response. SQLSTATE `42501` maps to forbidden, `P0002` to not found, `23505` to conflict, and `22023`/`23514`/`23P01` to validation errors with a safe message.
+Permissions: `expense:list` (admin, committee), `expense:manage` (admin) and `expense:approve` (committee). Residents, guards and supervisors have no access, and navigation shows "Accounts" only to admins and committee members. `src/modules/expense/server/operations.ts` validates inputs, calls the database functions listed in DATABASE.md §9.7 and validates every response. SQLSTATE `42501` maps to forbidden, `P0002` to not found, `23505` to conflict, and `22023`/`23514`/`23P01` to validation errors with a safe message.
 
 | Operation                                                                   | Caller                                 | Behaviour                                                                                                                                                                                                                                 |
 | --------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -631,7 +631,7 @@ Routes add `/admin/expenses/budget` and the resident page `/budget`. The export 
 - `billing.recoveryAction.list` (admin, committee) reads internal recovery follow-ups; `.save` (admin) creates or updates them. Action type and outcome use closed choices; an optional assignee must be an active admin account in the same society. A record is not proof of legal service; no legal notice is recorded and no notification or external message is sent. Records follow financial-record retention.
 - `billing.collectionEfficiency` (admin, committee) returns a read-only as-of result. Numerator: confirmed payment amounts allocated to bills due by the as-of date, with both `paid_on` and `confirmed_at` on or before it; advance or unallocated credit is excluded. Denominator: original amounts of bills due by that date less approved waivers effective by then. Existing BIL-11/P27 calculations are unchanged.
 
-**P43 billing reports (owner decisions 2026-11-21).** Both are read-only and never post, adjust or send anything. Operations live in `src/core/billing/collection-operations.ts`.
+**P43 billing reports (owner decisions 2026-11-21).** Both are read-only and never post, adjust or send anything. Operations live in `src/modules/billing/server/collection-operations.ts`.
 
 - `getBillingMonthlyCollection(period)` / `billing_monthly_collection` (admin, committee; `billing:charges:read`): one row per bill month for `period` `6m`, `12m` or `fy` (April–March), at most 24 months. Billed counts regular, fine and late-fee bills by `period_start`; cancelled bills are excluded; waivers are their own column; net billed = billed − waived; collected = confirmed allocations to those bills, so earlier months rise as late payments arrive. The percentage is collected ÷ net billed (≤ 100%), or null when nothing is billed. Money is integer-paise text.
 - `exportBillingMonthlyCollection` (admin; `billing:monthly_report:export`; `exportsUserHourly`): records `billing.monthly_collection.export` through `billing_monthly_collection_export_record` before returning the same rows for the CSV route.
@@ -691,7 +691,7 @@ NOC rendering preserves supported NFC text. If any rendered name/label needs uns
 
 ### 5.17 Document repository (`document`, P19)
 
-Operations live in `src/core/document/`; admin Server Actions are in `(admin)/admin/documents/actions.ts` and the download action in `(resident)/documents/actions.ts`.
+Operations live in `src/modules/document/`; admin Server Actions are in `(admin)/admin/documents/actions.ts` and the download action in `(resident)/documents/actions.ts`.
 
 | Operation / RPC                                                | Caller                     | Contract                                                                                                                                                                         |
 | -------------------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1003,7 +1003,7 @@ assigned and action overdue; they are in-app plus push through `sendNotification
 
 ### 5.27 Committee analytics (Core, P27; D-62)
 
-Operations live in `src/core/analytics/`; the Server Action for settings is in the admin Analytics route.
+Operations live in `src/modules/analytics/`; the Server Action for settings is in the admin Analytics route.
 Permissions: `analytics:read` (admin, committee), `analytics:manage` and `analytics:export` (admin). Guards,
 housekeeping supervisors and residents have no access.
 
@@ -1037,7 +1037,7 @@ Pages are `/events`, `/events/{eventId}`, `/admin/events`, `/admin/events/new`, 
 
 ### 5.29 Resident Community & Marketplace (`community`, P29; D-64)
 
-Operations live in `src/core/community/`; Server Actions are in the resident and admin Community routes. The module
+Operations live in `src/modules/community/`; Server Actions are in the resident and admin Community routes. The module
 ships disabled. Writes use the `otherWritesUserMinute` limit and an idempotency request ID. Permissions:
 `community:participate` (resident) and `community:moderate` (admin). Committee members, guards and housekeeping
 supervisors have no access. Errors: `community_invalid_state`, `community_group_archived` and

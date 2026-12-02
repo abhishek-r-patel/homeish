@@ -1,8 +1,14 @@
 // Authorize P46 counting, declaration, disputes, costs and outside results.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
-import { FILE_CONTENT_TYPES, verifyFileAttachment } from '../../../core/files/attachments';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
+import {
+  FILE_CONTENT_TYPES,
+  verifyFileAttachment,
+} from '../../../core/files/attachments';
 import {
   getElectionContext,
   getElectionOfficerContext,

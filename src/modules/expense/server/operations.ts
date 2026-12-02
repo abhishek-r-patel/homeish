@@ -2,9 +2,15 @@
 import 'server-only';
 import { z } from 'zod';
 import { AppError, createRequestId } from '../../../core/errors';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import { invokeUntypedRpc } from '../../../core/db/untyped-rpc';
-import { FILE_CONTENT_TYPES, verifyFileAttachment } from '../../../core/files/attachments';
+import {
+  FILE_CONTENT_TYPES,
+  verifyFileAttachment,
+} from '../../../core/files/attachments';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import {
   buildRequestContext,

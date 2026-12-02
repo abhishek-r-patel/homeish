@@ -40,8 +40,14 @@ vi.mock(
 vi.mock('@/core/modules/module-disabled-page', () => ({
   ModuleDisabledPage: () => <div>Disabled module boundary</div>,
 }));
-vi.mock('@/modules/event/server/pricing', () => import('../../src/modules/event/server/pricing'));
-vi.mock('@/modules/event/server/summary', () => import('../../src/modules/event/server/summary'));
+vi.mock(
+  '@/modules/event/server/pricing',
+  () => import('../../src/modules/event/server/pricing'),
+);
+vi.mock(
+  '@/modules/event/server/summary',
+  () => import('../../src/modules/event/server/summary'),
+);
 vi.mock(
   '@/modules/event/schemas/validation',
   () => import('../../src/modules/event/schemas/validation'),
@@ -50,8 +56,14 @@ vi.mock(
   '@/modules/poll/schemas/validation',
   () => import('../../src/modules/poll/schemas/validation'),
 );
-vi.mock('@/modules/poll/server/results', () => import('../../src/modules/poll/server/results'));
-vi.mock('@/modules/meeting/server/quorum', () => import('../../src/modules/meeting/server/quorum'));
+vi.mock(
+  '@/modules/poll/server/results',
+  () => import('../../src/modules/poll/server/results'),
+);
+vi.mock(
+  '@/modules/meeting/server/quorum',
+  () => import('../../src/modules/meeting/server/quorum'),
+);
 vi.mock(
   '@/modules/community/server/presentation',
   () => import('../../src/modules/community/server/presentation'),

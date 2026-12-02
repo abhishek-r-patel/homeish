@@ -1,7 +1,10 @@
 // Authorise emergency SOS operations and validate their database contracts.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import { AppError, ConflictError, createRequestId } from '../../../core/errors';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import { enforceRateLimit } from '../../../core/rate-limit';

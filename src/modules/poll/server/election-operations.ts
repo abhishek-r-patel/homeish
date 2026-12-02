@@ -1,7 +1,10 @@
 // Authorize P46 official-election settings, lifecycle and officer operations.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import {
   getElectionContext,
   getElectionOfficerContext,

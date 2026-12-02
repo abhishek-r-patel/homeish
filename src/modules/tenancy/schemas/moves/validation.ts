@@ -1,6 +1,9 @@
 // Validate the optional tenancy workflow without coupling platform sessions to it.
 import { z } from 'zod';
-import { FILE_CONTENT_TYPES, MAX_FILE_BYTES } from '../../../../core/files/constraints';
+import {
+  FILE_CONTENT_TYPES,
+  MAX_FILE_BYTES,
+} from '../../../../core/files/constraints';
 
 export const DEFAULT_TENANCY_SETTINGS = {
   police_verification_required: false,

@@ -1,6 +1,9 @@
 // Format committee analytics figures, months and ranges for screens and exports (pure, client-safe).
 import type { ModuleKey } from '../../../core/modules/module-types';
-import { formatLocalizedDate, formatLocalizedDateTime } from '../../../core/i18n/format';
+import {
+  formatLocalizedDate,
+  formatLocalizedDateTime,
+} from '../../../core/i18n/format';
 import type { Locale } from '../../../core/i18n/locale';
 import { translateMessage } from '../../../core/i18n/messages';
 

@@ -1,7 +1,10 @@
 // Authorize committee analytics reads, settings changes and admin exports, and validate their RPC contracts.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import {
   AppError,
   ConflictError,

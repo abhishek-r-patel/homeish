@@ -1,5 +1,8 @@
 // Format Vendors & Purchases values for screens without touching the database.
-import type { VendorRequestDetail, VendorWorkspace } from '../schemas/validation';
+import type {
+  VendorRequestDetail,
+  VendorWorkspace,
+} from '../schemas/validation';
 
 type RequestStatus = VendorWorkspace['requests'][number]['status'];
 type QuoteRule = VendorWorkspace['requests'][number]['rule'];

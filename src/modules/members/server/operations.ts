@@ -1,7 +1,11 @@
 // Tenant-scoped membership, occupancy, household and profile operations.
 import 'server-only';
 import { z } from 'zod';
-import { AppError, createRequestId, ValidationError } from '../../../core/errors';
+import {
+  AppError,
+  createRequestId,
+  ValidationError,
+} from '../../../core/errors';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { createUserSupabaseClient } from '../../../core/db/server-client';

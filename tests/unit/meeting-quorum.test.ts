@@ -1,6 +1,9 @@
 // Cover the meeting quorum rule and India-time notice-period counting.
 import { describe, expect, it } from 'vitest';
-import { computeQuorum, noticeCheck } from '../../src/modules/meeting/server/quorum';
+import {
+  computeQuorum,
+  noticeCheck,
+} from '../../src/modules/meeting/server/quorum';
 
 describe('computeQuorum', () => {
   it('meets quorum exactly at the threshold', () => {

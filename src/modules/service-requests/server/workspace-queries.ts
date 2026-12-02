@@ -11,7 +11,6 @@ import {
   readServiceRequestDashboard,
   readServiceRequestEscalationSettings,
   readServiceRequests,
-  readServiceRequestSettings,
   ServiceRequestListFilters,
 } from './queries';
 

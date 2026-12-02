@@ -166,7 +166,7 @@ P18's optional move workflow lives in `src/core/tenancy/moves/`; the existing `c
 
 The resident, administrative and guard tenancy routes reuse role shells, loading boundaries and registry navigation. Page loaders first request target-free capabilities; only writable creation views fetch scoped tenant/unit/booking choices. Committee and guard screens receive status-only projections; administrative private detail requires admin capability even for a committee member who also owns a unit. Shared controls handle forms, status-only filters, exact pagination, versioned confirmations and file states. Client-safe file constraints are separate from server-only attachment verification. Upload/view URLs are bound to the exact Storage endpoint and parent path, and aborted/stale uploads cannot replace a newer selection. Synthetic tenancy fixtures inject all seven actions and use in-memory file transport by default; intercepted browser tests explicitly block real Server Actions and hosted requests.
 
-P19 Document Repository (`document`), P20 Parking (`parking`) and P21 Emergency & SOS (`sos`) follow the same pattern, all disabled by default. Their services live in `src/core/document/`, `src/core/parking/` and `src/core/sos/` (validation, operations, presentation, and `files.ts` for document and parking). The registry imports only their settings schemas; screens call authorised operations around security-definer RPCs, and no screen queries module tables. P19 file uploads and downloads are issued by the module's own Server Actions, so every P19 download is audited before a signed link exists; listed P18 NOCs use the existing private Tenancy download, and parking photos use the shared file routes. Each module has resident, administrative and (for parking and SOS) guard routes with loading boundaries, and a synthetic development-only fixture at `/fixtures/document`, `/fixtures/parking` and `/fixtures/sos`.
+P19 Document Repository (`document`), P20 Parking (`parking`) and P21 Emergency & SOS (`sos`) follow the same pattern, all disabled by default. Their services live in `src/modules/document/`, `src/modules/parking/` and `src/modules/sos/` (schemas, server operations, presentation and file helpers). The registry imports only their settings schemas; screens call authorised operations around security-definer RPCs, and no screen queries module tables. P19 file uploads and downloads are issued by the module's own Server Actions, so every P19 download is audited before a signed link exists; listed P18 NOCs use the existing private Tenancy download, and parking photos use the shared file routes. Each module has resident, administrative and (for parking and SOS) guard routes with loading boundaries, and a synthetic development-only fixture at `/fixtures/document`, `/fixtures/parking` and `/fixtures/sos`.
 
 **P44 extension — on beta/testdb, owner UAT pending:** It reuses the `document` module, existing Documents screens, P19 society/unit files and permissions, P18 NOCs and P23 decisions; no module, route, external service or dependency was added. Caller-session operations and society-scoped functions own factual records, source checks and private correction history. P18 access is enforced independently of committee role; files are not copied or retained longer, and NOC-linked data is hidden while Tenancy is disabled. Source changes require review without blocking P19, P18 or P23 maintenance. Publishing and published reads are built behind a database invariant closed for every society. The Documents setting remains compatible with `{}`. A compatibility-only rollback reader for a saved `expiry_reminders_enabled` key remains open before rollback/main-live readiness. P44.5 privacy work remains outside this build (proposed under D-86).
 
@@ -191,7 +191,7 @@ meeting records and later template changes cannot alter copied agendas. Calculat
 not legal or statutory facts, and a missing duration stops the remaining estimate chain. The forward-only migration
 preserves old P23 update clients by retaining unchanged same-position durations when the new field is omitted.
 
-P27 committee analytics is part of Core (`src/core/analytics/`), not a module: the admin picks metrics from a closed
+P27 committee analytics is a product domain under `src/modules/analytics/`: the admin picks metrics from a closed
 catalogue, and each metric shows only while its module is enabled. Each metric is a private SQL function reached only
 through `analytics_dashboard`, which checks the caller once and runs the selected functions in catalogue order. The
 figures are calculated live from the module tables on every page load (no summary or snapshot tables), and the
@@ -209,7 +209,7 @@ refunds their remaining contribution in full and notifies their active residents
 The resident list presents each invited flat's answer separately.
 
 P29 Community & Marketplace (`community`) is disabled by default and follows the same module pattern in
-`src/core/community/`. Posts and listings are pre-moderated by the admin; photos live in the private
+`src/modules/community/`. Posts and listings are pre-moderated by the admin; photos live in the private
 `community-photos` bucket, uploaded through a community Server Action and viewed through five-minute links signed on
 the server after `community_photo_access`. A synthetic `/fixtures/community` page supports accessibility and journey
 checks.
@@ -452,8 +452,7 @@ P18 adds the following folders within that existing implementation:
 
 P19–P21 add, in the same way:
 
-- `src/core/document/`, `src/core/parking/` and `src/core/sos/`: validation (settings schemas used by the registry), operations, presentation and, for document and parking, server-only file helpers.
-- `src/components/document/`, `src/components/parking/` and `src/components/sos/` (including the app-shell `alert-banner.tsx`).
+- `src/modules/document/`, `src/modules/parking/` and `src/modules/sos/`: validation (settings schemas used by the registry), operations, presentation, UI and server-only file helpers.
 - `src/app/(resident)/{documents,parking,sos}/`, `src/app/(admin)/admin/{documents,parking,sos}/` and `src/app/(guard)/guard/{parking,sos}/`: thin routes, Server Actions and loading boundaries.
 - `src/app/fixtures/{document,parking,sos}/`: synthetic development-only UI.
 
@@ -463,13 +462,13 @@ under `src/app/api/polls/`, and the synthetic fixture at `src/app/fixtures/poll/
 P23 adds `src/core/meeting/`, `src/core/privileged/meeting.ts`, `src/components/meeting/`, resident and admin
 Meetings routes, and the synthetic fixture at `src/app/fixtures/meeting/`.
 
-P27 adds `src/core/analytics/`, `src/components/analytics/`, the admin Analytics routes, the export route under
+P27 adds `src/modules/analytics/`, the admin Analytics routes, the export route under
 `src/app/api/analytics/`, and the synthetic fixture at `src/app/fixtures/analytics/`.
 
 P30 adds `src/core/event/`, `src/core/privileged/event.ts`, `src/components/event/`, resident and admin Events
 routes, and the synthetic fixture at `src/app/fixtures/event/`.
 
-P29 adds `src/core/community/`, `src/components/community/`, resident and admin Community routes, and the synthetic
+P29 adds `src/modules/community/`, resident and admin Community routes, and the synthetic
 fixture at `src/app/fixtures/community/`.
 
 P33 adds `src/core/i18n/` (catalogs, request locale and display formatters), language context/provider/selector components in the existing `src/components/`, and approved local Noto font assets/licence in `public/fonts/`. It reuses profile and society settings routes; no language-prefixed URL tree is introduced.
@@ -510,20 +509,17 @@ homeish/
 │  │                              expense, amc, housekeeping, letters, polls (API.md Section 6)
 │  ├─ instrumentation.ts          Server environment validation on startup
 │  ├─ proxy.ts                    Host allow-list and non-public noindex headers
-│  ├─ core/                       Platform services and domains not yet moved by P63
+│  ├─ core/                       Shared platform services and cross-cutting infrastructure
 │  │  ├─ auth/, security/, rate-limit/          Session, request context, OTP, abuse limits
-│  │  ├─ society/, structure/, members/, guards/, registration/, developer/  Societies, units, membership, onboarding, developer console
+│  │  ├─ society/, tenancy/, registration/, developer/  Societies, shared tenancy session, onboarding, developer console
 │  │  ├─ permissions/             Role types and hasPermission
 │  │  ├─ modules/                 Module registry: navigation, settings schemas and per-module permission maps
 │  │  ├─ notifications/, communication/, jobs/, logging/, errors/  Shared platform services
 │  │  ├─ privileged/              Service-role client (restricted, Section 8.4)
 │  │  ├─ db/, config/, files/, csv/, i18n/, pwa/, actions/, home/, help/, toolkit/, website/  Data access, configuration and shared helpers
-│  │  └─ <domain>/                One folder per feature: visitor, delivery, billing, service-requests, request,
-│  │                              staff, housekeeping, amc, notices, amenity, directory, expense, tenancy, document,
-│  │                              parking, sos, vendor, patrol, metering, asset, home-services, poll, meeting, event,
-│  │                              community, analytics, compliance, letters, major-works
+│  │  └─ request/                 Shared request utilities used across modules
 │  ├─ components/
-│  │  ├─ <domain>/                Feature UI for domains not yet moved
+│  │  ├─ app-shells, home/, auth/, communication/  Shared application UI
 │  │  └─ ui/                      Shared design-system components (DESIGN.md Section 6)
 │  ├─ modules/
 │  │  ├─ <domain>/
@@ -553,7 +549,7 @@ homeish/
 └─ vitest.integration.config.ts
 ```
 
-Current phase and validation status is recorded in IMPLEMENTATION_PLAN.md. The map above is the implemented layout as P63 lands. Each completed domain lives in `src/modules/<domain>/`; remaining domains stay in `src/core/` and `src/components/` until their migration batch is complete. Implemented or locally verified code is not proof of hosted rollout or society enablement.
+Current phase and validation status is recorded in IMPLEMENTATION_PLAN.md. The map above is the implemented P63 layout. Product domains live in `src/modules/<domain>/`; Core and the remaining shared component folders hold platform and cross-cutting services only. Implemented or locally verified code is not proof of hosted rollout or society enablement.
 
 Rules:
 

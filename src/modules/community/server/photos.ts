@@ -1,7 +1,10 @@
 // Issue private community photo upload links and sign view links only for photos the caller may see.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import { AppError } from '../../../core/errors';
 import type { RequestContext } from '../../../core/tenancy/request-context';
 import {

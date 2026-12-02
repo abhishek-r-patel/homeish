@@ -1438,7 +1438,7 @@ are no summary, snapshot or materialised tables and no new indexes.
   RLS with a deny-all direct-access policy, no table privileges for any client role (including `service_role`) and
   `TRUNCATE` rejected (55000).
 - `private.analytics_catalogue()` is the closed list of 50 metrics (key, module, order, default on, money). It must
-  match `src/core/analytics/catalogue.ts`; an integration test compares them.
+  match `src/modules/analytics/server/catalogue.ts`; an integration test compares them.
 - `private.analytics_metric_<module>_<name>(society, from, to)` (one per metric) and the shaping helpers
   (`analytics_ops_*`, `analytics_community_*`) are security-definer or immutable functions with `search_path = ''`
   and no grants to any client role. Each reads only the given society's rows and returns totals and buckets only —

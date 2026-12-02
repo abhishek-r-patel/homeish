@@ -1,6 +1,9 @@
 // Validate transfer, handover and certificate contracts independently of generated database types.
 import { z } from 'zod';
-import { FILE_CONTENT_TYPES, MAX_FILE_BYTES } from '../../../../core/files/constraints';
+import {
+  FILE_CONTENT_TYPES,
+  MAX_FILE_BYTES,
+} from '../../../../core/files/constraints';
 
 const timestamp = z.iso.datetime({ offset: true });
 const version = z.number().int().min(1).max(2_147_483_647);

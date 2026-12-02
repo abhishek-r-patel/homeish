@@ -6,7 +6,10 @@ import {
   submitPollPrivateBallotAction,
   submitPollPublicBallotAction,
 } from '@/app/(resident)/polls/actions';
-import { getPollMemberVote, getPollResults } from '@/modules/poll/server/operations';
+import {
+  getPollMemberVote,
+  getPollResults,
+} from '@/modules/poll/server/operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
 import { z } from 'zod';
 

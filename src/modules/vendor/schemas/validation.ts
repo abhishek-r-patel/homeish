@@ -1,6 +1,9 @@
 // Validate Vendors & Purchases settings, form input and the database read models.
 import { z } from 'zod';
-import { FILE_CONTENT_TYPES, MAX_FILE_BYTES } from '../../../core/files/constraints';
+import {
+  FILE_CONTENT_TYPES,
+  MAX_FILE_BYTES,
+} from '../../../core/files/constraints';
 
 export const VENDOR_QUOTES_MIN = 1;
 export const VENDOR_QUOTES_MAX = 5;

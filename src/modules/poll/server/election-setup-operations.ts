@@ -1,7 +1,10 @@
 // Authorize P46 settings, advisory schedule, source and helper operations.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import { getElectionContext } from './election-context';
 import {
   pollElectionActivityInputSchema,

@@ -1,7 +1,11 @@
 // Enforce Core guard-roster, gate-settings and contact permissions on the server.
 import 'server-only';
 import { z } from 'zod';
-import { AppError, createRequestId, ValidationError } from '../../../core/errors';
+import {
+  AppError,
+  createRequestId,
+  ValidationError,
+} from '../../../core/errors';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { listSocietyMembers } from '@/modules/members/server/operations';

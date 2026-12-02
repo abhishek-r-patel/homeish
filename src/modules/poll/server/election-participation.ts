@@ -1,7 +1,10 @@
 // Authorize P46 voter, nomination, supporter and secret-ballot operations.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import {
   getElectionContext,
   getElectionOfficerContext,

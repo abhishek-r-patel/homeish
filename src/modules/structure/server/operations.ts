@@ -1,6 +1,10 @@
 // Tenant-scoped block and unit operations for the Core Platform.
 import { z } from 'zod';
-import { AppError, ValidationError, createRequestId } from '../../../core/errors';
+import {
+  AppError,
+  ValidationError,
+  createRequestId,
+} from '../../../core/errors';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 

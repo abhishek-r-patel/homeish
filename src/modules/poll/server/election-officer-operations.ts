@@ -2,7 +2,10 @@
 import 'server-only';
 import { z } from 'zod';
 import { AppError, createRequestId } from '../../../core/errors';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import type { RequestContext } from '../../../core/tenancy/request-context';
 import {
   getElectionContext,

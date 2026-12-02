@@ -3,7 +3,10 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { callModuleRpc } from '../../../core/db/validated-rpc';
-import { createDocument, getDocumentWorkspace } from '../../document/server/operations';
+import {
+  createDocument,
+  getDocumentWorkspace,
+} from '../../document/server/operations';
 import { DOCUMENT_BUCKET } from '../../document/server/files';
 import { documentUploadPath } from '../../document/server/presentation';
 import { ValidationError } from '../../../core/errors';

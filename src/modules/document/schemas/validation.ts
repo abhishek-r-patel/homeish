@@ -1,6 +1,9 @@
 // Validate Document Repository and factual governance inputs shared by forms and operations.
 import { z } from 'zod';
-import { FILE_CONTENT_TYPES, MAX_FILE_BYTES } from '../../../core/files/constraints';
+import {
+  FILE_CONTENT_TYPES,
+  MAX_FILE_BYTES,
+} from '../../../core/files/constraints';
 
 export const DEFAULT_DOCUMENT_SETTINGS = {
   expiry_reminders_enabled: false,

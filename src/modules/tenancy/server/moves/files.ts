@@ -1,7 +1,10 @@
 // Authorise private tenancy file URLs and store only the prepared NOC bytes.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../../core/db/validated-rpc';
 import { AppError, ConflictError } from '../../../../core/errors';
 import type { FileContentType } from '../../../../core/files/attachments';
 import { authorizeRequest } from '../../../../core/permissions/authorize';

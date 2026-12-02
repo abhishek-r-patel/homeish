@@ -7,7 +7,10 @@ import {
   getBillingBill,
   listBillingBills,
 } from '@/modules/billing/server/operations';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import { AppError, createRequestId } from '../../../core/errors';
 import { listSocietyMembers } from '@/modules/members/server/operations';
 import { authorizeRequest } from '../../../core/permissions/authorize';

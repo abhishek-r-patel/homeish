@@ -3,10 +3,16 @@ import 'server-only';
 import { z } from 'zod';
 import { AppError, createRequestId } from '../../../core/errors';
 import { authorizeRequest } from '../../../core/permissions/authorize';
-import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import {
+  callModuleRpc,
+  parseModuleInput,
+} from '../../../core/db/validated-rpc';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { canAdminEditAllModuleSettings } from '../../../core/modules/setting-access';
-import { FILE_CONTENT_TYPES, verifyFileAttachment } from '../../../core/files/attachments';
+import {
+  FILE_CONTENT_TYPES,
+  verifyFileAttachment,
+} from '../../../core/files/attachments';
 import {
   majorWorksAdminListSchema,
   majorWorksAuditInputSchema,

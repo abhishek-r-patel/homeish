@@ -4,7 +4,10 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import { createVendorFileLink, prepareVendorUpload } from '@/modules/vendor/server/files';
+import {
+  createVendorFileLink,
+  prepareVendorUpload,
+} from '@/modules/vendor/server/files';
 import {
   addPurchaseQuote,
   addVendorDocument,
