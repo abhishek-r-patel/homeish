@@ -527,6 +527,7 @@ homeish/
 │  │  └─ ui/                      Shared design-system components (DESIGN.md Section 6)
 │  ├─ modules/
 │  │  └─ visitor/                 P63 Visitor module: schemas, server jobs and components
+│  │  └─ delivery/                P63 Delivery module: schemas, server jobs and components
 │  ├─ styles/                     Tailwind theme/tokens
 │  └─ lib/                        Pure utilities (money, dates, formatting)
 ├─ tests/

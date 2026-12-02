@@ -1,8 +1,8 @@
 // Show the guard delivery workflow, expected deliveries, waiting responses and parcels.
 import { Card } from '@/components/ui/data-display';
-import { DeliveryActionForm } from '@/components/delivery/action-form';
-import { DeliveryPhotoUpload } from '@/components/delivery/photo-upload';
-import { DeliveryRealtimeRefresh } from '@/components/delivery/realtime-refresh';
+import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
+import { DeliveryPhotoUpload } from '@/modules/delivery/components/photo-upload';
+import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
 import { requireIdentifiedGuard } from '@/core/guards/operations';
 import {
   getDeliveryRealtimeSocietyId,
@@ -11,7 +11,7 @@ import {
   listDeliveryEntries,
   listDeliveryPreAnnouncements,
   listDeliveryUnits,
-} from '@/core/delivery/operations';
+} from '@/modules/delivery/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { formatLocalizedDateTime } from '@/core/i18n/format';

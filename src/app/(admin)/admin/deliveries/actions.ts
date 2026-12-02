@@ -3,7 +3,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
-import { updateDeliverySettings } from '@/core/delivery/operations';
+import { updateDeliverySettings } from '@/modules/delivery/server/operations';
 
 function value(formData: FormData, key: string) {
   const result = formData.get(key);

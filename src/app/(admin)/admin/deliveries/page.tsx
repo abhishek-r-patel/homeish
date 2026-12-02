@@ -1,7 +1,7 @@
 // Show the society delivery log and administrator-only delivery settings.
 import { Card } from '@/components/ui/data-display';
-import { DeliveryActionForm } from '@/components/delivery/action-form';
-import { DeliveryRealtimeRefresh } from '@/components/delivery/realtime-refresh';
+import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
+import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
 import {
   getDeliveryAdminAccess,
   getDeliveryRealtimeSocietyId,
@@ -9,7 +9,7 @@ import {
   getDeliverySocietyTimezone,
   listDeliveryEntries,
   listDeliveryUnits,
-} from '@/core/delivery/operations';
+} from '@/modules/delivery/server/operations';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
 import { updateDeliverySettingsAction } from './actions';
 import { getRequestLocale } from '@/core/i18n/request-locale';

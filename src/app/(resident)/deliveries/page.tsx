@@ -1,7 +1,7 @@
 // Show unit delivery preferences, expected deliveries, pending decisions and history.
 import { Card } from '@/components/ui/data-display';
-import { DeliveryActionForm } from '@/components/delivery/action-form';
-import { DeliveryRealtimeRefresh } from '@/components/delivery/realtime-refresh';
+import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
+import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
 import {
   getDeliveryPreference,
   getDeliveryRealtimeSocietyId,
@@ -11,7 +11,7 @@ import {
   listDeliveryPreAnnouncements,
   listDeliveryUnits,
   requireDeliveryResident,
-} from '@/core/delivery/operations';
+} from '@/modules/delivery/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
