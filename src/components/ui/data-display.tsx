@@ -353,7 +353,7 @@ export function Card({
       {children}
     </>
   );
-  const classNames = `rounded-md border border-rule bg-surface p-space-4 medium:p-space-5 ${className}`;
+  const classNames = `rounded-lg border border-rule bg-surface p-space-4 shadow-card medium:p-space-5 ${className}`;
 
   return title ? (
     <section aria-labelledby={headingId} className={classNames}>
@@ -429,15 +429,23 @@ export function ListItem({
 type StatTileProps = {
   context?: ReactNode;
   href?: string;
+  icon?: ReactNode;
   label: string;
   value: ReactNode;
 };
 
-export function StatTile({ context, href, label, value }: StatTileProps) {
+export function StatTile({ context, href, icon, label, value }: StatTileProps) {
   const content = (
     <>
-      <span className="block text-caption text-ink-muted">{label}</span>
-      <span className="mt-space-1 block text-display font-semibold tabular-nums">
+      <span className="block pr-space-10 text-caption text-ink-muted">
+        {label}
+      </span>
+      {icon ? (
+        <span className="absolute right-space-4 top-space-4" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
+      <span className="mt-space-1 block break-all text-display font-semibold tabular-nums">
         {value}
       </span>
       {context ? (
@@ -448,11 +456,11 @@ export function StatTile({ context, href, label, value }: StatTileProps) {
     </>
   );
   const className =
-    'block rounded-md border border-rule bg-surface p-space-4 medium:p-space-5';
+    'relative block rounded-lg border border-rule bg-surface p-space-4 shadow-card medium:p-space-5';
 
   return href ? (
     <a
-      className={`${className} underline-offset-4 hover:underline focus-visible:underline`}
+      className={`${className} transition duration-motion-base ease-out hover:-translate-y-0.5 hover:border-brand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.98]`}
       href={href}
     >
       <span className="flex items-start justify-between gap-space-2">
@@ -639,9 +647,11 @@ export function Timeline({ events, now }: TimelineProps) {
 }
 
 type CodeDisplayProps = {
+  onCopy?: () => boolean | void | Promise<boolean | void>;
   label: string;
   onShare?: () => void;
   qrCode?: ReactNode;
+  shareLoading?: boolean;
   singleUse?: boolean;
   validity?: ReactNode;
   value: string;
@@ -649,8 +659,10 @@ type CodeDisplayProps = {
 
 export function CodeDisplay({
   label,
+  onCopy,
   onShare,
   qrCode,
+  shareLoading = false,
   singleUse = false,
   validity,
   value,
@@ -661,7 +673,9 @@ export function CodeDisplay({
 
   async function copyCode() {
     try {
-      await navigator.clipboard.writeText(value);
+      const copiedByOwner = onCopy ? await onCopy() : undefined;
+      if (onCopy && copiedByOwner === false) return;
+      if (!onCopy) await navigator.clipboard.writeText(value);
       setCopied(true);
       setCopyError(null);
     } catch {
@@ -673,7 +687,7 @@ export function CodeDisplay({
   }
 
   return (
-    <section className="grid gap-space-3 rounded-md border border-rule bg-surface p-space-4 medium:p-space-5">
+    <section className="grid gap-space-3 rounded-lg border border-rule bg-surface p-space-4 shadow-card medium:p-space-5">
       <p className="text-caption text-ink-muted">{label}</p>
       <div className="flex flex-col items-start gap-space-4 medium:flex-row medium:items-center">
         {qrCode ? <div className="shrink-0">{qrCode}</div> : null}
@@ -688,7 +702,11 @@ export function CodeDisplay({
               {translate('Copy')}
             </Button>
             {onShare ? (
-              <Button onClick={onShare} variant="secondary">
+              <Button
+                loading={shareLoading}
+                onClick={onShare}
+                variant="secondary"
+              >
                 {translate('Share')}
               </Button>
             ) : null}

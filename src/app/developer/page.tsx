@@ -53,14 +53,14 @@ export default async function DeveloperHomePage({
     ]);
   return (
     <section className="grid gap-space-5">
-      <header className="flex flex-wrap items-start justify-between gap-space-3">
-        <div className="grid gap-space-1">
+      <header className="holo-surface-teal flex flex-wrap items-start justify-between gap-space-5 rounded-lg p-space-5 shadow-float medium:p-space-6">
+        <div className="relative z-10 grid gap-space-1">
           <h1 className="text-title font-semibold">Societies</h1>
-          <p className="text-body text-ink-muted">
+          <p className="text-body">
             Set up each society and its Core Platform access.
           </p>
         </div>
-        <div className="flex flex-wrap gap-space-2">
+        <div className="relative z-10 flex flex-wrap gap-space-2">
           <Link
             className="inline-flex min-h-12 items-center justify-center rounded-md border border-rule-strong px-space-4 text-body-strong text-ink hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             href="/developer/users/erase"

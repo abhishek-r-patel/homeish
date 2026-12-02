@@ -30,6 +30,16 @@ const screens = [
   '/fixtures/event',
   '/fixtures/community',
   '/fixtures/communication',
+  '/fixtures/visitor-pass',
+  '/fixtures/theme',
+  '/fixtures/app-shell',
+  '/fixtures/app-shell?role=developer',
+  '/fixtures/app-shell?role=guard',
+  '/fixtures/app-shell?role=housekeeping',
+  '/fixtures/admin-home',
+  '/fixtures/admin-home?state=group',
+  '/fixtures/bills',
+  '/fixtures/gate-contacts',
 ];
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -42,7 +52,10 @@ async function expectNoViolations(page: Page) {
     .withTags(WCAG_TAGS)
     .analyze();
   expect(
-    violations.map((violation) => `${violation.id}: ${violation.help}`),
+    violations.map(
+      (violation) =>
+        `${violation.id}: ${violation.help} ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`,
+    ),
   ).toEqual([]);
 }
 
@@ -66,7 +79,23 @@ for (const path of screens) {
             document.documentElement.scrollWidth -
             document.documentElement.clientWidth,
         );
-        expect(overflow).toBeLessThanOrEqual(0);
+        const overflowTargets =
+          overflow > 0
+            ? await page.evaluate(() =>
+                [...document.querySelectorAll<HTMLElement>('body *')]
+                  .filter(
+                    (element) =>
+                      element.getBoundingClientRect().right >
+                      document.documentElement.clientWidth + 0.5,
+                  )
+                  .slice(0, 8)
+                  .map(
+                    (element) =>
+                      `${element.tagName.toLowerCase()}.${element.className}`,
+                  ),
+              )
+            : [];
+        expect(overflow, overflowTargets.join('\n')).toBeLessThanOrEqual(0);
         await expectNoViolations(page);
       });
     }

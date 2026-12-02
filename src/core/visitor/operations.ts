@@ -70,6 +70,12 @@ const frequentPreApprovalSchema = z
     message: 'End time must be after start time.',
   });
 const codeSchema = z.string().regex(/^[0-9]{6}$/);
+const preApprovalShareSchema = z
+  .object({
+    approvalId: uuid,
+    channel: z.enum(['share_sheet', 'copy', 'whatsapp', 'email']),
+  })
+  .strict();
 
 type VisitorRpcError = { code?: string };
 
@@ -247,16 +253,21 @@ export async function requireVisitorResident() {
 }
 
 export async function getVisitorSocietyTimezone() {
+  const details = await getVisitorSocietyDetails();
+  return details.timezone;
+}
+
+export async function getVisitorSocietyDetails() {
   const { context, societyId } = await getContext('visitor:list');
   const { data, error } = await context.db
     .from('societies')
-    .select('timezone')
+    .select('name,timezone')
     .eq('id', societyId)
     .single();
   if (error) {
-    throw new Error('Could not load the society time zone.', { cause: error });
+    throw new Error('Could not load the society details.', { cause: error });
   }
-  return data.timezone;
+  return { name: data.name, timezone: data.timezone };
 }
 
 async function readVisitorSettings(
@@ -558,6 +569,28 @@ export async function createVisitorPreApproval(
       p_request_id: requestId,
     },
     'Could not create the visitor pre-approval.',
+  );
+}
+
+export async function recordVisitorPreApprovalShare(
+  input: unknown,
+  requestId: string,
+) {
+  const { context, societyId } = await getContext(
+    'visitor:preapproval:create',
+    true,
+  );
+  const parsed = parseInput(preApprovalShareSchema, input);
+  return rpc<string>(
+    context,
+    'visitor_pre_approval_share_start',
+    {
+      p_society_id: societyId,
+      p_approval_id: parsed.approvalId,
+      p_channel: parsed.channel,
+      p_request_id: requestId,
+    },
+    'Could not record the visitor pre-approval share.',
   );
 }
 

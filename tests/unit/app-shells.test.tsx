@@ -93,7 +93,7 @@ describe('application shells', () => {
     expect(markup).not.toContain('aria-label="Primary navigation"');
   });
 
-  it('renders the isolated dark developer shell and menu', () => {
+  it('renders the distinct teal developer shell and menu', () => {
     const markup = renderToStaticMarkup(
       <DeveloperShell>
         <h1>Developer content</h1>
@@ -101,7 +101,9 @@ describe('application shells', () => {
     );
 
     expect(markup).toContain('Developer content');
-    expect(markup).toContain('bg-dev-bar');
+    expect(markup).toContain('data-surface="developer"');
+    expect(markup).toContain('border-t-accent-teal');
+    expect(markup).toContain('Developer Console');
     expect(markup).toContain('Open developer navigation');
     expect(markup).toContain('Societies');
   });

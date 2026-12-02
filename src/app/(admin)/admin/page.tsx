@@ -6,6 +6,8 @@ import { AppError } from '@/core/errors';
 import { getAdminHome, type AdminHomeData } from '@/core/home/admin-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { listGateContacts } from '@/core/guards/operations';
+import type { GateContact } from '@/core/guards/gate-contacts';
 
 export const metadata = {
   title: 'Dashboard | Homeish',
@@ -13,9 +15,13 @@ export const metadata = {
 };
 
 async function AdminHomeContent() {
-  let data: AdminHomeData;
+  let data: AdminHomeData & { gateContacts: GateContact[] };
   try {
-    data = await getAdminHome();
+    const [home, gateContacts] = await Promise.all([
+      getAdminHome(),
+      listGateContacts(),
+    ]);
+    data = { ...home, gateContacts };
   } catch (error) {
     if (
       error instanceof AppError &&

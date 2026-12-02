@@ -124,7 +124,7 @@ export function DataTable<Row>({
       ) : null}
       <div
         {...wrapperProps}
-        className={`hidden overflow-x-auto medium:block ${scrollable ? 'rounded-md border border-rule' : ''}`}
+        className={`hidden overflow-x-auto medium:block ${scrollable ? 'rounded-lg border border-rule shadow-card' : ''}`}
       >
         <table className="min-w-full border-collapse text-left">
           <caption className="sr-only">{caption}</caption>

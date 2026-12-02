@@ -1,12 +1,13 @@
 // Resident billing home: amount due, bills, unit ledger and receipts.
 import Link from 'next/link';
-import { primaryLinkClass, textLinkClass } from '@/components/billing/styles';
+import { textLinkClass } from '@/components/billing/styles';
 import {
   BillsTable,
   LedgerTable,
   PaymentsTable,
 } from '@/components/billing/tables';
 import { Card } from '@/components/ui/data-display';
+import { ResidentBillsTotalCard } from '@/components/billing/resident-total-card';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { todayInTimeZone } from '@/core/billing/format';
 import {
@@ -126,51 +127,38 @@ export default async function ResidentBillsPage({
           {rejected.reject_reason ? `: ${rejected.reject_reason}` : '.'}
         </Banner>
       ) : null}
-      <Card title={t('Amount due')}>
-        <div className="grid gap-space-3">
-          <p
-            className={`text-display font-semibold tabular-nums ${overdue ? 'text-danger' : ''}`}
-          >
-            {formatLocalizedCurrency(outstanding, locale)}
-          </p>
-          {nextDue ? (
-            <p className="text-body text-ink-muted">
-              {overdue
-                ? t('Overdue since {date}', {
-                    date: formatBillDate(nextDue, locale),
-                  })
-                : t('Next due {date}', {
-                    date: formatBillDate(nextDue, locale),
-                  })}
-            </p>
-          ) : (
-            <p className="text-body text-ink-muted">
-              {t('You are all paid up.')}
-            </p>
-          )}
-          {awaiting.length ? (
-            <p className="text-body">
-              {t('{amount} awaiting society confirmation.', {
+      <ResidentBillsTotalCard
+        amount={formatLocalizedCurrency(outstanding, locale)}
+        awaitingLine={
+          awaiting.length
+            ? t('{amount} awaiting society confirmation.', {
                 amount: formatLocalizedCurrency(awaitingPaise, locale),
-              })}
-            </p>
-          ) : null}
-          {outstanding > BigInt(0) && canPay ? (
-            <div>
-              <Link className={primaryLinkClass} href="/bills/pay">
-                {t('Pay Now')}
-              </Link>
-            </div>
-          ) : null}
-          {outstanding > BigInt(0) && !billing.paymentDetails ? (
-            <p className="text-body text-ink-muted">
-              {t(
+              })
+            : undefined
+        }
+        dueLine={
+          nextDue
+            ? overdue
+              ? t('Overdue since {date}', {
+                  date: formatBillDate(nextDue, locale),
+                })
+              : t('Next due {date}', {
+                  date: formatBillDate(nextDue, locale),
+                })
+            : t('You are all paid up.')
+        }
+        label={t('Amount due')}
+        missingPaymentDetails={
+          outstanding > BigInt(0) && !billing.paymentDetails
+            ? t(
                 'The society has not added UPI payment details yet. Pay at the society office.',
-              )}
-            </p>
-          ) : null}
-        </div>
-      </Card>
+              )
+            : undefined
+        }
+        overdue={overdue}
+        payHref={outstanding > BigInt(0) && canPay ? '/bills/pay' : undefined}
+        payLabel={t('Pay Now')}
+      />
       <nav aria-label={t('Billing sections')} className="overflow-x-auto">
         <ul className="flex min-w-max gap-space-1 border-b border-rule">
           {TABS.map((item) => {

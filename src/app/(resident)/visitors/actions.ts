@@ -8,8 +8,9 @@ import {
   cancelVisitorPreApproval,
   createVisitorPreApproval,
   decideVisitor,
-  getVisitorSocietyTimezone,
+  getVisitorSocietyDetails,
   preApproveFrequentVisitor,
+  recordVisitorPreApprovalShare,
   removeFrequentVisitor,
   saveFrequentVisitor,
   type VisitorPreApproval,
@@ -21,7 +22,10 @@ function value(formData: FormData, key: string) {
   return typeof result === 'string' ? result : '';
 }
 
-async function approvalResult(approval: VisitorPreApproval, timezone: string) {
+async function approvalResult(
+  approval: VisitorPreApproval,
+  society: { name: string; timezone: string },
+) {
   const qrCode = await QRCode.toDataURL(approval.code, {
     errorCorrectionLevel: 'M',
     margin: 1,
@@ -29,7 +33,12 @@ async function approvalResult(approval: VisitorPreApproval, timezone: string) {
   });
   return {
     message: 'Pre-approval created. Share the code with your visitor.',
-    data: { ...approval, qrCode, timezone },
+    data: {
+      ...approval,
+      qrCode,
+      societyName: society.name,
+      timezone: society.timezone,
+    },
   };
 }
 
@@ -48,20 +57,39 @@ export async function decideVisitorAction(formData: FormData) {
 
 export async function createVisitorPreApprovalAction(formData: FormData) {
   return runServerAction('visitor.preApproval.create', async (requestId) => {
-    const timezone = await getVisitorSocietyTimezone();
+    const society = await getVisitorSocietyDetails();
     const approval = await createVisitorPreApproval(
       {
         unitId: value(formData, 'unitId'),
         visitorName: value(formData, 'visitorName'),
-        validFrom: localTimeToIso(value(formData, 'validFrom'), timezone),
-        validTo: localTimeToIso(value(formData, 'validTo'), timezone),
+        validFrom: localTimeToIso(
+          value(formData, 'validFrom'),
+          society.timezone,
+        ),
+        validTo: localTimeToIso(value(formData, 'validTo'), society.timezone),
         vehicleNo: value(formData, 'vehicleNo') || null,
       },
       requestId,
     );
     revalidatePath('/visitors');
-    return approvalResult(approval, timezone);
+    return approvalResult(approval, society);
   });
+}
+
+export async function recordVisitorPreApprovalShareAction(formData: FormData) {
+  return runServerAction(
+    'visitor.preApproval.recordShare',
+    async (requestId) => {
+      const approvalId = await recordVisitorPreApprovalShare(
+        {
+          approvalId: value(formData, 'approvalId'),
+          channel: value(formData, 'channel'),
+        },
+        requestId,
+      );
+      return { data: { approval_id: approvalId } };
+    },
+  );
 }
 
 export async function cancelVisitorPreApprovalAction(formData: FormData) {
@@ -100,16 +128,19 @@ export async function removeFrequentVisitorAction(formData: FormData) {
 
 export async function preApproveFrequentVisitorAction(formData: FormData) {
   return runServerAction('visitor.frequent.preApprove', async (requestId) => {
-    const timezone = await getVisitorSocietyTimezone();
+    const society = await getVisitorSocietyDetails();
     const approval = await preApproveFrequentVisitor(
       {
         frequentVisitorId: value(formData, 'frequentVisitorId'),
-        validFrom: localTimeToIso(value(formData, 'validFrom'), timezone),
-        validTo: localTimeToIso(value(formData, 'validTo'), timezone),
+        validFrom: localTimeToIso(
+          value(formData, 'validFrom'),
+          society.timezone,
+        ),
+        validTo: localTimeToIso(value(formData, 'validTo'), society.timezone),
       },
       requestId,
     );
     revalidatePath('/visitors');
-    return approvalResult(approval, timezone);
+    return approvalResult(approval, society);
   });
 }

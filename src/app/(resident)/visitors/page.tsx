@@ -1,12 +1,14 @@
 // Show resident visitor requests, history, pre-approvals and frequent visitors.
-import Image from 'next/image';
 import QRCode from 'qrcode';
-import { Card, CodeDisplay } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/data-display';
 import { VisitorActionForm } from '@/components/visitor/action-form';
+import { GuestPassShare } from '@/components/visitor/guest-pass-share';
+import { CallGate } from '@/components/guards/call-gate';
+import { listGateContacts } from '@/core/guards/operations';
 import { VisitorRealtimeRefresh } from '@/components/visitor/realtime-refresh';
 import {
   getVisitorRealtimeSocietyId,
-  getVisitorSocietyTimezone,
+  getVisitorSocietyDetails,
   listFrequentVisitors,
   listVisitorEntries,
   listVisitorPreApprovals,
@@ -16,15 +18,13 @@ import {
 } from '@/core/visitor/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
-import {
-  formatLocalizedDateTime,
-  formatLocalizedNumber,
-} from '@/core/i18n/format';
+import { formatLocalizedNumber } from '@/core/i18n/format';
 import {
   cancelVisitorPreApprovalAction,
   createVisitorPreApprovalAction,
   decideVisitorAction,
   preApproveFrequentVisitorAction,
+  recordVisitorPreApprovalShareAction,
   removeFrequentVisitorAction,
   saveFrequentVisitorAction,
 } from './actions';
@@ -43,11 +43,12 @@ export default async function ResidentVisitorsPage() {
   const t = (source: string, values?: MessageValues) =>
     translateMessage(locale, source, values);
   await requireVisitorResident();
-  const [units, entries, societyId, timezone] = await Promise.all([
+  const [units, entries, societyId, society, gateContacts] = await Promise.all([
     listVisitorUnits('own'),
     listVisitorEntries('all'),
     getVisitorRealtimeSocietyId(),
-    getVisitorSocietyTimezone(),
+    getVisitorSocietyDetails(),
+    listGateContacts(),
   ]);
   const preApprovals = (
     await Promise.all(units.map((unit) => listVisitorPreApprovals(unit.id)))
@@ -75,11 +76,16 @@ export default async function ResidentVisitorsPage() {
 
   return (
     <section className="grid gap-space-5">
-      <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Visitors')}</h1>
-        <p className="text-body text-ink-muted">
-          {t('Approve visitors at the gate and prepare one-time entry codes.')}
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-space-3">
+        <div className="grid gap-space-2">
+          <h1 className="text-title font-semibold">{t('Visitors')}</h1>
+          <p className="text-body text-ink-muted">
+            {t(
+              'Approve visitors at the gate and prepare one-time entry codes.',
+            )}
+          </p>
+        </div>
+        <CallGate contacts={gateContacts} />
       </header>
       <VisitorRealtimeRefresh societyId={societyId} />
 
@@ -140,6 +146,7 @@ export default async function ResidentVisitorsPage() {
           <VisitorActionForm
             action={createVisitorPreApprovalAction}
             className="grid gap-space-3"
+            preApprovalShareAction={recordVisitorPreApprovalShareAction}
           >
             <label
               className="grid gap-space-1 text-body-strong"
@@ -306,6 +313,9 @@ export default async function ResidentVisitorsPage() {
                       <VisitorActionForm
                         action={preApproveFrequentVisitorAction}
                         className="grid gap-space-2"
+                        preApprovalShareAction={
+                          recordVisitorPreApprovalShareAction
+                        }
                       >
                         <input
                           name="frequentVisitorId"
@@ -394,26 +404,18 @@ export default async function ResidentVisitorsPage() {
                 {qrCode &&
                 approval.status === 'active' &&
                 !approval.is_expired ? (
-                  <CodeDisplay
-                    label={t(
-                      'Show this QR code or share the matching entry code.',
-                    )}
-                    qrCode={
-                      <Image
-                        alt={t('QR code for the visitor entry code')}
-                        height={160}
-                        src={qrCode}
-                        unoptimized
-                        width={160}
-                      />
-                    }
-                    singleUse
-                    validity={`Valid until ${formatLocalizedDateTime(
-                      new Date(approval.valid_to),
-                      locale,
-                      { timeZone: timezone },
-                    )}`}
-                    value={approval.code}
+                  <GuestPassShare
+                    action={recordVisitorPreApprovalShareAction}
+                    details={{
+                      id: approval.id,
+                      code: approval.code,
+                      societyName: society.name,
+                      timezone: society.timezone,
+                      validFrom: approval.valid_from,
+                      validTo: approval.valid_to,
+                      visitorName: approval.visitor_name,
+                    }}
+                    qrCode={qrCode}
                   />
                 ) : (
                   <p className="font-mono text-title font-semibold tracking-widest">

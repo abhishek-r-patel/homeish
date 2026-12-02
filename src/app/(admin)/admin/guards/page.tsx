@@ -1,13 +1,16 @@
 // Render the society guard roster and gate identification settings.
 import { GuardSettingsControls } from '@/components/guards/guard-controls';
-import { listGuards } from '@/core/guards/operations';
+import { listGateContacts, listGuards } from '@/core/guards/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
 export default async function GuardsPage() {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
-  const data = await listGuards();
+  const [data, gateContacts] = await Promise.all([
+    listGuards(),
+    listGateContacts(),
+  ]);
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
@@ -21,7 +24,7 @@ export default async function GuardsPage() {
           )}
         </p>
       </header>
-      <GuardSettingsControls {...data} />
+      <GuardSettingsControls {...data} gateContacts={gateContacts} />
     </section>
   );
 }

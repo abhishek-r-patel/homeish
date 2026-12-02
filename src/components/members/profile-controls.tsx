@@ -18,6 +18,7 @@ import { TextInput } from '@/components/ui/text-input';
 import { LanguageSelector } from '@/components/language-selector';
 import { useLanguage } from '@/components/language-provider';
 import { useUiTranslator } from '@/components/ui/language';
+import { ThemePreferenceControl } from './theme-preference';
 
 type Profile = Awaited<ReturnType<typeof getProfile>>;
 
@@ -129,6 +130,9 @@ export function ProfileContent({ profile }: { profile: Profile }) {
       </header>
       <Card title={translate('Account details')}>
         <ProfileForm profile={profile} />
+      </Card>
+      <Card title={translate('Appearance')}>
+        <ThemePreferenceControl />
       </Card>
       {profile.hasMultiplePlaces ? (
         <Card title={translate('Starting place')}>

@@ -14,6 +14,9 @@ import {
   ComingUp,
   QuickActionTiles,
 } from '@/components/home/dashboard-sections';
+import { ModuleIconTile } from '@/components/ui/module-icon';
+import { CallGate } from '@/components/guards/call-gate';
+import { listGateContacts } from '@/core/guards/operations';
 export const metadata = {
   title: 'Housekeeping inventory | Homeish',
   robots: { index: false, follow: false },
@@ -24,19 +27,29 @@ export default async function HousekeepingPage({
   searchParams: Promise<InventorySearch>;
 }) {
   const context = await buildRequestContext(createRequestId());
-  const [quickActions, allQuickActions, comingUp, search] = await Promise.all([
-    getConfiguredQuickActions(context, 'hk_supervisor'),
-    getAllowedQuickActions(context, 'hk_supervisor'),
-    getComingUp(context),
-    searchParams,
-  ]);
+  const [quickActions, allQuickActions, comingUp, search, gateContacts] =
+    await Promise.all([
+      getConfiguredQuickActions(context, 'hk_supervisor'),
+      getAllowedQuickActions(context, 'hk_supervisor'),
+      getComingUp(context),
+      searchParams,
+      listGateContacts(),
+    ]);
   return (
     <section className="grid gap-space-5">
-      <header className="rounded-lg border border-brand/15 bg-brand-tint p-space-5">
-        <p className="text-caption font-semibold uppercase tracking-wide text-brand">
-          Housekeeping
-        </p>
-        <h1 className="text-heading font-semibold">Today’s work</h1>
+      <header className="flex items-center gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card">
+        <ModuleIconTile moduleKey="housekeeping" />
+        <div className="grid gap-space-1">
+          <div className="flex flex-1 flex-wrap items-start justify-between gap-space-3">
+            <div className="grid gap-space-1">
+              <p className="text-caption font-semibold uppercase tracking-wide text-brand">
+                Housekeeping
+              </p>
+              <h1 className="text-heading font-semibold">Today’s work</h1>
+            </div>
+            <CallGate contacts={gateContacts} />
+          </div>
+        </div>
       </header>
       <QuickActionTiles
         actions={quickActions}

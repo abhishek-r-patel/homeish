@@ -201,6 +201,23 @@ export const HI_COMPONENTS: Readonly<Record<string, string>> = {
   visitor: 'आगंतुक',
   'QR code for the visitor entry code': 'आगंतुक प्रवेश कोड का QR कोड',
   'Valid until {date}': '{date} तक मान्य',
+  'Guest pass for {visitor} at {society}.':
+    '{society} में {visitor} के लिए मेहमान पास।',
+  'Valid from: {date}': 'मान्य शुरू: {date}',
+  'Valid until: {date}': 'मान्य अंत: {date}',
+  'Single-use entry code: {code}': 'एक बार इस्तेमाल होने वाला प्रवेश कोड: {code}',
+  'Guest pass for {visitor}': '{visitor} के लिए मेहमान पास',
+  'Share guest pass with': 'मेहमान पास यहाँ साझा करें',
+  'Share opened.': 'साझा करने की विंडो खुली।',
+  'The guest pass share could not be recorded. Reconnect before sharing again.':
+    'मेहमान पास साझा करना दर्ज नहीं हो सका। फिर साझा करने से पहले इंटरनेट से जुड़ें।',
+  'The guest pass share could not be opened. Copy it or use WhatsApp or email instead.':
+    'मेहमान पास साझा करने की विंडो नहीं खुल सकी। इसे कॉपी करें या WhatsApp या ईमेल इस्तेमाल करें।',
+  'Could not copy the guest pass. Select and copy the code manually.':
+    'मेहमान पास कॉपी नहीं हो सका। कोड चुनकर खुद कॉपी करें।',
+  WhatsApp: 'व्हाट्सऐप',
+  Email: 'ईमेल',
+  Copied: 'कॉपी किया गया',
   'Working…': 'काम हो रहा है…',
   'Visitor code': 'आगंतुक कोड',
   'Check code': 'कोड जाँचें',

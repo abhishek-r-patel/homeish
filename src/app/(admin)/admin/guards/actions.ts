@@ -6,6 +6,7 @@ import { runServerAction } from '@/core/actions/server-action';
 import {
   addGuard,
   setGuardPin,
+  saveGateContacts,
   updateGateSettings,
   updateGuard,
 } from '@/core/guards/operations';
@@ -40,5 +41,23 @@ export async function updateGateSettingsAction(formData: FormData) {
     revalidatePath('/admin/guards');
     revalidatePath('/guard');
     return 'Gate settings updated.';
+  });
+}
+
+export async function saveGateContactsAction(formData: FormData) {
+  return runServerAction('society.gateContacts.save', async (requestId) => {
+    const contacts = [0, 1, 2].flatMap((index) => {
+      const label = String(formData.get(`label-${index}`) ?? '').trim();
+      const phone = String(formData.get(`phone-${index}`) ?? '').trim();
+      if (!label && !phone) return [];
+      return [{ label, phone, sort_order: index }];
+    });
+    await saveGateContacts(contacts, requestId);
+    revalidatePath('/admin/guards');
+    revalidatePath('/admin');
+    revalidatePath('/home');
+    revalidatePath('/visitors');
+    revalidatePath('/housekeeping');
+    return 'Gate numbers updated.';
   });
 }

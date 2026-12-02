@@ -5,12 +5,14 @@ import { useState, useTransition } from 'react';
 import type { FormEvent } from 'react';
 import {
   addGuardAction,
+  saveGateContactsAction,
   setGuardPinAction,
   updateGateSettingsAction,
   updateGuardAction,
 } from '@/app/(admin)/admin/guards/actions';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import type { GuardRosterItem } from '@/core/guards/operations';
+import type { GateContact } from '@/core/guards/gate-contacts';
 import { Banner } from '@/components/ui/feedback';
 import { Button } from '@/components/ui/button';
 import { TextInput } from '@/components/ui/text-input';
@@ -18,6 +20,7 @@ import { useUiTranslator } from '@/components/ui/language';
 
 type Props = {
   canManage: boolean;
+  gateContacts: readonly GateContact[];
   gateLoginMode: 'individual' | 'shared';
   guardIdentification: 'pick_name' | 'pin';
   guards: readonly GuardRosterItem[];
@@ -169,6 +172,72 @@ function AddGuard({
   );
 }
 
+export function GateContactsSettings({
+  action = saveGateContactsAction,
+  canManage,
+  contacts,
+}: {
+  action?: (formData: FormData) => Promise<ServerActionResult<unknown>>;
+  canManage: boolean;
+  contacts: readonly GateContact[];
+}) {
+  const { translate: t } = useUiTranslator();
+  const { pending, state, submit } = useAction(action);
+  return (
+    <section className="grid gap-space-3 rounded-lg border border-rule bg-surface p-space-4 shadow-card">
+      <div className="grid gap-space-1">
+        <h2 className="text-title font-semibold">{t('Gate phone numbers')}</h2>
+        <p className="text-caption text-ink-muted">
+          {t(
+            'Up to three named numbers. Residents, committee members and housekeeping supervisors can use them to call the gate.',
+          )}
+        </p>
+      </div>
+      <ActionMessage state={state} />
+      <form className="grid gap-space-3" onSubmit={submit}>
+        {[0, 1, 2].map((index) => {
+          const contact = contacts.find(
+            (candidate) => candidate.sort_order === index,
+          );
+          return (
+            <fieldset
+              className="grid gap-space-3 rounded-md border border-rule p-space-3 medium:grid-cols-2"
+              key={index}
+            >
+              <legend className="px-space-2 text-caption font-semibold text-ink-muted">
+                {t('Gate {number}', { number: index + 1 })}
+              </legend>
+              <TextInput
+                defaultValue={contact?.label ?? ''}
+                id={`gate-label-${index}`}
+                label={t('Name')}
+                maxLength={40}
+                name={`label-${index}`}
+                readOnly={!canManage}
+              />
+              <TextInput
+                autoComplete="tel"
+                defaultValue={contact?.phone ?? ''}
+                id={`gate-phone-${index}`}
+                label={t('Phone number')}
+                maxLength={20}
+                name={`phone-${index}`}
+                readOnly={!canManage}
+                type="tel"
+              />
+            </fieldset>
+          );
+        })}
+        {canManage ? (
+          <Button disabled={pending} loading={pending} type="submit">
+            {t('Save gate numbers')}
+          </Button>
+        ) : null}
+      </form>
+    </section>
+  );
+}
+
 function GuardRow({
   guard,
   canManage,
@@ -268,6 +337,10 @@ export function GuardSettingsControls(props: Props) {
         canManage={props.canManage}
         identification={props.guardIdentification}
         mode={props.gateLoginMode}
+      />
+      <GateContactsSettings
+        canManage={props.canManage}
+        contacts={props.gateContacts}
       />
       <AddGuard
         canManage={props.canManage}

@@ -459,6 +459,8 @@ export const MODULE_REGISTRY: Readonly<Record<ModuleKey, ModuleDefinition>> = {
       'guards:read': ['admin', 'committee', 'guard'],
       'guards:manage': ['admin'],
       'gate:settings': ['admin'],
+      'gate_contacts:read': ['admin', 'committee', 'hk_supervisor', 'resident'],
+      'gate_contacts:manage': ['admin'],
       'guard:identify': ['guard'],
       'contacts:read': ['guard', 'admin'],
       'household:read': ['resident'],

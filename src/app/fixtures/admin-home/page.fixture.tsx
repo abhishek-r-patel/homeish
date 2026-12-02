@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AdminShell, CommitteeShell } from '@/components/app-shells';
 import { AdminHome } from '@/components/home/admin-home';
+import { AdminGroupCards } from '@/components/home/admin-group-cards';
 import { LanguageProvider } from '@/components/language-provider';
 import { Banner, Skeleton } from '@/components/ui/feedback';
 import type { AdminActionsFeed } from '@/core/home/admin-operations';
@@ -178,9 +179,52 @@ function Fixture() {
           </Banner>
           {state === 'loading' ? (
             <Skeleton label="Loading dashboard" rows={8} />
+          ) : state === 'group' ? (
+            <section className="grid gap-space-4">
+              <header className="grid gap-space-2">
+                <p className="text-caption text-brand">Workspace</p>
+                <h1 className="text-heading font-semibold">Money</h1>
+              </header>
+              <AdminGroupCards
+                items={[
+                  {
+                    count: 2,
+                    href: '/admin/billing?tab=payments',
+                    label: 'Billing',
+                    moduleKey: 'billing',
+                    moduleName: 'Billing',
+                    status: '2 payments wait for confirmation',
+                  },
+                  {
+                    count: 1,
+                    href: '/admin/expenses',
+                    label: 'Expenses',
+                    moduleKey: 'expense',
+                    moduleName: 'Expenses and accounts',
+                    status: null,
+                  },
+                ]}
+              />
+            </section>
           ) : (
             <AdminHome
               actions={actions}
+              gateContacts={
+                state === 'gate'
+                  ? [
+                      {
+                        label: 'Main gate',
+                        phone: '100',
+                        sort_order: 0,
+                      },
+                      {
+                        label: 'Back gate',
+                        phone: '101',
+                        sort_order: 1,
+                      },
+                    ]
+                  : []
+              }
               comingUp={
                 state === 'empty'
                   ? []

@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import { unstable_rethrow } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { cookies, headers } from 'next/headers';
 import '@fontsource-variable/nunito';
 import '@fontsource-variable/quicksand';
 import { createRequestId } from '@/core/errors';
@@ -9,6 +10,14 @@ import { logUnexpectedError } from '@/core/logging/error-logger';
 import { getSavedFontPreference } from '@/core/members/operations';
 import { publicEnvironment } from '@/core/config/public-env';
 import { HomeishWebAnalytics } from '@/components/analytics/web';
+import { ThemeController } from '@/components/theme-controller';
+import { RouteEntrance } from '@/components/ui/page-entrance';
+import { NONCE_HEADER } from '@/core/security/headers';
+import {
+  isThemePreference,
+  THEME_BOOTSTRAP_SCRIPT,
+  THEME_COOKIE,
+} from '@/core/theme';
 import '../styles/globals.css';
 
 export const metadata: Metadata = {
@@ -37,10 +46,26 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   const fontPreference = await loadFontPreference();
+  const nonce = (await headers()).get(NONCE_HEADER) ?? undefined;
+  const savedTheme = (await cookies()).get(THEME_COOKIE)?.value;
+  const themePreference = isThemePreference(savedTheme) ? savedTheme : 'system';
   return (
-    <html data-font-preference={fontPreference ?? undefined} lang="en">
+    <html
+      data-font-preference={fontPreference ?? undefined}
+      data-theme={themePreference === 'dark' ? 'dark' : 'light'}
+      data-theme-preference={themePreference}
+      lang="en"
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }}
+          nonce={nonce}
+        />
+      </head>
       <body>
-        {children}
+        <ThemeController />
+        <RouteEntrance>{children}</RouteEntrance>
         <HomeishWebAnalytics
           enabled={publicEnvironment.NEXT_PUBLIC_APP_ENV === 'staging'}
         />

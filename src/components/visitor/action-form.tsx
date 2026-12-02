@@ -10,15 +10,19 @@ import { useLanguage } from '@/components/language-provider';
 import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
 import { QrScanner } from './qr-scanner';
+import { GuestPassShare, type GuestPassShareAction } from './guest-pass-share';
 
 export type VisitorFormAction = (
   formData: FormData,
 ) => Promise<ServerActionResult<unknown>>;
 
 type VisitorApprovalView = {
+  id?: string;
   code: string;
   qrCode: string;
+  societyName?: string;
   timezone?: string;
+  valid_from?: string;
   valid_to?: string;
   visitor_name?: string;
 };
@@ -31,7 +35,10 @@ function isVisitorApprovalView(value: unknown): value is VisitorApprovalView {
     typeof value.code === 'string' &&
     'qrCode' in value &&
     typeof value.qrCode === 'string' &&
+    (!('id' in value) || typeof value.id === 'string') &&
+    (!('societyName' in value) || typeof value.societyName === 'string') &&
     (!('visitor_name' in value) || typeof value.visitor_name === 'string') &&
+    (!('valid_from' in value) || typeof value.valid_from === 'string') &&
     (!('valid_to' in value) || typeof value.valid_to === 'string') &&
     (!('timezone' in value) || typeof value.timezone === 'string')
   );
@@ -53,11 +60,13 @@ export function VisitorActionForm({
   action,
   children,
   className,
+  preApprovalShareAction,
   requestIdStorageKey,
 }: {
   action: VisitorFormAction;
   children: ReactNode;
   className?: string;
+  preApprovalShareAction?: GuestPassShareAction;
   requestIdStorageKey?: string;
 }) {
   const { locale, translate } = useLanguage();
@@ -167,33 +176,55 @@ export function VisitorActionForm({
         </p>
       ) : null}
       {approval ? (
-        <CodeDisplay
-          label={t('Entry code for {visitor}', {
-            visitor: approval.visitor_name ?? t('visitor'),
-          })}
-          qrCode={
-            <Image
-              alt={t('QR code for the visitor entry code')}
-              height={192}
-              src={approval.qrCode}
-              unoptimized
-              width={192}
-            />
-          }
-          singleUse
-          validity={
-            approval.valid_to
-              ? t('Valid until {date}', {
-                  date: formatVisitorDateTime(
-                    approval.valid_to,
-                    locale,
-                    approval.timezone,
-                  ),
-                })
-              : undefined
-          }
-          value={approval.code}
-        />
+        preApprovalShareAction &&
+        approval.id &&
+        approval.societyName &&
+        approval.timezone &&
+        approval.valid_from &&
+        approval.valid_to &&
+        approval.visitor_name ? (
+          <GuestPassShare
+            action={preApprovalShareAction}
+            details={{
+              id: approval.id,
+              code: approval.code,
+              societyName: approval.societyName,
+              timezone: approval.timezone,
+              validFrom: approval.valid_from,
+              validTo: approval.valid_to,
+              visitorName: approval.visitor_name,
+            }}
+            qrCode={approval.qrCode}
+          />
+        ) : (
+          <CodeDisplay
+            label={t('Entry code for {visitor}', {
+              visitor: approval.visitor_name ?? t('visitor'),
+            })}
+            qrCode={
+              <Image
+                alt={t('QR code for the visitor entry code')}
+                height={192}
+                src={approval.qrCode}
+                unoptimized
+                width={192}
+              />
+            }
+            singleUse
+            validity={
+              approval.valid_to
+                ? t('Valid until {date}', {
+                    date: formatVisitorDateTime(
+                      approval.valid_to,
+                      locale,
+                      approval.timezone,
+                    ),
+                  })
+                : undefined
+            }
+            value={approval.code}
+          />
+        )
       ) : null}
       <span aria-live="polite" className="sr-only" role="status">
         {pending ? t('Working…') : ''}

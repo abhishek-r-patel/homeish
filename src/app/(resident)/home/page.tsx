@@ -6,6 +6,7 @@ import { AppError } from '@/core/errors';
 import { getResidentHome, type ResidentHomeData } from '@/core/home/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { listGateContacts } from '@/core/guards/operations';
 
 export const metadata = {
   title: 'Home | Homeish',
@@ -36,6 +37,7 @@ export default async function ResidentHomePage() {
     }
     throw error;
   }
+  const gateContacts = await listGateContacts();
 
   return (
     <div className="grid gap-space-4">
@@ -51,6 +53,7 @@ export default async function ResidentHomePage() {
       <ResidentHome
         comingUp={data.comingUp}
         graph={data.graph}
+        gateContacts={gateContacts}
         outstanding={data.outstanding}
         quickActions={data.quickActions}
         allQuickActions={data.allQuickActions}

@@ -2,6 +2,7 @@
 export const HI_COMMON: Readonly<Record<string, string>> = {
   Account: 'खाता',
   'Account details': 'खाते की जानकारी',
+  Appearance: 'दिखावट',
   'Account profile': 'खाता प्रोफ़ाइल',
   'Account settings': 'खाता सेटिंग',
   Accounts: 'हिसाब-किताब',
@@ -123,6 +124,15 @@ export const HI_COMMON: Readonly<Record<string, string>> = {
   'Choose a supported font preference.': 'फ़ॉन्ट की मान्य पसंद चुनें।',
   'Choose English or Hindi.': 'अंग्रेज़ी या हिन्दी चुनें।',
   'Font preference': 'फ़ॉन्ट की पसंद',
+  'Colour theme': 'रंग वाली थीम',
+  Light: 'हल्का',
+  Dark: 'गहरा',
+  'Same as my phone': 'मेरे फ़ोन के अनुसार',
+  'Saved on this device. It does not change your Homeish account or any other device.':
+    'इस डिवाइस पर सहेजा गया। इससे आपका होमिश खाता या कोई दूसरी डिवाइस नहीं बदलती।',
+  'Theme changed for this device.': 'इस डिवाइस की थीम बदल गई।',
+  'This browser cannot save the theme choice. Check its storage setting.':
+    'यह ब्राउज़र थीम की पसंद सहेज नहीं सकता। इसकी स्टोरेज सेटिंग जाँचें।',
   'Full name': 'पूरा नाम',
   Hindi: 'हिन्दी',
   'Hello {name}': 'नमस्ते {name}',

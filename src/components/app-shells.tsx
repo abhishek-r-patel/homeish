@@ -5,12 +5,31 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, useTransition } from 'react';
 import type { ReactNode } from 'react';
+import {
+  ArrowLeft,
+  BarChart3,
+  Building2,
+  ChevronDown,
+  Ellipsis,
+  HeartPulse,
+  History,
+  Menu,
+  Megaphone,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Plus,
+  Puzzle,
+  ShieldAlert,
+  UserRound,
+  type LucideIcon,
+} from 'lucide-react';
 import { getRoleNavigation, getRoleTabs } from '../core/modules';
 import type { ModuleKey, RoleNavigationItem } from '../core/modules';
 import type { PermissionMaps } from '../core/permissions';
 import type { SocietyRole } from '../core/permissions';
 import type { MessageValues } from '../core/i18n/messages';
 import { Dialog } from './ui/dialog';
+import { ModuleIcon } from './ui/module-icon';
 import { NotificationBell } from './notifications/notification-bell';
 import { SosAlertBanner } from './sos/alert-banner';
 import { useLanguage } from './language-provider';
@@ -119,47 +138,6 @@ const DEVELOPER_NAVIGATION: readonly ShellNavigationItem[] = [
   },
 ];
 
-const MODULE_ICONS: Readonly<Record<ModuleKey, string>> = {
-  core: 'M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-6h6v6',
-  visitor:
-    'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-7a4 4 0 0 1 0 8m2 3h1a4 4 0 0 1 4 4v2',
-  delivery:
-    'M3 7h11v11H3zM14 11h4l3 3v4h-7zM7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
-  billing: 'M5 3h14v18l-7-4-7 4V3Zm4 5h6m-6 4h6',
-  service_request: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
-  staff:
-    'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-3h6m-3-3v6',
-  housekeeping:
-    'm12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 12 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z',
-  amc: 'M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L15 12l-3-3 2.7-2.7Z',
-  notice: 'M6 3h9l4 4v14H6zM14 3v5h5m-9 4h6m-6 4h6',
-  amenity: 'M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z',
-  directory:
-    'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-3v6m-3-3h6',
-  expense: 'M4 4h16v16H4zM8 8h8M8 12h8m-8 4h4',
-  tenancy: 'M3 10.5 12 3l9 7.5M5 9v11h14V9M8 15h8m-3-3 3 3-3 3',
-  document:
-    'M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z',
-  parking: 'M5 3h14v18H5zM9 17V7h4a3 3 0 0 1 0 6H9',
-  sos: 'M12 3 2 20h20L12 3Zm0 6v5m0 3h.01',
-  vendor: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16',
-  patrol: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Zm-3 9 2 2 4-4',
-  metering: 'M12 21a9 9 0 1 0-9-9M12 12l4-4M7 17h10',
-  asset: 'M4 7l8-4 8 4v10l-8 4-8-4V7Zm0 0 8 4 8-4M12 11v10',
-  home_services:
-    'M3 10.5 12 3l9 7.5M5 9v11h14V9M14.7 12.3a2.5 2.5 0 0 0-3.2 3.2L9 18l1 1 2.5-2.5a2.5 2.5 0 0 0 3.2-3.2L14.5 14.5l-1-1 1.2-1.2Z',
-  poll: 'M4 4h16v16H4zM8 12l3 3 5-6',
-  meeting:
-    'M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Zm4 9h6m-6 3h4',
-  event:
-    'M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Zm7 7 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4L12 12Z',
-  community: 'M4 5h16v10H9l-5 4V5Zm4 4h8m-8 3h5',
-  language:
-    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18m-9-9a15 15 0 0 1 0 18m0-18a15 15 0 0 0 0 18',
-  major_works:
-    'M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L15 12l-3-3 2.7-2.7Z',
-};
-
 function isActivePath(pathname: string, href: string) {
   return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 }
@@ -243,32 +221,23 @@ function translateRouteLabel(segment: string, translate: Translate) {
   return translate(label);
 }
 
-function SvgIcon({ path }: { path: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-6 shrink-0"
-      fill="none"
-      viewBox="0 0 24 24"
-    >
-      <path
-        d={path}
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.8"
-      />
-    </svg>
-  );
-}
-
-export function ModuleIcon({ moduleKey }: { moduleKey: ModuleKey }) {
-  return <SvgIcon path={MODULE_ICONS[moduleKey]} />;
-}
+const DEVELOPER_ICONS: Readonly<Record<string, LucideIcon>> = {
+  '/developer': Building2,
+  '/developer/audit': History,
+  '/developer/errors': ShieldAlert,
+  '/developer/health': HeartPulse,
+  '/developer/modules': Puzzle,
+  '/developer/usage': BarChart3,
+  '/developer/whats-new': Megaphone,
+};
 
 function NavigationIcon({ item }: { item: ShellNavigationItem }) {
   if (item.moduleKey) {
     return <ModuleIcon moduleKey={item.moduleKey} />;
+  }
+  const DeveloperIcon = DEVELOPER_ICONS[item.href];
+  if (DeveloperIcon) {
+    return <DeveloperIcon aria-hidden="true" className="size-6 shrink-0" />;
   }
   return (
     <span
@@ -359,6 +328,7 @@ function TopBar({
   societies = [],
   unreadNotifications = 0,
   createOpen,
+  developerAccent = false,
   onCreateOpenChange,
 }: {
   activeSocietyId?: string;
@@ -388,6 +358,7 @@ function TopBar({
   ) => Promise<ServerActionResult<WorkspaceSearchResult>>;
   unreadNotifications?: number;
   createOpen?: boolean;
+  developerAccent?: boolean;
   onCreateOpenChange?: (open: boolean) => void;
 }) {
   const router = useRouter();
@@ -400,10 +371,14 @@ function TopBar({
     segments.length > 1 ? `/${segments.slice(0, -1).join('/')}` : homeHref;
   const barColor = dark
     ? 'border-dev-label/30 bg-dev-bar text-surface'
-    : 'border-rule bg-surface text-ink';
+    : developerAccent
+      ? 'border-t-4 border-t-accent-teal border-b-rule bg-surface/90 text-ink shadow-card backdrop-blur-xl'
+      : 'border-rule bg-surface/90 text-ink shadow-card backdrop-blur-xl';
   const menuColor = dark
     ? 'text-dev-label hover:bg-surface/10'
-    : 'text-brand hover:bg-brand-tint';
+    : developerAccent
+      ? 'text-accent-teal hover:bg-accent-teal-tint'
+      : 'text-brand hover:bg-brand-tint';
   const activeSociety = societies.find(
     (society) => society.id === activeSocietyId,
   );
@@ -489,7 +464,7 @@ function TopBar({
             onClick={onOpenMenu}
             type="button"
           >
-            <span aria-hidden="true">☰</span>
+            <Menu aria-hidden="true" className="size-6" />
             <span className="sr-only">{menuLabel}</span>
           </button>
         ) : segments.length > 1 ? (
@@ -500,7 +475,7 @@ function TopBar({
             className={`inline-flex min-h-12 min-w-12 items-center justify-center rounded-md text-title focus-visible:outline-2 focus-visible:outline-focus ${menuColor}`}
             href={backHref}
           >
-            <span aria-hidden="true">←</span>
+            <ArrowLeft aria-hidden="true" className="size-6" />
           </Link>
         ) : (
           <Link
@@ -513,14 +488,21 @@ function TopBar({
         )}
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-body-strong expanded:hidden">
-            {pageTitle}
-          </p>
-          <p className="hidden truncate text-body-strong expanded:block">
-            {role === 'developer'
-              ? 'Developer Console'
-              : (activeSociety?.name ?? 'Homeish')}
-          </p>
+          <div className="flex min-w-0 items-center gap-space-2">
+            <p className="truncate text-body-strong expanded:hidden">
+              {pageTitle}
+            </p>
+            <p className="hidden truncate text-body-strong expanded:block">
+              {role === 'developer'
+                ? 'Platform'
+                : (activeSociety?.name ?? 'Homeish')}
+            </p>
+            {role === 'developer' ? (
+              <span className="rounded-full bg-accent-teal-tint px-space-2 py-space-1 text-micro font-semibold text-accent-teal">
+                Developer Console
+              </span>
+            ) : null}
+          </div>
           {role === 'admin' ||
           role === 'committee' ||
           role === 'hk_supervisor' ||
@@ -541,7 +523,7 @@ function TopBar({
                 {activePlace}
                 {activeSociety ? ` · ${activeSociety.name}` : ''}
               </span>
-              <span aria-hidden="true">⌄</span>
+              <ChevronDown aria-hidden="true" className="size-4" />
             </summary>
             <div className="absolute right-0 top-full z-30 mt-space-2 grid min-w-72 gap-space-4 rounded-md border border-rule bg-surface p-space-4 text-ink shadow-overlay">
               {societies.map((society) => {
@@ -601,9 +583,9 @@ function TopBar({
           >
             <span
               aria-hidden="true"
-              className="flex size-8 items-center justify-center rounded-full bg-neutral-tint text-ink"
+              className={`flex size-8 items-center justify-center rounded-full ${developerAccent ? 'bg-accent-teal-tint text-accent-teal' : 'bg-neutral-tint text-ink'}`}
             >
-              <SvgIcon path="M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+              <UserRound aria-hidden="true" className="size-5" />
             </span>
             <span className="hidden medium:inline">{translate('Account')}</span>
           </summary>
@@ -639,6 +621,7 @@ function TopBar({
 
 function SideNavigation({
   dark = false,
+  developerAccent = false,
   items,
   pathname,
   collapsed = false,
@@ -648,6 +631,7 @@ function SideNavigation({
   translate,
 }: {
   dark?: boolean;
+  developerAccent?: boolean;
   items: readonly ShellNavigationItem[];
   pathname: string;
   collapsed?: boolean;
@@ -659,7 +643,9 @@ function SideNavigation({
   const sections = [...new Set(items.map((item) => item.section))];
   const surface = dark
     ? 'border-dev-label/30 bg-dev-bar text-surface'
-    : 'border-rule bg-surface text-ink';
+    : developerAccent
+      ? 'border-rule bg-surface/90 text-ink backdrop-blur-xl'
+      : 'border-rule bg-surface/95 text-ink backdrop-blur-xl';
 
   return (
     <aside
@@ -676,7 +662,11 @@ function SideNavigation({
           onClick={onToggle}
           type="button"
         >
-          <span aria-hidden="true">{collapsed ? '→' : '←'}</span>
+          {collapsed ? (
+            <PanelLeftOpen aria-hidden="true" className="size-5" />
+          ) : (
+            <PanelLeftClose aria-hidden="true" className="size-5" />
+          )}
           <span
             className={
               collapsed ? 'sr-only expanded:not-sr-only' : 'ml-space-2'
@@ -706,7 +696,7 @@ function SideNavigation({
             open
           >
             <summary
-              className={`flex cursor-pointer list-none items-center justify-between px-space-3 py-space-2 text-micro font-semibold uppercase tracking-wide ${dark ? 'text-dev-label' : 'text-ink-muted'} ${collapsed ? 'medium:sr-only expanded:not-sr-only' : ''}`}
+              className={`flex min-h-12 cursor-pointer list-none items-center justify-between px-space-3 py-space-2 text-micro font-semibold uppercase tracking-wide ${dark ? 'text-dev-label' : developerAccent ? 'text-accent-teal' : 'text-ink-muted'} ${collapsed ? 'medium:sr-only expanded:not-sr-only' : ''}`}
             >
               <h2>{section}</h2>
               <span
@@ -718,7 +708,7 @@ function SideNavigation({
             </summary>
             {topicHref ? (
               <Link
-                className={`mx-space-3 mb-space-1 block text-caption underline-offset-2 hover:underline ${dark ? 'text-dev-label' : 'text-brand'}`}
+                className={`mx-space-3 mb-space-1 inline-flex min-h-11 items-center text-caption underline-offset-2 hover:underline ${dark ? 'text-dev-label' : 'text-brand'}`}
                 href={topicHref(section)}
               >
                 {translate('Open {section}', { section })}
@@ -733,14 +723,14 @@ function SideNavigation({
                     <li key={item.href}>
                       <Link
                         aria-current={active ? 'page' : undefined}
-                        className={`relative flex min-h-12 items-center gap-space-3 rounded-md px-space-3 text-body-strong outline-none focus-visible:outline-2 focus-visible:outline-focus ${collapsed ? 'medium:justify-center medium:px-space-2 expanded:justify-start expanded:px-space-3' : ''} ${active ? (dark ? 'bg-surface/10 text-dev-label' : 'bg-brand-tint text-brand') : dark ? 'hover:bg-surface/10' : 'hover:bg-surface-sunken'}`}
+                        className={`relative flex min-h-12 items-center gap-space-3 rounded-md px-space-3 text-body-strong outline-none focus-visible:outline-2 focus-visible:outline-focus ${collapsed ? 'medium:justify-center medium:px-space-2 expanded:justify-start expanded:px-space-3' : ''} ${active ? (dark ? 'bg-surface/10 text-dev-label' : developerAccent ? 'bg-accent-teal-tint text-accent-teal' : 'bg-brand-tint text-brand') : dark ? 'hover:bg-surface/10' : 'hover:bg-surface-sunken'}`}
                         href={item.href}
                         title={collapsed ? item.label : undefined}
                       >
                         {active && !dark ? (
                           <span
                             aria-hidden="true"
-                            className="absolute bottom-1 left-0 top-1 w-[3px] rounded-r bg-brand"
+                            className={`absolute bottom-1 left-0 top-1 w-[3px] rounded-r ${developerAccent ? 'bg-accent-teal' : 'bg-brand'}`}
                           />
                         ) : null}
                         <NavigationIcon item={item} />
@@ -787,7 +777,7 @@ function BottomNavigation({
   return (
     <nav
       aria-label={translate('Primary navigation')}
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-surface pb-space-1 medium:pb-space-2 expanded:hidden"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-surface/90 pb-space-1 shadow-float backdrop-blur-xl medium:pb-space-2 expanded:hidden"
     >
       <ul
         className="mx-auto grid max-w-content-default"
@@ -829,7 +819,7 @@ function BottomNavigation({
                 aria-hidden="true"
                 className="flex size-8 items-center justify-center rounded-full bg-brand text-body-strong text-on-brand"
               >
-                +
+                <Plus aria-hidden="true" className="size-5" />
               </span>
               <span>{translate('New')}</span>
             </button>
@@ -853,9 +843,7 @@ function BottomNavigation({
                   className="absolute inset-x-4 top-0 h-[3px] rounded-b bg-brand"
                 />
               ) : null}
-              <span aria-hidden="true" className="text-title leading-none">
-                ···
-              </span>
+              <Ellipsis aria-hidden="true" className="size-6" />
               <span>{translate('More')}</span>
             </button>
           </li>
@@ -1216,20 +1204,20 @@ export function DeveloperShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [railExpanded, setRailExpanded] = useState(false);
-  const darkItems = DEVELOPER_NAVIGATION;
+  const developerItems = DEVELOPER_NAVIGATION;
   const translate: Translate = (source) => source;
 
   return (
-    <div className="min-h-dvh bg-dev-bar text-surface">
+    <div className="min-h-dvh bg-paper text-ink" data-surface="developer">
       <a
         aria-label="Skip to content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-space-4 focus:top-space-4 focus:z-50 focus:rounded-md focus:bg-dev-bar focus:p-space-3 focus:text-dev-label"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-space-4 focus:top-space-4 focus:z-50 focus:rounded-md focus:bg-surface focus:p-space-3"
         href="#main-content"
       >
         Skip to content
       </a>
       <TopBar
-        dark
+        developerAccent
         homeHref="/developer"
         menuLabel="Open developer navigation"
         menuOpen={menuOpen}
@@ -1240,8 +1228,8 @@ export function DeveloperShell({ children }: { children: ReactNode }) {
       />
       <SideNavigation
         collapsed={!railExpanded}
-        dark
-        items={darkItems}
+        developerAccent
+        items={developerItems}
         onToggle={() => setRailExpanded((expanded) => !expanded)}
         pathname={pathname}
         translate={translate}
@@ -1254,15 +1242,14 @@ export function DeveloperShell({ children }: { children: ReactNode }) {
         }
       >
         <main
-          className="min-h-[calc(100dvh-3.5rem)] px-space-4 py-space-5 pb-space-8 text-surface medium:px-space-5 medium:py-space-6 expanded:min-h-[calc(100dvh-4rem)]"
+          className="min-h-[calc(100dvh-3.5rem)] px-space-4 py-space-5 pb-space-8 text-ink medium:px-space-5 medium:py-space-6 expanded:min-h-[calc(100dvh-4rem)]"
           id="main-content"
         >
           {children}
         </main>
       </div>
       <MoreMenu
-        items={darkItems}
-        dark
+        items={developerItems}
         onOpenChange={setMenuOpen}
         open={menuOpen}
         showAccountActions={false}
@@ -1284,7 +1271,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
       <Link className="text-title font-semibold text-brand" href="/">
         Homeish
       </Link>
-      <section className="w-full max-w-content-narrow rounded-md border border-rule bg-surface p-space-5 medium:p-space-6">
+      <section className="w-full max-w-content-narrow rounded-lg border border-rule bg-surface p-space-5 shadow-float medium:p-space-6">
         {children}
       </section>
     </main>
