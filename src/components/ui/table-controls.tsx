@@ -4,11 +4,18 @@
 import {
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
 } from 'react';
 import type { ReactNode } from 'react';
+import {
+  getCoreRowModel,
+  useReactTable,
+  type ColumnDef,
+  type SortingState,
+} from '@tanstack/react-table';
 import { Button } from './button';
 import { Dialog } from './dialog';
 import type { ProductStatus } from './data-display';
@@ -93,6 +100,27 @@ export function DataTable<Row>({
   sort,
 }: DataTableProps<Row>) {
   const { translate } = useUiTranslator();
+  const tableColumns = useMemo<ColumnDef<Row, ReactNode>[]>(() => {
+    return columns.map((column) => ({
+      accessorFn: () => null,
+      cell: (cell) => column.render(cell.row.original),
+      enableSorting: Boolean(column.sortKey && onSort),
+      header: column.header,
+      id: column.sortKey ?? column.id,
+    }));
+  }, [columns, onSort]);
+  const sorting = useMemo<SortingState>(
+    () => (sort ? [{ id: sort.key, desc: sort.direction === 'desc' }] : []),
+    [sort],
+  );
+  const table = useReactTable({
+    columns: tableColumns,
+    data: [...rows],
+    getCoreRowModel: getCoreRowModel(),
+    getRowId,
+    manualSorting: true,
+    state: { sorting },
+  });
   const selected = new Set(selectedIds);
   const selectionEnabled = onSelectRow !== undefined;
   const wrapperProps = scrollable
@@ -169,7 +197,8 @@ export function DataTable<Row>({
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => {
+            {table.getRowModel().rows.map((tableRow) => {
+              const row = tableRow.original;
               const id = getRowId(row);
               const isSelected = selected.has(id);
               return (

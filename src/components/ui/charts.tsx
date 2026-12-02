@@ -1,7 +1,8 @@
 // Shared Recharts cards and a Homeish ring for P62's accessible report views.
 'use client';
 
-import { useReducedMotion } from 'motion/react';
+import { animate, useReducedMotion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -140,8 +141,20 @@ export function CollectionRing({
   percent: number | null;
   unavailable: string;
 }) {
-  const displayed = percent === null ? unavailable : `${percent}%`;
-  const progress = percent === null ? 0 : Math.min(Math.max(percent, 0), 100);
+  const reduceMotion = useReducedMotion();
+  const [displayedPercent, setDisplayedPercent] = useState(percent ?? 0);
+  useEffect(() => {
+    if (percent === null) return;
+    const controls = animate(reduceMotion ? percent : 0, percent, {
+      duration: reduceMotion ? 0 : 0.35,
+      ease: 'easeOut',
+      onUpdate: setDisplayedPercent,
+    });
+    return () => controls.stop();
+  }, [percent, reduceMotion]);
+  const displayed =
+    percent === null ? unavailable : `${Math.round(displayedPercent)}%`;
+  const progress = Math.min(Math.max(displayedPercent, 0), 100);
   return (
     <div
       aria-label={`${label}: ${displayed}`}

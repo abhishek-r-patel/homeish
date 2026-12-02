@@ -1264,14 +1264,14 @@ export function AuthShell({ children }: { children: ReactNode }) {
   const { locale } = useLanguage();
   return (
     <main
-      className="flex min-h-dvh flex-col items-center justify-center gap-space-5 bg-paper px-space-4 py-space-6"
+      className="flex min-h-dvh flex-col items-center justify-center gap-space-5 bg-paper bg-[radial-gradient(circle_at_top,var(--color-brand-tint),transparent_38rem)] px-space-4 py-space-6"
       lang={locale}
     >
       <LanguageSelector />
       <Link className="text-title font-semibold text-brand" href="/">
         Homeish
       </Link>
-      <section className="w-full max-w-content-narrow rounded-lg border border-rule bg-surface p-space-5 shadow-float medium:p-space-6">
+      <section className="w-full max-w-content-narrow rounded-lg border border-rule border-t-4 border-t-brand bg-surface p-space-5 shadow-float medium:p-space-6">
         {children}
       </section>
     </main>

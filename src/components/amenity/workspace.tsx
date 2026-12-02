@@ -1,5 +1,6 @@
 // Show local-date availability with anonymous occupied slots and private household bookings.
 import { Card } from '@/components/ui/data-display';
+import { RiTimeLine } from '@remixicon/react';
 import {
   AmenityForm,
   AmenityBookingForm,
@@ -140,9 +141,13 @@ export async function AmenityWorkspace({
               .map((o) => (
                 <div
                   key={o.slot_id}
-                  className="grid min-w-0 gap-space-2 rounded-md border border-rule p-space-3"
+                  className={`grid min-w-0 gap-space-2 rounded-lg border bg-surface p-space-3 shadow-card ${o.available ? 'border-brand/40 border-l-4 border-l-brand' : 'border-rule'}`}
                 >
-                  <p>
+                  <p className="flex items-center gap-space-2 text-body-strong">
+                    <RiTimeLine
+                      aria-hidden="true"
+                      className="size-5 shrink-0 text-brand"
+                    />
                     {formatTime(o.starts_at)} {t('to')} {formatTime(o.ends_at)}
                   </p>
                   {o.available && w.can_book && w.units.length ? (

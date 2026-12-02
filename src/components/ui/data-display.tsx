@@ -456,7 +456,7 @@ export function StatTile({ context, href, icon, label, value }: StatTileProps) {
     </>
   );
   const className =
-    'relative block rounded-lg border border-rule bg-surface p-space-4 shadow-card medium:p-space-5';
+    'relative block overflow-hidden rounded-lg border border-rule bg-surface p-space-4 shadow-card before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-brand/20 medium:p-space-5';
 
   return href ? (
     <a

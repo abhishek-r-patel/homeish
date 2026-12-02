@@ -40,6 +40,7 @@ const rowClass =
   'flex min-h-14 flex-wrap items-center justify-between gap-space-3 p-space-4 hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-focus';
 const listClass =
   'overflow-hidden rounded-md border border-rule bg-surface [&>li]:border-b [&>li]:border-rule [&>li:last-child]:border-b-0';
+const alertRowClass = `${rowClass} rounded-lg border border-rule bg-surface shadow-card`;
 
 type Snapshot = AdminHomeData['snapshot'];
 type Tile = {
@@ -238,7 +239,7 @@ function AdminActions({
           <UnavailableRow label={t('Admin actions')} />
         </div>
       ) : feed.items.length ? (
-        <ul className={listClass}>
+        <ul className="grid gap-space-3">
           {feed.items.map((item) => (
             <li
               className="flex min-h-14 flex-wrap items-center gap-space-3 p-space-4"
@@ -453,9 +454,11 @@ export function AdminHome({
             {attention.map((row) => (
               <li key={row.key}>
                 {row.count === null ? (
-                  <UnavailableRow label={t(row.label)} />
+                  <div className="overflow-hidden rounded-lg border border-rule bg-surface shadow-card">
+                    <UnavailableRow label={t(row.label)} />
+                  </div>
                 ) : (
-                  <Link className={rowClass} href={row.href}>
+                  <Link className={alertRowClass} href={row.href}>
                     <ModuleIconTile moduleKey={row.moduleKey} size="sm" />
                     <span className="grid min-w-0 flex-1 gap-space-1">
                       <span className="text-body-strong">{t(row.label)}</span>

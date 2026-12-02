@@ -179,6 +179,17 @@ export function PollResultsView({ results }: { results: PollResults }) {
                     },
                   )}
                 </span>
+                <span
+                  aria-hidden="true"
+                  className="block h-3 w-full overflow-hidden rounded-full bg-surface-sunken"
+                >
+                  <span
+                    className="block h-3 rounded-full bg-brand"
+                    style={{
+                      width: `${Math.min(option.submittedPercent ?? 0, 100)}%`,
+                    }}
+                  />
+                </span>
               </li>
             ))}
           </ul>
