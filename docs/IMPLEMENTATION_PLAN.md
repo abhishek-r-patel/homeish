@@ -3847,8 +3847,8 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 
 **Initial assessment, 2026-12-02 (representative, not exhaustive):**
 
-- [Visitor operations](../src/core/visitor/operations.ts) combines validation, authorization and database calls; some route and component files are also much larger than the project's guideline.
-- [Visitor](../src/components/visitor/action-form.tsx) and [Delivery](../src/components/delivery/action-form.tsx) forms have overlapping retry and feedback handling, but their safeguards must be checked before sharing code.
+- Visitor operations previously combined validation, authorization and database calls; P63.7 moved and split them under [src/modules/visitor](../src/modules/visitor). Some remaining route and component files are still over the project's guideline.
+- The former Visitor action form and the current [Delivery action form](../src/components/delivery/action-form.tsx) overlap in retry and feedback handling; the P63.7 move kept their safeguards separate, with sharing deferred until contract comparison.
 - The [error logger](../src/core/logging/error-logger.ts) already scrubs context and creates unique references, but does not yet carry named problem labels. Some environment values are read outside the configuration modules.
 - Source filenames were already broadly consistent. No dead code was confirmed for deletion.
 - Typecheck, lint and 38 focused error, configuration and action tests passed during the assessment; this is not P63 implementation verification.
@@ -3857,7 +3857,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 
 **Detailed inventory and target contracts (2026-12-02, P63.1–P63.2):**
 
-- `src/modules/` remains a target, not a parallel implementation. Visitor, Delivery, Billing and Service Requests stay in `src/core/<domain>/` and `src/components/<domain>/` until their individual move batch. The route/action entry points stay in `src/app/`, and the one registry stays in `src/core/modules/index.ts`.
+- `src/modules/` is now in use for Visitor only. Delivery, Billing and Service Requests stay in `src/core/<domain>/` and `src/components/<domain>/` until their individual move batch. The route/action entry points stay in `src/app/`, and the one registry stays in `src/core/modules/index.ts`.
 - Oversized service files are split by job, not mechanically by line count. Visitor separates resident approval, gate entry and admin concerns; Delivery separates resident/pre-announcement behaviour from guard collection and overrides; Billing separates setup/reports from money-changing payment/ledger workflows; Service Requests separates lifecycle/settings from escalation, rounds and reports.
 - The first shared boundary is an in-process chain: Action/Route Handler → request context and validation → one service operation → query or transactional RPC. Existing response envelopes and closed error codes stay unchanged; no second API server or internal HTTP layer is added.
 - No global state library and no proven dead code were found. Persisted data stays server-owned, filters/pages stay in the URL, and temporary interaction stays in local React state/context. Visitor/Delivery realtime and retry/form helpers are candidates for later extraction only after contract comparison.
@@ -3886,7 +3886,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 | <a id="p63-4"></a>P63.4   | Bring configuration access into the approved public/server boundaries without changing deployment, cookie or host behaviour                                                   | S    | P63.2      | 🟠     |
 | <a id="p63-5"></a>P63.5   | Improve reusable components and state handling where existing behaviour and accessibility can be preserved                                                                    | TBD  | P63.2      | ⬜     |
 | <a id="p63-6"></a>P63.6   | Improve shared API and service boundaries, request context, validation and error mapping without changing existing contracts                                                  | TBD  | P63.2      | ⬜     |
-| <a id="p63-7"></a>P63.7   | Separate and organize Visitor code in approved, independently tested batches                                                                                                  | TBD  | P63.2      | ⬜     |
+| <a id="p63-7"></a>P63.7   | Separate and organize Visitor code in approved, independently tested batches                                                                                                  | M    | P63.2      | 🟠     |
 | <a id="p63-8"></a>P63.8   | Separate and organize Delivery code in approved, independently tested batches                                                                                                 | TBD  | P63.2      | ⬜     |
 | <a id="p63-9"></a>P63.9   | Separate and organize Billing code in approved, independently tested batches, preserving all money safeguards                                                                 | TBD  | P63.2      | ⬜     |
 | <a id="p63-10"></a>P63.10 | Separate and organize Service Request code in approved, independently tested batches                                                                                          | TBD  | P63.2      | ⬜     |
@@ -3911,7 +3911,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 - **State:** add no state library. Use server data for saved records, the web address for filters and pages, and React state or context for temporary screen details. Add small shared hooks where screens repeat logic.
 - **Release:** commit each finished batch locally on the feature branch and stop before any push.
 
-**Status:** 🟠 In progress. P63.1–P63.2 are recorded; P63.3–P63.4 are implemented locally. The logging label migration was applied in the disposable PostgreSQL migration baseline before that exhaustive sweep was stopped after 20 suites (all green); unit label/writer/Sentry tests and config/host/cookie tests pass. Module moves have not started. No hosted database or release action has run.
+**Status:** 🟠 In progress. P63.1–P63.4 are implemented locally. P63.7 moves Visitor to `src/modules/visitor/` and splits server access/queries, entries, pre-approvals/frequent visitors, gate-code flows, admin settings and the long code-control component by job; the focused Visitor unit, 9 browser and 2 database suites pass. No hosted database or release action has run.
 
 ---
 

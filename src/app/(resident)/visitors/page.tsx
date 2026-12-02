@@ -1,11 +1,11 @@
 // Show resident visitor requests, history, pre-approvals and frequent visitors.
 import QRCode from 'qrcode';
 import { Card } from '@/components/ui/data-display';
-import { VisitorActionForm } from '@/components/visitor/action-form';
-import { GuestPassShare } from '@/components/visitor/guest-pass-share';
+import { VisitorActionForm } from '@/modules/visitor/components/action-form';
+import { GuestPassShare } from '@/modules/visitor/components/guest-pass-share';
 import { CallGate } from '@/components/guards/call-gate';
 import { listGateContacts } from '@/core/guards/operations';
-import { VisitorRealtimeRefresh } from '@/components/visitor/realtime-refresh';
+import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
 import {
   getVisitorRealtimeSocietyId,
   getVisitorSocietyDetails,
@@ -15,7 +15,7 @@ import {
   listVisitorUnits,
   requireVisitorResident,
   type VisitorPreApproval,
-} from '@/core/visitor/operations';
+} from '@/modules/visitor/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { formatLocalizedNumber } from '@/core/i18n/format';

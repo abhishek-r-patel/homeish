@@ -1,7 +1,7 @@
 // Show the society visitor log, blacklist and module settings.
 import { Card } from '@/components/ui/data-display';
-import { VisitorActionForm } from '@/components/visitor/action-form';
-import { VisitorRealtimeRefresh } from '@/components/visitor/realtime-refresh';
+import { VisitorActionForm } from '@/modules/visitor/components/action-form';
+import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
 import {
   getVisitorAdminAccess,
   getVisitorRealtimeSocietyId,
@@ -9,7 +9,7 @@ import {
   getVisitorSettings,
   listVisitorBlacklist,
   listVisitorEntries,
-} from '@/core/visitor/operations';
+} from '@/modules/visitor/server/operations';
 import {
   formatLocalizedDateTime,
   formatLocalizedNumber,

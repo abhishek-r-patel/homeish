@@ -4,8 +4,8 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { LanguageProvider } from '@/components/language-provider';
-import { GuestPassShare } from '@/components/visitor/guest-pass-share';
-import type { GuestPassShareChannel } from '@/components/visitor/guest-pass-share';
+import { GuestPassShare } from '@/modules/visitor/components/guest-pass-share';
+import type { GuestPassShareChannel } from '@/modules/visitor/components/guest-pass-share';
 import { Banner } from '@/components/ui/feedback';
 import { CallGate } from '@/components/guards/call-gate';
 

@@ -510,7 +510,7 @@ homeish/
 │  │                              expense, amc, housekeeping, letters, polls (API.md Section 6)
 │  ├─ instrumentation.ts          Server environment validation on startup
 │  ├─ proxy.ts                    Host allow-list and non-public noindex headers
-│  ├─ core/                       Platform services and every domain implementation
+│  ├─ core/                       Platform services and domains not yet moved by P63
 │  │  ├─ auth/, security/, rate-limit/          Session, request context, OTP, abuse limits
 │  │  ├─ society/, structure/, members/, guards/, registration/, developer/  Societies, units, membership, onboarding, developer console
 │  │  ├─ permissions/             Role types and hasPermission
@@ -523,8 +523,10 @@ homeish/
 │  │                              parking, sos, vendor, patrol, metering, asset, home-services, poll, meeting, event,
 │  │                              community, analytics, compliance, letters, major-works
 │  ├─ components/
-│  │  ├─ <domain>/                Feature UI, folder names matching core/<domain>
+│  │  ├─ <domain>/                Feature UI for domains not yet moved
 │  │  └─ ui/                      Shared design-system components (DESIGN.md Section 6)
+│  ├─ modules/
+│  │  └─ visitor/                 P63 Visitor module: schemas, server jobs and components
 │  ├─ styles/                     Tailwind theme/tokens
 │  └─ lib/                        Pure utilities (money, dates, formatting)
 ├─ tests/

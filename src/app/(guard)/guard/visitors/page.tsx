@@ -1,11 +1,9 @@
 // Show the guard's active visitor workflow and short, touch-friendly actions.
 import { Card } from '@/components/ui/data-display';
-import {
-  VisitorActionForm,
-  VisitorCodeControl,
-} from '@/components/visitor/action-form';
-import { VisitorPhotoUpload } from '@/components/visitor/photo-upload';
-import { VisitorRealtimeRefresh } from '@/components/visitor/realtime-refresh';
+import { VisitorActionForm } from '@/modules/visitor/components/action-form';
+import { VisitorCodeControl } from '@/modules/visitor/components/code-control';
+import { VisitorPhotoUpload } from '@/modules/visitor/components/photo-upload';
+import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
 import { requireIdentifiedGuard } from '@/core/guards/operations';
 import {
   listVisitorEntries,
@@ -13,7 +11,7 @@ import {
   getVisitorRealtimeSocietyId,
   getVisitorSocietyTimezone,
   listVisitorUnits,
-} from '@/core/visitor/operations';
+} from '@/modules/visitor/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { formatLocalizedTime } from '@/core/i18n/format';

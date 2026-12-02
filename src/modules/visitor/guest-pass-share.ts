@@ -1,6 +1,6 @@
 // Build the localized text shown in a native share sheet or fallback link.
-import { formatLocalizedDateTime } from '../i18n/format';
-import type { MessageValues } from '../i18n/messages';
+import { formatLocalizedDateTime } from '../../core/i18n/format';
+import type { MessageValues } from '../../core/i18n/messages';
 
 export type GuestPassShareDetails = {
   id: string;

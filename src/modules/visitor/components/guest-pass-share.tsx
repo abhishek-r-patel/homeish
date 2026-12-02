@@ -9,7 +9,7 @@ import { formatLocalizedDateTime } from '@/core/i18n/format';
 import {
   buildGuestPassShareText,
   type GuestPassShareDetails,
-} from '@/core/visitor/guest-pass-share';
+} from '@/modules/visitor/guest-pass-share';
 import { useLanguage } from '@/components/language-provider';
 import { CodeDisplay } from '@/components/ui/data-display';
 import { linkButtonClass } from '@/components/billing/styles';
