@@ -10,7 +10,7 @@
 
 ## Quick navigation
 
-- **Phase overviews:** [MVP (P0–P10)](#overview-mvp) · [Post-MVP and expansion (P11–P34)](#overview-expansion) · [Toolkit additions (P35–P53)](#overview-toolkit) · [Redesign (P54–P56)](#overview-redesign) · [Polish and admin confidence (P58–P60)](#overview-polish) · [Working demo (P61)](#overview-demo) · [Holo look and quick wins (P62)](#overview-holo)
+- **Phase overviews:** [MVP (P0–P10)](#overview-mvp) · [Post-MVP and expansion (P11–P34)](#overview-expansion) · [Toolkit additions (P35–P53)](#overview-toolkit) · [Redesign (P54–P56)](#overview-redesign) · [Polish and admin confidence (P58–P60)](#overview-polish) · [Working demo (P61)](#overview-demo) · [Holo look and quick wins (P62)](#overview-holo) · [Architecture and code health (P63)](#overview-code-health)
 - **Planning and delivery:** [How to read this plan](#how-to-read-this-plan) · [Rules that apply to every phase](#2-rules-that-apply-to-every-phase) · [Build batches](#build-batches) · [Current next steps](#current-next-steps)
 - **Reference:** [Future Android app](#future-android-app) · [Documents to write](#documents-to-write-alongside-the-build) · [Assumptions and decisions](#plan-decisions) · [Toolkit review decisions](#toolkit-review-decisions)
 
@@ -326,6 +326,18 @@ The owner approved this phase for planning under [D-98: Holo look rollout and co
 | [P62](#p62) | Holo look and quick wins | Core app shells and homes; `visitor` | [CORE-51/52](./PRD.md#prd-core); [VIS-11](./PRD.md#prd-visitor); [D-98](./PRD.md#d-98) | 9 M, 2 L | 24     | [P54](#p54) shells and homes, [P5](#p5) visitor pre-approval, [P4E](#p4) gate settings | D-98, DD-13 | 🟠 On Beta/TestDB |
 
 Totals: 11 tasks, about 24 blocks. They are separate from the totals above. Rules are in Section 2.10.
+
+<a id="overview-code-health"></a>
+
+### 1.7 Architecture and code health (P63)
+
+The owner requested this phase on 2026-12-02. It starts with a detailed assessment and plan; code changes and the move to `src/modules/` need a later go-ahead. Its timing is not assigned, and it does not block or replace the current P62 review or P61 work.
+
+| Phase       | Step                         | Key                       | Requirements                                       | Size | Blocks | Builds on                        | Source        | Status                                                         |
+| ----------- | ---------------------------- | ------------------------- | -------------------------------------------------- | ---- | ------ | -------------------------------- | ------------- | -------------------------------------------------------------- |
+| [P63](#p63) | Architecture and code health | Whole app and shared Core | Existing product, security and technical contracts | TBD  | TBD    | Current implementation and tests | Owner request | ⬜ Planned<br>🚧 Build: owner approval after detailed planning |
+
+The task sizes, individual batches and exact order are to be agreed at kickoff; they are not included in earlier phase totals.
 
 ---
 
@@ -3811,6 +3823,67 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 
 ---
 
+<a id="p63"></a>
+
+# Phase P63 — Architecture and Code Health
+
+[Back to phase overview](#overview-code-health)
+
+**Goal:** make Homeish easier to understand, maintain and extend by organizing domain code, separating business rules from screens, improving diagnostic logging, removing proven duplication and dead code, and documenting the resulting structure. Preserve existing user journeys, permissions, data rules and API responses; report behaviour changes and bugs separately for approval.
+
+**Source and approval:** the owner's request on 2026-12-02 and the initial read-only assessment. The owner selected planning toward domain folders under `src/modules/`, and named problem labels alongside unique incident references and clearer log descriptions. These are directions for planning, not approval of a file move, schema change or implementation. No new product behaviour is approved.
+
+**Initial assessment, 2026-12-02 (representative, not exhaustive):**
+
+- [Visitor operations](../src/core/visitor/operations.ts) combines validation, authorization and database calls; some route and component files are also much larger than the project's guideline.
+- [Visitor](../src/components/visitor/action-form.tsx) and [Delivery](../src/components/delivery/action-form.tsx) forms have overlapping retry and feedback handling, but their safeguards must be checked before sharing code.
+- The [error logger](../src/core/logging/error-logger.ts) already scrubs context and creates unique references, but does not yet carry named problem labels. Some environment values are read outside the configuration modules.
+- Source filenames were already broadly consistent. No dead code was confirmed for deletion.
+- Typecheck, lint and 38 focused error, configuration and action tests passed during the assessment; this is not P63 implementation verification.
+
+**Prerequisites and scheduling:** the owner asks to start detailed planning. P63 is not a prerequisite for P61 or P62 review, and no release date or batch has been assigned. Before application code, migrations or tests are changed, complete P63.1–P63.2, present the proposed contracts and batches, and receive the owner's explicit go-ahead. Obtain separate approval for sensitive error-handling batches, protected paths, file deletion, dependencies and hosted or release actions.
+
+**Planning boundaries:**
+
+- Inventory the whole project, including routes, domain services, shared components, configuration, tests and relevant tooling. Verify possible dead code and duplication against callers, dynamic entry points and tests; an automated report alone is not proof.
+- Propose which code remains always-on Core and which moves into each domain folder. Keep one module registry, preserve module toggles and server-only boundaries, and move one approved module at a time rather than creating a parallel implementation. Account for all callers, tests and fixtures before each move.
+- Use the existing Next.js application and API conventions: thin routes and Server Actions, business services, and database queries or transactional functions. Do not add a separate API server, new routes, tables or dependencies without approval.
+- Prefer server data for saved records, URL state for filters and pagination, and local React state for temporary interaction. Reuse shared components where their behaviour really matches; no global state library is assumed.
+- Keep environment values outside code and separate public from server-only settings. Assess framework-required environment reads before changing them; never expose or print secrets.
+- Unexpected failures keep their unique user-facing reference and existing closed error codes. Plan stable, human-readable problem labels and clear, scrubbed descriptions visible in developer logs, without including personal data or secrets. For example, `VISITOR_PASS_SHARE_AUDIT_FAILED` could identify a problem type while `ERR-<unique reference>` identifies one occurrence; the final names, storage and log destinations remain to be decided. Expected failures keep their documented handling, and logging remains best-effort.
+- Do not silently change a user-visible error or replace a failure with a success-shaped fallback. List error-handling findings and obtain approval before fixing each batch, especially for money, gate, sign-in, permissions and data deletion.
+
+**Proposed tasks:** these are workstreams to split and estimate during planning, not permission to build them.
+
+| ID                        | Task                                                                                                                                                                          | Size | Depends on | Status |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---------- | ------ |
+| <a id="p63-1"></a>P63.1   | Inventory the current structure, dependencies, state, logs, configuration, naming, oversized files and candidate duplication or dead code; record baseline checks and risks   | TBD  | None       | ⬜     |
+| <a id="p63-2"></a>P63.2   | Prepare the target boundaries, diagnostic-ID contract, module move order, compatibility and rollback plans, tests, estimates and proposed document changes for owner approval | TBD  | P63.1      | ⬜     |
+| <a id="p63-3"></a>P63.3   | Improve approved error-handling batches and developer logs with named problem labels, unique references and safe descriptions                                                 | TBD  | P63.2      | ⬜     |
+| <a id="p63-4"></a>P63.4   | Bring configuration access into the approved public/server boundaries without changing deployment, cookie or host behaviour                                                   | TBD  | P63.2      | ⬜     |
+| <a id="p63-5"></a>P63.5   | Improve reusable components and state handling where existing behaviour and accessibility can be preserved                                                                    | TBD  | P63.2      | ⬜     |
+| <a id="p63-6"></a>P63.6   | Improve shared API and service boundaries, request context, validation and error mapping without changing existing contracts                                                  | TBD  | P63.2      | ⬜     |
+| <a id="p63-7"></a>P63.7   | Separate and organize Visitor code in approved, independently tested batches                                                                                                  | TBD  | P63.2      | ⬜     |
+| <a id="p63-8"></a>P63.8   | Separate and organize Delivery code in approved, independently tested batches                                                                                                 | TBD  | P63.2      | ⬜     |
+| <a id="p63-9"></a>P63.9   | Separate and organize Billing code in approved, independently tested batches, preserving all money safeguards                                                                 | TBD  | P63.2      | ⬜     |
+| <a id="p63-10"></a>P63.10 | Separate and organize Service Request code in approved, independently tested batches                                                                                          | TBD  | P63.2      | ⬜     |
+| <a id="p63-11"></a>P63.11 | Apply the agreed approach to the remaining domains and platform code, one approved area at a time                                                                             | TBD  | P63.2      | ⬜     |
+| <a id="p63-12"></a>P63.12 | Address verified naming inconsistencies, duplication and dead code; update the existing codebase documentation as each batch lands                                            | TBD  | P63.2      | ⬜     |
+
+**Suggested sequence:** planning and approval first; then shared logging, configuration, components/state and API foundations where needed; then Visitor, Delivery, Billing, Service Requests and the remaining agreed areas. Planning will confirm the actual dependencies and split large workstreams into reviewable changes. Documentation and approved cleanup accompany each batch rather than waiting until the end.
+
+**Database and API:** no schema or external API change is assumed. If planning identifies a necessary change, document the proposed contract and obtain approval before implementation; database changes use forward-only migrations, generated types and a database-safety review. Never hand-edit applied migrations or generated files. Hosted database changes and deployment require separate approval.
+
+**Tests:** before each batch, run `npm run typecheck`, `npm run lint` and the related unit tests; rerun them and `npm run check` after the change. Run `npm run test:integration:local` when database operations move, and `npm run e2e` when screens or components move. Check roles, cross-society isolation, module-off behaviour, retry/idempotency and money or gate rules where affected. Test that developer logs show the named problem label and unique reference, scrub sensitive data, and remain best-effort when a logging destination fails. Full release gates remain separate.
+
+**Completion criteria:** every agreed inventory item is completed or explicitly deferred; existing behaviour and contracts are preserved or separately approved; relevant checks pass; and the existing architecture, API, error-logging and setup documents match the resulting code. Owner review and any beta/main release are separate from local verification.
+
+**Kickoff decisions still needed:** timing and batch order; exact module boundaries and move scope; diagnostic label names, storage and developer-log presentation; any proposed schema, route, dependency or protected-path changes; and the split and estimates for each workstream.
+
+**Status:** ⬜ Planned for a future kickoff. A high-level read-only assessment has been made; detailed planning, implementation, verification and release for P63 have not started.
+
+---
+
 <a id="future-android-app"></a>
 
 # Future — Android App for Residents and Guards (reference only)
@@ -4180,6 +4253,7 @@ Future batches extend this register for every Accept/Reject/Defer. Rejected conf
 - **Redesign P54–P56 (D-91–D-93, DD-10):** P54–P56 are on beta/testdb; owner UAT and main release remain separate. `main` keeps the existing app until the owner confirms the redesign is complete.
 - **Public homepage refresh 2 — P57 (D-95, WEB-1–WEB-8):** 🟠 P57.1–P57.5 on beta/testdb. P57.6 role demo buttons are built as [P61.7](#p61-7) once the demo exists.
 - **Working demo, UAT data and scheduled reset — P61 (D-97, DEMO-1–DEMO-10):** ⬜ planned 2026-11-25; every question answered; hosting revised the same day to three Vercel projects with flat addresses (`demo-homeish.vercel.app` and `demo-beta-homeish.vercel.app` claimed). Coding starts when the owner asks, after the module build is complete. It takes over P57.6 and the P10.7 seed. Its seed, UAT script and UAT follow P62 (D-98).
+- **Architecture and code health — [P63](#p63):** ⬜ planned for a future kickoff. Detailed assessment and owner approval come before code changes; timing is unassigned and P61 is not blocked.
 - **Everyday polish and admin confidence — P58–P60 (D-96, DD-11):** 🟡 P58, P59 and P60 are on beta/testdb. Owner UAT and main release remain separate.
 - **B4 and P44:** P39.5/P39.7, the approved P40 scope, P43.1/P43.2/P43.3/P43.5 and P44's earlier scope are on beta/testdb. P43.4 and P44.5 are now on beta/testdb under D-86. Next needs owner UAT and the still-open compatibility-only rollback reader; rule publication stays locked pending qualified legal review.
 - **P45:** D-76/MTG-6/7 are implemented, verified and on beta/testdb in the `meeting` module, with the current PRD, design, database and API contracts updated. Owner UAT and main/live release remain separate; P43.5 is separate and not a P45 prerequisite.
