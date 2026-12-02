@@ -14,13 +14,13 @@ import {
   type RequestFormAction,
 } from './action-form';
 import { PRIORITY_OPTIONS } from './priority-field';
+import { DEFAULT_COMMITTEE_ESCALATION_DAYS } from '@/modules/service-requests/schemas/record-validation';
 import {
-  DEFAULT_COMMITTEE_ESCALATION_DAYS,
   type ServiceRequestCategory,
   type ServiceRequestEscalationDelivery,
   type ServiceRequestEscalationSettings,
-  type ServiceRequestTarget,
-} from '@/modules/service-requests/schemas/validation';
+} from '@/modules/service-requests/schemas/record-validation';
+import type { ServiceRequestTarget } from '@/modules/service-requests/schemas/report-validation';
 
 const fieldClass =
   'min-h-12 w-full min-w-0 rounded-md border border-rule-strong bg-surface px-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus';

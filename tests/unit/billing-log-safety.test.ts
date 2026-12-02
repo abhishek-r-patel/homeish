@@ -11,6 +11,15 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('server-only', () => ({}));
+vi.mock('../../src/core/config/public-env', () => ({
+  publicEnvironment: {
+    NEXT_PUBLIC_APP_ENV: 'local',
+    NEXT_PUBLIC_APP_URL: 'https://homeish.example.test',
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: 'synthetic-public-key',
+    NEXT_PUBLIC_SUPABASE_URL: 'https://billing-fixture.example.test',
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: 'synthetic-public-vapid-key',
+  },
+}));
 vi.mock('../../src/core/config/server-env', () => ({
   serverEnvironment: { server: { APP_VERSION: 'test-version' } },
 }));
@@ -23,6 +32,7 @@ vi.mock('../../src/core/logging/sentry', () => ({
 
 import { AppError } from '../../src/core/errors';
 import { billingRpc } from '../../src/modules/billing/server/queries';
+import { warnBillingBestEffort } from '../../src/modules/billing/server/service-helpers';
 import { logUnexpectedError } from '../../src/core/logging/error-logger';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -166,5 +176,16 @@ describe('billing log safety', () => {
       reason: 'duplicate_reference',
     });
     expectNoSecrets(error);
+  });
+
+  it('does not replace a billing result when request logging throws', () => {
+    const context = contextWith();
+    context.logger.warn = vi.fn(() => {
+      throw new Error('logger unavailable');
+    });
+
+    expect(() =>
+      warnBillingBestEffort(context, 'billing.qr_view_failed'),
+    ).not.toThrow();
   });
 });

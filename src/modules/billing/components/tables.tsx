@@ -9,8 +9,8 @@ import { useUiTranslator } from '@/components/ui/language';
 import type {
   BillingBill,
   BillingLedgerEntry,
-  BillingPayment,
 } from '@/modules/billing/schemas/validation';
+import type { BillingPayment } from '@/modules/billing/schemas/payment-validation';
 import { billingMoney as rupees } from './presentation';
 import { textLinkClass } from './styles';
 

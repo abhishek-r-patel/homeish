@@ -8,7 +8,7 @@ import { PRIORITY_OPTIONS } from './priority-field';
 import type {
   ServiceRequestReport,
   ServiceRequestRoundsReport,
-} from '@/modules/service-requests/schemas/validation';
+} from '@/modules/service-requests/schemas/report-validation';
 
 const cellClass = 'border-b border-rule px-space-2 py-space-2 text-left';
 

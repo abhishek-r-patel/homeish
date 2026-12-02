@@ -15,11 +15,11 @@ import {
   isUuid,
   todayInTimeZone,
 } from '../../src/modules/billing/server/format';
+import { billingBillDetailsSchema } from '../../src/modules/billing/schemas/validation';
 import {
-  billingBillDetailsSchema,
   billingReceiptSchema,
   exportJobSchema,
-} from '../../src/modules/billing/schemas/validation';
+} from '../../src/modules/billing/schemas/report-validation';
 import { notificationPath } from '../../src/core/notifications/links';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';

@@ -17,7 +17,7 @@ import { PRIORITY_OPTIONS } from './priority-field';
 import type {
   ServiceRequestIntakeOptions,
   ServiceRequestRoundsToday,
-} from '@/modules/service-requests/schemas/validation';
+} from '@/modules/service-requests/schemas/report-validation';
 
 const fieldClass =
   'min-h-12 w-full min-w-0 rounded-md border border-rule-strong bg-surface px-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus';

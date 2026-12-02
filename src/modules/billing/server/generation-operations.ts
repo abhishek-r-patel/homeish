@@ -11,17 +11,21 @@ import { billingRpc as rpc } from './queries';
 import {
   billingBillDetailsSchema,
   billingBillSchema,
-  billingDashboardInputSchema,
-  billingReportSummarySchema,
-  billingGenerationResultSchema,
-  billingGenerationCompletionSchema,
   billingLedgerEntrySchema,
-  billingPreviewInputSchema,
-  billingPreviewSchema,
   billingSettingsSchema,
   chargeTypeSchema,
   DEFAULT_BILLING_SETTINGS,
 } from '../schemas/validation';
+import {
+  billingGenerationResultSchema,
+  billingGenerationCompletionSchema,
+  billingPreviewInputSchema,
+  billingPreviewSchema,
+} from '../schemas/generation-validation';
+import {
+  billingDashboardInputSchema,
+  billingReportSummarySchema,
+} from '../schemas/report-validation';
 import { formatBillingDate, formatBillingPeriod, formatRupees } from './format';
 
 import { getContext, parseInput } from './service-helpers';

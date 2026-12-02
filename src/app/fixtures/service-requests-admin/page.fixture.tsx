@@ -14,9 +14,9 @@ import {
   serviceRequestEscalationSettingsInputSchema,
   type ServiceRequestCategory,
   type ServiceRequestEscalationSettings,
-} from '@/modules/service-requests/schemas/validation';
+} from '@/modules/service-requests/schemas/record-validation';
 import { ServiceRequestReportView } from '@/modules/service-requests/components/report';
-import type { ServiceRequestReport } from '@/modules/service-requests/schemas/validation';
+import type { ServiceRequestReport } from '@/modules/service-requests/schemas/report-validation';
 
 const report = {
   from_month: '2026-10',

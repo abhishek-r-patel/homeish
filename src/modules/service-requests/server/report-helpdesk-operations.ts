@@ -12,15 +12,17 @@ import {
 } from './queries';
 import {
   serviceRequestEscalationRespondInputSchema,
-  serviceRequestEscalationStepSchema,
   serviceRequestFollowUpInputSchema,
   serviceRequestHoldInputSchema,
   serviceRequestIdInputSchema,
   serviceRequestLogInputSchema,
   serviceRequestPriorityChangeInputSchema,
+} from '../schemas/input-validation';
+import { serviceRequestTargetsInputSchema } from '../schemas/report-validation';
+import {
+  serviceRequestEscalationStepSchema,
   serviceRequestSchema,
-  serviceRequestTargetsInputSchema,
-} from '../schemas/validation';
+} from '../schemas/record-validation';
 import { getContext, parseInput } from './service-helpers';
 export async function getServiceRequestReportWorkspace() {
   const { context, societyId } = await getContext('request:report');

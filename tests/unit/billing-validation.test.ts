@@ -2,19 +2,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   billingSettingsSchema,
-  billingEstimateInputSchema,
-  billingFineInputSchema,
-  billingWaiveInputSchema,
-  billingPaymentConfirmInputSchema,
-  billingPaymentRecordInputSchema,
-  billingPaymentRejectInputSchema,
-  billingPaymentSubmitInputSchema,
-  billingPaymentSchema,
-  billingPaymentPlanCancelInputSchema,
-  billingPaymentPlanInputSchema,
-  billingRecoveryActionInputSchema,
-  billingCollectionEfficiencyInputSchema,
-  billingCollectionEfficiencySchema,
   chargeFormSchema,
   DEFAULT_BILLING_SETTINGS,
   billingInterestRateInputSchema,
@@ -22,6 +9,23 @@ import {
   rupeesFromPaise,
   rupeesSchema,
 } from '../../src/modules/billing/schemas/validation';
+import { billingEstimateInputSchema } from '../../src/modules/billing/schemas/generation-validation';
+import {
+  billingFineInputSchema,
+  billingWaiveInputSchema,
+  billingPaymentConfirmInputSchema,
+  billingPaymentRecordInputSchema,
+  billingPaymentRejectInputSchema,
+  billingPaymentSubmitInputSchema,
+  billingPaymentSchema,
+} from '../../src/modules/billing/schemas/payment-validation';
+import {
+  billingPaymentPlanCancelInputSchema,
+  billingPaymentPlanInputSchema,
+  billingRecoveryActionInputSchema,
+  billingCollectionEfficiencyInputSchema,
+  billingCollectionEfficiencySchema,
+} from '../../src/modules/billing/schemas/recovery-validation';
 import {
   billingDuesFollowUpCsv,
   billingMonthlyCollectionTotals,

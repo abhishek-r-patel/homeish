@@ -14,18 +14,24 @@ import { sendBillingReceiptEmailPrivileged } from '../../../core/privileged';
 
 import { billingRpc as rpc, readBillingPaymentDetails } from './queries';
 import {
+  paymentDetailsInputSchema,
+  paymentDetailsSchema,
+} from '../schemas/validation';
+import {
   billingPaymentConfirmInputSchema,
   billingPaymentRecordInputSchema,
   billingPaymentRejectInputSchema,
   billingPaymentSchema,
   billingPaymentSubmitInputSchema,
-  billingReceiptSchema,
-  paymentDetailsInputSchema,
-  paymentDetailsSchema,
-} from '../schemas/validation';
+} from '../schemas/payment-validation';
+import { billingReceiptSchema } from '../schemas/report-validation';
 import { formatRupees } from './format';
 
-import { getContext, parseInput } from './service-helpers';
+import {
+  getContext,
+  parseInput,
+  warnBillingBestEffort,
+} from './service-helpers';
 export async function submitBillingPayment(input: unknown, requestId: string) {
   const { context, societyId } = await getContext(
     'billing:payments:submit',
@@ -216,7 +222,7 @@ export async function updateBillingPaymentDetails(
       if (error) throw new Error('QR cleanup failed.');
     } catch {
       cleanupFailed = true;
-      context.logger.warn('billing.qr_cleanup_failed');
+      warnBillingBestEffort(context, 'billing.qr_cleanup_failed');
     }
   }
   return {
@@ -284,6 +290,6 @@ async function emailBillingReceipt(
       textContent: lines.join('\n'),
     });
   } catch {
-    context.logger.warn('billing.receipt_email_failed');
+    warnBillingBestEffort(context, 'billing.receipt_email_failed');
   }
 }

@@ -8,8 +8,6 @@ import { hasPermission } from '../../../core/permissions';
 import { getModuleSettingAccess } from '../../../core/modules/setting-access';
 import { billingRpc as rpc, readBillingPaymentDetails } from './queries';
 import {
-  billingEstimateInputSchema,
-  billingEstimateSchema,
   billingInterestRateInputSchema,
   billingInterestSettingsSchema,
   billingSettingsUpdateInputSchema,
@@ -18,6 +16,10 @@ import {
   chargeTypeSchema,
   DEFAULT_BILLING_SETTINGS,
 } from '../schemas/validation';
+import {
+  billingEstimateInputSchema,
+  billingEstimateSchema,
+} from '../schemas/generation-validation';
 
 import { getContext, parseInput } from './service-helpers';
 

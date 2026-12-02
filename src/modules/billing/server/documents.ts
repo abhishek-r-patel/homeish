@@ -12,11 +12,11 @@ import {
   formatBillingTimestamp,
   formatRupees,
 } from './format';
+import { type BillingBillDetails } from '../schemas/validation';
 import {
-  type BillingBillDetails,
   type BillingReceipt,
   type ExportJob,
-} from '../schemas/validation';
+} from '../schemas/report-validation';
 
 export { toCsv } from '../../../core/csv/serialize';
 

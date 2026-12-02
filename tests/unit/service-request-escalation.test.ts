@@ -8,7 +8,7 @@ import {
 import {
   serviceRequestCategoryInputSchema,
   serviceRequestEscalationSettingsInputSchema,
-} from '../../src/modules/service-requests/schemas/validation';
+} from '../../src/modules/service-requests/schemas/record-validation';
 
 function recipient(
   index: number,

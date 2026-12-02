@@ -13,15 +13,17 @@ import {
   serviceRequestAssignInputSchema,
   serviceRequestCommentInputSchema,
   serviceRequestCreateInputSchema,
-  serviceRequestDetailSchema,
   serviceRequestIdInputSchema,
   serviceRequestReasonInputSchema,
   serviceRequestRateInputSchema,
-  serviceRequestSchema,
   serviceRequestStatusInputSchema,
+} from '../schemas/input-validation';
+import {
+  serviceRequestDetailSchema,
+  serviceRequestSchema,
   serviceRequestUpvoteInputSchema,
   serviceRequestUpvoteSchema,
-} from '../schemas/validation';
+} from '../schemas/record-validation';
 import { getContext, parseInput } from './service-helpers';
 export async function createServiceRequest(input: unknown, requestId: string) {
   const { context, societyId } = await getContext(

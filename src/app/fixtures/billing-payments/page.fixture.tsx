@@ -3,7 +3,7 @@
 
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { PaymentReviewQueue } from '@/modules/billing/components/admin-panels';
+import { PaymentReviewQueue } from '@/modules/billing/components/payment-review';
 import { BillingPayForm } from '@/modules/billing/components/pay-form';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
@@ -14,7 +14,7 @@ import {
   billingPaymentRejectInputSchema,
   billingPaymentSubmitInputSchema,
   type BillingPayment,
-} from '@/modules/billing/schemas/validation';
+} from '@/modules/billing/schemas/payment-validation';
 import { publicEnvironment } from '@/core/config/public-env';
 
 const unitId = '0f8f5a3e-9f43-4d0e-8e8c-7d3b0c9a1e21';

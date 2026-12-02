@@ -13,12 +13,16 @@ import {
 import {
   billingBillSchema,
   billingLedgerEntrySchema,
-  billingPaymentSchema,
   billingSettingsSchema,
   DEFAULT_BILLING_SETTINGS,
 } from '../schemas/validation';
+import { billingPaymentSchema } from '../schemas/payment-validation';
 
-import { getContext, parseInput } from './service-helpers';
+import {
+  getContext,
+  parseInput,
+  warnBillingBestEffort,
+} from './service-helpers';
 import { readBillingReceipt } from './payment-operations';
 export async function getBillingReceipt(paymentId: string) {
   const { context, societyId } = await getContext('billing:payments:read');
@@ -113,7 +117,8 @@ export async function getResidentBilling() {
     const { data, error } = await context.db.storage
       .from('society-assets')
       .createSignedUrl(paymentDetails.qr_path, 300);
-    if (error || !data) context.logger.warn('billing.qr_view_failed');
+    if (error || !data)
+      warnBillingBestEffort(context, 'billing.qr_view_failed');
     else qrUrl = data.signedUrl;
   }
   return {

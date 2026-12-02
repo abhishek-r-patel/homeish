@@ -8,7 +8,7 @@ import { Card, StatusChip } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { publicEnvironment } from '@/core/config/public-env';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import { serviceRequestCreateInputSchema } from '@/modules/service-requests/schemas/validation';
+import { serviceRequestCreateInputSchema } from '@/modules/service-requests/schemas/input-validation';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const unitId = '5a696d6f-774c-41d1-ae47-6254d4a8f4cf';

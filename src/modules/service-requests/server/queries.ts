@@ -10,20 +10,22 @@ import { retryOnceOnDuplicate } from '../../../core/db/retry-on-duplicate';
 import { invokeUntypedRpc } from '../../../core/db/untyped-rpc';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import type { RequestContext } from '../../../core/tenancy/request-context';
+import { serviceRequestSettingsSchema } from '../schemas/validation';
+import { serviceRequestTargetSchema } from '../schemas/report-validation';
 import {
   serviceRequestAssigneeSchema,
   serviceRequestCategorySchema,
   serviceRequestDashboardSchema,
   serviceRequestDetailSchema,
   serviceRequestEscalationSettingsSchema,
+  serviceRequestSummarySchema,
+} from '../schemas/record-validation';
+import {
   serviceRequestIntakeOptionsSchema,
   serviceRequestReportSchema,
   serviceRequestRoundsReportSchema,
   serviceRequestRoundsTodaySchema,
-  serviceRequestSummarySchema,
-  serviceRequestSettingsSchema,
-  serviceRequestTargetSchema,
-} from '../schemas/validation';
+} from '../schemas/report-validation';
 
 const requestListSchema = z.array(serviceRequestSummarySchema);
 

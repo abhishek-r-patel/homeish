@@ -13,10 +13,10 @@ import { Card } from '@/components/ui/data-display';
 import { ServiceRequestActionForm } from './action-form';
 import { PRIORITY_OPTIONS } from './priority-field';
 import type {
-  ServiceRequestEscalationStep,
   ServiceRequestPriority,
   ServiceRequestStatus,
 } from '@/modules/service-requests/schemas/validation';
+import type { ServiceRequestEscalationStep } from '@/modules/service-requests/schemas/record-validation';
 
 const fieldClass =
   'min-h-12 w-full min-w-0 rounded-md border border-rule-strong bg-surface px-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus';

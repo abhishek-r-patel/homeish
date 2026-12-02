@@ -7,7 +7,7 @@ import {
   serviceRequestInspectionPointSchema,
   serviceRequestRoundCheckInputSchema,
   serviceRequestRoundCheckSchema,
-} from '../schemas/validation';
+} from '../schemas/report-validation';
 import { getContext, parseInput } from './service-helpers';
 export async function saveServiceRequestInspectionPoint(
   input: unknown,

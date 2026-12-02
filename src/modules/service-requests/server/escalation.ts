@@ -3,7 +3,7 @@ import type {
   EmailDeliveryResult,
   TransactionalEmail,
 } from '../../../core/notifications/email';
-import type { ServiceRequestEscalationLevel } from '../schemas/validation';
+import type { ServiceRequestEscalationLevel } from '../schemas/record-validation';
 
 export type ServiceRequestEscalationEmail = {
   email: string;

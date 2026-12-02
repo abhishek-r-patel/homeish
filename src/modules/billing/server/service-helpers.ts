@@ -45,3 +45,14 @@ export function parseInput<T>(schema: z.ZodType<T>, input: unknown): T {
     ),
   );
 }
+
+export function warnBillingBestEffort(
+  context: Awaited<ReturnType<typeof buildRequestContext>>,
+  event: string,
+) {
+  try {
+    context.logger.warn(event);
+  } catch {
+    // Observability failure must not replace a completed Billing result.
+  }
+}

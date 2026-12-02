@@ -7,7 +7,7 @@ import {
   serviceRequestCategorySchema,
   serviceRequestEscalationSettingsInputSchema,
   serviceRequestEscalationSettingsSchema,
-} from '../schemas/validation';
+} from '../schemas/record-validation';
 import { getContext, parseInput } from './service-helpers';
 export async function saveServiceRequestEscalationSettings(
   input: unknown,
