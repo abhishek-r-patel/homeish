@@ -3,18 +3,18 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { Card, StatusChip } from '@/components/ui/data-display';
-import { ServiceRequestDetailControls } from '@/components/service-requests/detail-controls';
+import { ServiceRequestDetailControls } from '@/modules/service-requests/components/detail-controls';
 import {
   ESCALATION_RESPONSE_LABELS,
   ServiceRequestHelpdeskControls,
-} from '@/components/service-requests/helpdesk-controls';
-import { INTAKE_SOURCE_LABELS } from '@/components/service-requests/log-form';
-import { ServiceRequestUpvote } from '@/components/service-requests/upvote';
+} from '@/modules/service-requests/components/helpdesk-controls';
+import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/log-form';
+import { ServiceRequestUpvote } from '@/modules/service-requests/components/upvote';
 import { AmcRequestLinkForm } from '@/components/amc/controls';
 import {
   getServiceRequestAssignees,
   getServiceRequestDetail,
-} from '@/core/service-requests/operations';
+} from '@/modules/service-requests/server/operations';
 import { setServiceRequestUpvoteAction } from '../actions';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';

@@ -15,7 +15,7 @@ import {
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { ServiceRequestActionForm } from './action-form';
-import type { ServiceRequestStatus } from '@/core/service-requests/validation';
+import type { ServiceRequestStatus } from '@/modules/service-requests/schemas/validation';
 
 type Assignee = {
   membership_id: string;

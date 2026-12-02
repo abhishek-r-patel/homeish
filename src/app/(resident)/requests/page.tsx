@@ -2,9 +2,9 @@
 import Link from 'next/link';
 import { EmptyState } from '@/components/ui/feedback';
 import { StatusChip } from '@/components/ui/data-display';
-import { ServiceRequestUpvote } from '@/components/service-requests/upvote';
-import { getServiceRequestWorkspace } from '@/core/service-requests/operations';
-import { serviceRequestStatusSchema } from '@/core/service-requests/validation';
+import { ServiceRequestUpvote } from '@/modules/service-requests/components/upvote';
+import { getServiceRequestWorkspace } from '@/modules/service-requests/server/operations';
+import { serviceRequestStatusSchema } from '@/modules/service-requests/schemas/validation';
 import { setServiceRequestUpvoteAction } from './actions';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';

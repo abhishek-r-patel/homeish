@@ -2,8 +2,8 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ServiceRequestCreateForm } from '@/components/service-requests/create-form';
-import { getServiceRequestCreateOptions } from '@/core/service-requests/operations';
+import { ServiceRequestCreateForm } from '@/modules/service-requests/components/create-form';
+import { getServiceRequestCreateOptions } from '@/modules/service-requests/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

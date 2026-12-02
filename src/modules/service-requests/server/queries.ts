@@ -1,11 +1,15 @@
 // Read service request data through permission-checked, schema-validated RPCs.
 import 'server-only';
 import { z } from 'zod';
-import { AppError, CONFLICT_REASONS, ValidationError } from '../errors';
-import { retryOnceOnDuplicate } from '../db/retry-on-duplicate';
-import { invokeUntypedRpc } from '../db/untyped-rpc';
-import { authorizeRequest } from '../permissions/authorize';
-import type { RequestContext } from '../tenancy/request-context';
+import {
+  AppError,
+  CONFLICT_REASONS,
+  ValidationError,
+} from '../../../core/errors';
+import { retryOnceOnDuplicate } from '../../../core/db/retry-on-duplicate';
+import { invokeUntypedRpc } from '../../../core/db/untyped-rpc';
+import { authorizeRequest } from '../../../core/permissions/authorize';
+import type { RequestContext } from '../../../core/tenancy/request-context';
 import {
   serviceRequestAssigneeSchema,
   serviceRequestCategorySchema,
@@ -19,7 +23,7 @@ import {
   serviceRequestSummarySchema,
   serviceRequestSettingsSchema,
   serviceRequestTargetSchema,
-} from './validation';
+} from '../schemas/validation';
 
 const requestListSchema = z.array(serviceRequestSummarySchema);
 

@@ -10,7 +10,7 @@ import {
 } from './action-form';
 import { ServiceRequestPhotoUpload } from './photo-upload';
 import { ServiceRequestPriorityField } from './priority-field';
-import type { ServiceRequestCategory } from '@/core/service-requests/validation';
+import type { ServiceRequestCategory } from '@/modules/service-requests/schemas/validation';
 
 type RequestUnit = { id: string; number: string; block: string | null };
 

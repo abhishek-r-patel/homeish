@@ -1,6 +1,6 @@
 // Show today's daily common-area checks for housekeeping supervisors.
-import { ServiceRequestRoundsChecklist } from '@/components/service-requests/rounds';
-import { getServiceRequestRoundsWorkspace } from '@/core/service-requests/operations';
+import { ServiceRequestRoundsChecklist } from '@/modules/service-requests/components/rounds';
+import { getServiceRequestRoundsWorkspace } from '@/modules/service-requests/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

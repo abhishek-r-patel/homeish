@@ -5,19 +5,19 @@ import { Card, StatTile, StatusChip } from '@/components/ui/data-display';
 import {
   ServiceRequestCategoryManager,
   ServiceRequestEscalationSettingsForm,
-} from '@/components/service-requests/category-manager';
+} from '@/modules/service-requests/components/category-manager';
 import {
   INTAKE_SOURCE_LABELS,
   ServiceRequestLogForm,
-} from '@/components/service-requests/log-form';
+} from '@/modules/service-requests/components/log-form';
 import {
   ServiceRequestReportView,
   ServiceRequestRoundsReportView,
-} from '@/components/service-requests/report';
+} from '@/modules/service-requests/components/report';
 import {
   ServiceRequestInspectionPointManager,
   ServiceRequestRoundsChecklist,
-} from '@/components/service-requests/rounds';
+} from '@/modules/service-requests/components/rounds';
 import {
   getServiceRequestEscalationSettings,
   getServiceRequestLogOptions,
@@ -25,8 +25,8 @@ import {
   getServiceRequestRoundsWorkspace,
   getServiceRequestTargets,
   getServiceRequestWorkspace,
-} from '@/core/service-requests/operations';
-import { serviceRequestStatusSchema } from '@/core/service-requests/validation';
+} from '@/modules/service-requests/server/operations';
+import { serviceRequestStatusSchema } from '@/modules/service-requests/schemas/validation';
 import { formatLocalizedDate, formatLocalizedNumber } from '@/core/i18n/format';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';

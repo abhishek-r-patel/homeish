@@ -15,7 +15,7 @@ import { enforceRateLimit } from '../rate-limit';
 import {
   readServiceRequest,
   readServiceRequests,
-} from '../service-requests/queries';
+} from '@/modules/service-requests/server/queries';
 import {
   buildRequestContext,
   type RequestContext,

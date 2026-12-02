@@ -1,7 +1,7 @@
 // Let housekeeping supervisors log a request reported by a resident or found on site.
 import { Card } from '@/components/ui/data-display';
-import { ServiceRequestLogForm } from '@/components/service-requests/log-form';
-import { getServiceRequestLogOptions } from '@/core/service-requests/operations';
+import { ServiceRequestLogForm } from '@/modules/service-requests/components/log-form';
+import { getServiceRequestLogOptions } from '@/modules/service-requests/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

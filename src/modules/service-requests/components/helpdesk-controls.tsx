@@ -16,7 +16,7 @@ import type {
   ServiceRequestEscalationStep,
   ServiceRequestPriority,
   ServiceRequestStatus,
-} from '@/core/service-requests/validation';
+} from '@/modules/service-requests/schemas/validation';
 
 const fieldClass =
   'min-h-12 w-full min-w-0 rounded-md border border-rule-strong bg-surface px-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus';

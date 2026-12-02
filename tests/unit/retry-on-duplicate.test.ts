@@ -45,7 +45,7 @@ describe('serviceRequestRpc duplicate retry', () => {
 
   it('returns the original request when the create call lost the race', async () => {
     const { serviceRequestRpc } =
-      await import('../../src/core/service-requests/queries');
+      await import('../../src/modules/service-requests/server/queries');
     const rpc = vi
       .fn()
       .mockResolvedValueOnce({
@@ -67,7 +67,7 @@ describe('serviceRequestRpc duplicate retry', () => {
 
   it('keeps mapping duplicates to conflicts when retry is not requested', async () => {
     const { serviceRequestRpc } =
-      await import('../../src/core/service-requests/queries');
+      await import('../../src/modules/service-requests/server/queries');
     const rpc = vi.fn().mockResolvedValue({
       data: null,
       error: { code: '23505', message: 'duplicate key', hint: 'stale_record' },

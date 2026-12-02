@@ -9,7 +9,7 @@ import {
   serviceRequestRoundCheckInputSchema,
   serviceRequestSettingsSchema,
   serviceRequestTargetsInputSchema,
-} from '../../src/core/service-requests/validation';
+} from '../../src/modules/service-requests/schemas/validation';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const unitId = '5a696d6f-774c-41d1-ae47-6254d4a8f4cf';

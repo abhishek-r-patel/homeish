@@ -13,7 +13,7 @@ import {
 import {
   DEFAULT_SERVICE_REQUEST_SETTINGS,
   serviceRequestSettingsSchema,
-} from '../service-requests/validation';
+} from '@/modules/service-requests/schemas/validation';
 import {
   DEFAULT_STAFF_SETTINGS,
   staffSettingsSchema,

@@ -2,8 +2,8 @@
 import 'server-only';
 import { invokeUntypedRpc } from '../db/untyped-rpc';
 import { createRequestId } from '../errors';
-import { deliverServiceRequestEscalationEmails } from '../service-requests/escalation';
-import { serviceRequestEscalationRunSchema } from '../service-requests/validation';
+import { deliverServiceRequestEscalationEmails } from '@/modules/service-requests/server/escalation';
+import { serviceRequestEscalationRunSchema } from '@/modules/service-requests/schemas/validation';
 import { sendNotificationPushesForRequest } from './notification-delivery';
 import { privilegedClient } from './server-client';
 import { sendTransactionalEmail } from './transactional-email';

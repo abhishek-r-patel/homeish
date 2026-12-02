@@ -5,8 +5,8 @@ import { useState } from 'react';
 import {
   ServiceRequestCategoryManager,
   ServiceRequestEscalationSettingsForm,
-} from '@/components/service-requests/category-manager';
-import type { RequestFormAction } from '@/components/service-requests/action-form';
+} from '@/modules/service-requests/components/category-manager';
+import type { RequestFormAction } from '@/modules/service-requests/components/action-form';
 import { Card } from '@/components/ui/data-display';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import {
@@ -14,9 +14,9 @@ import {
   serviceRequestEscalationSettingsInputSchema,
   type ServiceRequestCategory,
   type ServiceRequestEscalationSettings,
-} from '@/core/service-requests/validation';
-import { ServiceRequestReportView } from '@/components/service-requests/report';
-import type { ServiceRequestReport } from '@/core/service-requests/validation';
+} from '@/modules/service-requests/schemas/validation';
+import { ServiceRequestReportView } from '@/modules/service-requests/components/report';
+import type { ServiceRequestReport } from '@/modules/service-requests/schemas/validation';
 
 const report = {
   from_month: '2026-10',

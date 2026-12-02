@@ -2,13 +2,13 @@
 'use client';
 
 import { useState } from 'react';
-import { ServiceRequestCreateForm } from '@/components/service-requests/create-form';
-import { ServiceRequestActionForm } from '@/components/service-requests/action-form';
+import { ServiceRequestCreateForm } from '@/modules/service-requests/components/create-form';
+import { ServiceRequestActionForm } from '@/modules/service-requests/components/action-form';
 import { Card, StatusChip } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { publicEnvironment } from '@/core/config/public-env';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import { serviceRequestCreateInputSchema } from '@/core/service-requests/validation';
+import { serviceRequestCreateInputSchema } from '@/modules/service-requests/schemas/validation';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const unitId = '5a696d6f-774c-41d1-ae47-6254d4a8f4cf';

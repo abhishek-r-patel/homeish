@@ -2,7 +2,7 @@
 'use client';
 
 import { useUiTranslator } from '@/components/ui/language';
-import type { ServiceRequestPriority } from '@/core/service-requests/validation';
+import type { ServiceRequestPriority } from '@/modules/service-requests/schemas/validation';
 
 export const PRIORITY_OPTIONS = [
   {
