@@ -1,17 +1,17 @@
 // Enforce factual compliance and shared data-cleanup operations at the Core boundary.
 import 'server-only';
 import { z } from 'zod';
-import { AppError, createRequestId } from '../errors';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
-import { authorizeRequest } from '../permissions/authorize';
-import { buildRequestContext } from '../tenancy/request-context';
+import { AppError, createRequestId } from '../../../core/errors';
+import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import { authorizeRequest } from '../../../core/permissions/authorize';
+import { buildRequestContext } from '../../../core/tenancy/request-context';
 import {
   complianceEntryInputSchema,
   complianceRemindersInputSchema,
   complianceWorkspaceSchema,
   dataCleanupRuleInputSchema,
   dataCleanupRulesSchema,
-} from './validation';
+} from '../schemas/validation';
 
 async function complianceContext(
   permission: 'compliance:read' | 'compliance:manage',

@@ -2,7 +2,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
-import { getDocumentWorkspace } from '../../../core/document/operations';
+import { getDocumentWorkspace } from '../../document/server/operations';
 import {
   AppError,
   ConflictError,

@@ -6,7 +6,7 @@ import {
   DOCUMENT_FOLDER_AUDIENCE_LABELS,
   DOCUMENT_UNIT_AUDIENCE_LABELS,
   documentUnitLabel,
-} from '@/core/document/presentation';
+} from '@/modules/document/server/presentation';
 import {
   DOCUMENT_FOLDER_AUDIENCES,
   DOCUMENT_UNIT_AUDIENCES,
@@ -23,7 +23,7 @@ import {
   type DocumentItem,
   type DocumentVersion,
   type DocumentWorkspace,
-} from '@/core/document/validation';
+} from '@/modules/document/schemas/validation';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';

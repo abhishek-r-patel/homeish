@@ -1,6 +1,6 @@
 // Verify official case dates, closure and corrections stay factual.
 import { describe, expect, it } from 'vitest';
-import { officialCaseInputSchema } from '../../src/core/document/official-cases-validation';
+import { officialCaseInputSchema } from '../../src/modules/document/schemas/official-cases-validation';
 
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const base = {

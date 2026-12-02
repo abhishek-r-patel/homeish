@@ -25,7 +25,7 @@ import {
   formatSosTimestamp,
   sosRecipientSummary,
   sosTelHref,
-} from '@/core/sos/presentation';
+} from '@/modules/sos/server/presentation';
 import {
   SOS_CATEGORIES,
   SOS_CLOSE_REASONS,
@@ -46,7 +46,7 @@ import {
   type SosContact,
   type SosResidentScope,
   type SosWorkspace,
-} from '@/core/sos/validation';
+} from '@/modules/sos/schemas/validation';
 import { Button } from '@/components/ui/button';
 import { RadioGroup, SwitchInput } from '@/components/ui/choice-controls';
 import { Combobox } from '@/components/ui/combobox';

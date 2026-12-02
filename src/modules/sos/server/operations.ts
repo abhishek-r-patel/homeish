@@ -1,12 +1,12 @@
 // Authorise emergency SOS operations and validate their database contracts.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
-import { AppError, ConflictError, createRequestId } from '../errors';
-import { authorizeRequest } from '../permissions/authorize';
-import { enforceRateLimit } from '../rate-limit';
-import { buildRequestContext } from '../tenancy/request-context';
-import { canAdminEditAllModuleSettings } from '../modules/setting-access';
+import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import { AppError, ConflictError, createRequestId } from '../../../core/errors';
+import { authorizeRequest } from '../../../core/permissions/authorize';
+import { enforceRateLimit } from '../../../core/rate-limit';
+import { buildRequestContext } from '../../../core/tenancy/request-context';
+import { canAdminEditAllModuleSettings } from '../../../core/modules/setting-access';
 import {
   sosAlertInputSchema,
   sosCloseInputSchema,
@@ -17,7 +17,7 @@ import {
   sosSettingsInputSchema,
   sosUpdateInputSchema,
   sosWorkspaceSchema,
-} from './validation';
+} from '../schemas/validation';
 
 async function getContext(
   permission: string,

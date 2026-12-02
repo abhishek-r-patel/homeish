@@ -1,14 +1,14 @@
 // Issue private document upload tokens and audited, short-lived download links.
 import 'server-only';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
-import { enforceRateLimit } from '../rate-limit';
+import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import { enforceRateLimit } from '../../../core/rate-limit';
 import { getDocumentContext } from './operations';
 import { documentUploadPath } from './presentation';
 import {
   documentDownloadInputSchema,
   documentDownloadSchema,
   documentUploadInputSchema,
-} from './validation';
+} from '../schemas/validation';
 
 export const DOCUMENT_BUCKET = 'document-files';
 export const DOCUMENT_LINK_SECONDS = 300;

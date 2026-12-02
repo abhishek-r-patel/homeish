@@ -1,7 +1,7 @@
 // Present emergency alerts, responder choices and tap-to-call contacts.
-import { formatLocalizedDateTime } from '../i18n/format';
-import type { Locale } from '../i18n/locale';
-import { translateMessage } from '../i18n/messages';
+import { formatLocalizedDateTime } from '../../../core/i18n/format';
+import type { Locale } from '../../../core/i18n/locale';
+import { translateMessage } from '../../../core/i18n/messages';
 import type {
   SosAlert,
   SosBannerAlert,
@@ -9,7 +9,7 @@ import type {
   SosCloseReason,
   SosResidentScope,
   SosStatus,
-} from './validation';
+} from '../schemas/validation';
 
 export const SOS_CATEGORY_LABELS: Record<SosCategory, string> = {
   medical: 'Medical',

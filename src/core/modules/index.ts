@@ -37,12 +37,12 @@ import {
 import {
   DEFAULT_DOCUMENT_SETTINGS,
   documentSettingsSchema,
-} from '../document/validation';
+} from '@/modules/document/schemas/validation';
 import {
   DEFAULT_PARKING_SETTINGS,
   parkingSettingsSchema,
 } from '../../modules/parking/schemas/validation';
-import { DEFAULT_SOS_SETTINGS, sosSettingsSchema } from '../sos/validation';
+import { DEFAULT_SOS_SETTINGS, sosSettingsSchema } from '@/modules/sos/schemas/validation';
 import {
   DEFAULT_VENDOR_SETTINGS,
   vendorSettingsSchema,

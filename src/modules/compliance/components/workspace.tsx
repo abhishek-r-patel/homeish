@@ -8,13 +8,13 @@ import {
   saveComplianceEntryAction,
   saveComplianceRemindersAction,
 } from '@/app/(admin)/admin/compliance/actions';
-import type { ComplianceWorkspace } from '@/core/compliance/validation';
+import type { ComplianceWorkspace } from '@/modules/compliance/schemas/validation';
 import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { TextInput } from '@/components/ui/text-input';
 import { documentDownloadAction } from '@/app/(resident)/documents/actions';
-import { DocumentDownloadButton } from '@/components/document/files';
+import { DocumentDownloadButton } from '@/modules/document/components/files';
 
 const control =
   'min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3';

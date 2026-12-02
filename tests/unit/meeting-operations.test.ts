@@ -28,7 +28,7 @@ vi.mock('../../src/core/permissions/authorize', () => ({
 vi.mock('../../src/core/privileged/notification-delivery', () => ({
   sendNotificationPushesForRequest: mocks.sendPushes,
 }));
-vi.mock('../../src/core/document/operations', () => ({
+vi.mock('../../src/modules/document/server/operations', () => ({
   getDocumentWorkspace: vi.fn(),
 }));
 vi.mock('../../src/modules/poll/server/operations', () => ({

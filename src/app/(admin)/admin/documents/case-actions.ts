@@ -6,7 +6,7 @@ import {
   linkOfficialCaseEvidence,
   saveOfficialCase,
   saveOfficialCaseReminders,
-} from '@/core/document/official-cases';
+} from '@/modules/document/server/official-cases';
 import { ValidationError } from '@/core/errors';
 
 function input(formData: FormData) {

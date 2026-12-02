@@ -30,7 +30,7 @@ import type { MessageValues } from '../core/i18n/messages';
 import { Dialog } from './ui/dialog';
 import { ModuleIcon } from './ui/module-icon';
 import { NotificationBell } from './notifications/notification-bell';
-import { SosAlertBanner } from './sos/alert-banner';
+import { SosAlertBanner } from '@/modules/sos/components/alert-banner';
 import { useLanguage } from './language-provider';
 import { LanguageSelector } from './language-selector';
 import {

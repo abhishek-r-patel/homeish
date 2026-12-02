@@ -1,6 +1,6 @@
 // Load document screens through authorised operations and map failures to safe route states.
 import 'server-only';
-import { AppError } from '../../core/errors';
+import { AppError } from '../../../core/errors';
 import {
   getDocument,
   getDocumentWorkspace,
@@ -10,8 +10,8 @@ import {
   listGovernanceSources,
   listDocuments,
   listPublishedHouseRules,
-} from '../../core/document/operations';
-import { documentSearchSchema } from '../../core/document/validation';
+} from '../server/operations';
+import { documentSearchSchema } from '../schemas/validation';
 import {
   DOCUMENT_PAGE_SIZE,
   DocumentRouteState,
@@ -20,8 +20,8 @@ import {
   type DocumentMode,
 } from './workspace';
 import type { GovernanceSelection } from './governance';
-import type { DocumentGovernanceSourceKind } from '@/core/document/validation';
-import { getOfficialCaseWorkspace } from '@/core/document/official-cases';
+import type { DocumentGovernanceSourceKind } from '@/modules/document/schemas/validation';
+import { getOfficialCaseWorkspace } from '@/modules/document/server/official-cases';
 
 export type DocumentPageSearch = Record<string, string | string[] | undefined>;
 export const DOCUMENT_PAGE_METADATA = {

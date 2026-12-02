@@ -5,7 +5,7 @@ import { ErrorPanel } from '@/components/ui/feedback';
 import { JoinCodeControls } from '@/components/society/join-code-controls';
 import { LanguageSettingsControls } from '@/components/society/language-settings-controls';
 import { AmenityCalendarSettings } from '@/modules/amenity/components/settings';
-import { DataCleanupControls } from '@/components/compliance/data-cleanup';
+import { DataCleanupControls } from '@/modules/compliance/components/data-cleanup';
 import { AppError, createRequestId } from '@/core/errors';
 import { getAmenityCalendarSettings } from '@/modules/amenity/server/operations';
 import {
@@ -14,7 +14,7 @@ import {
 } from '@/core/society/operations';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { translateMessage } from '@/core/i18n/messages';
-import { getDataCleanupRules } from '@/core/compliance/operations';
+import { getDataCleanupRules } from '@/modules/compliance/server/operations';
 import { getManagingBodyName } from '@/core/tenancy/workspace-settings';
 import { ManagingBodyName } from '@/components/society/managing-body-name';
 import { GettingStartedControl } from '@/components/society/getting-started-control';

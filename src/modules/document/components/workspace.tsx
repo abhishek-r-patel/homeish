@@ -8,7 +8,7 @@ import {
   documentFileKind,
   documentUnitLabel,
   formatDocumentFileSize,
-} from '@/core/document/presentation';
+} from '@/modules/document/server/presentation';
 import type {
   DocumentDetail,
   DocumentGovernanceRecord,
@@ -16,7 +16,7 @@ import type {
   DocumentList,
   DocumentWorkspace,
   DocumentPublishedHouseRule,
-} from '@/core/document/validation';
+} from '@/modules/document/schemas/validation';
 import { TenancyDocumentLink } from '@/components/tenancy/documents';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/data-display';
@@ -48,9 +48,9 @@ import {
   type GovernanceHistory,
   type GovernanceSelection,
 } from './governance';
-import type { DocumentGovernanceSource } from '@/core/document/validation';
+import type { DocumentGovernanceSource } from '@/modules/document/schemas/validation';
 import { OfficialCasesWorkspace } from './official-cases';
-import type { OfficialCaseWorkspace } from '@/core/document/official-cases-validation';
+import type { OfficialCaseWorkspace } from '@/modules/document/schemas/official-cases-validation';
 
 export type DocumentMode = 'resident' | 'management';
 export type DocumentRouteStateKind =

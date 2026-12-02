@@ -1,12 +1,12 @@
 // Authorise Document Repository reads and admin writes through audited database RPCs.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
-import { AppError, createRequestId } from '../errors';
-import { authorizeRequest } from '../permissions/authorize';
-import { enforceRateLimit } from '../rate-limit';
-import { buildRequestContext } from '../tenancy/request-context';
-import { canAdminEditAllModuleSettings } from '../modules/setting-access';
+import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
+import { AppError, createRequestId } from '../../../core/errors';
+import { authorizeRequest } from '../../../core/permissions/authorize';
+import { enforceRateLimit } from '../../../core/rate-limit';
+import { buildRequestContext } from '../../../core/tenancy/request-context';
+import { canAdminEditAllModuleSettings } from '../../../core/modules/setting-access';
 import {
   documentArchiveInputSchema,
   documentCreateInputSchema,
@@ -33,7 +33,7 @@ import {
   documentVersionArchiveInputSchema,
   documentVersionInputSchema,
   documentWorkspaceSchema,
-} from './validation';
+} from '../schemas/validation';
 
 export async function getDocumentContext(
   permission: 'document:list' | 'document:manage',

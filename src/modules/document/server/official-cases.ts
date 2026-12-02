@@ -1,14 +1,14 @@
 // Enforce the admin-only D-86 official case boundary.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
+import { callModuleRpc, parseModuleInput } from '../../../core/db/validated-rpc';
 import { getDocumentContext } from './operations';
 import {
   officialCaseInputSchema,
   officialCaseLinkInputSchema,
   officialCaseRemindersInputSchema,
   officialCaseWorkspaceSchema,
-} from './official-cases-validation';
+} from '../schemas/official-cases-validation';
 
 export async function getOfficialCaseWorkspace() {
   const { context, societyId } = await getDocumentContext('document:list');

@@ -1,19 +1,16 @@
 // Keep open SOS alerts in front of every recipient until they dismiss them, with a repeating gate alarm.
 'use client';
 
-import { useUiTranslator } from '../ui/language';
+import { useUiTranslator } from '@/components/ui/language';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createNotificationBrowserClient } from '../../core/notifications/browser-client';
-import {
-  formatSosTimestamp,
-  sosBannerTitle,
-} from '../../core/sos/presentation';
+import { createNotificationBrowserClient } from '@/core/notifications/browser-client';
+import { formatSosTimestamp, sosBannerTitle } from '../server/presentation';
 import {
   sosBannerAlertsSchema,
   type SosBannerAlert,
-} from '../../core/sos/validation';
-import { Button } from '../ui/button';
+} from '../schemas/validation';
+import { Button } from '@/components/ui/button';
 
 export const SOS_ALARM_INTERVAL_MS = 30_000;
 const POLL_INTERVAL_MS = 30_000;
@@ -297,7 +294,7 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
     setError(null);
     try {
       const { dismissSosAlertAction } =
-        await import('../../app/(resident)/sos/actions');
+        await import('@/app/(resident)/sos/actions');
       const form = new FormData();
       form.set('input', JSON.stringify({ alertId }));
       const result = await dismissSosAlertAction(form);

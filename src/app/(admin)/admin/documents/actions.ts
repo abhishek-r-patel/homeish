@@ -4,7 +4,7 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import { prepareDocumentUpload } from '@/core/document/files';
+import { prepareDocumentUpload } from '@/modules/document/server/files';
 import {
   addDocumentVersion,
   createDocument,
@@ -16,7 +16,7 @@ import {
   setDocumentVersionArchived,
   updateDocument,
   updateDocumentReminderSettings,
-} from '@/core/document/operations';
+} from '@/modules/document/server/operations';
 
 const ROUTE = '/admin/documents';
 

@@ -1,7 +1,7 @@
 // Configure permanent opt-in cleanup for completed register records and cases.
 'use client';
 
-import type { DataCleanupRule } from '@/core/compliance/validation';
+import type { DataCleanupRule } from '@/modules/compliance/schemas/validation';
 import { saveDataCleanupRuleAction } from '@/app/(admin)/admin/compliance/actions';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { useUiTranslator } from '@/components/ui/language';

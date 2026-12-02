@@ -17,18 +17,18 @@ import {
   type SosContact,
   type SosEvent,
   type SosWorkspace,
-} from '@/core/sos/validation';
+} from '@/modules/sos/schemas/validation';
 import {
   SosRouteState,
   SosWorkspaceView,
   type SosActions,
   type SosAudience,
   type SosRouteStateKind,
-} from '@/components/sos/workspace';
+} from '@/modules/sos/components/workspace';
 import {
   SosAlertBannerView,
   type SosSoundState,
-} from '@/components/sos/alert-banner';
+} from '@/modules/sos/components/alert-banner';
 import { Banner } from '@/components/ui/feedback';
 import { CheckboxInput } from '@/components/ui/choice-controls';
 import { SelectInput } from '@/components/ui/select-input';

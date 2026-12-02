@@ -2,7 +2,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { getBillingLedger } from '@/modules/billing/server/operations';
-import { listDocuments } from '../document/operations';
+import { listDocuments } from '@/modules/document/server/operations';
 import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
 import { AppError, createRequestId } from '../errors';
 import { getParkingAdminWorkspace } from '../../modules/parking/server/operations';

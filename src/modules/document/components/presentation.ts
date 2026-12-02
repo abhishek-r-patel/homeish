@@ -3,7 +3,7 @@
 
 import { useUiTranslator } from '@/components/ui/language';
 import { formatLocalizedDate } from '@/core/i18n/format';
-import { formatDocumentDate } from '@/core/document/presentation';
+import { formatDocumentDate } from '@/modules/document/server/presentation';
 
 export function useDocumentPresentation() {
   const language = useUiTranslator();

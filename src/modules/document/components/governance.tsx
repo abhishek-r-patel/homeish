@@ -12,7 +12,7 @@ import {
   type DocumentGovernanceKind,
   type DocumentGovernanceRecord,
   type DocumentGovernanceSource,
-} from '@/core/document/validation';
+} from '@/modules/document/schemas/validation';
 import {
   saveGovernanceRecordAction,
   setGovernanceRecordArchivedAction,

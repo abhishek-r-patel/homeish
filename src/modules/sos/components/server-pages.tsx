@@ -1,9 +1,9 @@
 // Load emergency SOS screens through authorised operations for each role.
 import 'server-only';
 import type { ComponentProps } from 'react';
-import { AppError } from '../../core/errors';
-import { getSosWorkspace } from '../../core/sos/operations';
-import { sosHistorySearchSchema } from '../../core/sos/validation';
+import { AppError } from '../../../core/errors';
+import { getSosWorkspace } from '../server/operations';
+import { sosHistorySearchSchema } from '../schemas/validation';
 import { SosRouteState, SosWorkspaceView, type SosAudience } from './workspace';
 
 export type SosPageSearch = Record<string, string | string[] | undefined>;

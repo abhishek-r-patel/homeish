@@ -536,6 +536,7 @@ homeish/
 │  │  ├─ amc/, notices/, staff/, directory/
 │  │  └─ amenity/, parking/, patrol/, metering/, asset/, home-services/, housekeeping/
 │  │     vendor/, poll/, meeting/, event/, community/  Moved P63 modules
+│  │     document/, sos/, compliance/                 Moved P63 governance modules
 │  ├─ styles/                     Tailwind theme/tokens
 │  └─ lib/                        Pure utilities (money, dates, formatting)
 ├─ tests/

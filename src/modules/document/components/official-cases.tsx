@@ -7,7 +7,7 @@ import {
   saveOfficialCaseAction,
   saveOfficialCaseRemindersAction,
 } from '@/app/(admin)/admin/documents/case-actions';
-import type { OfficialCaseWorkspace } from '@/core/document/official-cases-validation';
+import type { OfficialCaseWorkspace } from '@/modules/document/schemas/official-cases-validation';
 import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';

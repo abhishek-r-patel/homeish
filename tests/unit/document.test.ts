@@ -9,13 +9,13 @@ import {
   documentSearchSchema,
   documentSettingsSchema,
   documentUploadInputSchema,
-} from '../../src/core/document/validation';
+} from '../../src/modules/document/schemas/validation';
 import {
   documentFileNameFromUpload,
   documentUnitLabel,
   documentUploadPath,
   formatDocumentFileSize,
-} from '../../src/core/document/presentation';
+} from '../../src/modules/document/server/presentation';
 
 const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
@@ -39,7 +39,7 @@ import {
   saveDocumentFolder,
   setDocumentVersionArchived,
   updateDocumentReminderSettings,
-} from '../../src/core/document/operations';
+} from '../../src/modules/document/server/operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const folderId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';
