@@ -1,8 +1,8 @@
 // Show developer-only society usage counts without personal records.
+import { DeveloperUsageTable } from '@/components/developer/usage-table';
 import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
-import { getDeveloperUsageOverview } from '@/core/developer/console';
-import { DeveloperUsageTable } from '@/components/developer/usage-table';
+import { getDeveloperUsageOverview } from '@/core/developer/workspace-operations';
 import { createRequestId } from '@/core/errors';
 import { logUnexpectedError } from '@/core/logging/error-logger';
 

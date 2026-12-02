@@ -1,9 +1,6 @@
 // Verify help articles follow role, enabled-module and Hindi availability rules, and search filters.
 import { describe, expect, it } from 'vitest';
-import {
-  GETTING_STARTED_PATHS,
-  HELP_ARTICLES,
-} from '../../src/core/help/articles';
+import { HELP_ARTICLES } from '../../src/core/help/articles';
 import {
   buildHelpView,
   filterHelpArticles,
@@ -11,6 +8,7 @@ import {
   type HelpFilters,
   type HelpViewer,
 } from '../../src/core/help/filter';
+import { GETTING_STARTED_PATHS } from '../../src/core/help/getting-started';
 import {
   MODULE_KEYS,
   type ModuleKey,

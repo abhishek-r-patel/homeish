@@ -1,8 +1,5 @@
 // Exercise the P35 society profile, adoption and action-plan screens with synthetic records and injected actions.
 'use client';
-import { useState } from 'react';
-import { z } from 'zod';
-import type { ServerActionResult } from '@/core/actions/server-action';
 import {
   ActionPlansWorkspace,
   MyTasksView,
@@ -12,24 +9,33 @@ import { AdoptionScreen } from '@/components/toolkit/adoption';
 import { ToolkitRouteState } from '@/components/toolkit/shared';
 import { SocietyProfileScreen } from '@/components/toolkit/society-profile';
 import { Banner } from '@/components/ui/feedback';
-import { SelectInput } from '@/components/ui/select-input';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
+import { SelectInput } from '@/components/ui/select-input';
+import type { ServerActionResult } from '@/core/actions/server-action';
 import {
-  PROFILE_FIELDS,
-  PROFILE_REQUIRED_KEYS,
   actionPlanArchiveInputSchema,
   actionPlanSampleInputSchema,
   actionPlanSaveInputSchema,
-  actionTaskSaveInputSchema,
   actionTaskDeleteInputSchema,
+  actionTaskSaveInputSchema,
   addDays,
-  capabilityAdoptionSaveInputSchema,
-  societyProfileSaveInputSchema,
   type ActionPlansView,
   type ActionTask,
+} from '@/core/toolkit/action-plan-validation';
+import {
+  capabilityAdoptionSaveInputSchema,
   type CapabilityAdoptionsView,
+} from '@/core/toolkit/adoption-validation';
+import {
+  societyProfileSaveInputSchema,
   type SocietyProfileView,
-} from '@/core/toolkit/validation';
+} from '@/core/toolkit/profile-schema';
+import {
+  PROFILE_FIELDS,
+  PROFILE_REQUIRED_KEYS,
+} from '@/core/toolkit/profile-validation';
+import { useState } from 'react';
+import { z } from 'zod';
 
 const TODAY = '2026-11-20';
 const PLAN_START = '2026-11-02';

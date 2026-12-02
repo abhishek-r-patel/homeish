@@ -1,13 +1,13 @@
 // Visitor authorization, validation and RPC helpers shared by its workflows.
 import { z } from 'zod';
+import { invokeUntypedRpc } from '../../../core/db/untyped-rpc';
 import {
   AppError,
   createRequestId,
   ValidationError,
 } from '../../../core/errors';
-import { invokeUntypedRpc } from '../../../core/db/untyped-rpc';
+import { visitorSettingsSchema } from '../../../core/modules/registry-shared';
 import { authorizeRequest } from '../../../core/permissions/authorize';
-import { visitorSettingsSchema } from '../../../core/modules';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { requireIdentifiedGuard } from '../../guards/server/operations';
 

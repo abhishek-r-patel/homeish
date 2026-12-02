@@ -1,10 +1,10 @@
 // Show cross-society audit events with readable before-and-after values.
 'use client';
 
-import type { Json } from '@/core/db/database.types';
-import type { listDeveloperAudit } from '@/core/developer/console';
-import { DataTable } from '@/components/ui/table-controls';
 import type { DataTableColumn } from '@/components/ui/table-controls';
+import { DataTable } from '@/components/ui/table-controls';
+import type { Json } from '@/core/db/database.types';
+import { type listDeveloperAudit } from '@/core/developer/log-operations';
 
 type AuditRow = Awaited<ReturnType<typeof listDeveloperAudit>>['rows'][number];
 

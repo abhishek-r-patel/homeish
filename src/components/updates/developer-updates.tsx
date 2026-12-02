@@ -1,18 +1,18 @@
 // Create, edit and withdraw developer-authored platform release notes.
 'use client';
 
-import { useState, useTransition } from 'react';
-import type { FormEvent } from 'react';
 import {
   savePlatformUpdateAction,
   withdrawPlatformUpdateAction,
-} from '@/app/developer/actions';
-import type { PlatformUpdate } from '@/core/updates/operations';
-import type { DeveloperActionResult } from '@/core/developer/console';
+} from '@/app/developer/website-actions';
 import { Button } from '@/components/ui/button';
 import { Banner } from '@/components/ui/feedback';
-import { TextInput } from '@/components/ui/text-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import { TextInput } from '@/components/ui/text-input';
+import { type DeveloperActionResult } from '@/core/developer/schemas';
+import type { PlatformUpdate } from '@/core/updates/operations';
+import type { FormEvent } from 'react';
+import { useState, useTransition } from 'react';
 
 type SaveAction = (formData: FormData) => Promise<DeveloperActionResult>;
 

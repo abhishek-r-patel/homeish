@@ -3,10 +3,10 @@ import 'server-only';
 import { z } from 'zod';
 import { createUserSupabaseClient } from '../db/server-client';
 import { invokeUntypedRpc } from '../db/untyped-rpc';
+import { requireDeveloperContext } from '../developer/operation-context';
 import { AppError, ValidationError, createRequestId } from '../errors';
-import { enforceRateLimit } from '../rate-limit';
 import { sendTransactionalEmail } from '../privileged';
-import { requireDeveloperContext } from '../developer/console';
+import { enforceRateLimit } from '../rate-limit';
 
 const publicSettingsSchema = z.object({
   contact_email: z.email().max(254).nullable(),

@@ -1,6 +1,5 @@
 // Show the society reference profile with its advisory setup checklist, and let admins edit the reference fields.
 'use client';
-import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, StatusChip } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
@@ -12,21 +11,24 @@ import {
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
 import {
+  profileFieldState,
+  profileSectionCompletion,
+  profileValues,
+  societyProfileSaveInputSchema,
+  type ProfileValue,
+  type SocietyProfileView,
+} from '@/core/toolkit/profile-schema';
+import {
   MONTH_LABELS,
   NOT_ADDED,
   PROFILE_EDITABLE_FIELDS,
   PROFILE_FIELDS,
   PROFILE_SECTIONS,
   SOCIETY_TYPE_LABELS,
-  profileFieldState,
-  profileSectionCompletion,
-  profileValues,
-  societyProfileSaveInputSchema,
   type ProfileField,
-  type ProfileValue,
-  type SocietyProfileView,
   type SocietyType,
-} from '@/core/toolkit/validation';
+} from '@/core/toolkit/profile-validation';
+import { useId, useState } from 'react';
 import { useToolkitDates } from './shared';
 
 export type SocietyProfileActions = { saveProfile: ModuleFormAction };

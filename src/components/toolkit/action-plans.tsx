@@ -1,6 +1,5 @@
 // Committee action-plan workspace (plans, tasks, weekly timeline, summaries) and the read-only "My tasks" view.
 'use client';
-import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, StatTile, StatusChip } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
@@ -24,22 +23,25 @@ import {
   ACTION_TASK_STATUS_LABELS,
   ACTION_TASK_TITLE_MAX,
   LINKED_ACTION_DONE_MESSAGE,
-  NOT_ADDED,
-  PRIORITY_LABELS,
-  TOOLKIT_PRIORITIES,
   actionPlanArchiveInputSchema,
   actionPlanSampleInputSchema,
   actionPlanSaveInputSchema,
   actionPlanSummary,
   actionPlanWeeks,
-  actionTaskSaveInputSchema,
   actionTaskDeleteInputSchema,
+  actionTaskSaveInputSchema,
   type ActionPlan,
   type ActionPlansView,
   type ActionTask,
   type MeetingActionOption,
   type ToolkitMemberOption,
-} from '@/core/toolkit/validation';
+} from '@/core/toolkit/action-plan-validation';
+import {
+  PRIORITY_LABELS,
+  TOOLKIT_PRIORITIES,
+} from '@/core/toolkit/adoption-validation';
+import { NOT_ADDED } from '@/core/toolkit/profile-validation';
+import { useId, useState } from 'react';
 import { useToolkitDates } from './shared';
 
 export type ActionPlanActions = {

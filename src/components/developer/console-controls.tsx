@@ -1,44 +1,52 @@
 // Accessible forms and confirmations for the developer console.
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import type { FormEvent } from 'react';
 import {
   createFirstAdminAction,
-  createSocietyAction,
   setErrorStatusAction,
+} from '@/app/developer/account-actions';
+import {
+  saveDeveloperOnboardingAction,
+  setDeveloperCommitteeHistoryAction,
+  setDeveloperFeatureRequestStatusAction,
+  setResidentsJoinedPercentAction,
+} from '@/app/developer/onboarding-actions';
+import {
+  resetQuickActionDefaultsAction,
+  updateQuickActionDefaultsAction,
+} from '@/app/developer/quick-action-actions';
+import {
+  createSocietyAction,
+  setResidentModuleVisibilityAction,
   setSocietyStatusAction,
   toggleModuleAction,
   updateModuleSettingAccessAction,
   updateModuleSettingsAction,
-  updateQuickActionDefaultsAction,
   updateSocietyAction,
-  resetQuickActionDefaultsAction,
-  saveDeveloperOnboardingAction,
-  setDeveloperFeatureRequestStatusAction,
-  setResidentsJoinedPercentAction,
+} from '@/app/developer/society-actions';
+import {
   deleteWebsiteEnquiryAction,
   handleWebsiteEnquiryAction,
   saveDeveloperWebsiteSettingsAction,
-  setDeveloperCommitteeHistoryAction,
-  setResidentModuleVisibilityAction,
-} from '@/app/developer/actions';
-import type { DeveloperActionResult } from '@/core/developer/console';
-import type { Database } from '@/core/db/database.types';
-import { MODULE_KEYS, type ModuleKey } from '@/core/modules';
-import {
-  societyStatusSchema,
-  type DeveloperSocietyStatus,
-} from '@/core/developer/status';
+} from '@/app/developer/website-actions';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { Banner } from '@/components/ui/feedback';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
-import { SocietyLogoUpload } from './society-logo-upload';
+import type { Database } from '@/core/db/database.types';
+import { type DeveloperActionResult } from '@/core/developer/schemas';
+import {
+  societyStatusSchema,
+  type DeveloperSocietyStatus,
+} from '@/core/developer/status';
 import { QUICK_ACTIONS, type QuickActionKey } from '@/core/home/quick-actions';
+import { MODULE_KEYS, type ModuleKey } from '@/core/modules';
 import type { SocietyRole } from '@/core/permissions';
+import { useRouter } from 'next/navigation';
+import type { FormEvent } from 'react';
+import { useState, useTransition } from 'react';
+import { SocietyLogoUpload } from './society-logo-upload';
 
 type SocietyRow = Omit<
   Database['public']['Tables']['societies']['Row'],
@@ -770,7 +778,9 @@ function QuickActionRoleEditor({
 }
 
 type OnboardingRecord = Awaited<
-  ReturnType<typeof import('@/core/developer/console').getDeveloperOnboarding>
+  ReturnType<
+    typeof import('@/core/developer/workspace-operations').getDeveloperOnboarding
+  >
 >;
 
 export function DeveloperOnboardingForm({
@@ -920,7 +930,7 @@ export function DeveloperFeatureRequests({
 }: {
   requests: Awaited<
     ReturnType<
-      typeof import('@/core/developer/console').getDeveloperFeatureRequests
+      typeof import('@/core/developer/workspace-operations').getDeveloperFeatureRequests
     >
   >;
 }) {

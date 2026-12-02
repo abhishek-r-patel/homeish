@@ -1,9 +1,9 @@
 // Inspect one scrubbed error record by its internal record identifier.
-import Link from 'next/link';
 import { ErrorStatusControl } from '@/components/developer/console-controls';
 import { Card, StatusChip } from '@/components/ui/data-display';
-import { getDeveloperError } from '@/core/developer/console';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { getDeveloperError } from '@/core/developer/log-operations';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Error Details | Developer Console | Homeish',

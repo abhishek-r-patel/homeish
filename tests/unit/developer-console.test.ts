@@ -4,7 +4,7 @@ import {
   auditFilterSchema,
   errorFilterSchema,
   pageSchema,
-} from '../../src/core/developer/console';
+} from '../../src/core/developer/schemas';
 
 vi.mock('server-only', () => ({}));
 vi.mock('../../src/core/tenancy/request-context', () => ({

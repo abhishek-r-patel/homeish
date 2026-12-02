@@ -1,14 +1,14 @@
 // Display the platform error summary for the preceding 24 hours.
-import Link from 'next/link';
+import type { ProductStatus } from '@/components/ui/data-display';
 import { Card, StatusChip } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
+import type { Json } from '@/core/db/database.types';
 import {
   getDeveloperDailyJobHealthSummary,
   getDeveloperHealthSummary,
-} from '@/core/developer/console';
-import type { Json } from '@/core/db/database.types';
-import type { ProductStatus } from '@/components/ui/data-display';
+} from '@/core/developer/log-operations';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Platform Health | Developer Console | Homeish',

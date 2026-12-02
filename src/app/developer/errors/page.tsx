@@ -1,15 +1,13 @@
 // Search error records and resolve or ignore actionable diagnostics.
-import Link from 'next/link';
-import {
-  errorFilterSchema,
-  getDeveloperSocieties,
-  listDeveloperErrors,
-} from '@/core/developer/console';
-import { MODULE_KEYS, MODULE_REGISTRY } from '@/core/modules';
 import { ErrorList } from '@/components/developer/error-list';
 import { QueryPagination } from '@/components/developer/query-pagination';
 import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { listDeveloperErrors } from '@/core/developer/log-operations';
+import { errorFilterSchema } from '@/core/developer/schemas';
+import { getDeveloperSocieties } from '@/core/developer/workspace-operations';
+import { MODULE_KEYS, MODULE_REGISTRY } from '@/core/modules';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Error Logs | Developer Console | Homeish',

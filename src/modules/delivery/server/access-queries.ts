@@ -1,7 +1,7 @@
 // Read Delivery settings, access, units and entries.
 import 'server-only';
 import { AppError } from '../../../core/errors';
-import { deliverySettingsSchema } from '../../../core/modules';
+import { deliverySettingsSchema } from '../../../core/modules/registry-shared';
 import { canAdminEditAllModuleSettings } from '../../../core/modules/setting-access';
 import type {
   DeliveryEntry,

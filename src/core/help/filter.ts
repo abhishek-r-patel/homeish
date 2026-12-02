@@ -1,21 +1,23 @@
 // Decide which help articles a viewer sees, localize them and apply search filters.
-import { MODULE_REGISTRY } from '../modules';
 import type { Locale } from '../i18n/locale';
 import { translateMessage } from '../i18n/messages';
+import { MODULE_REGISTRY } from '../modules';
 import type { ModuleKey, SocietyRole } from '../permissions';
 import {
-  GETTING_STARTED_PATHS,
-  GETTING_STARTED_STAGE_LABELS,
   HELP_ARTICLES,
   HELP_CATEGORY_LABELS,
   HELP_LEVEL_LABELS,
   HELP_ROLE_LABELS,
-  type GettingStartedStage,
   type HelpArticle,
   type HelpCategory,
   type HelpLevel,
   type HelpLink,
 } from './articles';
+import {
+  GETTING_STARTED_PATHS,
+  GETTING_STARTED_STAGE_LABELS,
+  type GettingStartedStage,
+} from './getting-started';
 
 export interface HelpViewer {
   roles: readonly SocietyRole[];

@@ -2,10 +2,10 @@
 import 'server-only';
 import { z } from 'zod';
 import { ValidationError } from '../../../core/errors';
-import { visitorSettingsSchema } from '../../../core/modules';
+import { visitorSettingsSchema } from '../../../core/modules/registry-shared';
 import type { VisitorBlacklistEntry } from '../schemas/visitor';
-import { getContext, rpc } from './service-helpers';
 import { uuid } from '../schemas/visitor';
+import { getContext, rpc } from './service-helpers';
 
 export async function listVisitorBlacklist(): Promise<VisitorBlacklistEntry[]> {
   const { context, societyId } = await getContext('visitor:blacklist:read');

@@ -1,6 +1,6 @@
 // Delivery input schemas and read shapes shared by server workflows.
 import { z } from 'zod';
-import { deliverySettingsSchema } from '../../../core/modules';
+import { deliverySettingsSchema } from '../../../core/modules/registry-shared';
 
 export const uuid = z.uuid();
 

@@ -1,16 +1,16 @@
 // Responsive society directory table for the developer console.
 'use client';
 
+import type { ProductStatus } from '@/components/ui/data-display';
+import { Card, StatusChip } from '@/components/ui/data-display';
+import { EmptyState } from '@/components/ui/feedback';
+import type { DataTableColumn, PageSize } from '@/components/ui/table-controls';
+import { DataTable, Pagination } from '@/components/ui/table-controls';
+import { societyStatusSchema } from '@/core/developer/status';
+import { type getDeveloperSocieties } from '@/core/developer/workspace-operations';
+import { INDIA_TIME_ZONE } from '@/lib/india-time';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { DataTable, Pagination } from '@/components/ui/table-controls';
-import type { DataTableColumn, PageSize } from '@/components/ui/table-controls';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import type { ProductStatus } from '@/components/ui/data-display';
-import { EmptyState } from '@/components/ui/feedback';
-import { societyStatusSchema } from '@/core/developer/status';
-import type { getDeveloperSocieties } from '@/core/developer/console';
-import { INDIA_TIME_ZONE } from '@/lib/india-time';
 
 type SocietyList = Awaited<ReturnType<typeof getDeveloperSocieties>>;
 type SocietyListRow = SocietyList['societies'][number];
