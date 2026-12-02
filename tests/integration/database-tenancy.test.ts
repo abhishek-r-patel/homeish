@@ -14,7 +14,7 @@ import {
   tenancyNocPreparationSchema,
   tenancyPageSchema,
   tenancyWorkspaceSchema,
-} from '../../src/core/tenancy/moves/validation';
+} from '../../src/modules/tenancy/schemas/moves/validation';
 
 const ACTORS = [
   'admin',

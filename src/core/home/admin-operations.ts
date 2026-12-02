@@ -15,7 +15,7 @@ import {
   getAllowedQuickActions,
   getConfiguredQuickActions,
 } from './workspace-operations';
-import { getManagingBodyName } from '../tenancy/workspace-settings';
+import { getManagingBodyName } from '@/modules/tenancy/server/workspace-settings';
 import { getGettingStarted } from './workspace-discovery';
 
 export type AdminActionsFeed =

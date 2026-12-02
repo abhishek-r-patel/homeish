@@ -16,10 +16,10 @@ import {
   type TransferCaseDetail,
   type TransferCasesPage,
   type TenancyCertificate,
-} from '@/core/tenancy/transfers/validation';
-import type { ClearanceDues } from '@/core/tenancy/transfers/validation';
-import type { TenancyWorkspace } from '@/core/tenancy/moves/validation';
-import { TRANSFER_STAGE_LABELS } from '@/core/tenancy/transfers/presentation';
+} from '@/modules/tenancy/schemas/transfers/validation';
+import type { ClearanceDues } from '@/modules/tenancy/schemas/transfers/validation';
+import type { TenancyWorkspace } from '@/modules/tenancy/schemas/moves/validation';
+import { TRANSFER_STAGE_LABELS } from '@/modules/tenancy/server/transfers/presentation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/data-display';
 import { DatePicker } from '@/components/ui/date-time-inputs';
@@ -35,7 +35,7 @@ import { useTenancyPresentation } from './presentation';
 import { TransferCaseView } from './transfer-detail';
 import type { UnitHandoverWorkspace } from '@/core/structure/handover-validation';
 import { TransferDocumentLink } from './transfer-files';
-import { CERTIFICATE_KIND_LABELS } from '@/core/tenancy/transfers/presentation';
+import { CERTIFICATE_KIND_LABELS } from '@/modules/tenancy/server/transfers/presentation';
 
 export function TenancyAdminTabs({
   selected,

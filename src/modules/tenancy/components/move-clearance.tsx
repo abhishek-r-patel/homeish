@@ -11,7 +11,7 @@ import {
 import type {
   TenancyMoveDetail,
   TenancyWorkspace,
-} from '@/core/tenancy/moves/validation';
+} from '@/modules/tenancy/schemas/moves/validation';
 import {
   certificatePrepareInputSchema,
   clearanceConsentInputSchema,
@@ -19,7 +19,7 @@ import {
   clearanceHandoverDraftInputSchema,
   type ClearanceHandover,
   type ClearanceHandoverDetail,
-} from '@/core/tenancy/transfers/validation';
+} from '@/modules/tenancy/schemas/transfers/validation';
 import { Card } from '@/components/ui/data-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';

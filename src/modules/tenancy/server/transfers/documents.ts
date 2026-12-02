@@ -1,11 +1,11 @@
 // Render numbered-certificate text without relabelling an immutable issued artifact.
 import { PDFDocument, StandardFonts } from 'pdf-lib';
-import { AppError } from '../../errors';
+import { AppError } from '../../../../core/errors';
 import { certificateText } from './presentation';
 import type {
   CertificatePreparation,
   ClearanceHandoverDetail,
-} from './validation';
+} from '../../schemas/transfers/validation';
 
 export async function tenancyCertificatePdf(
   preparation: Extract<CertificatePreparation, { status: 'prepared' }>,

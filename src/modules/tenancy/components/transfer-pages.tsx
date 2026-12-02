@@ -1,20 +1,20 @@
 // Load transfer cases through the module boundary with role-specific privacy projections.
 import 'server-only';
 import { z } from 'zod';
-import { AppError } from '../../core/errors';
-import { getTenancyWorkspace } from '../../core/tenancy/moves/operations';
+import { AppError } from '@/core/errors';
+import { getTenancyWorkspace } from '../server/moves/operations';
 import {
   checkClearanceDues,
   getClearanceAcknowledgement,
   getTransferCase,
   listTransferCases,
   listTenancyCertificates,
-} from '../../core/tenancy/transfers/operations';
-import { transferStageSchema } from '../../core/tenancy/transfers/validation';
+} from '../server/transfers/operations';
+import { transferStageSchema } from '../schemas/transfers/validation';
 import { TenancyAdminTabs, TransferWorkspaceView } from './transfer-workspace';
 import { TenancyRouteState } from './workspace';
 import { TransferCaseView } from './transfer-detail';
-import { getUnitHandoverWorkspace } from '../../core/structure/handover-operations';
+import { getUnitHandoverWorkspace } from '@/core/structure/handover-operations';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

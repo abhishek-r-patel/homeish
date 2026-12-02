@@ -538,6 +538,7 @@ homeish/
 │  │     vendor/, poll/, meeting/, event/, community/  Moved P63 modules
 │  │     document/, sos/, compliance/                 Moved P63 governance modules
 │  │     expense/, major-works/                        Moved P63 finance modules
+│  │     tenancy/                                      Moved P63 tenancy workflows
 │  ├─ styles/                     Tailwind theme/tokens
 │  └─ lib/                        Pure utilities (money, dates, formatting)
 ├─ tests/

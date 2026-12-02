@@ -13,7 +13,7 @@ import {
   saveTransferCaseAction,
   supersedeTenancyCertificateAction,
 } from '@/app/(resident)/tenancy/actions';
-import type { TenancyWorkspace } from '@/core/tenancy/moves/validation';
+import type { TenancyWorkspace } from '@/modules/tenancy/schemas/moves/validation';
 import {
   advanceTransferCaseInputSchema,
   certificatePrepareInputSchema,
@@ -27,12 +27,12 @@ import {
   transferCaseInputSchema,
   type ClearanceDues,
   type TransferCaseDetail,
-} from '@/core/tenancy/transfers/validation';
+} from '@/modules/tenancy/schemas/transfers/validation';
 import {
   CERTIFICATE_KIND_LABELS,
   TRANSFER_DECISION_LABELS,
   TRANSFER_STAGE_LABELS,
-} from '@/core/tenancy/transfers/presentation';
+} from '@/modules/tenancy/server/transfers/presentation';
 import { Banner } from '@/components/ui/feedback';
 import { Card } from '@/components/ui/data-display';
 import { SelectInput } from '@/components/ui/select-input';

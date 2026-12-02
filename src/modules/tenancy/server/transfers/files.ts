@@ -1,11 +1,11 @@
 // Authorise P51 uploads and store prepared certificate bytes for attestation.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../db/validated-rpc';
-import { AppError, ConflictError } from '../../errors';
-import type { FileContentType } from '../../files/attachments';
-import { authorizeRequest } from '../../permissions/authorize';
-import type { RequestContext } from '../request-context';
+import { callModuleRpc, parseModuleInput } from '../../../../core/db/validated-rpc';
+import { AppError, ConflictError } from '../../../../core/errors';
+import type { FileContentType } from '../../../../core/files/attachments';
+import { authorizeRequest } from '../../../../core/permissions/authorize';
+import type { RequestContext } from '../../../../core/tenancy/request-context';
 import { tenancyCertificatePdf } from './documents';
 import {
   certificatePathSchema,
@@ -15,7 +15,7 @@ import {
   certificatesPageSchema,
   type CertificatePreparation,
   type ClearanceHandoverDetail,
-} from './validation';
+} from '../../schemas/transfers/validation';
 
 export async function prepareClearanceFileUpload(
   context: RequestContext,

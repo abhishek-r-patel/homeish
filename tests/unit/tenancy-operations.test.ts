@@ -14,14 +14,14 @@ import {
   tenancyMoveDetailSchema,
   tenancyWorkspaceSchema,
   tenancyVerificationInputSchema,
-} from '../../src/core/tenancy/moves/validation';
+} from '../../src/modules/tenancy/schemas/moves/validation';
 import {
   formatTenancyBalance,
   formatTenancyDate,
   formatTenancyTimestamp,
   tenancyProofsReady,
   tenancyTenantChoices,
-} from '../../src/core/tenancy/moves/presentation';
+} from '../../src/modules/tenancy/server/moves/presentation';
 
 const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
@@ -40,7 +40,7 @@ vi.mock('../../src/core/db/untyped-rpc', () => ({
 vi.mock('../../src/core/rate-limit', () => ({
   enforceRateLimit: mocks.enforceRateLimit,
 }));
-vi.mock('../../src/core/tenancy/moves/files', () => ({
+vi.mock('../../src/modules/tenancy/server/moves/files', () => ({
   storePreparedTenancyNoc: mocks.storePreparedTenancyNoc,
 }));
 vi.mock('../../src/core/privileged', () => ({
@@ -58,7 +58,7 @@ import {
   listTenancyMoves,
   issueTenancyNoc,
   saveTenancySettings,
-} from '../../src/core/tenancy/moves/operations';
+} from '../../src/modules/tenancy/server/moves/operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const moveId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';

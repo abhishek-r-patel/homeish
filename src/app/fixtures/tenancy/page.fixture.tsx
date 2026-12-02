@@ -15,17 +15,17 @@ import {
   type TenancyPage,
   type TenancyStatus,
   type TenancyWorkspace,
-} from '@/core/tenancy/moves/validation';
-import { tenancyProofsReady } from '@/core/tenancy/moves/presentation';
-import { certificatePrepareInputSchema } from '@/core/tenancy/transfers/validation';
-import type { TenancyActions } from '@/components/tenancy/controls';
-import { TransferWorkspaceView } from '@/components/tenancy/transfer-workspace';
+} from '@/modules/tenancy/schemas/moves/validation';
+import { tenancyProofsReady } from '@/modules/tenancy/server/moves/presentation';
+import { certificatePrepareInputSchema } from '@/modules/tenancy/schemas/transfers/validation';
+import type { TenancyActions } from '@/modules/tenancy/components/controls';
+import { TransferWorkspaceView } from '@/modules/tenancy/components/transfer-workspace';
 import {
   TenancyMoveView,
   TenancyRouteState,
   TenancyWorkspaceView,
   type TenancyRouteStateKind,
-} from '@/components/tenancy/workspace';
+} from '@/modules/tenancy/components/workspace';
 import { Banner } from '@/components/ui/feedback';
 import { CheckboxInput } from '@/components/ui/choice-controls';
 import { SelectInput } from '@/components/ui/select-input';

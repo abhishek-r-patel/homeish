@@ -1,11 +1,11 @@
 // Present private moving records and derive scoped form choices without precision loss.
-import { rupeesFromPaise } from '../../../lib/money';
+import { rupeesFromPaise } from '../../../../lib/money';
 import type {
   TenancyMoveDetail,
   TenancyMoveInput,
   TenancyStatus,
   TenancyWorkspace,
-} from './validation';
+} from '../../schemas/moves/validation';
 
 export const TENANCY_KIND_LABELS = {
   move_in: 'Move-in',

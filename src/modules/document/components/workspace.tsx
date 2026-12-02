@@ -17,7 +17,7 @@ import type {
   DocumentWorkspace,
   DocumentPublishedHouseRule,
 } from '@/modules/document/schemas/validation';
-import { TenancyDocumentLink } from '@/components/tenancy/documents';
+import { TenancyDocumentLink } from '@/modules/tenancy/components/documents';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/data-display';
 import { SelectInput } from '@/components/ui/select-input';

@@ -13,7 +13,7 @@ import {
   tenancyVerificationInputSchema,
   type TenancyMoveDetail,
   type TenancyMoveProgress,
-} from '@/core/tenancy/moves/validation';
+} from '@/modules/tenancy/schemas/moves/validation';
 import { useTenancyPresentation } from './presentation';
 
 export function TenancyMetadataControls({

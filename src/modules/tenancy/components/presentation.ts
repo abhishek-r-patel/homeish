@@ -1,17 +1,17 @@
 // Localize moving dates and exact balances without changing document generation.
 'use client';
 
-import { useUiTranslator } from '../ui/language';
+import { useUiTranslator } from '@/components/ui/language';
 import {
   formatLocalizedDate,
   formatLocalizedDateTime,
   formatLocalizedNumber,
-} from '../../core/i18n/format';
+} from '@/core/i18n/format';
 import {
   formatTenancyBalance,
   formatTenancyDate,
   formatTenancyTimestamp,
-} from '../../core/tenancy/moves/presentation';
+} from '../server/moves/presentation';
 
 export function useTenancyPresentation() {
   const language = useUiTranslator();

@@ -14,7 +14,7 @@ import {
   saveTenancyAgreementMetadata,
   saveTenancySettings,
   saveTenancyVerification,
-} from '@/core/tenancy/moves/operations';
+} from '@/modules/tenancy/server/moves/operations';
 import {
   acknowledgeClearanceWarning,
   advanceTransferCase,
@@ -27,7 +27,7 @@ import {
   recordTransferDecision,
   saveTransferCase,
   supersedeTenancyCertificate,
-} from '@/core/tenancy/transfers/operations';
+} from '@/modules/tenancy/server/transfers/operations';
 import { acknowledgeUnitHandover } from '@/core/structure/handover-operations';
 
 export async function createTenancyAction(form: FormData) {

@@ -4,13 +4,13 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { z } from 'zod';
 import { publicEnvironment } from '@/core/config/public-env';
 import { FILE_CONTENT_TYPES, MAX_FILE_BYTES } from '@/core/files/constraints';
-import { TENANCY_DOCUMENT_LABELS } from '@/core/tenancy/moves/presentation';
+import { TENANCY_DOCUMENT_LABELS } from '@/modules/tenancy/server/moves/presentation';
 import {
   tenancyDocumentInputSchema,
   tenancyDocumentPathSchema,
   type TenancyMoveDetail,
   type TenancyProofKind,
-} from '@/core/tenancy/moves/validation';
+} from '@/modules/tenancy/schemas/moves/validation';
 import { attachTenancyProofAction } from '@/app/(resident)/tenancy/actions';
 import { Button } from '@/components/ui/button';
 import { FileUpload, type UploadFile } from '@/components/ui/file-upload';

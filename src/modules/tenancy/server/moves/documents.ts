@@ -1,7 +1,7 @@
 // Render the approved move-out NOC from a database-authorised issue snapshot.
 import { PDFDocument, StandardFonts } from 'pdf-lib';
-import { AppError } from '../../errors';
-import type { TenancyNocSnapshot } from './validation';
+import { AppError } from '../../../../core/errors';
+import type { TenancyNocSnapshot } from '../../schemas/moves/validation';
 import { formatTenancyDate, formatTenancyTimestamp } from './presentation';
 
 export function tenancyNocText(snapshot: TenancyNocSnapshot): string {

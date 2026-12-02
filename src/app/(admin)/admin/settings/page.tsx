@@ -15,7 +15,7 @@ import {
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { translateMessage } from '@/core/i18n/messages';
 import { getDataCleanupRules } from '@/modules/compliance/server/operations';
-import { getManagingBodyName } from '@/core/tenancy/workspace-settings';
+import { getManagingBodyName } from '@/modules/tenancy/server/workspace-settings';
 import { ManagingBodyName } from '@/components/society/managing-body-name';
 import { GettingStartedControl } from '@/components/society/getting-started-control';
 

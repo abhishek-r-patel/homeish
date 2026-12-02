@@ -33,7 +33,7 @@ import {
 import {
   DEFAULT_TENANCY_SETTINGS,
   tenancySettingsSchema,
-} from '../tenancy/moves/validation';
+} from '@/modules/tenancy/schemas/moves/validation';
 import {
   DEFAULT_DOCUMENT_SETTINGS,
   documentSettingsSchema,

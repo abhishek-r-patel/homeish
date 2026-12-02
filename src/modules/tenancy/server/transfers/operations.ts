@@ -1,13 +1,13 @@
 // Authorise transfer, handover and numbered-certificate RPC operations.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../db/validated-rpc';
-import { AppError, createRequestId } from '../../errors';
-import { authorizeRequest } from '../../permissions/authorize';
-import { hasPermission } from '../../permissions';
-import { enforceRateLimit } from '../../rate-limit';
-import { attestTenancyCertificatePrivileged } from '../../privileged';
-import { buildRequestContext } from '../request-context';
+import { callModuleRpc, parseModuleInput } from '../../../../core/db/validated-rpc';
+import { AppError, createRequestId } from '../../../../core/errors';
+import { authorizeRequest } from '../../../../core/permissions/authorize';
+import { hasPermission } from '../../../../core/permissions';
+import { enforceRateLimit } from '../../../../core/rate-limit';
+import { attestTenancyCertificatePrivileged } from '../../../../core/privileged';
+import { buildRequestContext } from '../../../../core/tenancy/request-context';
 import { storePreparedTenancyCertificate } from './files';
 import {
   advanceTransferCaseInputSchema,
@@ -31,7 +31,7 @@ import {
   transferCasesPageSchema,
   transferDecisionInputSchema,
   transferStageSchema,
-} from './validation';
+} from '../../schemas/transfers/validation';
 
 async function context(
   permission: string,

@@ -1,15 +1,15 @@
 // Authorise optional move operations and validate transactional database contracts.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../db/validated-rpc';
-import { AppError, createRequestId } from '../../errors';
-import { authorizeRequest } from '../../permissions/authorize';
-import { hasPermission } from '../../permissions';
-import { enforceRateLimit } from '../../rate-limit';
-import { attestTenancyNocPrivileged } from '../../privileged';
-import { buildRequestContext } from '../request-context';
+import { callModuleRpc, parseModuleInput } from '../../../../core/db/validated-rpc';
+import { AppError, createRequestId } from '../../../../core/errors';
+import { authorizeRequest } from '../../../../core/permissions/authorize';
+import { hasPermission } from '../../../../core/permissions';
+import { enforceRateLimit } from '../../../../core/rate-limit';
+import { attestTenancyNocPrivileged } from '../../../../core/privileged';
+import { buildRequestContext } from '../../../../core/tenancy/request-context';
 import { storePreparedTenancyNoc } from './files';
-import { canAdminEditAllModuleSettings } from '../../modules/setting-access';
+import { canAdminEditAllModuleSettings } from '../../../../core/modules/setting-access';
 import {
   tenancyAgreementMetadataInputSchema,
   tenancyDecisionInputSchema,
@@ -25,7 +25,7 @@ import {
   tenancyVersionInputSchema,
   tenancyCompleteInputSchema,
   tenancyWorkspaceSchema,
-} from './validation';
+} from '../../schemas/moves/validation';
 
 async function getContext(
   permission: string,

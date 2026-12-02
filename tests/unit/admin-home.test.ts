@@ -23,7 +23,7 @@ vi.mock('../../src/core/home/workspace-discovery', () => ({
 vi.mock('../../src/core/home/dashboard-reads', () => ({
   getComingUp: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('../../src/core/tenancy/workspace-settings', () => ({
+vi.mock('../../src/modules/tenancy/server/workspace-settings', () => ({
   getManagingBodyName: vi.fn().mockResolvedValue('Association'),
 }));
 

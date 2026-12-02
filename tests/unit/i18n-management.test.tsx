@@ -14,7 +14,7 @@ import {
   billingPeriod,
   billingTimestamp,
 } from '../../src/modules/billing/components/presentation';
-import { useTenancyPresentation } from '../../src/components/tenancy/presentation';
+import { useTenancyPresentation } from '../../src/modules/tenancy/components/presentation';
 import {
   paymentDetailsInputSchema,
   rupeesSchema,

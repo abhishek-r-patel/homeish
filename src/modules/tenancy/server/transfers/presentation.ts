@@ -1,5 +1,5 @@
 // Present transfer tracker labels and clear, status-derived certificate wording.
-import type { CertificatePreparation } from './validation';
+import type { CertificatePreparation } from '../../schemas/transfers/validation';
 import { formatTenancyBalance } from '../moves/presentation';
 
 export const TRANSFER_STAGE_LABELS = {

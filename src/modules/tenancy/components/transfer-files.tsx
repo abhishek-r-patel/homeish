@@ -11,7 +11,7 @@ import {
   transferFilePathSchema,
   clearanceUploadPathSchema,
   type ClearanceHandover,
-} from '@/core/tenancy/transfers/validation';
+} from '@/modules/tenancy/schemas/transfers/validation';
 import { Button } from '@/components/ui/button';
 import { FileUpload, type UploadFile } from '@/components/ui/file-upload';
 import {

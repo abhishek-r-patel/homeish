@@ -16,7 +16,7 @@ import { ValidationError } from '@/core/errors';
 import {
   TENANCY_KIND_LABELS,
   tenancyTenantChoices,
-} from '@/core/tenancy/moves/presentation';
+} from '@/modules/tenancy/server/moves/presentation';
 import {
   tenancyKindSchema,
   tenancyMoveInputSchema,
@@ -26,7 +26,7 @@ import {
   tenancyCompleteInputSchema,
   type TenancyMoveDetail,
   type TenancyWorkspace,
-} from '@/core/tenancy/moves/validation';
+} from '@/modules/tenancy/schemas/moves/validation';
 import { localTimeToIso } from '@/lib/local-time';
 import { Button } from '@/components/ui/button';
 import { CheckboxInput } from '@/components/ui/choice-controls';

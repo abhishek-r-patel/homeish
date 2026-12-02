@@ -1,18 +1,18 @@
 // Authorise private tenancy file URLs and store only the prepared NOC bytes.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../../db/validated-rpc';
-import { AppError, ConflictError } from '../../errors';
-import type { FileContentType } from '../../files/attachments';
-import { authorizeRequest } from '../../permissions/authorize';
-import type { RequestContext } from '../request-context';
+import { callModuleRpc, parseModuleInput } from '../../../../core/db/validated-rpc';
+import { AppError, ConflictError } from '../../../../core/errors';
+import type { FileContentType } from '../../../../core/files/attachments';
+import { authorizeRequest } from '../../../../core/permissions/authorize';
+import type { RequestContext } from '../../../../core/tenancy/request-context';
 import { tenancyNocPdf } from './documents';
 import {
   tenancyDocumentPathSchema,
   tenancyMoveDetailSchema,
   type TenancyNocPreparation,
   type TenancyProofKind,
-} from './validation';
+} from '../../schemas/moves/validation';
 
 export async function prepareTenancyProofUpload(
   context: RequestContext,

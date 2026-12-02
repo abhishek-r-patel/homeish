@@ -2,19 +2,19 @@
 import 'server-only';
 import type { ComponentProps } from 'react';
 import { z } from 'zod';
-import { AppError } from '../../core/errors';
+import { AppError } from '@/core/errors';
 import {
   getTenancyMove,
   getTenancyMoveProgress,
   getTenancyWorkspace,
   listTenancyMoves,
-} from '../../core/tenancy/moves/operations';
-import { tenancyListSearchSchema } from '../../core/tenancy/moves/validation';
+} from '../server/moves/operations';
+import { tenancyListSearchSchema } from '../schemas/moves/validation';
 import {
   getClearanceHandover,
   listClearanceHandovers,
-} from '../../core/tenancy/transfers/operations';
-import { getUnitHandoverWorkspace } from '../../core/structure/handover-operations';
+} from '../server/transfers/operations';
+import { getUnitHandoverWorkspace } from '@/core/structure/handover-operations';
 import {
   TenancyMoveView,
   TenancyRouteState,

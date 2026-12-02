@@ -9,7 +9,7 @@ import {
   TENANCY_KIND_LABELS,
   isTenancyOpen,
   tenancyProofsReady,
-} from '@/core/tenancy/moves/presentation';
+} from '@/modules/tenancy/server/moves/presentation';
 import {
   TENANCY_STATUSES,
   tenancyListSearchSchema,
@@ -19,7 +19,7 @@ import {
   type TenancyPage,
   type TenancyStatus,
   type TenancyWorkspace,
-} from '@/core/tenancy/moves/validation';
+} from '@/modules/tenancy/schemas/moves/validation';
 import { Button } from '@/components/ui/button';
 import { Card, StatusChip, statusMap } from '@/components/ui/data-display';
 import {
@@ -49,7 +49,7 @@ import { useTenancyPresentation } from './presentation';
 import type {
   ClearanceHandover,
   ClearanceHandoverDetail,
-} from '@/core/tenancy/transfers/validation';
+} from '@/modules/tenancy/schemas/transfers/validation';
 import { MoveClearancePanel } from './move-clearance';
 import { UnitHandoversPanel } from '@/components/structure/unit-handovers';
 import { UnitHandoverSummary } from '@/components/structure/unit-handover-summary';
