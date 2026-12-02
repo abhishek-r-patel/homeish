@@ -1,6 +1,6 @@
 // Show the resident's exact billing total on the one allowed Bills holo card.
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { RiArrowRightLine } from '@remixicon/react';
 import { ModuleIconTile } from '@/components/ui/module-icon';
 
 export function ResidentBillsTotalCard({
@@ -46,7 +46,7 @@ export function ResidentBillsTotalCard({
               href={payHref}
             >
               {payLabel}
-              <ArrowRight aria-hidden="true" className="size-5" />
+              <RiArrowRightLine aria-hidden="true" className="size-5" />
             </Link>
           </div>
         ) : null}

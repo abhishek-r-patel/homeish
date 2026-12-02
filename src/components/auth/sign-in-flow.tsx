@@ -21,6 +21,7 @@ import {
 import { useLanguage } from '../language-provider';
 import { Banner } from '../ui/feedback';
 import { Button } from '../ui/button';
+import { CodeInput } from '../ui/specialized-inputs';
 import { TextInput } from '../ui/text-input';
 
 type Screen = 'email' | 'code';
@@ -233,15 +234,11 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
             {returnTo ? (
               <input name="returnTo" type="hidden" value={returnTo} />
             ) : null}
-            <TextInput
-              autoComplete="one-time-code"
+            <CodeInput
               autoFocus
               id="sign-in-code"
-              inputMode="numeric"
               label={t('Six-digit code')}
-              maxLength={6}
               name="code"
-              pattern="[0-9]{6}"
               required
               value={code}
               onChange={(event) =>

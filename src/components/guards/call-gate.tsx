@@ -1,7 +1,7 @@
 // Open the phone dialler for the society's approved gate contacts.
 'use client';
 
-import { Phone } from 'lucide-react';
+import { RiPhoneLine } from '@remixicon/react';
 import { useUiTranslator } from '@/components/ui/language';
 import type { GateContact } from '@/core/guards/gate-contacts';
 
@@ -18,7 +18,7 @@ export function CallGate({ contacts }: { contacts: readonly GateContact[] }) {
     const contact = contacts[0];
     return (
       <a className={actionClass} href={dialTarget(contact.phone)}>
-        <Phone aria-hidden="true" className="size-5" />
+        <RiPhoneLine aria-hidden="true" className="size-5" />
         {t('Call gate')}
         <span className="sr-only"> · {contact.label}</span>
       </a>
@@ -27,7 +27,7 @@ export function CallGate({ contacts }: { contacts: readonly GateContact[] }) {
   return (
     <details className="relative">
       <summary className={`${actionClass} cursor-pointer list-none`}>
-        <Phone aria-hidden="true" className="size-5" />
+        <RiPhoneLine aria-hidden="true" className="size-5" />
         {t('Call gate')}
         <span className="sr-only"> · {t('Choose a gate to call')}</span>
       </summary>
@@ -38,7 +38,10 @@ export function CallGate({ contacts }: { contacts: readonly GateContact[] }) {
               className="flex min-h-12 items-center gap-space-3 rounded-md px-space-3 text-body-strong hover:bg-surface-sunken"
               href={dialTarget(contact.phone)}
             >
-              <Phone aria-hidden="true" className="size-5 text-ink-muted" />
+              <RiPhoneLine
+                aria-hidden="true"
+                className="size-5 text-ink-muted"
+              />
               <span className="grid">
                 <span>{contact.label}</span>
                 <span className="text-caption font-normal text-ink-muted">

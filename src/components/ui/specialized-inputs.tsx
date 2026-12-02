@@ -4,11 +4,15 @@
 import type {
   ChangeEvent,
   ChangeEventHandler,
+  ClipboardEvent,
+  KeyboardEvent,
   TextareaHTMLAttributes,
 } from 'react';
 import { useRef, useState } from 'react';
+import { RiCloseLine, RiSearchLine } from '@remixicon/react';
 import { TextInput } from './text-input';
 import { useUiTranslator } from './language';
+import { setNativeValue } from './native-control';
 
 export function normalizeEmail(value: string): string {
   return value.trim().toLowerCase();
@@ -55,21 +59,179 @@ export function EmailInput({
 
 export function CodeInput({
   onChange,
+  className = '',
+  defaultValue,
+  error,
+  helpText,
+  id,
+  label,
+  required,
+  value,
+  disabled,
+  name,
   ...props
 }: SpecializedInputProps & {
   onChange?: ChangeEventHandler<HTMLInputElement>;
 }) {
+  const { translate } = useUiTranslator();
+  const hiddenRef = useRef<HTMLInputElement>(null);
+  const digitRefs = useRef<Array<HTMLInputElement | null>>([]);
+  const initialValue =
+    typeof defaultValue === 'string' ? defaultValue.replace(/\D/g, '') : '';
+  const [uncontrolledCode, setUncontrolledCode] = useState(
+    initialValue.slice(0, 6),
+  );
+  const code =
+    typeof value === 'string'
+      ? digitsOnly(value, 6)
+      : typeof value === 'number'
+        ? digitsOnly(String(value), 6)
+        : uncontrolledCode;
+  const helpId = helpText ? `${id}-help` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy =
+    [props['aria-describedby'], helpId, errorId].filter(Boolean).join(' ') ||
+    undefined;
+
+  function commit(next: string) {
+    const clean = digitsOnly(next, 6);
+    if (value === undefined) {
+      setUncontrolledCode(clean);
+    }
+    const hidden = hiddenRef.current;
+    if (hidden) {
+      setNativeValue(hidden, clean);
+      hidden.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+
+  function focusDigit(index: number) {
+    const digit = digitRefs.current[Math.max(0, Math.min(index, 5))];
+    digit?.focus();
+    digit?.select();
+  }
+
+  function writeFrom(index: number, digits: string) {
+    const clean = digitsOnly(digits, 6);
+    if (!clean) {
+      return;
+    }
+    const next = code.padEnd(6, ' ').split('');
+    for (
+      let offset = 0;
+      offset < clean.length && index + offset < 6;
+      offset++
+    ) {
+      next[index + offset] = clean[offset];
+    }
+    commit(next.join('').trimEnd());
+    focusDigit(index + clean.length);
+  }
+
+  function onDigitKeyDown(
+    event: KeyboardEvent<HTMLInputElement>,
+    index: number,
+  ) {
+    if (event.key === 'Backspace') {
+      event.preventDefault();
+      const next = code.padEnd(6, ' ').split('');
+      if (code[index]) {
+        next[index] = ' ';
+        commit(next.join('').trimEnd());
+      } else {
+        next[Math.max(0, index - 1)] = ' ';
+        commit(next.join('').trimEnd());
+        focusDigit(index - 1);
+      }
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      focusDigit(index - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      focusDigit(index + 1);
+    }
+  }
+
+  function onDigitPaste(
+    event: ClipboardEvent<HTMLInputElement>,
+    index: number,
+  ) {
+    event.preventDefault();
+    writeFrom(index, event.clipboardData.getData('text'));
+  }
+
   return (
-    <TextInput
-      {...props}
-      autoComplete="one-time-code"
-      className={`tabular-nums tracking-widest ${props.className ?? ''}`}
-      inputMode="numeric"
-      maxLength={6}
-      onChange={(event) => updateDigits(event, 6, onChange)}
-      pattern="[0-9]{6}"
-      type="text"
-    />
+    <div className="grid gap-space-1">
+      <label className="text-body-strong text-ink" htmlFor={`${id}-digit-0`}>
+        {label}
+        {required ? ` ${translate('(required)')}` : ''}
+      </label>
+      <div
+        aria-label={label}
+        className={`flex min-w-0 max-w-full flex-wrap items-center gap-space-1 ${className}`}
+        role="group"
+      >
+        {Array.from({ length: 6 }, (_, index) => (
+          <div
+            className={`min-w-8 max-w-12 flex-1 ${index === 3 ? 'ms-space-1' : ''}`}
+            key={index}
+          >
+            <input
+              aria-describedby={describedBy}
+              aria-invalid={error ? true : undefined}
+              aria-label={translate('Digit {digit} of 6', {
+                digit: index + 1,
+              })}
+              autoFocus={index === 0 ? props.autoFocus : undefined}
+              autoComplete="one-time-code"
+              className={`h-12 w-full rounded-md border bg-surface text-center font-mono text-heading tabular-nums text-ink outline-none hover:border-brand focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-disabled ${error ? 'border-danger' : 'border-rule-strong'}`}
+              disabled={disabled}
+              id={`${id}-digit-${index}`}
+              inputMode="numeric"
+              maxLength={6}
+              onChange={(event) => writeFrom(index, event.currentTarget.value)}
+              onFocus={(event) => event.currentTarget.select()}
+              onKeyDown={(event) => onDigitKeyDown(event, index)}
+              onPaste={(event) => onDigitPaste(event, index)}
+              pattern="[0-9]"
+              readOnly={props.readOnly}
+              ref={(element) => {
+                digitRefs.current[index] = element;
+              }}
+              type="text"
+              value={code[index] ?? ''}
+            />
+          </div>
+        ))}
+        <input
+          autoComplete="one-time-code"
+          className="sr-only"
+          defaultValue={value === undefined ? initialValue : undefined}
+          disabled={disabled}
+          id={id}
+          aria-label={label}
+          maxLength={6}
+          name={name}
+          onChange={onChange}
+          pattern="[0-9]{6}"
+          ref={hiddenRef}
+          required={required}
+          tabIndex={-1}
+          type="text"
+          value={value}
+        />
+      </div>
+      {helpText ? (
+        <p className="text-caption text-ink-muted" id={helpId}>
+          {helpText}
+        </p>
+      ) : null}
+      {error ? (
+        <p className="text-caption text-danger" id={errorId}>
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -136,29 +298,14 @@ export function SearchInput({
             }}
             type="button"
           >
-            <span aria-hidden="true">×</span>
+            <RiCloseLine aria-hidden="true" className="size-5" />
           </button>
         ) : null
       }
       inputMode="search"
       inputRef={inputRef}
       onChange={onChange}
-      startAdornment={
-        <svg
-          aria-hidden="true"
-          className="size-5"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
-          <path
-            d="m16 16 4 4"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="2"
-          />
-        </svg>
-      }
+      startAdornment={<RiSearchLine aria-hidden="true" className="size-5" />}
       type="search"
       value={value}
     />

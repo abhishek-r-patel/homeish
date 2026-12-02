@@ -12,6 +12,7 @@ import {
 } from '../../app/(auth)/actions';
 import { Banner } from '../ui/feedback';
 import { Button } from '../ui/button';
+import { CodeInput } from '../ui/specialized-inputs';
 import { TextInput } from '../ui/text-input';
 
 type DeveloperStep =
@@ -154,15 +155,11 @@ export function DeveloperSignInFlow() {
                 </p>
               </div>
             ) : null}
-            <TextInput
-              autoComplete="one-time-code"
+            <CodeInput
               autoFocus
               id="developer-mfa-code"
-              inputMode="numeric"
               label="Authenticator code"
-              maxLength={6}
               name="code"
-              pattern="[0-9]{6}"
               required
             />
             <Button disabled={isPending} loading={isPending} type="submit">

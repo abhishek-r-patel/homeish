@@ -70,16 +70,16 @@ async function expectLayout(page: Page, width: number) {
 async function expectTimeValuesFit(page: Page, width: number) {
   const controls = page
     .getByRole('group', { name: /^Move (start|end) time \(required\)$/ })
-    .locator('select');
+    .getByRole('spinbutton');
   await expect(controls).toHaveCount(6);
   const sizes = await controls.evaluateAll((elements) => {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
     if (!context) throw new Error('Cannot measure selected time text.');
     return elements.map((element) => {
-      if (!(element instanceof HTMLSelectElement))
-        throw new Error('Expected a time select.');
-      const text = element.selectedOptions[0]?.text;
+      if (!(element instanceof HTMLElement))
+        throw new Error('Expected a time segment.');
+      const text = element.textContent?.trim();
       if (!text) throw new Error('The selected time is missing.');
       const style = getComputedStyle(element);
       context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -141,13 +141,12 @@ async function files(page: Page, origin: string) {
   return requests;
 }
 async function prepareCreate(page: Page) {
-  await page
-    .getByRole('combobox', { name: /Tenant or invitation/ })
-    .fill('Synthetic');
-  await page
-    .getByRole('listbox')
-    .getByRole('option', { name: 'Synthetic Tenant', exact: true })
-    .click();
+  const tenant = page.getByRole('combobox', {
+    name: /Tenant or invitation/,
+  });
+  await tenant.fill('Synthetic');
+  await tenant.press('ArrowDown');
+  await tenant.press('Enter');
   await expect(
     page.getByRole('button', { name: 'Create Move Request', exact: true }),
   ).toBeDisabled();

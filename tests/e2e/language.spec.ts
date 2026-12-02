@@ -215,10 +215,23 @@ test('reflows longer Hindi controls at 320px and 200 percent zoom with keyboard 
     await expect(
       page.getByRole('button', { name: 'फ़ाइल चुनें', exact: true }),
     ).toBeVisible();
+    const overflow = await page.evaluate(() => ({
+      fits: document.documentElement.scrollWidth <= window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      viewport: window.innerWidth,
+      targets: Array.from(document.querySelectorAll<HTMLElement>('body *'))
+        .filter(
+          (element) =>
+            element.getBoundingClientRect().right > window.innerWidth + 1,
+        )
+        .map(
+          (element) =>
+            `${element.tagName.toLowerCase()}.${element.className} right=${Math.round(element.getBoundingClientRect().right)} width=${Math.round(element.getBoundingClientRect().width)}`,
+        ),
+    }));
     expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth,
-      ),
+      overflow.fits,
+      `${overflow.scrollWidth}/${overflow.viewport}\n${overflow.targets.join('\n')}`,
     ).toBe(true);
   }
   await page.getByLabel('भाषा चुनें').focus();

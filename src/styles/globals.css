@@ -175,6 +175,26 @@
   --shadow-float: 0 0 40px rgb(196 181 253 / 22%);
 }
 
+@utility button-press-motion {
+  transition:
+    transform var(--duration-motion-fast) ease,
+    color var(--duration-motion-fast) ease,
+    background-color var(--duration-motion-fast) ease,
+    border-color var(--duration-motion-fast) ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0ms;
+
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}
+
 /* Holographic hero surface (DESIGN 1.1): one per screen, for the headline card only. */
 @utility holo-surface {
   position: relative;

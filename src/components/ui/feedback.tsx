@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FocusEvent, ReactNode } from 'react';
+import { RiCloseLine } from '@remixicon/react';
 import { Button } from './button';
 import { useUiTranslator } from './language';
 
@@ -63,16 +64,7 @@ export function Banner({
         <Button
           aria-label={translate('Dismiss message')}
           iconOnly
-          leadingIcon={
-            <svg fill="none" viewBox="0 0 24 24">
-              <path
-                d="m6 6 12 12M18 6 6 18"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="2"
-              />
-            </svg>
-          }
+          leadingIcon={<RiCloseLine aria-hidden="true" />}
           onClick={onDismiss}
           variant="tertiary"
         />
@@ -143,16 +135,7 @@ export function Toast({
       <Button
         aria-label={translate('Dismiss notification')}
         iconOnly
-        leadingIcon={
-          <svg fill="none" viewBox="0 0 24 24">
-            <path
-              d="m6 6 12 12M18 6 6 18"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeWidth="2"
-            />
-          </svg>
-        }
+        leadingIcon={<RiCloseLine aria-hidden="true" />}
         onClick={onDismiss}
         variant="tertiary"
       />

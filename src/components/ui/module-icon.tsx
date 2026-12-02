@@ -1,34 +1,33 @@
-// Map each module to one Lucide icon and accent colour for navigation and home tiles.
+// Map each module to one Remix line icon and accent colour for navigation and home tiles.
 import {
-  BookUser,
-  Boxes,
-  CalendarCheck,
-  ClipboardCheck,
-  Construction,
-  FolderOpen,
-  Gauge,
-  Hammer,
-  House,
-  IdCard,
-  KeyRound,
-  Languages,
-  Megaphone,
-  MessagesSquare,
-  Package,
-  PartyPopper,
-  Presentation,
-  ReceiptIndianRupee,
-  ShieldCheck,
-  Siren,
-  Sparkles,
-  SquareParking,
-  Store,
-  UserRoundCheck,
-  Vote,
-  Wallet,
-  Wrench,
-  type LucideIcon,
-} from 'lucide-react';
+  RiAlarmWarningLine,
+  RiArchiveStackLine,
+  RiBardLine,
+  RiBillLine,
+  RiCalendarCheckLine,
+  RiChat3Line,
+  RiCheckboxLine,
+  RiContactsBookLine,
+  RiDashboard3Line,
+  RiFolderOpenLine,
+  RiGiftLine,
+  RiHammerLine,
+  RiHomeLine,
+  RiIdCardLine,
+  RiInboxLine,
+  RiKey2Line,
+  RiMegaphoneLine,
+  RiParkingBoxLine,
+  RiPresentationLine,
+  RiRoadMapLine,
+  RiShieldCheckLine,
+  RiStore2Line,
+  RiTodoLine,
+  RiToolsLine,
+  RiTranslate2,
+  RiUserFollowLine,
+  RiWalletLine,
+} from '@remixicon/react';
 import type { ModuleKey } from '@/core/modules';
 
 type Accent =
@@ -41,36 +40,38 @@ type Accent =
   | 'teal'
   | 'amber';
 
+type RemixLineIcon = typeof RiHomeLine;
+
 const MODULE_VISUALS: Readonly<
-  Record<ModuleKey, { icon: LucideIcon; accent: Accent }>
+  Record<ModuleKey, { icon: RemixLineIcon; accent: Accent }>
 > = {
-  core: { icon: House, accent: 'indigo' },
-  visitor: { icon: UserRoundCheck, accent: 'indigo' },
-  delivery: { icon: Package, accent: 'orange' },
-  billing: { icon: ReceiptIndianRupee, accent: 'emerald' },
-  service_request: { icon: Wrench, accent: 'pink' },
-  staff: { icon: IdCard, accent: 'teal' },
-  housekeeping: { icon: Sparkles, accent: 'sky' },
-  amc: { icon: ClipboardCheck, accent: 'teal' },
-  notice: { icon: Megaphone, accent: 'amber' },
-  amenity: { icon: CalendarCheck, accent: 'sky' },
-  directory: { icon: BookUser, accent: 'violet' },
-  expense: { icon: Wallet, accent: 'emerald' },
-  tenancy: { icon: KeyRound, accent: 'amber' },
-  document: { icon: FolderOpen, accent: 'amber' },
-  parking: { icon: SquareParking, accent: 'sky' },
-  sos: { icon: Siren, accent: 'pink' },
-  vendor: { icon: Store, accent: 'orange' },
-  patrol: { icon: ShieldCheck, accent: 'indigo' },
-  metering: { icon: Gauge, accent: 'sky' },
-  asset: { icon: Boxes, accent: 'violet' },
-  home_services: { icon: Hammer, accent: 'orange' },
-  poll: { icon: Vote, accent: 'teal' },
-  meeting: { icon: Presentation, accent: 'indigo' },
-  event: { icon: PartyPopper, accent: 'pink' },
-  community: { icon: MessagesSquare, accent: 'violet' },
-  language: { icon: Languages, accent: 'indigo' },
-  major_works: { icon: Construction, accent: 'amber' },
+  core: { icon: RiHomeLine, accent: 'indigo' },
+  visitor: { icon: RiUserFollowLine, accent: 'indigo' },
+  delivery: { icon: RiInboxLine, accent: 'orange' },
+  billing: { icon: RiBillLine, accent: 'emerald' },
+  service_request: { icon: RiToolsLine, accent: 'pink' },
+  staff: { icon: RiIdCardLine, accent: 'teal' },
+  housekeeping: { icon: RiBardLine, accent: 'sky' },
+  amc: { icon: RiTodoLine, accent: 'teal' },
+  notice: { icon: RiMegaphoneLine, accent: 'amber' },
+  amenity: { icon: RiCalendarCheckLine, accent: 'sky' },
+  directory: { icon: RiContactsBookLine, accent: 'violet' },
+  expense: { icon: RiWalletLine, accent: 'emerald' },
+  tenancy: { icon: RiKey2Line, accent: 'amber' },
+  document: { icon: RiFolderOpenLine, accent: 'amber' },
+  parking: { icon: RiParkingBoxLine, accent: 'sky' },
+  sos: { icon: RiAlarmWarningLine, accent: 'pink' },
+  vendor: { icon: RiStore2Line, accent: 'orange' },
+  patrol: { icon: RiShieldCheckLine, accent: 'indigo' },
+  metering: { icon: RiDashboard3Line, accent: 'sky' },
+  asset: { icon: RiArchiveStackLine, accent: 'violet' },
+  home_services: { icon: RiHammerLine, accent: 'orange' },
+  poll: { icon: RiCheckboxLine, accent: 'teal' },
+  meeting: { icon: RiPresentationLine, accent: 'indigo' },
+  event: { icon: RiGiftLine, accent: 'pink' },
+  community: { icon: RiChat3Line, accent: 'violet' },
+  language: { icon: RiTranslate2, accent: 'indigo' },
+  major_works: { icon: RiRoadMapLine, accent: 'amber' },
 };
 
 // Full class names so Tailwind can find them at build time.
@@ -93,13 +94,7 @@ export function ModuleIcon({
   className?: string;
 }) {
   const Icon = MODULE_VISUALS[moduleKey].icon;
-  return (
-    <Icon
-      aria-hidden="true"
-      className={`shrink-0 ${className}`}
-      strokeWidth={1.8}
-    />
-  );
+  return <Icon aria-hidden="true" className={`shrink-0 ${className}`} />;
 }
 
 export function ModuleIconTile({

@@ -6,23 +6,22 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, useTransition } from 'react';
 import type { ReactNode } from 'react';
 import {
-  ArrowLeft,
-  BarChart3,
-  Building2,
-  ChevronDown,
-  Ellipsis,
-  HeartPulse,
-  History,
-  Menu,
-  Megaphone,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Plus,
-  Puzzle,
-  ShieldAlert,
-  UserRound,
-  type LucideIcon,
-} from 'lucide-react';
+  RiAddLine,
+  RiArrowDownSLine,
+  RiArrowLeftLine,
+  RiBarChart2Line,
+  RiBuilding2Line,
+  RiHeartPulseLine,
+  RiHistoryLine,
+  RiMegaphoneLine,
+  RiMenuLine,
+  RiMoreLine,
+  RiPuzzleLine,
+  RiShieldFlashLine,
+  RiSidebarFoldLine,
+  RiSidebarUnfoldLine,
+  RiUserLine,
+} from '@remixicon/react';
 import { getRoleNavigation, getRoleTabs } from '../core/modules';
 import type { ModuleKey, RoleNavigationItem } from '../core/modules';
 import type { PermissionMaps } from '../core/permissions';
@@ -84,6 +83,7 @@ type PlaceOption = {
 };
 
 type Translate = (source: string, values?: MessageValues) => string;
+type RemixLineIcon = typeof RiBuilding2Line;
 
 type ShellNavigationItem = {
   href: string;
@@ -221,14 +221,14 @@ function translateRouteLabel(segment: string, translate: Translate) {
   return translate(label);
 }
 
-const DEVELOPER_ICONS: Readonly<Record<string, LucideIcon>> = {
-  '/developer': Building2,
-  '/developer/audit': History,
-  '/developer/errors': ShieldAlert,
-  '/developer/health': HeartPulse,
-  '/developer/modules': Puzzle,
-  '/developer/usage': BarChart3,
-  '/developer/whats-new': Megaphone,
+const DEVELOPER_ICONS: Readonly<Record<string, RemixLineIcon>> = {
+  '/developer': RiBuilding2Line,
+  '/developer/audit': RiHistoryLine,
+  '/developer/errors': RiShieldFlashLine,
+  '/developer/health': RiHeartPulseLine,
+  '/developer/modules': RiPuzzleLine,
+  '/developer/usage': RiBarChart2Line,
+  '/developer/whats-new': RiMegaphoneLine,
 };
 
 function NavigationIcon({ item }: { item: ShellNavigationItem }) {
@@ -464,7 +464,7 @@ function TopBar({
             onClick={onOpenMenu}
             type="button"
           >
-            <Menu aria-hidden="true" className="size-6" />
+            <RiMenuLine aria-hidden="true" className="size-6" />
             <span className="sr-only">{menuLabel}</span>
           </button>
         ) : segments.length > 1 ? (
@@ -475,7 +475,7 @@ function TopBar({
             className={`inline-flex min-h-12 min-w-12 items-center justify-center rounded-md text-title focus-visible:outline-2 focus-visible:outline-focus ${menuColor}`}
             href={backHref}
           >
-            <ArrowLeft aria-hidden="true" className="size-6" />
+            <RiArrowLeftLine aria-hidden="true" className="size-6" />
           </Link>
         ) : (
           <Link
@@ -523,7 +523,7 @@ function TopBar({
                 {activePlace}
                 {activeSociety ? ` · ${activeSociety.name}` : ''}
               </span>
-              <ChevronDown aria-hidden="true" className="size-4" />
+              <RiArrowDownSLine aria-hidden="true" className="size-4" />
             </summary>
             <div className="absolute right-0 top-full z-30 mt-space-2 grid min-w-72 gap-space-4 rounded-md border border-rule bg-surface p-space-4 text-ink shadow-overlay">
               {societies.map((society) => {
@@ -585,7 +585,7 @@ function TopBar({
               aria-hidden="true"
               className={`flex size-8 items-center justify-center rounded-full ${developerAccent ? 'bg-accent-teal-tint text-accent-teal' : 'bg-neutral-tint text-ink'}`}
             >
-              <UserRound aria-hidden="true" className="size-5" />
+              <RiUserLine aria-hidden="true" className="size-5" />
             </span>
             <span className="hidden medium:inline">{translate('Account')}</span>
           </summary>
@@ -663,9 +663,9 @@ function SideNavigation({
           type="button"
         >
           {collapsed ? (
-            <PanelLeftOpen aria-hidden="true" className="size-5" />
+            <RiSidebarUnfoldLine aria-hidden="true" className="size-5" />
           ) : (
-            <PanelLeftClose aria-hidden="true" className="size-5" />
+            <RiSidebarFoldLine aria-hidden="true" className="size-5" />
           )}
           <span
             className={
@@ -819,7 +819,7 @@ function BottomNavigation({
                 aria-hidden="true"
                 className="flex size-8 items-center justify-center rounded-full bg-brand text-body-strong text-on-brand"
               >
-                <Plus aria-hidden="true" className="size-5" />
+                <RiAddLine aria-hidden="true" className="size-5" />
               </span>
               <span>{translate('New')}</span>
             </button>
@@ -843,7 +843,7 @@ function BottomNavigation({
                   className="absolute inset-x-4 top-0 h-[3px] rounded-b bg-brand"
                 />
               ) : null}
-              <Ellipsis aria-hidden="true" className="size-6" />
+              <RiMoreLine aria-hidden="true" className="size-6" />
               <span>{translate('More')}</span>
             </button>
           </li>

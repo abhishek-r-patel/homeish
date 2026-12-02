@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { motion, type Variants } from 'motion/react';
-import { ChevronRight } from 'lucide-react';
+import { RiArrowRightSLine } from '@remixicon/react';
 import type { ReactNode } from 'react';
 import { ModuleIconTile } from '@/components/ui/module-icon';
 import type { ModuleKey } from '@/core/modules';
@@ -103,7 +103,7 @@ export function DuesCard({
             href="/bills"
           >
             {actionLabel}
-            <ChevronRight aria-hidden="true" className="size-5" />
+            <RiArrowRightSLine aria-hidden="true" className="size-5" />
           </Link>
         </div>
       </div>
@@ -128,7 +128,7 @@ export function PendingRow({
       <ModuleIconTile moduleKey={moduleKey} size="sm" />
       <span className="min-w-0 flex-1">{label}</span>
       <span aria-hidden="true" className="live-dot text-danger" />
-      <ChevronRight aria-hidden="true" className="size-5 text-ink-muted" />
+      <RiArrowRightSLine aria-hidden="true" className="size-5 text-ink-muted" />
     </Link>
   );
 }

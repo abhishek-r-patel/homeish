@@ -119,6 +119,8 @@ describe('shared UI controls', () => {
     expect(code).toContain('autoComplete="one-time-code"');
     expect(code).toContain('inputMode="numeric"');
     expect(code).toContain('maxLength="6"');
+    expect(code.match(/type="text"/g)).toHaveLength(7);
+    expect(code.match(/Digit \d of 6/g)).toHaveLength(6);
     expect(phone).toContain('>+91</span>');
     expect(phone).toContain('maxLength="10"');
   });
@@ -493,13 +495,16 @@ describe('shared UI controls', () => {
         value="today"
       />,
     );
+    const ranges = render(
+      <DateRangePresets onChange={vi.fn()} value="7days" />,
+    );
 
     expect(filterBar).toContain('Search visitors');
     expect(filterBar).toContain('Filters (1)');
     expect(filterBar).toContain('Remove filter Pending');
     expect(filterBar).toContain('Clear all');
-    expect(filterBar).toContain('<dialog');
-    expect(filterBar).toContain('7 days');
+    expect(filterBar).toContain('aria-haspopup="dialog"');
+    expect(ranges).toContain('7 days');
     expect(tabs).toContain('role="tablist"');
     expect(tabs).toContain('aria-selected="true"');
     expect(tabs).toContain('role="tabpanel"');
@@ -548,7 +553,8 @@ describe('shared UI controls', () => {
     expect(prompt).toContain('Your changes will be lost.');
     expect(prompt).toContain('>Leave</span>');
     expect(date).toContain('type="date"');
-    expect(date).toContain('id="visit-date-expanded"');
+    expect(date).toContain('role="spinbutton"');
+    expect(date).toContain('aria-label="Choose a date"');
     expect(date).toContain('Selected date:');
     expect(date).toContain('2026');
     expect(time).toContain('AM/PM');

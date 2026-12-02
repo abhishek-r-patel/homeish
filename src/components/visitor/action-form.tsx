@@ -6,6 +6,7 @@ import { useCallback, useRef, useState, useTransition } from 'react';
 import type { ReactNode, FormEvent } from 'react';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import { CodeDisplay } from '@/components/ui/data-display';
+import { CodeInput } from '@/components/ui/specialized-inputs';
 import { useLanguage } from '@/components/language-provider';
 import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
@@ -318,27 +319,17 @@ export function VisitorCodeControl({
   return (
     <div className="grid gap-space-3">
       <form className="grid gap-space-3" onSubmit={validate}>
-        <label
-          className="grid gap-space-1 text-body-strong"
-          htmlFor="visitor-code"
-        >
-          {t('Visitor code')}
-          <input
-            autoComplete="one-time-code"
-            className="min-h-12 rounded-md border border-rule px-space-3 text-center text-title tracking-[0.3em]"
-            id="visitor-code"
-            inputMode="numeric"
-            maxLength={6}
-            minLength={6}
-            onChange={(event) => {
-              setCode(event.currentTarget.value);
-              setValidation(null);
-            }}
-            pattern="[0-9]{6}"
-            required
-            value={code}
-          />
-        </label>
+        <CodeInput
+          id="visitor-code"
+          label={t('Visitor code')}
+          name="code"
+          onChange={(event) => {
+            setCode(event.currentTarget.value);
+            setValidation(null);
+          }}
+          required
+          value={code}
+        />
         <button
           className="min-h-14 rounded-md bg-brand px-space-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-focus"
           disabled={pending}

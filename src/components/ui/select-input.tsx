@@ -1,7 +1,8 @@
-// Native select for short option lists with consistent field feedback.
+// BoardUI-styled native select for short lists and reliable form submission.
 'use client';
 
 import type { SelectHTMLAttributes } from 'react';
+import { RiArrowDownSLine } from '@remixicon/react';
 import { useUiTranslator } from './language';
 
 export type SelectOption = {
@@ -50,12 +51,12 @@ export function SelectInput({
         {label}
         {required ? ` ${translate('(required)')}` : ''}
       </label>
-      <div className="relative">
+      <div className="relative min-w-0">
         <select
           {...selectProps}
           aria-describedby={describedBy}
           aria-invalid={error ? true : undefined}
-          className={`min-h-12 w-full appearance-none rounded-md border bg-surface px-space-4 pr-space-8 text-body text-ink outline-none focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-disabled ${error ? 'border-danger' : 'border-rule-strong'} ${className}`}
+          className={`min-h-12 w-full min-w-0 appearance-none rounded-md border bg-surface px-space-4 pr-space-8 text-body text-ink outline-none focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-disabled ${error ? 'border-danger' : 'border-rule-strong'} ${className}`}
           id={id}
           required={required}
         >
@@ -74,20 +75,10 @@ export function SelectInput({
             </option>
           ))}
         </select>
-        <svg
+        <RiArrowDownSLine
           aria-hidden="true"
           className="pointer-events-none absolute right-space-4 top-1/2 size-5 -translate-y-1/2 text-ink-muted"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="m6 9 6 6 6-6"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-          />
-        </svg>
+        />
       </div>
       {helpText ? (
         <p className="text-caption text-ink-muted" id={descriptionId}>

@@ -4,7 +4,7 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { RiArrowRightLine } from '@remixicon/react';
 import { StatTile } from '@/components/ui/data-display';
 import { ModuleIconTile } from '@/components/ui/module-icon';
 import { Banner, EmptyState } from '@/components/ui/feedback';
@@ -469,7 +469,7 @@ export function AdminHome({
                     </span>
                     <span className="flex items-center gap-space-2 text-heading tabular-nums">
                       {count(row.count)}
-                      <ArrowRight aria-hidden="true" className="size-5" />
+                      <RiArrowRightLine aria-hidden="true" className="size-5" />
                     </span>
                   </Link>
                 )}
@@ -517,7 +517,7 @@ export function AdminHome({
                         {dateTime(item.occurred_at)}
                       </time>
                     </span>
-                    <ArrowRight aria-hidden="true" className="size-5" />
+                    <RiArrowRightLine aria-hidden="true" className="size-5" />
                   </Link>
                 </li>
               ))}

@@ -26,6 +26,7 @@ import {
 import { useLanguage } from '@/components/language-provider';
 import { Banner } from '@/components/ui/feedback';
 import { Button } from '@/components/ui/button';
+import { CodeInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 
 type Screen = 'lookup' | 'details' | 'verify';
@@ -328,15 +329,11 @@ export function RegistrationFlow() {
           <input name="email" type="hidden" value={email} />
           <input name="purpose" type="hidden" value="register" />
           <input name="joinCode" type="hidden" value={joinCode} />
-          <TextInput
-            autoComplete="one-time-code"
+          <CodeInput
             autoFocus
             id="registration-verification-code"
-            inputMode="numeric"
             label={t('Six-digit code')}
-            maxLength={6}
             name="code"
-            pattern="[0-9]{6}"
             required
             value={code}
             onChange={(event) =>

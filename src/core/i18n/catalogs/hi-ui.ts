@@ -48,6 +48,7 @@ export const HI_UI: Readonly<Record<string, string>> = {
   Done: 'पूरा हुआ',
   'Dismiss message': 'संदेश हटाएँ',
   'Dismiss notification': 'सूचना हटाएँ',
+  'Digit {digit} of 6': '6 में से अंक {digit}',
   'Drop files here or choose files from your device.':
     'फ़ाइलें यहाँ छोड़ें या अपने डिवाइस से चुनें।',
   Due: 'देय',
