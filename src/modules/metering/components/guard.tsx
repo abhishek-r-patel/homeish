@@ -1,15 +1,14 @@
 // Let guards find a meter by unit, label or serial and record its reading quickly on a phone.
 'use client';
-import { useId, useState, type FormEvent } from 'react';
-import { METERING_UNIT_LABELS } from '@/modules/metering/server/presentation';
-import type { MeteringGuardBoard } from '@/modules/metering/schemas/validation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/data-display';
 import { TextInput } from '@/components/ui/text-input';
+import type { MeteringGuardBoard } from '@/modules/metering/schemas/validation';
+import { METERING_UNIT_LABELS } from '@/modules/metering/server/presentation';
+import { useId, useState, type FormEvent } from 'react';
+import { MeteringReadingForm, meteringMeterName } from './reading-controls';
 import {
   METERING_ACTIONS,
-  MeteringReadingForm,
-  meteringMeterName,
   meteringDisplayDate,
   meteringDisplayTime,
   meteringDisplayValue,

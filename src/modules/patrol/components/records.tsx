@@ -1,16 +1,16 @@
 // Render patrol incidents, handover notes and round progress for guard and administrator screens.
 'use client';
-import type { ReactNode } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
 import { formatLocalizedNumber } from '@/core/i18n/format';
-import { PATROL_CATEGORY_LABELS } from '@/modules/patrol/server/presentation';
-import type { PatrolRound } from '@/modules/patrol/server/rounds';
 import type {
   PatrolHandover,
   PatrolIncident,
 } from '@/modules/patrol/schemas/validation';
+import { PATROL_CATEGORY_LABELS } from '@/modules/patrol/server/presentation';
+import type { PatrolRound } from '@/modules/patrol/server/rounds';
+import type { ReactNode } from 'react';
+import { PatrolPhotoLink } from './photo-controls';
 import {
-  PatrolPhotoLink,
   PatrolSeverityChip,
   formatPatrolClock,
   formatPatrolTime,

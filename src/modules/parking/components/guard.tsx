@@ -1,19 +1,19 @@
 // Let guards see active visitor passes, look up a slot holder and report wrong parking.
 'use client';
-import { useId, useState, type FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/data-display';
+import { Banner } from '@/components/ui/feedback';
+import { TextInput } from '@/components/ui/text-input';
+import type { ParkingGuardBoard } from '@/modules/parking/schemas/validation';
 import {
   PARKING_PASS_STATE_LABELS,
   PARKING_SLOT_TYPE_LABELS,
   parkingPassState,
 } from '@/modules/parking/server/presentation';
-import type { ParkingGuardBoard } from '@/modules/parking/schemas/validation';
-import { Button } from '@/components/ui/button';
-import { Banner } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
-import { TextInput } from '@/components/ui/text-input';
+import { useId, useState, type FormEvent } from 'react';
+import { ParkingReportForm } from './photo-controls';
 import {
   PARKING_ACTIONS,
-  ParkingReportForm,
   parkingDisplayTime,
   useParkingCopy,
   type ParkingActions,

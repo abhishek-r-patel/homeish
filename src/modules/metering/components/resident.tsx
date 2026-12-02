@@ -1,6 +1,11 @@
 // Show a resident's unit meters, send readings with a photo, and follow their review and billing status.
 'use client';
-import Link from 'next/link';
+import { Card } from '@/components/ui/data-display';
+import { Banner, EmptyState } from '@/components/ui/feedback';
+import type {
+  MeteringResidentReading,
+  MeteringResidentWorkspace,
+} from '@/modules/metering/schemas/validation';
 import {
   METERING_CHARGE_LABELS,
   METERING_SOURCE_LABELS,
@@ -8,17 +13,14 @@ import {
   METERING_TYPE_LABELS,
   METERING_UNIT_LABELS,
 } from '@/modules/metering/server/presentation';
-import type {
-  MeteringResidentReading,
-  MeteringResidentWorkspace,
-} from '@/modules/metering/schemas/validation';
-import { Banner, EmptyState } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
+import Link from 'next/link';
 import {
-  METERING_ACTIONS,
   MeteringPhotoLink,
   MeteringReadingForm,
   meteringMeterName,
+} from './reading-controls';
+import {
+  METERING_ACTIONS,
   meteringDisplayDate,
   meteringDisplayPaise,
   meteringDisplayRate,

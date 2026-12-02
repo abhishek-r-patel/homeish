@@ -1,19 +1,20 @@
 // Let guards follow patrol rounds, scan checkpoints, report incidents and hand over shifts on a phone.
 'use client';
-import { useId, useMemo } from 'react';
+import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import {
+  patrolHandoverInputSchema,
+  type PatrolGuardWorkspace,
+} from '@/modules/patrol/schemas/validation';
 import {
   computePatrolRounds,
   currentPatrolRounds,
   nextPatrolRounds,
 } from '@/modules/patrol/server/rounds';
-import {
-  patrolHandoverInputSchema,
-  type PatrolGuardWorkspace,
-} from '@/modules/patrol/schemas/validation';
-import { Card } from '@/components/ui/data-display';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import { useId, useMemo } from 'react';
+import { PatrolIncidentForm } from './photo-controls';
 import {
   PatrolHandoverItem,
   PatrolIncidentItem,
@@ -22,7 +23,6 @@ import {
 import { PatrolScanPanel } from './scanner';
 import {
   PATROL_ACTIONS,
-  PatrolIncidentForm,
   PatrolQuickAction,
   formatPatrolClock,
   formatPatrolTime,

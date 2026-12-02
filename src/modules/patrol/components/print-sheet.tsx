@@ -1,10 +1,10 @@
 // Lay out one QR code per patrol checkpoint on a printable A4 sheet with the name and typed code underneath.
 'use client';
-import Image from 'next/image';
 import { useUiTranslator } from '@/components/ui/language';
-import { formatPatrolCode } from '@/modules/patrol/server/presentation';
 import type { PatrolPrintSheet } from '@/modules/patrol/schemas/validation';
-import { PatrolPrintButton } from './shared';
+import { formatPatrolCode } from '@/modules/patrol/server/presentation';
+import Image from 'next/image';
+import { PatrolPrintButton } from './photo-controls';
 
 const PRINT_CSS = `
 @page { size: A4; margin: 12mm; }
