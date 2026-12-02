@@ -1,7 +1,7 @@
 // Enforce module permissions, validate inputs and re-check request attachments.
 import 'server-only';
 
-import { getRequestAmcLink } from '../../../core/amc/operations';
+import { getRequestAmcLink } from '@/modules/amc/server/operations';
 import { getVendorWorkspace } from '../../../core/vendor/operations';
 
 import {

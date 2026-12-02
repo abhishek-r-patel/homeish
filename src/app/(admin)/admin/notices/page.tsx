@@ -1,8 +1,8 @@
 // Administration and committee workspace for publishing and tracking notices.
 import Link from 'next/link';
 import { EmptyState } from '@/components/ui/feedback';
-import { NoticeListItem } from '@/components/notices/notice-list-item';
-import { getNoticeBoard } from '@/core/notices/operations';
+import { NoticeListItem } from '@/modules/notices/components/notice-list-item';
+import { getNoticeBoard } from '@/modules/notices/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { FeatureTabs } from '@/components/home/feature-tabs';

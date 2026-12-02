@@ -10,7 +10,7 @@ import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
-import { NoticeAttachmentUpload } from '@/components/notices/attachment-upload';
+import { NoticeAttachmentUpload } from '@/modules/notices/components/attachment-upload';
 import {
   closeExpenseMonthAction,
   decideExpenseAction,

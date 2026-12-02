@@ -4,8 +4,8 @@ import {
   GateStaffCodeForm,
   GateStaffList,
   GateUnitSelector,
-} from '@/components/staff/gate-controls';
-import { getGateStaffWorkspace } from '@/core/staff/operations';
+} from '@/modules/staff/components/gate-controls';
+import { getGateStaffWorkspace } from '@/modules/staff/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 

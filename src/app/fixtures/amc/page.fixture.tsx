@@ -6,7 +6,7 @@ import {
   AmcExpirySettingsForm,
   AmcScheduleForm,
   AmcVisitForm,
-} from '@/components/amc/controls';
+} from '@/modules/amc/components/controls';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
@@ -17,7 +17,7 @@ import {
   DEFAULT_AMC_SETTINGS,
   type AmcContract,
   type AmcVisit,
-} from '@/core/amc/validation';
+} from '@/modules/amc/schemas/validation';
 const today = new Date().toISOString().slice(0, 10);
 const CATEGORIES = [
   { id: 'd0d55fc3-0751-4b79-86c1-5b3e25942392', name: 'Lift', active: true },

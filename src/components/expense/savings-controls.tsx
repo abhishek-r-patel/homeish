@@ -8,7 +8,7 @@ import {
   saveExpenseSavingsAction,
   voidExpenseSavingsEvidenceAction,
 } from '@/app/(admin)/admin/expenses/actions';
-import { NoticeAttachmentUpload } from '@/components/notices/attachment-upload';
+import { NoticeAttachmentUpload } from '@/modules/notices/components/attachment-upload';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,

@@ -1,14 +1,14 @@
 // Render the read-only resident directory without treating denied access as empty data.
-import { ResidentDirectory } from '../../../components/directory/resident-directory';
+import { ResidentDirectory } from '@/modules/directory/components/resident-directory';
 import { ErrorPanel } from '../../../components/ui/feedback';
-import { HouseholdDirectoryControls } from '../../../components/directory/household-controls';
+import { HouseholdDirectoryControls } from '@/modules/directory/components/household-controls';
 import {
   getDirectoryEmergencyContacts,
   getDirectoryMyHouseholds,
   getDirectoryMyPreferences,
   getDirectoryResidents,
   getDirectoryVehicles,
-} from '../../../core/directory/operations';
+} from '@/modules/directory/server/operations';
 import { AppError, createRequestId } from '../../../core/errors';
 import { ModuleDisabledPage } from '../../../core/modules/module-disabled-page';
 import { buildRequestContext } from '../../../core/tenancy/request-context';

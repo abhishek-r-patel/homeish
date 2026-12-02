@@ -7,13 +7,13 @@ import {
   StaffApprovalSetting,
   StaffEmploymentChips,
   StaffNotesPanel,
-} from '@/components/staff/admin-controls';
+} from '@/modules/staff/components/admin-controls';
 import { Banner } from '@/components/ui/feedback';
 import {
   getSocietyStaffAttendance,
   getStaffSettings,
   getStaffWorkspace,
-} from '@/core/staff/operations';
+} from '@/modules/staff/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { FeatureTabs } from '@/components/home/feature-tabs';

@@ -6,7 +6,7 @@ import {
   LanguageContext,
   type LanguageContextValue,
 } from '../../src/components/language-context';
-import { ResidentDirectory } from '../../src/components/directory/resident-directory';
+import { ResidentDirectory } from '../../src/modules/directory/components/resident-directory';
 import { JobResult } from '../../src/components/structure/job-result';
 import {
   billingDate,

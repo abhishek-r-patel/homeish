@@ -8,7 +8,7 @@ import {
   saveAmcSchedule,
   saveAmcVisit,
   linkRequestToAmc,
-} from '@/core/amc/operations';
+} from '@/modules/amc/server/operations';
 import { ValidationError } from '@/core/errors';
 
 function input(form: FormData): unknown {

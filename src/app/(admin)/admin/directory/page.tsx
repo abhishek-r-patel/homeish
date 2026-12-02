@@ -1,5 +1,5 @@
 // Manage the society directory as an administrator or review it as committee.
-import { DirectoryManagementWorkspace } from '@/components/directory/management-workspace';
+import { DirectoryManagementWorkspace } from '@/modules/directory/components/management-workspace';
 import { ErrorPanel } from '@/components/ui/feedback';
 import { AppError } from '@/core/errors';
 import {
@@ -7,7 +7,7 @@ import {
   getDirectoryManagementAccess,
   getDirectoryResidents,
   getDirectoryVehicles,
-} from '@/core/directory/operations';
+} from '@/modules/directory/server/operations';
 import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';

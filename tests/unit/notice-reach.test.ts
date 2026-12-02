@@ -1,6 +1,6 @@
 // Verify the audience reach sentence and scheduled-notice qualifier.
 import { describe, expect, it } from 'vitest';
-import { formatNoticeReach } from '../../src/core/notices/reach';
+import { formatNoticeReach } from '../../src/modules/notices/server/reach';
 
 describe('notice reach text', () => {
   it('states that scheduled figures are current at form time', () => {

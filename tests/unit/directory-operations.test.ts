@@ -27,7 +27,7 @@ import {
   lookupDirectoryVehicle,
   saveDirectoryVehicle,
   setDirectoryVisibility,
-} from '../../src/core/directory/operations';
+} from '../../src/modules/directory/server/operations';
 
 const societyId = 'b0d55fc3-0751-4b79-86c1-5b3e25942392';
 const requestId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';

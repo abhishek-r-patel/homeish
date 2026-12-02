@@ -10,7 +10,7 @@ import {
   saveStaff,
   saveStaffNote,
   updateStaffSettings,
-} from '@/core/staff/operations';
+} from '@/modules/staff/server/operations';
 
 function parseInput(formData: FormData): unknown {
   const raw = formData.get('input');

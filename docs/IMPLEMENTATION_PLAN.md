@@ -3857,7 +3857,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 
 **Detailed inventory and target contracts (2026-12-02, P63.1–P63.2):**
 
-- `src/modules/` is now in use for Visitor, Delivery, Billing and Service Requests. The route/action entry points stay in `src/app/`, and the one registry stays in `src/core/modules/index.ts`.
+- `src/modules/` is now in use for Visitor, Delivery, Billing, Service Requests, AMC, Notices, Staff and Directory. The route/action entry points stay in `src/app/`, and the one registry stays in `src/core/modules/index.ts`.
 - Oversized service files are split by job, not mechanically by line count. Visitor separates resident approval, gate entry and admin concerns; Delivery separates resident/pre-announcement behaviour from guard collection and overrides; Billing separates setup/reports from money-changing payment/ledger workflows; Service Requests separates lifecycle/settings from escalation, rounds and reports.
 - The first shared boundary is an in-process chain: Action/Route Handler → request context and validation → one service operation → query or transactional RPC. Existing response envelopes and closed error codes stay unchanged; no second API server or internal HTTP layer is added.
 - No global state library and no proven dead code were found. Persisted data stays server-owned, filters/pages stay in the URL, and temporary interaction stays in local React state/context. Visitor/Delivery realtime and retry/form helpers are candidates for later extraction only after contract comparison.
@@ -3890,7 +3890,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 | <a id="p63-8"></a>P63.8   | Separate and organize Delivery code in approved, independently tested batches                                                                                                 | M    | P63.2      | 🟠     |
 | <a id="p63-9"></a>P63.9   | Separate and organize Billing code in approved, independently tested batches, preserving all money safeguards                                                                 | L    | P63.2      | 🟠     |
 | <a id="p63-10"></a>P63.10 | Separate and organize Service Request code in approved, independently tested batches                                                                                          | L    | P63.2      | 🟠     |
-| <a id="p63-11"></a>P63.11 | Apply the agreed approach to the remaining domains and platform code, one approved area at a time                                                                             | TBD  | P63.2      | ⬜     |
+| <a id="p63-11"></a>P63.11 | Apply the agreed approach to the remaining domains and platform code, one approved area at a time                                                                             | L    | P63.2      | 🟠     |
 | <a id="p63-12"></a>P63.12 | Address verified naming inconsistencies, duplication and dead code; update the existing codebase documentation as each batch lands                                            | TBD  | P63.2      | ⬜     |
 
 **Suggested sequence:** planning and approval first; then shared logging, configuration, components/state and API foundations where needed; then Visitor, Delivery, Billing, Service Requests and the remaining agreed areas. Planning will confirm the actual dependencies and split large workstreams into reviewable changes. Documentation and approved cleanup accompany each batch rather than waiting until the end.
@@ -3911,7 +3911,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 - **State:** add no state library. Use server data for saved records, the web address for filters and pages, and React state or context for temporary screen details. Add small shared hooks where screens repeat logic.
 - **Release:** commit each finished batch locally on the feature branch and stop before any push.
 
-**Status:** 🟠 In progress. P63.1–P63.4 and P63.7–P63.10 are implemented locally. Visitor, Delivery, Billing and Service Requests now live in `src/modules/`. Service Requests separate workspace reads, settings, lifecycle, reports/helpdesk and rounds; 18 focused unit checks, 2 browser journeys and 35 disposable-PostgreSQL contracts pass. Oversized Billing UI/schema catalogues and the remaining-domain moves continue in follow-up cleanup batches. No hosted database or release action has run.
+**Status:** 🟠 In progress. P63.1–P63.4 and P63.7–P63.10 are implemented locally; P63.11 has started. Visitor, Delivery, Billing, Service Requests, AMC, Notices, Staff and Directory now live in `src/modules/`. The latest move passes 34 unit tests, 15 browser journeys and 6 disposable-PostgreSQL contracts. Oversized UI/schema catalogues and the remaining domains continue in follow-up cleanup batches. No hosted database or release action has run.
 
 ---
 

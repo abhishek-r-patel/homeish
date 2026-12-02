@@ -17,8 +17,11 @@ import {
 import {
   DEFAULT_STAFF_SETTINGS,
   staffSettingsSchema,
-} from '../staff/validation';
-import { amcSettingsSchema, DEFAULT_AMC_SETTINGS } from '../amc/validation';
+} from '../../modules/staff/schemas/validation';
+import {
+  amcSettingsSchema,
+  DEFAULT_AMC_SETTINGS,
+} from '../../modules/amc/schemas/validation';
 import {
   amenitySettingsSchema,
   DEFAULT_AMENITY_SETTINGS,

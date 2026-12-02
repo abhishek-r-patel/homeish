@@ -3,8 +3,8 @@ import { Avatar, Card } from '@/components/ui/data-display';
 import {
   DomesticStaffRegistrationForm,
   UnitStaffDayBlockForm,
-} from '@/components/staff/resident-controls';
-import { getStaffWorkspace } from '@/core/staff/operations';
+} from '@/modules/staff/components/resident-controls';
+import { getStaffWorkspace } from '@/modules/staff/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import {

@@ -3,22 +3,22 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { Card } from '@/components/ui/data-display';
-import { NoticeManageControls } from '@/components/notices/manage-controls';
+import { NoticeManageControls } from '@/modules/notices/components/manage-controls';
 import {
   NoticeStatusChips,
   noticeAudienceLabel,
   noticeDateTime,
   noticeDay,
-} from '@/components/notices/notice-list-item';
+} from '@/modules/notices/components/notice-list-item';
 import {
   NoticePlanForm,
   NoticePlanProposals,
-} from '@/components/notices/plan-form';
-import { getNoticeDetail } from '@/core/notices/operations';
+} from '@/modules/notices/components/plan-form';
+import { getNoticeDetail } from '@/modules/notices/server/operations';
 import type {
   NoticePlanningStatus,
   NoticePriority,
-} from '@/core/notices/validation';
+} from '@/modules/notices/schemas/validation';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

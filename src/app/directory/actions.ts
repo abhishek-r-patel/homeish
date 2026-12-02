@@ -4,11 +4,11 @@
 import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
 import { ValidationError } from '@/core/errors';
-import { getDirectoryResidents } from '@/core/directory/operations';
+import { getDirectoryResidents } from '@/modules/directory/server/operations';
 import type {
   DirectoryPage,
   DirectoryResident,
-} from '@/core/directory/validation';
+} from '@/modules/directory/schemas/validation';
 import {
   getDirectoryEmergencyContacts,
   getDirectoryMyHouseholds,
@@ -21,7 +21,7 @@ import {
   saveDirectoryVehicle,
   setDirectoryVisibility,
   verifyDirectoryVehicle,
-} from '@/core/directory/operations';
+} from '@/modules/directory/server/operations';
 
 function value(formData: FormData, key: string) {
   const result = formData.get(key);

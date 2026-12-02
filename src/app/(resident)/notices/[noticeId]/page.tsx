@@ -3,8 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { Card } from '@/components/ui/data-display';
-import { NoticeStatusChips } from '@/components/notices/notice-list-item';
-import { getNoticeDetail, markNoticeRead } from '@/core/notices/operations';
+import { NoticeStatusChips } from '@/modules/notices/components/notice-list-item';
+import {
+  getNoticeDetail,
+  markNoticeRead,
+} from '@/modules/notices/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { formatLocalizedDateTime } from '@/core/i18n/format';

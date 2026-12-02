@@ -5,10 +5,13 @@ import {
   AmcExpirySettingsForm,
   AmcScheduleForm,
   AmcVisitForm,
-} from '@/components/amc/controls';
+} from '@/modules/amc/components/controls';
 import { getAssetFormOptions } from '@/core/asset/operations';
 import { AppError } from '@/core/errors';
-import { getAmcWorkspace, filterAmcContracts } from '@/core/amc/operations';
+import {
+  getAmcWorkspace,
+  filterAmcContracts,
+} from '@/modules/amc/server/operations';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

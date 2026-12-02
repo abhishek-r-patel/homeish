@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { Card } from '@/components/ui/data-display';
-import { NoticeForm } from '@/components/notices/notice-form';
+import { NoticeForm } from '@/modules/notices/components/notice-form';
 import {
   getNoticeComposeOptions,
   getNoticeDetail,
-} from '@/core/notices/operations';
+} from '@/modules/notices/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { getNoticeReachAction } from '../../actions';

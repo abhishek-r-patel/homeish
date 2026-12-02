@@ -7,7 +7,7 @@ import {
   amcVisitInputSchema,
   amcSettingsSchema,
   DEFAULT_AMC_SETTINGS,
-} from '../../src/core/amc/validation';
+} from '../../src/modules/amc/schemas/validation';
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const contract = {
   contractId: null,

@@ -530,6 +530,7 @@ homeish/
 │  │  └─ delivery/                P63 Delivery module: schemas, server jobs and components
 │  │  └─ billing/                 P63 Billing module: schemas, money workflows and UI
 │  │  └─ service-requests/        P63 Service Requests module: lifecycle, helpdesk and rounds
+│  │  └─ amc/, notices/, staff/, directory/  Moved P63 operational modules
 │  ├─ styles/                     Tailwind theme/tokens
 │  └─ lib/                        Pure utilities (money, dates, formatting)
 ├─ tests/

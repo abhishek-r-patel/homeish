@@ -14,7 +14,7 @@ import {
   setNoticePinned,
   updateNotice,
   withdrawNotice,
-} from '@/core/notices/operations';
+} from '@/modules/notices/server/operations';
 
 function refreshNoticeViews(noticeId?: string) {
   revalidatePath('/notices');

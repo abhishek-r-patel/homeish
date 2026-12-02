@@ -10,7 +10,7 @@ import {
 } from '@/modules/service-requests/components/helpdesk-controls';
 import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/log-form';
 import { ServiceRequestUpvote } from '@/modules/service-requests/components/upvote';
-import { AmcRequestLinkForm } from '@/components/amc/controls';
+import { AmcRequestLinkForm } from '@/modules/amc/components/controls';
 import {
   getServiceRequestAssignees,
   getServiceRequestDetail,

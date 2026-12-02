@@ -2,13 +2,13 @@
 'use client';
 
 import { useState } from 'react';
-import { NoticeForm } from '@/components/notices/notice-form';
-import { NoticeListItem } from '@/components/notices/notice-list-item';
+import { NoticeForm } from '@/modules/notices/components/notice-form';
+import { NoticeListItem } from '@/modules/notices/components/notice-list-item';
 import {
   NoticePlanForm,
   NoticePlanProposals,
-} from '@/components/notices/plan-form';
-import type { NoticeFormAction } from '@/components/notices/action-form';
+} from '@/modules/notices/components/plan-form';
+import type { NoticeFormAction } from '@/modules/notices/components/action-form';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { publicEnvironment } from '@/core/config/public-env';
@@ -21,7 +21,7 @@ import {
   noticePlanReviewInputSchema,
   type Notice,
   type NoticePlanProposal,
-} from '@/core/notices/validation';
+} from '@/modules/notices/schemas/validation';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const authorId = '8a696d6f-774c-41d1-ae47-6254d4a8f4cf';
