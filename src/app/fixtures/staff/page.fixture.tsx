@@ -4,12 +4,14 @@
 import { useState } from 'react';
 import {
   StaffAdminProfileForm,
+  StaffEmploymentChips,
+} from '@/modules/staff/components/profile-controls';
+import {
   StaffApprovalForm,
   StaffApprovalSetting,
   SocietyStaffShiftForm,
-  StaffEmploymentChips,
-  StaffNotesPanel,
-} from '@/modules/staff/components/admin-controls';
+} from '@/modules/staff/components/management-controls';
+import { StaffNotesPanel } from '@/modules/staff/components/notes-controls';
 import type { StaffFormAction } from '@/modules/staff/components/action-form';
 import { GateStaffList } from '@/modules/staff/components/gate-controls';
 import { DomesticStaffRegistrationForm } from '@/modules/staff/components/resident-controls';
@@ -18,7 +20,7 @@ import { publicEnvironment } from '@/core/config/public-env';
 import type {
   GateStaffWorkspaceMember,
   StaffWorkspaceMember,
-} from '@/modules/staff/server/operations';
+} from '@/modules/staff/server/operation-context';
 import type { StaffNote, StaffUnit } from '@/modules/staff/schemas/validation';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';

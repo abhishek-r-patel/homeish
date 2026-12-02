@@ -3,10 +3,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
-import {
-  blockStaffForToday,
-  registerDomesticStaff,
-} from '@/modules/staff/server/operations';
+import { registerDomesticStaff } from '@/modules/staff/server/management-operations';
+import { blockStaffForToday } from '@/modules/staff/server/attendance-operations';
 
 function parseInput(formData: FormData): unknown {
   const raw = formData.get('input');

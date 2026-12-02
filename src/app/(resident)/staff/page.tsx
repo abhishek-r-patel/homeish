@@ -4,7 +4,7 @@ import {
   DomesticStaffRegistrationForm,
   UnitStaffDayBlockForm,
 } from '@/modules/staff/components/resident-controls';
-import { getStaffWorkspace } from '@/modules/staff/server/operations';
+import { getStaffWorkspace } from '@/modules/staff/server/management-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import {

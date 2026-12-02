@@ -1,19 +1,21 @@
 // Manage staff profiles, resident submissions, registration rules and shifts.
 import { Avatar, Card } from '@/components/ui/data-display';
 import {
-  SocietyStaffShiftCard,
   StaffAdminProfileForm,
+  StaffEmploymentChips,
+} from '@/modules/staff/components/profile-controls';
+import {
+  SocietyStaffShiftCard,
   StaffApprovalForm,
   StaffApprovalSetting,
-  StaffEmploymentChips,
-  StaffNotesPanel,
-} from '@/modules/staff/components/admin-controls';
+} from '@/modules/staff/components/management-controls';
+import { StaffNotesPanel } from '@/modules/staff/components/notes-controls';
 import { Banner } from '@/components/ui/feedback';
 import {
-  getSocietyStaffAttendance,
   getStaffSettings,
   getStaffWorkspace,
-} from '@/modules/staff/server/operations';
+} from '@/modules/staff/server/management-operations';
+import { getSocietyStaffAttendance } from '@/modules/staff/server/attendance-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { FeatureTabs } from '@/components/home/feature-tabs';

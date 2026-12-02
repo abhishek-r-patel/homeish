@@ -1,26 +1,15 @@
-// Enforce staff permissions, verify private photos and call audited RPCs.
+// Read and manage staff profiles, registrations, settings and performance notes.
 import 'server-only';
 import { z } from 'zod';
-import {
-  AppError,
-  createRequestId,
-  ValidationError,
-} from '../../../core/errors';
-import {
-  MAX_FILE_BYTES,
-  verifyFileAttachment,
-} from '../../../core/files/attachments';
+import { AppError, createRequestId } from '../../../core/errors';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { canAdminEditAllModuleSettings } from '../../../core/modules/setting-access';
-import { requireIdentifiedGuard } from '../../guards/server/operations';
 import {
-  readGateStaff,
   readStaff,
   readStaffAttendance,
   readStaffNotes,
   readStaffRegistrationSettings,
-  readStaffShiftAttendance,
   readStaffTimezone,
   readStaffUnits,
   staffRpc,
@@ -29,139 +18,21 @@ import {
   DEFAULT_STAFF_SETTINGS,
   residentStaffRegistrationSchema,
   staffAdminSaveSchema,
-  staffCheckInSchema,
-  staffCheckOutSchema,
-  staffDayBlockSchema,
-  staffMonthSchema,
   staffNoteDeleteSchema,
   staffNoteSaveSchema,
   staffRegistrationResultSchema,
   staffReviewSchema,
   staffSettingsSchema,
-  staffShiftSchema,
   type StaffAttendance,
-  type Staff,
-  type StaffGateItem,
   type StaffNote,
 } from '../schemas/validation';
-
-type StaffPermission =
-  | 'staff:list'
-  | 'staff:manage'
-  | 'staff:review'
-  | 'staff:settings:manage'
-  | 'staff:register'
-  | 'staff:attendance'
-  | 'staff:day_block'
-  | 'staff:gate'
-  | 'staff:notes:read'
-  | 'staff:notes:manage';
-
-async function getContext(
-  permission: StaffPermission,
-  write = false,
-  requestId = createRequestId(),
-) {
-  const context = await buildRequestContext(requestId);
-  authorizeRequest(context, { moduleKey: 'staff', permission, write });
-  if (!context.societyId) throw new AppError('FORBIDDEN');
-  return { context, societyId: context.societyId };
-}
-
-function parseInput<T>(schema: z.ZodType<T>, input: unknown): T {
-  const parsed = schema.safeParse(input);
-  if (parsed.success) return parsed.data;
-  throw new ValidationError(
-    Object.fromEntries(
-      parsed.error.issues.map((issue) => [
-        String(issue.path[0] ?? 'form'),
-        issue.message,
-      ]),
-    ),
-  );
-}
-
-function staffPhotoOwnerPath(
-  path: string,
-  societyId: string,
-  userId: string,
-  requireOwner: boolean,
-) {
-  const parts = path.split('/');
-  if (
-    parts.length !== 4 ||
-    parts[0] !== societyId ||
-    parts[1] !== 'staff' ||
-    !z.uuid().safeParse(parts[2]).success ||
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png)$/i.test(
-      parts[3] ?? '',
-    ) ||
-    (requireOwner && parts[2] !== userId)
-  ) {
-    throw new ValidationError({ photoPath: 'Upload the staff photo again.' });
-  }
-  return parts.slice(0, 3).join('/');
-}
-
-async function verifyStaffPhoto(
-  context: Awaited<ReturnType<typeof buildRequestContext>>,
-  societyId: string,
-  path: string | null,
-  required: boolean,
-  requireOwner: boolean,
-) {
-  if (!path) {
-    if (required)
-      throw new ValidationError({ photoPath: 'Upload a staff photo.' });
-    return;
-  }
-  const ownerPath = staffPhotoOwnerPath(
-    path,
-    societyId,
-    context.userId,
-    requireOwner,
-  );
-  await verifyFileAttachment(context, {
-    bucket: 'staff-photos',
-    contentTypes: ['image/jpeg', 'image/png'],
-    maxBytes: MAX_FILE_BYTES,
-    ownerPath,
-    path,
-    societyId,
-  });
-}
-
-async function signStaffPhotos<T extends { photo_path: string | null }>(
-  context: Awaited<ReturnType<typeof buildRequestContext>>,
-  staff: readonly T[],
-) {
-  return Promise.all(
-    staff.map(async (member) => {
-      if (!member.photo_path) return { ...member, photoUrl: null };
-      const { data, error } = await context.db.storage
-        .from('staff-photos')
-        .createSignedUrl(member.photo_path, 300);
-      if (error || !data) {
-        throw new Error('A staff photo could not be loaded.', { cause: error });
-      }
-      return { ...member, photoUrl: data.signedUrl };
-    }),
-  );
-}
-
-async function removeStaffPhoto(
-  context: Awaited<ReturnType<typeof buildRequestContext>>,
-  path: string,
-) {
-  try {
-    const { error } = await context.db.storage
-      .from('staff-photos')
-      .remove([path]);
-    if (error) throw new Error('Staff photo cleanup failed.', { cause: error });
-  } catch {
-    context.logger.warn('staff.photo_cleanup_failed');
-  }
-}
+import {
+  getStaffOperationContext,
+  parseStaffInput,
+  removeStaffPhoto,
+  signStaffPhotos,
+  verifyStaffPhoto,
+} from './operation-context';
 
 export async function getStaffWorkspace() {
   const requestId = createRequestId();
@@ -218,7 +89,9 @@ export async function getStaffWorkspace() {
 }
 
 export async function getStaffSettings() {
-  const { context, societyId } = await getContext('staff:settings:manage');
+  const { context, societyId } = await getStaffOperationContext(
+    'staff:settings:manage',
+  );
   const rawSettings = await readStaffRegistrationSettings(context, societyId);
   const settings = staffSettingsSchema.parse(rawSettings);
   return {
@@ -230,12 +103,12 @@ export async function getStaffSettings() {
 }
 
 export async function updateStaffSettings(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
+  const { context, societyId } = await getStaffOperationContext(
     'staff:settings:manage',
     true,
     requestId,
   );
-  const parsed = parseInput(
+  const parsed = parseStaffInput(
     z.object({ residentApprovalRequired: z.boolean() }).strict(),
     input,
   );
@@ -253,12 +126,12 @@ export async function updateStaffSettings(input: unknown, requestId: string) {
 }
 
 export async function registerDomesticStaff(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
+  const { context, societyId } = await getStaffOperationContext(
     'staff:register',
     true,
     requestId,
   );
-  const parsed = parseInput(residentStaffRegistrationSchema, input);
+  const parsed = parseStaffInput(residentStaffRegistrationSchema, input);
   await verifyStaffPhoto(context, societyId, parsed.photoPath, true, true);
   const result = await staffRpc(
     context,
@@ -300,12 +173,12 @@ export async function registerDomesticStaff(input: unknown, requestId: string) {
 }
 
 export async function saveStaff(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
+  const { context, societyId } = await getStaffOperationContext(
     'staff:manage',
     true,
     requestId,
   );
-  const parsed = parseInput(staffAdminSaveSchema, input);
+  const parsed = parseStaffInput(staffAdminSaveSchema, input);
   await verifyStaffPhoto(context, societyId, parsed.photoPath, true, false);
   const previous = parsed.staffId
     ? (await readStaff(context, societyId)).find(
@@ -348,12 +221,12 @@ export async function saveStaff(input: unknown, requestId: string) {
 }
 
 export async function saveStaffNote(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
+  const { context, societyId } = await getStaffOperationContext(
     'staff:notes:manage',
     true,
     requestId,
   );
-  const parsed = parseInput(staffNoteSaveSchema, input);
+  const parsed = parseStaffInput(staffNoteSaveSchema, input);
   return staffRpc(
     context,
     'staff_note_save',
@@ -377,12 +250,12 @@ export async function saveStaffNote(input: unknown, requestId: string) {
 }
 
 export async function deleteStaffNote(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
+  const { context, societyId } = await getStaffOperationContext(
     'staff:notes:manage',
     true,
     requestId,
   );
-  const parsed = parseInput(staffNoteDeleteSchema, input);
+  const parsed = parseStaffInput(staffNoteDeleteSchema, input);
   await staffRpc(
     context,
     'staff_note_delete',
@@ -400,12 +273,12 @@ export async function reviewStaffRegistration(
   input: unknown,
   requestId: string,
 ) {
-  const { context, societyId } = await getContext(
+  const { context, societyId } = await getStaffOperationContext(
     'staff:review',
     true,
     requestId,
   );
-  const parsed = parseInput(staffReviewSchema, input);
+  const parsed = parseStaffInput(staffReviewSchema, input);
   await staffRpc(
     context,
     'staff_review_link',
@@ -419,126 +292,6 @@ export async function reviewStaffRegistration(
     'Could not review the staff registration.',
   );
 }
-
-export async function blockStaffForToday(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
-    'staff:day_block',
-    true,
-    requestId,
-  );
-  const parsed = parseInput(staffDayBlockSchema, input);
-  return staffRpc(
-    context,
-    'staff_resident_day_block',
-    {
-      p_society_id: societyId,
-      p_staff_id: parsed.staffId,
-      p_unit_id: parsed.unitId,
-      p_request_id: context.requestId,
-    },
-    z.iso.date(),
-    'Could not block staff access for today.',
-  );
-}
-
-export async function getSocietyStaffAttendance(month: string) {
-  const { context, societyId } = await getContext('staff:manage');
-  const parsedMonth = parseInput(staffMonthSchema, month);
-  return readStaffShiftAttendance(context, societyId, parsedMonth);
-}
-
-export async function markSocietyStaffShift(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
-    'staff:manage',
-    true,
-    requestId,
-  );
-  const parsed = parseInput(staffShiftSchema, input);
-  await staffRpc(
-    context,
-    'staff_shift_mark',
-    {
-      p_society_id: societyId,
-      p_staff_id: parsed.staffId,
-      p_attendance_date: parsed.attendanceDate,
-      p_status: parsed.status,
-      p_request_id: context.requestId,
-    },
-    z.unknown(),
-    'Could not save society staff attendance.',
-  );
-}
-
-export async function getGateStaffWorkspace(unitId?: string | null) {
-  const { context, societyId } = await getContext('staff:gate');
-  const guard = await requireIdentifiedGuard();
-  const units = await readStaffUnits(context, societyId);
-  const requestedUnitId = z.uuid().safeParse(unitId);
-  const selectedUnitId =
-    requestedUnitId.success &&
-    units.some(({ id }) => id === requestedUnitId.data)
-      ? requestedUnitId.data
-      : (units[0]?.id ?? null);
-  const staff = selectedUnitId
-    ? await readGateStaff(context, societyId, selectedUnitId)
-    : [];
-  return {
-    guard,
-    units,
-    staff: await signStaffPhotos(context, staff),
-    unitId: selectedUnitId,
-  };
-}
-
-export async function checkInDomesticStaff(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
-    'staff:gate',
-    true,
-    requestId,
-  );
-  const parsed = parseInput(staffCheckInSchema, input);
-  const guard = await requireIdentifiedGuard();
-  return staffRpc(
-    context,
-    'staff_check_in',
-    {
-      p_society_id: societyId,
-      p_unit_id: parsed.unitId,
-      p_staff_code: parsed.staffCode,
-      p_guard_id: guard.id,
-      p_request_id: context.requestId,
-    },
-    z.uuid(),
-    'Could not record staff entry.',
-  );
-}
-
-export async function checkOutDomesticStaff(input: unknown, requestId: string) {
-  const { context, societyId } = await getContext(
-    'staff:gate',
-    true,
-    requestId,
-  );
-  const parsed = parseInput(staffCheckOutSchema, input);
-  const guard = await requireIdentifiedGuard();
-  await staffRpc(
-    context,
-    'staff_check_out',
-    {
-      p_society_id: societyId,
-      p_attendance_id: parsed.attendanceId,
-      p_guard_id: guard.id,
-      p_request_id: context.requestId,
-    },
-    z.unknown(),
-    'Could not record staff exit.',
-  );
-}
-
-export type StaffWorkspaceMember = Staff & { photoUrl: string | null };
-export type GateStaffWorkspaceMember = StaffGateItem & {
-  photoUrl: string | null;
-};
 
 function monthInTimezone(timezone: string) {
   const parts = new Intl.DateTimeFormat('en', {

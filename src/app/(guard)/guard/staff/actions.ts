@@ -6,7 +6,7 @@ import { runServerAction } from '@/core/actions/server-action';
 import {
   checkInDomesticStaff,
   checkOutDomesticStaff,
-} from '@/modules/staff/server/operations';
+} from '@/modules/staff/server/attendance-operations';
 
 function parseInput(formData: FormData): unknown {
   const raw = formData.get('input');

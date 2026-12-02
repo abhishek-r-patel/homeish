@@ -5,12 +5,12 @@ import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
 import {
   deleteStaffNote,
-  markSocietyStaffShift,
   reviewStaffRegistration,
   saveStaff,
   saveStaffNote,
   updateStaffSettings,
-} from '@/modules/staff/server/operations';
+} from '@/modules/staff/server/management-operations';
+import { markSocietyStaffShift } from '@/modules/staff/server/attendance-operations';
 
 function parseInput(formData: FormData): unknown {
   const raw = formData.get('input');

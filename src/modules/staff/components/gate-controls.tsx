@@ -8,7 +8,7 @@ import {
   checkInDomesticStaffAction,
   checkOutDomesticStaffAction,
 } from '@/app/(guard)/guard/staff/actions';
-import type { GateStaffWorkspaceMember } from '@/modules/staff/server/operations';
+import type { GateStaffWorkspaceMember } from '@/modules/staff/server/operation-context';
 import type { StaffUnit } from '@/modules/staff/schemas/validation';
 
 export function GateUnitSelector({
