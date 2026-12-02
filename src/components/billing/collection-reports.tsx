@@ -15,6 +15,8 @@ import { ConfirmDialog } from '@/components/ui/dialog';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { DataTable } from '@/components/ui/table-controls';
+import { ComparisonChart } from '@/components/ui/charts';
+import { collectionComparisonData } from '@/components/ui/chart-data';
 import type { ReportPeriod } from '@/core/analytics/report-period';
 import {
   billingMonthlyCollectionTotals,
@@ -44,6 +46,10 @@ export function MonthlyCollectionPanel({
   const { locale, translate: t } = useUiTranslator();
   const totals = billingMonthlyCollectionTotals(report.rows);
   const money = (paise: string) => billingMoney(paise, locale);
+  const comparison = collectionComparisonData(report.rows).map((point) => ({
+    ...point,
+    label: billingPeriod(point.month, locale),
+  }));
   return (
     <Card
       description={t(
@@ -74,6 +80,44 @@ export function MonthlyCollectionPanel({
             }
           />
         </div>
+        <section
+          aria-labelledby="monthly-collection-chart-title"
+          className="grid min-w-0 gap-space-3"
+        >
+          <div className="grid gap-space-1">
+            <h3
+              className="text-subheading font-semibold"
+              id="monthly-collection-chart-title"
+            >
+              {t('Collected')}
+            </h3>
+            <p className="text-caption text-ink-muted">
+              {t('Amount billed vs collected each month.')}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-space-3 text-caption text-ink-muted">
+            <span className="inline-flex items-center gap-space-2">
+              <span
+                aria-hidden="true"
+                className="size-3 rounded-sm bg-rule-strong"
+              />
+              {t('Billed')}
+            </span>
+            <span className="inline-flex items-center gap-space-2">
+              <span aria-hidden="true" className="size-3 rounded-sm bg-brand" />
+              {t('Collected')}
+            </span>
+          </div>
+          <ComparisonChart
+            billedLabel={t('Billed')}
+            collectedLabel={t('Collected')}
+            label={t('Amount billed vs collected each month.')}
+            points={comparison}
+            value={(amount) =>
+              money(BigInt(Math.round(amount * 100)).toString())
+            }
+          />
+        </section>
         <DataTable<BillingMonthlyCollectionRow>
           caption={t('Monthly collection')}
           columns={[

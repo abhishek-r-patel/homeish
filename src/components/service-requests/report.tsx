@@ -3,6 +3,7 @@
 
 import { useUiTranslator } from '@/components/ui/language';
 import { Card, StatTile } from '@/components/ui/data-display';
+import { serviceRequestStageData } from '@/components/ui/chart-data';
 import { PRIORITY_OPTIONS } from './priority-field';
 import type {
   ServiceRequestReport,
@@ -48,7 +49,12 @@ function BreakdownTable({
   const { translate: t } = useUiTranslator();
   const max = Math.max(0, ...rows.map((row) => row.logged));
   return (
-    <div className="min-w-0 overflow-x-auto">
+    <div
+      aria-label={caption}
+      className="min-w-0 overflow-x-auto"
+      role="region"
+      tabIndex={0}
+    >
       <table className="w-full min-w-max border-collapse text-body">
         <caption className="mb-space-2 text-left text-body-strong">
           {caption}
@@ -100,6 +106,12 @@ export function ServiceRequestReportView({
 }) {
   const { translate: t } = useUiTranslator();
   const { totals, feedback } = report;
+  const stages = serviceRequestStageData(totals);
+  const stageRows = [
+    { label: t('Open'), value: stages.open },
+    { label: t('Resolved'), value: stages.resolved },
+    { label: t('Rejected'), value: stages.rejected },
+  ];
   const priorityLabel = (value: string) =>
     t(
       PRIORITY_OPTIONS.find((option) => option.value === value)?.label ?? value,
@@ -124,6 +136,35 @@ export function ServiceRequestReportView({
         />
         <StatTile label={t('Avg. days')} value={show(totals.avg_days)} />
       </div>
+      <Card className="min-w-0" title={t('Request stages')}>
+        <div
+          aria-label={stageRows
+            .map((stage) => `${stage.label}: ${stage.value}`)
+            .join(', ')}
+          className="grid gap-space-4"
+          role="img"
+        >
+          {stageRows.map((stage) => (
+            <div className="grid gap-space-1" key={stage.label}>
+              <div className="flex items-center justify-between gap-space-3 text-body-strong">
+                <span>{stage.label}</span>
+                <span className="tabular-nums">{stage.value}</span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="block h-3 w-full rounded-sm bg-surface-sunken"
+              >
+                <span
+                  className="block h-3 rounded-sm bg-brand"
+                  style={{
+                    width: `${totals.logged > 0 ? Math.max(2, (stage.value / totals.logged) * 100) : 0}%`,
+                  }}
+                />
+              </span>
+            </div>
+          ))}
+        </div>
+      </Card>
       <Card className="min-w-0" title={t('By category')}>
         <BreakdownTable
           caption={t('Requests by category')}
@@ -145,7 +186,12 @@ export function ServiceRequestReportView({
         />
       </Card>
       <Card className="min-w-0" title={t('By month')}>
-        <div className="min-w-0 overflow-x-auto">
+        <div
+          aria-label={t('Monthly volume and closing backlog')}
+          className="min-w-0 overflow-x-auto"
+          role="region"
+          tabIndex={0}
+        >
           <table className="w-full min-w-max border-collapse text-body">
             <caption className="mb-space-2 text-left text-body-strong">
               {t('Monthly volume and closing backlog')}

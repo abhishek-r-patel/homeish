@@ -25,6 +25,12 @@ import {
 } from '@/core/i18n/format';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { CollectionRing, TrendChart } from '@/components/ui/charts';
+import {
+  collectionRingData,
+  collectionTrendData,
+} from '@/components/ui/chart-data';
+import type { BillingMonthlyCollectionRow } from '@/core/billing/collection-validation';
 
 type QuickAction = {
   key: string;
@@ -397,26 +403,79 @@ type GraphPoint = { month_start: string; amount: number };
 export function CollectionGraph({
   points,
 }: {
-  points: readonly { month: string; collected_paise: string }[];
+  points: readonly BillingMonthlyCollectionRow[];
 }) {
   const { locale, translate: t } = useUiTranslator();
-  const graphPoints = points.map((point) => ({
-    month_start: point.month,
-    amount: Number(BigInt(point.collected_paise)) / 100,
+  const trend = collectionTrendData(points);
+  const ring = collectionRingData(points);
+  const money = (amount: number) =>
+    formatLocalizedCurrency(BigInt(Math.round(amount * 100)), locale ?? 'en');
+  const total = trend.reduce((sum, point) => sum + point.amount, 0);
+  const trendPoints = trend.map((point) => ({
+    amount: point.amount,
+    label: new Intl.DateTimeFormat(locale === 'hi' ? 'hi-IN' : 'en', {
+      month: 'short',
+    }).format(new Date(`${point.month}T00:00:00Z`)),
   }));
-  const total = graphPoints.reduce((sum, point) => sum + point.amount, 0);
+  const ringSummary = ring
+    ? t('{collected} of {billed} · {percent}', {
+        billed: formatLocalizedCurrency(ring.billedPaise, locale ?? 'en'),
+        collected: formatLocalizedCurrency(ring.collectedPaise, locale ?? 'en'),
+        percent: ring.percent === null ? t('Unavailable') : `${ring.percent}%`,
+      })
+    : t('Unavailable');
+
   return (
-    <GraphCard
-      description={t('Maintenance collected over the last six months.')}
-      points={graphPoints}
-      summary={t('{amount} collected in six months', {
-        amount: formatLocalizedCurrency(
-          BigInt(Math.round(total * 100)),
-          locale ?? 'en',
-        ),
-      })}
-      title={t('Collection')}
-    />
+    <section className="grid gap-space-4 rounded-md border border-rule bg-surface p-space-5 shadow-card">
+      <div className="grid gap-space-1">
+        <h2 className="text-heading">{t('Collection')}</h2>
+        <p className="text-caption text-ink-muted">
+          {t('Maintenance collected over the last six months.')}
+        </p>
+      </div>
+      <div className="grid items-center gap-space-5 medium:grid-cols-[auto_minmax(0,1fr)]">
+        <div className="grid justify-items-center gap-space-2">
+          <CollectionRing
+            label={t('Collected %')}
+            percent={ring?.percent ?? null}
+            unavailable={t('Unavailable')}
+          />
+          <p className="max-w-48 text-center text-body-strong">{ringSummary}</p>
+          {ring?.change != null ? (
+            <p className="text-center text-caption text-ink-muted">
+              {t('{change} percentage points from last month', {
+                change: `${ring.change >= 0 ? '+' : ''}${ring.change}`,
+              })}
+            </p>
+          ) : null}
+        </div>
+        <div className="grid min-w-0 gap-space-3">
+          <TrendChart
+            label={t('Collection trend')}
+            points={trendPoints}
+            value={money}
+          />
+          <dl className="grid grid-cols-3 gap-space-2 medium:grid-cols-6">
+            {trendPoints.map((point, index) => (
+              <div
+                className="min-w-0 text-center"
+                key={`${point.label}-${index}`}
+              >
+                <dt className="text-micro text-ink-muted">{point.label}</dt>
+                <dd className="break-words text-caption font-semibold tabular-nums">
+                  {money(point.amount)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      <p className="text-body-strong">
+        {t('{amount} collected in six months', {
+          amount: money(total),
+        })}
+      </p>
+    </section>
   );
 }
 

@@ -39,6 +39,10 @@ test('shows four figures, quick actions, Coming up and both activity lists', asy
   await expect(actions.getByRole('listitem')).toHaveCount(2);
   await expect(actions).toContainText('Payment confirmed');
   await expect(actions).toContainText('Committee');
+  await expect(
+    page.getByRole('img', { name: 'Collection trend' }),
+  ).toBeVisible();
+  await expect(page.getByRole('img', { name: /Collected %: / })).toBeVisible();
 });
 
 test('shows the collections holo card and module icons in the admin frame', async ({

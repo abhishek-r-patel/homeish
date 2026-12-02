@@ -24,6 +24,8 @@ export const HI_UI: Readonly<Record<string, string>> = {
   'Checked in': 'प्रवेश दर्ज',
   'Checked out': 'निकास दर्ज',
   'Choose a date': 'तारीख चुनें',
+  '{change} percentage points from last month':
+    'पिछले महीने से {change} प्रतिशत अंक',
   'Choose File': 'फ़ाइल चुनें',
   '{name}: Choose a file in one of these formats: {types}.':
     '{name}: इनमें से किसी फ़ॉर्मैट की फ़ाइल चुनें: {types}।',
@@ -111,6 +113,7 @@ export const HI_UI: Readonly<Record<string, string>> = {
   'Reference ID:': 'संदर्भ आईडी:',
   'Remove filter {label}': 'फ़िल्टर {label} हटाएँ',
   'Remove {name}': '{name} हटाएँ',
+  'Request stages': 'अनुरोध के चरण',
   Rejected: 'अस्वीकृत',
   Resolved: 'हल किया गया',
   Retry: 'फिर कोशिश करें',

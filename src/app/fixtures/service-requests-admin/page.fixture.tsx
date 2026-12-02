@@ -15,6 +15,49 @@ import {
   type ServiceRequestCategory,
   type ServiceRequestEscalationSettings,
 } from '@/core/service-requests/validation';
+import { ServiceRequestReportView } from '@/components/service-requests/report';
+import type { ServiceRequestReport } from '@/core/service-requests/validation';
+
+const report = {
+  from_month: '2026-10',
+  totals: {
+    logged: 12,
+    rejected: 2,
+    resolved: 7,
+    with_target: 10,
+    on_time: 8,
+    avg_days: 2.5,
+  },
+  by_category: [
+    { category: 'Plumbing', logged: 8, resolved: 5, avg_days: 2 },
+    { category: 'Electrical', logged: 4, resolved: 2, avg_days: 3 },
+  ],
+  by_priority: [
+    { priority: 'high', logged: 4, resolved: 3, avg_days: 1 },
+    { priority: 'medium', logged: 8, resolved: 4, avg_days: 3 },
+  ],
+  by_month: [
+    {
+      month: '2026-10',
+      logged: 12,
+      resolved: 7,
+      avg_days: 2.5,
+      closing_backlog: 3,
+    },
+  ],
+  open_load: [{ assignee: 'Synthetic Supervisor', open: 2 }],
+  unassigned_open: 1,
+  repeats: [],
+  feedback: {
+    rated: 4,
+    avg_overall: 4.5,
+    avg_quality: 4.5,
+    avg_speed: 4,
+    avg_behaviour: 5,
+    follow_up_needed: 1,
+  },
+  comments: [],
+} satisfies ServiceRequestReport;
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 
@@ -125,6 +168,7 @@ export default function ServiceRequestsAdminFixturePage() {
         categories={categories}
         saveAction={saveAction}
       />
+      <ServiceRequestReportView report={report} />
     </main>
   );
 }

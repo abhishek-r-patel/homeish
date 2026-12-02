@@ -8,6 +8,11 @@ test('shows monthly collection with totals, a blank percent for unbilled months 
   const report = page.getByRole('region', { name: 'Monthly collection' });
   await expect(report.getByText('Rs. 95000.00').first()).toBeVisible();
   await expect(report.getByText('94.7%').first()).toBeVisible();
+  await expect(
+    report.getByRole('img', {
+      name: 'Amount billed vs collected each month.',
+    }),
+  ).toBeVisible();
   const table = report.getByRole('table', { name: 'Monthly collection' });
   await expect(table.getByRole('row')).toHaveCount(3);
   await expect(table.getByRole('row').last()).toContainText('—');
