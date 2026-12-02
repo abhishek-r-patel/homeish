@@ -6,7 +6,7 @@ import {
   noticeAudienceLabel,
   noticeDateTime,
 } from '@/modules/notices/components/notice-list-item';
-import { getNoticeDetail } from '@/modules/notices/server/operations';
+import { getNoticeDetail } from '@/modules/notices/server/reads';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

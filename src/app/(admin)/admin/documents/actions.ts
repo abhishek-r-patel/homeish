@@ -8,15 +8,17 @@ import { prepareDocumentUpload } from '@/modules/document/server/files';
 import {
   addDocumentVersion,
   createDocument,
-  saveGovernanceRecord,
   saveDocumentFolder,
-  setGovernanceRecordArchived,
   setDocumentArchived,
   setDocumentFolderArchived,
   setDocumentVersionArchived,
   updateDocument,
-  updateDocumentReminderSettings,
 } from '@/modules/document/server/operations';
+import {
+  saveGovernanceRecord,
+  setGovernanceRecordArchived,
+  updateDocumentReminderSettings,
+} from '@/modules/document/server/governance-operations';
 
 const ROUTE = '/admin/documents';
 

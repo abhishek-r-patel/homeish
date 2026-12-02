@@ -4,22 +4,20 @@ import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
 import {
   DOCUMENT_FOLDER_AUDIENCE_HELP,
   DOCUMENT_FOLDER_AUDIENCE_LABELS,
-  DOCUMENT_UNIT_AUDIENCE_LABELS,
-  documentFileKind,
   documentUnitLabel,
   formatDocumentFileSize,
 } from '@/modules/document/server/presentation';
 import type {
   DocumentDetail,
-  DocumentGovernanceRecord,
-  DocumentItem,
   DocumentList,
   DocumentWorkspace,
+} from '@/modules/document/schemas/document-validation';
+import type {
+  DocumentGovernanceRecord,
   DocumentPublishedHouseRule,
-} from '@/modules/document/schemas/validation';
+} from '@/modules/document/schemas/governance-validation';
 import { TenancyDocumentLink } from '@/modules/tenancy/components/documents';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { SelectInput } from '@/components/ui/select-input';
 import {
   Banner,
@@ -27,30 +25,18 @@ import {
   ErrorPanel,
   Skeleton,
 } from '@/components/ui/feedback';
-import {
-  DocumentArchiveForm,
-  DocumentDetailsForm,
-  DocumentFolderArchiveForm,
-  DocumentFolderForm,
-  DocumentPublishForm,
-  DocumentVersionArchiveForm,
-  DocumentVersionForm,
-} from './admin';
-import {
-  DEFAULT_DOCUMENT_ACTIONS,
-  DocumentDownloadButton,
-  type DocumentActions,
-} from './files';
+import { DEFAULT_DOCUMENT_ACTIONS, type DocumentActions } from './files';
+import { DocumentDetailPanel, DocumentRow } from './document-list-panels';
 import { useDocumentPresentation } from './presentation';
 import {
-  DocumentGovernanceWorkspace,
   type GovernanceActions,
   type GovernanceHistory,
   type GovernanceSelection,
 } from './governance';
-import type { DocumentGovernanceSource } from '@/modules/document/schemas/validation';
-import { OfficialCasesWorkspace } from './official-cases';
+import type { DocumentGovernanceSource } from '@/modules/document/schemas/governance-validation';
 import type { OfficialCaseWorkspace } from '@/modules/document/schemas/official-cases-validation';
+import { DocumentWorkspaceExtensions } from './workspace-extensions';
+import { DocumentWorkspaceManagement } from './workspace-management';
 
 export type DocumentMode = 'resident' | 'management';
 export type DocumentRouteStateKind =
@@ -146,168 +132,6 @@ export function DocumentRouteState({
         />
       )}
     </section>
-  );
-}
-
-function DocumentMeta({ document }: { document: DocumentItem }) {
-  const { t, date } = useDocumentPresentation();
-  const current = document.current_version;
-  return (
-    <p className="text-caption text-ink-muted">
-      {current
-        ? t('{kind} · {size} · Version {number} · Updated {date}', {
-            kind: t(documentFileKind(current.content_type)),
-            size: formatDocumentFileSize(current.size_bytes),
-            number: current.version_number,
-            date: date(current.created_at),
-          })
-        : t('No active file')}
-      {document.unit_audience
-        ? ` · ${t(DOCUMENT_UNIT_AUDIENCE_LABELS[document.unit_audience])}`
-        : ''}
-      {document.archived_at ? t(' · Archived') : ''}
-    </p>
-  );
-}
-
-function DocumentRow({
-  document,
-  mode,
-  baseHref,
-  selection,
-  actions,
-}: {
-  document: DocumentItem;
-  mode: DocumentMode;
-  baseHref: string;
-  selection: DocumentSelection;
-  actions: DocumentActions;
-}) {
-  const { t } = useDocumentPresentation();
-  return (
-    <li className="grid min-w-0 gap-space-2 rounded-md border border-rule p-space-4">
-      <h3 className="text-body-strong break-words">{document.title}</h3>
-      {document.description ? (
-        <p className="text-body break-words">{document.description}</p>
-      ) : null}
-      <DocumentMeta document={document} />
-      <div className="flex flex-wrap items-start gap-space-3">
-        {document.current_version ? (
-          <DocumentDownloadButton
-            versionId={document.current_version.id}
-            label={document.title}
-            download={actions.download}
-          />
-        ) : null}
-        {mode === 'management' ? (
-          <a
-            href={documentHref(baseHref, {
-              ...selection,
-              document: document.id,
-            })}
-            className={linkClass}
-          >
-            {t('Versions and details: {title}', { title: document.title })}
-          </a>
-        ) : null}
-      </div>
-    </li>
-  );
-}
-
-function DocumentDetailPanel({
-  detail,
-  workspace,
-  baseHref,
-  selection,
-  actions,
-  request,
-}: {
-  detail: DocumentDetail;
-  workspace: DocumentWorkspace;
-  baseHref: string;
-  selection: DocumentSelection;
-  actions: DocumentActions;
-  request?: typeof fetch;
-}) {
-  const { t, date } = useDocumentPresentation();
-  const { document, versions } = detail;
-  const canEdit = workspace.can_manage && workspace.writable;
-  const activeVersions = versions.filter((version) => !version.archived_at);
-  return (
-    <Card
-      title={t('Version history: {title}', { title: document.title })}
-      description={t(
-        'Every version is kept. Residents see only the latest active version.',
-      )}
-    >
-      <div className="grid gap-space-4">
-        <ol className="grid gap-space-3">
-          {versions.map((version) => (
-            <li
-              key={version.id}
-              className="grid min-w-0 gap-space-2 rounded-md border border-rule p-space-4"
-            >
-              <p className="text-body-strong">
-                {t('Version {number}', { number: version.version_number })}
-                {version.id === document.current_version?.id
-                  ? t(' (current)')
-                  : ''}
-                {version.archived_at ? t(' (archived)') : ''}
-              </p>
-              <p className="text-caption text-ink-muted break-words">
-                {version.file_name} ·{' '}
-                {t(documentFileKind(version.content_type))} ·{' '}
-                {formatDocumentFileSize(version.size_bytes)} ·{' '}
-                {t('Uploaded {date}', { date: date(version.created_at) })}
-              </p>
-              {version.note ? (
-                <p className="text-body break-words">{version.note}</p>
-              ) : null}
-              <div className="flex flex-wrap items-start gap-space-3">
-                <DocumentDownloadButton
-                  versionId={version.id}
-                  label={t('version {number}', {
-                    number: version.version_number,
-                  })}
-                  download={actions.download}
-                />
-                {canEdit &&
-                (version.archived_at || activeVersions.length > 1) ? (
-                  <DocumentVersionArchiveForm
-                    document={document}
-                    version={version}
-                    action={actions.setVersionArchived}
-                  />
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ol>
-        {canEdit ? (
-          <>
-            <h3 className="text-subheading">{t('Publish a new version')}</h3>
-            <DocumentVersionForm
-              document={document}
-              actions={actions}
-              request={request}
-            />
-            <h3 className="text-subheading">{t('Edit details')}</h3>
-            <DocumentDetailsForm document={document} action={actions.update} />
-            <DocumentArchiveForm
-              document={document}
-              action={actions.setArchived}
-            />
-          </>
-        ) : null}
-        <a
-          href={documentHref(baseHref, { ...selection, document: undefined })}
-          className={linkClass}
-        >
-          {t('Close version history')}
-        </a>
-      </div>
-    </Card>
   );
 }
 
@@ -600,114 +424,23 @@ export function DocumentWorkspaceView({
             />
           )}
           {canEdit ? (
-            <Card
-              title={t('Publish a document')}
-              description={t(
-                'Residents in the audience are notified when you publish.',
-              )}
-            >
-              <DocumentPublishForm
-                key={`${selection.folder ?? ''}${selection.unit ?? ''}`}
-                workspace={workspace}
-                folderId={selection.folder ?? null}
-                unitId={selection.unit ?? null}
-                actions={actions}
-                request={request}
-              />
-            </Card>
-          ) : null}
-          {canEdit ? (
-            <Card
-              title={t('Manage folders')}
-              description={t(
-                "Folders are archived, never deleted. Documents follow their folder's audience.",
-              )}
-            >
-              <div className="grid gap-space-5">
-                <DocumentFolderForm folder={null} action={actions.saveFolder} />
-                {workspace.folders.map((folder) => (
-                  <section
-                    key={`${folder.id}-${folder.version}`}
-                    aria-label={t('Folder {name}', { name: folder.name })}
-                    className="grid gap-space-3 rounded-md border border-rule p-space-4"
-                  >
-                    <h3 className="text-body-strong break-words">
-                      {folder.name}
-                      {folder.archived_at ? t(' (archived)') : ''}
-                    </h3>
-                    {folder.archived_at ? null : (
-                      <DocumentFolderForm
-                        folder={folder}
-                        action={actions.saveFolder}
-                      />
-                    )}
-                    <DocumentFolderArchiveForm
-                      folder={folder}
-                      action={actions.setFolderArchived}
-                    />
-                  </section>
-                ))}
-              </div>
-            </Card>
+            <DocumentWorkspaceManagement
+              workspace={workspace}
+              selection={selection}
+              actions={actions}
+              request={request}
+            />
           ) : null}
         </div>
       </div>
-      {governance && management ? (
-        <DocumentGovernanceWorkspace
-          records={governance.records.items}
-          total={governance.records.total}
-          detail={governance.detail}
-          history={governance.history}
-          sources={governance.sources}
-          decisionSources={governance.decisionSources}
-          selection={governance.selection}
-          baseHref={baseHref}
-          canManage={workspace.can_manage}
-          writable={workspace.writable}
-          settings={governance.settings}
-          canEditSettings={governance.canEditSettings ?? true}
-          tenancyEnabled={governance.tenancyEnabled}
-          meetingEnabled={governance.meetingEnabled}
-          actions={governance.actions}
-        />
-      ) : null}
-      {officialCases && workspace.can_manage ? (
-        <OfficialCasesWorkspace workspace={officialCases} />
-      ) : null}
-      {publishedRules.length > 0 ? (
-        <section
-          className="grid gap-space-4"
-          aria-labelledby="published-house-rules-title"
-        >
-          <h2 id="published-house-rules-title" className="text-heading">
-            {t('Published house rules')}
-          </h2>
-          <ul className="grid gap-space-3">
-            {publishedRules.map((rule) => (
-              <li key={rule.id}>
-                <Card
-                  title={rule.title}
-                  description={t('Source: {title}', {
-                    title: rule.sourceTitle,
-                  })}
-                >
-                  <div className="grid gap-space-3">
-                    <p className="whitespace-pre-wrap text-body break-words">
-                      {rule.text}
-                    </p>
-                    <p className="text-caption text-ink-muted">
-                      {t('Recorded approval {date} · effective {effective}', {
-                        date: date(`${rule.approvalDate}T00:00:00+05:30`),
-                        effective: date(`${rule.effectiveDate}T00:00:00+05:30`),
-                      })}
-                    </p>
-                  </div>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <DocumentWorkspaceExtensions
+        workspace={workspace}
+        management={management}
+        baseHref={baseHref}
+        governance={governance}
+        officialCases={officialCases}
+        publishedRules={publishedRules}
+      />
       <p className="text-caption text-ink-muted">
         {t(
           'NOCs and other generated documents remain in English. Document titles and content are shown as uploaded.',

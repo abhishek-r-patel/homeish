@@ -9,8 +9,6 @@ import {
   documentCreateInputSchema,
   documentFolderArchiveInputSchema,
   documentFolderInputSchema,
-  documentGovernanceArchiveInputSchema,
-  documentGovernanceSaveInputSchema,
   documentSearchSchema,
   documentSettingsInputSchema,
   documentUpdateInputSchema,
@@ -20,11 +18,15 @@ import {
   type DocumentFolder,
   type DocumentItem,
   type DocumentList,
-  type DocumentGovernanceRecord,
-  type DocumentGovernanceSource,
   type DocumentVersion,
   type DocumentWorkspace,
-} from '@/modules/document/schemas/validation';
+} from '@/modules/document/schemas/document-validation';
+import {
+  documentGovernanceArchiveInputSchema,
+  documentGovernanceSaveInputSchema,
+  type DocumentGovernanceRecord,
+  type DocumentGovernanceSource,
+} from '@/modules/document/schemas/governance-validation';
 import { documentUploadPath } from '@/modules/document/server/presentation';
 import type { DocumentActions } from '@/modules/document/components/files';
 import type { GovernanceActions } from '@/modules/document/components/governance';

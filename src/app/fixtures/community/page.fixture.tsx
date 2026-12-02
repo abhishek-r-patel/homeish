@@ -9,16 +9,16 @@ import {
   CommunityAdminQueueView,
   type CommunityAdminActions,
 } from '@/modules/community/components/admin';
+import { CommunityHomeView } from '@/modules/community/components/resident';
+import { CommunityGroupView } from '@/modules/community/components/resident-group';
 import {
-  CommunityGroupView,
-  CommunityHomeView,
   CommunityListingView,
-  CommunityMarketplaceView,
-  CommunityMyItemsView,
   CommunityNewListingView,
-  CommunityPostView,
-  type CommunityResidentActions,
-} from '@/modules/community/components/resident';
+} from '@/modules/community/components/resident-listing';
+import { CommunityMarketplaceView } from '@/modules/community/components/resident-marketplace';
+import { CommunityMyItemsView } from '@/modules/community/components/resident-my-items';
+import { CommunityPostView } from '@/modules/community/components/resident-post';
+import { type CommunityResidentActions } from '@/modules/community/components/resident-common';
 import { CommunityRouteState } from '@/modules/community/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
@@ -29,7 +29,7 @@ import type {
   CommunityHome,
   CommunityListingDetail,
   CommunityPostDetail,
-} from '@/modules/community/schemas/validation';
+} from '@/modules/community/schemas/read-validation';
 
 const roleSchema = z.enum(['resident', 'admin', 'guard']);
 const scenarioSchema = z.enum([

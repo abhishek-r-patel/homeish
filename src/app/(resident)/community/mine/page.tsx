@@ -1,7 +1,7 @@
 // Show the resident's own posts and listings in every review state.
-import { CommunityMyItemsView } from '@/modules/community/components/resident';
+import { CommunityMyItemsView } from '@/modules/community/components/resident-my-items';
 import { CommunityRouteState } from '@/modules/community/components/shared';
-import { getCommunityMyItems } from '@/modules/community/server/operations';
+import { getCommunityMyItems } from '@/modules/community/server/reads';
 import { loadCommunityPage } from '@/modules/community/server/page-access';
 
 export const metadata = {

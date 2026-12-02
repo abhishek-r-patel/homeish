@@ -177,6 +177,7 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
   const [alerts, setAlerts] = useState<SosBannerAlert[]>([]);
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
   const [blocked, setBlocked] = useState(false);
   const [mutedKey, setMutedKey] = useState<string | null>(null);
   const audio = useRef<AudioContext | null>(null);
@@ -190,9 +191,21 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
   const load = useCallback(async () => {
     const client = createNotificationBrowserClient();
     const { data, error: loadError } = await client.rpc('sos_my_alerts');
-    if (loadError) return false;
+    if (loadError) {
+      setRefreshError(
+        'Could not refresh SOS status. Keep this screen open and call 112 in an emergency.',
+      );
+      return false;
+    }
     const parsed = sosBannerAlertsSchema.safeParse(data);
-    if (parsed.success) setAlerts(parsed.data);
+    if (parsed.success) {
+      setAlerts(parsed.data);
+      setRefreshError(null);
+    } else {
+      setRefreshError(
+        'Could not confirm SOS status. Keep this screen open and call 112 in an emergency.',
+      );
+    }
     return parsed.success;
   }, []);
 
@@ -202,7 +215,15 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
     let channel: ReturnType<typeof client.channel> | undefined;
     let subscribed = false;
     const refresh = () => {
-      if (active) void load().catch(() => undefined);
+      if (active) {
+        void load().catch(() => {
+          if (active) {
+            setRefreshError(
+              'Could not refresh SOS status. Keep this screen open and call 112 in an emergency.',
+            );
+          }
+        });
+      }
     };
     refresh();
     // Realtime is a hint; polling covers outages and status changes without a notification.
@@ -230,7 +251,13 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
             if (subscribed) refresh();
           });
       })
-      .catch(() => undefined);
+      .catch(() => {
+        if (active) {
+          setRefreshError(
+            'Live SOS updates are unavailable. Alerts will be checked again; call 112 in an emergency.',
+          );
+        }
+      });
     return () => {
       active = false;
       clearInterval(poll);
@@ -244,6 +271,7 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
     try {
       audio.current ??= new Constructor();
     } catch {
+      setBlocked(true);
       return;
     }
     const context = audio.current;
@@ -252,12 +280,15 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
       playAlarm(context);
       return;
     }
-    void context.resume().then(() => {
-      if (context.state === 'running') {
-        setBlocked(false);
-        playAlarm(context);
-      }
-    });
+    void context
+      .resume()
+      .then(() => {
+        if (context.state === 'running') {
+          setBlocked(false);
+          playAlarm(context);
+        }
+      })
+      .catch(() => setBlocked(true));
     // Browsers keep resume() pending until a user gesture; surface a control instead of failing silently.
     setTimeout(() => {
       if (context.state !== 'running') setBlocked(true);
@@ -266,9 +297,12 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
 
   useEffect(() => {
     if (!supported || !alertKey || muted) return;
-    ring();
+    const initial = setTimeout(ring, 0);
     const timer = setInterval(ring, SOS_ALARM_INTERVAL_MS);
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(timer);
+    };
   }, [supported, alertKey, muted, ring]);
 
   useEffect(() => {
@@ -328,7 +362,7 @@ export function SosAlertBanner({ alarm = false }: { alarm?: boolean }) {
       alerts={alerts}
       sound={sound}
       pendingId={pendingId}
-      error={error}
+      error={error ?? refreshError}
       onDismiss={(alertId) => void dismiss(alertId)}
       onEnableSound={ring}
       onToggleMute={() => setMutedKey(muted ? null : alertKey)}

@@ -11,7 +11,7 @@ import {
   documentDownloadInputSchema,
   documentDownloadSchema,
   documentUploadInputSchema,
-} from '../schemas/validation';
+} from '../schemas/document-validation';
 
 export const DOCUMENT_BUCKET = 'document-files';
 export const DOCUMENT_LINK_SECONDS = 300;

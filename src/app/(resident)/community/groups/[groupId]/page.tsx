@@ -1,9 +1,9 @@
 // Show a group's approved posts and the new post form, or a join prompt for non-members.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { CommunityGroupView } from '@/modules/community/components/resident';
+import { CommunityGroupView } from '@/modules/community/components/resident-group';
 import { CommunityRouteState } from '@/modules/community/components/shared';
-import { getCommunityGroupPage } from '@/modules/community/server/operations';
+import { getCommunityGroupPage } from '@/modules/community/server/reads';
 import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityResidentActions } from '../../action-set';
 

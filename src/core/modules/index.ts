@@ -37,7 +37,7 @@ import {
 import {
   DEFAULT_DOCUMENT_SETTINGS,
   documentSettingsSchema,
-} from '@/modules/document/schemas/validation';
+} from '@/modules/document/schemas/document-validation';
 import {
   DEFAULT_PARKING_SETTINGS,
   parkingSettingsSchema,
@@ -81,7 +81,7 @@ import {
 import {
   DEFAULT_COMMUNITY_SETTINGS,
   communitySettingsSchema,
-} from '@/modules/community/schemas/validation';
+} from '@/modules/community/schemas/validation-common';
 import {
   DEFAULT_MAJOR_WORKS_SETTINGS,
   majorWorksSettingsSchema,

@@ -23,7 +23,7 @@ import {
   type DocumentItem,
   type DocumentVersion,
   type DocumentWorkspace,
-} from '@/modules/document/schemas/validation';
+} from '@/modules/document/schemas/document-validation';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';

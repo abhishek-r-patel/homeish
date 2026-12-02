@@ -18,11 +18,11 @@ import type { ReactNode } from 'react';
 import { StatusChip } from '@/components/ui/data-display';
 import { EmptyState, ErrorPanel } from '@/components/ui/feedback';
 import type { CommunityListingState } from '@/modules/community/server/presentation';
+import type { CommunityMute } from '@/modules/community/schemas/read-validation';
 import type {
-  CommunityMute,
   CommunityItemStatus,
   CommunityReplyStatus,
-} from '@/modules/community/schemas/validation';
+} from '@/modules/community/schemas/validation-common';
 import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
 
 export type CommunityRouteStateKind =

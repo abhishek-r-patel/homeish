@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { EmptyState } from '@/components/ui/feedback';
 import { NoticeListItem } from '@/modules/notices/components/notice-list-item';
-import { getNoticeBoard } from '@/modules/notices/server/operations';
+import { getNoticeBoard } from '@/modules/notices/server/reads';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

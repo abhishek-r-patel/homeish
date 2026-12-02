@@ -14,7 +14,7 @@ import {
   NoticePlanForm,
   NoticePlanProposals,
 } from '@/modules/notices/components/plan-form';
-import { getNoticeDetail } from '@/modules/notices/server/operations';
+import { getNoticeDetail } from '@/modules/notices/server/reads';
 import type {
   NoticePlanningStatus,
   NoticePriority,

@@ -5,16 +5,18 @@ import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
 import {
   createNotice,
-  getNoticeReach,
   publishNoticeDraft,
   saveNoticeDraft,
-  saveNoticePlan,
-  proposeNoticePlan,
-  reviewNoticePlan,
   setNoticePinned,
   updateNotice,
   withdrawNotice,
-} from '@/modules/notices/server/operations';
+} from '@/modules/notices/server/content-operations';
+import { getNoticeReach } from '@/modules/notices/server/reads';
+import {
+  proposeNoticePlan,
+  reviewNoticePlan,
+  saveNoticePlan,
+} from '@/modules/notices/server/planning-operations';
 
 function refreshNoticeViews(noticeId?: string) {
   revalidatePath('/notices');

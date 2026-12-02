@@ -1,7 +1,7 @@
 // Show the resident's Community groups, mute status, marketplace links and alert setting.
 import { CommunityHomeView } from '@/modules/community/components/resident';
 import { CommunityRouteState } from '@/modules/community/components/shared';
-import { getCommunityHome } from '@/modules/community/server/operations';
+import { getCommunityHome } from '@/modules/community/server/reads';
 import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityResidentActions } from './action-set';
 

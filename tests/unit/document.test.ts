@@ -3,13 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   documentCreateInputSchema,
   documentFolderInputSchema,
-  documentGovernanceSaveInputSchema,
   documentListInputSchema,
   documentPathSchema,
   documentSearchSchema,
   documentSettingsSchema,
   documentUploadInputSchema,
-} from '../../src/modules/document/schemas/validation';
+} from '@/modules/document/schemas/document-validation';
+import { documentGovernanceSaveInputSchema } from '@/modules/document/schemas/governance-validation';
 import {
   documentFileNameFromUpload,
   documentUnitLabel,
@@ -35,11 +35,13 @@ vi.mock('../../src/core/rate-limit', () => ({
 
 import {
   getDocumentWorkspace,
-  saveGovernanceRecord,
   saveDocumentFolder,
   setDocumentVersionArchived,
-  updateDocumentReminderSettings,
 } from '../../src/modules/document/server/operations';
+import {
+  saveGovernanceRecord,
+  updateDocumentReminderSettings,
+} from '../../src/modules/document/server/governance-operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const folderId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';

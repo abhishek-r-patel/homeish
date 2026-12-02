@@ -7,7 +7,7 @@ import { NoticeStatusChips } from '@/modules/notices/components/notice-list-item
 import {
   getNoticeDetail,
   markNoticeRead,
-} from '@/modules/notices/server/operations';
+} from '@/modules/notices/server/reads';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { formatLocalizedDateTime } from '@/core/i18n/format';

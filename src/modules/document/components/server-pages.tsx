@@ -4,14 +4,16 @@ import { AppError } from '../../../core/errors';
 import {
   getDocument,
   getDocumentWorkspace,
+  listDocuments,
+} from '../server/operations';
+import {
   getGovernanceRecord,
   listGovernanceHistory,
   listGovernanceRecords,
   listGovernanceSources,
-  listDocuments,
   listPublishedHouseRules,
-} from '../server/operations';
-import { documentSearchSchema } from '../schemas/validation';
+} from '../server/governance-operations';
+import { documentSearchSchema } from '../schemas/document-validation';
 import {
   DOCUMENT_PAGE_SIZE,
   DocumentRouteState,
@@ -20,7 +22,7 @@ import {
   type DocumentMode,
 } from './workspace';
 import type { GovernanceSelection } from './governance';
-import type { DocumentGovernanceSourceKind } from '@/modules/document/schemas/validation';
+import type { DocumentGovernanceSourceKind } from '@/modules/document/schemas/governance-validation';
 import { getOfficialCaseWorkspace } from '@/modules/document/server/official-cases';
 
 export type DocumentPageSearch = Record<string, string | string[] | undefined>;

@@ -1,5 +1,5 @@
 // Bundle the resident Community server actions for the screens.
-import type { CommunityResidentActions } from '@/modules/community/components/resident';
+import type { CommunityResidentActions } from '@/modules/community/components/resident-common';
 import {
   closeCommunityListingAction,
   createCommunityListingAction,

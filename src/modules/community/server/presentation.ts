@@ -1,13 +1,13 @@
 // Derive Community & Marketplace labels, listing state, mute wording and India-time formatting for screens.
+import type { CommunityMute } from '../schemas/read-validation';
 import type {
   CommunityItemStatus,
   CommunityListingType,
   CommunityModerationAction,
-  CommunityMute,
   CommunityMuteDuration,
   CommunityReportReason,
   CommunityTargetType,
-} from '../schemas/validation';
+} from '../schemas/validation-common';
 
 export const COMMUNITY_LISTING_TYPE_LABELS: Readonly<
   Record<CommunityListingType, string>

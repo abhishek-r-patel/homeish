@@ -33,15 +33,19 @@ vi.mock('../../src/modules/community/server/photos', () => ({
 
 import { AppError } from '../../src/core/errors';
 import {
-  createCommunityListing,
   getCommunityAdminItem,
   getCommunityGroupPage,
-  mapCommunityError,
-  moderateCommunityItem,
+} from '../../src/modules/community/server/reads';
+import {
+  createCommunityListing,
   reportCommunityItem,
+} from '../../src/modules/community/server/resident-operations';
+import { mapCommunityError } from '../../src/modules/community/server/operation-context';
+import {
+  moderateCommunityItem,
   unmuteCommunityMember,
   updateCommunitySettings,
-} from '../../src/modules/community/server/operations';
+} from '../../src/modules/community/server/admin-operations';
 
 const id = (number: string) =>
   `f0000000-0000-4000-8000-${number.padStart(12, '0')}`;

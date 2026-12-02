@@ -11,7 +11,7 @@ import {
   communityPhotoPathSchema,
   communityPhotoUploadInputSchema,
   type CommunityPhotoUploadResult,
-} from '../schemas/validation';
+} from '../schemas/input-validation';
 
 export const COMMUNITY_PHOTO_BUCKET = 'community-photos';
 const VIEW_SECONDS = 300;

@@ -9,7 +9,7 @@ import {
   DOCUMENT_PATH_PATTERN,
   documentContentTypeSchema,
   documentPathSchema,
-} from '@/modules/document/schemas/validation';
+} from '@/modules/document/schemas/document-validation';
 import { documentFileNameFromUpload } from '@/modules/document/server/presentation';
 import { Button } from '@/components/ui/button';
 import { FileUpload, type UploadFile } from '@/components/ui/file-upload';

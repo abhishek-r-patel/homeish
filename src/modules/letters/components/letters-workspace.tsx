@@ -26,12 +26,16 @@ import {
   LETTER_TYPE_CONFIG,
   isLetterType,
   letterDraftSchema,
-  letterFileName,
   type LetterDraft,
   type LetterGenerationLog,
   type LetterSourceType,
   type LetterType,
 } from '@/modules/letters/schemas/validation';
+import {
+  downloadFromServer,
+  saveBlob,
+  type LetterDownloadResult,
+} from './letter-download';
 
 export type LettersWorkspaceData = {
   today: string;
@@ -41,10 +45,6 @@ export type LettersWorkspaceData = {
   sources: Readonly<Record<LetterSourceType, readonly LetterSource[] | null>>;
   recentLogs: readonly LetterGenerationLog[];
 };
-
-export type LetterDownloadResult =
-  | { ok: true; blob: Blob; fileName: string }
-  | { ok: false; message: string; fieldErrors?: Record<string, string> };
 
 type FieldErrors = Partial<Record<string, string>>;
 
@@ -59,31 +59,6 @@ function draftErrors(draft: unknown): FieldErrors {
   return errors;
 }
 
-async function downloadFromServer(
-  draft: LetterDraft,
-): Promise<LetterDownloadResult> {
-  const response = await fetch('/api/letters', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(draft),
-  });
-  if (response.ok) {
-    return {
-      ok: true,
-      blob: await response.blob(),
-      fileName: letterFileName(draft.letterType, draft.letterDate),
-    };
-  }
-  const envelope = (await response.json().catch(() => null)) as {
-    error?: { message?: string; fieldErrors?: Record<string, string> };
-  } | null;
-  return {
-    ok: false,
-    message: envelope?.error?.message ?? 'The letter could not be downloaded.',
-    fieldErrors: envelope?.error?.fieldErrors,
-  };
-}
-
 function formatLogDate(value: string, timeZone: string) {
   return new Intl.DateTimeFormat('en-IN', {
     day: '2-digit',
@@ -91,17 +66,6 @@ function formatLogDate(value: string, timeZone: string) {
     year: 'numeric',
     timeZone,
   }).format(new Date(value));
-}
-
-function saveBlob(blob: Blob, fileName: string) {
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = fileName;
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  URL.revokeObjectURL(url);
 }
 
 export function LettersWorkspace({

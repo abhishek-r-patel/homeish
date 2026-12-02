@@ -2,9 +2,9 @@
 import { z } from 'zod';
 import { CommunityAdminQueueView } from '@/modules/community/components/admin';
 import { CommunityRouteState } from '@/modules/community/components/shared';
-import { getCommunityAdminQueue } from '@/modules/community/server/operations';
+import { getCommunityAdminQueue } from '@/modules/community/server/reads';
 import { loadCommunityPage } from '@/modules/community/server/page-access';
-import { communityAdminQueueSchema } from '@/modules/community/schemas/validation';
+import { communityAdminQueueSchema } from '@/modules/community/schemas/validation-common';
 
 export const metadata = {
   title: 'Community review | Homeish',

@@ -1,13 +1,13 @@
 // List live marketplace listings with a type filter and search.
 import { z } from 'zod';
-import { CommunityMarketplaceView } from '@/modules/community/components/resident';
+import { CommunityMarketplaceView } from '@/modules/community/components/resident-marketplace';
 import { CommunityRouteState } from '@/modules/community/components/shared';
-import { getCommunityMarketplace } from '@/modules/community/server/operations';
+import { getCommunityMarketplace } from '@/modules/community/server/reads';
 import { loadCommunityPage } from '@/modules/community/server/page-access';
 import {
   COMMUNITY_SEARCH_MAX,
   communityListingTypeFilterSchema,
-} from '@/modules/community/schemas/validation';
+} from '@/modules/community/schemas/validation-common';
 
 export const metadata = {
   title: 'Marketplace | Homeish',

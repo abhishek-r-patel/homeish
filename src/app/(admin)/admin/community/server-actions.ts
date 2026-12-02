@@ -11,7 +11,7 @@ import {
   saveCommunityGroup,
   unmuteCommunityMember,
   updateCommunitySettings,
-} from '@/modules/community/server/operations';
+} from '@/modules/community/server/admin-operations';
 import { formatCommunityDateTime } from '@/modules/community/server/presentation';
 
 const DECISION_MESSAGES: Readonly<Record<string, string>> = {

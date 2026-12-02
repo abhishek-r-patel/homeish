@@ -7,7 +7,7 @@ import { NoticeForm } from '@/modules/notices/components/notice-form';
 import {
   getNoticeComposeOptions,
   getNoticeDetail,
-} from '@/modules/notices/server/operations';
+} from '@/modules/notices/server/reads';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { getNoticeReachAction } from '../../actions';

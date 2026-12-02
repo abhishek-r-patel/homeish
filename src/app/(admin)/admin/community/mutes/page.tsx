@@ -1,7 +1,7 @@
 // List muted residents, lift mutes and find a resident to mute.
 import { CommunityAdminMutesView } from '@/modules/community/components/admin';
 import { CommunityRouteState } from '@/modules/community/components/shared';
-import { getCommunityAdminMutes } from '@/modules/community/server/operations';
+import { getCommunityAdminMutes } from '@/modules/community/server/reads';
 import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityAdminActions } from '../action-set';
 

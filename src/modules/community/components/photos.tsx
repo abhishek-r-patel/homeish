@@ -9,12 +9,12 @@ import { FileUpload, type UploadFile } from '@/components/ui/file-upload';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { publicEnvironment } from '@/core/config/public-env';
 import { ValidationError } from '@/core/errors';
+import { communityPhotoUploadResultSchema } from '@/modules/community/schemas/input-validation';
 import {
   COMMUNITY_MAX_PHOTOS,
   COMMUNITY_PHOTO_CONTENT_TYPES,
   COMMUNITY_PHOTO_MAX_BYTES,
-  communityPhotoUploadResultSchema,
-} from '@/modules/community/schemas/validation';
+} from '@/modules/community/schemas/validation-common';
 
 export type CommunityPhotoUrls = Readonly<Record<string, string>>;
 

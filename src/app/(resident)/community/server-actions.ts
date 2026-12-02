@@ -18,7 +18,7 @@ import {
   updateCommunityListing,
   updateCommunityPost,
   withdrawCommunityPost,
-} from '@/modules/community/server/operations';
+} from '@/modules/community/server/resident-operations';
 import { formatCommunityDateTime } from '@/modules/community/server/presentation';
 
 export async function prepareCommunityPhotoUploadAction(form: FormData) {

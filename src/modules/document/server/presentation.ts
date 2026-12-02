@@ -3,7 +3,7 @@ import type {
   DocumentFolderAudience,
   DocumentUnit,
   DocumentUnitAudience,
-} from '../schemas/validation';
+} from '../schemas/document-validation';
 
 export const DOCUMENT_FOLDER_AUDIENCE_LABELS: Record<
   DocumentFolderAudience,

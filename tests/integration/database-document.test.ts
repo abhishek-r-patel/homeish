@@ -15,7 +15,7 @@ import {
   documentSchema,
   documentWorkspaceSchema,
   type DocumentFolderAudience,
-} from '../../src/modules/document/schemas/validation';
+} from '@/modules/document/schemas/document-validation';
 
 const ACTORS = [
   'admin',

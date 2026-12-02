@@ -1,9 +1,9 @@
 // Show one community post with its photos, replies and the author's or reader's actions.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { CommunityPostView } from '@/modules/community/components/resident';
+import { CommunityPostView } from '@/modules/community/components/resident-post';
 import { CommunityRouteState } from '@/modules/community/components/shared';
-import { getCommunityPost } from '@/modules/community/server/operations';
+import { getCommunityPost } from '@/modules/community/server/reads';
 import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityResidentActions } from '../../action-set';
 
