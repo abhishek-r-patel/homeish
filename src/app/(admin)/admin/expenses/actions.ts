@@ -9,7 +9,7 @@ import {
   saveExpenseBudgetDraft,
   saveExpenseBudgetSettings,
   voidExpenseBudgetChange,
-} from '@/core/expense/budget-operations';
+} from '@/modules/expense/server/budget-operations';
 import {
   assignPettyCash,
   activateExpenseFunds,
@@ -57,12 +57,12 @@ import {
   saveExpenseAgmDraft,
   saveExpenseAgmSettings,
   voidExpenseSavingsEvidence,
-} from '@/core/expense/operations';
+} from '@/modules/expense/server/operations';
 import {
   archiveExpenseRepairForecastItem,
   saveExpenseRepairForecastItem,
   setExpenseRepairForecastFund,
-} from '@/core/expense/repair-forecast-operations';
+} from '@/modules/expense/server/repair-forecast-operations';
 
 function input(form: FormData): unknown {
   const raw = form.get('input');

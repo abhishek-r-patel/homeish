@@ -1,15 +1,15 @@
 // Show P42 vendor spend from posted Accounts entries with confirmed mappings.
 import { Card, StatTile } from '@/components/ui/data-display';
-import { ExpenseNav } from '@/components/expense/nav';
+import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   ExpensePayeeMappingForm,
   ExpensePayeeMappingRemoveForm,
-} from '@/components/expense/vendor-spend-controls';
+} from '@/modules/expense/components/vendor-spend-controls';
 import {
   getExpenseVendorSpend,
   getExpenseWorkspace,
-} from '@/core/expense/operations';
-import { expenseRangeOrDefault } from '@/core/expense/validation';
+} from '@/modules/expense/server/operations';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

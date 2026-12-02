@@ -4,13 +4,13 @@ import {
   StatementCancelForm,
   StatementItemForm,
   StatementMatchForm,
-} from '@/components/expense/reconciliation-controls';
-import { ExpenseNav, ExpensePager } from '@/components/expense/nav';
+} from '@/modules/expense/components/reconciliation-controls';
+import { ExpenseNav, ExpensePager } from '@/modules/expense/components/nav';
 import {
   EXPENSE_PAGE_SIZE,
   getExpenseWorkspace,
   getReconciliation,
-} from '@/core/expense/operations';
+} from '@/modules/expense/server/operations';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

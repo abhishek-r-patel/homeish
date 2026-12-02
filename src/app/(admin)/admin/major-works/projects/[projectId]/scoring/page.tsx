@@ -5,17 +5,17 @@ import { Card } from '@/components/ui/data-display';
 import { formatLocalizedCurrency } from '@/core/i18n/format';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { getMajorWorksScoring } from '@/core/major-works/operations';
+import { getMajorWorksScoring } from '@/modules/major-works/server/operations';
 import {
   MajorWorksChosenQuoteForm,
   MajorWorksQuoteForm,
   MajorWorksQuoteRemoveForm,
-} from '@/components/major-works/quote-forms';
+} from '@/modules/major-works/components/quote-forms';
 import {
   MajorWorksCriteriaForm,
   MajorWorksScoresForm,
   MajorWorksScoringTransitionForm,
-} from '@/components/major-works/scoring-forms';
+} from '@/modules/major-works/components/scoring-forms';
 
 export const metadata = {
   title: 'Quotes and scoring | Major works | Homeish',

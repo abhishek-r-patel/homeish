@@ -5,11 +5,11 @@ import {
   expenseSavingsEvidenceInputSchema,
   expenseVendorSpendInputSchema,
   type ExpenseVendorSpend,
-} from '../../src/core/expense/validation';
+} from '../../src/modules/expense/schemas/validation';
 import {
   expenseVendorSpendCsv,
   expenseVendorSpendPdf,
-} from '../../src/core/expense/documents';
+} from '../../src/modules/expense/server/documents';
 
 describe('expense P42 controls', () => {
   it('normalises category details and requires an idempotency version', () => {

@@ -33,7 +33,7 @@ import {
   type ExpenseEntry,
   type ExpenseReport,
   type ExpenseStatements,
-} from '../../src/core/expense/validation';
+} from '../../src/modules/expense/schemas/validation';
 import {
   expenseEntriesCsv,
   expenseReportPdf,
@@ -41,7 +41,7 @@ import {
   expenseStatementsPdf,
   expenseFundReconciliationCsv,
   formatSignedRupees,
-} from '../../src/core/expense/documents';
+} from '../../src/modules/expense/server/documents';
 
 const id = '11111111-1111-4111-8111-111111111111';
 const entry: ExpenseEntry = {

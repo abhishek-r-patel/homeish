@@ -6,16 +6,16 @@ import {
   ExpenseCategoryDetailsForm,
   ExpenseCategoryForm,
   ExpenseSettingsForm,
-} from '@/components/expense/controls';
-import { ExpenseAgmSettingsForm } from '@/components/expense/agm';
-import { PettyCashAssignForm } from '@/components/expense/reconciliation-controls';
-import { ExpenseNav } from '@/components/expense/nav';
+} from '@/modules/expense/components/controls';
+import { ExpenseAgmSettingsForm } from '@/modules/expense/components/agm';
+import { PettyCashAssignForm } from '@/modules/expense/components/reconciliation-controls';
+import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   getExpenseAgmDraft,
   getExpenseWorkspace,
   getPettyCash,
-} from '@/core/expense/operations';
-import { expenseFinancialYearStart } from '@/core/expense/validation';
+} from '@/modules/expense/server/operations';
+import { expenseFinancialYearStart } from '@/modules/expense/schemas/validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

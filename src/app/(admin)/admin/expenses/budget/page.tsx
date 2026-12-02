@@ -6,18 +6,18 @@ import {
   ExpenseBudgetChangeVoidForm,
   ExpenseBudgetDiscardForm,
   ExpenseBudgetSettingsForm,
-} from '@/components/expense/budget-change-controls';
-import { ExpenseBudgetDraftForm } from '@/components/expense/budget-draft-controls';
-import { ExpenseBudgetReportTable } from '@/components/expense/budget-report-table';
-import { ExpenseNav } from '@/components/expense/nav';
+} from '@/modules/expense/components/budget-change-controls';
+import { ExpenseBudgetDraftForm } from '@/modules/expense/components/budget-draft-controls';
+import { ExpenseBudgetReportTable } from '@/modules/expense/components/budget-report-table';
+import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   getExpenseBudget,
   getExpenseBudgetCopyPreview,
   getExpenseBudgetReport,
-} from '@/core/expense/budget-operations';
-import { getExpenseWorkspace } from '@/core/expense/operations';
-import type { ExpenseBudget } from '@/core/expense/budget-validation';
-import { EXPENSE_BUDGET_MONTHS } from '@/core/expense/budget-validation';
+} from '@/modules/expense/server/budget-operations';
+import { getExpenseWorkspace } from '@/modules/expense/server/operations';
+import type { ExpenseBudget } from '@/modules/expense/schemas/budget-validation';
+import { EXPENSE_BUDGET_MONTHS } from '@/modules/expense/schemas/budget-validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

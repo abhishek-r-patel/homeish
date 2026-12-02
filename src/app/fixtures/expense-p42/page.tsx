@@ -4,15 +4,15 @@
 import type { ZodType } from 'zod';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
-import { ExpenseCategoryDetailsForm } from '@/components/expense/controls';
+import { ExpenseCategoryDetailsForm } from '@/modules/expense/components/controls';
 import {
   ExpenseBudgetApprovalForm,
   ExpenseBudgetChangeForm,
   ExpenseBudgetSettingsForm,
-} from '@/components/expense/budget-change-controls';
-import { ExpenseBudgetDraftForm } from '@/components/expense/budget-draft-controls';
-import { ExpenseBudgetReportTable } from '@/components/expense/budget-report-table';
-import { ExpensePayeeMappingForm } from '@/components/expense/vendor-spend-controls';
+} from '@/modules/expense/components/budget-change-controls';
+import { ExpenseBudgetDraftForm } from '@/modules/expense/components/budget-draft-controls';
+import { ExpenseBudgetReportTable } from '@/modules/expense/components/budget-report-table';
+import { ExpensePayeeMappingForm } from '@/modules/expense/components/vendor-spend-controls';
 import {
   expenseBudgetApproveInputSchema,
   expenseBudgetChangeInputSchema,
@@ -20,12 +20,12 @@ import {
   expenseBudgetSettingsInputSchema,
   type ExpenseBudget,
   type ExpenseBudgetReport,
-} from '@/core/expense/budget-validation';
+} from '@/modules/expense/schemas/budget-validation';
 import {
   ExpenseSavingsEvidenceForm,
   ExpenseSavingsForm,
   ExpenseSavingsStatusForm,
-} from '@/components/expense/savings-controls';
+} from '@/modules/expense/components/savings-controls';
 import {
   expenseCategoryDetailsInputSchema,
   expensePayeeMappingInputSchema,
@@ -36,7 +36,7 @@ import {
   type ExpenseSavings,
   type ExpenseSavingsDetail,
   type ExpenseWorkspace,
-} from '@/core/expense/validation';
+} from '@/modules/expense/schemas/validation';
 
 const today = new Date().toISOString().slice(0, 10);
 const category: ExpenseCategory = {

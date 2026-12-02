@@ -8,8 +8,8 @@ import {
   MajorWorksProposalArchiveForm,
   MajorWorksProposalStageForm,
   STAGE_LABELS,
-} from '@/components/major-works/proposal-forms';
-import { listMajorWorksProposals } from '@/core/major-works/operations';
+} from '@/modules/major-works/components/proposal-forms';
+import { listMajorWorksProposals } from '@/modules/major-works/server/operations';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

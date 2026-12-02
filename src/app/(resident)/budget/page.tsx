@@ -1,6 +1,6 @@
 // Show the owner, tenant and family budget summary when the society shares it.
 import { Card } from '@/components/ui/data-display';
-import { getResidentBudgetSummary } from '@/core/expense/budget-operations';
+import { getResidentBudgetSummary } from '@/modules/expense/server/budget-operations';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

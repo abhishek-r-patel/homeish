@@ -9,7 +9,7 @@ import {
   ExpenseReverseForm,
   ExpenseTransferForm,
   ExpenseTransferReverseForm,
-} from '@/components/expense/controls';
+} from '@/modules/expense/components/controls';
 import {
   ExpenseFundAllocationCorrectionForm,
   ExpenseFundActivationForm,
@@ -18,23 +18,23 @@ import {
   ExpenseFundOpeningCorrectionForm,
   ExpenseFundTargetForm,
   ExpenseStatementBalanceForm,
-} from '@/components/expense/funds';
+} from '@/modules/expense/components/funds';
 import {
   CashCountForm,
   PettyCashAssignForm,
   StatementCancelForm,
   StatementItemForm,
   StatementMatchForm,
-} from '@/components/expense/reconciliation-controls';
+} from '@/modules/expense/components/reconciliation-controls';
 import {
   ExpenseAuditQueryForm,
   ExpenseAuditWarningForm,
   ExpenseAuditYearForm,
-} from '@/components/expense/audit';
+} from '@/modules/expense/components/audit';
 import {
   ExpenseAgmDraftForm,
   ExpenseAgmSettingsForm,
-} from '@/components/expense/agm';
+} from '@/modules/expense/components/agm';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
@@ -67,8 +67,8 @@ import {
   type ExpenseCategory,
   type ExpenseFund,
   type ExpenseFundActivityEntry,
-} from '@/core/expense/validation';
-import { formatSignedRupees } from '@/core/expense/documents';
+} from '@/modules/expense/schemas/validation';
+import { formatSignedRupees } from '@/modules/expense/server/documents';
 
 const today = new Date().toISOString().slice(0, 10);
 const financialYear =

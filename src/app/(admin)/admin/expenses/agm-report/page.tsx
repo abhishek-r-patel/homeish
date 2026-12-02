@@ -1,9 +1,9 @@
 // Preview and edit the source-linked, non-statutory P41 AGM draft.
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ExpenseAgmDraftForm } from '@/components/expense/agm';
-import { ExpenseAuditWarningForm } from '@/components/expense/audit';
-import { ExpenseNav } from '@/components/expense/nav';
+import { ExpenseAgmDraftForm } from '@/modules/expense/components/agm';
+import { ExpenseAuditWarningForm } from '@/modules/expense/components/audit';
+import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   getExpenseAgmDraft,
   getExpenseAudit,
@@ -11,8 +11,8 @@ import {
   getExpenseMultiYear,
   getExpenseStatements,
   getExpenseWorkspace,
-} from '@/core/expense/operations';
-import { expenseFinancialYearStart } from '@/core/expense/validation';
+} from '@/modules/expense/server/operations';
+import { expenseFinancialYearStart } from '@/modules/expense/schemas/validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

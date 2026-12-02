@@ -25,7 +25,7 @@ import {
   archiveMajorWorksProposal,
   transitionMajorWorksScoring,
   voidMajorWorksAudit,
-} from '@/core/major-works/operations';
+} from '@/modules/major-works/server/operations';
 
 function input(form: FormData): unknown {
   const raw = form.get('input');

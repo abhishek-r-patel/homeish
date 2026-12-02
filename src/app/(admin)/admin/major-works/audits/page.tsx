@@ -7,8 +7,8 @@ import {
   MajorWorksAuditVoidForm,
   RATING_LABELS,
   REPAIR_LABELS,
-} from '@/components/major-works/audit-forms';
-import { listMajorWorksAudits } from '@/core/major-works/operations';
+} from '@/modules/major-works/components/audit-forms';
+import { listMajorWorksAudits } from '@/modules/major-works/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { formatLocalizedDate } from '@/core/i18n/format';

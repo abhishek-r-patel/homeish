@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   expenseRepairForecastArchiveInputSchema,
   expenseRepairForecastItemInputSchema,
-} from '../../src/core/expense/repair-forecast-validation';
+} from '../../src/modules/expense/schemas/repair-forecast-validation';
 
 const REQUEST_ID = '00000000-0000-4000-8000-000000000101';
 

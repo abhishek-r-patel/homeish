@@ -2,18 +2,18 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Card, StatTile } from '@/components/ui/data-display';
-import { ExpenseNav } from '@/components/expense/nav';
+import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   ExpenseSavingsEvidenceForm,
   ExpenseSavingsEvidenceVoidForm,
   ExpenseSavingsForm,
   ExpenseSavingsStatusForm,
-} from '@/components/expense/savings-controls';
+} from '@/modules/expense/components/savings-controls';
 import {
   getExpenseSavings,
   getExpenseWorkspace,
   listExpenseSavings,
-} from '@/core/expense/operations';
+} from '@/modules/expense/server/operations';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

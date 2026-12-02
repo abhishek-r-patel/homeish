@@ -6,13 +6,13 @@ import {
   ExpenseAuditQueryForm,
   ExpenseAuditWarningForm,
   ExpenseAuditYearForm,
-} from '@/components/expense/audit';
-import { ExpenseNav } from '@/components/expense/nav';
+} from '@/modules/expense/components/audit';
+import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   getExpenseAudit,
   getExpenseWorkspace,
-} from '@/core/expense/operations';
-import { expenseFinancialYearStart } from '@/core/expense/validation';
+} from '@/modules/expense/server/operations';
+import { expenseFinancialYearStart } from '@/modules/expense/schemas/validation';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { z } from 'zod';

@@ -2,8 +2,8 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ExpenseNav, ExpensePager } from '@/components/expense/nav';
-import { ExpenseFundReconciliation } from '@/components/expense/fund-reconciliation';
+import { ExpenseNav, ExpensePager } from '@/modules/expense/components/nav';
+import { ExpenseFundReconciliation } from '@/modules/expense/components/fund-reconciliation';
 import {
   ExpenseFundAllocationForm,
   ExpenseFundActivationForm,
@@ -21,7 +21,7 @@ import {
   ExpenseFundWorkLinkForm,
   ExpenseFundMappingForm,
   ExpenseFundOpeningCorrectionForm,
-} from '@/components/expense/funds';
+} from '@/modules/expense/components/funds';
 import {
   EXPENSE_PAGE_SIZE,
   getExpenseFundActivity,
@@ -36,11 +36,11 @@ import {
   getExpenseFundTransfers,
   getExpenseFunds,
   getExpenseWorkspace,
-} from '@/core/expense/operations';
+} from '@/modules/expense/server/operations';
 import {
   EXPENSE_FUND_WARNING,
   expenseRangeOrDefault,
-} from '@/core/expense/validation';
+} from '@/modules/expense/schemas/validation';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

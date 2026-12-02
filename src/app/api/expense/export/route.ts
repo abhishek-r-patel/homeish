@@ -9,8 +9,8 @@ import {
   exportExpenseFundReconciliation,
   exportExpenseStatements,
   exportExpenseVendorSpend,
-} from '@/core/expense/operations';
-import { exportExpenseBudget } from '@/core/expense/budget-operations';
+} from '@/modules/expense/server/operations';
+import { exportExpenseBudget } from '@/modules/expense/server/budget-operations';
 import {
   expenseAgmDraftPdf,
   expenseBudgetCsv,
@@ -24,7 +24,7 @@ import {
   expenseStatementsPdf,
   expenseVendorSpendCsv,
   expenseVendorSpendPdf,
-} from '@/core/expense/documents';
+} from '@/modules/expense/server/documents';
 
 export async function GET(request: Request) {
   return runDownloadRoute(request, '/api/expense/export', async () => {

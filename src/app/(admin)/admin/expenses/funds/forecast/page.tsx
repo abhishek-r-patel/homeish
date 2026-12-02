@@ -2,14 +2,14 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ExpenseNav } from '@/components/expense/nav';
+import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   EXPENSE_REPAIR_FORECAST_CATEGORY_LABELS,
   RepairForecastArchiveForm,
   RepairForecastFundForm,
   RepairForecastItemForm,
-} from '@/components/expense/repair-forecast';
-import { getExpenseRepairForecast } from '@/core/expense/repair-forecast-operations';
+} from '@/modules/expense/components/repair-forecast';
+import { getExpenseRepairForecast } from '@/modules/expense/server/repair-forecast-operations';
 import { formatLocalizedCurrency } from '@/core/i18n/format';
 import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';

@@ -4,11 +4,11 @@ import {
   expenseBudgetChangeInputSchema,
   expenseBudgetDraftInputSchema,
   spreadExpenseBudgetAmount,
-} from '../../src/core/expense/budget-validation';
+} from '../../src/modules/expense/schemas/budget-validation';
 import {
   expenseBudgetCsv,
   expenseBudgetPdf,
-} from '../../src/core/expense/documents';
+} from '../../src/modules/expense/server/documents';
 
 describe('expense budgets', () => {
   it('spreads whole rupees and puts the remainder in the last receiving month', () => {

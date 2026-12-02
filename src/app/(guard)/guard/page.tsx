@@ -4,7 +4,7 @@ import { getRoleNavigation } from '@/core/modules';
 import { AppError, createRequestId } from '@/core/errors';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { requireIdentifiedGuard } from '@/core/guards/operations';
-import { isPettyCashCustodian } from '@/core/expense/operations';
+import { isPettyCashCustodian } from '@/modules/expense/server/operations';
 import { Banner } from '@/components/ui/feedback';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';

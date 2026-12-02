@@ -10,7 +10,7 @@ import {
   majorWorksAdminListSchema,
   majorWorksResidentListSchema,
   majorWorksSummarySchema,
-} from '../../src/core/major-works/validation';
+} from '../../src/modules/major-works/schemas/validation';
 
 describe.skipIf(!hasDatabase)('database major works projects', () => {
   it('keeps approval external and Accounts-linked spend authoritative', async () => {

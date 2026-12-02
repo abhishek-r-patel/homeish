@@ -12,7 +12,7 @@ import {
   expenseFinancialPositionSchema,
   expenseMultiYearSchema,
   expenseStatementsSchema,
-} from '../../src/core/expense/validation';
+} from '../../src/modules/expense/schemas/validation';
 
 describe.skipIf(!hasDatabase)('database expense financial reports', () => {
   it('keeps read-only statements authoritative and audit/AGM edits permanent', async () => {

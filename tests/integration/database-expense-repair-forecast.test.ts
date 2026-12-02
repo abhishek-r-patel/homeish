@@ -6,7 +6,7 @@ import {
   hasDatabase,
   newAuthUser,
 } from './support/database';
-import { expenseRepairForecastSchema } from '../../src/core/expense/repair-forecast-validation';
+import { expenseRepairForecastSchema } from '../../src/modules/expense/schemas/repair-forecast-validation';
 
 describe.skipIf(!hasDatabase)('database expense repair forecast', () => {
   it('keeps estimates read-only, idempotent and permanently archived', async () => {

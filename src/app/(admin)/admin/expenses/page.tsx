@@ -8,19 +8,19 @@ import {
   ExpenseReverseForm,
   ExpenseTransferForm,
   ExpenseTransferReverseForm,
-} from '@/components/expense/controls';
-import { ExpenseNav, ExpensePager } from '@/components/expense/nav';
+} from '@/modules/expense/components/controls';
+import { ExpenseNav, ExpensePager } from '@/modules/expense/components/nav';
 import {
   EXPENSE_PAGE_SIZE,
   getExpenseWorkspace,
   listExpenseEntries,
   listExpenses,
-} from '@/core/expense/operations';
+} from '@/modules/expense/server/operations';
 import {
   EXPENSE_STATUSES,
   expenseRangeOrDefault,
-} from '@/core/expense/validation';
-import { entrySourceLabel, incomeSourceLabel } from '@/core/expense/documents';
+} from '@/modules/expense/schemas/validation';
+import { entrySourceLabel, incomeSourceLabel } from '@/modules/expense/server/documents';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

@@ -9,7 +9,7 @@ import {
 import {
   expenseSavingsDetailSchema,
   expenseVendorSpendSchema,
-} from '../../src/core/expense/validation';
+} from '../../src/modules/expense/schemas/validation';
 
 describe.skipIf(!hasDatabase)('database expense P42 controls', () => {
   it('keeps reporting authoritative and savings history permanent', async () => {

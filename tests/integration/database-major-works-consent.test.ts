@@ -9,7 +9,7 @@ import {
 import {
   majorWorksConsentViewSchema,
   majorWorksMyConsentsSchema,
-} from '../../src/core/major-works/validation';
+} from '../../src/modules/major-works/schemas/validation';
 
 describe.skipIf(!hasDatabase)('database major works consent', () => {
   it('copies completed public-poll answers without replacing admin records', async () => {

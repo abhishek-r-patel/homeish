@@ -2,8 +2,8 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { MajorWorksScenarioForm } from '@/components/major-works/scenario-form';
-import { listMajorWorksScenarios } from '@/core/major-works/operations';
+import { MajorWorksScenarioForm } from '@/modules/major-works/components/scenario-form';
+import { listMajorWorksScenarios } from '@/modules/major-works/server/operations';
 import { formatLocalizedCurrency } from '@/core/i18n/format';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';

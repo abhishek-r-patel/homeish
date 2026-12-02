@@ -6,41 +6,41 @@ import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
   RepairForecastFundForm,
   RepairForecastItemForm,
-} from '@/components/expense/repair-forecast';
-import { MajorWorksProjectForm } from '@/components/major-works/project-forms';
+} from '@/modules/expense/components/repair-forecast';
+import { MajorWorksProjectForm } from '@/modules/major-works/components/project-forms';
 import {
   MajorWorksBudgetForm,
   MajorWorksStatusForm,
-} from '@/components/major-works/status-budget-forms';
-import { MajorWorksSpendTagForm } from '@/components/major-works/spend-forms';
-import { MajorWorksAuditForm } from '@/components/major-works/audit-forms';
+} from '@/modules/major-works/components/status-budget-forms';
+import { MajorWorksSpendTagForm } from '@/modules/major-works/components/spend-forms';
+import { MajorWorksAuditForm } from '@/modules/major-works/components/audit-forms';
 import {
   MajorWorksQuoteForm,
   MajorWorksChosenQuoteForm,
-} from '@/components/major-works/quote-forms';
+} from '@/modules/major-works/components/quote-forms';
 import {
   MajorWorksCriteriaForm,
   MajorWorksScoresForm,
   MajorWorksScoringTransitionForm,
-} from '@/components/major-works/scoring-forms';
-import { MajorWorksScenarioForm } from '@/components/major-works/scenario-form';
+} from '@/modules/major-works/components/scoring-forms';
+import { MajorWorksScenarioForm } from '@/modules/major-works/components/scenario-form';
 import {
   MajorWorksProposalForm,
   MajorWorksProposalStageForm,
   MajorWorksProposalArchiveForm,
-} from '@/components/major-works/proposal-forms';
-import { MajorWorksSummaryView } from '@/components/major-works/summary-view';
+} from '@/modules/major-works/components/proposal-forms';
+import { MajorWorksSummaryView } from '@/modules/major-works/components/summary-view';
 import {
   MajorWorksConsentMethodForm,
   MajorWorksConsentPollForm,
   MajorWorksConsentRecordForm,
   MajorWorksMilestoneForm,
-} from '@/components/major-works/consent-forms';
+} from '@/modules/major-works/components/consent-forms';
 import {
   expenseRepairForecastFundInputSchema,
   expenseRepairForecastItemInputSchema,
   type ExpenseRepairForecast,
-} from '@/core/expense/repair-forecast-validation';
+} from '@/modules/expense/schemas/repair-forecast-validation';
 import {
   majorWorksBudgetInputSchema,
   majorWorksAuditInputSchema,
@@ -66,7 +66,7 @@ import {
   type MajorWorksScenarios,
   type MajorWorksConsentView,
   type MajorWorksSummary,
-} from '@/core/major-works/validation';
+} from '@/modules/major-works/schemas/validation';
 
 const forecastItemId = '00000000-0000-4000-8000-000000000501';
 const projectId = '00000000-0000-4000-8000-000000000502';

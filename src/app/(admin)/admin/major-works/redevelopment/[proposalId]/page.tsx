@@ -8,12 +8,12 @@ import {
   MajorWorksConsentPollForm,
   MajorWorksConsentRecordForm,
   MajorWorksMilestoneForm,
-} from '@/components/major-works/consent-forms';
+} from '@/modules/major-works/components/consent-forms';
 import {
   getMajorWorksConsents,
   listMajorWorksMilestones,
   listMajorWorksProposals,
-} from '@/core/major-works/operations';
+} from '@/modules/major-works/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { formatLocalizedDate } from '@/core/i18n/format';

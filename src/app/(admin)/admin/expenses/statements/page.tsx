@@ -1,15 +1,15 @@
 // Show P41 receipts and payments, month heads, position and finance figures.
 import { Card, StatTile } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ExpenseNav } from '@/components/expense/nav';
+import { ExpenseNav } from '@/modules/expense/components/nav';
 import {
   getExpenseFinancialPosition,
   getExpenseMultiYear,
   getExpenseStatements,
   getExpenseWorkspace,
-} from '@/core/expense/operations';
-import { expenseRangeOrDefault } from '@/core/expense/validation';
-import { incomeSourceLabel } from '@/core/expense/documents';
+} from '@/modules/expense/server/operations';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/validation';
+import { incomeSourceLabel } from '@/modules/expense/server/documents';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
