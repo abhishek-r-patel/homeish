@@ -6,8 +6,8 @@ import { AppError } from '@/core/errors';
 import { getAdminHome, type AdminHomeData } from '@/core/home/admin-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { listGateContacts } from '@/core/guards/operations';
-import type { GateContact } from '@/core/guards/gate-contacts';
+import { listGateContacts } from '@/modules/guards/server/operations';
+import type { GateContact } from '@/modules/guards/server/gate-contacts';
 
 export const metadata = {
   title: 'Dashboard | Homeish',

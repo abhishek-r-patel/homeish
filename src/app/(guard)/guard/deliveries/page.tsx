@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/data-display';
 import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
 import { DeliveryPhotoUpload } from '@/modules/delivery/components/photo-upload';
 import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
-import { requireIdentifiedGuard } from '@/core/guards/operations';
+import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
 import {
   getDeliveryRealtimeSocietyId,
   getDeliverySocietyTimezone,

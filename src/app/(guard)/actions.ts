@@ -3,7 +3,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
-import { identifyGuard } from '@/core/guards/operations';
+import { identifyGuard } from '@/modules/guards/server/operations';
 
 export async function identifyGuardAction(input: {
   guardId: string;

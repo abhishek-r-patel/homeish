@@ -13,7 +13,7 @@ import {
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { canAdminEditAllModuleSettings } from '../../../core/modules/setting-access';
-import { requireIdentifiedGuard } from '../../../core/guards/operations';
+import { requireIdentifiedGuard } from '../../guards/server/operations';
 import {
   readGateStaff,
   readStaff,

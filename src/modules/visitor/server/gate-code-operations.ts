@@ -6,7 +6,7 @@ import {
   validateVisitorCodePrivileged,
 } from '../../../core/privileged';
 import { enforceRateLimit } from '../../../core/rate-limit';
-import { requireIdentifiedGuard } from '../../../core/guards/operations';
+import { requireIdentifiedGuard } from '../../guards/server/operations';
 import { codeSchema, type VisitorEntry } from '../schemas/visitor';
 import { getContext, currentGuardId, privilegedRpc } from './service-helpers';
 

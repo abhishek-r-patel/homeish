@@ -15,8 +15,8 @@ import {
   QuickActionTiles,
 } from '@/components/home/dashboard-sections';
 import { ModuleIconTile } from '@/components/ui/module-icon';
-import { CallGate } from '@/components/guards/call-gate';
-import { listGateContacts } from '@/core/guards/operations';
+import { CallGate } from '@/modules/guards/components/call-gate';
+import { listGateContacts } from '@/modules/guards/server/operations';
 export const metadata = {
   title: 'Housekeeping inventory | Homeish',
   robots: { index: false, follow: false },

@@ -9,7 +9,7 @@ import {
   createDeliveryEntryPrivileged,
   overrideDeliveryPrivileged,
 } from '../../../core/privileged';
-import { requireIdentifiedGuard } from '../../../core/guards/operations';
+import { requireIdentifiedGuard } from '../../guards/server/operations';
 import {
   decisionSchema,
   deliveryInputSchema,

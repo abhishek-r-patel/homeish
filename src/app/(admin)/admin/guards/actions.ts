@@ -9,7 +9,7 @@ import {
   saveGateContacts,
   updateGateSettings,
   updateGuard,
-} from '@/core/guards/operations';
+} from '@/modules/guards/server/operations';
 
 export async function addGuardAction(formData: FormData) {
   return runServerAction('guards.add', async (requestId) => {

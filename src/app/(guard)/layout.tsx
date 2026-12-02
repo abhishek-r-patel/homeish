@@ -1,9 +1,9 @@
 // Guard route boundary with its action-home frame.
 import type { ReactNode } from 'react';
 import { GuardShell } from '@/components/app-shells';
-import { HandledByControl } from '@/components/guards/handled-by-control';
+import { HandledByControl } from '@/modules/guards/components/handled-by-control';
 import { LanguageProvider } from '@/components/language-provider';
-import { getGuardDutyState } from '@/core/guards/operations';
+import { getGuardDutyState } from '@/modules/guards/server/operations';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { createRequestId } from '@/core/errors';
 import { getShellData } from '@/core/tenancy/shell-data';

@@ -3,7 +3,7 @@
 
 import { RiPhoneLine } from '@remixicon/react';
 import { useUiTranslator } from '@/components/ui/language';
-import type { GateContact } from '@/core/guards/gate-contacts';
+import type { GateContact } from '@/modules/guards/server/gate-contacts';
 
 function dialTarget(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;

@@ -540,6 +540,7 @@ homeish/
 │  │     expense/, major-works/                        Moved P63 finance modules
 │  │     tenancy/                                      Moved P63 tenancy workflows
 │  │     analytics/, letters/, members/, structure/    Moved P63 management modules
+│  │     guards/                                       Moved P63 guard workflows
 │  ├─ styles/                     Tailwind theme/tokens
 │  └─ lib/                        Pure utilities (money, dates, formatting)
 ├─ tests/

@@ -1,9 +1,9 @@
 // Bind a shared-account guard identity to the current verified auth session.
 import 'server-only';
 import { cookies } from 'next/headers';
-import { AppError } from '../errors';
-import { serverEnvironment } from '../config/server-env';
-import type { RequestContext } from '../tenancy/request-context';
+import { AppError } from '../../../core/errors';
+import { serverEnvironment } from '../../../core/config/server-env';
+import type { RequestContext } from '../../../core/tenancy/request-context';
 import {
   createGuardDutyToken,
   UUID_PATTERN,

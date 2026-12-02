@@ -32,8 +32,8 @@ import {
 } from './dashboard-sections';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import type { ModuleKey } from '@/core/modules';
-import type { GateContact } from '@/core/guards/gate-contacts';
-import { CallGate } from '@/components/guards/call-gate';
+import type { GateContact } from '@/modules/guards/server/gate-contacts';
+import { CallGate } from '@/modules/guards/components/call-gate';
 
 const RETRY_HREF = '/admin';
 const rowClass =

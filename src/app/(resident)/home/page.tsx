@@ -6,7 +6,7 @@ import { AppError } from '@/core/errors';
 import { getResidentHome, type ResidentHomeData } from '@/core/home/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { listGateContacts } from '@/core/guards/operations';
+import { listGateContacts } from '@/modules/guards/server/operations';
 
 export const metadata = {
   title: 'Home | Homeish',

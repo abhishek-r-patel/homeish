@@ -9,7 +9,7 @@ import { invokeUntypedRpc } from '../../../core/db/untyped-rpc';
 import { authorizeRequest } from '../../../core/permissions/authorize';
 import { visitorSettingsSchema } from '../../../core/modules';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
-import { requireIdentifiedGuard } from '../../../core/guards/operations';
+import { requireIdentifiedGuard } from '../../guards/server/operations';
 
 type VisitorRpcError = { code?: string };
 

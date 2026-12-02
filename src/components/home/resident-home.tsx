@@ -7,8 +7,8 @@ import { StatusChip, type ProductStatus } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleIconTile } from '@/components/ui/module-icon';
-import { CallGate } from '@/components/guards/call-gate';
-import type { GateContact } from '@/core/guards/gate-contacts';
+import { CallGate } from '@/modules/guards/components/call-gate';
+import type { GateContact } from '@/modules/guards/server/gate-contacts';
 import {
   billDisplayStatus,
   todayInTimeZone,

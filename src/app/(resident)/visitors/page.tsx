@@ -3,8 +3,8 @@ import QRCode from 'qrcode';
 import { Card } from '@/components/ui/data-display';
 import { VisitorActionForm } from '@/modules/visitor/components/action-form';
 import { GuestPassShare } from '@/modules/visitor/components/guest-pass-share';
-import { CallGate } from '@/components/guards/call-gate';
-import { listGateContacts } from '@/core/guards/operations';
+import { CallGate } from '@/modules/guards/components/call-gate';
+import { listGateContacts } from '@/modules/guards/server/operations';
 import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
 import {
   getVisitorRealtimeSocietyId,

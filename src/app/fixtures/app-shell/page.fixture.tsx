@@ -11,7 +11,7 @@ import {
 } from '@/components/app-shells';
 import { LanguageProvider } from '@/components/language-provider';
 import { Card } from '@/components/ui/data-display';
-import { CallGate } from '@/components/guards/call-gate';
+import { CallGate } from '@/modules/guards/components/call-gate';
 import type { ModuleKey } from '@/core/modules';
 
 const modules: ModuleKey[] = [

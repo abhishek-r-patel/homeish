@@ -4,7 +4,7 @@ import { VisitorActionForm } from '@/modules/visitor/components/action-form';
 import { VisitorCodeControl } from '@/modules/visitor/components/code-control';
 import { VisitorPhotoUpload } from '@/modules/visitor/components/photo-upload';
 import { VisitorRealtimeRefresh } from '@/modules/visitor/components/realtime-refresh';
-import { requireIdentifiedGuard } from '@/core/guards/operations';
+import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
 import {
   listVisitorEntries,
   getVisitorSettings,
