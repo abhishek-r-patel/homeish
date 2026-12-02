@@ -4,7 +4,9 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { StatTile } from '@/components/ui/data-display';
+import { ModuleIconTile } from '@/components/ui/module-icon';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import type {
@@ -29,6 +31,9 @@ import {
   QuickActionTiles,
 } from './dashboard-sections';
 import type { ServerActionResult } from '@/core/actions/server-action';
+import type { ModuleKey } from '@/core/modules';
+import type { GateContact } from '@/core/guards/gate-contacts';
+import { CallGate } from '@/components/guards/call-gate';
 
 const RETRY_HREF = '/admin';
 const rowClass =
@@ -37,13 +42,20 @@ const listClass =
   'overflow-hidden rounded-md border border-rule bg-surface [&>li]:border-b [&>li]:border-rule [&>li:last-child]:border-b-0';
 
 type Snapshot = AdminHomeData['snapshot'];
-type Tile = { key: string; label: string; href: string; value: string | null };
+type Tile = {
+  key: string;
+  label: string;
+  href: string;
+  value: string | null;
+  moduleKey: ModuleKey;
+};
 type AttentionRow = {
   key: string;
   label: string;
   href: string;
   count: number | null;
   context?: string;
+  moduleKey: ModuleKey;
 };
 
 function Section({
@@ -100,6 +112,7 @@ function todayTiles(
       label: 'Visitors today',
       href: '/admin/visitors',
       value: value ? count(value.today) : null,
+      moduleKey: 'visitor',
     });
   }
   if (requests) {
@@ -109,6 +122,7 @@ function todayTiles(
       label: 'Open requests',
       href: '/admin/requests',
       value: value ? count(value.open) : null,
+      moduleKey: 'service_request',
     });
   }
   if (billing) {
@@ -119,12 +133,14 @@ function todayTiles(
         label: 'Collected this month',
         href: '/admin/billing?tab=reports',
         value: value ? money(value.collected_month_paise) : null,
+        moduleKey: 'billing',
       },
       {
         key: 'billing-outstanding',
         label: 'Outstanding',
         href: '/admin/billing?tab=reports',
         value: value ? money(value.outstanding_paise) : null,
+        moduleKey: 'billing',
       },
     );
   }
@@ -140,6 +156,7 @@ function attentionRows(snapshot: Snapshot): AttentionRow[] {
       label: 'Overdue requests',
       href: '/admin/requests?status=overdue',
       count: ok(requests)?.overdue ?? null,
+      moduleKey: 'service_request',
     });
   }
   if (billing) {
@@ -150,12 +167,14 @@ function attentionRows(snapshot: Snapshot): AttentionRow[] {
         label: 'Units with overdue bills',
         href: '/admin/billing?tab=reports',
         count: value?.overdue_units ?? null,
+        moduleKey: 'billing',
       },
       {
         key: 'pending-payments',
         label: 'Payments to confirm',
         href: '/admin/billing?tab=payments',
         count: value?.pending_payments ?? null,
+        moduleKey: 'billing',
       },
     );
   }
@@ -165,6 +184,7 @@ function attentionRows(snapshot: Snapshot): AttentionRow[] {
       label: 'AMC contracts ending soon',
       href: '/admin/amc?status=urgent',
       count: ok(amc)?.urgent ?? null,
+      moduleKey: 'amc',
     });
   }
   if (stock) {
@@ -175,6 +195,7 @@ function attentionRows(snapshot: Snapshot): AttentionRow[] {
       href: '/admin/housekeeping',
       count: value?.low ?? null,
       context: value ? 'out' : undefined,
+      moduleKey: 'housekeeping',
     });
   }
   if (tenancy) {
@@ -183,6 +204,7 @@ function attentionRows(snapshot: Snapshot): AttentionRow[] {
       label: 'Tenancy requests to review',
       href: '/admin/tenancy',
       count: ok(tenancy)?.pending ?? null,
+      moduleKey: 'tenancy',
     });
   }
   if (registrations) {
@@ -191,6 +213,7 @@ function attentionRows(snapshot: Snapshot): AttentionRow[] {
       label: 'Registrations to approve',
       href: '/admin/members',
       count: ok(registrations)?.pending ?? null,
+      moduleKey: 'core',
     });
   }
   return rows;
@@ -218,9 +241,13 @@ function AdminActions({
         <ul className={listClass}>
           {feed.items.map((item) => (
             <li
-              className="flex min-h-14 flex-wrap items-center justify-between gap-space-3 p-space-4"
+              className="flex min-h-14 flex-wrap items-center gap-space-3 p-space-4"
               key={item.id}
             >
+              <ModuleIconTile
+                moduleKey={adminActionModule(item.action)}
+                size="sm"
+              />
               <span className="grid gap-space-1">
                 <span className="text-body-strong">
                   {t(adminActionLabel(item.action))}
@@ -258,6 +285,33 @@ function AdminActions({
   );
 }
 
+function adminActionModule(action: string): ModuleKey {
+  const prefix = action.split('.')[0];
+  if (
+    prefix === 'billing' ||
+    prefix === 'notice' ||
+    prefix === 'amc' ||
+    prefix === 'delivery' ||
+    prefix === 'expense' ||
+    prefix === 'sos' ||
+    prefix === 'staff' ||
+    prefix === 'tenancy' ||
+    prefix === 'visitor'
+  ) {
+    return prefix;
+  }
+  return 'core';
+}
+
+function activityModule(kind: keyof typeof ADMIN_ACTIVITY_LABELS): ModuleKey {
+  if (kind === 'request_opened' || kind === 'request_resolved') {
+    return 'service_request';
+  }
+  if (kind === 'notice_published') return 'notice';
+  if (kind === 'meeting_scheduled' || kind === 'meeting_held') return 'meeting';
+  return 'core';
+}
+
 export function AdminHome({
   snapshot,
   actions,
@@ -270,6 +324,7 @@ export function AdminHome({
   gettingStarted = null,
   savePinsAction,
   resetPinsAction,
+  gateContacts = [],
 }: Omit<
   AdminHomeData,
   | 'quickActions'
@@ -290,6 +345,7 @@ export function AdminHome({
       | 'gettingStarted'
     >
   > & {
+    gateContacts?: readonly GateContact[];
     savePinsAction?: (keys: string[]) => Promise<ServerActionResult>;
     resetPinsAction?: () => Promise<ServerActionResult>;
   }) {
@@ -312,13 +368,14 @@ export function AdminHome({
   return (
     <div className="grid min-w-0 gap-space-6">
       <header className="grid gap-space-2">
-        <div className="rounded-lg border border-brand/15 bg-brand-tint p-space-5">
-          <p className="text-micro font-semibold uppercase tracking-wide text-brand">
-            {t('{name} · Managing today', { name: managingBodyName })}
-          </p>
-          <h1 className="mt-space-1 text-display font-semibold">
-            {t('Dashboard')}
-          </h1>
+        <div className="flex flex-wrap items-start justify-between gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card">
+          <div className="grid gap-space-1">
+            <p className="text-micro font-semibold uppercase tracking-wide text-brand">
+              {t('{name} · Managing today', { name: managingBodyName })}
+            </p>
+            <h1 className="text-display font-semibold">{t('Dashboard')}</h1>
+          </div>
+          <CallGate contacts={gateContacts} />
         </div>
         <p className="text-caption text-ink-muted">
           {t('Updated {time}', {
@@ -339,17 +396,42 @@ export function AdminHome({
 
       {tiles.length ? (
         <Section id="admin-home-today" title={t('Today')}>
-          <ul className="grid grid-cols-2 gap-space-3 medium:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-space-3 expanded:grid-cols-4">
             {tiles.map((tile) => (
               <li key={tile.key}>
-                <StatTile
-                  context={
-                    tile.value === null ? t('Select to retry') : undefined
-                  }
-                  href={tile.value === null ? RETRY_HREF : tile.href}
-                  label={t(tile.label)}
-                  value={tile.value ?? t('Unavailable')}
-                />
+                {tile.key === 'billing-collected' ? (
+                  <Link
+                    className="holo-surface block min-h-28 rounded-lg p-space-4 shadow-card outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus medium:p-space-5"
+                    href={tile.value === null ? RETRY_HREF : tile.href}
+                  >
+                    <span className="relative z-10 grid gap-space-3">
+                      <span className="flex items-center justify-between gap-space-2">
+                        <span className="text-caption">{t(tile.label)}</span>
+                        <ModuleIconTile moduleKey="billing" size="sm" />
+                      </span>
+                      <span className="break-all text-display font-semibold tabular-nums">
+                        {tile.value ?? t('Unavailable')}
+                      </span>
+                      {tile.value === null ? (
+                        <span className="text-caption">
+                          {t('Select to retry')}
+                        </span>
+                      ) : null}
+                    </span>
+                  </Link>
+                ) : (
+                  <StatTile
+                    context={
+                      tile.value === null ? t('Select to retry') : undefined
+                    }
+                    href={tile.value === null ? RETRY_HREF : tile.href}
+                    icon={
+                      <ModuleIconTile moduleKey={tile.moduleKey} size="sm" />
+                    }
+                    label={t(tile.label)}
+                    value={tile.value ?? t('Unavailable')}
+                  />
+                )}
               </li>
             ))}
           </ul>
@@ -374,7 +456,8 @@ export function AdminHome({
                   <UnavailableRow label={t(row.label)} />
                 ) : (
                   <Link className={rowClass} href={row.href}>
-                    <span className="grid gap-space-1">
+                    <ModuleIconTile moduleKey={row.moduleKey} size="sm" />
+                    <span className="grid min-w-0 flex-1 gap-space-1">
                       <span className="text-body-strong">{t(row.label)}</span>
                       {row.context === 'out' && outOfStock > 0 ? (
                         <span className="text-caption text-ink-muted">
@@ -386,7 +469,7 @@ export function AdminHome({
                     </span>
                     <span className="flex items-center gap-space-2 text-heading tabular-nums">
                       {count(row.count)}
-                      <span aria-hidden="true">→</span>
+                      <ArrowRight aria-hidden="true" className="size-5" />
                     </span>
                   </Link>
                 )}
@@ -413,6 +496,10 @@ export function AdminHome({
               {activity.items.map((item) => (
                 <li key={`${item.kind}-${item.id}`}>
                   <Link className={rowClass} href={adminActivityLink(item)}>
+                    <ModuleIconTile
+                      moduleKey={activityModule(item.kind)}
+                      size="sm"
+                    />
                     <span className="grid min-w-0 gap-space-1">
                       <span className="text-caption text-ink-muted">
                         {t(ADMIN_ACTIVITY_LABELS[item.kind])}
@@ -430,7 +517,7 @@ export function AdminHome({
                         {dateTime(item.occurred_at)}
                       </time>
                     </span>
-                    <span aria-hidden="true">→</span>
+                    <ArrowRight aria-hidden="true" className="size-5" />
                   </Link>
                 </li>
               ))}

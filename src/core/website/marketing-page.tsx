@@ -45,7 +45,7 @@ export function MarketingPage({
       >
         {copy.labels.skip}
       </a>
-      <header className="border-b border-rule">
+      <header className="sticky top-0 z-20 border-b border-rule bg-surface/90 shadow-card backdrop-blur-xl">
         <div className="mx-auto flex max-w-content-marketing flex-wrap items-center justify-between gap-space-5 px-space-5 py-space-5">
           <div className="flex items-center gap-space-3">
             <Link
@@ -133,7 +133,7 @@ export function MarketingPage({
               {copy.availability}
             </p>
           </div>
-          <figure className="min-w-0 overflow-hidden rounded-lg border border-rule bg-surface">
+          <figure className="min-w-0 overflow-hidden rounded-lg border border-rule bg-surface shadow-float">
             <figcaption className="border-b border-rule p-space-5">
               <p className="text-caption font-semibold text-ink-muted">
                 {copy.labels.screenshot}
@@ -185,7 +185,7 @@ export function MarketingPage({
           <ul className="mt-space-6 grid gap-space-4">
             {copy.problems.map((item) => (
               <li
-                className="grid gap-space-4 rounded-lg border border-rule bg-surface p-space-5 medium:grid-cols-2"
+                className="grid gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card medium:grid-cols-2"
                 key={item.before}
               >
                 <div>
@@ -223,7 +223,7 @@ export function MarketingPage({
           <div className="mt-space-7 grid gap-space-6 expanded:grid-cols-2">
             {copy.moduleGroups.map((group) => (
               <article
-                className="rounded-lg border border-rule bg-surface p-space-5"
+                className="rounded-lg border border-rule bg-surface p-space-5 shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5 hover:border-brand/40"
                 key={group.name}
               >
                 <h3 className="text-heading font-semibold">{group.name}</h3>
@@ -242,7 +242,7 @@ export function MarketingPage({
           </div>
           <section
             aria-labelledby="next-title"
-            className="mt-space-8 rounded-lg border border-rule bg-surface-sunken p-space-5"
+            className="mt-space-8 rounded-lg border border-rule bg-surface-sunken p-space-5 shadow-card"
           >
             <h3 className="text-heading font-semibold" id="next-title">
               {copy.nextTitle}
@@ -278,7 +278,7 @@ export function MarketingPage({
             <div className="mt-space-7 grid gap-space-6 medium:grid-cols-2 expanded:grid-cols-3">
               {copy.people.map((person) => (
                 <article
-                  className="overflow-hidden rounded-lg border border-rule bg-paper"
+                  className="overflow-hidden rounded-lg border border-rule bg-paper shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
                   key={person.name}
                 >
                   <Image
@@ -314,7 +314,7 @@ export function MarketingPage({
           <ol className="mt-space-7 grid gap-space-6 expanded:grid-cols-2">
             {copy.day.map((moment) => (
               <li
-                className="overflow-hidden rounded-lg border border-rule bg-surface"
+                className="overflow-hidden rounded-lg border border-rule bg-surface shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
                 key={moment.time}
               >
                 <Image
@@ -359,7 +359,7 @@ export function MarketingPage({
             <div className="mt-space-7 grid items-start gap-space-6 expanded:grid-cols-3">
               {copy.previews.map((preview) => (
                 <figure
-                  className="min-w-0 overflow-hidden rounded-lg border border-rule bg-paper"
+                  className="min-w-0 overflow-hidden rounded-lg border border-rule bg-paper shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
                   key={preview.title}
                 >
                   <Image

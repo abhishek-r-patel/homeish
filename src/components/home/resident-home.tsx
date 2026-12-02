@@ -7,6 +7,8 @@ import { StatusChip, type ProductStatus } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleIconTile } from '@/components/ui/module-icon';
+import { CallGate } from '@/components/guards/call-gate';
+import type { GateContact } from '@/core/guards/gate-contacts';
 import { billDisplayStatus, todayInTimeZone } from '@/core/billing/format';
 import {
   residentNextDueDate,
@@ -81,6 +83,7 @@ export function ResidentHome({
   allQuickActions,
   comingUp = [],
   graph,
+  gateContacts = [],
 }: Pick<ResidentHomeData, 'snapshot' | 'outstanding' | 'shortcuts'> &
   Partial<
     Pick<
@@ -88,6 +91,7 @@ export function ResidentHome({
       'quickActions' | 'allQuickActions' | 'comingUp' | 'graph'
     >
   > & {
+    gateContacts?: readonly GateContact[];
     suspended: boolean;
   }) {
   const { locale, translate: t } = useUiTranslator();
@@ -147,6 +151,7 @@ export function ResidentHome({
             </span>
           </p>
         </HomeGreeting>
+        <CallGate contacts={gateContacts} />
 
         {suspended ? (
           <Banner tone="info">

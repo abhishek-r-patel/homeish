@@ -142,6 +142,17 @@ function Fixture() {
             outstanding={outstanding}
             shortcuts={shortcuts}
             snapshot={snapshot}
+            gateContacts={
+              state === 'gate'
+                ? [
+                    {
+                      label: 'Main gate',
+                      phone: '+91 98765 43210',
+                      sort_order: 0,
+                    },
+                  ]
+                : []
+            }
             suspended={suspended}
           />
         </div>

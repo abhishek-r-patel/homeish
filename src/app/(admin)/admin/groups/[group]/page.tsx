@@ -1,6 +1,6 @@
 // List one enabled, permitted admin topic and its actionable counts.
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AdminGroupCards } from '@/components/home/admin-group-cards';
 import { createRequestId } from '@/core/errors';
 import {
   ADMIN_NAVIGATION_TOPICS,
@@ -71,48 +71,20 @@ export default async function AdminGroupPage({
           Choose an available destination for this part of society work.
         </p>
       </header>
-      {items.length ? (
-        <ul className="grid gap-space-3 medium:grid-cols-2 expanded:grid-cols-3">
-          {items.map((item) => {
-            const count = waitingCount(item.href);
-            const status = getAdminGroupStatus(item.href, snapshot);
-            return (
-              <li key={item.href}>
-                <Link
-                  className="group flex min-h-28 flex-col justify-between rounded-md border border-rule bg-surface p-space-4 shadow-card outline-none transition-colors hover:border-brand hover:bg-brand-tint focus-visible:outline-2 focus-visible:outline-focus"
-                  href={item.href}
-                >
-                  <span className="flex items-start justify-between gap-space-3">
-                    <span className="text-title font-semibold">
-                      {item.label}
-                    </span>
-                    {count !== null && count > 0 ? (
-                      <span className="rounded-full bg-brand px-space-2 py-space-1 text-micro text-on-brand">
-                        {count} waiting
-                      </span>
-                    ) : null}
-                  </span>
-                  <span className="grid gap-space-1">
-                    <span className="text-caption text-ink-muted">
-                      {getModuleDefinition(item.moduleKey).name}
-                    </span>
-                    {status ? (
-                      <span className="text-caption text-ink-muted">
-                        {status}
-                      </span>
-                    ) : null}
-                  </span>
-                  <span className="text-body-strong text-brand">Open →</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <div className="rounded-md border border-dashed border-rule bg-surface p-space-6 text-body text-ink-muted">
-          No destinations in this section are enabled for the active society.
-        </div>
-      )}
+      <AdminGroupCards
+        items={items.map((item) => {
+          const count = waitingCount(item.href);
+          const status = getAdminGroupStatus(item.href, snapshot);
+          return {
+            count,
+            href: item.href,
+            label: item.label,
+            moduleKey: item.moduleKey,
+            moduleName: getModuleDefinition(item.moduleKey).name,
+            status,
+          };
+        })}
+      />
     </section>
   );
 }

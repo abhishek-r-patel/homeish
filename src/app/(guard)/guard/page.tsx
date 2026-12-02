@@ -17,6 +17,7 @@ import {
   ComingUp,
   QuickActionTiles,
 } from '@/components/home/dashboard-sections';
+import { ModuleIconTile } from '@/components/ui/module-icon';
 
 export default async function GuardHomePage() {
   const locale = await getRequestLocale();
@@ -48,13 +49,16 @@ export default async function GuardHomePage() {
   ]);
   return (
     <section className="grid gap-space-4">
-      <header className="rounded-lg border border-brand/15 bg-brand-tint p-space-5">
-        <p className="text-caption font-semibold uppercase tracking-wide text-brand">
-          {t('Gate')}
-        </p>
-        <h1 className="text-heading font-semibold">
-          {guard ? t('Hello {name}', { name: guard.name }) : t('Gate home')}
-        </h1>
+      <header className="flex items-center gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card">
+        <ModuleIconTile moduleKey="core" />
+        <div className="grid gap-space-1">
+          <p className="text-caption font-semibold uppercase tracking-wide text-brand">
+            {t('Gate')}
+          </p>
+          <h1 className="text-heading font-semibold">
+            {guard ? t('Hello {name}', { name: guard.name }) : t('Gate home')}
+          </h1>
+        </div>
       </header>
       {guard ? (
         <Banner tone="success">
@@ -75,10 +79,11 @@ export default async function GuardHomePage() {
         <nav aria-label={t('Gate activity')} className="grid gap-space-3">
           {gateLinks.map((item) => (
             <Link
-              className="flex min-h-16 items-center rounded-md border border-rule bg-surface px-space-4 text-body-strong focus-visible:outline-2 focus-visible:outline-focus"
+              className="flex min-h-16 items-center gap-space-3 rounded-lg border border-rule bg-surface px-space-4 text-body-strong shadow-card focus-visible:outline-2 focus-visible:outline-focus"
               href={item.href}
               key={item.href}
             >
+              <ModuleIconTile moduleKey={item.moduleKey} size="sm" />
               {t(item.label)}
             </Link>
           ))}
@@ -92,9 +97,10 @@ export default async function GuardHomePage() {
       )}
       {showPettyCash ? (
         <Link
-          className="flex min-h-16 items-center rounded-md border border-rule bg-surface px-space-4 text-body-strong focus-visible:outline-2 focus-visible:outline-focus"
+          className="flex min-h-16 items-center gap-space-3 rounded-lg border border-rule bg-surface px-space-4 text-body-strong shadow-card focus-visible:outline-2 focus-visible:outline-focus"
           href="/petty-cash"
         >
+          <ModuleIconTile moduleKey="expense" size="sm" />
           {t('Petty cash')}
         </Link>
       ) : null}

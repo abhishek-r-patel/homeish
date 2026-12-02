@@ -84,7 +84,7 @@ export function DeveloperSignInFlow() {
 
   return (
     <section className="w-full overflow-hidden rounded-lg border border-rule bg-surface shadow-card">
-      <header className="bg-ink px-space-5 py-space-4 text-surface">
+      <header className="border-t-4 border-accent-teal bg-accent-teal-tint px-space-5 py-space-4 text-accent-teal">
         <p className="text-caption font-semibold uppercase tracking-wide">
           Developer Console
         </p>

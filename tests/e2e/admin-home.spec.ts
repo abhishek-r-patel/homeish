@@ -41,6 +41,30 @@ test('shows four figures, quick actions, Coming up and both activity lists', asy
   await expect(actions).toContainText('Committee');
 });
 
+test('shows the collections holo card and module icons in the admin frame', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/admin-home');
+  const today = page.getByRole('region', { name: 'Today' });
+  await expect(today.locator('a.holo-surface')).toContainText(
+    'Collected this month',
+  );
+  await expect(today.locator('svg').first()).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: 'Needs attention' })
+      .locator('svg')
+      .first(),
+  ).toBeVisible();
+
+  await page.goto('/fixtures/admin-home?state=group');
+  const billingCard = page.getByRole('link', {
+    name: /Billing 2 waiting/,
+  });
+  await expect(billingCard).toContainText('2 waiting');
+  await expect(billingCard.locator('svg')).toHaveCount(2);
+});
+
 test('hides the admin actions feed from committee members', async ({
   page,
 }) => {

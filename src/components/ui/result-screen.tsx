@@ -47,7 +47,7 @@ export function ResultScreen({
           {outcome}
         </p>
       </div>
-      <dl className="grid gap-space-3 rounded-md border border-rule bg-surface p-space-5">
+      <dl className="grid gap-space-3 rounded-lg border border-rule bg-surface p-space-5 shadow-card">
         {summary.map((item) => (
           <div className="grid gap-space-1" key={item.label}>
             <dt className="text-caption font-semibold text-ink-muted">
