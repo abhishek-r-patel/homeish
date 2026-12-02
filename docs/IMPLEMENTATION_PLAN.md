@@ -3890,8 +3890,8 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 | <a id="p63-8"></a>P63.8   | Separate and organize Delivery code in approved, independently tested batches                                                                                                 | M    | P63.2      | 🟠     |
 | <a id="p63-9"></a>P63.9   | Separate and organize Billing code in approved, independently tested batches, preserving all money safeguards                                                                 | L    | P63.2      | 🟠     |
 | <a id="p63-10"></a>P63.10 | Separate and organize Service Request code in approved, independently tested batches                                                                                          | L    | P63.2      | 🟠     |
-| <a id="p63-11"></a>P63.11 | Apply the agreed approach to the remaining domains and platform code, one approved area at a time                                                                             | L    | P63.2      | 🟠     |
-| <a id="p63-12"></a>P63.12 | Address verified naming inconsistencies, duplication and dead code; update the existing codebase documentation as each batch lands                                            | TBD  | P63.2      | ⬜     |
+| <a id="p63-11"></a>P63.11 | Apply the agreed approach to the remaining domains and platform code, one approved area at a time                                                                             | L    | P63.2      | ✅     |
+| <a id="p63-12"></a>P63.12 | Address verified naming inconsistencies, duplication and dead code; update the existing codebase documentation as each batch lands                                            | TBD  | P63.2      | 🟠     |
 
 **Suggested sequence:** planning and approval first; then shared logging, configuration, components/state and API foundations where needed; then Visitor, Delivery, Billing, Service Requests and the remaining agreed areas. Planning will confirm the actual dependencies and split large workstreams into reviewable changes. Documentation and approved cleanup accompany each batch rather than waiting until the end.
 
@@ -3911,7 +3911,7 @@ P51.1 grows to L because it now carries the warning acknowledgement, parties and
 - **State:** add no state library. Use server data for saved records, the web address for filters and pages, and React state or context for temporary screen details. Add small shared hooks where screens repeat logic.
 - **Release:** commit each finished batch locally on the feature branch and stop before any push.
 
-**Status:** 🟠 In progress. P63.1–P63.4 and P63.7–P63.10 are implemented locally; P63.11 continues. Visitor, Delivery, Billing, Service Requests, AMC, Notices, Staff, Directory, Amenity, Parking, Patrol, Metering, Assets, Home Services, Housekeeping, Vendor, Poll, Meeting, Event, Community, Document, SOS, Compliance, Expense, Major Works, Tenancy, Analytics, Letters, Members, Structure and Guards now live in `src/modules/`. The Guard move passes 11 unit tests, 1 browser journey and 2 disposable-PostgreSQL contracts; shared tenancy session/request-context services remain in Core. Oversized UI/schema catalogues and the remaining platform cleanup continue in follow-up batches. No hosted database or release action has run.
+**Status:** 🟠 In progress. P63.1–P63.11 are implemented locally. Visitor, Delivery, Billing, Service Requests, AMC, Notices, Staff, Directory, Amenity, Parking, Patrol, Metering, Assets, Home Services, Housekeeping, Vendor, Poll, Meeting, Event, Community, Document, SOS, Compliance, Expense, Major Works, Tenancy, Analytics, Letters, Members, Structure and Guards now live in `src/modules/`; shared tenancy session/request-context and true platform services remain in Core. P63.12 has removed 22 repository-proven unused exports and is still reviewing intentional large UI/schema catalogues before any split. No hosted database or release action has run.
 
 ---
 

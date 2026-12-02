@@ -179,28 +179,9 @@ export async function getServiceRequestDetail(requestId: string) {
   };
 }
 
-export async function getServiceRequestCategories(includeInactive = false) {
-  const { context, societyId } = await getContext('request:list');
-  return readServiceRequestCategories(
-    context,
-    societyId,
-    includeInactive && context.roles.includes('admin'),
-  );
-}
-
 export async function getServiceRequestAssignees() {
   const { context, societyId } = await getContext('request:assignees:list');
   return readServiceRequestAssignees(context, societyId);
-}
-
-export async function getServiceRequestDashboard() {
-  const { context, societyId } = await getContext('request:report');
-  return readServiceRequestDashboard(context, societyId);
-}
-
-export async function getServiceRequestSettings() {
-  const { context, societyId } = await getContext('request:list');
-  return readServiceRequestSettings(context, societyId);
 }
 
 export async function getServiceRequestEscalationSettings() {

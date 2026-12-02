@@ -211,9 +211,3 @@ export function parseAnalyticsExportInput(params: URLSearchParams): unknown {
     money: params.get('money') ?? 'months',
   };
 }
-
-export function defaultAnalyticsMetricKeys(): AnalyticsMetricKey[] {
-  return ANALYTICS_METRICS.filter((metric) => metric.defaultOn).map(
-    (metric) => metric.key,
-  );
-}

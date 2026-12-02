@@ -8,7 +8,6 @@ import type {
   SosCategory,
   SosCloseReason,
   SosResidentScope,
-  SosStatus,
 } from '../schemas/validation';
 
 export const SOS_CATEGORY_LABELS: Record<SosCategory, string> = {
@@ -16,13 +15,6 @@ export const SOS_CATEGORY_LABELS: Record<SosCategory, string> = {
   fire: 'Fire',
   security: 'Security',
   other: 'Other emergency',
-};
-
-export const SOS_STATUS_LABELS: Record<SosStatus, string> = {
-  raised: 'Raised',
-  acknowledged: 'Acknowledged',
-  closed: 'Closed',
-  cancelled: 'Cancelled',
 };
 
 export const SOS_CLOSE_REASON_LABELS: Record<
@@ -60,10 +52,6 @@ export const SOS_EMERGENCY_NOTICE =
 
 export function sosTelHref(phone: string) {
   return `tel:${phone.replace(/[\s-]/g, '')}`;
-}
-
-export function isSosOpen(status: SosStatus) {
-  return status === 'raised' || status === 'acknowledged';
 }
 
 export function sosRecipientSummary(

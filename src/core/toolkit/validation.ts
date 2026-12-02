@@ -840,7 +840,6 @@ export const actionPlansSchema = z.object({
   plans: z.array(actionPlanSchema),
 });
 export type ActionPlansView = z.infer<typeof actionPlansSchema>;
-export const actionPlanIdSchema = z.uuid();
 
 export function addDays(isoDate: string, days: number) {
   const date = new Date(`${isoDate}T00:00:00.000Z`);

@@ -9,7 +9,6 @@ import {
   staffGateListSchema,
   staffListSchema,
   staffNoteListSchema,
-  staffRegistrationResultSchema,
   staffShiftAttendanceListSchema,
   staffUnitSchema,
 } from '../schemas/validation';
@@ -142,19 +141,6 @@ export async function readStaffShiftAttendance(
     { p_society_id: societyId, p_month: month },
     staffShiftAttendanceListSchema,
     'Could not load society staff attendance.',
-  );
-}
-
-export async function registerResidentStaff(
-  context: RequestContext,
-  args: Record<string, unknown>,
-) {
-  return staffRpc(
-    context,
-    'staff_resident_register',
-    args,
-    staffRegistrationResultSchema,
-    'Could not register domestic staff.',
   );
 }
 

@@ -53,14 +53,6 @@ export function formatParkingTime(value: string, timeZone = PARKING_TIME_ZONE) {
   }).format(new Date(value));
 }
 
-export function formatParkingWindow(
-  startsAt: string,
-  endsAt: string,
-  timeZone = PARKING_TIME_ZONE,
-) {
-  return `${formatParkingTime(startsAt, timeZone)} to ${formatParkingTime(endsAt, timeZone)}`;
-}
-
 export function parkingQueueText(position: number | null) {
   if (position === null) return null;
   return position === 1 ? 'Next in line' : `Number ${position} in line`;

@@ -20,12 +20,6 @@ import {
 } from '../schemas/validation';
 
 import { getContext, parseInput } from './service-helpers';
-export async function getBillingPaymentDetails() {
-  const { context, societyId } = await getContext(
-    'billing:payment_details:read',
-  );
-  return readBillingPaymentDetails(context, societyId);
-}
 
 export async function getBillingSetup() {
   const { context, societyId } = await getContext('billing:charges:read');

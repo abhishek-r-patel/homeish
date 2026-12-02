@@ -386,19 +386,6 @@ export async function identifyGuard(input: unknown) {
   return { name: result.guard_name };
 }
 
-export async function guardUnitContacts(unitId: string) {
-  const parsed = guardIdSchema.safeParse(unitId);
-  if (!parsed.success) {
-    throw new ValidationError({ unitId: 'Choose a valid unit.' });
-  }
-  const { context } = await guardContext('contacts:read');
-  const { data, error } = await context.db.rpc('guard_unit_contacts', {
-    p_unit_id: parsed.data,
-  });
-  raiseGuardRpcError('Could not load the unit contacts.', error);
-  return data ?? [];
-}
-
 export async function requireIdentifiedGuard(): Promise<{
   id: string;
   name: string;

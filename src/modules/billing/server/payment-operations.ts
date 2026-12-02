@@ -15,7 +15,6 @@ import { sendBillingReceiptEmailPrivileged } from '../../../core/privileged';
 import { billingRpc as rpc, readBillingPaymentDetails } from './queries';
 import {
   billingPaymentConfirmInputSchema,
-  billingPaymentDetailsSchema,
   billingPaymentRecordInputSchema,
   billingPaymentRejectInputSchema,
   billingPaymentSchema,
@@ -161,17 +160,6 @@ export async function listBillingPayments(
       p_status: status ?? null,
     },
     z.array(billingPaymentSchema),
-  );
-}
-
-export async function getBillingPayment(paymentId: string) {
-  const { context, societyId } = await getContext('billing:payments:read');
-  const id = parseInput(z.uuid(), paymentId);
-  return rpc(
-    context,
-    'billing_payment_get',
-    { p_society_id: societyId, p_payment_id: id },
-    billingPaymentDetailsSchema,
   );
 }
 

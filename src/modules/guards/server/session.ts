@@ -83,6 +83,3 @@ export async function readGuardDutyCookie(
   );
 }
 
-export async function clearGuardDutyCookie(): Promise<void> {
-  (await cookies()).delete(COOKIE_NAME);
-}

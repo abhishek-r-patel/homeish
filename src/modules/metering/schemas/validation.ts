@@ -13,7 +13,6 @@ export const METERING_PHOTO_CONTENT_TYPES = [
   'image/png',
 ] as const;
 export const METERING_MAX_RATE_PAISE = 10_000_000;
-export const METERING_MAX_READING = '99999999999.999';
 export const METERING_REASON_MIN = 3;
 export const METERING_REASON_MAX = 300;
 

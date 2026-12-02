@@ -74,18 +74,6 @@ export function warrantyState(
   return 'active';
 }
 
-export function warrantyText(
-  warrantyEndDate: string | null,
-  today: string,
-): string {
-  const state = warrantyState(warrantyEndDate, today);
-  if (state === 'none' || !warrantyEndDate) return 'No warranty recorded';
-  const date = formatAssetDate(warrantyEndDate);
-  if (state === 'expired') return `Warranty ended ${date}`;
-  if (state === 'ending_soon') return `Warranty ends soon, on ${date}`;
-  return `Under warranty until ${date}`;
-}
-
 export const WARRANTY_FILTER_LABELS: Record<WarrantyState, string> = {
   active: 'Under warranty',
   ending_soon: 'Warranty ending soon',
@@ -186,12 +174,4 @@ export function assetHistory(detail: AssetDetail): AssetHistoryItem[] {
       ? a.kind.localeCompare(b.kind)
       : b.date.localeCompare(a.date),
   );
-}
-
-export function amcContractLabel(contract: {
-  asset_label: string;
-  vendor_name: string;
-  end_date: string;
-}): string {
-  return `${contract.asset_label} – ${contract.vendor_name} (ends ${formatAssetDate(contract.end_date)})`;
 }

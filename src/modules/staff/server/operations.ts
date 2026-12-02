@@ -217,11 +217,6 @@ export async function getStaffWorkspace() {
   };
 }
 
-export async function getStaffRegistrationOptions() {
-  const { context, societyId } = await getContext('staff:register');
-  return { units: await readStaffUnits(context, societyId) };
-}
-
 export async function getStaffSettings() {
   const { context, societyId } = await getContext('staff:settings:manage');
   const rawSettings = await readStaffRegistrationSettings(context, societyId);
@@ -444,13 +439,6 @@ export async function blockStaffForToday(input: unknown, requestId: string) {
     z.iso.date(),
     'Could not block staff access for today.',
   );
-}
-
-export async function getStaffAttendance(staffId: string, month: string) {
-  const { context, societyId } = await getContext('staff:attendance');
-  const parsedStaffId = parseInput(z.uuid(), staffId);
-  const parsedMonth = parseInput(staffMonthSchema, month);
-  return readStaffAttendance(context, societyId, parsedStaffId, parsedMonth);
 }
 
 export async function getSocietyStaffAttendance(month: string) {

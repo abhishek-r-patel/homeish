@@ -1,9 +1,5 @@
 // Shared Utility Metering labels, exact decimal arithmetic, charge estimates and usage flags.
-import {
-  formatBillingDate,
-  formatBillingPeriod,
-  formatRupees,
-} from '@/modules/billing/server/format';
+import { formatRupees } from '@/modules/billing/server/format';
 import type {
   MeteringReport,
   MeteringScope,
@@ -79,10 +75,6 @@ export function formatMeterValue(value: string) {
   return formatThousandths(meterThousandths(value));
 }
 
-export function formatConsumption(value: string, meterType: MeteringType) {
-  return `${formatMeterValue(value)} ${METERING_UNIT_LABELS[meterType]}`;
-}
-
 /**
  * Mirrors the database rule: consumption is the reading minus the previous approved reading (or the
  * meter's initial reading). A lower reading is a reset (meter replaced or rolled over): its consumption
@@ -110,27 +102,6 @@ export function formatRatePaise(ratePaise: number, meterType: MeteringType) {
 
 export function formatMeteringPaise(paise: number) {
   return formatRupees(paise);
-}
-
-export function formatMeteringDate(value: string) {
-  return formatBillingDate(value);
-}
-
-export function formatMeteringMonth(value: string) {
-  return formatBillingPeriod(value);
-}
-
-export function formatMeteringTime(
-  value: string,
-  timeZone = METERING_TIME_ZONE,
-) {
-  return new Intl.DateTimeFormat('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone,
-  }).format(new Date(value));
 }
 
 export type MeteringUsageFlag = 'high' | 'zero';
