@@ -48,13 +48,26 @@ The personal guardrail also reads [.github/copilot-protected.txt](.github/copilo
 
 Never commit, push, merge or apply hosted Supabase migrations without the owner's explicit approval. The redesign is developed and checked on beta/testdb. Keep `main` on the existing app until the owner confirms the new design and its new phases are complete and separately approves promotion.
 
-When the owner explicitly asks to commit, push, or merge to `beta` or `main`:
+Development and release flow is feature branch → pull request → `beta` → pull
+request → `main`. Do not commit or push directly to `beta` or `main`, and do
+not open a pull request into `main` from anything except `beta`. The `beta` pull request must come from a same-repository `feature/*` branch;
+existing `feature-build-*` branches remain supported. Active GitHub rulesets
+require pull requests and CI/CodeQL checks on both protected branches, block
+force-pushes and deletion, and have no bypass actors. The `release-path` check
+is being rolled out. For the first feature-to-beta policy PR, manually verify
+the same-repository feature source; after it merges, make `release-path`
+required on `beta`. For the first beta-to-main policy PR, manually verify the
+head is exactly `beta`; after it merges, make `release-path` required on
+`main`. Until required on a branch, its source restriction is not remotely
+enforced there; direct pushes are already blocked.
+
+When the owner explicitly asks to commit, push, or promote work:
 
 1. Split the uncommitted changes into small, self-contained commits grouped by concern (for example migrations with their database tests, core logic with its unit tests, UI, docs, tooling). Order them so every commit builds on its own: `npx tsc --noEmit` and `npm run test` must pass at each commit (verify in a temporary worktree).
 2. Write each message with the rules in `.vscode/settings.json` (`type (scope): summary` subject with a space before the scope, 2–6 imperative bullets, no `Co-authored-by` or other trailers, mixed-commit type precedence `feat > fix > perf > refactor > build > ci > test > docs > style > chore`).
 3. Show the proposed commits and messages, and wait for the owner's confirmation.
 4. After confirmation, go one step at a time and only continue when the previous step is green:
-   - commit to the feature branch, run the full local gate on its head (`npm run check`, `npm run test:integration:local`, `npm run build`, `npx playwright test`), push it, and confirm `origin/<feature-branch>` matches the local head before merging (feature-branch pushes do not trigger CI or CodeQL);
-   - merge `--no-ff` into `beta` (fast-forward local `beta` to `origin/beta` first), push, and wait for CI (checks, database, e2e) and CodeQL to pass;
-   - only after the owner confirms the redesign and its new phases are complete and separately approves promotion, merge `--no-ff` `beta` into `main` ("chore (release): merge verified beta into main"), push, and wait for CI and CodeQL to pass.
+   - commit to the feature branch, run the full local gate on its head (`npm run check`, `npm run test:integration:local`, `npm run build`, `npx playwright test`), push it, and open a pull request to `beta`; for the first policy PR only, manually verify the same-repository feature source and wait for the existing CI, database, e2e and CodeQL checks, then make `release-path` required on `beta`;
+   - merge the approved pull request to `beta` and wait for the beta deployment and checks to pass; then merge `origin/beta` back into the feature branch, push it, and confirm that `git merge-base --is-ancestor origin/beta origin/feature-build-2` (or the active feature branch) succeeds before starting more feature work;
+   - only after the owner confirms the redesign and its new phases are complete and separately approves promotion, open a pull request from `beta` to `main`; for the first policy promotion only, manually verify the head is exactly `beta` and wait for the existing CI, e2e and CodeQL checks, then make `release-path` required on `main`; later promotions must also pass `release-path`.
 5. If any step fails, stop, report it and fix it on the feature branch with approval before continuing.
