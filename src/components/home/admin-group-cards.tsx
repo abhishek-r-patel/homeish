@@ -1,6 +1,6 @@
 // Render enabled destinations for one admin workspace topic.
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { RiArrowRightLine } from '@remixicon/react';
 import { ModuleIconTile } from '@/components/ui/module-icon';
 import type { ModuleKey } from '@/core/modules';
 
@@ -56,7 +56,7 @@ export function AdminGroupCards({
             </span>
             <span className="flex items-center gap-space-2 text-body-strong text-brand">
               Open
-              <ArrowRight
+              <RiArrowRightLine
                 aria-hidden="true"
                 className="size-5 transition-transform group-hover:translate-x-1"
               />

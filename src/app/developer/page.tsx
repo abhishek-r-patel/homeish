@@ -1,22 +1,22 @@
 // List societies and begin new Core Platform setup.
-import Link from 'next/link';
+import { DeveloperFeatureRequests } from '@/components/developer/onboarding-controls';
+import { SocietyList } from '@/components/developer/society-list';
+import {
+  DeveloperWebsiteEnquiries,
+  DeveloperWebsiteSettings,
+} from '@/components/developer/website-controls';
+import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { pageSchema } from '@/core/developer/schemas';
 import {
   getDeveloperFeatureRequests,
   getDeveloperSocieties,
-  pageSchema,
-} from '@/core/developer/console';
-import { SocietyList } from '@/components/developer/society-list';
-import { ErrorPanel } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
-import {
-  DeveloperFeatureRequests,
-  DeveloperWebsiteEnquiries,
-  DeveloperWebsiteSettings,
-} from '@/components/developer/console-controls';
+} from '@/core/developer/workspace-operations';
 import {
   getDeveloperWebsiteEnquiries,
   getDeveloperWebsiteSettings,
 } from '@/core/website/enquiries';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Societies | Developer Console | Homeish',

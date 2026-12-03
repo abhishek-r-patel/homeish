@@ -3,7 +3,7 @@ import {
   METERING_PAGE_METADATA,
   MeteringGuardPage,
   type MeteringPageSearch,
-} from '@/components/metering/server-pages';
+} from '@/modules/metering/components/server-pages';
 export const metadata = METERING_PAGE_METADATA;
 export default function Page({
   searchParams,

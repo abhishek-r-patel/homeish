@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
   getRequestLocale: vi.fn(),
 }));
-vi.mock('../../src/core/directory/operations', () => ({
+vi.mock('../../src/modules/directory/server/read-operations', () => ({
   getDirectoryResidents: vi.fn(),
 }));
 vi.mock('../../src/app/directory/actions', () => ({
@@ -21,7 +21,7 @@ vi.mock('../../src/core/i18n/request-locale', () => ({
 }));
 
 import ResidentDirectoryPage from '../../src/app/(resident)/directory/page';
-import { getDirectoryResidents } from '../../src/core/directory/operations';
+import { getDirectoryResidents } from '../../src/modules/directory/server/read-operations';
 
 describe('resident directory page', () => {
   beforeEach(() => {

@@ -1,9 +1,10 @@
 // Inspect one scrubbed error record by its internal record identifier.
-import Link from 'next/link';
-import { ErrorStatusControl } from '@/components/developer/console-controls';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { getDeveloperError } from '@/core/developer/console';
+import { ErrorStatusControl } from '@/components/developer/error-controls';
+import { StatusChip } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { getDeveloperError } from '@/core/developer/log-operations';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Error Details | Developer Console | Homeish',
@@ -86,6 +87,12 @@ export default async function DeveloperErrorDetailPage({
                       : 'error_log.open'
                 }
               />
+            </dd>
+          </div>
+          <div>
+            <dt className="text-caption text-ink-muted">Problem</dt>
+            <dd className="break-all font-mono text-body">
+              {error.problem_label ?? 'Unlabelled'}
             </dd>
           </div>
           <div>

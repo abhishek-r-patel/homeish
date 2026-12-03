@@ -4,19 +4,21 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import { prepareDocumentUpload } from '@/core/document/files';
+import { prepareDocumentUpload } from '@/modules/document/server/files';
 import {
   addDocumentVersion,
   createDocument,
-  saveGovernanceRecord,
   saveDocumentFolder,
-  setGovernanceRecordArchived,
   setDocumentArchived,
   setDocumentFolderArchived,
   setDocumentVersionArchived,
   updateDocument,
+} from '@/modules/document/server/operations';
+import {
+  saveGovernanceRecord,
+  setGovernanceRecordArchived,
   updateDocumentReminderSettings,
-} from '@/core/document/operations';
+} from '@/modules/document/server/governance-operations';
 
 const ROUTE = '/admin/documents';
 

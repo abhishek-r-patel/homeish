@@ -2,7 +2,7 @@
 import {
   ASSET_PAGE_METADATA,
   AssetIndexPage,
-} from '@/components/asset/server-pages';
+} from '@/modules/asset/components/server-pages';
 import { FeatureTabs } from '@/components/home/feature-tabs';
 import { getFeatureTabs } from '@/core/home/feature-tabs';
 export const metadata = ASSET_PAGE_METADATA;

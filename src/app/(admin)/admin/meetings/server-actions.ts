@@ -8,27 +8,35 @@ import {
   archiveMeetingAgendaTemplate,
   cancelMeeting,
   createMeeting,
-  createMeetingResolutionPoll,
   deleteMeetingDraft,
+  markMeetingHeld,
+  saveMeetingAgendaTemplate,
+  scheduleMeeting,
+  setMeetingCheckin,
+  updateMeeting,
+} from '@/modules/meeting/server/lifecycle-operations';
+import {
+  removeMeetingAttendance,
+  setMeetingAttendance,
+} from '@/modules/meeting/server/attendance-operations';
+import {
+  createMeetingResolutionPoll,
   deleteMeetingResolution,
   linkMeetingResolutionPoll,
-  markMeetingHeld,
-  publishMeetingMinutes,
-  removeMeetingAttendance,
-  retryMeetingMinutesCopy,
-  saveMeetingAction,
-  saveMeetingAgendaTemplate,
-  saveMeetingMinutes,
   saveMeetingResolution,
-  scheduleMeeting,
-  searchMeetingOwners,
-  setMeetingActionStatus,
-  setMeetingAttendance,
-  setMeetingCheckin,
   setMeetingResolutionOutcome,
-  updateMeeting,
-  updateMeetingSettings,
-} from '@/core/meeting/operations';
+} from '@/modules/meeting/server/resolution-operations';
+import {
+  publishMeetingMinutes,
+  retryMeetingMinutesCopy,
+  saveMeetingMinutes,
+} from '@/modules/meeting/server/minutes-operations';
+import {
+  saveMeetingAction,
+  setMeetingActionStatus,
+} from '@/modules/meeting/server/action-operations';
+import { searchMeetingOwners } from '@/modules/meeting/server/operations';
+import { updateMeetingSettings } from '@/modules/meeting/server/settings-operations';
 
 function shortNoticeSuffix(
   notice: { requiredDays: number; givenDays: number; short: boolean } | null,

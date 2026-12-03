@@ -8,7 +8,7 @@ import {
   noticePlanInputSchema,
   noticeUpdateInputSchema,
   validateNoticeSchedule,
-} from '../../src/core/notices/validation';
+} from '../../src/modules/notices/schemas/validation';
 import {
   contactLogSaveInputSchema,
   parseDashboardMonth,

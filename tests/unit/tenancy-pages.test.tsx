@@ -4,7 +4,7 @@ import { AppError } from '../../src/core/errors';
 import type {
   TenancyPage,
   TenancyWorkspace,
-} from '../../src/core/tenancy/moves/validation';
+} from '../../src/modules/tenancy/schemas/moves/validation';
 
 const mocks = vi.hoisted(() => ({
   workspace: vi.fn<(includeTargets?: boolean) => Promise<TenancyWorkspace>>(),
@@ -19,28 +19,35 @@ const mocks = vi.hoisted(() => ({
   moveView: vi.fn(() => null),
 }));
 vi.mock('server-only', () => ({}));
-vi.mock('../../src/core/tenancy/moves/operations', () => ({
+vi.mock('../../src/modules/tenancy/server/moves/operations', () => ({
   getTenancyWorkspace: mocks.workspace,
   listTenancyMoves: mocks.list,
   getTenancyMove: mocks.detail,
   getTenancyMoveProgress: mocks.progress,
 }));
-vi.mock('../../src/core/tenancy/transfers/operations', () => ({
-  listClearanceHandovers: mocks.handovers,
-  getClearanceHandover: mocks.handoverDetail,
-}));
-vi.mock('../../src/core/structure/handover-operations', () => ({
+vi.mock(
+  '../../src/modules/tenancy/server/transfers/clearance-operations',
+  () => ({
+    listClearanceHandovers: mocks.handovers,
+    getClearanceHandover: mocks.handoverDetail,
+  }),
+);
+vi.mock('../../src/modules/structure/server/handover-operations', () => ({
   getUnitHandoverWorkspace: mocks.unitHandovers,
 }));
-vi.mock('../../src/components/tenancy/workspace', () => ({
-  TenancyRouteState: mocks.routeState,
-  TenancyWorkspaceView: mocks.workspaceView,
+vi.mock('../../src/modules/tenancy/components/workspace', () => ({
   TenancyMoveView: mocks.moveView,
+}));
+vi.mock('../../src/modules/tenancy/components/schedule', () => ({
+  TenancyWorkspaceView: mocks.workspaceView,
+}));
+vi.mock('../../src/modules/tenancy/components/route-state', () => ({
+  TenancyRouteState: mocks.routeState,
 }));
 import {
   TenancyDetailPage,
   TenancyIndexPage,
-} from '../../src/components/tenancy/server-pages';
+} from '../../src/modules/tenancy/components/server-pages';
 
 const moveId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';
 const workspace: TenancyWorkspace = {

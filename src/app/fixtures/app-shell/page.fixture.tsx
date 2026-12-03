@@ -1,18 +1,18 @@
 // Preview the shared Holo app frame for browser and responsive checks.
 'use client';
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { LanguageProvider } from '@/components/language-provider';
 import {
   DeveloperShell,
   GuardShell,
   HousekeepingShell,
   ResidentShell,
-} from '@/components/app-shells';
-import { LanguageProvider } from '@/components/language-provider';
-import { Card } from '@/components/ui/data-display';
-import { CallGate } from '@/components/guards/call-gate';
+} from '@/components/shell-views';
+import { Card } from '@/components/ui/record-display';
 import type { ModuleKey } from '@/core/modules';
+import { CallGate } from '@/modules/guards/components/call-gate';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
 const modules: ModuleKey[] = [
   'core',

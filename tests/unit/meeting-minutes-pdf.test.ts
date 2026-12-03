@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import {
   meetingMinutesFileName,
   meetingMinutesPdf,
-} from '../../src/core/meeting/minutes-pdf';
-import type { MeetingAdminDetail } from '../../src/core/meeting/validation';
+} from '../../src/modules/meeting/server/minutes-pdf';
+import type { MeetingAdminDetail } from '../../src/modules/meeting/schemas/validation';
 
 const id = (number: string) =>
   `e0000000-0000-4000-8000-${number.padStart(12, '0')}`;

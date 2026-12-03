@@ -6,25 +6,29 @@ import {
   exportExpenseAgmDraft,
   exportExpenseEntries,
   exportExpenseFinancialPosition,
-  exportExpenseFundReconciliation,
   exportExpenseStatements,
   exportExpenseVendorSpend,
-} from '@/core/expense/operations';
-import { exportExpenseBudget } from '@/core/expense/budget-operations';
+} from '@/modules/expense/server/export-operations';
+import { exportExpenseFundReconciliation } from '@/modules/expense/server/fund-report-operations';
+import { exportExpenseBudget } from '@/modules/expense/server/budget-operations';
+import {
+  expenseBudgetCsv,
+  expenseEntriesCsv,
+  expenseStatementsCsv,
+  expenseVendorSpendCsv,
+} from '@/modules/expense/server/book-csv-exports';
+import {
+  expenseBudgetPdf,
+  expenseVendorSpendPdf,
+} from '@/modules/expense/server/business-pdf-exports';
+import { expenseExportFileName } from '@/modules/expense/server/export-format';
+import { expenseFundReconciliationCsv } from '@/modules/expense/server/fund-csv-exports';
+import { expenseReportPdf } from '@/modules/expense/server/report-pdf-exports';
 import {
   expenseAgmDraftPdf,
-  expenseBudgetCsv,
-  expenseBudgetPdf,
-  expenseEntriesCsv,
-  expenseExportFileName,
   expenseFinancialPositionPdf,
-  expenseFundReconciliationCsv,
-  expenseReportPdf,
-  expenseStatementsCsv,
   expenseStatementsPdf,
-  expenseVendorSpendCsv,
-  expenseVendorSpendPdf,
-} from '@/core/expense/documents';
+} from '@/modules/expense/server/statement-pdf-exports';
 
 export async function GET(request: Request) {
   return runDownloadRoute(request, '/api/expense/export', async () => {

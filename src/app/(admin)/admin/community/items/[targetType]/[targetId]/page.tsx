@@ -1,8 +1,8 @@
 // Show a post, listing or reply in full with its reports, decisions and the author's mute state.
-import { CommunityAdminItemView } from '@/components/community/admin';
-import { CommunityRouteState } from '@/components/community/shared';
-import { getCommunityAdminItem } from '@/core/community/operations';
-import { loadCommunityPage } from '@/core/community/page-access';
+import { CommunityAdminItemView } from '@/modules/community/components/admin';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { getCommunityAdminItem } from '@/modules/community/server/reads';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityAdminActions } from '../../../action-set';
 
 export const metadata = {

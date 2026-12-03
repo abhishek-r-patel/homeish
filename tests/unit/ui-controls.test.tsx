@@ -10,16 +10,12 @@ import {
   SwitchInput,
 } from '../../src/components/ui/choice-controls';
 import { Combobox } from '../../src/components/ui/combobox';
+import { StatusChip, statusMap } from '../../src/components/ui/data-display';
+import { DataTable, SortHeader } from '../../src/components/ui/data-table';
 import {
-  Avatar,
-  Card,
-  CodeDisplay,
-  ListItem,
-  StatTile,
-  StatusChip,
-  statusMap,
-  Timeline,
-} from '../../src/components/ui/data-display';
+  DatePicker,
+  TimePicker,
+} from '../../src/components/ui/date-time-inputs';
 import { ConfirmDialog, Dialog } from '../../src/components/ui/dialog';
 import {
   Banner,
@@ -30,29 +26,23 @@ import {
   Spinner,
   Toast,
 } from '../../src/components/ui/feedback';
-import {
-  DatePicker,
-  TimePicker,
-} from '../../src/components/ui/date-time-inputs';
 import { FileUpload } from '../../src/components/ui/file-upload';
 import {
   FormLayout,
   FormSection,
   UnsavedChangesPrompt,
 } from '../../src/components/ui/forms';
+import {
+  Avatar,
+  CodeDisplay,
+  Timeline,
+} from '../../src/components/ui/identity-display';
+import {
+  Card,
+  ListItem,
+  StatTile,
+} from '../../src/components/ui/record-display';
 import { SelectInput } from '../../src/components/ui/select-input';
-import {
-  DataTable,
-  FilterBar,
-  Pagination,
-  SortHeader,
-} from '../../src/components/ui/table-controls';
-import {
-  DateRangePresets,
-  SegmentedControl,
-  Tabs,
-} from '../../src/components/ui/tabs';
-import { UnitPicker } from '../../src/components/ui/unit-picker';
 import {
   AmountInput,
   CodeInput,
@@ -63,7 +53,14 @@ import {
   SearchInput,
   TextAreaInput,
 } from '../../src/components/ui/specialized-inputs';
+import { FilterBar, Pagination } from '../../src/components/ui/table-controls';
+import {
+  DateRangePresets,
+  SegmentedControl,
+  Tabs,
+} from '../../src/components/ui/tabs';
 import { TextInput } from '../../src/components/ui/text-input';
+import { UnitPicker } from '../../src/components/ui/unit-picker';
 
 const options = [
   { label: 'Admin', value: 'admin' },
@@ -119,6 +116,8 @@ describe('shared UI controls', () => {
     expect(code).toContain('autoComplete="one-time-code"');
     expect(code).toContain('inputMode="numeric"');
     expect(code).toContain('maxLength="6"');
+    expect(code.match(/type="text"/g)).toHaveLength(7);
+    expect(code.match(/Digit \d of 6/g)).toHaveLength(6);
     expect(phone).toContain('>+91</span>');
     expect(phone).toContain('maxLength="10"');
   });
@@ -493,13 +492,16 @@ describe('shared UI controls', () => {
         value="today"
       />,
     );
+    const ranges = render(
+      <DateRangePresets onChange={vi.fn()} value="7days" />,
+    );
 
     expect(filterBar).toContain('Search visitors');
     expect(filterBar).toContain('Filters (1)');
     expect(filterBar).toContain('Remove filter Pending');
     expect(filterBar).toContain('Clear all');
-    expect(filterBar).toContain('<dialog');
-    expect(filterBar).toContain('7 days');
+    expect(filterBar).toContain('aria-haspopup="dialog"');
+    expect(ranges).toContain('7 days');
     expect(tabs).toContain('role="tablist"');
     expect(tabs).toContain('aria-selected="true"');
     expect(tabs).toContain('role="tabpanel"');
@@ -548,7 +550,8 @@ describe('shared UI controls', () => {
     expect(prompt).toContain('Your changes will be lost.');
     expect(prompt).toContain('>Leave</span>');
     expect(date).toContain('type="date"');
-    expect(date).toContain('id="visit-date-expanded"');
+    expect(date).toContain('role="spinbutton"');
+    expect(date).toContain('aria-label="Choose a date"');
     expect(date).toContain('Selected date:');
     expect(date).toContain('2026');
     expect(time).toContain('AM/PM');

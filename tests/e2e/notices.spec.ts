@@ -128,7 +128,7 @@ test('manager saves a draft, schedules a notice and keeps planning details priva
 
   await page.getByLabel('Schedule for a date and time').check();
   await page.getByRole('button', { name: 'Schedule notice' }).click();
-  const postingDay = page.getByRole('textbox', {
+  const postingDay = page.getByRole('group', {
     name: 'Posting day (required)',
   });
 
@@ -136,11 +136,16 @@ test('manager saves a draft, schedules a notice and keeps planning details priva
     page.getByText('Choose a posting date and time.').first(),
   ).toBeVisible();
   await expect(postingDay).toHaveAttribute('aria-invalid', 'true');
-  await postingDay.fill('2030-01-15');
-  await page.getByLabel('Hour (required)', { exact: true }).selectOption('10');
-  await page
-    .getByLabel('Minute (required)', { exact: true })
-    .selectOption('30');
+  const dateSegments = postingDay.getByRole('spinbutton');
+  await dateSegments.nth(0).fill('15');
+  await dateSegments.nth(1).fill('1');
+  await dateSegments.nth(2).fill('2030');
+  const postingTime = page.getByRole('group', {
+    name: 'Posting time (required)',
+  });
+  const timeSegments = postingTime.getByRole('spinbutton');
+  await timeSegments.nth(0).fill('10');
+  await timeSegments.nth(1).fill('30');
   await page.getByRole('button', { name: 'Schedule notice' }).click();
   await expect(
     page.getByText('The notice was scheduled.', { exact: true }),

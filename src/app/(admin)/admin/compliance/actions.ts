@@ -7,7 +7,7 @@ import {
   saveComplianceEntry,
   saveComplianceReminders,
   saveDataCleanupRule,
-} from '@/core/compliance/operations';
+} from '@/modules/compliance/server/operations';
 import { ValidationError } from '@/core/errors';
 
 function input(formData: FormData) {

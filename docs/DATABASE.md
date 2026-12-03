@@ -361,6 +361,7 @@ P59 adds `society_workspace_settings.committee_change_history_enabled` (default 
 | role                                   | text        | yes  |                                                              |
 | module_key                             | text        | yes  |                                                              |
 | route                                  | text        | yes  | Route or action name                                         |
+| problem_label                          | text        | yes  | Stable `DOMAIN_ACTION_FAILED` grouping label                 |
 | source                                 | text        | no   | `server`, `client`, `job`                                    |
 | severity                               | text        | no   | `critical`, `error`, `warning`, `info`                       |
 | message                                | text        | no   | Scrubbed (LOG-5)                                             |
@@ -371,7 +372,7 @@ P59 adds `society_workspace_settings.committee_change_history_enabled` (default 
 | resolved_by, resolved_at, resolve_note |             | yes  |                                                              |
 | created_at                             | timestamptz | no   |                                                              |
 
-Only the developer can read or update `status`/`resolve_*` columns. Inserted by the privileged log writer (best effort, never throws). Retention 90 days.
+Only the developer can read or update `status`/`resolve_*` columns. Inserted by the privileged log writer (best effort, never throws). P63 migration `20261224110000_core_error_problem_label.sql` adds the nullable indexed `problem_label`; the writer retries without it on an older database. Retention 90 days.
 
 ### 3.15 `jobs`
 
@@ -1437,7 +1438,7 @@ are no summary, snapshot or materialised tables and no new indexes.
   RLS with a deny-all direct-access policy, no table privileges for any client role (including `service_role`) and
   `TRUNCATE` rejected (55000).
 - `private.analytics_catalogue()` is the closed list of 50 metrics (key, module, order, default on, money). It must
-  match `src/core/analytics/catalogue.ts`; an integration test compares them.
+  match `src/modules/analytics/server/catalogue.ts`; an integration test compares them.
 - `private.analytics_metric_<module>_<name>(society, from, to)` (one per metric) and the shaping helpers
   (`analytics_ops_*`, `analytics_community_*`) are security-definer or immutable functions with `search_path = ''`
   and no grants to any client role. Each reads only the given society's rows and returns totals and buckets only —

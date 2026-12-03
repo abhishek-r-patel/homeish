@@ -6,13 +6,13 @@ import {
   meteringConsumption,
   meteringRatePaiseFromRupees,
   meteringUsageFlag,
-} from '../../src/core/metering/presentation';
+} from '../../src/modules/metering/server/presentation';
 import {
   meteringMeterInputSchema,
   meteringReadingInputSchema,
   meteringReviewInputSchema,
   normaliseMeterValue,
-} from '../../src/core/metering/validation';
+} from '../../src/modules/metering/schemas/validation';
 
 const ID = '7f0b1c2d-3e4f-4a5b-8c6d-7e8f9a0b1c2d';
 const PHOTO = `${ID}/readings/${ID}/${ID}.jpg`;

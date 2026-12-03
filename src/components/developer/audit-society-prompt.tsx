@@ -1,5 +1,5 @@
 // Show that developer audit rows stay hidden until one society is selected.
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
 
 export function DeveloperAuditSocietyPrompt() {
   return (

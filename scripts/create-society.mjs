@@ -61,7 +61,7 @@ function text(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-// Mirrors the developer console's society and first-admin rules (src/core/developer/console.ts).
+// Mirrors the Developer society contracts and operations (src/core/developer/schemas.ts and society-operations.ts).
 export function parseOnboardingArgs(argv) {
   let parsed;
   try {

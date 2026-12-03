@@ -1,5 +1,5 @@
 // Write and withdraw platform release notes for society managers.
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
 import { DeveloperPlatformUpdates } from '@/components/updates/developer-updates';
 import { getDeveloperPlatformUpdates } from '@/core/updates/operations';
 

@@ -1,7 +1,6 @@
 // Preview the active society's role navigation without impersonation or real data.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { AppError, createRequestId } from '@/core/errors';
 import {
   buildRolePreview,
@@ -9,9 +8,10 @@ import {
   ROLE_PREVIEW_LABELS,
   ROLE_PREVIEW_ROLES,
 } from '@/core/home/role-preview';
-import { buildRequestContext } from '@/core/tenancy/request-context';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Role preview | Homeish',

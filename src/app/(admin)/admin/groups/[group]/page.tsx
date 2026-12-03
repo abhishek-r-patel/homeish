@@ -1,15 +1,12 @@
 // List one enabled, permitted admin topic and its actionable counts.
-import { notFound } from 'next/navigation';
 import { AdminGroupCards } from '@/components/home/admin-group-cards';
 import { createRequestId } from '@/core/errors';
-import {
-  ADMIN_NAVIGATION_TOPICS,
-  getModuleDefinition,
-  getRoleNavigationGroups,
-} from '@/core/modules';
-import { buildRequestContext } from '@/core/tenancy/request-context';
 import { getAdminHome } from '@/core/home/admin-operations';
 import { getAdminGroupStatus } from '@/core/home/group-status';
+import { getModuleDefinition, getRoleNavigationGroups } from '@/core/modules';
+import { ADMIN_NAVIGATION_TOPICS } from '@/core/modules/registry-shared';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import { notFound } from 'next/navigation';
 
 export const metadata = {
   title: 'Workspace section | Homeish',

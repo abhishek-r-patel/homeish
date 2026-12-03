@@ -26,22 +26,26 @@ vi.mock('../../src/core/permissions/authorize', () => ({
 vi.mock('../../src/core/privileged/notification-delivery', () => ({
   sendNotificationPushesForRequest: mocks.sendPushes,
 }));
-vi.mock('../../src/core/community/photos', () => ({
+vi.mock('../../src/modules/community/server/photos', () => ({
   issueCommunityPhotoUpload: vi.fn(),
   signCommunityPhotos: mocks.signCommunityPhotos,
 }));
 
 import { AppError } from '../../src/core/errors';
 import {
-  createCommunityListing,
   getCommunityAdminItem,
   getCommunityGroupPage,
-  mapCommunityError,
-  moderateCommunityItem,
+} from '../../src/modules/community/server/reads';
+import {
+  createCommunityListing,
   reportCommunityItem,
+} from '../../src/modules/community/server/resident-operations';
+import { mapCommunityError } from '../../src/modules/community/server/operation-context';
+import {
+  moderateCommunityItem,
   unmuteCommunityMember,
   updateCommunitySettings,
-} from '../../src/core/community/operations';
+} from '../../src/modules/community/server/admin-operations';
 
 const id = (number: string) =>
   `f0000000-0000-4000-8000-${number.padStart(12, '0')}`;

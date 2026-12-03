@@ -40,21 +40,33 @@ vi.mock(
 vi.mock('@/core/modules/module-disabled-page', () => ({
   ModuleDisabledPage: () => <div>Disabled module boundary</div>,
 }));
-vi.mock('@/core/event/pricing', () => import('../../src/core/event/pricing'));
-vi.mock('@/core/event/summary', () => import('../../src/core/event/summary'));
 vi.mock(
-  '@/core/event/validation',
-  () => import('../../src/core/event/validation'),
+  '@/modules/event/server/pricing',
+  () => import('../../src/modules/event/server/pricing'),
 );
 vi.mock(
-  '@/core/poll/validation',
-  () => import('../../src/core/poll/validation'),
+  '@/modules/event/server/summary',
+  () => import('../../src/modules/event/server/summary'),
 );
-vi.mock('@/core/poll/results', () => import('../../src/core/poll/results'));
-vi.mock('@/core/meeting/quorum', () => import('../../src/core/meeting/quorum'));
 vi.mock(
-  '@/core/community/presentation',
-  () => import('../../src/core/community/presentation'),
+  '@/modules/event/schemas/validation',
+  () => import('../../src/modules/event/schemas/validation'),
+);
+vi.mock(
+  '@/modules/poll/schemas/validation',
+  () => import('../../src/modules/poll/schemas/validation'),
+);
+vi.mock(
+  '@/modules/poll/server/results',
+  () => import('../../src/modules/poll/server/results'),
+);
+vi.mock(
+  '@/modules/meeting/server/quorum',
+  () => import('../../src/modules/meeting/server/quorum'),
+);
+vi.mock(
+  '@/modules/community/server/presentation',
+  () => import('../../src/modules/community/server/presentation'),
 );
 vi.mock('@/lib/money', () => import('../../src/lib/money'));
 vi.mock(
@@ -75,20 +87,20 @@ vi.mock(
   () => import('../../src/core/files/constraints'),
 );
 vi.mock(
-  '@/core/patrol/validation',
-  () => import('../../src/core/patrol/validation'),
+  '@/modules/patrol/schemas/validation',
+  () => import('../../src/modules/patrol/schemas/validation'),
 );
 vi.mock(
-  '@/core/patrol/presentation',
-  () => import('../../src/core/patrol/presentation'),
+  '@/modules/patrol/server/presentation',
+  () => import('../../src/modules/patrol/server/presentation'),
 );
 vi.mock(
-  '@/core/home-services/validation',
-  () => import('../../src/core/home-services/validation'),
+  '@/modules/home-services/schemas/validation',
+  () => import('../../src/modules/home-services/schemas/validation'),
 );
 vi.mock(
-  '@/core/home-services/presentation',
-  () => import('../../src/core/home-services/presentation'),
+  '@/modules/home-services/server/presentation',
+  () => import('../../src/modules/home-services/server/presentation'),
 );
 vi.mock('@/app/(guard)/guard/patrol/actions', () => ({
   acknowledgePatrolHandoverAction: vi.fn(),
@@ -118,29 +130,29 @@ import {
   LanguageContext,
   type LanguageContextValue,
 } from '../../src/components/language-context';
-import { ResidentEventListView } from '../../src/components/event/resident';
+import { ResidentEventListView } from '../../src/modules/event/components/resident';
 import {
   describeContribution,
   formatEventMoney,
-} from '../../src/components/event/shared';
-import { PollRepresentativesView } from '../../src/components/poll/resident';
+} from '../../src/modules/event/components/shared';
+import { PollRepresentativesView } from '../../src/modules/poll/components/resident';
 import {
   NoticeWarning,
   QuorumIndicator,
-} from '../../src/components/meeting/shared';
+} from '../../src/modules/meeting/components/shared';
 import {
   authorLine,
   formatCommunityPrice,
   muteEndsText,
   CommunityPageHeader,
   CommunityPager,
-} from '../../src/components/community/shared';
-import { PatrolPrintSheetView } from '../../src/components/patrol/print-sheet';
-import { HomeServicesDirectoryView } from '../../src/components/home-services/resident';
-import type { EventMemberList } from '../../src/core/event/validation';
-import { eventRsvpInputSchema } from '../../src/core/event/validation';
-import { homeServicesRatingInputSchema } from '../../src/core/home-services/validation';
-import { patrolScheduleInputSchema } from '../../src/core/patrol/validation';
+} from '../../src/modules/community/components/shared';
+import { PatrolPrintSheetView } from '../../src/modules/patrol/components/print-sheet';
+import { HomeServicesDirectoryView } from '../../src/modules/home-services/components/resident';
+import type { EventMemberList } from '../../src/modules/event/schemas/validation';
+import { eventRsvpInputSchema } from '../../src/modules/event/schemas/validation';
+import { homeServicesRatingInputSchema } from '../../src/modules/home-services/schemas/validation';
+import { patrolScheduleInputSchema } from '../../src/modules/patrol/schemas/validation';
 import {
   translateFeedbackMessage,
   translateMessage,

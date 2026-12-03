@@ -1,5 +1,5 @@
 // Render the real building layout designer with synthetic data for local browser coverage only.
-import { BuildingLayoutDesigner } from '@/components/structure/building-layout-designer';
+import { BuildingLayoutDesigner } from '@/modules/structure/components/building-layout-designer';
 import { fixtureLayout } from './synthetic-layout';
 
 export default async function BuildingLayoutDesignerFixture({

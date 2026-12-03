@@ -6,7 +6,7 @@ import {
   staffDayBlockSchema,
   staffNoteSaveSchema,
   staffProfileSchema,
-} from '../../src/core/staff/validation';
+} from '../../src/modules/staff/schemas/validation';
 
 const profile = {
   fullName: 'Asha Devi',

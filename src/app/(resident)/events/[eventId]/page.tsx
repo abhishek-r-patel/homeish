@@ -1,11 +1,11 @@
 // Show an event open to the resident's home with spots left and a per-home RSVP form.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { EventRouteState } from '@/components/event/shared';
-import { ResidentEventDetailView } from '@/components/event/resident';
+import { EventRouteState } from '@/modules/event/components/shared';
+import { ResidentEventDetailView } from '@/modules/event/components/resident';
 import { setEventRsvpAction } from '@/app/(resident)/events/server-actions';
-import { getEventMemberDetail } from '@/core/event/operations';
-import { loadEventPage } from '@/core/event/page-access';
+import { getEventMemberDetail } from '@/modules/event/server/operations';
+import { loadEventPage } from '@/modules/event/server/page-access';
 
 export const metadata = {
   title: 'Event | Homeish',

@@ -1,21 +1,21 @@
 // Show P50.4 developer offers side by side with private evidence and stages.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import {
-  MajorWorksProposalFileForm,
-  MajorWorksProposalForm,
-  MajorWorksProposalArchiveForm,
-  MajorWorksProposalStageForm,
-  STAGE_LABELS,
-} from '@/components/major-works/proposal-forms';
-import { listMajorWorksProposals } from '@/core/major-works/operations';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import {
+  MajorWorksProposalArchiveForm,
+  MajorWorksProposalFileForm,
+  MajorWorksProposalForm,
+  MajorWorksProposalStageForm,
+  STAGE_LABELS,
+} from '@/modules/major-works/components/proposal-forms';
+import { listMajorWorksProposals } from '@/modules/major-works/server/proposal-lifecycle-operations';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Redevelopment | Major works | Homeish',

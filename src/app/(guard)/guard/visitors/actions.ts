@@ -10,7 +10,7 @@ import {
   createVisitorEntry,
   overrideVisitor,
   validateVisitorCode,
-} from '@/core/visitor/operations';
+} from '@/modules/visitor/server/operations';
 
 function value(formData: FormData, key: string) {
   const result = formData.get(key);

@@ -11,7 +11,7 @@ import {
   bookAmenity,
   cancelAmenity,
   voidAmenityDepositEvent,
-} from '@/core/amenity/operations';
+} from '@/modules/amenity/server/operations';
 import { ValidationError } from '@/core/errors';
 function input(form: FormData): unknown {
   const raw = form.get('input');

@@ -1,6 +1,6 @@
 // Verify the complete guest-pass share message and its public edge cases.
 import { describe, expect, it } from 'vitest';
-import { buildGuestPassShareText } from '../../src/core/visitor/guest-pass-share';
+import { buildGuestPassShareText } from '../../src/modules/visitor/guest-pass-share';
 
 const details = {
   id: 'f3bda3d7-1ce6-4b4f-a3cf-26f5cb7af85f',

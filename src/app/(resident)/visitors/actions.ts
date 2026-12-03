@@ -14,7 +14,7 @@ import {
   removeFrequentVisitor,
   saveFrequentVisitor,
   type VisitorPreApproval,
-} from '@/core/visitor/operations';
+} from '@/modules/visitor/server/operations';
 import { localTimeToIso } from '@/lib/local-time';
 
 function value(formData: FormData, key: string) {

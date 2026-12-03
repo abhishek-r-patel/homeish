@@ -9,13 +9,13 @@ import {
   adminHomeSnapshotSchema,
   type AdminHomeAction,
 } from './admin-validation';
-import { getBillingMonthlyCollection } from '../billing/collection-operations';
+import { getBillingMonthlyCollection } from '@/modules/billing/server/collection-operations';
 import { getComingUp } from './dashboard-reads';
 import {
   getAllowedQuickActions,
   getConfiguredQuickActions,
 } from './workspace-operations';
-import { getManagingBodyName } from '../tenancy/workspace-settings';
+import { getManagingBodyName } from '@/modules/tenancy/server/workspace-settings';
 import { getGettingStarted } from './workspace-discovery';
 
 export type AdminActionsFeed =

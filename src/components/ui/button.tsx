@@ -1,6 +1,7 @@
 // Shared button primitive with tokenized variants and stable loading layout.
 'use client';
 
+import { Tooltip, TooltipTrigger } from 'react-aria-components';
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 
 type ButtonVariant =
@@ -62,13 +63,13 @@ export function Button(props: ButtonProps) {
   } = props;
   const unavailable = disabled || loading;
 
-  return (
+  const control = (
     <button
       {...buttonProps}
       aria-busy={loading || undefined}
       aria-disabled={unavailable || undefined}
       aria-label={ariaLabel}
-      className={`inline-flex min-h-12 w-full min-w-30 items-center justify-center gap-space-2 rounded-md px-space-4 text-body-strong outline-none transition-colors duration-motion-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60 medium:w-auto ${size === 'guard' ? 'min-h-14' : ''} ${iconOnly ? 'h-12 min-w-12 px-0' : ''} ${variantClasses[variant]} ${className}`}
+      className={`button-press-motion inline-flex min-h-12 w-full min-w-30 items-center justify-center gap-space-2 rounded-md px-space-4 text-body-strong outline-none transition-colors duration-motion-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60 medium:w-auto ${size === 'guard' ? 'min-h-14' : ''} ${iconOnly ? 'h-12 min-w-12 px-0' : ''} ${variantClasses[variant]} ${className}`}
       disabled={unavailable}
       ref={buttonRef}
       type={type}
@@ -85,5 +86,16 @@ export function Button(props: ButtonProps) {
       </span>
       {iconOnly ? null : <span>{children}</span>}
     </button>
+  );
+
+  return iconOnly && ariaLabel ? (
+    <TooltipTrigger delay={350}>
+      {control}
+      <Tooltip className="z-50 rounded-sm bg-ink px-space-2 py-space-1 text-caption text-surface shadow-overlay">
+        {ariaLabel}
+      </Tooltip>
+    </TooltipTrigger>
+  ) : (
+    control
   );
 }

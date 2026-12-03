@@ -1,6 +1,6 @@
 // Manage or read the factual society compliance register.
-import { ComplianceWorkspaceView } from '@/components/compliance/workspace';
-import { getComplianceWorkspace } from '@/core/compliance/operations';
+import { ComplianceWorkspaceView } from '@/modules/compliance/components/workspace';
+import { getComplianceWorkspace } from '@/modules/compliance/server/operations';
 
 export const metadata = {
   title: 'Compliance register | Homeish',

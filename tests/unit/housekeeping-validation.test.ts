@@ -4,12 +4,12 @@ import {
   quantityThousandths,
   stockTransactionInputSchema,
   inventoryItemSchema,
-} from '../../src/core/housekeeping/validation';
-import { inventoryReportCsv } from '../../src/core/housekeeping/reports';
+} from '../../src/modules/housekeeping/schemas/validation';
+import { inventoryReportCsv } from '../../src/modules/housekeeping/server/reports';
 import type {
   InventoryItem,
   InventoryTransaction,
-} from '../../src/core/housekeeping/validation';
+} from '../../src/modules/housekeeping/schemas/validation';
 
 const stockIn = {
   itemId: '4a696d6f-774c-41d1-ae47-6254d4a8f4cf',

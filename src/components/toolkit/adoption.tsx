@@ -1,30 +1,30 @@
 // List one capability adoption row per Homeish module with summaries; admins edit, committee members read.
 'use client';
-import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { StatTile } from '@/components/ui/data-display';
 import { Banner, EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   ModuleActionForm,
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
+import { StatTile } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
+import { type ToolkitMemberOption } from '@/core/toolkit/action-plan-validation';
 import {
   ADOPTION_NOTES_MAX,
   ADOPTION_STATUSES,
   ADOPTION_STATUS_LABELS,
-  NOT_ADDED,
   PRIORITY_LABELS,
   TOOLKIT_PRIORITIES,
   adoptionSummary,
   capabilityAdoptionSaveInputSchema,
   type CapabilityAdoption,
   type CapabilityAdoptionsView,
-  type ToolkitMemberOption,
-} from '@/core/toolkit/validation';
+} from '@/core/toolkit/adoption-validation';
+import { NOT_ADDED } from '@/core/toolkit/profile-validation';
+import { useId, useState } from 'react';
 import { useToolkitDates } from './shared';
 
 export type AdoptionActions = { saveAdoption: ModuleFormAction };

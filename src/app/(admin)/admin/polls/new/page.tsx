@@ -1,8 +1,8 @@
 // Create a public poll or private election draft.
-import { PollRouteState } from '@/components/poll/shared';
-import { NewPollView } from '@/components/poll/admin';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { NewPollView } from '@/modules/poll/components/admin';
 import { createPollDraftAction } from '@/app/(admin)/admin/polls/actions';
-import { loadPollPage } from '@/core/poll/page-access';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {
   title: 'New poll | Homeish',

@@ -5,7 +5,7 @@ import { useRef, useState } from 'react';
 import {
   InventoryItemForm,
   StockTransactionForm,
-} from '@/components/housekeeping/controls';
+} from '@/modules/housekeeping/components/controls';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
@@ -14,7 +14,7 @@ import {
   quantityThousandths,
   formatStockQuantity,
   type InventoryItem,
-} from '@/core/housekeeping/validation';
+} from '@/modules/housekeeping/schemas/validation';
 
 const itemId = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const today = new Date().toISOString().slice(0, 10);

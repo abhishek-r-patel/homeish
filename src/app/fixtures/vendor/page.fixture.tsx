@@ -5,7 +5,6 @@ import { z } from 'zod';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import { publicEnvironment } from '@/core/config/public-env';
 import {
-  vendorActiveInputSchema,
   vendorBillCancelInputSchema,
   vendorBillInputSchema,
   vendorBillPaymentLinkInputSchema,
@@ -17,6 +16,10 @@ import {
   vendorWorkOrderCreateInputSchema,
   vendorWorkOrderStatusInputSchema,
   vendorWorkOrderUpdateInputSchema,
+} from '@/modules/vendor/schemas/register-inputs';
+import { VendorContract } from '@/modules/vendor/schemas/register-read-models';
+import {
+  vendorActiveInputSchema,
   vendorBlacklistInputSchema,
   vendorDocumentArchiveInputSchema,
   vendorDocumentInputSchema,
@@ -34,20 +37,21 @@ import {
   vendorRequestSubmitInputSchema,
   vendorSettingsInputSchema,
   vendorUploadInputSchema,
-  type VendorContract,
-  type VendorDetail,
-  type VendorRequestDetail,
-  type VendorWorkspace,
-} from '@/core/vendor/validation';
-import { PurchaseRequestView } from '@/components/vendor/request-detail';
+} from '@/modules/vendor/schemas/vendor-inputs';
+import {
+  VendorDetail,
+  VendorRequestDetail,
+  VendorWorkspace,
+} from '@/modules/vendor/schemas/vendor-read-models';
+import { PurchaseRequestView } from '@/modules/vendor/components/request-detail';
 import {
   VendorRouteState,
   type VendorActions,
   type VendorRouteStateKind,
-} from '@/components/vendor/shared';
-import type { VendorRegisterLoads } from '@/components/vendor/registers';
-import { VendorDetailView } from '@/components/vendor/vendor-detail';
-import { VendorWorkspaceView } from '@/components/vendor/workspace';
+} from '@/modules/vendor/components/shared';
+import type { VendorRegisterLoads } from '@/modules/vendor/components/registers';
+import { VendorDetailView } from '@/modules/vendor/components/vendor-detail';
+import { VendorWorkspaceView } from '@/modules/vendor/components/workspace';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 

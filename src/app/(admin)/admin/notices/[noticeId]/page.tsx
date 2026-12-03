@@ -1,26 +1,26 @@
 // Manager view of one notice with its reach, read count and controls.
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { Card } from '@/components/ui/data-display';
-import { NoticeManageControls } from '@/components/notices/manage-controls';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { NoticeManageControls } from '@/modules/notices/components/manage-controls';
 import {
   NoticeStatusChips,
   noticeAudienceLabel,
   noticeDateTime,
   noticeDay,
-} from '@/components/notices/notice-list-item';
+} from '@/modules/notices/components/notice-list-item';
 import {
   NoticePlanForm,
   NoticePlanProposals,
-} from '@/components/notices/plan-form';
-import { getNoticeDetail } from '@/core/notices/operations';
+} from '@/modules/notices/components/plan-form';
 import type {
   NoticePlanningStatus,
   NoticePriority,
-} from '@/core/notices/validation';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
+} from '@/modules/notices/schemas/validation';
+import { getNoticeDetail } from '@/modules/notices/server/reads';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { z } from 'zod';
 
 const PLANNING_STATUS_LABELS: Record<NoticePlanningStatus, string> = {
   draft: 'Draft',

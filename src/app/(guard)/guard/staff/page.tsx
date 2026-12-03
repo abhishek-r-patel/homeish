@@ -1,13 +1,13 @@
 // Show privacy-limited staff gate entry and exit controls.
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   GateStaffCodeForm,
   GateStaffList,
   GateUnitSelector,
-} from '@/components/staff/gate-controls';
-import { getGateStaffWorkspace } from '@/core/staff/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+} from '@/modules/staff/components/gate-controls';
+import { getGateStaffWorkspace } from '@/modules/staff/server/attendance-operations';
 
 export const metadata = {
   title: 'Staff at the gate | Homeish',

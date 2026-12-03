@@ -7,17 +7,17 @@ import {
 import {
   advancePollElection,
   cancelPollElection,
-} from '@/core/poll/election-operations';
-import { confirmPollElectionOfficer } from '@/core/poll/election-officer-operations';
-import { decidePollElectionNomination } from '@/core/poll/election-participation';
+} from '@/modules/poll/server/election-operations';
+import { confirmPollElectionOfficer } from '@/modules/poll/server/election-officer-operations';
+import { decidePollElectionNomination } from '@/modules/poll/server/election-participation';
 import {
   countPollElection,
   declarePollElection,
   decidePollElectionPost,
   extendPollElectionVoting,
   resolvePollElectionTie,
-  updatePollElectionDispute,
-} from '@/core/poll/election-follow-up';
+} from '@/modules/poll/server/election-result-operations';
+import { updatePollElectionDispute } from '@/modules/poll/server/election-dispute-operations';
 
 function officerInput(form: FormData): {
   societyId: string;

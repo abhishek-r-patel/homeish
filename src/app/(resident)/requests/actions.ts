@@ -24,7 +24,7 @@ import {
   setServiceRequestFollowUp,
   setServiceRequestUpvote,
   updateServiceRequestStatus,
-} from '@/core/service-requests/operations';
+} from '@/modules/service-requests/server/operations';
 
 function refreshRequestViews(requestId?: string) {
   revalidatePath('/requests');

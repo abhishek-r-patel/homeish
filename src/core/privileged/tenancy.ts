@@ -3,8 +3,8 @@ import 'server-only';
 import { z } from 'zod';
 import { invokeUntypedRpc } from '../db/untyped-rpc';
 import { AppError, ConflictError, createRequestId } from '../errors';
-import { tenancyNocPathSchema } from '../tenancy/moves/validation';
-import { certificatePathSchema } from '../tenancy/transfers/validation';
+import { tenancyNocPathSchema } from '@/modules/tenancy/schemas/moves/validation';
+import { certificatePathSchema } from '@/modules/tenancy/schemas/transfers/validation';
 import { privilegedClient } from './server-client';
 
 export async function attestTenancyNocPrivileged(input: {

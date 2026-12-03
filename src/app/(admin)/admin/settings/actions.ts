@@ -8,7 +8,7 @@ import {
   rotateJoinCode,
   updateHindiAvailability,
 } from '@/core/society/operations';
-import { saveManagingBodyName } from '@/core/tenancy/workspace-settings';
+import { saveManagingBodyName } from '@/modules/tenancy/server/workspace-settings';
 
 export async function rotateJoinCodeAction() {
   return runServerAction<string>(

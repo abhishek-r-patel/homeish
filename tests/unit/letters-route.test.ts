@@ -20,20 +20,20 @@ vi.mock('../../src/core/logging/error-logger', () => ({
 vi.mock('../../src/core/rate-limit', () => ({
   enforceRateLimit: mocks.enforceRateLimit,
 }));
-vi.mock('../../src/core/billing/operations', () => ({
+vi.mock('../../src/modules/billing/server/operations', () => ({
   getBillingBill: mocks.getBillingBill,
   listBillingBills: vi.fn(),
 }));
-vi.mock('../../src/core/members/operations', () => ({
+vi.mock('../../src/modules/members/server/operations', () => ({
   listSocietyMembers: vi.fn(),
 }));
-vi.mock('../../src/core/amenity/operations', () => ({
+vi.mock('../../src/modules/amenity/server/operations', () => ({
   getAmenityWorkspace: vi.fn(),
 }));
-vi.mock('../../src/core/vendor/operations', () => ({
+vi.mock('../../src/modules/vendor/server/operations', () => ({
   getVendorWorkOrders: vi.fn(),
 }));
-vi.mock('../../src/core/service-requests/queries', () => ({
+vi.mock('../../src/modules/service-requests/server/queries', () => ({
   readServiceRequest: vi.fn(),
   readServiceRequests: vi.fn(),
 }));

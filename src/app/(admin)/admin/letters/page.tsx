@@ -1,8 +1,8 @@
 // Show the admin and committee letter maker with sources the viewer can already read.
-import { LettersWorkspace } from '@/components/letters/letters-workspace';
+import { LettersWorkspace } from '@/modules/letters/components/letters-workspace';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { getLettersWorkspace } from '@/core/letters/operations';
+import { getLettersWorkspace } from '@/modules/letters/server/operations';
 
 export const metadata = {
   title: 'Letters | Homeish',

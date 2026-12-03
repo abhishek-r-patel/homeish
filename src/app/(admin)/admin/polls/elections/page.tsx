@@ -1,21 +1,21 @@
 // List P46 official elections and expose the society-level controls to admins.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
-import { PollRouteState } from '@/components/poll/shared';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { canAdminEditAllModuleSettings } from '@/core/modules/setting-access';
 import {
   PollElectionSettingsForm,
   PollOfficialVotingForm,
-} from '@/components/poll/election-admin-forms';
-import { PollElectionOutsideForm } from '@/components/poll/election-outside-result';
-import { getPollElectionList } from '@/core/poll/election-operations';
+} from '@/modules/poll/components/election-admin-forms';
+import { PollElectionOutsideForm } from '@/modules/poll/components/election-outside-result';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { getPollElectionList } from '@/modules/poll/server/election-operations';
 import {
   getPollElectionDocumentOptions,
   getPollElectionSettings,
-} from '@/core/poll/election-setup-operations';
-import { loadPollPage } from '@/core/poll/page-access';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { canAdminEditAllModuleSettings } from '@/core/modules/setting-access';
+} from '@/modules/poll/server/election-setup-operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Official elections | Homeish',

@@ -14,7 +14,7 @@ import {
   saveSosContact,
   saveSosSettings,
   setSosContactArchived,
-} from '@/core/sos/operations';
+} from '@/modules/sos/server/operations';
 
 export async function raiseSosAction(form: FormData) {
   return runServerAction<string>('/sos', async (requestId) => ({

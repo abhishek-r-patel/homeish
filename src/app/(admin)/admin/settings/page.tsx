@@ -1,23 +1,23 @@
 // Configure self-registration for the active society.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
-import { ErrorPanel } from '@/components/ui/feedback';
+import { GettingStartedControl } from '@/components/society/getting-started-control';
 import { JoinCodeControls } from '@/components/society/join-code-controls';
 import { LanguageSettingsControls } from '@/components/society/language-settings-controls';
-import { AmenityCalendarSettings } from '@/components/amenity/settings';
-import { DataCleanupControls } from '@/components/compliance/data-cleanup';
+import { ManagingBodyName } from '@/components/society/managing-body-name';
+import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import { AppError, createRequestId } from '@/core/errors';
-import { getAmenityCalendarSettings } from '@/core/amenity/operations';
+import { translateMessage } from '@/core/i18n/messages';
 import {
   getHindiAvailability,
   getJoinCodeSettings,
 } from '@/core/society/operations';
 import { buildRequestContext } from '@/core/tenancy/request-context';
-import { translateMessage } from '@/core/i18n/messages';
-import { getDataCleanupRules } from '@/core/compliance/operations';
-import { getManagingBodyName } from '@/core/tenancy/workspace-settings';
-import { ManagingBodyName } from '@/components/society/managing-body-name';
-import { GettingStartedControl } from '@/components/society/getting-started-control';
+import { AmenityCalendarSettings } from '@/modules/amenity/components/settings';
+import { getAmenityCalendarSettings } from '@/modules/amenity/server/operations';
+import { DataCleanupControls } from '@/modules/compliance/components/data-cleanup';
+import { getDataCleanupRules } from '@/modules/compliance/server/operations';
+import { getManagingBodyName } from '@/modules/tenancy/server/workspace-settings';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Society settings | Homeish',

@@ -5,20 +5,24 @@ import {
   BUILDING_LAYOUT_MESSAGES,
   KIND_NAMES,
   MAX_BASEMENTS,
-  addFloor,
-  buildingLayoutInput,
-  copyFloor,
   createDraft,
-  layoutProblem,
+  type EditResult,
+  type LayoutDraft,
+} from '../../src/modules/structure/server/building-layout-model';
+import {
+  addFloor,
+  copyFloor,
   removeFloor,
   removeSpace,
   setFloorUse,
   setSpaceKind,
-  toSavePayload,
   toggleDuplex,
-  type EditResult,
-  type LayoutDraft,
-} from '../../src/core/structure/building-layout';
+} from '../../src/modules/structure/server/building-layout-edits';
+import {
+  buildingLayoutInput,
+  layoutProblem,
+  toSavePayload,
+} from '../../src/modules/structure/server/building-layout-validation';
 
 const draftOf = (result: EditResult) => {
   if ('error' in result) throw new Error(result.error.text);

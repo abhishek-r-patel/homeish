@@ -1,17 +1,17 @@
 // Show P50.1b structural audits, private reports and due-reminder state.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { formatLocalizedDate } from '@/core/i18n/format';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   MajorWorksAuditForm,
   MajorWorksAuditVoidForm,
   RATING_LABELS,
   REPAIR_LABELS,
-} from '@/components/major-works/audit-forms';
-import { listMajorWorksAudits } from '@/core/major-works/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { formatLocalizedDate } from '@/core/i18n/format';
+} from '@/modules/major-works/components/audit-forms';
+import { listMajorWorksAudits } from '@/modules/major-works/server/audit-operations';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Structural audits | Major works | Homeish',

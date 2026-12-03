@@ -1,6 +1,6 @@
 // Verify admin transfer pages remain target-free until permission is known.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TenancyWorkspace } from '../../src/core/tenancy/moves/validation';
+import type { TenancyWorkspace } from '../../src/modules/tenancy/schemas/moves/validation';
 
 const mocks = vi.hoisted(() => ({
   workspace: vi.fn(),
@@ -13,31 +13,38 @@ const mocks = vi.hoisted(() => ({
   view: vi.fn(() => null),
 }));
 vi.mock('server-only', () => ({}));
-vi.mock('../../src/core/tenancy/moves/operations', () => ({
+vi.mock('../../src/modules/tenancy/server/moves/operations', () => ({
   getTenancyWorkspace: mocks.workspace,
 }));
-vi.mock('../../src/core/tenancy/transfers/operations', () => ({
+vi.mock('../../src/modules/tenancy/server/transfers/case-operations', () => ({
   listTransferCases: mocks.list,
   getTransferCase: mocks.detail,
   checkClearanceDues: mocks.dues,
-  listTenancyCertificates: mocks.certificates,
   getClearanceAcknowledgement: mocks.acknowledgement,
 }));
-vi.mock('../../src/core/structure/handover-operations', () => ({
+vi.mock(
+  '../../src/modules/tenancy/server/transfers/certificate-operations',
+  () => ({
+    listTenancyCertificates: mocks.certificates,
+  }),
+);
+vi.mock('../../src/modules/structure/server/handover-operations', () => ({
   getUnitHandoverWorkspace: mocks.unitHandovers,
 }));
-vi.mock('../../src/components/tenancy/transfer-workspace', () => ({
+vi.mock('../../src/modules/tenancy/components/transfer-workspace', () => ({
   TransferWorkspaceView: mocks.view,
+}));
+vi.mock('../../src/modules/tenancy/components/transfer-tabs', () => ({
   TenancyAdminTabs: vi.fn(() => null),
 }));
-vi.mock('../../src/components/tenancy/transfer-detail', () => ({
+vi.mock('../../src/modules/tenancy/components/transfer-detail', () => ({
   TransferCaseView: vi.fn(() => null),
 }));
-vi.mock('../../src/components/tenancy/workspace', () => ({
+vi.mock('../../src/modules/tenancy/components/route-state', () => ({
   TenancyRouteState: vi.fn(() => null),
 }));
 
-import { TenancyTransferIndexPage } from '../../src/components/tenancy/transfer-pages';
+import { TenancyTransferIndexPage } from '../../src/modules/tenancy/components/transfer-pages';
 
 const workspace: TenancyWorkspace = {
   today: '2026-11-22',

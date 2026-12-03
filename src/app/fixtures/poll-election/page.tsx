@@ -6,18 +6,18 @@ import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
   PollElectionEditorForm,
   PollOfficialVotingForm,
-} from '@/components/poll/election-admin-forms';
+} from '@/modules/poll/components/election-admin-forms';
 import {
   PollElectionBallotForm,
   PollElectionNominationForm,
-} from '@/components/poll/election-resident';
+} from '@/modules/poll/components/election-resident';
 import {
   pollElectionBallotInputSchema,
   pollElectionNominationInputSchema,
   pollElectionSaveInputSchema,
   pollOfficialVotingInputSchema,
-} from '@/core/poll/election-inputs';
-import type { PollElectionDetail } from '@/core/poll/election-read-model';
+} from '@/modules/poll/server/election-inputs';
+import type { PollElectionDetail } from '@/modules/poll/server/election-read-model';
 
 const id = '00000000-0000-4000-8000-000000000301';
 const candidate = '00000000-0000-4000-8000-000000000302';

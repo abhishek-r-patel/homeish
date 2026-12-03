@@ -14,21 +14,25 @@ import {
   saveTenancyAgreementMetadata,
   saveTenancySettings,
   saveTenancyVerification,
-} from '@/core/tenancy/moves/operations';
+} from '@/modules/tenancy/server/moves/operations';
 import {
   acknowledgeClearanceWarning,
   advanceTransferCase,
-  approveClearanceHandover,
-  attachClearanceFile,
   checkClearanceDues,
-  consentClearanceHandover,
-  draftClearanceHandover,
-  issueTenancyCertificate,
   recordTransferDecision,
   saveTransferCase,
+} from '@/modules/tenancy/server/transfers/case-operations';
+import {
+  approveClearanceHandover,
+  attachClearanceFile,
+  consentClearanceHandover,
+  draftClearanceHandover,
+} from '@/modules/tenancy/server/transfers/clearance-operations';
+import {
+  issueTenancyCertificate,
   supersedeTenancyCertificate,
-} from '@/core/tenancy/transfers/operations';
-import { acknowledgeUnitHandover } from '@/core/structure/handover-operations';
+} from '@/modules/tenancy/server/transfers/certificate-operations';
+import { acknowledgeUnitHandover } from '@/modules/structure/server/handover-operations';
 
 export async function createTenancyAction(form: FormData) {
   return runServerAction<string>('/tenancy', async (requestId) => ({

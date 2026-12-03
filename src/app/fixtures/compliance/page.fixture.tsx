@@ -1,5 +1,5 @@
 // Exercise the read-only compliance register with synthetic, factual records.
-import { ComplianceWorkspaceView } from '@/components/compliance/workspace';
+import { ComplianceWorkspaceView } from '@/modules/compliance/components/workspace';
 
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 

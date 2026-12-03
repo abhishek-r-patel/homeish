@@ -1,14 +1,12 @@
 // Verify P42.5 budget phasing and closed change inputs.
 import { describe, expect, it } from 'vitest';
+import { spreadExpenseBudgetAmount } from '@/modules/expense/schemas/budget-common-validation';
 import {
   expenseBudgetChangeInputSchema,
   expenseBudgetDraftInputSchema,
-  spreadExpenseBudgetAmount,
-} from '../../src/core/expense/budget-validation';
-import {
-  expenseBudgetCsv,
-  expenseBudgetPdf,
-} from '../../src/core/expense/documents';
+} from '@/modules/expense/schemas/budget-input-validation';
+import { expenseBudgetCsv } from '@/modules/expense/server/book-csv-exports';
+import { expenseBudgetPdf } from '@/modules/expense/server/business-pdf-exports';
 
 describe('expense budgets', () => {
   it('spreads whole rupees and puts the remainder in the last receiving month', () => {

@@ -1,21 +1,21 @@
 // Review and update one society's Core Platform configuration.
-import Link from 'next/link';
+import { DeveloperOnboardingForm } from '@/components/developer/onboarding-controls';
 import {
+  CommitteeHistoryControl,
   FirstAdminForm,
-  DeveloperOnboardingForm,
   SocietyForm,
   SocietyStatusControl,
-  CommitteeHistoryControl,
-} from '@/components/developer/console-controls';
-import { Card } from '@/components/ui/data-display';
-import {
-  getDeveloperSociety,
-  getDeveloperOnboarding,
-  getDeveloperCommitteeHistorySetting,
-  societyStatusSchema,
-} from '@/core/developer/console';
-import { ErrorPanel } from '@/components/ui/feedback';
+} from '@/components/developer/society-controls';
 import { BulkImportControl } from '@/components/home/bulk-import';
+import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { societyStatusSchema } from '@/core/developer/status';
+import {
+  getDeveloperCommitteeHistorySetting,
+  getDeveloperOnboarding,
+  getDeveloperSociety,
+} from '@/core/developer/workspace-operations';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Society configuration | Developer Console | Homeish',

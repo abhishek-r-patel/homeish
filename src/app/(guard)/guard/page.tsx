@@ -1,23 +1,21 @@
 // Show a minimal gate home and the signed-in guard identity.
-import Link from 'next/link';
-import { getRoleNavigation } from '@/core/modules';
-import { AppError, createRequestId } from '@/core/errors';
-import { buildRequestContext } from '@/core/tenancy/request-context';
-import { requireIdentifiedGuard } from '@/core/guards/operations';
-import { isPettyCashCustodian } from '@/core/expense/operations';
+import { ComingUp } from '@/components/home/dashboard-graphs';
+import { QuickActionTiles } from '@/components/home/dashboard-sections';
 import { Banner } from '@/components/ui/feedback';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { ModuleIconTile } from '@/components/ui/module-icon';
+import { AppError, createRequestId } from '@/core/errors';
 import { getComingUp } from '@/core/home/dashboard-reads';
 import {
   getAllowedQuickActions,
   getConfiguredQuickActions,
 } from '@/core/home/workspace-operations';
-import {
-  ComingUp,
-  QuickActionTiles,
-} from '@/components/home/dashboard-sections';
-import { ModuleIconTile } from '@/components/ui/module-icon';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { getRoleNavigation } from '@/core/modules';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import { isPettyCashCustodian } from '@/modules/expense/server/reconciliation-operations';
+import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
+import Link from 'next/link';
 
 export default async function GuardHomePage() {
   const locale = await getRequestLocale();

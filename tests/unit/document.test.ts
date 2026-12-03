@@ -3,19 +3,19 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   documentCreateInputSchema,
   documentFolderInputSchema,
-  documentGovernanceSaveInputSchema,
   documentListInputSchema,
   documentPathSchema,
   documentSearchSchema,
   documentSettingsSchema,
   documentUploadInputSchema,
-} from '../../src/core/document/validation';
+} from '@/modules/document/schemas/document-validation';
+import { documentGovernanceSaveInputSchema } from '@/modules/document/schemas/governance-validation';
 import {
   documentFileNameFromUpload,
   documentUnitLabel,
   documentUploadPath,
   formatDocumentFileSize,
-} from '../../src/core/document/presentation';
+} from '../../src/modules/document/server/presentation';
 
 const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
@@ -35,11 +35,13 @@ vi.mock('../../src/core/rate-limit', () => ({
 
 import {
   getDocumentWorkspace,
-  saveGovernanceRecord,
   saveDocumentFolder,
   setDocumentVersionArchived,
+} from '../../src/modules/document/server/operations';
+import {
+  saveGovernanceRecord,
   updateDocumentReminderSettings,
-} from '../../src/core/document/operations';
+} from '../../src/modules/document/server/governance-operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const folderId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';

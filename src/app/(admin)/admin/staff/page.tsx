@@ -1,24 +1,27 @@
 // Manage staff profiles, resident submissions, registration rules and shifts.
-import { Avatar, Card } from '@/components/ui/data-display';
+import { BulkImportControl } from '@/components/home/bulk-import';
+import { FeatureTabs } from '@/components/home/feature-tabs';
+import { Banner } from '@/components/ui/feedback';
+import { Avatar } from '@/components/ui/identity-display';
+import { Card } from '@/components/ui/record-display';
+import { getFeatureTabs } from '@/core/home/feature-tabs';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   SocietyStaffShiftCard,
-  StaffAdminProfileForm,
   StaffApprovalForm,
   StaffApprovalSetting,
-  StaffEmploymentChips,
-  StaffNotesPanel,
-} from '@/components/staff/admin-controls';
-import { Banner } from '@/components/ui/feedback';
+} from '@/modules/staff/components/management-controls';
+import { StaffNotesPanel } from '@/modules/staff/components/notes-controls';
 import {
-  getSocietyStaffAttendance,
+  StaffAdminProfileForm,
+  StaffEmploymentChips,
+} from '@/modules/staff/components/profile-controls';
+import { getSocietyStaffAttendance } from '@/modules/staff/server/attendance-operations';
+import {
   getStaffSettings,
   getStaffWorkspace,
-} from '@/core/staff/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
-import { FeatureTabs } from '@/components/home/feature-tabs';
-import { getFeatureTabs } from '@/core/home/feature-tabs';
-import { BulkImportControl } from '@/components/home/bulk-import';
+} from '@/modules/staff/server/management-operations';
 
 export const metadata = {
   title: 'Staff management | Homeish',

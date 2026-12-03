@@ -2,8 +2,8 @@
 import { z } from 'zod';
 import { runDownloadRoute } from '@/core/files/download';
 import { parseModuleInput } from '@/core/db/validated-rpc';
-import { getPollElectionSummary } from '@/core/poll/election-operations';
-import { pollElectionSummaryPdf } from '@/core/poll/election-documents';
+import { getPollElectionSummary } from '@/modules/poll/server/election-operations';
+import { pollElectionSummaryPdf } from '@/modules/poll/server/election-documents';
 
 export async function GET(
   request: Request,

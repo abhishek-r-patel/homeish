@@ -3,16 +3,13 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { ANALYTICS_METRICS } from '../../src/core/analytics/catalogue';
-import {
-  GETTING_STARTED_PATHS,
-  HELP_ARTICLES,
-} from '../../src/core/help/articles';
+import { HELP_ARTICLES } from '../../src/core/help/articles';
+import { GETTING_STARTED_PATHS } from '../../src/core/help/getting-started';
 import {
   getModuleDefinition,
   getModuleNavigation,
-  getRoleNavigationGroups,
   getRoleNavigation,
+  getRoleNavigationGroups,
   getRoleTabs,
   MODULE_KEYS,
   MODULE_REGISTRY,
@@ -20,6 +17,7 @@ import {
 } from '../../src/core/modules';
 import { ModuleDisabledPage } from '../../src/core/modules/module-disabled-page';
 import { hasPermission } from '../../src/core/permissions';
+import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
 
 describe('module registry', () => {
   it('registers every supported module with core as mandatory', () => {

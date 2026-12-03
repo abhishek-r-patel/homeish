@@ -1,10 +1,10 @@
 // Render the filtered existing report catalogue as linked cards.
 'use client';
 
-import Link from 'next/link';
-import type { ReportCatalogueItem } from '@/core/home/reports';
-import { Card } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
+import type { ReportCatalogueItem } from '@/core/home/reports';
+import Link from 'next/link';
 
 export function ReportsHub({
   reports,

@@ -1,21 +1,21 @@
 // Limit an outside returning officer to one assigned P46 election workspace.
-import { notFound } from 'next/navigation';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   PollOfficerConfirmation,
   PollOfficerCountControls,
   PollOfficerScrutiny,
-} from '@/components/poll/election-officer';
+} from '@/modules/poll/components/election-officer';
 import {
   PollOfficerDisputes,
   PollOfficerResultForms,
-} from '@/components/poll/election-officer-results';
+} from '@/modules/poll/components/election-officer-results';
 import {
   getPollOfficerAssignments,
   getPollOfficerElection,
-} from '@/core/poll/election-officer-operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
+} from '@/modules/poll/server/election-officer-operations';
+import { notFound } from 'next/navigation';
 
 export const metadata = {
   title: 'Returning officer | Homeish',

@@ -8,18 +8,18 @@ import {
   CommunityAdminMutesView,
   CommunityAdminQueueView,
   type CommunityAdminActions,
-} from '@/components/community/admin';
+} from '@/modules/community/components/admin';
+import { CommunityHomeView } from '@/modules/community/components/resident';
+import { CommunityGroupView } from '@/modules/community/components/resident-group';
 import {
-  CommunityGroupView,
-  CommunityHomeView,
   CommunityListingView,
-  CommunityMarketplaceView,
-  CommunityMyItemsView,
   CommunityNewListingView,
-  CommunityPostView,
-  type CommunityResidentActions,
-} from '@/components/community/resident';
-import { CommunityRouteState } from '@/components/community/shared';
+} from '@/modules/community/components/resident-listing';
+import { CommunityMarketplaceView } from '@/modules/community/components/resident-marketplace';
+import { CommunityMyItemsView } from '@/modules/community/components/resident-my-items';
+import { CommunityPostView } from '@/modules/community/components/resident-post';
+import { type CommunityResidentActions } from '@/modules/community/components/resident-common';
+import { CommunityRouteState } from '@/modules/community/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 import type { ServerActionResult } from '@/core/actions/server-action';
@@ -29,7 +29,7 @@ import type {
   CommunityHome,
   CommunityListingDetail,
   CommunityPostDetail,
-} from '@/core/community/validation';
+} from '@/modules/community/schemas/read-validation';
 
 const roleSchema = z.enum(['resident', 'admin', 'guard']);
 const scenarioSchema = z.enum([

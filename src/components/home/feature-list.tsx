@@ -1,14 +1,15 @@
 // Render the read-only P55 module list and admin request controls.
 'use client';
 
-import { useState } from 'react';
 import { createFeatureRequestAction } from '@/app/(admin)/admin/features/actions';
 import { Button } from '@/components/ui/button';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { ModuleActionForm } from '@/components/ui/module-action-form';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import { StatusChip } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
+import { ModuleActionForm } from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import type { getFeatureList } from '@/core/home/feature-requests';
+import { useState } from 'react';
 
 type FeatureData = Awaited<ReturnType<typeof getFeatureList>>;
 

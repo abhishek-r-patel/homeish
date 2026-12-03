@@ -104,6 +104,13 @@ test('resident submits a request and follows its lifecycle accessibly', async ({
 
 test('administrator creates a category accessibly', async ({ page }) => {
   await page.goto('/fixtures/service-requests-admin');
+  const stages = page.getByRole('img', {
+    name: 'Open: 3, Resolved: 7, Rejected: 2',
+  });
+  await expect(stages).toBeVisible();
+  await expect(stages).toContainText('3');
+  await expect(stages).toContainText('7');
+  await expect(stages).toContainText('2');
 
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });

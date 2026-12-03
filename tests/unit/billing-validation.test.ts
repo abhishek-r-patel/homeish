@@ -2,7 +2,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   billingSettingsSchema,
-  billingEstimateInputSchema,
+  chargeFormSchema,
+  DEFAULT_BILLING_SETTINGS,
+  billingInterestRateInputSchema,
+  paymentDetailsInputSchema,
+  rupeesFromPaise,
+  rupeesSchema,
+} from '../../src/modules/billing/schemas/validation';
+import { billingEstimateInputSchema } from '../../src/modules/billing/schemas/generation-validation';
+import {
   billingFineInputSchema,
   billingWaiveInputSchema,
   billingPaymentConfirmInputSchema,
@@ -10,23 +18,19 @@ import {
   billingPaymentRejectInputSchema,
   billingPaymentSubmitInputSchema,
   billingPaymentSchema,
+} from '../../src/modules/billing/schemas/payment-validation';
+import {
   billingPaymentPlanCancelInputSchema,
   billingPaymentPlanInputSchema,
   billingRecoveryActionInputSchema,
   billingCollectionEfficiencyInputSchema,
   billingCollectionEfficiencySchema,
-  chargeFormSchema,
-  DEFAULT_BILLING_SETTINGS,
-  billingInterestRateInputSchema,
-  paymentDetailsInputSchema,
-  rupeesFromPaise,
-  rupeesSchema,
-} from '../../src/core/billing/validation';
+} from '../../src/modules/billing/schemas/recovery-validation';
 import {
   billingDuesFollowUpCsv,
   billingMonthlyCollectionTotals,
   billingMonthlyCollectionCsv,
-} from '../../src/core/billing/collection-validation';
+} from '../../src/modules/billing/schemas/collection-validation';
 
 function monthRow(month: string, net: string, collected: string) {
   return {

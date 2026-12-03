@@ -1,12 +1,11 @@
 // Searchable, filterable help articles and the getting-started path for the viewer's roles.
 'use client';
 
-import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { Accordion } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/data-display';
 import { EmptyState } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
+import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { SearchInput } from '@/components/ui/specialized-inputs';
 import {
@@ -14,6 +13,8 @@ import {
   type HelpFilters,
   type HelpView,
 } from '@/core/help/filter';
+import Link from 'next/link';
+import { useMemo, useState } from 'react';
 
 const EMPTY_FILTERS: HelpFilters = {
   query: '',
@@ -140,30 +141,34 @@ export function HelpBrowser({ view }: { view: HelpView }) {
           <ul className="grid min-w-0 gap-space-3">
             {results.map((article) => (
               <li key={article.id}>
-                <article className="grid min-w-0 gap-space-2 rounded-md border border-rule bg-surface p-space-4">
-                  <h2 className="text-subheading">{article.title}</h2>
-                  <p className="text-caption text-ink-muted">
-                    {[
-                      article.categoryLabel,
-                      article.levelLabel,
-                      ...article.moduleLabels,
-                    ].join(' · ')}
-                  </p>
-                  <p>{article.answer}</p>
-                  {article.links.length ? (
-                    <p className="flex flex-wrap gap-space-3">
-                      {article.links.map((link) => (
-                        <Link
-                          className="text-brand underline"
-                          href={link.href}
-                          key={link.href}
-                        >
-                          {t('Open {screen}', { screen: link.label })}
-                        </Link>
-                      ))}
+                <Accordion
+                  defaultOpen
+                  title={<h2 className="text-subheading">{article.title}</h2>}
+                >
+                  <article className="grid min-w-0 gap-space-2">
+                    <p className="text-caption text-ink-muted">
+                      {[
+                        article.categoryLabel,
+                        article.levelLabel,
+                        ...article.moduleLabels,
+                      ].join(' · ')}
                     </p>
-                  ) : null}
-                </article>
+                    <p>{article.answer}</p>
+                    {article.links.length ? (
+                      <p className="flex flex-wrap gap-space-3">
+                        {article.links.map((link) => (
+                          <Link
+                            className="text-brand underline"
+                            href={link.href}
+                            key={link.href}
+                          >
+                            {t('Open {screen}', { screen: link.label })}
+                          </Link>
+                        ))}
+                      </p>
+                    ) : null}
+                  </article>
+                </Accordion>
               </li>
             ))}
           </ul>

@@ -1,8 +1,8 @@
 // Let the administrator create, rename, archive and bring back Community groups.
-import { CommunityAdminGroupsView } from '@/components/community/admin';
-import { CommunityRouteState } from '@/components/community/shared';
-import { getCommunityAdminGroups } from '@/core/community/operations';
-import { loadCommunityPage } from '@/core/community/page-access';
+import { CommunityAdminGroupsView } from '@/modules/community/components/admin';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { getCommunityAdminGroups } from '@/modules/community/server/reads';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityAdminActions } from '../action-set';
 
 export const metadata = {

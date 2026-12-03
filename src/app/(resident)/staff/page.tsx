@@ -1,17 +1,18 @@
 // Show resident-linked staff, registration state and gate attendance history.
-import { Avatar, Card } from '@/components/ui/data-display';
-import {
-  DomesticStaffRegistrationForm,
-  UnitStaffDayBlockForm,
-} from '@/components/staff/resident-controls';
-import { getStaffWorkspace } from '@/core/staff/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { Avatar } from '@/components/ui/identity-display';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedDate,
   formatLocalizedDateTime,
 } from '@/core/i18n/format';
 import type { Locale } from '@/core/i18n/locale';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import {
+  DomesticStaffRegistrationForm,
+  UnitStaffDayBlockForm,
+} from '@/modules/staff/components/resident-controls';
+import { getStaffWorkspace } from '@/modules/staff/server/management-operations';
 
 export const metadata = {
   title: 'Domestic staff | Homeish',

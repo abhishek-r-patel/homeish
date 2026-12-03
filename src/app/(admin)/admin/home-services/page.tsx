@@ -2,7 +2,7 @@
 import {
   HOME_SERVICES_PAGE_METADATA,
   HomeServicesAdminPage,
-} from '@/components/home-services/server-pages';
+} from '@/modules/home-services/components/server-pages';
 export const metadata = HOME_SERVICES_PAGE_METADATA;
 export default function Page() {
   return <HomeServicesAdminPage />;

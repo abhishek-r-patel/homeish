@@ -13,7 +13,7 @@ import {
   patrolGuardWorkspaceSchema,
   patrolPrintSheetSchema,
   patrolScanResultSchema,
-} from '../../src/core/patrol/validation';
+} from '../../src/modules/patrol/schemas/validation';
 
 const ACTORS = [
   'admin',

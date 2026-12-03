@@ -1,5 +1,5 @@
 // Build permission-filtered status lines from the existing admin-home snapshot.
-import { formatRupees } from '../billing/format';
+import { formatRupees } from '@/modules/billing/server/format';
 import type { AdminHomeSnapshot } from './admin-validation';
 
 function daysSince(serverNow: string, occurredAt: string) {

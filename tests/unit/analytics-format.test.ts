@@ -8,18 +8,18 @@ import {
   formatPeriod,
   formatRangeCaption,
   seriesUnit,
-} from '../../src/core/analytics/format';
+} from '../../src/modules/analytics/server/format';
 import {
   readReportPeriod,
   reportPeriodRange,
-} from '../../src/core/analytics/report-period';
+} from '../../src/modules/analytics/server/report-period';
 import {
   analyticsExportInputSchema,
   analyticsSettingsInputSchema,
   parseAnalyticsDashboard,
   parseAnalyticsExportInput,
   readAnalyticsRange,
-} from '../../src/core/analytics/validation';
+} from '../../src/modules/analytics/schemas/validation';
 
 describe('P43 report periods', () => {
   it('counts back whole months including the current one', () => {

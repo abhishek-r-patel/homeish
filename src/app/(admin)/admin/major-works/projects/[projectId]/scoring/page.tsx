@@ -1,21 +1,21 @@
 // Show P50.2 quote spread, criteria and privacy-safe private scoring.
-import Link from 'next/link';
 import { Banner } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
 import { formatLocalizedCurrency } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
-import { getMajorWorksScoring } from '@/core/major-works/operations';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   MajorWorksChosenQuoteForm,
   MajorWorksQuoteForm,
   MajorWorksQuoteRemoveForm,
-} from '@/components/major-works/quote-forms';
+} from '@/modules/major-works/components/quote-forms';
 import {
   MajorWorksCriteriaForm,
   MajorWorksScoresForm,
   MajorWorksScoringTransitionForm,
-} from '@/components/major-works/scoring-forms';
+} from '@/modules/major-works/components/scoring-forms';
+import { getMajorWorksScoring } from '@/modules/major-works/server/quote-scoring-operations';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Quotes and scoring | Major works | Homeish',

@@ -12,7 +12,7 @@ import {
   savePatrolSettings,
   setPatrolCheckpointActive,
   setPatrolScheduleActive,
-} from '@/core/patrol/operations';
+} from '@/modules/patrol/server/operations';
 
 export async function savePatrolSettingsAction(form: FormData) {
   return runServerAction('/admin/patrol', async (requestId) => {

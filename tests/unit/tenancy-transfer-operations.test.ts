@@ -7,7 +7,7 @@ import {
   CLEARANCE_WARNING,
   clearanceHandoverDraftInputSchema,
   transferCaseInputSchema,
-} from '../../src/core/tenancy/transfers/validation';
+} from '../../src/modules/tenancy/schemas/transfers/validation';
 
 const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
@@ -29,7 +29,7 @@ vi.mock('../../src/core/rate-limit', () => ({
 vi.mock('../../src/core/privileged', () => ({
   attestTenancyCertificatePrivileged: mocks.attest,
 }));
-vi.mock('../../src/core/tenancy/transfers/files', () => ({
+vi.mock('../../src/modules/tenancy/server/transfers/files', () => ({
   storePreparedTenancyCertificate: mocks.store,
   prepareClearanceFileUpload: vi.fn(),
 }));
@@ -37,10 +37,10 @@ vi.mock('../../src/core/tenancy/transfers/files', () => ({
 import {
   acknowledgeClearanceWarning,
   checkClearanceDues,
-  issueTenancyCertificate,
   listTransferCases,
   saveTransferCase,
-} from '../../src/core/tenancy/transfers/operations';
+} from '../../src/modules/tenancy/server/transfers/case-operations';
+import { issueTenancyCertificate } from '../../src/modules/tenancy/server/transfers/certificate-operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const userId = 'b0d55fc3-0751-4b79-86c1-5b3e25942392';

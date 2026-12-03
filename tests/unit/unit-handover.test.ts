@@ -4,7 +4,7 @@ import {
   unitHandoverCreateInputSchema,
   unitHandoverItemsInputSchema,
   unitHandoverTemplateInputSchema,
-} from '../../src/core/structure/handover-validation';
+} from '../../src/modules/structure/schemas/handover-validation';
 
 const id = '00000000-0000-4000-8000-000000000300';
 const other = '00000000-0000-4000-8000-000000000301';

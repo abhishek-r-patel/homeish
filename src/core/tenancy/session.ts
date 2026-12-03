@@ -11,6 +11,7 @@ import {
   type SocietyRole,
 } from '../permissions';
 import { buildRequestContext, type SocietyStatus } from './request-context';
+import { serverEnvironment } from '../config/server-env';
 
 const switchSocietySchema = z.object({ societyId: z.string().uuid() }).strict();
 const officerAssignmentsSchema = z.array(
@@ -182,6 +183,6 @@ export async function switchSociety(input: unknown): Promise<void> {
     maxAge: 30 * 24 * 60 * 60,
     path: '/',
     sameSite: 'lax',
-    secure: process.env.NEXT_PUBLIC_APP_ENV !== 'local',
+    secure: serverEnvironment.public.NEXT_PUBLIC_APP_ENV !== 'local',
   });
 }

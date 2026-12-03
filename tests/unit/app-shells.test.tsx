@@ -17,6 +17,16 @@ vi.mock('../../src/components/language-provider', () => ({
 vi.mock('../../src/app/workspace-actions', () => ({
   searchWorkspaceAction: vi.fn(),
 }));
+vi.mock('../../src/core/config/public-env', () => ({
+  publicEnvironment: {
+    NEXT_PUBLIC_APP_ENV: 'local',
+    NEXT_PUBLIC_APP_URL: 'http://localhost:3000',
+    NEXT_PUBLIC_SUPABASE_URL: 'http://localhost:54321',
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: 'fixture-anon-key',
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: 'fixture-vapid-key',
+    NEXT_PUBLIC_SENTRY_DSN: undefined,
+  },
+}));
 
 import {
   AdminShell,
@@ -24,7 +34,7 @@ import {
   DeveloperShell,
   GuardShell,
   ResidentShell,
-} from '../../src/components/app-shells';
+} from '../../src/components/shell-views';
 
 describe('application shells', () => {
   it('renders resident bottom navigation and the expanded left rail', () => {

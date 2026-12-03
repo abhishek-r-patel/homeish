@@ -1,7 +1,7 @@
 // Create a society with the required Core Platform configuration.
+import { SocietyForm } from '@/components/developer/society-controls';
+import { Card } from '@/components/ui/record-display';
 import Link from 'next/link';
-import { SocietyForm } from '@/components/developer/console-controls';
-import { Card } from '@/components/ui/data-display';
 
 export const metadata = {
   title: 'Create Society | Developer Console | Homeish',

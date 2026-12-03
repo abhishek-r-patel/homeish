@@ -1,8 +1,8 @@
 // Show P50.1 repair projects, approved budget sources and source-linked spend.
 import Link from 'next/link';
 import { Banner } from '@/components/ui/feedback';
-import { MajorWorksProjectList } from '@/components/major-works/project-list';
-import { listMajorWorksProjects } from '@/core/major-works/operations';
+import { MajorWorksProjectList } from '@/modules/major-works/components/project-list';
+import { listMajorWorksProjects } from '@/modules/major-works/server/project-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

@@ -1,16 +1,16 @@
 // Exercise the admin home (A-01) with synthetic data without accessing hosted services.
 'use client';
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { AdminShell, CommitteeShell } from '@/components/app-shells';
-import { AdminHome } from '@/components/home/admin-home';
 import { AdminGroupCards } from '@/components/home/admin-group-cards';
+import { AdminHome } from '@/components/home/admin-home';
 import { LanguageProvider } from '@/components/language-provider';
+import { AdminShell, CommitteeShell } from '@/components/shell-views';
 import { Banner, Skeleton } from '@/components/ui/feedback';
 import type { AdminActionsFeed } from '@/core/home/admin-operations';
 import type { AdminHomeSnapshot } from '@/core/home/admin-validation';
 import type { ModuleKey } from '@/core/modules';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
 const enabledModules: ModuleKey[] = [
   'core',
@@ -145,7 +145,7 @@ function Fixture() {
             pages: [
               {
                 kind: 'page',
-                href: '/admin/billing',
+                href: '/fixtures/admin-home?jump=billing',
                 label: 'Billing',
                 moduleKey: 'billing',
                 topic: 'Money',
@@ -162,6 +162,13 @@ function Fixture() {
               },
             ],
             records: [
+              {
+                kind: 'person',
+                record_id: 'f1d55fc3-0751-4b79-86c1-5b3e25942392',
+                title: 'Synthetic Resident',
+                subtitle: 'A-202',
+                href: '/admin/members',
+              },
               {
                 kind: 'flat',
                 record_id: 'd1d55fc3-0751-4b79-86c1-5b3e25942392',

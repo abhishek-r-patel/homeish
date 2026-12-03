@@ -1,11 +1,11 @@
 // List P46 official elections available to active resident members.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
-import { PollRouteState } from '@/components/poll/shared';
-import { getPollMemberElectionList } from '@/core/poll/election-operations';
-import { loadPollPage } from '@/core/poll/page-access';
-import { getRequestLocale } from '@/core/i18n/request-locale';
+import { Card } from '@/components/ui/record-display';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { getPollMemberElectionList } from '@/modules/poll/server/election-operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Official elections | Homeish',

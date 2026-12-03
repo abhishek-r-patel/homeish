@@ -7,13 +7,13 @@ import {
   paiseToRupeesInput,
   rupeesToPaise,
   warrantyState,
-} from '../../src/core/asset/presentation';
+} from '../../src/modules/asset/server/presentation';
 import {
   assetInputSchema,
   assetMaintenanceInputSchema,
   type AssetDetail,
   type AssetListItem,
-} from '../../src/core/asset/validation';
+} from '../../src/modules/asset/schemas/validation';
 
 const TODAY = '2026-11-16';
 const CATEGORY = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';

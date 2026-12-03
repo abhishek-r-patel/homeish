@@ -1,12 +1,12 @@
 // Authorise P35 society profile, adoption and committee action-plan operations and call their database contracts.
 import 'server-only';
 import { z } from 'zod';
-import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
-import { AppError, createRequestId } from '../errors';
 import {
   getMeetingAdminDetail,
   getMeetingAdminList,
-} from '../meeting/operations';
+} from '../../modules/meeting/server/operations';
+import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
+import { AppError, createRequestId } from '../errors';
 import { authorizeRequest } from '../permissions/authorize';
 import { sendNotificationPushesForRequest } from '../privileged/notification-delivery';
 import { enforceRateLimit } from '../rate-limit';
@@ -16,16 +16,20 @@ import {
   actionPlanSampleInputSchema,
   actionPlanSaveInputSchema,
   actionPlansSchema,
-  actionTaskSaveInputSchema,
   actionTaskDeleteInputSchema,
+  actionTaskSaveInputSchema,
+  type MeetingActionOption,
+  type ToolkitMemberOption,
+} from './action-plan-validation';
+import {
   capabilityAdoptionResultSchema,
   capabilityAdoptionSaveInputSchema,
   capabilityAdoptionsSchema,
+} from './adoption-validation';
+import {
   societyProfileSaveInputSchema,
   societyProfileSchema,
-  type MeetingActionOption,
-  type ToolkitMemberOption,
-} from './validation';
+} from './profile-schema';
 
 const MEETING_LINK_SOURCE_LIMIT = 10;
 

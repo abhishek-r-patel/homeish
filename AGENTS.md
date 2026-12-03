@@ -21,9 +21,9 @@ Before any task, read [docs/AGENTS.md](docs/AGENTS.md). It holds this project's 
 ## Current code map
 
 - `src/app/`: thin routes, layouts, Server Actions and API entry points.
-- `src/core/`: platform services and the existing domain implementations (including visitor, delivery, billing and service requests). `src/modules/` is a target architecture layout, not an existing folder; do not create a parallel implementation or move code as setup cleanup.
+- `src/core/`: shared platform services. `src/modules/`: product domains moved in P63, including Visitor, Delivery, Billing and Service Requests. Reuse existing implementations rather than creating parallel ones.
 - `src/core/modules/index.ts`: current module registry, navigation, settings hooks and permission maps. Reuse it rather than adding another registry.
-- `src/components/`: domain UI; `src/components/ui/`: shared controls; `src/styles/`: design tokens.
+- `src/components/`: shared UI and domain UI not moved into modules; `src/components/ui/`: shared controls; `src/styles/`: design tokens.
 - `supabase/migrations/`: forward-only schema changes; `src/core/db/database.types.ts`: generated types; `tests/unit/`, `tests/integration/` and `tests/e2e/`: the three test suites.
 
 ## Commands and database safety

@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2670" viewBox="0 0 1200 2670" role="img" aria-labelledby="title description">
+  <title id="title">Homeish chart card options</title>
+  <desc id="description">Sample mockups comparing today's number tiles and tables with BoardUI-style chart cards in the Holo look: admin home, billing monthly collection, service requests by status and dark mode, plus three options to choose from.</desc>
+  <rect width="1200" height="2670" fill="#f6f7fb"/>
+  <text x="24" y="46" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">Chart cards: does Homeish need them? Same data, two ways</text>
+  <text x="24" y="74" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="400" fill="#526077" text-anchor="start">Sample mockups for discussion · not built · same numbers in every panel · Holo colours from globals.css</text>
+  <rect x="24" y="98" width="1152" height="104" rx="12" fill="#eef2ff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="44" y="126" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="700" fill="#4338ca" text-anchor="start">What is being proposed</text>
+  <text x="44" y="150" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">Homeish already draws one small six-month bar graph per home page in plain CSS (no library). BoardUI is a free (MIT) set of ready-made</text>
+  <text x="44" y="170" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">screen parts; its chart cards are built on the Recharts library. The panels on the right can be built either by extending our own graph</text>
+  <text x="44" y="190" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">(option B1) or with BoardUI cards + Recharts (option B2). Exact numbers, tables and CSV downloads stay in every option.</text>
+  <text x="24" y="230" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">1 · Admin home — “This month”</text>
+  <rect x="24" y="248" width="568" height="540" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="264" width="46.800000000000004" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="278" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Today</text>
+  <text x="40" y="314" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Number tiles + small collection graph</text>
+  <text x="40" y="336" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">What the admin home shows now (CollectionGraph, plain CSS).</text>
+  <rect x="40" y="358" width="260" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="54" y="382" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Collected this month</text>
+  <text x="54" y="412" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">₹5,12,000</text>
+  <rect x="316" y="358" width="260" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="330" y="382" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Outstanding</text>
+  <text x="330" y="412" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">₹1,28,000</text>
+  <rect x="40" y="440" width="536" height="150" rx="14" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="54" y="462" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Collection</text>
+  <text x="54" y="480" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#526077" text-anchor="start">Maintenance collected over the last six months.</text>
+  <rect x="70" y="502.1333333333333" width="34" height="57.86666666666667" rx="4" fill="#4338ca"/>
+  <text x="87" y="576" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Jun</text>
+  <rect x="154" y="497.31111111111113" width="34" height="62.68888888888889" rx="4" fill="#4338ca"/>
+  <text x="171" y="576" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Jul</text>
+  <rect x="238" y="490.5833333333333" width="34" height="69.41666666666667" rx="4" fill="#4338ca"/>
+  <text x="255" y="576" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Aug</text>
+  <rect x="322" y="493.85" width="34" height="66.14999999999999" rx="4" fill="#4338ca"/>
+  <text x="339" y="576" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Sep</text>
+  <rect x="406" y="486.9925925925926" width="34" height="73.00740740740741" rx="4" fill="#4338ca"/>
+  <text x="423" y="576" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Oct</text>
+  <rect x="490" y="493.6296296296296" width="34" height="66.37037037037037" rx="4" fill="#4338ca"/>
+  <text x="507" y="576" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Nov</text>
+  <text x="54" y="608" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">₹30,63,000 collected in six months</text>
+  <rect x="40" y="628" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="48" y="642" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="48" y="666" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Already built; no library; screen-reader summary</text>
+  <rect x="40" y="693" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="48" y="707" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="48" y="731" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Shows amounts only — not billed vs collected</text>
+  <text x="48" y="750" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Every month looks alike; no “still to pay”</text>
+  <rect x="608" y="248" width="568" height="540" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="624" y="264" width="114.56" height="20" rx="10" fill="#eef2ff"/>
+  <text x="632" y="278" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">With chart cards</text>
+  <text x="624" y="314" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Collection ring + 6-month trend</text>
+  <text x="624" y="336" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Replaces today&#x27;s graph: billed vs collected, and vs last month.</text>
+  <rect x="624" y="354" width="536" height="180" rx="14" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <circle cx="704" cy="444" r="56" fill="none" stroke="#eef2ff" stroke-width="14"/>
+  <circle cx="704" cy="444" r="56" fill="none" stroke="#4338ca" stroke-width="14" stroke-linecap="round" stroke-dasharray="281.5 351.9" transform="rotate(-90 704 444)"/>
+  <text x="704" y="442" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">80%</text>
+  <text x="704" y="462" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#526077" text-anchor="middle">collected</text>
+  <text x="780" y="388" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">₹5,12,000 of ₹6,40,000</text>
+  <text x="780" y="408" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#526077" text-anchor="start">18 flats still to pay · ₹1,28,000</text>
+  <rect x="784" y="458.4" width="34" height="57.6" rx="7" fill="#c7d2fe"/>
+  <text x="801" y="530" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Jun</text>
+  <rect x="844" y="453.6" width="34" height="62.4" rx="7" fill="#c7d2fe"/>
+  <text x="861" y="530" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Jul</text>
+  <rect x="904" y="448.0" width="34" height="68.0" rx="7" fill="#c7d2fe"/>
+  <text x="921" y="530" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Aug</text>
+  <rect x="964" y="451.2" width="34" height="64.8" rx="7" fill="#c7d2fe"/>
+  <text x="981" y="530" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Sep</text>
+  <rect x="1024" y="445.6" width="34" height="70.4" rx="7" fill="#c7d2fe"/>
+  <text x="1041" y="530" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Oct</text>
+  <rect x="1084" y="452.0" width="34" height="64.0" rx="7" fill="#4338ca"/>
+  <text x="1101" y="530" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">Nov</text>
+  <text x="1101" y="446.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="700" fill="#4338ca" text-anchor="middle">80%</text>
+  <text x="1128" y="388" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="end">▼ 8 pts vs Oct</text>
+  <rect x="624" y="548" width="260" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="638" y="572" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Collected this month</text>
+  <text x="638" y="602" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">₹5,12,000</text>
+  <rect x="900" y="548" width="260" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="914" y="572" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Outstanding</text>
+  <text x="914" y="602" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">₹1,28,000</text>
+  <rect x="624" y="652" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="632" y="666" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="632" y="690" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Shows % collected, still to pay and the change vs last month</text>
+  <rect x="624" y="717" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="632" y="731" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="632" y="755" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Ring needs the number in text too, for screen readers</text>
+  <text x="632" y="774" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Still one graph on the dashboard (DESIGN 6.7)</text>
+  <text x="24" y="838" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">2 · Billing → Monthly collection</text>
+  <rect x="24" y="856" width="568" height="600" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="872" width="46.800000000000004" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="886" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Today</text>
+  <text x="40" y="922" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Totals + table</text>
+  <text x="40" y="944" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Labels are the real ones from collection-reports.tsx.</text>
+  <rect x="40" y="966" width="172" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="54" y="990" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Net billed</text>
+  <text x="54" y="1020" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">₹6,40,000</text>
+  <rect x="222" y="966" width="172" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="236" y="990" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Collected</text>
+  <text x="236" y="1020" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">₹5,12,000</text>
+  <rect x="404" y="966" width="172" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="418" y="990" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Collected %</text>
+  <text x="418" y="1020" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">80%</text>
+  <rect x="40" y="1056" width="536" height="32" rx="8" fill="#f1f5f9"/>
+  <text x="54" y="1077" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="700" fill="#526077" text-anchor="start">Bill month</text>
+  <text x="194" y="1077" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="700" fill="#526077" text-anchor="start">Net billed</text>
+  <text x="324" y="1077" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="700" fill="#526077" text-anchor="start">Collected</text>
+  <text x="454" y="1077" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="700" fill="#526077" text-anchor="start">Collected %</text>
+  <line x1="40" y1="1118" x2="576" y2="1118" stroke="#dbe2ea"/>
+  <text x="54" y="1108" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Nov 2026</text>
+  <text x="194" y="1108" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹6.4L</text>
+  <text x="324" y="1108" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹5.12L</text>
+  <text x="454" y="1108" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">80%</text>
+  <line x1="40" y1="1148" x2="576" y2="1148" stroke="#dbe2ea"/>
+  <text x="54" y="1138" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Oct 2026</text>
+  <text x="194" y="1138" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹6.4L</text>
+  <text x="324" y="1138" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹5.63L</text>
+  <text x="454" y="1138" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">88%</text>
+  <line x1="40" y1="1178" x2="576" y2="1178" stroke="#dbe2ea"/>
+  <text x="54" y="1168" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Sep 2026</text>
+  <text x="194" y="1168" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹6.3L</text>
+  <text x="324" y="1168" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹5.10L</text>
+  <text x="454" y="1168" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">81%</text>
+  <line x1="40" y1="1208" x2="576" y2="1208" stroke="#dbe2ea"/>
+  <text x="54" y="1198" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Aug 2026</text>
+  <text x="194" y="1198" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹6.3L</text>
+  <text x="324" y="1198" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹5.36L</text>
+  <text x="454" y="1198" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">85%</text>
+  <line x1="40" y1="1238" x2="576" y2="1238" stroke="#dbe2ea"/>
+  <text x="54" y="1228" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Jul 2026</text>
+  <text x="194" y="1228" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹6.2L</text>
+  <text x="324" y="1228" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹4.84L</text>
+  <text x="454" y="1228" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">78%</text>
+  <line x1="40" y1="1268" x2="576" y2="1268" stroke="#dbe2ea"/>
+  <text x="54" y="1258" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Jun 2026</text>
+  <text x="194" y="1258" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹6.2L</text>
+  <text x="324" y="1258" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">₹4.46L</text>
+  <text x="454" y="1258" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">72%</text>
+  <rect x="40" y="1288" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="48" y="1302" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="48" y="1326" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Exact figures, sortable, matches the CSV</text>
+  <rect x="40" y="1353" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="48" y="1367" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="48" y="1391" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Six rows of numbers to compare by eye</text>
+  <text x="48" y="1410" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• The dip in Sep and Nov is easy to miss</text>
+  <rect x="608" y="856" width="568" height="600" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="624" y="872" width="114.56" height="20" rx="10" fill="#eef2ff"/>
+  <text x="632" y="886" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">With chart cards</text>
+  <text x="624" y="922" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Bar chart above the same table</text>
+  <text x="624" y="944" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Each bar = how much of that month&#x27;s bill was collected.</text>
+  <rect x="624" y="966" width="172" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="638" y="990" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Net billed</text>
+  <text x="638" y="1020" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">₹6,40,000</text>
+  <rect x="806" y="966" width="172" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="820" y="990" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Collected</text>
+  <text x="820" y="1020" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">₹5,12,000</text>
+  <rect x="988" y="966" width="172" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="1002" y="990" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Collected %</text>
+  <text x="1002" y="1020" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">80%</text>
+  <line x1="660" y1="1236.0" x2="1148" y2="1236.0" stroke="#dbe2ea" stroke-dasharray="3 4"/>
+  <text x="652" y="1240.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10" font-weight="400" fill="#526077" text-anchor="end">0%</text>
+  <line x1="660" y1="1198.5" x2="1148" y2="1198.5" stroke="#dbe2ea" stroke-dasharray="3 4"/>
+  <text x="652" y="1202.5" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10" font-weight="400" fill="#526077" text-anchor="end">25%</text>
+  <line x1="660" y1="1161.0" x2="1148" y2="1161.0" stroke="#dbe2ea" stroke-dasharray="3 4"/>
+  <text x="652" y="1165.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10" font-weight="400" fill="#526077" text-anchor="end">50%</text>
+  <line x1="660" y1="1123.5" x2="1148" y2="1123.5" stroke="#dbe2ea" stroke-dasharray="3 4"/>
+  <text x="652" y="1127.5" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10" font-weight="400" fill="#526077" text-anchor="end">75%</text>
+  <line x1="660" y1="1086.0" x2="1148" y2="1086.0" stroke="#dbe2ea" stroke-dasharray="3 4"/>
+  <text x="652" y="1090.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10" font-weight="400" fill="#526077" text-anchor="end">100%</text>
+  <rect x="680" y="1086" width="30" height="150" rx="7" fill="#e2e8f0"/>
+  <rect x="680" y="1128.0" width="30" height="108.0" rx="7" fill="#4338ca"/>
+  <text x="695" y="1252" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Jun</text>
+  <rect x="760" y="1086" width="30" height="150" rx="7" fill="#e2e8f0"/>
+  <rect x="760" y="1119.0" width="30" height="117.0" rx="7" fill="#4338ca"/>
+  <text x="775" y="1252" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Jul</text>
+  <rect x="840" y="1086" width="30" height="150" rx="7" fill="#e2e8f0"/>
+  <rect x="840" y="1108.5" width="30" height="127.5" rx="7" fill="#4338ca"/>
+  <text x="855" y="1252" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Aug</text>
+  <rect x="920" y="1086" width="30" height="150" rx="7" fill="#e2e8f0"/>
+  <rect x="920" y="1114.5" width="30" height="121.5" rx="7" fill="#4338ca"/>
+  <text x="935" y="1252" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Sep</text>
+  <rect x="1000" y="1086" width="30" height="150" rx="7" fill="#e2e8f0"/>
+  <rect x="1000" y="1104.0" width="30" height="132.0" rx="7" fill="#4338ca"/>
+  <text x="1015" y="1252" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Oct</text>
+  <rect x="1080" y="1086" width="30" height="150" rx="7" fill="#e2e8f0"/>
+  <rect x="1080" y="1116.0" width="30" height="120.0" rx="7" fill="#4338ca"/>
+  <text x="1095" y="1252" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#526077" text-anchor="middle">Nov</text>
+  <rect x="873" y="1040" width="124" height="40" rx="8" fill="#0f172a"/>
+  <text x="935" y="1057" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Sep · 81%</text>
+  <text x="935" y="1072" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#cbd5e1" text-anchor="middle">₹5.10L of ₹6.30L</text>
+  <rect x="648" y="1266" width="12" height="12" rx="3" fill="#e2e8f0" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="666" y="1277" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#526077" text-anchor="start">Billed</text>
+  <rect x="778" y="1266" width="12" height="12" rx="3" fill="#4338ca" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="796" y="1277" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#526077" text-anchor="start">Collected</text>
+  <rect x="624" y="1292" width="536" height="30" rx="8" fill="#f1f5f9"/>
+  <text x="638" y="1312" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="700" fill="#4338ca" text-anchor="start">▸ Show table (exact figures and CSV download stay here)</text>
+  <rect x="624" y="1336" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="632" y="1350" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="632" y="1374" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Dips stand out immediately; tap a bar for exact figures</text>
+  <rect x="624" y="1401" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="632" y="1415" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="632" y="1439" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Chart needs a text summary and the table for accessibility</text>
+  <text x="24" y="1506" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">3 · Service requests by status (no new library needed)</text>
+  <rect x="24" y="1524" width="568" height="400" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="1540" width="46.800000000000004" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="1554" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Today</text>
+  <text x="40" y="1590" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Count tiles</text>
+  <text x="40" y="1612" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Four counts side by side.</text>
+  <rect x="40" y="1634" width="260" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="54" y="1658" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Open</text>
+  <text x="54" y="1688" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">7</text>
+  <rect x="316" y="1634" width="260" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="330" y="1658" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">In progress</text>
+  <text x="330" y="1688" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">4</text>
+  <rect x="40" y="1716" width="260" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="54" y="1740" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Waiting on resident</text>
+  <text x="54" y="1770" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">2</text>
+  <rect x="316" y="1716" width="260" height="70" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="330" y="1740" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Resolved this month</text>
+  <text x="330" y="1770" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">23</text>
+  <rect x="40" y="1814" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="48" y="1828" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="48" y="1852" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Simple and clear</text>
+  <rect x="40" y="1879" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="48" y="1893" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="48" y="1917" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• No sense of share or backlog size</text>
+  <rect x="608" y="1524" width="568" height="400" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="624" y="1540" width="114.56" height="20" rx="10" fill="#eef2ff"/>
+  <text x="632" y="1554" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">With chart cards</text>
+  <text x="624" y="1590" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Stage bars (BoardUI pattern, plain CSS)</text>
+  <text x="624" y="1612" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Labelled bars with count and share — no Recharts.</text>
+  <text x="624" y="1648" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Open</text>
+  <text x="1160" y="1648" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#be123c" text-anchor="end">7 · 19%</text>
+  <rect x="624" y="1656" width="536" height="10" rx="5" fill="#fff1f2"/>
+  <rect x="624" y="1656" width="104.22222222222223" height="10" rx="5" fill="#be123c"/>
+  <text x="624" y="1690" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">In progress</text>
+  <text x="1160" y="1690" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="end">4 · 11%</text>
+  <rect x="624" y="1698" width="536" height="10" rx="5" fill="#fffbeb"/>
+  <rect x="624" y="1698" width="59.55555555555556" height="10" rx="5" fill="#b45309"/>
+  <text x="624" y="1732" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Waiting on resident</text>
+  <text x="1160" y="1732" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#0369a1" text-anchor="end">2 · 6%</text>
+  <rect x="624" y="1740" width="536" height="10" rx="5" fill="#e0f2fe"/>
+  <rect x="624" y="1740" width="29.77777777777778" height="10" rx="5" fill="#0369a1"/>
+  <text x="624" y="1774" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Resolved this month</text>
+  <text x="1160" y="1774" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#047857" text-anchor="end">23 · 64%</text>
+  <rect x="624" y="1782" width="536" height="10" rx="5" fill="#ecfdf5"/>
+  <rect x="624" y="1782" width="342.44444444444446" height="10" rx="5" fill="#047857"/>
+  <rect x="624" y="1814" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="632" y="1828" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="632" y="1852" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Share and backlog visible at a glance; no new library</text>
+  <rect x="624" y="1879" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="632" y="1893" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="632" y="1917" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Must keep text counts for colour-blind users</text>
+  <text x="24" y="1974" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">4 · Same ring card in dark mode</text>
+  <rect x="24" y="1992" width="1152" height="230" rx="16" fill="#0b0e18"/>
+  <rect x="40" y="2008" width="560" height="198" rx="14" fill="#131726" stroke="#262c40" stroke-width="1"/>
+  <circle cx="134" cy="2107" r="56" fill="none" stroke="#1e2142" stroke-width="14"/>
+  <circle cx="134" cy="2107" r="56" fill="none" stroke="#a5b4fc" stroke-width="14" stroke-linecap="round" stroke-dasharray="281.5 351.9" transform="rotate(-90 134 2107)"/>
+  <text x="134" y="2105" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="22" font-weight="700" fill="#f1f5f9" text-anchor="middle">80%</text>
+  <text x="134" y="2125" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="400" fill="#a0aabb" text-anchor="middle">collected</text>
+  <text x="220" y="2062" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="start">₹5,12,000 of ₹6,40,000</text>
+  <text x="220" y="2084" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#a0aabb" text-anchor="start">18 flats still to pay · ₹1,28,000</text>
+  <rect x="224" y="2121.6" width="30" height="50.4" rx="7" fill="#3f4683"/>
+  <text x="239" y="2188" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#a0aabb" text-anchor="middle">Jun</text>
+  <rect x="280" y="2117.4" width="30" height="54.6" rx="7" fill="#3f4683"/>
+  <text x="295" y="2188" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#a0aabb" text-anchor="middle">Jul</text>
+  <rect x="336" y="2112.5" width="30" height="59.5" rx="7" fill="#3f4683"/>
+  <text x="351" y="2188" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#a0aabb" text-anchor="middle">Aug</text>
+  <rect x="392" y="2115.3" width="30" height="56.7" rx="7" fill="#3f4683"/>
+  <text x="407" y="2188" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#a0aabb" text-anchor="middle">Sep</text>
+  <rect x="448" y="2110.4" width="30" height="61.6" rx="7" fill="#3f4683"/>
+  <text x="463" y="2188" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#a0aabb" text-anchor="middle">Oct</text>
+  <rect x="504" y="2116.0" width="30" height="56.0" rx="7" fill="#a5b4fc"/>
+  <text x="519" y="2188" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#a0aabb" text-anchor="middle">Nov</text>
+  <text x="624" y="2052" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9" text-anchor="start">Uses the existing dark-theme tokens — no extra colours.</text>
+  <text x="624" y="2078" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#a0aabb" text-anchor="start">Every chart part would be added to the accessibility</text>
+  <text x="624" y="2098" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#a0aabb" text-anchor="start">browser tests in both light and dark, and stops</text>
+  <text x="624" y="2118" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#a0aabb" text-anchor="start">animating for people who turn motion off.</text>
+  <text x="24" y="2272" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">Your choice</text>
+  <rect x="24" y="2290" width="270" height="330" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="2306" width="52.96" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="2320" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Option</text>
+  <text x="40" y="2356" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">A · Keep today&#x27;s graph</text>
+  <rect x="40" y="2374" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="48" y="2388" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="48" y="2412" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• No work</text>
+  <text x="48" y="2431" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Already accessible</text>
+  <rect x="40" y="2458" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="48" y="2472" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="48" y="2496" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Amounts only, no billed vs collected</text>
+  <text x="48" y="2515" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Billing and requests stay as tables</text>
+  <text x="40" y="2602" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#526077" text-anchor="start">Cost: none</text>
+  <rect x="318" y="2290" width="270" height="330" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="334" y="2306" width="83.76" height="20" rx="10" fill="#eef2ff"/>
+  <text x="342" y="2320" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">Recommended</text>
+  <text x="334" y="2356" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">B1 · Extend our own graph</text>
+  <rect x="334" y="2374" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="342" y="2388" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="342" y="2412" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Rows 1–3 above, Holo-styled</text>
+  <text x="342" y="2431" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• No new library; reuses GraphCard</text>
+  <text x="342" y="2450" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Tables and CSV kept</text>
+  <rect x="334" y="2477" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="342" y="2491" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="342" y="2515" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Tap shows a bar&#x27;s value, no hover</text>
+  <text x="342" y="2534" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• tooltips or fancy chart types</text>
+  <text x="334" y="2602" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#4338ca" text-anchor="start">Effort: 1–2 work blocks · Recommended</text>
+  <rect x="612" y="2290" width="270" height="330" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="628" y="2306" width="52.96" height="20" rx="10" fill="#f5f3ff"/>
+  <text x="636" y="2320" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="start">Option</text>
+  <text x="628" y="2356" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">B2 · BoardUI cards + Recharts</text>
+  <rect x="628" y="2374" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="636" y="2388" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="636" y="2412" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Same rows 1–3, hover tooltips</text>
+  <text x="636" y="2431" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Room for more chart types later</text>
+  <rect x="628" y="2458" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="636" y="2472" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="636" y="2496" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• New library (Recharts, MIT)</text>
+  <text x="636" y="2515" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Lifts DESIGN 18.1 “no data-vis library”</text>
+  <text x="636" y="2534" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Restyle to Holo, swap icons/fonts</text>
+  <text x="628" y="2602" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#6d28d9" text-anchor="start">Effort: 2–3 work blocks</text>
+  <rect x="906" y="2290" width="270" height="330" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="922" y="2306" width="52.96" height="20" rx="10" fill="#fffbeb"/>
+  <text x="930" y="2320" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Option</text>
+  <text x="922" y="2356" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">C · BoardUI Pro</text>
+  <rect x="922" y="2374" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="930" y="2388" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="930" y="2412" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Every chart type and template</text>
+  <rect x="922" y="2439" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="930" y="2453" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="930" y="2477" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• €149–€349 one-time, single-user</text>
+  <text x="930" y="2496" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Check commercial-use licence</text>
+  <text x="930" y="2515" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Same library rule as B2</text>
+  <text x="922" y="2602" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="start">Cost: money + licence review</text>
+  <text x="24" y="2650" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#526077" text-anchor="start">Not built. In every option, BoardUI&#x27;s own setup command is ruled out: it would overwrite the Holo stylesheet, fonts and icon set.</text>
+</svg>

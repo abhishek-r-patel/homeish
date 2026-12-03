@@ -1,12 +1,12 @@
 // Show the owner, tenant and family budget summary when the society shares it.
-import { Card } from '@/components/ui/data-display';
-import { getResidentBudgetSummary } from '@/core/expense/budget-operations';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { getResidentBudgetSummary } from '@/modules/expense/server/budget-operations';
 
 export const metadata = {
   title: 'Budget | Homeish',

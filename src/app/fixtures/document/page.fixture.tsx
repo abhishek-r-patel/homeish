@@ -9,8 +9,6 @@ import {
   documentCreateInputSchema,
   documentFolderArchiveInputSchema,
   documentFolderInputSchema,
-  documentGovernanceArchiveInputSchema,
-  documentGovernanceSaveInputSchema,
   documentSearchSchema,
   documentSettingsInputSchema,
   documentUpdateInputSchema,
@@ -20,19 +18,23 @@ import {
   type DocumentFolder,
   type DocumentItem,
   type DocumentList,
-  type DocumentGovernanceRecord,
-  type DocumentGovernanceSource,
   type DocumentVersion,
   type DocumentWorkspace,
-} from '@/core/document/validation';
-import { documentUploadPath } from '@/core/document/presentation';
-import type { DocumentActions } from '@/components/document/files';
-import type { GovernanceActions } from '@/components/document/governance';
+} from '@/modules/document/schemas/document-validation';
+import {
+  documentGovernanceArchiveInputSchema,
+  documentGovernanceSaveInputSchema,
+  type DocumentGovernanceRecord,
+  type DocumentGovernanceSource,
+} from '@/modules/document/schemas/governance-validation';
+import { documentUploadPath } from '@/modules/document/server/presentation';
+import type { DocumentActions } from '@/modules/document/components/files';
+import type { GovernanceActions } from '@/modules/document/components/governance';
 import {
   DocumentRouteState,
   DocumentWorkspaceView,
   type DocumentRouteStateKind,
-} from '@/components/document/workspace';
+} from '@/modules/document/components/workspace';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 

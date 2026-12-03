@@ -1,11 +1,11 @@
 // Resident form for submitting a service request with optional photos.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ServiceRequestCreateForm } from '@/components/service-requests/create-form';
-import { getServiceRequestCreateOptions } from '@/core/service-requests/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
+import { Card } from '@/components/ui/record-display';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ServiceRequestCreateForm } from '@/modules/service-requests/components/create-form';
+import { getServiceRequestCreateOptions } from '@/modules/service-requests/server/operations';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'New request | Homeish',

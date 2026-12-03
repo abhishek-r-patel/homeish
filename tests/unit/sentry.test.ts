@@ -54,6 +54,7 @@ describe('Sentry adapter', () => {
           route: `/api/residents?email=${email}`,
           request_id: '4f05ab7e-17d6-4d74-8a8b-3b37304c83f0',
           ignored: 'private value',
+          problem_label: 'API_RESIDENTS_FAILED',
         },
         exception: {
           values: [
@@ -81,6 +82,7 @@ describe('Sentry adapter', () => {
     expect(event?.tags).toEqual({
       route: '/api/residents',
       request_id: '4f05ab7e-17d6-4d74-8a8b-3b37304c83f0',
+      problem_label: 'API_RESIDENTS_FAILED',
     });
     expect(event?.exception?.values?.[0]?.value).toContain('[REDACTED]');
     expect(

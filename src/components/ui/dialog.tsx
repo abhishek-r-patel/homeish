@@ -1,7 +1,14 @@
-// Native modal dialog with focus management and responsive bottom-sheet styling.
+// BoardUI-derived React Aria dialog adapter with Homeish's responsive sheet API.
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import {
+  Dialog as AriaDialog,
+  Heading,
+  Modal,
+  ModalOverlay,
+} from 'react-aria-components';
+import { RiCloseLine } from '@remixicon/react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { FormEvent, ReactNode, RefObject } from 'react';
 import { Button } from './button';
 import { TextAreaInput } from './specialized-inputs';
@@ -19,6 +26,10 @@ type DialogProps = {
   title: string;
 };
 
+function subscribeToHydration() {
+  return () => {};
+}
+
 export function Dialog({
   children,
   className = '',
@@ -31,59 +42,36 @@ export function Dialog({
   title,
 }: DialogProps) {
   const { translate } = useUiTranslator();
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const ariaDialogRef = useRef<HTMLDivElement>(null);
+  const isHydrated = useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) {
-      return;
-    }
-    if (open && !dialog.open) {
-      dialog.showModal();
+    if (open) {
       initialFocusRef?.current?.focus();
-    } else if (!open && dialog.open) {
-      dialog.close();
+      ariaDialogRef.current?.setAttribute('aria-modal', 'true');
     }
   }, [initialFocusRef, open]);
 
-  return (
-    <dialog
-      aria-describedby={description ? `${id}-description` : undefined}
-      aria-labelledby={`${id}-title`}
-      aria-modal="true"
-      className={`fixed inset-x-0 bottom-0 m-0 max-h-overlay-max w-full max-w-none overflow-y-auto rounded-t-lg rounded-b-none border border-rule bg-surface p-space-5 text-ink shadow-overlay backdrop:bg-ink/50 medium:inset-x-auto medium:bottom-auto medium:left-1/2 medium:top-1/2 medium:max-w-content-narrow medium:-translate-x-1/2 medium:-translate-y-1/2 medium:rounded-lg ${className}`}
-      onCancel={(event) => {
-        event.preventDefault();
-        if (!closeDisabled) {
-          onOpenChange(false);
-        }
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget && !closeDisabled) {
-          onOpenChange(false);
-        }
-      }}
-      ref={dialogRef}
-    >
+  const content = (
+    <>
       <div className="mx-auto mb-space-4 h-1 w-12 rounded-full bg-rule-strong medium:hidden" />
       <header className="mb-space-4 flex items-start justify-between gap-space-3">
-        <h2 className="text-heading font-semibold" id={`${id}-title`}>
+        <Heading
+          className="text-heading font-semibold"
+          id={`${id}-title`}
+          slot="title"
+        >
           {title}
-        </h2>
+        </Heading>
         <Button
           aria-label={translate('Close dialog')}
           disabled={closeDisabled}
           iconOnly
-          leadingIcon={
-            <svg fill="none" viewBox="0 0 24 24">
-              <path
-                d="m6 6 12 12M18 6 6 18"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="2"
-              />
-            </svg>
-          }
+          leadingIcon={<RiCloseLine aria-hidden="true" />}
           onClick={() => onOpenChange(false)}
           variant="tertiary"
         />
@@ -97,7 +85,48 @@ export function Dialog({
         </div>
       ) : null}
       {children}
-    </dialog>
+    </>
+  );
+
+  if (!isHydrated) {
+    return open ? (
+      <dialog
+        aria-describedby={description ? `${id}-description` : undefined}
+        aria-labelledby={`${id}-title`}
+        aria-modal="true"
+        className={`fixed inset-x-0 bottom-0 m-0 max-h-overlay-max w-full max-w-none overflow-y-auto rounded-t-lg rounded-b-none border border-rule bg-surface p-space-5 text-ink shadow-overlay medium:inset-x-auto medium:bottom-auto medium:left-1/2 medium:top-1/2 medium:max-w-content-narrow medium:-translate-x-1/2 medium:-translate-y-1/2 medium:rounded-lg ${className}`}
+        onCancel={(event) => {
+          event.preventDefault();
+          if (!closeDisabled) {
+            onOpenChange(false);
+          }
+        }}
+        open
+      >
+        {content}
+      </dialog>
+    ) : null;
+  }
+
+  return (
+    <ModalOverlay
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 medium:items-center medium:p-space-5"
+      isDismissable={!closeDisabled}
+      isKeyboardDismissDisabled={closeDisabled}
+      isOpen={open}
+      onOpenChange={onOpenChange}
+    >
+      <Modal className="w-full max-w-content-narrow outline-none">
+        <AriaDialog
+          aria-describedby={description ? `${id}-description` : undefined}
+          aria-labelledby={`${id}-title`}
+          className={`max-h-overlay-max w-full overflow-y-auto rounded-t-lg rounded-b-none border border-rule bg-surface p-space-5 text-ink shadow-overlay outline-none medium:rounded-lg ${className}`}
+          ref={ariaDialogRef}
+        >
+          {content}
+        </AriaDialog>
+      </Modal>
+    </ModalOverlay>
   );
 }
 

@@ -1,20 +1,21 @@
 // Manage enabled modules for one society without changing stored module data.
-import Link from 'next/link';
+import {
+  ModuleSettingAccessControl,
+  ModuleSettingsControl,
+  ModuleToggleControl,
+  ResidentModuleVisibilityControl,
+} from '@/components/developer/module-controls';
+import { QuickActionDefaultsControls } from '@/components/developer/quick-action-controls';
+import { StatusChip } from '@/components/ui/data-display';
+import { EmptyState, ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import {
   getDeveloperModules,
   getDeveloperSocieties,
   getDeveloperWorkspaceControls,
-} from '@/core/developer/console';
-import {
-  ModuleSettingsControl,
-  ModuleSettingAccessControl,
-  ModuleToggleControl,
-  QuickActionDefaultsControls,
-  ResidentModuleVisibilityControl,
-} from '@/components/developer/console-controls';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { EmptyState, ErrorPanel } from '@/components/ui/feedback';
+} from '@/core/developer/workspace-operations';
 import { INDIA_TIME_ZONE } from '@/lib/india-time';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Modules | Developer Console | Homeish',

@@ -27,7 +27,7 @@ import {
   ANALYTICS_SETTINGS_CONFLICT_MESSAGE,
   getAnalyticsExport,
   updateAnalyticsSettings,
-} from '../../src/core/analytics/operations';
+} from '../../src/modules/analytics/server/operations';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const requestId = 'd0d55fc3-0751-4b79-86c1-5b3e25942392';

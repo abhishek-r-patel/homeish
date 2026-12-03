@@ -3,9 +3,9 @@
 
 import { useState } from 'react';
 import { LanguageProvider } from '@/components/language-provider';
-import { GateContactsSettings } from '@/components/guards/guard-controls';
+import { GateContactsSettings } from '@/modules/guards/components/guard-controls';
 import { Banner } from '@/components/ui/feedback';
-import { gateContactPhoneSchema } from '@/core/guards/gate-contacts';
+import { gateContactPhoneSchema } from '@/modules/guards/server/gate-contacts';
 
 export default function GateContactsFixturePage() {
   const [saved, setSaved] = useState<string[]>([]);

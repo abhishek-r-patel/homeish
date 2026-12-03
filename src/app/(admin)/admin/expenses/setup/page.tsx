@@ -1,27 +1,27 @@
 // Let administrators manage accounts, categories, approval settings and petty cash.
-import { notFound } from 'next/navigation';
-import { Card } from '@/components/ui/data-display';
-import {
-  ExpenseAccountForm,
-  ExpenseCategoryDetailsForm,
-  ExpenseCategoryForm,
-  ExpenseSettingsForm,
-} from '@/components/expense/controls';
-import { ExpenseAgmSettingsForm } from '@/components/expense/agm';
-import { PettyCashAssignForm } from '@/components/expense/reconciliation-controls';
-import { ExpenseNav } from '@/components/expense/nav';
-import {
-  getExpenseAgmDraft,
-  getExpenseWorkspace,
-  getPettyCash,
-} from '@/core/expense/operations';
-import { expenseFinancialYearStart } from '@/core/expense/validation';
+import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import {
+  ExpenseAccountForm,
+  ExpenseCategoryDetailsForm,
+  ExpenseCategoryForm,
+} from '@/modules/expense/components/account-setup-forms';
+import { ExpenseAgmSettingsForm } from '@/modules/expense/components/agm';
+import { ExpenseNav } from '@/modules/expense/components/nav';
+import { ExpenseSettingsForm } from '@/modules/expense/components/period-forms';
+import { PettyCashAssignForm } from '@/modules/expense/components/reconciliation-controls';
+import { expenseFinancialYearStart } from '@/modules/expense/schemas/book-read-validation';
+import {
+  getExpenseAgmDraft,
+  getExpenseWorkspace,
+} from '@/modules/expense/server/book-read-operations';
+import { getPettyCash } from '@/modules/expense/server/reconciliation-operations';
+import { notFound } from 'next/navigation';
 
 export const metadata = {
   title: 'Accounts setup | Homeish',

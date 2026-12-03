@@ -5,7 +5,7 @@ import {
   paiseFromRupeeText,
   rsvpChargePreview,
   rsvpWindow,
-} from '../../src/core/event/pricing';
+} from '../../src/modules/event/server/pricing';
 
 describe('contributionFor', () => {
   it('charges nothing for free events or zero headcount', () => {

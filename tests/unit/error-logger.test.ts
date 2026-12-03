@@ -43,11 +43,16 @@ describe('logUnexpectedError', () => {
         message: 'password=[REDACTED] for [REDACTED]',
         route: '/api/private',
         app_version: 'test-version',
+        problem_label: 'API_PRIVATE_FAILED',
       }),
     );
     expect(mocks.captureSentryException).toHaveBeenCalledWith(
       expect.any(Error),
-      expect.objectContaining({ route: '/api/private', severity: 'error' }),
+      expect.objectContaining({
+        problemLabel: 'API_PRIVATE_FAILED',
+        route: '/api/private',
+        severity: 'error',
+      }),
     );
   });
 
@@ -62,6 +67,21 @@ describe('logUnexpectedError', () => {
     expect(mocks.captureSentryException).toHaveBeenCalledWith(
       expect.any(Error),
       expect.objectContaining({ severity: 'critical' }),
+    );
+  });
+
+  it('normalizes an explicit named problem label', async () => {
+    await logUnexpectedError(new Error('Unexpected.'), {
+      requestId: '4f05ab7e-17d6-4d74-8a8b-3b37304c83f0',
+      route: '/admin/visitors',
+      source: 'server',
+      problemLabel: 'visitor pass share audit failed',
+    });
+
+    expect(mocks.writeErrorLog).toHaveBeenCalledWith(
+      expect.objectContaining({
+        problem_label: 'VISITOR_PASS_SHARE_AUDIT_FAILED',
+      }),
     );
   });
 

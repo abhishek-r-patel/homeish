@@ -13,6 +13,12 @@ import type { ChangeEvent, DragEvent } from 'react';
 import type { MessageValues } from '../../core/i18n/messages';
 import { Button } from './button';
 import { useUiTranslator } from './language';
+import {
+  RiDeleteBinLine,
+  RiFileTextLine,
+  RiRestartLine,
+  RiUploadCloud2Line,
+} from '@remixicon/react';
 
 export type UploadFile = {
   error?: string;
@@ -214,10 +220,16 @@ export function FileUpload({
           })}
       </p>
       <div
-        className="grid justify-items-center gap-space-3 rounded-md border-2 border-dashed border-rule-strong p-space-5 text-center"
+        className="grid justify-items-center gap-space-3 rounded-lg border-2 border-dashed border-rule-strong bg-surface p-space-5 text-center shadow-card transition-colors hover:border-brand hover:bg-brand-tint/30"
         onDragOver={(event) => event.preventDefault()}
         onDrop={handleDrop}
       >
+        <span
+          aria-hidden="true"
+          className="grid size-12 place-items-center rounded-full bg-brand-tint text-brand"
+        >
+          <RiUploadCloud2Line className="size-6" />
+        </span>
         <p className="text-body text-ink-muted">
           {translate('Drop files here or choose files from your device.')}
         </p>
@@ -293,7 +305,7 @@ export function FileUpload({
                   aria-hidden="true"
                   className="flex size-12 items-center justify-center rounded-sm bg-surface-sunken text-caption text-ink-muted"
                 >
-                  PDF
+                  <RiFileTextLine className="size-6" />
                 </span>
               )}
               <span className="min-w-0 flex-1">
@@ -324,6 +336,7 @@ export function FileUpload({
                   aria-label={translate('Retry {name}', {
                     name: upload.file.name,
                   })}
+                  leadingIcon={<RiRestartLine aria-hidden="true" />}
                   onClick={() => onRetry(upload)}
                   variant="secondary"
                 >
@@ -335,7 +348,7 @@ export function FileUpload({
                   name: upload.file.name,
                 })}
                 iconOnly
-                leadingIcon={<span aria-hidden="true">×</span>}
+                leadingIcon={<RiDeleteBinLine aria-hidden="true" />}
                 onClick={() =>
                   onFilesChange(files.filter((file) => file.id !== upload.id))
                 }

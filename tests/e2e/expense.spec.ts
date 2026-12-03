@@ -165,7 +165,7 @@ test('P41 audit warning and AGM draft forms stay usable on phones', async ({
 test('P42 category, mapping and savings controls stay usable on phones', async ({
   page,
 }) => {
-  await page.goto('/fixtures/expense-p42');
+  await page.goto('/fixtures/expense-categories');
   const category = page.getByRole('region', {
     name: 'Category reporting details',
   });

@@ -3,13 +3,11 @@ import { describe, expect, it } from 'vitest';
 import {
   expenseCategoryDetailsInputSchema,
   expenseSavingsEvidenceInputSchema,
+  ExpenseVendorSpend,
   expenseVendorSpendInputSchema,
-  type ExpenseVendorSpend,
-} from '../../src/core/expense/validation';
-import {
-  expenseVendorSpendCsv,
-  expenseVendorSpendPdf,
-} from '../../src/core/expense/documents';
+} from '@/modules/expense/schemas/vendor-savings-validation';
+import { expenseVendorSpendCsv } from '@/modules/expense/server/book-csv-exports';
+import { expenseVendorSpendPdf } from '@/modules/expense/server/business-pdf-exports';
 
 describe('expense P42 controls', () => {
   it('normalises category details and requires an idempotency version', () => {

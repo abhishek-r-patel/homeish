@@ -39,6 +39,10 @@ test('shows four figures, quick actions, Coming up and both activity lists', asy
   await expect(actions.getByRole('listitem')).toHaveCount(2);
   await expect(actions).toContainText('Payment confirmed');
   await expect(actions).toContainText('Committee');
+  await expect(
+    page.getByRole('img', { name: 'Collection trend' }),
+  ).toBeVisible();
+  await expect(page.getByRole('img', { name: /Collected %: / })).toBeVisible();
 });
 
 test('shows the collections holo card and module icons in the admin frame', async ({
@@ -81,16 +85,27 @@ test('searches and opens quick-create and personal action editing', async ({
   page,
 }) => {
   await page.goto('/fixtures/admin-home');
-  await page.getByRole('button', { name: 'Search Homeish' }).click();
-  const searchDialog = page.getByRole('dialog', { name: 'Search Homeish' });
+  const searchButton = page.getByRole('button', { name: 'Search Homeish' });
+  await searchButton.focus();
+  await searchButton.press('Control+k');
+  const searchDialog = page.getByRole('dialog', { name: 'Quick jump' });
   await searchDialog.getByRole('searchbox').fill('billing');
-  await searchDialog.getByRole('searchbox').press('Enter');
   await expect(
     searchDialog.getByRole('link', { name: /Billing/ }),
   ).toBeVisible();
   await expect(searchDialog.getByRole('link', { name: /A-101/ })).toBeVisible();
-  await searchDialog.getByRole('button', { name: 'Close dialog' }).click();
+  await expect(
+    searchDialog.getByRole('link', { name: /Synthetic Resident/ }),
+  ).toBeVisible();
+  await searchDialog.getByRole('searchbox').press('ArrowDown');
+  await expect(
+    searchDialog.getByRole('link', { name: 'Post a notice' }),
+  ).toHaveAttribute('aria-current', 'true');
+  await searchDialog.getByRole('searchbox').press('ArrowUp');
+  await searchDialog.getByRole('searchbox').press('Enter');
+  await expect(page).toHaveURL(/fixtures\/admin-home\?jump=billing/);
 
+  await page.goto('/fixtures/admin-home');
   await page.getByRole('button', { name: 'Quick create' }).click();
   const createDialog = page.getByRole('dialog', { name: 'Quick create' });
   await expect(

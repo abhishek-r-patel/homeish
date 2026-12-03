@@ -15,15 +15,15 @@ import {
   type MeteringGuardBoard,
   type MeteringMeter,
   type MeteringResidentWorkspace,
-} from '@/core/metering/validation';
-import { MeteringAdminView } from '@/components/metering/admin';
-import { MeteringGuardView } from '@/components/metering/guard';
-import { MeteringResidentView } from '@/components/metering/resident';
+} from '@/modules/metering/schemas/validation';
+import { MeteringAdminView } from '@/modules/metering/components/admin';
+import { MeteringGuardView } from '@/modules/metering/components/guard';
+import { MeteringResidentView } from '@/modules/metering/components/resident';
 import {
   MeteringRouteState,
   type MeteringActions,
   type MeteringRouteStateKind,
-} from '@/components/metering/shared';
+} from '@/modules/metering/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 

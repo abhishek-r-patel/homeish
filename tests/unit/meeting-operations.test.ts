@@ -28,14 +28,14 @@ vi.mock('../../src/core/permissions/authorize', () => ({
 vi.mock('../../src/core/privileged/notification-delivery', () => ({
   sendNotificationPushesForRequest: mocks.sendPushes,
 }));
-vi.mock('../../src/core/document/operations', () => ({
+vi.mock('../../src/modules/document/server/operations', () => ({
   getDocumentWorkspace: vi.fn(),
 }));
-vi.mock('../../src/core/poll/operations', () => ({
+vi.mock('../../src/modules/poll/server/operations', () => ({
   createPollDraft: mocks.createPollDraft,
   savePollDraft: mocks.savePollDraft,
 }));
-vi.mock('../../src/core/meeting/document-copy', () => ({
+vi.mock('../../src/modules/meeting/server/document-copy', () => ({
   copyMinutesToDocuments: mocks.copyMinutes,
   defaultMinutesFolderId: vi.fn(),
   eligibleMinutesFolders: vi.fn(),
@@ -45,13 +45,13 @@ import { AppError } from '../../src/core/errors';
 import {
   cancelMeeting,
   archiveMeetingAgendaTemplate,
-  createMeetingResolutionPoll,
-  mapMeetingError,
-  publishMeetingMinutes,
   saveMeetingAgendaTemplate,
-  saveMeetingAction,
   scheduleMeeting,
-} from '../../src/core/meeting/operations';
+} from '../../src/modules/meeting/server/lifecycle-operations';
+import { createMeetingResolutionPoll } from '../../src/modules/meeting/server/resolution-operations';
+import { publishMeetingMinutes } from '../../src/modules/meeting/server/minutes-operations';
+import { saveMeetingAction } from '../../src/modules/meeting/server/action-operations';
+import { mapMeetingError } from '../../src/modules/meeting/server/operation-support';
 
 const id = (number: string) =>
   `e0000000-0000-4000-8000-${number.padStart(12, '0')}`;

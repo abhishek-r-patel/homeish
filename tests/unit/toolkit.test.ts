@@ -19,7 +19,7 @@ vi.mock('../../src/core/rate-limit', () => ({ enforceRateLimit: vi.fn() }));
 vi.mock('../../src/core/permissions/authorize', () => ({
   authorizeRequest: vi.fn(),
 }));
-vi.mock('../../src/core/meeting/operations', () => ({
+vi.mock('../../src/modules/meeting/server/operations', () => ({
   getMeetingAdminList: vi.fn(),
   getMeetingAdminDetail: vi.fn(),
 }));
@@ -29,31 +29,37 @@ vi.mock('../../src/core/privileged/notification-delivery', () => ({
 
 import { HINDI_MESSAGES } from '../../src/core/i18n/messages';
 import {
+  ACTION_TASK_CATEGORY_LABELS,
+  ACTION_TASK_STATUS_LABELS,
+  LINKED_ACTION_DONE_MESSAGE,
+  actionPlanSummary,
+  actionPlanWeeks,
+  actionTaskSaveInputSchema,
+  type ActionTask,
+} from '../../src/core/toolkit/action-plan-validation';
+import {
+  ADOPTION_STATUS_LABELS,
+  PRIORITY_LABELS,
+  adoptionSummary,
+  type CapabilityAdoption,
+} from '../../src/core/toolkit/adoption-validation';
+import {
   saveActionTask,
   saveCapabilityAdoption,
   setActionPlanArchived,
 } from '../../src/core/toolkit/operations';
 import {
-  ACTION_TASK_CATEGORY_LABELS,
-  ACTION_TASK_STATUS_LABELS,
-  ADOPTION_STATUS_LABELS,
-  LINKED_ACTION_DONE_MESSAGE,
-  NOT_ADDED,
-  PRIORITY_LABELS,
-  PROFILE_EDITABLE_FIELDS,
-  PROFILE_FIELDS,
   PROFILE_FIELD_STATE_LABELS,
-  PROFILE_SECTIONS,
-  SOCIETY_TYPE_LABELS,
-  actionPlanSummary,
-  actionPlanWeeks,
-  actionTaskSaveInputSchema,
-  adoptionSummary,
   profileFieldState,
   societyProfileValuesSchema,
-  type ActionTask,
-  type CapabilityAdoption,
-} from '../../src/core/toolkit/validation';
+} from '../../src/core/toolkit/profile-schema';
+import {
+  NOT_ADDED,
+  PROFILE_EDITABLE_FIELDS,
+  PROFILE_FIELDS,
+  PROFILE_SECTIONS,
+  SOCIETY_TYPE_LABELS,
+} from '../../src/core/toolkit/profile-validation';
 
 const SOCIETY = '0f4c6ac6-8a33-4a4f-8f1b-6a4e8f8f2b11';
 const PLAN = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';

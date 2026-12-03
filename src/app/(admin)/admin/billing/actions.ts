@@ -23,7 +23,7 @@ import {
   updateBillingSettings,
   updateBillingPaymentDetails,
   waiveBillingBill,
-} from '@/core/billing/operations';
+} from '@/modules/billing/server/operations';
 
 function value(formData: FormData, key: string): string {
   const input = formData.get(key);

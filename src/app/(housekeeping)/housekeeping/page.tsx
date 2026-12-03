@@ -1,22 +1,20 @@
 // Load the permission-scoped inventory workspace for housekeeping supervisors.
-import {
-  InventoryWorkspace,
-  type InventorySearch,
-} from '@/components/housekeeping/workspace';
-import { buildRequestContext } from '@/core/tenancy/request-context';
+import { ComingUp } from '@/components/home/dashboard-graphs';
+import { QuickActionTiles } from '@/components/home/dashboard-sections';
+import { ModuleIconTile } from '@/components/ui/module-icon';
 import { createRequestId } from '@/core/errors';
+import { getComingUp } from '@/core/home/dashboard-reads';
 import {
   getAllowedQuickActions,
   getConfiguredQuickActions,
 } from '@/core/home/workspace-operations';
-import { getComingUp } from '@/core/home/dashboard-reads';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import { CallGate } from '@/modules/guards/components/call-gate';
+import { listGateContacts } from '@/modules/guards/server/operations';
 import {
-  ComingUp,
-  QuickActionTiles,
-} from '@/components/home/dashboard-sections';
-import { ModuleIconTile } from '@/components/ui/module-icon';
-import { CallGate } from '@/components/guards/call-gate';
-import { listGateContacts } from '@/core/guards/operations';
+  InventoryWorkspace,
+  type InventorySearch,
+} from '@/modules/housekeeping/components/workspace';
 export const metadata = {
   title: 'Housekeeping inventory | Homeish',
   robots: { index: false, follow: false },

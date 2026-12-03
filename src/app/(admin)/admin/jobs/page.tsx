@@ -1,13 +1,13 @@
 // List asynchronous and completed jobs for the active society.
-import { JobList } from '@/components/structure/job-list';
 import { QueryPagination } from '@/components/developer/query-pagination';
-import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
-import { pageSchema } from '@/core/developer/console';
-import { listSocietyJobs } from '@/core/jobs/operations';
+import { Card } from '@/components/ui/record-display';
+import { pageSchema } from '@/core/developer/schemas';
 import { formatLocalizedNumber } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { listSocietyJobs } from '@/core/jobs/operations';
+import { JobList } from '@/modules/structure/components/job-list';
 
 export const metadata = {
   title: 'Jobs | Homeish',

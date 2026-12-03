@@ -13,7 +13,7 @@ import {
   meteringBillingResultSchema,
   meteringGuardBoardSchema,
   meteringResidentWorkspaceSchema,
-} from '../../src/core/metering/validation';
+} from '../../src/modules/metering/schemas/validation';
 
 const ACTORS = [
   'admin',

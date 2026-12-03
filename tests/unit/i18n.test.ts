@@ -11,7 +11,7 @@ import {
 } from '../../src/core/i18n/messages';
 import { MODULE_REGISTRY } from '../../src/core/modules';
 import { ERROR_MESSAGES } from '../../src/core/errors';
-import { ANALYTICS_METRICS } from '../../src/core/analytics/catalogue';
+import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,

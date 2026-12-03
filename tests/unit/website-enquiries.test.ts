@@ -25,7 +25,7 @@ vi.mock('../../src/core/rate-limit', () => ({
 vi.mock('../../src/core/privileged', () => ({
   sendTransactionalEmail: mocks.sendTransactionalEmail,
 }));
-vi.mock('../../src/core/developer/console', () => ({
+vi.mock('../../src/core/developer/operation-context', () => ({
   requireDeveloperContext: vi.fn(),
 }));
 

@@ -6,11 +6,11 @@ import {
   analyticsExportCsv,
   analyticsExportFileName,
   analyticsExportPdf,
-} from '../../src/core/analytics/export';
+} from '../../src/modules/analytics/server/export';
 import type {
   AnalyticsDashboard,
   AnalyticsMetric,
-} from '../../src/core/analytics/validation';
+} from '../../src/modules/analytics/schemas/validation';
 
 const base = { from: '2025-12-01', to: '2026-11-16', range: 'months' as const };
 

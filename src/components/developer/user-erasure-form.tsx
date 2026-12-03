@@ -1,13 +1,13 @@
 // Confirm and report a developer-only user-erasure request.
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import type { FormEvent } from 'react';
-import { eraseUserAction } from '@/app/developer/actions';
-import type { DeveloperActionResult } from '@/core/developer/console';
+import { eraseUserAction } from '@/app/developer/account-actions';
 import { Button } from '@/components/ui/button';
 import { TextInput } from '@/components/ui/text-input';
+import { type DeveloperActionResult } from '@/core/developer/schemas';
+import { useRouter } from 'next/navigation';
+import type { FormEvent } from 'react';
+import { useState, useTransition } from 'react';
 
 export function UserErasureForm() {
   const router = useRouter();

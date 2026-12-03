@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   complianceEntryInputSchema,
   dataCleanupRuleInputSchema,
-} from '../../src/core/compliance/validation';
+} from '../../src/modules/compliance/schemas/validation';
 
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 

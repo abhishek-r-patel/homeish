@@ -1,10 +1,8 @@
 // Verify P45 duration, estimate and template input contracts.
 import { describe, expect, it } from 'vitest';
-import { deriveAgendaTiming } from '../../src/core/meeting/agenda';
-import {
-  meetingAgendaTemplateInputSchema,
-  meetingInputSchema,
-} from '../../src/core/meeting/validation';
+import { deriveAgendaTiming } from '../../src/modules/meeting/server/agenda';
+import { meetingInputSchema } from '../../src/modules/meeting/schemas/input-validation';
+import { meetingAgendaTemplateInputSchema } from '../../src/modules/meeting/schemas/template-validation';
 
 const startsAt = '2026-11-25T12:30:00.000Z';
 

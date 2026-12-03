@@ -1,0 +1,192 @@
+// Render administrator lifecycle controls for draft and scheduled meetings.
+'use client';
+import { useUiTranslator } from '@/components/ui/language';
+import {
+  ModuleActionForm,
+  type ModuleFormAction,
+} from '@/components/ui/module-action-form';
+import { Card } from '@/components/ui/record-display';
+import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import {
+  meetingCancelInputSchema,
+  meetingCheckinSetInputSchema,
+  meetingVersionInputSchema,
+} from '@/modules/meeting/schemas/input-validation';
+import {
+  MEETING_REASON_MAX,
+  isUnitMeeting,
+} from '@/modules/meeting/schemas/validation';
+import Link from 'next/link';
+import { useId } from 'react';
+import type { MeetingAdminActions, MeetingAdminDetailModel } from './admin';
+import { MEETING_LINK_CLASS } from './shared';
+
+function formText(form: FormData, key: string) {
+  return String(form.get(key) ?? '');
+}
+function VersionAction({
+  action,
+  meetingId,
+  version,
+  label,
+  confirmMessage,
+  note,
+}: {
+  action: ModuleFormAction;
+  meetingId: string;
+  version: number;
+  label: string;
+  confirmMessage: string;
+  note: string;
+}) {
+  return (
+    <ModuleActionForm
+      action={action}
+      submitLabel={label}
+      confirmMessage={confirmMessage}
+      input={() =>
+        meetingVersionInputSchema.parse({ meetingId, expectedVersion: version })
+      }
+    >
+      <p className="text-caption text-ink-muted">{note}</p>
+    </ModuleActionForm>
+  );
+}
+
+function CancelAction({
+  action,
+  meetingId,
+  version,
+}: {
+  action: ModuleFormAction;
+  meetingId: string;
+  version: number;
+}) {
+  const { translate: t } = useUiTranslator();
+  const id = useId();
+  return (
+    <ModuleActionForm
+      action={action}
+      submitLabel={t('Cancel meeting')}
+      confirmMessage={t('Cancel this meeting? Invitees will be notified.')}
+      input={(form) =>
+        meetingCancelInputSchema.parse({
+          meetingId,
+          expectedVersion: version,
+          reason: formText(form, 'reason'),
+        })
+      }
+    >
+      <TextAreaInput
+        id={`${id}-reason`}
+        name="reason"
+        label={t('Reason for cancelling')}
+        maxLength={MEETING_REASON_MAX}
+        rows={2}
+        required
+      />
+    </ModuleActionForm>
+  );
+}
+
+export function MeetingLifecycle({
+  detail,
+  actions,
+}: {
+  detail: MeetingAdminDetailModel;
+  actions: MeetingAdminActions;
+}) {
+  const { translate: t } = useUiTranslator();
+  const { meeting } = detail;
+  if (!detail.canManage) return null;
+  if (meeting.status === 'draft') {
+    return (
+      <Card title={t('Draft actions')}>
+        <div className="grid gap-space-4">
+          <Link
+            className={MEETING_LINK_CLASS}
+            href={`/admin/meetings/${meeting.id}/edit`}
+          >
+            {t('Edit draft')}
+          </Link>
+          <VersionAction
+            action={actions.schedule}
+            meetingId={meeting.id}
+            version={meeting.version}
+            label={t('Schedule and notify')}
+            confirmMessage={t(
+              'Schedule this meeting? Every invitee will be notified.',
+            )}
+            note={t(
+              'Scheduling fixes the invitee list, notice period and quorum rule, and notifies invitees.',
+            )}
+          />
+          <VersionAction
+            action={actions.deleteDraft}
+            meetingId={meeting.id}
+            version={meeting.version}
+            label={t('Delete draft')}
+            confirmMessage={t('Delete this draft? This cannot be undone.')}
+            note={t('Only a draft can be deleted.')}
+          />
+        </div>
+      </Card>
+    );
+  }
+  if (meeting.status === 'scheduled') {
+    return (
+      <Card title={t('Meeting actions')}>
+        <div className="grid gap-space-4">
+          <Link
+            className={MEETING_LINK_CLASS}
+            href={`/admin/meetings/${meeting.id}/edit`}
+          >
+            {t('Edit meeting')}
+          </Link>
+          {isUnitMeeting(meeting.meetingType) ? (
+            <ModuleActionForm
+              action={actions.setCheckin}
+              submitLabel={t(
+                meeting.checkinOpen
+                  ? 'Close self check-in'
+                  : 'Open self check-in',
+              )}
+              input={() =>
+                meetingCheckinSetInputSchema.parse({
+                  meetingId: meeting.id,
+                  open: !meeting.checkinOpen,
+                })
+              }
+            >
+              <p className="text-caption text-ink-muted">
+                {t(
+                  meeting.checkinOpen
+                    ? 'Owners and tenants can check their homes in now.'
+                    : 'Check-in can open from one hour before the start until the meeting ends.',
+                )}
+              </p>
+            </ModuleActionForm>
+          ) : null}
+          <VersionAction
+            action={actions.markHeld}
+            meetingId={meeting.id}
+            version={meeting.version}
+            label={t('Mark as held')}
+            confirmMessage={t(
+              'Mark this meeting as held? Invitees and details will be frozen and check-in will close.',
+            )}
+            note={t(
+              'After this you can record outcomes and write the minutes.',
+            )}
+          />
+          <CancelAction
+            action={actions.cancel}
+            meetingId={meeting.id}
+            version={meeting.version}
+          />
+        </div>
+      </Card>
+    );
+  }
+  return null;
+}

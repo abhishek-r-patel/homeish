@@ -1,13 +1,13 @@
 // Resident route boundary with its responsive navigation shell.
-import type { ReactNode } from 'react';
-import { ResidentShell } from '@/components/app-shells';
-import { LanguageProvider } from '@/components/language-provider';
-import { buildRequestContext } from '@/core/tenancy/request-context';
-import { createRequestId } from '@/core/errors';
-import { isPettyCashCustodian } from '@/core/expense/operations';
-import { getShellData } from '@/core/tenancy/shell-data';
 import { switchPlaceAction, switchSocietyAction } from '@/app/(auth)/actions';
+import { LanguageProvider } from '@/components/language-provider';
+import { ResidentShell } from '@/components/shell-views';
+import { createRequestId } from '@/core/errors';
 import { getAllowedQuickActions } from '@/core/home/workspace-operations';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import { getShellData } from '@/core/tenancy/shell-data';
+import { isPettyCashCustodian } from '@/modules/expense/server/reconciliation-operations';
+import type { ReactNode } from 'react';
 
 export default async function ResidentLayout({
   children,

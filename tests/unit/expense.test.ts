@@ -1,47 +1,61 @@
 // Verify expense input rules, default periods, P39 reconciliation and petty-cash inputs and exports.
 import { describe, expect, it } from 'vitest';
 import {
-  cashCountInputSchema,
-  cashDifferenceKind,
   expenseAccountInputSchema,
+  expenseDecisionInputSchema,
+  expenseMonthCloseInputSchema,
+} from '@/modules/expense/schemas/account-validation';
+import {
   expenseAgmDraftInputSchema,
   expenseAuditObjectionInputSchema,
   expenseAuditYearInputSchema,
-  expenseDecisionInputSchema,
+} from '@/modules/expense/schemas/audit-input-validation';
+import {
+  ExpenseEntry,
   expenseFinancialYearStart,
+  expenseRangeOrDefault,
+  expenseRangeSchema,
+  ExpenseReport,
+} from '@/modules/expense/schemas/book-read-validation';
+import {
+  expenseFixedDepositInputSchema,
+  expenseTransferInputSchema,
+  expenseTransferReverseInputSchema,
+} from '@/modules/expense/schemas/fund-deposit-validation';
+import {
   expenseFundActivationInputSchema,
-  expenseFundAllocationInputSchema,
   expenseFundAllocationCorrectionInputSchema,
+  expenseFundAllocationInputSchema,
   expenseFundInputSchema,
   expenseFundMappingInputSchema,
   expenseFundOpeningCorrectionInputSchema,
-  expenseFixedDepositInputSchema,
-  expenseMonthCloseInputSchema,
-  expenseRangeOrDefault,
-  expenseRangeSchema,
+} from '@/modules/expense/schemas/fund-input-validation';
+import {
+  expenseFundCorpusInputSchema,
+  expenseFundTransferInputSchema,
+  expenseFundTransferRuleInputSchema,
+} from '@/modules/expense/schemas/fund-transfer-validation';
+import {
+  expenseFundTargetInputSchema,
+  expenseFundWorkInputSchema,
+  expenseStatementBalanceInputSchema,
+} from '@/modules/expense/schemas/fund-work-validation';
+import {
+  cashCountInputSchema,
+  cashDifferenceKind,
   pettyCashAssignInputSchema,
   statementItemCancelInputSchema,
   statementItemInputSchema,
-  expenseTransferInputSchema,
-  expenseTransferReverseInputSchema,
-  expenseFundTransferInputSchema,
-  expenseFundTransferRuleInputSchema,
-  expenseFundCorpusInputSchema,
-  expenseFundWorkInputSchema,
-  expenseFundTargetInputSchema,
-  expenseStatementBalanceInputSchema,
-  type ExpenseEntry,
-  type ExpenseReport,
-  type ExpenseStatements,
-} from '../../src/core/expense/validation';
+} from '@/modules/expense/schemas/reconciliation-validation';
+import { ExpenseStatements } from '@/modules/expense/schemas/report-validation';
 import {
   expenseEntriesCsv,
-  expenseReportPdf,
   expenseStatementsCsv,
-  expenseStatementsPdf,
-  expenseFundReconciliationCsv,
-  formatSignedRupees,
-} from '../../src/core/expense/documents';
+} from '@/modules/expense/server/book-csv-exports';
+import { formatSignedRupees } from '@/modules/expense/server/export-format';
+import { expenseFundReconciliationCsv } from '@/modules/expense/server/fund-csv-exports';
+import { expenseReportPdf } from '@/modules/expense/server/report-pdf-exports';
+import { expenseStatementsPdf } from '@/modules/expense/server/statement-pdf-exports';
 
 const id = '11111111-1111-4111-8111-111111111111';
 const entry: ExpenseEntry = {

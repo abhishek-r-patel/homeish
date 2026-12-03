@@ -7,13 +7,13 @@ import {
   nextPatrolRounds,
   zonedTimeToUtc,
   type PatrolRoundSchedule,
-} from '../../src/core/patrol/rounds';
+} from '../../src/modules/patrol/server/rounds';
 import {
   normalizePatrolCode,
   patrolQrPayload,
   patrolScanInputSchema,
   patrolScheduleInputSchema,
-} from '../../src/core/patrol/validation';
+} from '../../src/modules/patrol/schemas/validation';
 
 const GATE = '00000000-0000-4000-8000-000000000001';
 const TERRACE = '00000000-0000-4000-8000-000000000002';

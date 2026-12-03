@@ -1,6 +1,6 @@
 // Show the P50.6 role-limited major-works summary without consent detail.
-import { MajorWorksSummaryView } from '@/components/major-works/summary-view';
-import { getMajorWorksSummary } from '@/core/major-works/operations';
+import { MajorWorksSummaryView } from '@/modules/major-works/components/summary-view';
+import { getMajorWorksSummary } from '@/modules/major-works/server/summary-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 
 export const metadata = {

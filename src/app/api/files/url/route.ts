@@ -6,24 +6,24 @@ import {
   isBillingQrPath,
   isSocietyLogoPath,
 } from '../../../../core/files/attachments';
-import { readBillingPaymentDetails } from '../../../../core/billing/queries';
+import { readBillingPaymentDetails } from '@/modules/billing/server/queries';
 import { runFileRoute } from '../../../../core/files/http';
 import { authorizeRequest } from '../../../../core/permissions/authorize';
 import type { RequestContext } from '../../../../core/tenancy/request-context';
-import { authoriseTenancyDocumentView } from '../../../../core/tenancy/moves/files';
-import { tenancyDocumentPathSchema } from '../../../../core/tenancy/moves/validation';
-import { authoriseTransferDocumentView } from '../../../../core/tenancy/transfers/files';
-import { transferFilePathSchema } from '../../../../core/tenancy/transfers/validation';
-import { authoriseParkingPhotoView } from '../../../../core/parking/files';
-import { parkingPhotoPathSchema } from '../../../../core/parking/validation';
-import { authorisePatrolPhotoView } from '../../../../core/patrol/files';
-import { patrolPhotoPathSchema } from '../../../../core/patrol/validation';
-import { authoriseMeteringPhotoView } from '../../../../core/metering/files';
-import { meteringPhotoPathSchema } from '../../../../core/metering/validation';
-import { authoriseHandoverFileView } from '../../../../core/structure/handover-files';
-import { handoverFilePathSchema } from '../../../../core/structure/handover-validation';
-import { authoriseAmenityDepositEvidenceView } from '../../../../core/amenity/deposit-files';
-import { amenityDepositEvidencePathSchema } from '../../../../core/amenity/validation';
+import { authoriseTenancyDocumentView } from '@/modules/tenancy/server/moves/files';
+import { tenancyDocumentPathSchema } from '@/modules/tenancy/schemas/moves/validation';
+import { authoriseTransferDocumentView } from '@/modules/tenancy/server/transfers/files';
+import { transferFilePathSchema } from '@/modules/tenancy/schemas/transfers/validation';
+import { authoriseParkingPhotoView } from '@/modules/parking/server/files';
+import { parkingPhotoPathSchema } from '@/modules/parking/schemas/validation';
+import { authorisePatrolPhotoView } from '@/modules/patrol/server/files';
+import { patrolPhotoPathSchema } from '@/modules/patrol/schemas/validation';
+import { authoriseMeteringPhotoView } from '@/modules/metering/server/files';
+import { meteringPhotoPathSchema } from '@/modules/metering/schemas/validation';
+import { authoriseHandoverFileView } from '@/modules/structure/server/handover-files';
+import { handoverFilePathSchema } from '@/modules/structure/schemas/handover-validation';
+import { authoriseAmenityDepositEvidenceView } from '@/modules/amenity/server/deposit-files';
+import { amenityDepositEvidencePathSchema } from '@/modules/amenity/schemas/validation';
 
 const viewSchema = z.discriminatedUnion('bucket', [
   z

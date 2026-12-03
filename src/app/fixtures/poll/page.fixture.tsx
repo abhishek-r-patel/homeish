@@ -6,14 +6,14 @@ import {
   PollAdminDetailView,
   PollAdminListView,
   NewPollView,
-} from '@/components/poll/admin';
-import { PollDraftEditor } from '@/components/poll/editor';
+} from '@/modules/poll/components/admin';
+import { PollDraftEditor } from '@/modules/poll/components/editor';
 import {
   PollRepresentativesView,
   ResidentPollDetailView,
   ResidentPollListView,
-} from '@/components/poll/resident';
-import { PollRouteState } from '@/components/poll/shared';
+} from '@/modules/poll/components/resident';
+import { PollRouteState } from '@/modules/poll/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 import type { ServerActionResult } from '@/core/actions/server-action';
@@ -28,7 +28,7 @@ import type {
   PollResults,
   PollStatus,
   PollVotingType,
-} from '@/core/poll/validation';
+} from '@/modules/poll/schemas/validation';
 
 const roleSchema = z.enum(['resident', 'admin', 'committee']);
 const scenarioSchema = z.enum([

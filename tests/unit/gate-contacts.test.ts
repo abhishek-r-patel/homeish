@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   gateContactPhoneSchema,
   gateContactsSchema,
-} from '../../src/core/guards/gate-contacts';
+} from '../../src/modules/guards/server/gate-contacts';
 
 describe('gate contacts', () => {
   it.each(['+91 98765-43210', '112', '0123 4567 89'])(

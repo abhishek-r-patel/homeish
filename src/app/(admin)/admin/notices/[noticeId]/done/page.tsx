@@ -5,8 +5,8 @@ import { ResultScreen } from '@/components/ui/result-screen';
 import {
   noticeAudienceLabel,
   noticeDateTime,
-} from '@/components/notices/notice-list-item';
-import { getNoticeDetail } from '@/core/notices/operations';
+} from '@/modules/notices/components/notice-list-item';
+import { getNoticeDetail } from '@/modules/notices/server/reads';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 

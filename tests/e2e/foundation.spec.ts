@@ -110,8 +110,21 @@ test('foundation fixture stays accessible and fits supported widths', async ({
       element.style.setProperty('font-size', `${size * 2}px`, 'important');
     }
   });
+  const scaledOverflow = await page.evaluate(() => ({
+    width: document.documentElement.scrollWidth,
+    targets: Array.from(document.querySelectorAll<HTMLElement>('body *'))
+      .filter(
+        (element) =>
+          element.getBoundingClientRect().right > window.innerWidth + 1,
+      )
+      .map(
+        (element) =>
+          `${element.tagName.toLowerCase()}.${element.className} right=${Math.round(element.getBoundingClientRect().right)} width=${Math.round(element.getBoundingClientRect().width)}`,
+      ),
+  }));
   expect(
-    await page.evaluate(() => document.documentElement.scrollWidth),
+    scaledOverflow.width,
+    scaledOverflow.targets.join('\n'),
   ).toBeLessThanOrEqual(320);
 });
 
@@ -168,11 +181,37 @@ test('foundation controls support keyboard, focus, calendar and file interaction
   await expect(filtersTrigger).toBeFocused();
 
   await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByLabel('Sample option').selectOption('second');
+  await expect(page.getByLabel('Sample option')).toHaveValue('second');
+  const combobox = page.getByRole('combobox', {
+    name: 'Sample searchable option',
+  });
+  await combobox.fill('Synthetic');
+  await page.getByRole('option', { name: 'Synthetic Second' }).click();
+  await expect(combobox).toHaveValue('Synthetic Second');
+  await page.getByText('Fixture checkbox', { exact: true }).click();
+  await expect(page.getByLabel('Fixture checkbox')).toBeChecked();
+  await page.getByText('Fixture switch', { exact: true }).click();
+  await expect(page.getByLabel('Fixture switch')).toBeChecked();
+  await page.getByText('Radio two', { exact: true }).click();
+  await expect(page.getByLabel('Radio two')).toBeChecked();
+  await page.getByLabel('Digit 1 of 6').fill('123456');
+  await expect(page.getByLabel('Digit 1 of 6')).toHaveValue('1');
+  await expect(page.getByLabel('Digit 6 of 6')).toHaveValue('6');
+  await page.getByLabel('Digit 6 of 6').press('Backspace');
+  await expect(page.getByLabel('Digit 6 of 6')).toHaveValue('');
+
   await page.locator('#fixture-date-picker-expanded').click();
   const calendar = page.getByRole('dialog', { name: 'Choose a date' });
   await calendar.getByRole('button', { name: /16 January 2026/ }).click();
   await expect(page.locator('#fixture-date-picker-value')).toContainText(
     '16 January 2026',
+  );
+  await page.locator('#fixture-date-range-expanded').click();
+  await page.getByRole('button', { name: '7 days' }).click();
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.locator('#fixture-date-range-value')).not.toHaveText(
+    '2026-01-01 to 2026-01-31',
   );
 
   await page.locator('#fixture-upload').setInputFiles({

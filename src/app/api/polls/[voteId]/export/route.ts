@@ -2,12 +2,10 @@
 import { z } from 'zod';
 import { parseModuleInput } from '@/core/db/validated-rpc';
 import { runDownloadRoute } from '@/core/files/download';
-import {
-  pollExportCsv,
-  pollExportFileName,
-  pollExportPdf,
-} from '@/core/poll/exports';
-import { getPollExport } from '@/core/poll/operations';
+import { pollExportFileName } from '@/modules/poll/server/poll-export-common';
+import { pollExportCsv } from '@/modules/poll/server/poll-export-csv';
+import { pollExportPdf } from '@/modules/poll/server/poll-export-pdf';
+import { getPollExport } from '@/modules/poll/server/poll-read-operations';
 
 export const runtime = 'nodejs';
 

@@ -3,8 +3,8 @@
 
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { BillingSetup } from '@/components/billing/setup';
-import { BillDetail } from '@/components/billing/bill-detail';
+import { BillingSetup } from '@/modules/billing/components/setup';
+import { BillDetail } from '@/modules/billing/components/bill-detail';
 import { Banner } from '@/components/ui/feedback';
 import {
   billingSettingsUpdateInputSchema,
@@ -14,7 +14,7 @@ import {
   type BillingSettings,
   type ChargeType,
   type PaymentDetails,
-} from '@/core/billing/validation';
+} from '@/modules/billing/schemas/validation';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const initialDetails: PaymentDetails = {

@@ -14,17 +14,17 @@ import {
   type HomeServicesDirectory,
   type HomeServicesManagedProvider,
   type HomeServicesProviderDetail,
-} from '@/core/home-services/validation';
-import { HomeServicesAdminView } from '@/components/home-services/admin';
+} from '@/modules/home-services/schemas/validation';
+import { HomeServicesAdminView } from '@/modules/home-services/components/admin';
 import {
   HomeServicesDirectoryView,
   HomeServicesProviderView,
-} from '@/components/home-services/resident';
+} from '@/modules/home-services/components/resident';
 import {
   HomeServicesRouteState,
   type HomeServicesActions,
   type HomeServicesRouteStateKind,
-} from '@/components/home-services/shared';
+} from '@/modules/home-services/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 

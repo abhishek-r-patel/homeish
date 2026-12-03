@@ -1,13 +1,17 @@
 // Validate the six P56 CSV lists into server-safe, all-or-nothing import rows.
+import { parseResidentsCsv } from '@/modules/members/server/residents-csv';
+import { parseUnitsCsv } from '@/modules/structure/server/units-csv';
 import { z } from 'zod';
-import { parseResidentsCsv } from '../members/residents-csv';
-import { parseUnitsCsv } from '../structure/units-csv';
-import { parseCsvRecords } from './parse';
+import { parseAssets } from './asset-import';
 import {
-  MAX_BULK_IMPORT_BYTES,
-  MAX_BULK_IMPORT_ROWS,
+  addIssue,
+  isUnit,
+  parseBoolean,
+  readRows,
+  rupeesToPaise,
+} from './bulk-import-helpers';
+import {
   type BulkImportContext,
-  type BulkImportIssue,
   type BulkImportKind,
   type BulkImportPreview,
   type BulkImportRow,
@@ -24,102 +28,6 @@ export {
   type BulkImportPreview,
   type BulkImportRow,
 } from './bulk-import-shared';
-
-function fileIssue(message: string): BulkImportPreview {
-  return { rows: [], issues: [{ rowNumber: 1, field: 'file', message }] };
-}
-
-function readRows(
-  csv: string,
-  requiredHeaders: readonly string[],
-):
-  | { records: Array<Record<string, string>>; issues: BulkImportIssue[] }
-  | BulkImportPreview {
-  if (new TextEncoder().encode(csv).byteLength > MAX_BULK_IMPORT_BYTES) {
-    return fileIssue('CSV files must be 512 KB or smaller.');
-  }
-  let parsed: string[][];
-  try {
-    parsed = parseCsvRecords(csv);
-  } catch (error) {
-    return fileIssue(
-      error instanceof Error ? error.message : 'CSV format is invalid.',
-    );
-  }
-  if (parsed.length < 2) {
-    return fileIssue('Add a header and at least one data row.');
-  }
-  if (parsed.length - 1 > MAX_BULK_IMPORT_ROWS) {
-    return fileIssue(
-      `Import no more than ${MAX_BULK_IMPORT_ROWS} rows at a time.`,
-    );
-  }
-  const headers = parsed[0]?.map((header) => header.trim().toLowerCase()) ?? [];
-  if (headers[0]?.startsWith('\uFEFF')) headers[0] = headers[0].slice(1);
-  if (
-    headers.length !== requiredHeaders.length ||
-    requiredHeaders.some((header) => !headers.includes(header)) ||
-    new Set(headers).size !== headers.length
-  ) {
-    return {
-      rows: [],
-      issues: [
-        {
-          rowNumber: 1,
-          field: 'header',
-          message: `Use the template columns: ${requiredHeaders.join(', ')}.`,
-        },
-      ],
-    };
-  }
-  const indexes = new Map(headers.map((header, index) => [header, index]));
-  const records = parsed.slice(1).map((values, index) => {
-    const record: Record<string, string> = {};
-    for (const header of headers) {
-      record[header] = values[indexes.get(header) ?? -1]?.trim() ?? '';
-    }
-    if (values.length !== headers.length) {
-      record.__row_error__ = 'This row has a different number of columns.';
-    }
-    record.__row_number__ = String(index + 2);
-    return record;
-  });
-  return { records, issues: [] };
-}
-
-function isUnit(
-  unit: BulkImportContext['units'][number],
-  blocks: BulkImportContext['blocks'],
-  blockName: string,
-  number: string,
-) {
-  const block = blockName
-    ? blocks.find((item) => item.name === blockName)
-    : undefined;
-  return unit.number === number && unit.block_id === (block?.id ?? null);
-}
-
-function parseBoolean(value: string): boolean | null {
-  if (['yes', 'true'].includes(value.toLowerCase())) return true;
-  if (['no', 'false'].includes(value.toLowerCase())) return false;
-  if (!value) return false;
-  return null;
-}
-
-function rupeesToPaise(value: string): number | null {
-  if (!/^\d+(\.\d{1,2})?$/.test(value)) return null;
-  const amount = Math.round(Number(value) * 100);
-  return amount > 0 && Number.isSafeInteger(amount) ? amount : null;
-}
-
-function addIssue(
-  issues: BulkImportIssue[],
-  rowNumber: number,
-  field: string,
-  message: string,
-) {
-  issues.push({ rowNumber, field, message });
-}
 
 function parseOpeningDues(
   csv: string,
@@ -385,116 +293,6 @@ function parseStaff(
       idLastFour,
     });
     if (domestic) phones.add(record.phone!);
-  }
-  return { rows, issues };
-}
-
-function parseAssets(
-  csv: string,
-  context: BulkImportContext,
-): BulkImportPreview {
-  const result = readRows(csv, [
-    'category',
-    'name',
-    'location',
-    'make',
-    'model',
-    'serial_number',
-    'purchase_date',
-    'purchase_cost',
-    'supplier',
-    'warranty_end_date',
-    'status',
-    'notes',
-  ]);
-  if ('rows' in result) return result;
-  const rows: BulkImportRow[] = [];
-  const issues = [...result.issues];
-  for (const record of result.records) {
-    const rowNumber = Number(record.__row_number__);
-    if (record.__row_error__) {
-      addIssue(issues, rowNumber, 'row', record.__row_error__);
-      continue;
-    }
-    const category = context.assetCategories.find(
-      (item) => item.name === record.category,
-    );
-    const cost = record.purchase_cost
-      ? rupeesToPaise(record.purchase_cost)
-      : null;
-    if (!category) {
-      addIssue(issues, rowNumber, 'category', 'Choose an active category.');
-    }
-    if (!record.name || record.name.length > 120) {
-      addIssue(issues, rowNumber, 'name', 'Enter a name up to 120 characters.');
-    }
-    if (!record.location || record.location.length > 120) {
-      addIssue(
-        issues,
-        rowNumber,
-        'location',
-        'Enter a location up to 120 characters.',
-      );
-    }
-    for (const field of ['purchase_date', 'warranty_end_date'] as const) {
-      if (record[field] && !z.iso.date().safeParse(record[field]).success) {
-        addIssue(issues, rowNumber, field, 'Use a valid YYYY-MM-DD date.');
-      }
-    }
-    if (record.purchase_cost && cost === null) {
-      addIssue(
-        issues,
-        rowNumber,
-        'purchase_cost',
-        'Enter a positive amount with at most two decimal places.',
-      );
-    }
-    if (
-      record.purchase_date &&
-      record.warranty_end_date &&
-      record.warranty_end_date < record.purchase_date
-    ) {
-      addIssue(
-        issues,
-        rowNumber,
-        'warranty_end_date',
-        'The warranty cannot end before purchase.',
-      );
-    }
-    if (!['active', 'under_repair', 'retired'].includes(record.status ?? '')) {
-      addIssue(
-        issues,
-        rowNumber,
-        'status',
-        'Choose active, under_repair, or retired.',
-      );
-    }
-    if ((record.notes?.length ?? 0) > 1000) {
-      addIssue(
-        issues,
-        rowNumber,
-        'notes',
-        'Use no more than 1,000 characters.',
-      );
-    }
-    if (issues.some((issue) => issue.rowNumber === rowNumber) || !category) {
-      continue;
-    }
-    rows.push({
-      rowNumber,
-      categoryId: category.id,
-      name: record.name!,
-      location: record.location!,
-      make: record.make || null,
-      model: record.model || null,
-      serialNumber: record.serial_number || null,
-      purchaseDate: record.purchase_date || null,
-      purchaseCostPaise: cost,
-      supplier: record.supplier || null,
-      warrantyEndDate: record.warranty_end_date || null,
-      status: record.status!,
-      notes: record.notes || null,
-    });
   }
   return { rows, issues };
 }

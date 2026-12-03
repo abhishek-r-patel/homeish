@@ -4,24 +4,26 @@
 import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
 import { ValidationError } from '@/core/errors';
-import { getDirectoryResidents } from '@/core/directory/operations';
-import type {
-  DirectoryPage,
-  DirectoryResident,
-} from '@/core/directory/validation';
 import {
   getDirectoryEmergencyContacts,
   getDirectoryMyHouseholds,
   getDirectoryMyPreferences,
-  deactivateDirectoryEmergencyContact,
-  deactivateDirectoryVehicle,
+  getDirectoryResidents,
   getDirectoryVehicles,
   lookupDirectoryVehicle,
+} from '@/modules/directory/server/read-operations';
+import type {
+  DirectoryPage,
+  DirectoryResident,
+} from '@/modules/directory/schemas/validation';
+import {
+  deactivateDirectoryEmergencyContact,
+  deactivateDirectoryVehicle,
   saveDirectoryEmergencyContact,
   saveDirectoryVehicle,
-  setDirectoryVisibility,
   verifyDirectoryVehicle,
-} from '@/core/directory/operations';
+} from '@/modules/directory/server/write-operations';
+import { setDirectoryVisibility } from '@/modules/directory/server/privacy-operations';
 
 function value(formData: FormData, key: string) {
   const result = formData.get(key);

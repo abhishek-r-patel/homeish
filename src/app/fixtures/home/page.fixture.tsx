@@ -1,15 +1,15 @@
 // Exercise the resident home with synthetic data without accessing hosted services.
 'use client';
 
-import { Suspense, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { ResidentShell } from '@/components/app-shells';
-import { ResidentHome } from '@/components/home/resident-home';
 import { HomeRealtimeRefresh } from '@/components/home/realtime-refresh';
+import { ResidentHome } from '@/components/home/resident-home';
 import { LanguageProvider } from '@/components/language-provider';
+import { ResidentShell } from '@/components/shell-views';
 import { Banner } from '@/components/ui/feedback';
 import type { ResidentHomeSnapshot } from '@/core/home/validation';
 import { getRoleNavigation, type ModuleKey } from '@/core/modules';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect } from 'react';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const residentId = 'd0d55fc3-0751-4b79-86c1-5b3e25942392';

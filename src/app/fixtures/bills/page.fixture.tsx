@@ -1,9 +1,9 @@
 // Preview the resident Bills holo total with exact synthetic money.
-import { ResidentShell } from '@/components/app-shells';
-import { ResidentBillsTotalCard } from '@/components/billing/resident-total-card';
 import { LanguageProvider } from '@/components/language-provider';
+import { ResidentShell } from '@/components/shell-views';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleKey } from '@/core/modules';
+import { ResidentBillsTotalCard } from '@/modules/billing/components/resident-total-card';
 
 const modules: ModuleKey[] = ['core', 'billing', 'visitor', 'service_request'];
 

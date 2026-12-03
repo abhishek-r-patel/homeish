@@ -4,7 +4,7 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import { setEventRsvp } from '@/core/event/operations';
+import { setEventRsvp } from '@/modules/event/server/operations';
 import { rupeesFromPaise } from '@/lib/money';
 
 export async function setEventRsvpAction(form: FormData) {

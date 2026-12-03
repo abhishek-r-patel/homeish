@@ -1,15 +1,17 @@
 // Verify request form contracts reject invalid locations, attachments, assignments, ratings and daily checks.
 import { describe, expect, it } from 'vitest';
+import { serviceRequestSettingsSchema } from '../../src/modules/service-requests/schemas/validation';
 import {
   serviceRequestAssignInputSchema,
-  serviceRequestCategoryInputSchema,
   serviceRequestCreateInputSchema,
   serviceRequestLogInputSchema,
   serviceRequestRateInputSchema,
+} from '../../src/modules/service-requests/schemas/input-validation';
+import { serviceRequestCategoryInputSchema } from '../../src/modules/service-requests/schemas/record-validation';
+import {
   serviceRequestRoundCheckInputSchema,
-  serviceRequestSettingsSchema,
   serviceRequestTargetsInputSchema,
-} from '../../src/core/service-requests/validation';
+} from '../../src/modules/service-requests/schemas/report-validation';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const unitId = '5a696d6f-774c-41d1-ae47-6254d4a8f4cf';

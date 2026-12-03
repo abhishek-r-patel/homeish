@@ -3,29 +3,39 @@
 import { runServerAction } from '@/core/actions/server-action';
 import { ValidationError } from '@/core/errors';
 import {
-  addMajorWorksQuote,
-  addMajorWorksProposalFile,
-  addMajorWorksSpendTag,
-  chooseMajorWorksQuote,
-  createMajorWorksConsentPoll,
-  removeMajorWorksQuote,
-  removeMajorWorksSpendTag,
-  saveMajorWorksCriteria,
   saveMajorWorksAudit,
+  voidMajorWorksAudit,
+} from '@/modules/major-works/server/audit-operations';
+import {
+  addMajorWorksSpendTag,
+  removeMajorWorksSpendTag,
   saveMajorWorksProject,
-  saveMajorWorksProposal,
-  saveMajorWorksScores,
-  saveMajorWorksScenario,
-  saveMajorWorksMilestone,
-  recordMajorWorksConsent,
   setMajorWorksProjectBudget,
   setMajorWorksProjectStatus,
-  setMajorWorksProposalStage,
+} from '@/modules/major-works/server/project-operations';
+import {
+  createMajorWorksConsentPoll,
+  recordMajorWorksConsent,
   setMajorWorksConsentMethod,
+} from '@/modules/major-works/server/proposal-consent-operations';
+import {
+  addMajorWorksProposalFile,
+  saveMajorWorksProposal,
+  setMajorWorksProposalStage,
+} from '@/modules/major-works/server/proposal-lifecycle-operations';
+import {
   archiveMajorWorksProposal,
+  saveMajorWorksMilestone,
+} from '@/modules/major-works/server/proposal-milestone-operations';
+import {
+  addMajorWorksQuote,
+  chooseMajorWorksQuote,
+  removeMajorWorksQuote,
+  saveMajorWorksCriteria,
+  saveMajorWorksScores,
   transitionMajorWorksScoring,
-  voidMajorWorksAudit,
-} from '@/core/major-works/operations';
+} from '@/modules/major-works/server/quote-scoring-operations';
+import { saveMajorWorksScenario } from '@/modules/major-works/server/scenario-operations';
 
 function input(form: FormData): unknown {
   const raw = form.get('input');

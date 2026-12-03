@@ -38,7 +38,12 @@ export type ErrorLogWrite = Pick<
       | 'device'
       | 'request_id'
     >
-  >;
+  > & {
+    problem_label?: string;
+  };
+type ErrorLogWriteWithProblem = ErrorLogInsert & {
+  problem_label?: string | null;
+};
 
 function scrubSnapshot(
   value: Json | null | undefined,
@@ -92,7 +97,7 @@ function scrubDevice(device: Json | null | undefined): Json | null | undefined {
 
 export async function writeErrorLog(entry: ErrorLogWrite): Promise<void> {
   const route = entry.route?.split('?')[0];
-  const { error } = await privilegedClient.from('error_logs').insert({
+  const compatibleRecord: ErrorLogInsert = {
     reference_id: scrubLogText(entry.reference_id),
     source: entry.source,
     severity: entry.severity,
@@ -106,7 +111,30 @@ export async function writeErrorLog(entry: ErrorLogWrite): Promise<void> {
     app_version: entry.app_version ? scrubLogText(entry.app_version) : null,
     device: scrubDevice(entry.device),
     request_id: entry.request_id ? scrubLogText(entry.request_id) : null,
-  });
+  };
+  const record: ErrorLogWriteWithProblem = {
+    ...compatibleRecord,
+    problem_label:
+      'problem_label' in entry && typeof entry.problem_label === 'string'
+        ? scrubLogText(entry.problem_label)
+        : null,
+  };
+  // shortcut: the committed generated types predate this nullable column; remove the cast after the migration is applied and types are regenerated.
+  const { error } = await privilegedClient
+    .from('error_logs')
+    .insert(record as ErrorLogInsert);
+  if (
+    error &&
+    (error.code === 'PGRST204' || error.message.includes('problem_label'))
+  ) {
+    const { error: compatibleError } = await privilegedClient
+      .from('error_logs')
+      .insert(compatibleRecord);
+    if (compatibleError) {
+      throw new Error('Failed to write an error log entry.');
+    }
+    return;
+  }
   if (error) {
     throw new Error('Failed to write an error log entry.');
   }

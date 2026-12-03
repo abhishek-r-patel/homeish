@@ -1,11 +1,11 @@
 // Show monthly communication figures across notices, meetings, events, SOS, service requests and the contact log.
 'use client';
-import { StatTile } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
-import { formatLocalizedDate } from '@/core/i18n/format';
+import { StatTile } from '@/components/ui/record-display';
 import type { CommunicationDashboard } from '@/core/communication/validation';
 import { COMMUNICATION_HREF } from '@/core/communication/validation';
+import { formatLocalizedDate } from '@/core/i18n/format';
 
 function shiftMonth(month: string, delta: number) {
   const [year, value] = month.split('-').map(Number);

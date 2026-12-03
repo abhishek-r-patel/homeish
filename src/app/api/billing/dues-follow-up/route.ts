@@ -1,7 +1,7 @@
 // Download the admin dues follow-up list (P43.3) as CSV; administrators only, every export audited with its row count.
 import { runDownloadRoute } from '@/core/files/download';
-import { getBillingDuesFollowUp } from '@/core/billing/collection-operations';
-import { billingDuesFollowUpCsv } from '@/core/billing/collection-validation';
+import { getBillingDuesFollowUp } from '@/modules/billing/server/collection-operations';
+import { billingDuesFollowUpCsv } from '@/modules/billing/schemas/collection-validation';
 
 export const runtime = 'nodejs';
 

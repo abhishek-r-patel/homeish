@@ -4,10 +4,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { LanguageProvider } from '@/components/language-provider';
-import { GuestPassShare } from '@/components/visitor/guest-pass-share';
-import type { GuestPassShareChannel } from '@/components/visitor/guest-pass-share';
+import { GuestPassShare } from '@/modules/visitor/components/guest-pass-share';
+import type { GuestPassShareChannel } from '@/modules/visitor/components/guest-pass-share';
 import { Banner } from '@/components/ui/feedback';
-import { CallGate } from '@/components/guards/call-gate';
+import { CallGate } from '@/modules/guards/components/call-gate';
 
 const qrCode =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';

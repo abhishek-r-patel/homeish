@@ -6,19 +6,19 @@ import {
   LanguageContext,
   type LanguageContextValue,
 } from '../../src/components/language-context';
-import { ResidentDirectory } from '../../src/components/directory/resident-directory';
-import { JobResult } from '../../src/components/structure/job-result';
+import { ResidentDirectory } from '../../src/modules/directory/components/resident-directory';
+import { JobResult } from '../../src/modules/structure/components/job-result';
 import {
   billingDate,
   billingMoney,
   billingPeriod,
   billingTimestamp,
-} from '../../src/components/billing/presentation';
-import { useTenancyPresentation } from '../../src/components/tenancy/presentation';
+} from '../../src/modules/billing/components/presentation';
+import { useTenancyPresentation } from '../../src/modules/tenancy/components/presentation';
 import {
   paymentDetailsInputSchema,
   rupeesSchema,
-} from '../../src/core/billing/validation';
+} from '../../src/modules/billing/schemas/validation';
 import {
   translateFeedbackMessage,
   translateMessage,

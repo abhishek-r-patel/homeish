@@ -2,7 +2,7 @@
 import {
   PATROL_PAGE_METADATA,
   PatrolAdminPage,
-} from '@/components/patrol/server-pages';
+} from '@/modules/patrol/components/server-pages';
 export const metadata = PATROL_PAGE_METADATA;
 export default function Page() {
   return <PatrolAdminPage />;

@@ -10,7 +10,7 @@ import { LANGUAGE_PREFERENCE_COOKIE, isLocale } from '@/core/i18n/locale';
 import {
   updateLanguagePreference,
   updateProfile,
-} from '@/core/members/operations';
+} from '@/modules/members/server/operations';
 import {
   saveResidentFlatSelection,
   saveStartingPlace,

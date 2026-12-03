@@ -3,7 +3,7 @@ import {
   DOCUMENT_PAGE_METADATA,
   DocumentIndexPage,
   type DocumentPageSearch,
-} from '@/components/document/server-pages';
+} from '@/modules/document/components/server-pages';
 export const metadata = DOCUMENT_PAGE_METADATA;
 export default function Page({
   searchParams,

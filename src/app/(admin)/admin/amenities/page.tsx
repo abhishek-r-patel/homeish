@@ -1,5 +1,5 @@
 // Show administrator amenity definitions and committee read-only bookings.
-import { AmenityWorkspace } from '@/components/amenity/workspace';
+import { AmenityWorkspace } from '@/modules/amenity/components/workspace';
 export const metadata = {
   title: 'Amenities | Homeish',
   robots: { index: false, follow: false },
