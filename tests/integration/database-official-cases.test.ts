@@ -13,6 +13,9 @@ describe.skipIf(!hasDatabase)('database official case log', () => {
   let societyId: string;
   let adminId: string;
   let committeeId: string;
+  let residentId: string;
+  let foreignAdminId: string;
+  let foreignSocietyId: string;
   let reviewerMembershipId: string;
   let folderId: string;
   let folderVersion: number;
@@ -25,9 +28,20 @@ describe.skipIf(!hasDatabase)('database official case log', () => {
     const fixture = await database.asSuperuser(async (client) => {
       adminId = await newAuthUser(client, 'case-admin@example.test');
       committeeId = await newAuthUser(client, 'case-committee@example.test');
+      residentId = await newAuthUser(client, 'case-resident@example.test');
+      foreignAdminId = await newAuthUser(
+        client,
+        'case-foreign-admin@example.test',
+      );
       for (const [id, email, name] of [
         [adminId, 'case-admin@example.test', 'Case Admin'],
         [committeeId, 'case-committee@example.test', 'Case Committee'],
+        [residentId, 'case-resident@example.test', 'Case Resident'],
+        [
+          foreignAdminId,
+          'case-foreign-admin@example.test',
+          'Case Foreign Admin',
+        ],
       ]) {
         await client.query(
           'insert into public.profiles(id,email,full_name) values($1,$2,$3)',
@@ -40,10 +54,21 @@ describe.skipIf(!hasDatabase)('database official case log', () => {
           [adminId],
         )
       ).rows[0]!.id;
+      foreignSocietyId = (
+        await client.query<{ id: string }>(
+          "insert into public.societies(name,created_by) values('Other Case Society',$1) returning id",
+          [foreignAdminId],
+        )
+      ).rows[0]!.id;
       await client.query(
         `insert into public.module_configs(society_id,module_key,enabled,settings)
          values($1,'core',true,'{}'),($1,'document',true,'{}')`,
         [societyId],
+      );
+      await client.query(
+        `insert into public.module_configs(society_id,module_key,enabled,settings)
+         values($1,'core',true,'{}'),($1,'document',true,'{}')`,
+        [foreignSocietyId],
       );
       await client.query(
         "insert into public.memberships(society_id,user_id,roles,status) values($1,$2,'{admin}','active')",
@@ -55,6 +80,14 @@ describe.skipIf(!hasDatabase)('database official case log', () => {
           [societyId, committeeId],
         )
       ).rows[0]!.id;
+      await client.query(
+        "insert into public.memberships(society_id,user_id,roles,status) values($1,$2,'{resident}','active')",
+        [societyId, residentId],
+      );
+      await client.query(
+        "insert into public.memberships(society_id,user_id,roles,status) values($1,$2,'{admin}','active')",
+        [foreignSocietyId, foreignAdminId],
+      );
       return { adminId, societyId };
     });
     await database.asRole(
@@ -163,15 +196,59 @@ describe.skipIf(!hasDatabase)('database official case log', () => {
         )
       ).code,
     ).toBe('42501');
-    const deniedDocument = await dbError(
-      database.asRole('authenticated', { sub: committeeId }, (client) =>
-        client.query('select public.document_get($1,$2)', [
-          societyId,
-          documentId,
-        ]),
-      ),
-    );
-    expect(deniedDocument.code).toBe('P0002');
+    for (const userId of [committeeId, residentId]) {
+      const workspace = (
+        await database.asRole('authenticated', { sub: userId }, (client) =>
+          client.query<{
+            workspace: { folders: Array<{ id: string }> };
+          }>('select public.document_workspace_get($1) as workspace', [
+            societyId,
+          ]),
+        )
+      ).rows[0]!.workspace;
+      expect(workspace.folders.some((folder) => folder.id === folderId)).toBe(
+        false,
+      );
+    }
+    expect(
+      (
+        await dbError(
+          database.asRole('authenticated', { sub: foreignAdminId }, (client) =>
+            client.query('select public.document_workspace_get($1)', [
+              societyId,
+            ]),
+          ),
+        )
+      ).code,
+    ).toBe('42501');
+    for (const userId of [committeeId, residentId, foreignAdminId]) {
+      const deniedCode = userId === foreignAdminId ? '42501' : 'P0002';
+      expect(
+        (
+          await dbError(
+            database.asRole('authenticated', { sub: userId }, (client) =>
+              client.query('select public.document_get($1,$2)', [
+                societyId,
+                documentId,
+              ]),
+            ),
+          )
+        ).code,
+      ).toBe(deniedCode);
+      expect(
+        (
+          await dbError(
+            database.asRole('authenticated', { sub: userId }, (client) =>
+              client.query('select public.document_download_issue($1,$2,$3)', [
+                societyId,
+                versionId,
+                crypto.randomUUID(),
+              ]),
+            ),
+          )
+        ).code,
+      ).toBe(deniedCode);
+    }
   });
 
   it('runs case reminders and cleans only opted-in old closed cases', async () => {

@@ -2087,11 +2087,11 @@ The free plan keeps only two databases running at once. Once live runs, testdb a
 
 **Added 2026-12-03 for the homepage (P62.17, implemented and verified locally):** keep the approved copy and behaviour, replace the old visual treatment with the app-style Holo header and theme switch, one Holo facts card, shared Accordion and Beta chip, Remix/module icon tiles, token motion and matching light/dark screenshots. No route, table, setting, enquiry rule or demo-state change.
 
-**<a id="d-99"></a>D-99 — P44 rollback floor (Approved 2026-12-03; P44.8 planned):** D-75 left a compatibility-only rollback build open: an older build that reads the saved `expiry_reminders_enabled` setting and keeps `admin_only` folders private. A recheck found that such a build can never be used. `main` and live still run the 2026-11-18 build, which predates both P44 and the redesign; the redesign starts live from an empty database (DEPLOYMENT 3), and builds from before it cannot run against its schema. The owner chose to close the gate by decision:
+**<a id="d-99"></a>D-99 — P44 rollback floor (Approved 2026-12-03; P44.8 verified locally):** D-75 left a compatibility-only rollback build open: an older build that reads the saved `expiry_reminders_enabled` setting and keeps `admin_only` folders private. A recheck found that such a build can never be used. `main` and live still run the 2026-11-18 build, which predates both P44 and the redesign; the redesign starts live from an empty database (DEPLOYMENT 3), and builds from before it cannot run against its schema. The owner chose to close the gate by decision:
 
 - The redesign's first live release is the lowest rollback point. Going below it means fixing forward, never redeploying a pre-redesign build.
 - Every later release keeps the expand/contract rule: it keeps reading settings keys and folder audiences that an earlier redesign build may have saved, and never widens an `admin_only` folder to make older code work.
-- No compatibility reader and no switch to turn P44 off are built. P44.8 adds regression tests only where none exist (saved reminder setting, admin-only folder privacy) and corrects the remaining documents.
+- No compatibility reader and no switch to turn P44 off are built. P44.8 added regression tests only where none existed (saved reminder setting, admin-only folder privacy) and corrected the remaining documents.
 
 No permission, module key, setting or out-of-scope rule changes. Owner UAT, `main` promotion and live use remain separate.
 

@@ -115,7 +115,7 @@ describe('implementation plan documentation', () => {
 
     expect(status.split('<br>')).toEqual([
       '🟠 On Beta/TestDB',
-      '📅 Scheduled: [P44.8](#p44-8) rollback floor',
+      '🟡 Verified Locally: [P44.8](#p44-8) rollback floor',
       '🚧 Blocked: rule publication waits for legal review',
       '💤 Deferred: [P44.4](#p44-4)/[P44.7](#p44-7) (Pro)',
     ]);

@@ -154,6 +154,9 @@ describe('document validation', () => {
       documentSettingsSchema.parse({ expiry_reminders_enabled: true }),
     ).toEqual({ expiry_reminders_enabled: true });
     expect(
+      documentSettingsSchema.parse({ expiry_reminders_enabled: false }),
+    ).toEqual({ expiry_reminders_enabled: false });
+    expect(
       documentSettingsSchema.safeParse({ case_reminders_enabled: true })
         .success,
     ).toBe(false);
