@@ -48,6 +48,22 @@ Rules that never change:
 
 ## 2. Release pipeline
 
+The only supported path is `feature/*` → pull request → `beta` → pull request
+→ `main`. Existing `feature-build-*` branches are also accepted into `beta`.
+Do not push directly to `beta` or `main`, and do not create a `main` pull
+request from a feature branch.
+
+Active GitHub rulesets on both branches require pull requests and the existing
+CI and CodeQL checks; they block force-pushes and deletion and have no bypass
+actors. The `release-path` check is being rolled out. For the first
+feature-to-beta policy pull request, manually verify the same-repository
+feature source and wait for the existing checks; after it merges, make
+`release-path` required on `beta`. For the first beta-to-main policy pull
+request, manually verify the head is exactly `beta` and wait for the existing
+checks; after it merges, make `release-path` required on `main`. Until required
+on a branch, its source restriction is not remotely enforced there; direct
+pushes are already blocked.
+
 1. **Feature branch.** Work happens on a feature branch. Before pushing, run the
    full local gate on its head:
 
@@ -59,22 +75,30 @@ Rules that never change:
    ```
 
    Stop the local testdb dev server first and load `.env.example` values for
-   Playwright, as CI does (`cp .env.example .env.local`). Feature-branch pushes
-   do not run CI.
+   Playwright, as CI does (`cp .env.example .env.local`). Push only the feature
+   branch, then open a pull request to `beta`. Feature-branch pushes do not run
+   CI.
 
-2. **Beta.** Fast-forward local `beta` to `origin/beta`, merge the feature branch
-   with `--no-ff`, and push. GitHub Actions runs CI (checks, database, e2e) and
-   CodeQL, and Vercel builds `beta-homeish` at the same time. Vercel does not
-   wait for CI, so treat a beta release as accepted only when CI and CodeQL are
-   green **and** the beta checks in Section 6 pass.
+2. **Beta.** After the first policy pull request, merge only when CI (checks and
+   database), e2e, CodeQL and `release-path` pass. The first policy pull
+   request is the bootstrap exception described above. GitHub Actions runs
+   these checks and Vercel builds `beta-homeish`; Vercel does not wait for CI,
+   so treat a beta release as accepted only when all required checks are green
+   **and** the beta checks in Section 6 pass. Then merge `origin/beta` back into
+   the active feature branch and push that branch. Confirm
+   `git merge-base --is-ancestor origin/beta origin/<feature-branch>` succeeds
+   before starting more feature work. That keeps every beta commit present in
+   the feature branch and leaves feature ahead of beta for the next change.
 3. **Database changes for beta** are applied to `homeish-testdb` before or with
    the beta push (Section 3).
-4. **Production.** Merge verified `beta` into `main` with `--no-ff`
-   (`chore(release): merge verified beta into main`) and push. Vercel builds
-   `homeish`. Production migrations are applied first (Section 3). For the
-   current redesign, keep `main` on the existing app until the owner confirms
-   the new design and its new phases are complete and separately approves
-   promotion from beta.
+4. **Production.** After the owner separately approves promotion, open a pull
+   request from verified `beta` to `main`. For the first policy promotion,
+   manually verify the head is exactly `beta` and wait for CI, e2e and CodeQL;
+   after it merges, make `release-path` required on `main`. Later promotions
+   must also pass `release-path`. Vercel builds `homeish`. Production
+   migrations are applied first (Section 3). For the current redesign, keep
+   `main` on the existing app until the owner confirms the new design and its
+   new phases are complete and separately approves promotion from beta.
 5. Nothing is committed, pushed or merged, and no hosted migration is applied,
    without the owner's approval (AGENTS.md).
 
@@ -91,7 +115,7 @@ schema. An empty database is set up with the fresh install below instead.
 | 1    | Pass `npm run test:integration:local` (every migration on PostgreSQL 17) | Same commit already applied to testdb and verified on beta     |
 | 2    | `npm run db:list` to see pending migrations                              | Take a fresh backup and confirm the last nightly off-site copy |
 | 3    | `npm run db:push` (add `-- --yes` only in agent mode, after approval)    | Apply from the approved operator session with the live profile |
-| 4    | Deploy the app (push `beta`)                                             | Deploy the app (push `main`)                                   |
+| 4    | Merge the approved pull request to `beta`                                | Merge the approved pull request to `main`                      |
 | 5    | `npm run db:types:check` stays clean                                     | `npm run integrity:check` against live; check `/api/health`    |
 
 Order matters: **migrate first, then deploy code.** Every migration must keep
