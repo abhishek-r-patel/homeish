@@ -138,10 +138,10 @@ test('shares the public footer without leaking sign-in onto unavailable hosts', 
   await expect(footer).toContainText('Homeish by Abhishek Patel');
   await expect(
     footer.getByRole('link', { name: 'Privacy policy' }),
-  ).toHaveAttribute('href', 'http://localhost:3000/privacy');
+  ).toHaveAttribute('href', '/privacy');
   await expect(footer.getByRole('link', { name: 'Contact' })).toHaveAttribute(
     'href',
-    'http://localhost:3000/#your-society',
+    '/#your-society',
   );
   await expect(footer.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
     'href',

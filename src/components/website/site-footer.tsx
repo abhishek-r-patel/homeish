@@ -10,13 +10,20 @@ export function SiteFooter({
   websiteOrigin,
   showSignIn = false,
   demoHref,
+  linkToWebsiteOrigin = false,
 }: {
   websiteOrigin: string;
   showSignIn?: boolean;
   demoHref?: string;
+  linkToWebsiteOrigin?: boolean;
 }) {
-  const privacyHref = new URL('/privacy', websiteOrigin).href;
-  const contactHref = new URL('/#your-society', websiteOrigin).href;
+  const homeHref = linkToWebsiteOrigin ? websiteOrigin : '/';
+  const privacyHref = linkToWebsiteOrigin
+    ? new URL('/privacy', websiteOrigin).href
+    : '/privacy';
+  const contactHref = linkToWebsiteOrigin
+    ? new URL('/#your-society', websiteOrigin).href
+    : '/#your-society';
 
   return (
     <footer className="border-t border-rule">
@@ -25,7 +32,7 @@ export function SiteFooter({
           <a
             aria-label="Homeish website"
             className="inline-flex min-h-12 items-center"
-            href={websiteOrigin}
+            href={homeHref}
           >
             <Brand />
           </a>

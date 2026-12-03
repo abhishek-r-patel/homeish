@@ -102,10 +102,12 @@ export function PrivacyPage({
   contactEmail = null,
   websiteOrigin,
   showSignIn = false,
+  linkToWebsiteOrigin = false,
 }: {
   contactEmail?: string | null;
   websiteOrigin: string;
   showSignIn?: boolean;
+  linkToWebsiteOrigin?: boolean;
 }) {
   return (
     <>
@@ -161,7 +163,11 @@ export function PrivacyPage({
           </a>
         </p>
       </main>
-      <SiteFooter showSignIn={showSignIn} websiteOrigin={websiteOrigin} />
+      <SiteFooter
+        linkToWebsiteOrigin={linkToWebsiteOrigin}
+        showSignIn={showSignIn}
+        websiteOrigin={websiteOrigin}
+      />
     </>
   );
 }

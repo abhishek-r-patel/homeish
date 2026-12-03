@@ -31,7 +31,11 @@ export function SocietyHomePage({
           Sign in
         </a>
       </main>
-      <SiteFooter showSignIn websiteOrigin={websiteOrigin} />
+      <SiteFooter
+        linkToWebsiteOrigin
+        showSignIn
+        websiteOrigin={websiteOrigin}
+      />
     </>
   );
 }

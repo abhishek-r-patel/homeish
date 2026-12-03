@@ -50,7 +50,7 @@ export function EnvironmentPage({
           Back to the Homeish website
         </a>
       </main>
-      <SiteFooter websiteOrigin={websiteOrigin} />
+      <SiteFooter linkToWebsiteOrigin websiteOrigin={websiteOrigin} />
     </>
   );
 }

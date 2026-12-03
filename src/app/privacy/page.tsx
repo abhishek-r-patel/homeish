@@ -29,6 +29,7 @@ export default async function Page() {
     notFound();
   return (
     <PrivacyPage
+      linkToWebsiteOrigin={surface !== 'website'}
       showSignIn={surface === 'website' || surface === 'society'}
       websiteOrigin={siteOrigin('website', host, configuration)}
     />

@@ -507,7 +507,11 @@ export function MarketingPage({
           </div>
         </section>
       </main>
-      <SiteFooter websiteOrigin={websiteOrigin} showSignIn={!isBeta} />
+      <SiteFooter
+        linkToWebsiteOrigin={isBeta}
+        websiteOrigin={websiteOrigin}
+        showSignIn={!isBeta}
+      />
     </>
   );
 }
