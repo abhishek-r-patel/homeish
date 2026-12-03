@@ -17,6 +17,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  release-path:
+    name: release-path
+    if: github.event_name == 'pull_request' && (github.base_ref == 'beta' || github.base_ref == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.1
+      - run: node scripts/check-release-path.mjs
+        env:
+          RELEASE_BASE_REF: ${{ github.base_ref }}
+          RELEASE_HEAD_REF: ${{ github.head_ref }}
+          RELEASE_REPOSITORY: ${{ github.repository }}
+          RELEASE_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
