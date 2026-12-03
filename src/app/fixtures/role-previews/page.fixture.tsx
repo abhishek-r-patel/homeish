@@ -9,6 +9,7 @@ import {
   HousekeepingShell,
   ResidentShell,
 } from '@/components/shell-views';
+import { ModuleIconTile } from '@/components/ui/module-icon';
 import { Card, StatTile } from '@/components/ui/record-display';
 import type { ModuleKey } from '@/core/modules';
 import { useSearchParams } from 'next/navigation';
@@ -50,20 +51,39 @@ function Preview() {
   const actions =
     role === 'resident'
       ? [
-          'Pre-approve a guest',
-          'View my bill',
-          'Raise a request',
-          'My household',
+          { label: 'Pre-approve a guest', moduleKey: 'visitor' as const },
+          { label: 'View my bill', moduleKey: 'billing' as const },
+          { label: 'Raise a request', moduleKey: 'service_request' as const },
+          { label: 'My household', moduleKey: 'core' as const },
         ]
       : role === 'guard'
-        ? ['Log visitor', 'Log delivery', 'Gate rounds', 'Vehicle check']
+        ? [
+            { label: 'Log visitor', moduleKey: 'visitor' as const },
+            { label: 'Log delivery', moduleKey: 'delivery' as const },
+            { label: 'Gate rounds', moduleKey: 'patrol' as const },
+            { label: 'Vehicle check', moduleKey: 'parking' as const },
+          ]
         : role === 'housekeeping'
-          ? ['Record stock', 'Log issue', 'View inventory', 'Open requests']
+          ? [
+              { label: 'Record stock', moduleKey: 'housekeeping' as const },
+              {
+                label: 'Log issue',
+                moduleKey: 'service_request' as const,
+              },
+              {
+                label: 'View inventory',
+                moduleKey: 'housekeeping' as const,
+              },
+              {
+                label: 'Open requests',
+                moduleKey: 'service_request' as const,
+              },
+            ]
           : [
-              'Post a notice',
-              'Review payments',
-              'Generate bills',
-              'Add expense',
+              { label: 'Post a notice', moduleKey: 'notice' as const },
+              { label: 'Review payments', moduleKey: 'billing' as const },
+              { label: 'Generate bills', moduleKey: 'billing' as const },
+              { label: 'Add expense', moduleKey: 'expense' as const },
             ];
 
   return (
@@ -94,12 +114,10 @@ function Preview() {
             {actions.map((action) => (
               <div
                 className="grid min-h-24 content-between rounded-md border border-rule bg-surface p-space-4 font-semibold"
-                key={action}
+                key={action.label}
               >
-                <span aria-hidden="true" className="text-title text-brand">
-                  →
-                </span>
-                {action}
+                <ModuleIconTile moduleKey={action.moduleKey} size="sm" />
+                {action.label}
               </div>
             ))}
           </div>

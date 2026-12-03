@@ -90,12 +90,19 @@ test('supports the skip link and keyboard FAQ use with reduced motion', async ({
   const question = page.getByText('Why is Try demo unavailable?', {
     exact: true,
   });
-  await question.focus();
+  const summary = question.locator('..');
+  const disclosure = question.locator('xpath=../..');
+  await summary.focus();
   await page.keyboard.press('Enter');
-  await expect(question.locator('..')).toHaveAttribute('open', '');
-  await expect(question.locator('..')).toContainText('button stays disabled');
+  await expect(disclosure).toHaveAttribute('open', '');
+  await expect(disclosure).toContainText('button stays disabled');
   await page.keyboard.press('Space');
-  await expect(question.locator('..')).not.toHaveAttribute('open', '');
+  await expect(disclosure).not.toHaveAttribute('open', '');
+  await expect(page.locator('.holo-surface')).toHaveCount(1);
+  await expect(page.locator('.holo-surface')).toHaveCSS(
+    'animation-name',
+    'none',
+  );
   expect(
     await page.evaluate(
       () => getComputedStyle(document.documentElement).scrollBehavior,
@@ -120,6 +127,51 @@ test('links the marketing footer to an accessible privacy policy', async ({
   await expect(googleSection).toContainText('drive.file');
   await expect(googleSection).toContainText('Limited Use requirements');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('shares the public footer without leaking sign-in onto unavailable hosts', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('Homeish. A little more like home.');
+  await expect(footer).toContainText('Homeish by Abhishek Patel');
+  await expect(
+    footer.getByRole('link', { name: 'Privacy policy' }),
+  ).toHaveAttribute('href', '/privacy');
+  await expect(footer.getByRole('link', { name: 'Contact' })).toHaveAttribute(
+    'href',
+    '/#your-society',
+  );
+  await expect(footer.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
+    'href',
+    '/login',
+  );
+  await expect(footer.getByRole('link', { name: 'Demo' })).toHaveCount(0);
+  await expect(page.getByText('Not open for live society use.')).toHaveCount(0);
+
+  await page.goto('/privacy');
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: 'Sign in' }),
+  ).toBeVisible();
+
+  await page.goto('http://maplewood.localhost:3000/');
+  const unavailableFooter = page.getByRole('contentinfo');
+  await expect(
+    unavailableFooter.getByRole('link', { name: 'Sign in' }),
+  ).toHaveCount(0);
+  await expect(
+    unavailableFooter.getByRole('link', { name: 'Privacy policy' }),
+  ).toHaveAttribute('href', 'http://localhost:3000/privacy');
+
+  await page.goto('http://demo.localhost:3000/');
+  const demoFooter = page.getByRole('contentinfo');
+  await expect(
+    demoFooter.getByRole('link', { name: 'Contact' }),
+  ).toHaveAttribute('href', 'http://localhost:3000/#your-society');
+  await expect(demoFooter.getByRole('link', { name: 'Sign in' })).toHaveCount(
+    0,
+  );
 });
 
 test('renders the email-code sign-in screen accessibly', async ({ page }) => {
@@ -163,13 +215,24 @@ test('returns an unauthenticated session to sign-in without an open redirect', a
 test('marketing reflows from phone to desktop and society-address errors stay explicit', async ({
   page,
 }) => {
-  await page.goto('/');
-  for (const width of [320, 390, 768, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(width);
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  for (const theme of ['light', 'dark'] as const) {
+    await page.context().addCookies([
+      {
+        name: 'homeish-theme',
+        value: theme,
+        domain: '127.0.0.1',
+        path: '/',
+      },
+    ]);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    }
   }
   await page.setViewportSize({ width: 390, height: 900 });
   await page

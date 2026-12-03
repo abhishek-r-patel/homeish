@@ -1,5 +1,6 @@
 // Public privacy policy, including the Google API user-data disclosure.
 import { Brand } from '@/components/ui/brand';
+import { SiteFooter } from '@/components/website/site-footer';
 import Link from 'next/link';
 
 export const privacyEffectiveDate = '24 November 2026';
@@ -99,14 +100,20 @@ function sections(contactEmail: string | null): {
 
 export function PrivacyPage({
   contactEmail = null,
+  websiteOrigin,
+  showSignIn = false,
+  linkToWebsiteOrigin = false,
 }: {
   contactEmail?: string | null;
+  websiteOrigin: string;
+  showSignIn?: boolean;
+  linkToWebsiteOrigin?: boolean;
 }) {
   return (
     <>
       <header className="border-b border-rule">
         <div className="mx-auto flex max-w-content-marketing items-center px-space-5 py-space-5">
-          <Link aria-label="Homeish home" href="/">
+          <Link aria-label="Homeish home" href={websiteOrigin}>
             <Brand />
           </Link>
         </div>
@@ -156,6 +163,11 @@ export function PrivacyPage({
           </a>
         </p>
       </main>
+      <SiteFooter
+        linkToWebsiteOrigin={linkToWebsiteOrigin}
+        showSignIn={showSignIn}
+        websiteOrigin={websiteOrigin}
+      />
     </>
   );
 }

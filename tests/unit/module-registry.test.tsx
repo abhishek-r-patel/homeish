@@ -302,6 +302,14 @@ describe('module registry', () => {
   });
 
   it('validates settings through each module schema', () => {
+    expect(parseModuleSettings('document', {})).toEqual({});
+    expect(
+      parseModuleSettings('document', { expiry_reminders_enabled: true }),
+    ).toEqual({ expiry_reminders_enabled: true });
+    expect(
+      parseModuleSettings('document', { expiry_reminders_enabled: false }),
+    ).toEqual({ expiry_reminders_enabled: false });
+
     expect(parseModuleSettings('staff', {})).toEqual({});
     expect(
       parseModuleSettings('staff', { resident_approval_required: true }),

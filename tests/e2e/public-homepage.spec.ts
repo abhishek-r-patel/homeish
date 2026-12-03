@@ -43,6 +43,31 @@ test('shows the refreshed homepage and saves a public enquiry accessibly', async
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test('uses one Holo facts card, the shared Beta chip and matching themed previews', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/public-homepage?surface=beta');
+  await expect(page.locator('.holo-surface')).toHaveCount(1);
+  await expect(page.getByText('Beta', { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Switch to dark theme' }),
+  ).toBeVisible();
+  await expect(page.locator('img[data-preview-theme="light"]')).toHaveCount(14);
+  await expect(page.locator('img[data-preview-theme="dark"]')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByText('Dark theme selected.')).toBeVisible();
+  await expect(page.locator('img[data-preview-theme="dark"]')).toHaveCount(14);
+  await expect(
+    page.getByRole('button', { name: 'Switch to light theme' }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('img[data-preview-theme="dark"]')).toHaveCount(14);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
 test('lets the developer configure the website and manage private enquiries', async ({
   page,
 }) => {

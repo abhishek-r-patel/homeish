@@ -28,6 +28,13 @@ const place = {
   label: 'Flat A-101',
   unitId: 'a0d55fc3-0751-4b79-86c1-5b3e25942392',
 };
+const contact = {
+  name: 'Green Meadows',
+  address: '12 Lake View Road',
+  city: 'Bengaluru',
+  contactEmail: 'office@example.test',
+  contactPhone: '+91 90000 00000',
+};
 
 function Fixture() {
   const params = useSearchParams();
@@ -63,7 +70,7 @@ function Fixture() {
   if (params.get('role') === 'housekeeping') {
     return (
       <LanguageProvider initialLocale="en" mode="device">
-        <HousekeepingShell enabledModules={modules}>
+        <HousekeepingShell enabledModules={modules} societyContact={contact}>
           <section className="grid min-w-0 gap-space-4">
             <h1 className="text-heading font-semibold">Today’s work</h1>
             <CallGate
@@ -84,6 +91,7 @@ function Fixture() {
         enabledModules={modules}
         places={[place]}
         societies={[{ id: place.societyId, name: place.societyName }]}
+        societyContact={params.get('contact') === 'missing' ? null : contact}
       >
         <Card title="Resident frame">
           Synthetic society content for shell checks.

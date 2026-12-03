@@ -1,6 +1,7 @@
 // Shared status, identity and record display components.
 'use client';
 
+import type { ReactNode } from 'react';
 import { useUiTranslator } from './language';
 
 type StatusTone = 'success' | 'warning' | 'danger' | 'neutral' | 'info';
@@ -288,6 +289,21 @@ type StatusChipProps = {
   status: ProductStatus;
   detail?: string;
 };
+
+type ChipProps = {
+  children: ReactNode;
+  tone?: StatusTone;
+};
+
+export function Chip({ children, tone = 'neutral' }: ChipProps) {
+  return (
+    <span
+      className={`inline-flex min-h-6 items-center rounded-sm px-space-2 text-micro font-semibold ${toneClasses[tone]}`}
+    >
+      {children}
+    </span>
+  );
+}
 
 export function StatusChip({ status, detail }: StatusChipProps) {
   const { translate } = useUiTranslator();

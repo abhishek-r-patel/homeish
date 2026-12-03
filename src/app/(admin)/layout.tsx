@@ -49,6 +49,7 @@ export default async function AdminLayout({
         places={shellData.places}
         quickActions={quickActions}
         societies={shellData.societies}
+        societyContact={shellData.societyContact}
         switchPlace={switchPlaceAction}
         switchSociety={switchSocietyAction}
       >

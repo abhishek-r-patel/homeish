@@ -115,7 +115,8 @@ describe('implementation plan documentation', () => {
 
     expect(status.split('<br>')).toEqual([
       '🟠 On Beta/TestDB',
-      '🚧 Rule publication: legal review',
+      '🟡 Verified Locally: [P44.8](#p44-8) rollback floor',
+      '🚧 Blocked: rule publication waits for legal review',
       '💤 Deferred: [P44.4](#p44-4)/[P44.7](#p44-7) (Pro)',
     ]);
   });
@@ -124,7 +125,9 @@ describe('implementation plan documentation', () => {
     expect(cellsForPhase(PLAN, 'P36')[8]).toContain(
       '💤 Deferred: [P36.6](#p36-6)/[P36.8](#p36-8)',
     );
-    expect(cellsForPhase(PLAN, 'P51')[8]).toContain('🚧 Legal review pending');
+    expect(cellsForPhase(PLAN, 'P51')[8]).toContain(
+      '🚧 Blocked: legal review pending',
+    );
     expect(cellsForPhase(PLAN, 'P57')[8]).toContain(
       '🚧 Blocked: [P57.6](#p57-6) until demo setup [P61.7](#p61-7)',
     );
@@ -174,7 +177,7 @@ describe('implementation plan documentation', () => {
       );
       expect(buildsOnCell, `${phase} prerequisites`).toMatch(/\]\(#p/);
       expect(status.split('<br>')[0], `${phase} status`).toMatch(
-        /^(🔵 In Progress|🟠 On Beta\/TestDB|🟡 Verified Locally|⬜ Planned)$/,
+        /^(🔵 In progress|🟠 On Beta\/TestDB|🟡 Verified Locally|⬜ Planned)$/,
       );
 
       for (const [, anchor] of requirementCell.matchAll(

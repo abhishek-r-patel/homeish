@@ -158,7 +158,11 @@ expand/contract rule.
 
 For normal expand/contract releases, rolling the app back one release is safe
 without touching the database. Builds from before the redesign fresh start
-(Section 3) cannot run against the new schema.
+(Section 3) cannot run against the new schema. D-99 therefore sets the
+redesign's first live release as the lowest rollback point; below that, fix
+forward instead of redeploying a pre-redesign build. Every later redesign
+build continues to read settings keys and folder audiences saved by an earlier
+redesign build, and rollback never widens an `admin_only` folder.
 
 ## 5. Secrets and configuration
 

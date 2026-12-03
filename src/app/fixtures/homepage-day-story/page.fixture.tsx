@@ -1,5 +1,6 @@
 // Render five synthetic close-ups for the public homepage day story.
 import { Brand } from '@/components/ui/brand';
+import { RiCheckLine } from '@remixicon/react';
 
 const moments = [
   {
@@ -57,9 +58,9 @@ export default function P58Fixture() {
           <div className="grid gap-space-4">
             <span
               aria-hidden="true"
-              className={`flex size-12 items-center justify-center rounded-full text-title font-semibold ${moment.tone}`}
+              className={`flex size-12 items-center justify-center rounded-full ${moment.tone}`}
             >
-              ✓
+              <RiCheckLine className="size-6" />
             </span>
             <div className="grid gap-space-2">
               <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">

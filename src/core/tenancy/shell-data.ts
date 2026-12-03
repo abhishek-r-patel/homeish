@@ -18,6 +18,31 @@ export interface ShellPlace {
   unitId?: string | null;
 }
 
+export async function readShellSocietyContact(
+  context: Pick<RequestContext, 'db' | 'logger' | 'societyId'>,
+) {
+  if (!context.societyId) return null;
+  const { data, error } = await context.db
+    .from('societies')
+    .select('name, address, city, contact_email, contact_phone')
+    .eq('id', context.societyId)
+    .maybeSingle();
+  if (error || !data) {
+    context.logger.warn('shell.society_contact_unavailable', {
+      societyId: context.societyId,
+      databaseCode: error?.code,
+    });
+    return null;
+  }
+  return {
+    name: data.name,
+    address: data.address,
+    city: data.city,
+    contactEmail: data.contact_email,
+    contactPhone: data.contact_phone,
+  };
+}
+
 export async function getShellData(context: RequestContext) {
   const { data, error } = await context.db
     .from('societies')
@@ -44,6 +69,7 @@ export async function getShellData(context: RequestContext) {
   const bodyNames = new Map(
     profileRows.map((row) => [row.society_id, row.managing_body_name]),
   );
+  const societyContact = await readShellSocietyContact(context);
   const societyNames = new Map(
     data.map((society) => [society.id, society.name]),
   );
@@ -132,5 +158,6 @@ export async function getShellData(context: RequestContext) {
       id: society.id,
       name: society.name,
     })),
+    societyContact,
   };
 }

@@ -1,6 +1,6 @@
 // Thin host-aware entry route for the website and environment entry screens.
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { serverEnvironment } from '@/core/config/server-env';
 import {
@@ -14,6 +14,7 @@ import { websiteContent } from '@/core/website/content';
 import { MarketingPage } from '@/core/website/marketing-page';
 import { SocietyHomePage } from '@/core/website/society-home-page';
 import { SocietyUnavailablePage } from '@/core/website/society-unavailable-page';
+import { THEME_COOKIE } from '@/core/theme';
 
 async function requestSite() {
   const host = (await headers()).get('host');
@@ -76,8 +77,10 @@ export default async function HomePage() {
     );
   }
   if (surface === 'website' || surface === 'beta') {
+    const savedTheme = (await cookies()).get(THEME_COOKIE)?.value;
     return (
       <MarketingPage
+        initialTheme={savedTheme === 'dark' ? 'dark' : 'light'}
         isBeta={surface === 'beta'}
         websiteOrigin={websiteOrigin}
       />
