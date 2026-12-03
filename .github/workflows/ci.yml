@@ -98,12 +98,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs: database-shard
+    if: always()
     steps:
+      - run: test "${{ needs.database-shard.result }}" = "success"
       - run: echo "All database integration shards passed."
 
-  e2e:
+  e2e-shard:
+    name: e2e shard ${{ matrix.shard }}/4
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -124,4 +131,15 @@ jobs:
       # The hosted Ubuntu image already has Chrome's system libraries, so skip --with-deps
       # and its slow apt download; cached browsers make this a no-op after the first run.
       - run: npx playwright install chromium
-      - run: npm run e2e
+      - run: npm run e2e -- --shard=${{ matrix.shard }}/4
+
+  # Keeps the branch-protection check name. always() makes a failed or cancelled shard fail
+  # this check instead of skipping it, because GitHub treats a skipped required check as passed.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: e2e-shard
+    if: always()
+    steps:
+      - run: test "${{ needs.e2e-shard.result }}" = "success"
+      - run: echo "All browser test shards passed."

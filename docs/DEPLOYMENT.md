@@ -59,7 +59,9 @@ actors. `release-path` is now required on `beta` with checks, database, e2e and
 CodeQL. Beta requires its PR checks to be up to date with the target branch.
 Full CI runs on pull requests and on pushes to `main`, but not again on pushes
 to `beta`; CodeQL still runs on pull requests, pushes to both protected
-branches and its weekly schedule. For the first beta-to-main policy pull
+branches and its weekly schedule. CI splits database and browser tests into
+four parallel shards each; the `database` and `e2e` summary checks pass only
+when every shard passes. For the first beta-to-main policy pull
 request, manually verify the head is exactly `beta` and wait for the existing
 checks; after it merges, make `release-path` required on `main`. Main's source
 restriction is not remotely enforced until that first promotion; direct pushes
