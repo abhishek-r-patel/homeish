@@ -70,6 +70,7 @@ export default async function HousekeepingLayout({
         quickActions={quickActions}
         showPettyCash={showPettyCash}
         societies={shellData.societies}
+        societyContact={shellData.societyContact}
         switchPlace={switchPlaceAction}
         switchSociety={switchSocietyAction}
       >

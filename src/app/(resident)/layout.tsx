@@ -29,6 +29,7 @@ export default async function ResidentLayout({
         quickActions={quickActions}
         showPettyCash={showPettyCash}
         societies={shellData.societies}
+        societyContact={shellData.societyContact}
         switchPlace={switchPlaceAction}
         switchSociety={switchSocietyAction}
       >

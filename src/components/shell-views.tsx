@@ -16,6 +16,7 @@ import {
   type SocietyShellProps,
   type Translate,
 } from './app-shells';
+import { AppFooter } from './app-footer';
 import { BottomNavigation, MoreMenu, SideNavigation } from './shell-navigation';
 import { TopBar } from './shell-topbar';
 
@@ -33,6 +34,7 @@ export function SocietyShell({
   switchPlace,
   showPettyCash = false,
   societies = [],
+  societyContact,
   unreadNotifications,
 }: SocietyShellProps) {
   const { locale, translate } = useLanguage();
@@ -138,6 +140,13 @@ export function SocietyShell({
           ) : null}
           {children}
         </main>
+        {!isGuard ? (
+          <AppFooter
+            className={`mx-auto hidden px-space-4 expanded:block ${shellMainClasses}`}
+            contact={societyContact}
+            translate={translate}
+          />
+        ) : null}
       </div>
       {!isGuard ? (
         <BottomNavigation
@@ -151,6 +160,15 @@ export function SocietyShell({
       ) : null}
       <MoreMenu
         activeSocietyId={activeSocietyId}
+        footer={
+          isGuard ? null : (
+            <AppFooter
+              contact={societyContact}
+              includeHelp={false}
+              translate={translate}
+            />
+          )
+        }
         items={moreItems}
         onSocietyChange={onSocietyChange}
         onOpenChange={setMoreOpen}

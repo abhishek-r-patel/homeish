@@ -9,7 +9,7 @@ import {
 } from '@remixicon/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Dialog } from './ui/dialog';
 
 import {
@@ -258,6 +258,7 @@ export function BottomNavigation({
 export function MoreMenu({
   activeSocietyId,
   dark = false,
+  footer,
   items,
   onSocietyChange,
   switchSociety: switchSocietyServer,
@@ -272,6 +273,7 @@ export function MoreMenu({
 }: {
   activeSocietyId?: string;
   dark?: boolean;
+  footer?: ReactNode;
   items: readonly ShellNavigationItem[];
   onSocietyChange?: (societyId: string) => void;
   switchSociety?: (societyId: string) => Promise<{
@@ -430,6 +432,7 @@ export function MoreMenu({
             </li>
           </>
         ) : null}
+        {footer ? <li>{footer}</li> : null}
       </ul>
     </Dialog>
   );

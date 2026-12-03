@@ -33,6 +33,7 @@ import type { ServerActionResult } from '../core/actions/server-action';
 
 export type SocietyShellProps = {
   activeSocietyId?: string;
+  societyContact?: SocietyContact | null;
   children: ReactNode;
   enabledModules?: readonly ModuleKey[];
   onSocietyChange?: (societyId: string) => void;
@@ -61,6 +62,14 @@ export type SocietyShellProps = {
 export type SocietyOption = {
   id: string;
   name: string;
+};
+
+export type SocietyContact = {
+  name: string;
+  address: string | null;
+  city: string | null;
+  contactEmail: string | null;
+  contactPhone: string | null;
 };
 
 export type PlaceOption = {
