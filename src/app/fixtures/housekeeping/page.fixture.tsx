@@ -89,6 +89,7 @@ export default function InventoryFixturePage() {
   };
   return (
     <main className="mx-auto grid min-h-dvh w-full max-w-content-default gap-space-5 px-space-4 py-space-6 text-ink">
+      <title>Housekeeping fixture | Homeish</title>
       <Banner title="Synthetic inventory fixture" tone="info">
         Development-only in-memory data. No database records are written. Reload
         to reset.
