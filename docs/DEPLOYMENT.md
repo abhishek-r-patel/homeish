@@ -56,10 +56,14 @@ request from a feature branch.
 Active GitHub rulesets on both branches require pull requests and the existing
 CI and CodeQL checks; they block force-pushes and deletion and have no bypass
 actors. `release-path` is now required on `beta` with checks, database, e2e and
-CodeQL. For the first beta-to-main policy pull request, manually verify the
-head is exactly `beta` and wait for the existing checks; after it merges, make
-`release-path` required on `main`. Main's source restriction is not remotely
-enforced until that first promotion; direct pushes are already blocked.
+CodeQL. Beta requires its PR checks to be up to date with the target branch.
+Full CI runs on pull requests and on pushes to `main`, but not again on pushes
+to `beta`; CodeQL still runs on pull requests, pushes to both protected
+branches and its weekly schedule. For the first beta-to-main policy pull
+request, manually verify the head is exactly `beta` and wait for the existing
+checks; after it merges, make `release-path` required on `main`. Main's source
+restriction is not remotely enforced until that first promotion; direct pushes
+are already blocked.
 
 1. **Feature branch.** Work happens on a feature branch. Before pushing, run the
    full local gate on its head:
@@ -76,12 +80,14 @@ enforced until that first promotion; direct pushes are already blocked.
    branch, then open a pull request to `beta`. Feature-branch pushes do not run
    CI.
 
-2. **Beta.** Merge only when CI (checks and database), e2e, CodeQL and
-   `release-path` pass. GitHub Actions runs these checks and Vercel builds
-   `beta-homeish`; Vercel does not wait for CI, so treat a beta release as
-   accepted only when all required checks are green **and** the beta checks in
-   Section 6 pass. Then merge `origin/beta` back into the active feature branch
-   and push that branch. Confirm
+2. **Beta.** Merge only when the PR's checks (including checks, database, e2e,
+   CodeQL and `release-path`) pass. The beta ruleset requires these checks to
+   be up to date with `beta` before merging. After merge, CodeQL runs on the
+   beta push, but the full CI suite does not repeat; Vercel builds
+   `beta-homeish`. Vercel does not wait for CI, so treat a beta release as
+   accepted only when all required PR checks are green **and** the beta checks
+   in Section 6 pass. Then merge `origin/beta` back into the active feature
+   branch and push that branch. Confirm
    `git merge-base --is-ancestor origin/beta origin/<feature-branch>` succeeds
    before starting more feature work. That keeps every beta commit present in
    the feature branch and leaves feature ahead of beta for the next change.

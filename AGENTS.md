@@ -54,11 +54,14 @@ not open a pull request into `main` from anything except `beta`. The `beta` pull
 existing `feature-build-*` branches remain supported. Active GitHub rulesets
 require pull requests and CI/CodeQL checks on both protected branches, block
 force-pushes and deletion, and have no bypass actors. The `release-path` check
-is required on `beta`, together with checks, database, e2e and CodeQL. For the
-first beta-to-main policy PR, manually verify the head is exactly `beta`;
-after it merges, make `release-path` required on `main`. Main's source
-restriction is therefore not remotely enforced until that first promotion;
-direct pushes are already blocked on both branches.
+is required on `beta`, together with checks, database, e2e and CodeQL. Beta's
+required checks must be up to date with the target branch. Full CI runs on pull
+requests and on pushes to `main`, but not again on pushes to `beta`; CodeQL
+still runs on pull requests, pushes to both protected branches and its weekly
+schedule. For the first beta-to-main policy PR, manually verify the head is
+exactly `beta`; after it merges, make `release-path` required on `main`. Main's
+source restriction is therefore not remotely enforced until that first
+promotion; direct pushes are already blocked on both branches.
 
 When the owner explicitly asks to commit, push, or promote work:
 
