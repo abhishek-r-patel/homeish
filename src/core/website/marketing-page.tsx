@@ -8,6 +8,7 @@ import { Chip } from '@/components/ui/data-display';
 import { ModuleIconTile } from '@/components/ui/module-icon';
 import { WebsiteEnquiryForm } from '@/components/website/enquiry-form';
 import { WebsiteContactActions } from '@/components/website/contact-actions';
+import { SiteFooter } from '@/components/website/site-footer';
 import {
   MarketingPreviewImage,
   MarketingThemeSwitch,
@@ -506,18 +507,7 @@ export function MarketingPage({
           </div>
         </section>
       </main>
-      <footer className="border-t border-rule">
-        <div className="mx-auto flex max-w-content-marketing flex-wrap items-center justify-between gap-space-4 px-space-5 py-space-6 text-caption text-ink-muted">
-          <p>{copy.tagline}</p>
-          <Link
-            className="inline-flex min-h-12 items-center underline underline-offset-4"
-            href="/privacy"
-          >
-            {copy.labels.privacy}
-          </Link>
-          <p>{copy.footerAvailability}</p>
-        </div>
-      </footer>
+      <SiteFooter websiteOrigin={websiteOrigin} showSignIn={!isBeta} />
     </>
   );
 }

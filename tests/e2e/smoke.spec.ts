@@ -129,6 +129,51 @@ test('links the marketing footer to an accessible privacy policy', async ({
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test('shares the public footer without leaking sign-in onto unavailable hosts', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('Homeish. A little more like home.');
+  await expect(footer).toContainText('Homeish by Abhishek Patel');
+  await expect(
+    footer.getByRole('link', { name: 'Privacy policy' }),
+  ).toHaveAttribute('href', 'http://localhost:3000/privacy');
+  await expect(footer.getByRole('link', { name: 'Contact' })).toHaveAttribute(
+    'href',
+    'http://localhost:3000/#your-society',
+  );
+  await expect(footer.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
+    'href',
+    '/login',
+  );
+  await expect(footer.getByRole('link', { name: 'Demo' })).toHaveCount(0);
+  await expect(page.getByText('Not open for live society use.')).toHaveCount(0);
+
+  await page.goto('/privacy');
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: 'Sign in' }),
+  ).toBeVisible();
+
+  await page.goto('http://maplewood.localhost:3000/');
+  const unavailableFooter = page.getByRole('contentinfo');
+  await expect(
+    unavailableFooter.getByRole('link', { name: 'Sign in' }),
+  ).toHaveCount(0);
+  await expect(
+    unavailableFooter.getByRole('link', { name: 'Privacy policy' }),
+  ).toHaveAttribute('href', 'http://localhost:3000/privacy');
+
+  await page.goto('http://demo.localhost:3000/');
+  const demoFooter = page.getByRole('contentinfo');
+  await expect(
+    demoFooter.getByRole('link', { name: 'Contact' }),
+  ).toHaveAttribute('href', 'http://localhost:3000/#your-society');
+  await expect(demoFooter.getByRole('link', { name: 'Sign in' })).toHaveCount(
+    0,
+  );
+});
+
 test('renders the email-code sign-in screen accessibly', async ({ page }) => {
   await page.goto('/login');
   await expect(

@@ -354,7 +354,6 @@ export const websiteContent = {
   closingDescription:
     'Built to help every part of a society keep work moving, with clear limits and no claims about work that is not available yet.',
   tagline: 'Homeish. A little more like home.',
-  footerAvailability: 'Not open for live society use.',
 } as const;
 
 export const demoExample = {
