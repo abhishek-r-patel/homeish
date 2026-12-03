@@ -54,12 +54,11 @@ not open a pull request into `main` from anything except `beta`. The `beta` pull
 existing `feature-build-*` branches remain supported. Active GitHub rulesets
 require pull requests and CI/CodeQL checks on both protected branches, block
 force-pushes and deletion, and have no bypass actors. The `release-path` check
-is being rolled out. For the first feature-to-beta policy PR, manually verify
-the same-repository feature source; after it merges, make `release-path`
-required on `beta`. For the first beta-to-main policy PR, manually verify the
-head is exactly `beta`; after it merges, make `release-path` required on
-`main`. Until required on a branch, its source restriction is not remotely
-enforced there; direct pushes are already blocked.
+is required on `beta`, together with checks, database, e2e and CodeQL. For the
+first beta-to-main policy PR, manually verify the head is exactly `beta`;
+after it merges, make `release-path` required on `main`. Main's source
+restriction is therefore not remotely enforced until that first promotion;
+direct pushes are already blocked on both branches.
 
 When the owner explicitly asks to commit, push, or promote work:
 
@@ -67,7 +66,7 @@ When the owner explicitly asks to commit, push, or promote work:
 2. Write each message with the rules in `.vscode/settings.json` (`type (scope): summary` subject with a space before the scope, 2–6 imperative bullets, no `Co-authored-by` or other trailers, mixed-commit type precedence `feat > fix > perf > refactor > build > ci > test > docs > style > chore`).
 3. Show the proposed commits and messages, and wait for the owner's confirmation.
 4. After confirmation, go one step at a time and only continue when the previous step is green:
-   - commit to the feature branch, run the full local gate on its head (`npm run check`, `npm run test:integration:local`, `npm run build`, `npx playwright test`), push it, and open a pull request to `beta`; for the first policy PR only, manually verify the same-repository feature source and wait for the existing CI, database, e2e and CodeQL checks, then make `release-path` required on `beta`;
+   - commit to the feature branch, run the full local gate on its head (`npm run check`, `npm run test:integration:local`, `npm run build`, `npx playwright test`), push it, and open a pull request to `beta`; wait for checks, database, e2e, CodeQL and `release-path`;
    - merge the approved pull request to `beta` and wait for the beta deployment and checks to pass; then merge `origin/beta` back into the feature branch, push it, and confirm that `git merge-base --is-ancestor origin/beta origin/feature-build-2` (or the active feature branch) succeeds before starting more feature work;
    - only after the owner confirms the redesign and its new phases are complete and separately approves promotion, open a pull request from `beta` to `main`; for the first policy promotion only, manually verify the head is exactly `beta` and wait for the existing CI, e2e and CodeQL checks, then make `release-path` required on `main`; later promotions must also pass `release-path`.
 5. If any step fails, stop, report it and fix it on the feature branch with approval before continuing.
