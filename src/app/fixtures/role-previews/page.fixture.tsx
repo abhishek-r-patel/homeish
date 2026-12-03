@@ -1,4 +1,4 @@
-// P57 development-only role previews captured for the public website with synthetic data.
+// Render role previews captured for the public website with synthetic data.
 'use client';
 
 import { LanguageProvider } from '@/components/language-provider';

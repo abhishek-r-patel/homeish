@@ -4,7 +4,7 @@ import { expect, test } from './fixtures';
 test('switches flats and completes the atomic import stepper accessibly', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p56');
+  await page.goto('/fixtures/place-switch-csv-import');
   await page.locator('summary[aria-label^="Choose place:"]').click();
   await page.getByRole('button', { name: 'B-202 · My home' }).click();
   await expect(page.getByText('Showing B-202 · My home')).toBeVisible();

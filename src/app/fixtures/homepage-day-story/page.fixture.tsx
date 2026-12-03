@@ -1,4 +1,4 @@
-// Render five synthetic close-ups for the P58 public homepage day story.
+// Render five synthetic close-ups for the public homepage day story.
 import { Brand } from '@/components/ui/brand';
 
 const moments = [

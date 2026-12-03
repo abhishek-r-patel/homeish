@@ -1,4 +1,4 @@
-// Exercise P59 developer-only controls without a hosted society or database.
+// Exercise developer-only controls without a hosted society or database.
 'use client';
 
 import { DeveloperAuditSocietyPrompt } from '@/components/developer/audit-society-prompt';

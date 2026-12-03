@@ -6,7 +6,7 @@ test('shows P60 manager work and the same quick-create sheet from the phone bar'
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/fixtures/p60');
+  await page.goto('/fixtures/reports-updates-navigation');
   await expect(
     page.getByRole('heading', { name: 'P60 synthetic workspace' }),
   ).toBeVisible();
@@ -48,7 +48,7 @@ test('admin compact navigation keeps three direct tabs and New', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto('/fixtures/p60');
+  await page.goto('/fixtures/reports-updates-navigation');
   await page.getByRole('button', { name: 'Admin shell' }).click();
   const bottom = page.locator('nav.fixed.bottom-0');
   await expect(bottom.getByRole('link', { name: 'Dashboard' })).toBeVisible();
@@ -66,7 +66,7 @@ test('admin compact navigation keeps three direct tabs and New', async ({
 test('developer writes release notes and sees counts only', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p60-developer');
+  await page.goto('/fixtures/developer-release-notes');
   await expect(
     page.getByRole('heading', { name: 'P60 developer workspace' }),
   ).toBeVisible();

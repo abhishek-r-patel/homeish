@@ -5,7 +5,7 @@ import { expect, test } from './fixtures';
 test('shows the refreshed homepage and saves a public enquiry accessibly', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p57-homepage');
+  await page.goto('/fixtures/public-homepage');
   await expect(
     page.getByRole('heading', {
       level: 1,
@@ -46,7 +46,7 @@ test('shows the refreshed homepage and saves a public enquiry accessibly', async
 test('lets the developer configure the website and manage private enquiries', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p57-developer');
+  await page.goto('/fixtures/developer-website-settings');
   await page.getByLabel('Enquiries per network per hour').fill('8');
   await page.getByRole('button', { name: 'Save website settings' }).click();
   await expect(page.getByText('Website settings saved.')).toBeVisible();
@@ -63,7 +63,7 @@ test('lets the developer configure the website and manage private enquiries', as
 test('hides an unset contact link and retains input when the limit is reached', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p57-homepage?contact=none&state=limit');
+  await page.goto('/fixtures/public-homepage?contact=none&state=limit');
   await expect(
     page.getByText('No public email is set; use the enquiry form below.'),
   ).toBeVisible();

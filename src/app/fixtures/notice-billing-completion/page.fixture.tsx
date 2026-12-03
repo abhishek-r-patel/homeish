@@ -1,4 +1,4 @@
-// Exercise P58 notice and billing completion screens without hosted data.
+// Exercise notice and billing completion screens without hosted data.
 'use client';
 
 import { Suspense } from 'react';

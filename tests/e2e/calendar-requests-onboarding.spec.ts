@@ -5,7 +5,7 @@ import { expect, test } from './fixtures';
 test('shows P55 feature, calendar and developer controls accessibly', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p55');
+  await page.goto('/fixtures/calendar-requests-onboarding');
   await expect(
     page.getByRole('heading', { name: 'Homeish features' }),
   ).toBeVisible();

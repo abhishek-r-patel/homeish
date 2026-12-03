@@ -1,4 +1,4 @@
-// Exercise the P57 homepage and enquiry states with no hosted database or email access.
+// Exercise the public homepage and enquiry states without hosted data.
 'use client';
 
 import { Suspense } from 'react';

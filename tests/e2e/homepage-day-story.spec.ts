@@ -5,7 +5,7 @@ import { expect, test } from './fixtures';
 test('shows the approved P58 homepage additions accessibly', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p57-homepage');
+  await page.goto('/fixtures/public-homepage');
   const problems = page.getByRole('region', {
     name: 'Problems Homeish solves.',
   });
@@ -32,7 +32,9 @@ for (const scenario of [
   test(`${scenario.title} result stays safe to refresh and moves focus`, async ({
     page,
   }) => {
-    await page.goto(`/fixtures/p58-complete?kind=${scenario.kind}`);
+    await page.goto(
+      `/fixtures/notice-billing-completion?kind=${scenario.kind}`,
+    );
     const heading = page.getByRole('heading', {
       level: 1,
       name: scenario.title,

@@ -1,4 +1,4 @@
-// Exercise P59 synthetic history, undo and role-preview states without hosted data.
+// Exercise synthetic history, undo and role-preview states without hosted data.
 'use client';
 
 import { AuditHistoryList } from '@/components/audit/history-list';

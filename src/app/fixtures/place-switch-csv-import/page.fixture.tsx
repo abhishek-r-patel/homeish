@@ -1,4 +1,4 @@
-// Exercise P56 multi-flat place switching and the atomic CSV stepper with synthetic data.
+// Exercise multi-flat place switching and atomic CSV imports with synthetic data.
 'use client';
 
 import { BulkImportControl } from '@/components/home/bulk-import';
@@ -17,7 +17,7 @@ export default function P56Fixture() {
     {
       societyId: SOCIETY_ID,
       societyName: 'Synthetic Society',
-      href: '/fixtures/p56',
+      href: '/fixtures/place-switch-csv-import',
       label: 'A-101 · My home',
       active: selection === FLAT_A,
       unitId: FLAT_A,
@@ -26,7 +26,7 @@ export default function P56Fixture() {
     {
       societyId: SOCIETY_ID,
       societyName: 'Synthetic Society',
-      href: '/fixtures/p56',
+      href: '/fixtures/place-switch-csv-import',
       label: 'B-202 · My home',
       active: selection === FLAT_B,
       unitId: FLAT_B,
@@ -35,7 +35,7 @@ export default function P56Fixture() {
     {
       societyId: SOCIETY_ID,
       societyName: 'Synthetic Society',
-      href: '/fixtures/p56',
+      href: '/fixtures/place-switch-csv-import',
       label: 'All my flats · My home',
       active: selection === null,
       unitId: null,

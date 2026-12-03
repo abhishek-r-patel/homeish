@@ -1,4 +1,4 @@
-// Exercise P42 category, vendor mapping and savings forms without database writes.
+// Exercise expense-category, vendor-mapping and savings forms without writes.
 'use client';
 
 import type { ZodType } from 'zod';

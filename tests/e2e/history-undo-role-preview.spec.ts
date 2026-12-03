@@ -5,7 +5,7 @@ import { expect, test } from './fixtures';
 test('shows redacted history and confirms an allowed undo', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p59');
+  await page.goto('/fixtures/history-undo-role-preview');
   await expect(
     page.getByRole('heading', { name: 'P59 synthetic admin preview' }),
   ).toBeVisible();
@@ -23,7 +23,7 @@ test('shows redacted history and confirms an allowed undo', async ({
 test('role preview changes from the real role registry and stays inert', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p59');
+  await page.goto('/fixtures/history-undo-role-preview');
   const picker = page.getByLabel('Preview role');
   await picker.selectOption('guard');
   await expect(page.getByLabel('Guard picture')).toHaveAttribute('inert', '');
@@ -38,7 +38,7 @@ test('role preview changes from the real role registry and stays inert', async (
 test('developer sees no audit rows until a society is chosen', async ({
   page,
 }) => {
-  await page.goto('/fixtures/p59-developer');
+  await page.goto('/fixtures/developer-controls');
   await page.getByLabel('Committee can see change history').check();
   await page.getByRole('button', { name: 'Save history access' }).click();
   await expect(

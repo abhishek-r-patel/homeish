@@ -1,4 +1,4 @@
-// Exercise P57 developer website settings and private enquiry controls with synthetic data.
+// Exercise developer website settings and private enquiry controls with synthetic data.
 'use client';
 
 import {

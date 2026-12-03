@@ -1,4 +1,4 @@
-// Exercise P55 search-adjacent calendars, feature requests and onboarding with synthetic data.
+// Exercise calendar requests, feature discovery and onboarding with synthetic data.
 'use client';
 
 import {

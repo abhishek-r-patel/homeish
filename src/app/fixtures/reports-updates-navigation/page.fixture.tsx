@@ -1,4 +1,4 @@
-// Exercise P60 reports, updates, visibility and five-slot phone navigation.
+// Exercise reports, updates, visibility and phone navigation with synthetic data.
 'use client';
 
 import { ResidentModuleVisibilityControl } from '@/components/developer/module-controls';
