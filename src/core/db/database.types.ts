@@ -4707,6 +4707,7 @@ export type Database = {
           id: string;
           message: string;
           module_key: string | null;
+          problem_label: string | null;
           reference_id: string;
           request_id: string | null;
           resolve_note: string | null;
@@ -4729,6 +4730,7 @@ export type Database = {
           id?: string;
           message: string;
           module_key?: string | null;
+          problem_label?: string | null;
           reference_id: string;
           request_id?: string | null;
           resolve_note?: string | null;
@@ -4750,6 +4752,7 @@ export type Database = {
           id?: string;
           message?: string;
           module_key?: string | null;
+          problem_label?: string | null;
           reference_id?: string;
           request_id?: string | null;
           resolve_note?: string | null;
@@ -22684,6 +22687,7 @@ export type Database = {
           id: string;
           message: string;
           module_key: string | null;
+          problem_label: string | null;
           reference_id: string;
           request_id: string | null;
           resolve_note: string | null;
