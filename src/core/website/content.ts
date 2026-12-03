@@ -1,15 +1,26 @@
 // Public P57 website copy, topic-grouped registry evidence and synthetic preview assets.
 import billingPreview from '../../../public/homeish-billing-preview.jpg';
+import billingPreviewDark from '../../../public/homeish-billing-preview-dark.png';
 import adminPreview from '../../../public/homeish-admin-preview.png';
+import adminPreviewDark from '../../../public/homeish-admin-preview-dark.png';
 import committeePreview from '../../../public/homeish-committee-preview.png';
+import committeePreviewDark from '../../../public/homeish-committee-preview-dark.png';
 import guardPreview from '../../../public/homeish-guard-preview.png';
+import guardPreviewDark from '../../../public/homeish-guard-preview-dark.png';
 import housekeepingPreview from '../../../public/homeish-housekeeping-preview.png';
+import housekeepingPreviewDark from '../../../public/homeish-housekeeping-preview-dark.png';
 import residentPreview from '../../../public/homeish-resident-preview.png';
+import residentPreviewDark from '../../../public/homeish-resident-preview-dark.png';
 import dayVisitorPreview from '../../../public/homeish-day-visitor-approved.png';
+import dayVisitorPreviewDark from '../../../public/homeish-day-visitor-approved-dark.png';
 import dayDeliveryPreview from '../../../public/homeish-day-delivery-recorded.png';
+import dayDeliveryPreviewDark from '../../../public/homeish-day-delivery-recorded-dark.png';
 import dayBillPreview from '../../../public/homeish-day-bill-available.png';
+import dayBillPreviewDark from '../../../public/homeish-day-bill-available-dark.png';
 import dayRequestPreview from '../../../public/homeish-day-request-resolved.png';
+import dayRequestPreviewDark from '../../../public/homeish-day-request-resolved-dark.png';
 import dayNoticePreview from '../../../public/homeish-day-notice-read.png';
+import dayNoticePreviewDark from '../../../public/homeish-day-notice-read-dark.png';
 import {
   getRoleNavigationGroups,
   MODULE_KEYS,
@@ -20,9 +31,18 @@ const moduleGroups = getRoleNavigationGroups(['admin'], MODULE_KEYS).map(
   (group) => ({
     name: group.topic,
     modules: [
-      ...new Set(
-        group.items.map((item) => MODULE_REGISTRY[item.moduleKey].name),
-      ),
+      ...new Map(
+        group.items.map((item) => {
+          const moduleKey = item.moduleKey;
+          return [
+            moduleKey,
+            {
+              key: moduleKey,
+              name: MODULE_REGISTRY[moduleKey].name,
+            },
+          ];
+        }),
+      ).values(),
     ],
   }),
 );
@@ -75,7 +95,7 @@ export const websiteContent = {
   heroCaption:
     'Sharing payment details is not a payment confirmation. Your society administrator checks the payment first.',
   heroPreview: {
-    image: billingPreview,
+    image: { dark: billingPreviewDark, light: billingPreview },
     alt: 'Synthetic payment-details form showing Rs. 2,500 and fields for a UPI reference and payment date.',
   },
   boundariesTitle: 'Clear boundaries from the start.',
@@ -134,35 +154,38 @@ export const websiteContent = {
       name: 'Residents',
       description:
         'See your own bills, notices, bookings, visitors and requests with flat-aware navigation.',
-      image: residentPreview,
+      image: { dark: residentPreviewDark, light: residentPreview },
       alt: 'Synthetic resident Homeish dashboard with quick actions, visitor requests and upcoming dates.',
     },
     {
       name: 'Guards',
       description:
         'Keep gate actions first, with big visitor and delivery controls and no unrelated society data.',
-      image: guardPreview,
+      image: { dark: guardPreviewDark, light: guardPreview },
       alt: 'Synthetic guard dashboard with visitor, delivery, round and vehicle actions.',
     },
     {
       name: 'Committee members',
       description:
         'Review society work, meetings and reports with clear read-only limits where required.',
-      image: committeePreview,
+      image: { dark: committeePreviewDark, light: committeePreview },
       alt: 'Synthetic committee dashboard with society figures, quick actions and upcoming work.',
     },
     {
       name: 'Society administrators',
       description:
         'Manage bills, requests, people and everyday follow-through from one organized workspace.',
-      image: adminPreview,
+      image: { dark: adminPreviewDark, light: adminPreview },
       alt: 'Synthetic administrator dashboard with four figures and grouped society actions.',
     },
     {
       name: 'Housekeeping supervisors',
       description:
         'Record stock, log issues and follow daily work without seeing unrelated society areas.',
-      image: housekeepingPreview,
+      image: {
+        dark: housekeepingPreviewDark,
+        light: housekeepingPreview,
+      },
       alt: 'Synthetic housekeeping dashboard with inventory, request and daily-check actions.',
     },
   ],
@@ -175,7 +198,7 @@ export const websiteContent = {
       title: 'A guest is expected',
       description:
         'The resident approves the visitor, and the guard sees the right arrival at the gate.',
-      image: dayVisitorPreview,
+      image: { dark: dayVisitorPreviewDark, light: dayVisitorPreview },
       alt: 'Synthetic close-up showing an approved visitor expected at one flat.',
     },
     {
@@ -183,7 +206,7 @@ export const websiteContent = {
       title: 'A parcel is recorded',
       description:
         'The delivery stays traceable until the resident responds and the gate closes the handover.',
-      image: dayDeliveryPreview,
+      image: { dark: dayDeliveryPreviewDark, light: dayDeliveryPreview },
       alt: 'Synthetic close-up showing a courier delivery recorded for one resident.',
     },
     {
@@ -191,7 +214,7 @@ export const websiteContent = {
       title: 'A bill is ready',
       description:
         'The resident sees the society bill and submits payment details for the society administrator to check.',
-      image: dayBillPreview,
+      image: { dark: dayBillPreviewDark, light: dayBillPreview },
       alt: 'Synthetic close-up showing a monthly society bill available to view.',
     },
     {
@@ -199,7 +222,7 @@ export const websiteContent = {
       title: 'A request is resolved',
       description:
         'The repair moves from reported work to a clear resolved state without a separate chase thread.',
-      image: dayRequestPreview,
+      image: { dark: dayRequestPreviewDark, light: dayRequestPreview },
       alt: 'Synthetic close-up showing a resolved society maintenance request.',
     },
     {
@@ -207,7 +230,7 @@ export const websiteContent = {
       title: 'A notice is read',
       description:
         'The chosen audience can open the notice and managers can see the aggregate read count.',
-      image: dayNoticePreview,
+      image: { dark: dayNoticePreviewDark, light: dayNoticePreview },
       alt: 'Synthetic close-up showing a society notice opened by its intended audience.',
     },
   ],
@@ -219,21 +242,24 @@ export const websiteContent = {
       title: 'Calm administrator overview',
       description:
         'A grouped workspace with four figures, quick actions and the next society dates.',
-      image: adminPreview,
+      image: { dark: adminPreviewDark, light: adminPreview },
       alt: 'Synthetic administrator overview using the new Homeish grouped navigation and dashboard.',
     },
     {
       title: 'Resident-first Home',
       description:
         'Quick actions and coming work stay focused on the person’s selected flat.',
-      image: residentPreview,
+      image: { dark: residentPreviewDark, light: residentPreview },
       alt: 'Synthetic resident Home screen using the new quick-action layout.',
     },
     {
       title: 'Focused housekeeping work',
       description:
         'Supervisors see stock and daily tasks without unrelated society controls.',
-      image: housekeepingPreview,
+      image: {
+        dark: housekeepingPreviewDark,
+        light: housekeepingPreview,
+      },
       alt: 'Synthetic housekeeping supervisor dashboard with stock and request actions.',
     },
   ],

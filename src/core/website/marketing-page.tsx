@@ -1,11 +1,19 @@
 // Public P57 homepage: evidence-based modules, role previews and a private enquiry flow.
-import Image from 'next/image';
 import Link from 'next/link';
+import { RiCheckLine } from '@remixicon/react';
 import { Brand } from '@/components/ui/brand';
 import { Button } from '@/components/ui/button';
+import { Accordion } from '@/components/ui/accordion';
+import { Chip } from '@/components/ui/data-display';
+import { ModuleIconTile } from '@/components/ui/module-icon';
 import { WebsiteEnquiryForm } from '@/components/website/enquiry-form';
 import { WebsiteContactActions } from '@/components/website/contact-actions';
+import {
+  MarketingPreviewImage,
+  MarketingThemeSwitch,
+} from '@/components/website/marketing-interactions';
 import type { ServerActionResult } from '@/core/actions/server-action';
+import type { ResolvedTheme } from '@/core/theme';
 import { websiteContent as copy } from './content';
 import { SocietyEntry } from './society-entry';
 
@@ -25,6 +33,7 @@ export function MarketingPage({
   isBeta = false,
   enquiryAction,
   contactSettingsAction,
+  initialTheme = 'light',
 }: {
   websiteOrigin: string;
   isBeta?: boolean;
@@ -35,6 +44,7 @@ export function MarketingPage({
       enquiryHourlyLimit: number;
     }>
   >;
+  initialTheme?: ResolvedTheme;
 }) {
   const paymentPreview = copy.heroPreview;
   return (
@@ -55,11 +65,7 @@ export function MarketingPage({
             >
               <Brand />
             </Link>
-            {isBeta && (
-              <span className="rounded-sm bg-warning-tint px-space-3 py-space-2 text-caption font-semibold text-warning">
-                Beta
-              </span>
-            )}
+            {isBeta ? <Chip tone="warning">Beta</Chip> : null}
           </div>
           <nav
             aria-label={copy.labels.navigation}
@@ -77,7 +83,7 @@ export function MarketingPage({
           </nav>
           <nav
             aria-label={copy.labels.societyNavigation}
-            className="flex flex-wrap gap-space-5 text-brand"
+            className="flex flex-wrap items-center gap-space-5 text-brand"
           >
             <a
               className="inline-flex min-h-12 items-center underline underline-offset-4"
@@ -88,10 +94,11 @@ export function MarketingPage({
             <Link className="inline-flex min-h-12 items-center" href="/login">
               {copy.labels.signIn}
             </Link>
+            <MarketingThemeSwitch initialTheme={initialTheme} />
           </nav>
         </div>
       </header>
-      <main id="main" tabIndex={-1}>
+      <main className="marketing-page-main" id="main" tabIndex={-1}>
         <section
           aria-labelledby="intro-title"
           className="mx-auto grid max-w-content-marketing items-center gap-space-7 px-space-5 py-space-8 expanded:grid-cols-2"
@@ -109,15 +116,13 @@ export function MarketingPage({
             <p className="mt-space-5 text-heading text-ink-muted">
               {copy.introduction}
             </p>
-            <ul className="mt-space-6 grid gap-space-3 medium:grid-cols-2">
+            <ul className="holo-surface mt-space-6 grid gap-space-3 rounded-lg p-space-5 medium:grid-cols-2">
               {copy.facts.map((fact) => (
                 <li
-                  className="flex min-h-12 items-center gap-space-2 rounded-md border border-rule bg-surface px-space-4"
+                  className="relative z-10 flex min-h-12 items-center gap-space-2 border-b border-on-holo/20 py-space-2 last:border-b-0"
                   key={fact}
                 >
-                  <span aria-hidden="true" className="text-brand">
-                    ✓
-                  </span>
+                  <RiCheckLine aria-hidden="true" className="size-5 shrink-0" />
                   {fact}
                 </li>
               ))}
@@ -140,12 +145,13 @@ export function MarketingPage({
               </p>
               <p className="mt-space-3 text-body-strong">{copy.heroCaption}</p>
             </figcaption>
-            <Image
+            <MarketingPreviewImage
               alt={paymentPreview.alt}
-              className="h-auto w-full"
-              loading="eager"
+              dark={paymentPreview.image.dark}
+              eager
+              initialTheme={initialTheme}
+              light={paymentPreview.image.light}
               sizes="(min-width: 1200px) 552px, (min-width: 1024px) 50vw, 100vw"
-              src={paymentPreview.image}
             />
           </figure>
         </section>
@@ -230,10 +236,11 @@ export function MarketingPage({
                 <ul className="mt-space-4 grid gap-space-2 text-body">
                   {group.modules.map((module) => (
                     <li
-                      className="border-t border-rule pt-space-2"
-                      key={module}
+                      className="flex items-center gap-space-3 border-t border-rule pt-space-2"
+                      key={module.key}
                     >
-                      {module}
+                      <ModuleIconTile moduleKey={module.key} size="sm" />
+                      {module.name}
                     </li>
                   ))}
                 </ul>
@@ -281,11 +288,13 @@ export function MarketingPage({
                   className="overflow-hidden rounded-lg border border-rule bg-paper shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
                   key={person.name}
                 >
-                  <Image
+                  <MarketingPreviewImage
                     alt={person.alt}
-                    className="h-auto w-full border-b border-rule"
+                    className="border-b border-rule"
+                    dark={person.image.dark}
+                    initialTheme={initialTheme}
+                    light={person.image.light}
                     sizes="(min-width: 1200px) 368px, (min-width: 600px) 50vw, 100vw"
-                    src={person.image}
                   />
                   <div className="p-space-5">
                     <p className="text-caption font-semibold text-ink-muted">
@@ -317,11 +326,13 @@ export function MarketingPage({
                 className="overflow-hidden rounded-lg border border-rule bg-surface shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
                 key={moment.time}
               >
-                <Image
+                <MarketingPreviewImage
                   alt={moment.alt}
-                  className="h-auto w-full border-b border-rule"
+                  className="border-b border-rule"
+                  dark={moment.image.dark}
+                  initialTheme={initialTheme}
+                  light={moment.image.light}
                   sizes="(min-width: 1200px) 552px, (min-width: 1024px) 50vw, 100vw"
-                  src={moment.image}
                 />
                 <div className="p-space-5">
                   <p className="text-caption font-semibold text-brand">
@@ -362,11 +373,13 @@ export function MarketingPage({
                   className="min-w-0 overflow-hidden rounded-lg border border-rule bg-paper shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
                   key={preview.title}
                 >
-                  <Image
+                  <MarketingPreviewImage
                     alt={preview.alt}
-                    className="h-auto w-full border-b border-rule"
+                    className="border-b border-rule"
+                    dark={preview.image.dark}
+                    initialTheme={initialTheme}
+                    light={preview.image.light}
                     sizes="(min-width: 1200px) 368px, (min-width: 768px) 50vw, 100vw"
-                    src={preview.image}
                   />
                   <figcaption className="p-space-5">
                     <h3 className="text-heading font-semibold">
@@ -452,14 +465,11 @@ export function MarketingPage({
             <h2 className="text-display font-bold" id="questions-title">
               {copy.questionsTitle}
             </h2>
-            <div className="mt-space-6 divide-y divide-rule border-y border-rule">
+            <div className="mt-space-6 grid gap-space-3">
               {copy.questions.map((item) => (
-                <details className="py-space-3" key={item.question}>
-                  <summary className="min-h-12 cursor-pointer content-center py-space-3 font-semibold">
-                    {item.question}
-                  </summary>
-                  <p className="pb-space-4 text-ink-muted">{item.answer}</p>
-                </details>
+                <Accordion key={item.question} title={item.question}>
+                  <p className="text-ink-muted">{item.answer}</p>
+                </Accordion>
               ))}
             </div>
           </div>

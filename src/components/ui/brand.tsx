@@ -5,7 +5,7 @@ export function Brand() {
   return (
     <Image
       alt="Homeish"
-      className="h-auto w-60"
+      className="homeish-brand h-auto w-60"
       height={84}
       priority
       src="/homeish-logo.svg"

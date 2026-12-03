@@ -1125,17 +1125,15 @@ Approved 2026-11-09: the bare product host is a marketing website, separate from
 
 Website-only tokens: `marketing-display` = 40px mobile / 64px expanded, weight 700, line height 1.1; `content-marketing` = 1200px. All other website values reuse existing tokens. Navigation wraps on phones; links and controls have 48px minimum targets; provide a skip link.
 
-**Homepage composition:**
+**Homepage composition:** the final P62.17 Holo alignment keeps every approved section, word, link and enquiry/demo rule:
 
-1. Wrapping brand/header navigation, with society address and sign-in in separately labelled utility navigation.
-2. Committee-first hero: "A clearer day for your committee. A calmer day for everyone.", resident benefits, explicit testing/onboarding limits, disabled **Try demo**, **Demo coming soon**, and an original synthetic payment-details screenshot.
-3. A short boundaries summary: society-scoped access, role permissions and synthetic public examples, without certifications or unsupported guarantees.
-4. The owner-approved 2026-11-15 homepage copy has nine **Released for testing** descriptions (P5-P8, P11-P15), explicitly not live-society availability.
-5. The existing **In development** expenses/directory copy is now stale against the beta/testdb release state. Update that marketing copy in a separate owner-approved content task; do not treat the stale label as evidence that those modules are unreleased.
-6. Committee, admin, resident and guard benefits.
-7. A two-image static gallery from the existing development-only service-request and amenity fixtures; the payment-details screenshot appears once in the hero. Identify every image as synthetic; captions explain the workflow and important limits, including payment submission versus confirmation.
-8. The existing **Planned modules** section is another dated 2026-11-15 marketing snapshot and must not be used as release evidence. Reconcile its P18-P33 labels in the same separate content task.
-9. Future owner-led setup steps, existing-society address form, native expandable FAQs, repeated disabled demo action and the existing privacy-policy footer.
+1. an app-style top bar with the Homeish mark, main links, society access, sign-in and a device-local light/dark switch;
+2. a committee-first hero with "A clearer day for your committee. A calmer day for everyone.", one holographic facts card, the disabled **Try demo** state and a matching synthetic payment-details screenshot;
+3. boundaries, approved problems, released module groups, role cards and the "One day in your society" story;
+4. the product-preview gallery, setup steps, fit checklist, society-address form and shared FAQ Accordion;
+5. the enquiry form, closing actions and privacy-policy footer.
+
+The homepage uses the same Holo tokens, Nunito/Quicksand type, Remix line icons, module icon tiles, rounded surfaces, card shadow, section rise and button press-shrink as the app. The Holo facts card is the only holographic card. The switch changes the page at once and stores only the normal device theme cookie; it does not change an account or database row. Guard and housekeeping screenshots keep their approved no-Holo/no-entrance treatment.
 
 **Demo state (D-49):** both **Try demo** buttons use the shared Button's native disabled state and an adjacent readable **Demo coming soon** note. Neither is an anchor, has a demo URL or opens an inline sample. The FAQ explains the deferral. No temporary contact/enquiry action replaces it. Separate demo setup and connection wait until product readiness and a separately authorised, verified rollout.
 
@@ -1157,9 +1155,9 @@ The enquiry form uses the shared form fields and error pattern (DESIGN 12). It h
 
 **Homepage additions (P58.4–P58.6, PRD WEB-9–WEB-11, D-96; implemented locally):** "Problems Homeish solves" sits after the boundaries summary. Each row shows the approved five problems in `muted` strikethrough text with a visible "Before" label, then the Homeish answer with a "With Homeish" label, so meaning never depends on strikethrough or colour. "One day in your society" sits after the role cards: five time-labelled steps (morning to evening), each with one synthetic close-up screenshot, laid out as a vertical list on compact and a two-column list on expanded; no carousel or animation. The new FAQ joins the existing FAQ list after "Will every society get every module?".
 
-**Screenshots:** the hero keeps `public/homeish-billing-preview.jpg`. The homepage role and gallery cards use five local PNGs (`homeish-admin-preview.png`, `homeish-resident-preview.png`, `homeish-guard-preview.png`, `homeish-committee-preview.png`, `homeish-housekeeping-preview.png`) captured from the synthetic `fixtures/role-previews` page. The day story uses five local PNGs under `public/homeish-day-*` captured from `fixtures/homepage-day-story`. Exclude development chrome and focused input outlines, and include no names, phones, vehicles or resident directory. Use static image imports with Next Image, intrinsic dimensions, responsive sizes and meaningful alternative text; only the hero image loads eagerly. Do not add a carousel, animation, lightbox, external embed or tracking service.
+**Screenshots:** keep matched light and dark assets for each of the 11 unique scenes: the payment-details hero, five role previews and five day-story close-ups. The gallery reuses the matching role assets rather than adding another set. Capture from the synthetic billing, `fixtures/role-previews` and `fixtures/homepage-day-story` pages; exclude development chrome and focused input outlines, and include no real names, phones, vehicles or resident directory. Use static image imports with Next Image, intrinsic dimensions, responsive sizes and meaningful alternative text. Only the active theme's component is mounted, only the hero image loads eagerly, and lower images load as they become visible. Do not add a carousel, lightbox, external embed or tracking service.
 
-**States and access:** homepage copy is server-rendered and needs no authenticated data, loading spinner, empty-result state or permission request. Static image dimensions reserve space during loading; meaningful alt text and captions retain the explanation if an image cannot load. Unexpected page-render failures keep the existing app error boundary. FAQs work with native keyboard interaction; the skip link focuses `main`. The existing society form keeps its validation/error state and exact-host destination rules. Automated checks passed for 320/390/768/1280px reflow, axe, keyboard/visible focus, native FAQ disclosure, reduced motion and actual image decoding. Real-device TalkBack/VoiceOver, 200% zoom/enlarged text, low-end Android and iPhone Safari acceptance remain pending; these are not implied by owner copy/asset approval or automated evidence.
+**States and access:** homepage copy is server-rendered and needs no authenticated data, loading spinner, empty-result state or permission request. Static image dimensions reserve space during loading; meaningful alt text and captions retain the explanation if an image cannot load. Unexpected page-render failures keep the existing app error boundary. FAQs use the shared Accordion with native keyboard interaction; the skip link focuses `main`. The existing society form keeps its validation/error state and exact-host destination rules. Automated checks cover 320/390/768/1280px reflow, axe, keyboard/visible focus, shared FAQ disclosure, theme persistence, reduced motion and actual image decoding in light and dark. Real-device TalkBack/VoiceOver, 200% zoom/enlarged text, low-end Android and iPhone Safari acceptance remain pending; these are not implied by owner copy/asset approval or automated evidence.
 
 The existing demo-host illustration remains labelled synthetic, with browser-memory interactions, manual reset and an automatic reset every 15 minutes while open. It is not a visitor module or a connected database; its presence in code is not proof of a hosted demo. No real society entry is provisioned by this refresh. An active society host shows the society name and a sign-in link. The reserved Maplewood host shows only "Maplewood is not open yet" with a link back to the website, no form, button or sign-in. Unconfigured society hosts return 404. Beta stays testing-only, never production society data. Non-marketing hosts are not indexed.
 
@@ -1177,7 +1175,7 @@ Public marketing and enquiry copy uses customer-facing terms: **Homeish team** f
 
 ### 18.1 Out of Scope (Design)
 
-- Dark theme (DD-01), per-society colour theming or white-labelling beyond logo and name
+- Per-society colour theming or white-labelling beyond logo and name
 - Illustrations, mascots, onboarding carousels
 - Swipe/long-press gesture actions, drag-and-drop interactions
 - Animated charts beyond the short, reduced-motion-aware entrance of the P62.13 chart cards; data-visualisation libraries other than Recharts (approved for those cards only, DD-14)

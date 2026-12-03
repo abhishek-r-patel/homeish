@@ -31,6 +31,7 @@ function Preview() {
               message: 'Thanks. Your enquiry was saved for the Homeish team.',
             }
       }
+      isBeta={params.get('surface') === 'beta'}
       websiteOrigin="http://127.0.0.1:3000"
     />
   );

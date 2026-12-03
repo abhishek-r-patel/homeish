@@ -90,12 +90,19 @@ test('supports the skip link and keyboard FAQ use with reduced motion', async ({
   const question = page.getByText('Why is Try demo unavailable?', {
     exact: true,
   });
-  await question.focus();
+  const summary = question.locator('..');
+  const disclosure = question.locator('xpath=../..');
+  await summary.focus();
   await page.keyboard.press('Enter');
-  await expect(question.locator('..')).toHaveAttribute('open', '');
-  await expect(question.locator('..')).toContainText('button stays disabled');
+  await expect(disclosure).toHaveAttribute('open', '');
+  await expect(disclosure).toContainText('button stays disabled');
   await page.keyboard.press('Space');
-  await expect(question.locator('..')).not.toHaveAttribute('open', '');
+  await expect(disclosure).not.toHaveAttribute('open', '');
+  await expect(page.locator('.holo-surface')).toHaveCount(1);
+  await expect(page.locator('.holo-surface')).toHaveCSS(
+    'animation-name',
+    'none',
+  );
   expect(
     await page.evaluate(
       () => getComputedStyle(document.documentElement).scrollBehavior,
@@ -163,13 +170,24 @@ test('returns an unauthenticated session to sign-in without an open redirect', a
 test('marketing reflows from phone to desktop and society-address errors stay explicit', async ({
   page,
 }) => {
-  await page.goto('/');
-  for (const width of [320, 390, 768, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(width);
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  for (const theme of ['light', 'dark'] as const) {
+    await page.context().addCookies([
+      {
+        name: 'homeish-theme',
+        value: theme,
+        domain: '127.0.0.1',
+        path: '/',
+      },
+    ]);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    }
   }
   await page.setViewportSize({ width: 390, height: 900 });
   await page
