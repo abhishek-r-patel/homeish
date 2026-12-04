@@ -54,20 +54,24 @@ export async function getShellData(context: RequestContext) {
   if (error) {
     throw new Error('Could not load the society picker.', { cause: error });
   }
-  const { data: profileRows, error: profileError } = await context.db
-    .from('society_reference_profiles')
-    .select('society_id, managing_body_name')
-    .in(
-      'society_id',
-      context.memberships.map((membership) => membership.societyId),
-    );
-  if (profileError) {
+  const bodyNameResults = await Promise.all(
+    context.memberships.map((membership) =>
+      context.db.rpc('society_managing_body_name_get', {
+        p_society_id: membership.societyId,
+      }),
+    ),
+  );
+  const failedBodyName = bodyNameResults.find((result) => result.error);
+  if (failedBodyName?.error) {
     throw new Error('Could not load managing-body names.', {
-      cause: profileError,
+      cause: failedBodyName.error,
     });
   }
   const bodyNames = new Map(
-    profileRows.map((row) => [row.society_id, row.managing_body_name]),
+    context.memberships.map((membership, index) => [
+      membership.societyId,
+      bodyNameResults[index]?.data,
+    ]),
   );
   const societyContact = await readShellSocietyContact(context);
   const societyNames = new Map(
