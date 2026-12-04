@@ -6,7 +6,14 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
 export const LIVE_PROJECT_REF = 'yhwadldjeyirkgbmoctb';
-export const RESERVED_SLUGS = ['www', 'demo', 'beta', 'admin', 'api'];
+export const RESERVED_SLUGS = [
+  'www',
+  'demo',
+  'demo-beta',
+  'beta',
+  'admin',
+  'api',
+];
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_PATTERN =
@@ -192,7 +199,7 @@ function quoteTs(value) {
 export function activationInstructions(input, target) {
   const entry = `  { slug: ${quoteTs(input.slug)}, name: ${quoteTs(input.name)}, status: 'active' },`;
   return [
-    `To open https://${input.slug}.${target.baseDomain}, edit src/core/config/societies.ts so reservedSocieties contains:`,
+    `To open https://${input.slug}-${target.baseDomain}, edit src/core/config/societies.ts so reservedSocieties contains:`,
     '',
     entry,
     '',
@@ -214,7 +221,7 @@ export function buildPlan(input, target) {
       `${input.plan ? `, plan ${input.plan}` : ''}` +
       `${input.contactEmail ? `, contact ${input.contactEmail}` : ''}` +
       `${input.contactPhone ? ` ${input.contactPhone}` : ''}`,
-    `Host: https://${input.slug}.${target.baseDomain}`,
+    `Host: https://${input.slug}-${target.baseDomain}`,
     'Steps:',
     `  1. Sign in as developer ${input.developerEmail ?? '<--developer-email>'} with password and authenticator code (same MFA session rules as the developer console).`,
     `  2. ${societyStep}`,

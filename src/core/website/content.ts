@@ -84,9 +84,8 @@ export const websiteContent = {
   ],
   demo: {
     action: 'Try demo',
-    notice: 'Demo coming soon',
     description:
-      'The separate connected demo is not open yet. Explore synthetic still images below.',
+      'Explore the connected demo with made-up data. It resets on a schedule and never contains real society records.',
   },
   contact: {
     action: 'Talk to us',
@@ -317,9 +316,9 @@ export const websiteContent = {
         'Not yet through open sign-up. Homeish is currently in beta, and testing, guided setup and go-live checks remain separate steps.',
     },
     {
-      question: 'Why is Try demo unavailable?',
+      question: 'What can I try in the demo?',
       answer:
-        'The connected demo is not set up yet. The button stays disabled, and the public screenshots remain still images.',
+        'Choose Green Meadows for English and every feature, or Gulmohar for Hindi and the core features. Try any of six roles; the data is made up and resets on a schedule.',
     },
     {
       question: 'Does Homeish collect maintenance payments?',
@@ -355,9 +354,3 @@ export const websiteContent = {
     'Built to help every part of a society keep work moving, with clear limits and no claims about work that is not available yet.',
   tagline: 'Homeish. A little more like home.',
 } as const;
-
-export const demoExample = {
-  visitor: 'Asha, sample visitor',
-  unit: 'A-102',
-  purpose: 'Visiting a resident',
-};

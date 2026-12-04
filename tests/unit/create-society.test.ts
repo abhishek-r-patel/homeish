@@ -55,6 +55,7 @@ describe('create-society input', () => {
   it.each([
     [['--slug', 'bad-'], '--slug must be'],
     [['--slug', 'beta'], 'reserved'],
+    [['--slug', 'demo-beta'], 'reserved'],
     [['--slug', 'a.b'], '--slug must be'],
     [['--name', 'X'], '--name must be'],
     [['--city', ' '], '--city is required'],
@@ -121,7 +122,7 @@ describe('create-society target', () => {
     const plan = buildPlan(input, testdb);
     expect(plan).toContain('dry run, nothing is written');
     expect(plan).toContain('oqyagsabodaueghtrocv');
-    expect(plan).toContain('https://oak-grove.homeish.vercel.app');
+    expect(plan).toContain('https://oak-grove-homeish.vercel.app');
     expect(plan).toContain('Leave every optional module disabled');
     expect(activationInstructions(input, testdb)).toContain(
       "{ slug: 'oak-grove', name: 'O\\'Brien Residency', status: 'active' },",

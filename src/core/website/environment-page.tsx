@@ -1,16 +1,10 @@
 // Explicit synthetic demo and isolated beta entry screens.
 import { Brand } from '@/components/ui/brand';
 import { SiteFooter } from '@/components/website/site-footer';
+import { DemoRolePicker } from '@/components/demo/role-picker';
 import type { SiteSurface } from '@/core/config/host-routing';
-import { DemoPreview } from './demo-preview';
 
 const entries = {
-  demo: {
-    label: 'Synthetic demo',
-    title: 'Meet your sample society',
-    description:
-      'Explore a small interactive preview using invented data only. Full society workflows and a database-backed demo are not available yet. Do not enter real resident or visitor details.',
-  },
   beta: {
     label: 'Testing only',
     title: 'Homeish beta',
@@ -26,6 +20,9 @@ export function EnvironmentPage({
   surface: Exclude<SiteSurface, 'website' | 'society'>;
   websiteOrigin: string;
 }) {
+  if (surface === 'demo') {
+    return <DemoRolePicker websiteOrigin={websiteOrigin} />;
+  }
   const copy = entries[surface];
   return (
     <>
@@ -42,7 +39,6 @@ export function EnvironmentPage({
         </p>
         <h1 className="mt-space-5 text-display font-bold">{copy.title}</h1>
         <p className="mt-space-4 text-ink-muted">{copy.description}</p>
-        {surface === 'demo' && <DemoPreview />}
         <a
           className="mt-space-6 inline-flex min-h-12 items-center text-brand underline underline-offset-4"
           href={websiteOrigin}

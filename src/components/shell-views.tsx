@@ -23,7 +23,9 @@ import { TopBar } from './shell-topbar';
 export function SocietyShell({
   activeSocietyId,
   children,
+  demoNextResetDay = null,
   enabledModules = ['core'],
+  isDemo = false,
   onSocietyChange,
   places = [],
   permissionMaps,
@@ -135,6 +137,36 @@ export function SocietyShell({
           className={`min-h-[calc(100dvh-3.5rem)] px-space-4 py-space-5 medium:px-space-5 medium:py-space-6 expanded:min-h-[calc(100dvh-4rem)] ${bottomPadding} ${shellMainClasses} ${isGuard ? 'pt-space-6' : ''}`}
           id="main-content"
         >
+          {isDemo ? (
+            <div
+              className="mb-space-4 flex flex-wrap items-center justify-between gap-space-3 rounded-md border border-info bg-info-tint px-space-4 py-space-3 text-caption text-info"
+              role="status"
+            >
+              <span>
+                {translate(
+                  demoNextResetDay
+                    ? 'Demo — all data is made up and resets on {date}.'
+                    : 'Demo — all data is made up. The scheduled reset is paused.',
+                  demoNextResetDay
+                    ? {
+                        date: new Intl.DateTimeFormat(locale, {
+                          day: 'numeric',
+                          month: 'long',
+                        }).format(
+                          new Date(`${demoNextResetDay}T12:00:00+05:30`),
+                        ),
+                      }
+                    : undefined,
+                )}
+              </span>
+              <Link
+                className="min-h-11 content-center font-semibold underline underline-offset-2"
+                href="/"
+              >
+                {translate('Switch role')}
+              </Link>
+            </div>
+          ) : null}
           {isGuard || enabledModules.includes('sos') ? (
             <SosAlertBanner alarm={isGuard} />
           ) : null}
@@ -204,7 +236,13 @@ export function HousekeepingShell(props: Omit<SocietyShellProps, 'role'>) {
   return <SocietyShell {...props} role="hk_supervisor" />;
 }
 
-export function DeveloperShell({ children }: { children: ReactNode }) {
+export function DeveloperShell({
+  children,
+  isDemo = false,
+}: {
+  children: ReactNode;
+  isDemo?: boolean;
+}) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [railExpanded, setRailExpanded] = useState(false);
@@ -249,6 +287,23 @@ export function DeveloperShell({ children }: { children: ReactNode }) {
           className="min-h-[calc(100dvh-3.5rem)] px-space-4 py-space-5 pb-space-8 text-ink medium:px-space-5 medium:py-space-6 expanded:min-h-[calc(100dvh-4rem)]"
           id="main-content"
         >
+          {isDemo ? (
+            <div
+              className="mb-space-4 flex flex-wrap items-center justify-between gap-space-3 rounded-md border border-info bg-info-tint px-space-4 py-space-3 text-caption text-info"
+              role="status"
+            >
+              <span>
+                Demo — all data is made up and resets on the configured
+                schedule.
+              </span>
+              <Link
+                className="min-h-11 content-center font-semibold underline underline-offset-2"
+                href="/"
+              >
+                Switch role
+              </Link>
+            </div>
+          ) : null}
           {children}
         </main>
       </div>

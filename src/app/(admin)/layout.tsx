@@ -5,6 +5,7 @@ import { AdminShell, CommitteeShell } from '@/components/shell-views';
 import { getAuditHistoryAccess } from '@/core/audit/history';
 import { AppError, createRequestId } from '@/core/errors';
 import { getAllowedQuickActions } from '@/core/home/workspace-operations';
+import { getDemoShellNotice } from '@/core/demo/notice';
 import { PERMISSION_MAPS } from '@/core/permissions';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { getShellData } from '@/core/tenancy/shell-data';
@@ -26,6 +27,7 @@ export default async function AdminLayout({
     ),
     getAuditHistoryAccess(),
   ]);
+  const demoNotice = await getDemoShellNotice(context);
   return (
     <LanguageProvider
       hindiEnabled={context.isHindiEnabled}
@@ -34,7 +36,9 @@ export default async function AdminLayout({
     >
       <Shell
         activeSocietyId={shellData.activeSocietyId ?? undefined}
+        demoNextResetDay={demoNotice.nextResetDay}
         enabledModules={[...context.enabledModules]}
+        isDemo={demoNotice.isDemo}
         permissionMaps={
           context.roles.includes('committee') && !auditAccess.canView
             ? {

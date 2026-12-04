@@ -18,6 +18,7 @@ function Preview() {
           enquiryHourlyLimit: 5,
         },
       })}
+      demoOrigin="http://demo.localhost:3000"
       enquiryAction={async () =>
         rateLimited
           ? {

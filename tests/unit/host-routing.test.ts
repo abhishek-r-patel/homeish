@@ -10,21 +10,30 @@ import {
 
 const shared = parseRoutingEnvironment({ VERCEL: '1' });
 const beta = parseRoutingEnvironment({ VERCEL: '1', APP_DEPLOYMENT: 'beta' });
+const demo = parseRoutingEnvironment({ VERCEL: '1', APP_DEPLOYMENT: 'demo' });
 const localBetaFor = () => parseRoutingEnvironment({ APP_DEPLOYMENT: 'beta' });
 
 describe('host routing', () => {
   it.each([
     ['homeish.vercel.app', 'website'],
-    ['demo.homeish.vercel.app', 'demo'],
     ['HOMEISH.VERCEL.APP:443', 'website'],
   ])('routes shared host %s to %s', (host, surface) => {
     expect(resolveSiteSurface(host, shared)).toBe(surface);
     expect(resolveSiteSurface(host, beta)).toBeNull();
+    expect(resolveSiteSurface(host, demo)).toBeNull();
   });
 
-  it('only serves beta on the beta project', () => {
-    expect(resolveSiteSurface('beta.homeish.vercel.app', beta)).toBe('beta');
-    expect(resolveSiteSurface('beta.homeish.vercel.app', shared)).toBeNull();
+  it('serves each project only on its own flat addresses', () => {
+    expect(resolveSiteSurface('demo-homeish.vercel.app', demo)).toBe('demo');
+    expect(resolveSiteSurface('demo-homeish.vercel.app', shared)).toBeNull();
+    expect(resolveSiteSurface('beta-homeish.vercel.app', beta)).toBe('beta');
+    expect(resolveSiteSurface('demo-beta-homeish.vercel.app', beta)).toBe(
+      'demo',
+    );
+    expect(resolveSiteSurface('beta-homeish.vercel.app', shared)).toBeNull();
+    expect(resolveSiteSurface('demo-beta-homeish.vercel.app', demo)).toBeNull();
+    expect(resolveSiteSurface('demo.homeish.vercel.app', demo)).toBeNull();
+    expect(resolveSiteSurface('beta.homeish.vercel.app', beta)).toBeNull();
   });
 
   it.each([
@@ -32,6 +41,8 @@ describe('host routing', () => {
     '',
     'unknown.homeish.vercel.app',
     'demo.homeish.vercel.app.attacker.test',
+    'beta.homeish.vercel.app',
+    'demo.homeish.vercel.app',
     'attacker.test',
     'https://homeish.vercel.app',
     'homeish.vercel.app,attacker.test',
@@ -45,23 +56,27 @@ describe('host routing', () => {
   ])('rejects unknown or malformed host %s on Vercel', (host) => {
     expect(resolveSiteSurface(host, shared)).toBeNull();
     expect(resolveSiteSurface(host, beta)).toBeNull();
+    expect(resolveSiteSurface(host, demo)).toBeNull();
   });
 
   it('serves reserved Maplewood only as a disabled shared-app society', () => {
-    expect(resolveSiteSurface('maplewood.homeish.vercel.app', shared)).toBe(
+    expect(resolveSiteSurface('maplewood-homeish.vercel.app', shared)).toBe(
       'society',
     );
-    expect(resolveSociety('maplewood.homeish.vercel.app', shared)).toEqual({
+    expect(resolveSociety('maplewood-homeish.vercel.app', shared)).toEqual({
       slug: 'maplewood',
       name: 'Maplewood',
       status: 'disabled',
     });
-    expect(resolveSiteSurface('maplewood.homeish.vercel.app', beta)).toBeNull();
+    expect(resolveSiteSurface('maplewood-homeish.vercel.app', beta)).toBeNull();
+    expect(
+      resolveSiteSurface('maplewood.homeish.vercel.app', shared),
+    ).toBeNull();
     for (const host of [
-      'maplewood.homeish.vercel.app:3000',
+      'maplewood-homeish.vercel.app:3000',
       'maplewood.localhost:3000',
-      'x.maplewood.homeish.vercel.app',
-      'maplewood.homeish.vercel.app.attacker.test',
+      'x.maplewood-homeish.vercel.app',
+      'maplewood-homeish.vercel.app.attacker.test',
     ]) {
       expect(resolveSiteSurface(host, shared)).toBeNull();
     }
@@ -73,27 +88,27 @@ describe('host routing', () => {
       { slug: 'oak-grove', name: 'Oak Grove', status: 'active' },
     ] as const;
     const active = resolveSociety(
-      'oak-grove.homeish.vercel.app',
+      'oak-grove-homeish.vercel.app',
       shared,
       societies,
     );
     expect(active).toEqual(societies[1]);
     expect(
-      resolveSiteSurface('oak-grove.homeish.vercel.app', shared, societies),
+      resolveSiteSurface('oak-grove-homeish.vercel.app', shared, societies),
     ).toBe('society');
     expect(
-      resolveSiteSurface('oak-grove.homeish.vercel.app', beta, societies),
+      resolveSiteSurface('oak-grove-homeish.vercel.app', beta, societies),
     ).toBeNull();
     expect(
       resolveSiteSurface('oak-grove.localhost:3000', localBetaFor(), societies),
     ).toBeNull();
     expect(
-      resolveSiteSurface('oak-grove.homeish.vercel.app', shared),
+      resolveSiteSurface('oak-grove-homeish.vercel.app', shared),
     ).toBeNull();
     for (const host of [
-      'x.oak-grove.homeish.vercel.app',
-      'oak-grove.homeish.vercel.app:3000',
-      'oak-grove.homeish.vercel.app.attacker.test',
+      'x.oak-grove-homeish.vercel.app',
+      'oak-grove-homeish.vercel.app:3000',
+      'oak-grove-homeish.vercel.app.attacker.test',
     ]) {
       expect(resolveSiteSurface(host, shared, societies)).toBeNull();
     }
@@ -124,6 +139,15 @@ describe('host routing', () => {
     expect(
       resolveSiteSurface('demo.homeish.vercel.app', configuration),
     ).toBeNull();
+    const demoConfiguration = parseRoutingEnvironment({
+      VERCEL: '1',
+      APP_DEPLOYMENT: 'demo',
+      VERCEL_URL: 'demo-homeish-abc-team.vercel.app',
+      VERCEL_PROJECT_PRODUCTION_URL: 'demo-homeish.vercel.app',
+    });
+    expect(
+      resolveSiteSurface(demoConfiguration.VERCEL_URL!, demoConfiguration),
+    ).toBe('demo');
   });
 
   it('supports local hosts without enabling beta on the shared app', () => {
@@ -142,7 +166,7 @@ describe('host routing', () => {
     const localBeta = parseRoutingEnvironment({ APP_DEPLOYMENT: 'beta' });
     expect(resolveSiteSurface('localhost:3000', localBeta)).toBe('beta');
     expect(resolveSiteSurface('beta.localhost:3000', localBeta)).toBe('beta');
-    expect(resolveSiteSurface('demo.localhost:3000', localBeta)).toBeNull();
+    expect(resolveSiteSurface('demo.localhost:3000', localBeta)).toBe('demo');
   });
 
   it('builds canonical public links and preserves local ports', () => {
@@ -152,7 +176,10 @@ describe('host routing', () => {
     expect(siteOrigin('beta', 'beta-homeish.vercel.app', beta)).toBe(
       'https://beta-homeish.vercel.app',
     );
-    expect(siteOrigin('website', 'maplewood.homeish.vercel.app', shared)).toBe(
+    expect(siteOrigin('demo', 'beta-homeish.vercel.app', beta)).toBe(
+      'https://demo-beta-homeish.vercel.app',
+    );
+    expect(siteOrigin('website', 'maplewood-homeish.vercel.app', shared)).toBe(
       'https://homeish.vercel.app',
     );
     expect(

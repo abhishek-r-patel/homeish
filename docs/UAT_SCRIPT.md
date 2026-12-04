@@ -8,42 +8,63 @@ screenshot) or Not run.
 ## Setup
 
 > **Planned replacement (PRD D-97, DEMO-8; IMPLEMENTATION_PLAN P61.8):** once
-> P61 is built, setup becomes "reset the demo data on testdb, then use
-> **Try as** on the beta demo host" — no onboarding run, plus-addresses or
-> manual structure. The seeded societies are Green Meadows Residency (50
-> flats, every released module, English) and Gulmohar Apartments (30 flats,
-> core modules plus Language Support, Hindi). This script will then be
-> extended to every released module and role, with each step naming the
-> seeded record it uses. Steps that need real email (sign-in codes,
-> receipts) stay on a separate real-address society. Until P61 ships, use
-> the setup below.
+> P61.8: reset the beta demo, then open
+> `https://demo-beta-homeish.vercel.app` and use **Try as**. Do not create a
+> society or invent accounts. Email-code sign-in, delivered email, and phone
+> push are intentionally not part of the demo; test those separately on an
+> approved real-address UAT account and mark the demo row **Not run**.
 
-1. **Society.** Create a fresh UAT society with the onboarding script
-   (OPERATIONS.md "Society onboarding"): run it once without `--apply` to
-   review the plan, then with `--apply`. Enable Visitors, Deliveries, Billing
-   and Service Requests.
-2. **Accounts.** Use addresses you can read, for example plus-addresses on
-   your own inbox (`you+admin@…`, `you+resident1@…`, `you+resident2@…`,
-   `you+guard@…`). Never use invented addresses: sign-in sends real email.
-3. **Structure.** As admin, add one block with at least three units (for
-   example `UAT-101`, `UAT-102`, `UAT-103`).
-4. **People.** Register resident 1 in `UAT-101` and resident 2 in `UAT-102`
-   with the society code; approve both from People. Add the guard from Gate &
-   Guards.
-5. Use a separate browser profile (or a private window) per role so sessions
-   do not mix.
+1. **Reset.** Open the beta developer portal and use **Reset now**, or run
+   `scripts/demo-reset.mjs` through the testdb profile. Confirm the dialog and
+   wait for the schedule card to show **succeeded**.
+2. **Primary society.** Use **Green Meadows Residency** in Bangalore for every
+   feature. It has 50 flats, English first and all released modules.
+3. **Limited society.** Use **Gulmohar Apartments** in Pune for Hindi and the
+   switched-off-module experience. It has 30 flats, Hindi first, Visitors,
+   Deliveries, Billing, Service requests and Language Support only.
+4. **Roles.** Start on the demo picker and choose Admin, Committee member,
+   Resident (owner), Tenant, Guard or Housekeeping supervisor. Use a
+   separate browser profile or sign out before changing roles.
+5. **Evidence.** Put screenshots in the local `docs/uat-screenshots/` folder
+   and update the Pass / Fail / Not run table at the end. Failures need a
+   reference ID or screenshot name.
+
+### Seeded role and record index
+
+| Use this for                | Seeded value                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| Main resident/admin society | Green Meadows Residency, slug `green-meadows`                                  |
+| Hindi/limited society       | Gulmohar Apartments, slug `gulmohar`                                           |
+| Main flat                   | `A-01A`                                                                        |
+| Second flat                 | `A-01B`                                                                        |
+| Main resident               | `Demo Resident 1` / fixed **Resident (owner)** Try-as account                  |
+| Main tenant                 | fixed **Tenant** Try-as account                                                |
+| Individual gate accounts    | Demo Guard 1–4 in Green Meadows                                                |
+| Shared gate account         | Gulmohar Guard 1–4 picked by name                                              |
+| Visitor                     | `Demo Visitor 1–6` and pre-approved demo visitors                              |
+| Delivery                    | `Demo Delivery 10–15`                                                          |
+| Billing                     | `Demo Maintenance 1–5`, `DEMOUPI1–3`                                           |
+| Request                     | `Demo service request 1–7`                                                     |
+| Staff / stock               | `Demo Maintenance Worker`, `Demo Floor Cleaner`                                |
+| Notice / amenity            | `Demo water-tank maintenance`, `Demo Clubhouse`                                |
+| Billing books               | `Demo Operations Bank`, `Demo Repairs`                                         |
+| Private file                | `Demo private committee brief`                                                 |
+| Parking / meter / asset     | `Demo Car Slot 1`, `Demo Water Meter 1`, `Demo Lift Active`                    |
+| Poll / meeting / event      | `Demo poll <status>`, `Demo meeting <status>`, `Demo community event <status>` |
+| Community                   | `Demo Garden Group`, `Synthetic community post *`                              |
+| Major works                 | `Demo major work <status>`                                                     |
 
 ## Core platform
 
-| #   | Role      | Step                                                       | Expected                                                          |
-| --- | --------- | ---------------------------------------------------------- | ----------------------------------------------------------------- |
-| C1  | Developer | Sign in with password and authenticator code; open Health  | Health shows all checks green                                     |
-| C2  | Resident  | Register with a wrong society code                         | Clear error; no account linked to the society                     |
-| C3  | Admin     | Approve resident 1; reject a third test registration       | Approved user sees Home; rejected user sees the rejection message |
-| C4  | Resident  | Household: view members of the unit                        | Only own unit shown                                               |
-| C5  | Resident  | Open an admin URL (`/admin/billing`) directly              | No-access page, not data                                          |
-| C6  | Any       | Profile: change font preference, copy session ID, sign out | Preference persists after sign-in; sign-out ends the session      |
-| C7  | Admin     | Settings: disable Deliveries, then re-enable               | Nav item and Home card disappear and return without layout gaps   |
+| #   | Role      | Step                                                                                                                                               | Expected                                                        |
+| --- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| C1  | Developer | Sign in with password and authenticator code; open Health                                                                                          | Health shows all checks green                                   |
+| C2  | Resident  | Register with a wrong society code                                                                                                                 | Clear error; no account linked to the society                   |
+| C3  | Admin     | Review the seeded pending `pending.green-meadows@demo.homeish.invalid` registration, approve it, then reject a newly raised synthetic registration | Status, audit and resident feedback match                       |
+| C4  | Resident  | Household: view members of the unit                                                                                                                | Only own unit shown                                             |
+| C5  | Resident  | Open an admin URL (`/admin/billing`) directly                                                                                                      | No-access page, not data                                        |
+| C6  | Any       | Profile: change font preference, copy session ID, sign out                                                                                         | Preference persists after sign-in; sign-out ends the session    |
+| C7  | Admin     | Settings: disable Deliveries, then re-enable                                                                                                       | Nav item and Home card disappear and return without layout gaps |
 
 ## Visitors
 
@@ -51,11 +72,11 @@ screenshot) or Not run.
 | --- | -------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | V1  | Resident | Pre-approve a visitor for today                                        | A six-digit gate code is shown and shareable                      |
 | V2  | Guard    | Check in with that gate code                                           | Visitor checked in; resident is notified                          |
-| V3  | Guard    | Log a walk-in for `UAT-101` with a photo                               | Resident 1 sees an approval request live, without refreshing      |
+| V3  | Guard    | Log a walk-in for `A-01A` with a photo                                 | Resident 1 sees an approval request live, without refreshing      |
 | V4  | Resident | Approve the walk-in; repeat with a second walk-in and deny it          | Guard sees Approved / Denied with the time                        |
 | V5  | Resident | Save a frequent visitor; pre-approve from the frequent card; remove it | Gate code issued; removed visitor no longer listed                |
 | V6  | Guard    | Check the visitor out                                                  | Status Checked out; history shows entry and exit times            |
-| V7  | Resident | Try to see visitors of `UAT-102`                                       | Not visible                                                       |
+| V7  | Resident | Try to see visitors of `A-01B`                                         | Not visible                                                       |
 | V8  | Admin    | Visitors dashboard and export                                          | Counts match steps above; CSV opens cleanly in a spreadsheet      |
 | V9  | Guard    | Turn on airplane mode and try an action                                | Offline banner tells the guard to call the resident; no data lost |
 
@@ -65,7 +86,7 @@ screenshot) or Not run.
 | --- | -------- | ----------------------------------------------------------------------- | ---------------------------------------------------------- |
 | D1  | Resident | Pre-announce a delivery for the next two hours                          | Listed as expected; guard sees it on the Deliveries screen |
 | D2  | Resident | Pre-announce a window longer than 24 hours                              | Rejected with a clear message                              |
-| D3  | Guard    | Log a parcel for `UAT-101` with a photo                                 | Resident 1 is notified; parcel shows Pending response      |
+| D3  | Guard    | Log a parcel for `A-01A` with a photo                                   | Resident 1 is notified; parcel shows Pending response      |
 | D3a | Resident | Choose Leave at gate; after the guard logs a second parcel, choose Deny | Guard sees Left at gate / Denied live                      |
 | D4  | Guard    | Mark the left-at-gate parcel as collected                               | Status Collected with time; resident history updated       |
 | D5  | Resident | Cancel a pre-announcement                                               | Disappears from the guard's list                           |
@@ -80,41 +101,213 @@ screenshot) or Not run.
 | B3  | Resident | Open the bill; download or print it                                     | Amount, due date and charge lines are correct                            |
 | B4  | Resident | Record a UPI payment with a reference                                   | Shows Awaiting confirmation                                              |
 | B5  | Admin    | Confirm the payment; reject a second test payment with a reason         | Receipt issued for the first; resident sees the rejection reason         |
-| B6  | Admin    | Add a fine and a waiver to `UAT-102`                                    | Unit ledger and balance update correctly                                 |
+| B6  | Admin    | Add a fine and a waiver to `A-01B`                                      | Unit ledger and balance update correctly                                 |
 | B7  | Admin    | After the due date (or with the daily job), check late fee and reminder | Late fee applied once; resident gets one overdue notification            |
 | B8  | Admin    | Export bills and payments                                               | CSV totals match the screen; no cell starts with `=`, `+`, `-` or `@`    |
 
 ## Service requests
 
-| #   | Role       | Step                                              | Expected                                                    |
-| --- | ---------- | ------------------------------------------------- | ----------------------------------------------------------- |
-| R1  | Resident 1 | Raise a private Plumbing request with a photo     | Request number shown; admin sees it as Open                 |
-| R2  | Resident 1 | Raise a common-area request (for example lift)    | Visible to resident 2                                       |
-| R3  | Resident 2 | Upvote the common-area request; sort by votes     | Count increases once; cannot vote twice; sort puts it first |
-| R4  | Admin      | Assign, comment, then resolve the private request | Resident sees each update and is notified                   |
-| R5  | Resident 1 | Reopen or rate the resolved request               | State and rating saved                                      |
-| R6  | Resident 2 | Try to open resident 1's private request URL      | Not found / no access                                       |
-| R7  | Admin      | Requests dashboard                                | Category counts and averages match                          |
+| #   | Role           | Step                                                | Expected                                                    |
+| --- | -------------- | --------------------------------------------------- | ----------------------------------------------------------- |
+| R1  | Resident 1     | Raise a private Plumbing request with a photo       | Request number shown; admin sees it as Open                 |
+| R2  | Resident owner | Raise a common-area request (for example lift)      | Visible to the Tenant Try-as account                        |
+| R3  | Tenant         | Upvote the common-area request; sort by votes       | Count increases once; cannot vote twice; sort puts it first |
+| R4  | Admin          | Assign, comment, then resolve the private request   | Resident sees each update and is notified                   |
+| R5  | Resident owner | Reopen or rate the resolved request                 | State and rating saved                                      |
+| R6  | Tenant         | Try to open the owner account's private request URL | Not found / no access                                       |
+| R7  | Admin          | Requests dashboard                                  | Category counts and averages match                          |
+
+## Staff
+
+| #   | Role  | Step                                                                                              | Expected                                             |
+| --- | ----- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| ST1 | Admin | Open `Demo Maintenance Worker`, then review its pending, active, rejected and inactive unit links | Every state and the right audit history are shown    |
+| ST2 | Admin | Mark Present, Absent and Leave on separate seeded attendance dates                                | Each status saves once and the monthly count updates |
+| ST3 | Guard | Open the staff gate view and select the active staff member                                       | Only gate-appropriate details are visible            |
+
+## Housekeeping
+
+| #   | Role                    | Step                                                                 | Expected                                               |
+| --- | ----------------------- | -------------------------------------------------------------------- | ------------------------------------------------------ |
+| H1  | Housekeeping supervisor | Open `Demo Floor Cleaner` and compare in, out and adjustment history | Running stock is correct and history stays append-only |
+| H2  | Admin                   | Review the retired `Demo Retired Mop`                                | It is visible in history but not available for new use |
+| H3  | HK supervisor           | Try Gulmohar's Housekeeping page                                     | Module-disabled page; Service requests still work      |
+
+## AMC and assets
+
+| #   | Role      | Step                                                      | Expected                                                                         |
+| --- | --------- | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| A1  | Admin     | Compare expired, current and upcoming demo lift contracts | Dates, expiry state and reminder windows agree                                   |
+| A2  | Committee | Open the current contract's `Demo Technician` visit       | Visit is read-only with its synthetic summary                                    |
+| A3  | Admin     | Open active, repair and retired rows under **Demo Lifts** | `Demo Lift Active`, `Demo Lift Repair` and `Demo Lift Retired` show their states |
+| A4  | Admin     | Add and remove a synthetic maintenance entry              | Asset history and audit record update without changing the asset                 |
+
+## Notices and communication
+
+| #    | Role     | Step                                                   | Expected                                               |
+| ---- | -------- | ------------------------------------------------------ | ------------------------------------------------------ |
+| NTC1 | Resident | Open `Demo water-tank maintenance` from Notices        | English notice is published and read state is recorded |
+| NTC2 | Admin    | Open the Hindi withdrawn notice and its block audience | Withdrawn state and Demo Block A audience are retained |
+| NTC3 | Admin    | Create a notice for owners, then withdraw it           | Publish/withdraw and audience rules agree              |
+
+## Amenities
+
+| #   | Role     | Step                                        | Expected                                           |
+| --- | -------- | ------------------------------------------- | -------------------------------------------------- |
+| AM1 | Resident | Open the confirmed `Demo Clubhouse` booking | Date, guest count and no-fee state are shown       |
+| AM2 | Admin    | Open the second cancelled booking           | Cancellation time, actor and reason remain visible |
+| AM3 | Resident | Try an overlapping booking                  | Availability blocks the overlap clearly            |
+
+## Directory and privacy
+
+| #    | Role     | Step                                                  | Expected                                                               |
+| ---- | -------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| DIR1 | Resident | Review the fixed A-01A directory preference           | Name and phone are hidden while unit visibility follows the seed       |
+| DIR2 | Admin    | Compare active `KADEMO0001` and inactive `KADEMO0002` | Both states are visible; only the active registration can be allocated |
+| DIR3 | Admin    | Open the active and inactive emergency contacts       | Invented numbers appear only to permitted roles                        |
+
+## Accounts and expenses
+
+| #    | Role      | Step                                                   | Expected                                                       |
+| ---- | --------- | ------------------------------------------------------ | -------------------------------------------------------------- |
+| EXP1 | Admin     | Open `Demo Operations Bank` and `Demo Repairs`         | Opening balance and category totals agree with seeded expenses |
+| EXP2 | Committee | Review pending, posted and rejected synthetic expenses | Decision fields and totals match each state                    |
+| EXP3 | Admin     | Export the expense report                              | CSV totals match, with spreadsheet-formula protection          |
+
+## Tenancy and documents
+
+| #    | Role      | Step                                                               | Expected                                                             |
+| ---- | --------- | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| TEN1 | Admin     | Open the five non-completed `Demo Move Tenant` rows                | Awaiting consent, review, approved, rejected and cancelled are shown |
+| TEN2 | Admin     | Open a completed tenant move from the occupied Green Meadows flats | Completion history and active occupancy agree                        |
+| DOC1 | Committee | Open `Demo private committee brief`                                | Allowed and downloadable through the private-file boundary           |
+| DOC2 | Resident  | Try the same document URL                                          | Access denied; no path or content is exposed                         |
+| DOC3 | Admin     | Archive then view an earlier document version                      | Version history is retained; no permanent file is overwritten        |
+
+## Parking
+
+| #   | Role     | Step                                                     | Expected                                                     |
+| --- | -------- | -------------------------------------------------------- | ------------------------------------------------------------ |
+| PK1 | Admin    | Open `Demo Car Slot 1` and its synthetic allocation      | Slot, unit and active allocation agree                       |
+| PK2 | Resident | Review waiting, fulfilled and cancelled parking requests | Each lifecycle state is shown once with the right close data |
+| PK3 | Guard    | Use vehicle lookup for `KADEMO0001`                      | The active invented vehicle and parking context appear       |
+
+## Emergency SOS
+
+| #    | Role     | Step                                            | Expected                                                   |
+| ---- | -------- | ----------------------------------------------- | ---------------------------------------------------------- |
+| SOS1 | Resident | Open raised and cancelled synthetic alerts      | Resident can see their own unit alerts and cancel state    |
+| SOS2 | Guard    | Review acknowledged and closed synthetic alerts | Acknowledgement and closure details are visible            |
+| SOS3 | Admin    | Open `Demo gate desk` contact                   | Invented contact is read-only in the society settings view |
+
+## Vendors and purchasing
+
+| #    | Role      | Step                                                                    | Expected                                            |
+| ---- | --------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
+| VEN1 | Admin     | Open `Demo Works Contractor` and its rating                             | Synthetic vendor and private certificate are listed |
+| VEN2 | Committee | Review the draft, submitted, approved, rejected and cancelled purchases | Every state, quote and decision actor is available  |
+| VEN3 | Committee | Verify the approved request's approval row                              | The raiser cannot be the approver                   |
+
+## Patrol and metering
+
+| #    | Role     | Step                                                                          | Expected                                            |
+| ---- | -------- | ----------------------------------------------------------------------------- | --------------------------------------------------- |
+| PAT1 | Guard    | Scan/enter checkpoint `DEMG42`, then compare QR and typed scan rows           | Both methods appear without changing the checkpoint |
+| PAT2 | Admin    | Review open and closed patrol incidents and the handover note                 | Resolution and acknowledgement remain append-only   |
+| MTR1 | Admin    | Open `Demo Water Meter 1` and compare approved, pending and rejected readings | Values, status and reviewer details agree           |
+| MTR2 | Resident | Try to view or add a resident reading for the wrong flat                      | Access is limited to that resident's unit           |
+
+## Home services
+
+| #   | Role     | Step                                                 | Expected                                                     |
+| --- | -------- | ---------------------------------------------------- | ------------------------------------------------------------ |
+| HS1 | Resident | Open approved `Demo Approved Plumber` and its rating | Provider and hidden synthetic comment visibility follow role |
+| HS2 | Admin    | Review pending `Demo Suggested Electrician`          | Suggestion can be approved or rejected                       |
+| HS3 | Admin    | Review rejected `Demo Rejected Painter`              | Synthetic review reason is retained                          |
+
+## Polls and elections
+
+| #   | Role      | Step                                                              | Expected                                     |
+| --- | --------- | ----------------------------------------------------------------- | -------------------------------------------- |
+| P1  | Admin     | Open draft, scheduled, active, completed and cancelled demo polls | Every state has the correct lifecycle fields |
+| P2  | Resident  | Open an active poll and review the two made-up choices            | Selection and identity remain tenant-safe    |
+| P3  | Committee | Review the completed poll result                                  | Final counts are read-only                   |
+
+## Meetings
+
+| #    | Role      | Step                                                               | Expected                                                 |
+| ---- | --------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| MTG1 | Admin     | Open draft, scheduled, held and cancelled `Demo meeting` rows      | Every meeting state and its date fields agree            |
+| MTG2 | Committee | Open the synthetic maintenance agenda for draft/scheduled meetings | Agenda is editable only where the workflow permits       |
+| MTG3 | Resident  | Open the public held-meeting details                               | Only intended invitee and resolution information appears |
+
+## Events
+
+| #    | Role     | Step                                                            | Expected                                   |
+| ---- | -------- | --------------------------------------------------------------- | ------------------------------------------ |
+| EVT1 | Admin    | Open draft, published and cancelled `Demo community event` rows | Publish/cancel state fields are consistent |
+| EVT2 | Resident | Open the published event and its synthetic Going RSVP           | RSVP, date, venue and unit scope match     |
+| EVT3 | Resident | Change or withdraw the RSVP, then restore it                    | One active RSVP remains for the unit       |
+
+## Community
+
+| #    | Role     | Step                                                                     | Expected                                          |
+| ---- | -------- | ------------------------------------------------------------------------ | ------------------------------------------------- |
+| COM1 | Resident | Open `Demo Garden Group` and its synthetic posts                         | Visible group membership and feed load            |
+| COM2 | Admin    | Compare pending, approved, hidden, rejected, removed and withdrawn posts | Each moderation state is distinct                 |
+| COM3 | Resident | Browse the six seeded demo listings                                      | Listing state, contact and expiry rules are clear |
+
+## Language and Hindi
+
+| #     | Role     | Step                                                     | Expected                                                     |
+| ----- | -------- | -------------------------------------------------------- | ------------------------------------------------------------ |
+| LANG1 | Any      | Use the Gulmohar role picker and open Home               | Hindi profile preference and Hindi labels are used           |
+| LANG2 | Resident | Switch to English, then back to Hindi                    | The normal switch works without changing the society         |
+| LANG3 | Admin    | Turn Language Support off, refresh, then turn it back on | Hidden labels disappear and return without losing preference |
+
+## Major works
+
+| #   | Role      | Step                                                            | Expected                                                                                |
+| --- | --------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| MW1 | Admin     | Open all `Demo major work <status>` rows                        | Planned, quoting, approved, in progress, on hold, completed and cancelled states appear |
+| MW2 | Committee | Review an in-progress and on-hold row                           | Progress, reason and resume state are clear                                             |
+| MW3 | Resident  | Open approved major-work details and the society budget summary | Read-only details are shown without internal scoring controls                           |
 
 ## Notifications, jobs and errors
 
 | #   | Role      | Step                                                                        | Expected                                           |
 | --- | --------- | --------------------------------------------------------------------------- | -------------------------------------------------- |
 | N1  | Resident  | Notifications inbox: open one, then Mark all read                           | Deep link opens the item; unread count clears      |
-| N2  | Resident  | Allow push on a supported phone; trigger a visitor approval request         | Push arrives and opens the right screen            |
+| N2  | Resident  | **Not run in demo:** allow push and trigger a visitor approval request      | Mark Not run; demo notifications stay in-app       |
 | N3  | Admin     | Jobs: run a CSV import with one bad row; download the errors CSV            | Good rows imported; bad row listed with the reason |
 | N4  | Developer | Health after the 18:30 UTC daily run                                        | Daily job fresh; no new critical errors            |
 | N5  | Any       | Open a broken link such as `/requests/00000000-0000-0000-0000-000000000000` | Friendly page with a reference ID                  |
 
 ## Sign-off
 
-| Module           | Result | Date | Notes |
-| ---------------- | ------ | ---- | ----- |
-| Core platform    |        |      |       |
-| Visitors         |        |      |       |
-| Deliveries       |        |      |       |
-| Billing          |        |      |       |
-| Service requests |        |      |       |
+| Module                | Result | Date | Notes |
+| --------------------- | ------ | ---- | ----- |
+| Core platform         |        |      |       |
+| Visitors              |        |      |       |
+| Deliveries            |        |      |       |
+| Billing               |        |      |       |
+| Service requests      |        |      |       |
+| Staff                 |        |      |       |
+| Housekeeping          |        |      |       |
+| AMC and assets        |        |      |       |
+| Notices               |        |      |       |
+| Amenities             |        |      |       |
+| Directory             |        |      |       |
+| Expenses              |        |      |       |
+| Tenancy/documents     |        |      |       |
+| Parking               |        |      |       |
+| SOS                   |        |      |       |
+| Vendors               |        |      |       |
+| Patrol/metering       |        |      |       |
+| Home services         |        |      |       |
+| Polls/meetings/events |        |      |       |
+| Community/language    |        |      |       |
+| Major works           |        |      |       |
 
 After sign-off, record the result in IMPLEMENTATION_PLAN.md (P10.7) and tick
 the UAT line in DEPLOYMENT.md's go-live checklist.

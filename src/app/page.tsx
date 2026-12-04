@@ -57,6 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const { surface, host, configuration, society } = await requestSite();
   const websiteOrigin = siteOrigin('website', host, configuration);
+  const demoOrigin = siteOrigin('demo', host, configuration);
   if (surface === 'society') {
     if (!society) notFound();
     // The code entry alone never opens a host: the database society must carry the same slug.
@@ -82,6 +83,7 @@ export default async function HomePage() {
       <MarketingPage
         initialTheme={savedTheme === 'dark' ? 'dark' : 'light'}
         isBeta={surface === 'beta'}
+        demoOrigin={demoOrigin}
         websiteOrigin={websiteOrigin}
       />
     );

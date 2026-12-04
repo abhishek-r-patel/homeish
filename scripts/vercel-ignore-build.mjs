@@ -2,8 +2,8 @@
 const deployment = process.env.APP_DEPLOYMENT;
 const branch = process.env.VERCEL_GIT_COMMIT_REF;
 
-if (deployment !== 'shared' && deployment !== 'beta') {
-  console.error('Set APP_DEPLOYMENT to shared or beta before deploying.');
+if (deployment !== 'shared' && deployment !== 'demo' && deployment !== 'beta') {
+  console.error('Set APP_DEPLOYMENT to shared, demo or beta before deploying.');
   process.exit(0);
 }
 

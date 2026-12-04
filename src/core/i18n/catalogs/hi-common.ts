@@ -98,6 +98,11 @@ export const HI_COMMON: Readonly<Record<string, string>> = {
   Users: 'उपयोगकर्ता',
   Erase: 'मिटाएँ',
   'Skip to content': 'मुख्य सामग्री पर जाएँ',
+  'Demo — all data is made up and resets on {date}.':
+    'डेमो — सारा डेटा काल्पनिक है और {date} को रीसेट होगा।',
+  'Demo — all data is made up. The scheduled reset is paused.':
+    'डेमो — सारा डेटा काल्पनिक है। तय समय पर रीसेट अभी बंद है।',
+  'Switch role': 'भूमिका बदलें',
   'A connected service is temporarily unavailable.':
     'कनेक्ट की गई सेवा अभी उपलब्ध नहीं है।',
   'This action can no longer be completed. Refresh and try again.':
