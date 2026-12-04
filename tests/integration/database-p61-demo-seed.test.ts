@@ -177,6 +177,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         client.query<{
           fixedAccounts: number;
           foreignAccounts: number;
+          invalidAuthShape: number;
           missingIdentities: number;
           nonReservedMembers: number;
         }>(`
@@ -212,6 +213,25 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
             )::integer as "missingIdentities",
             (
               select count(*)
+              from auth.users as account
+              where account.email ~* '@demo[.]homeish[.]invalid$'
+                and (
+                  account.instance_id IS DISTINCT FROM
+                    '00000000-0000-0000-0000-000000000000'::uuid
+                  or account.aud is distinct from 'authenticated'
+                  or account.role is distinct from 'authenticated'
+                  or account.raw_app_meta_data is distinct from
+                    jsonb_build_object(
+                      'provider', 'email',
+                      'providers', ARRAY['email']
+                    )
+                  or account.raw_user_meta_data is distinct from
+                    jsonb_build_object('email_verified', true)
+                  or account.confirmed_at is null
+                )
+            )::integer as "invalidAuthShape",
+            (
+              select count(*)
               from public.memberships as membership
               join public.profiles as profile on profile.id = membership.user_id
               join public.societies as society on society.id = membership.society_id
@@ -223,6 +243,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
       expect(accountSafety.rows[0]).toEqual({
         fixedAccounts: 5,
         foreignAccounts: 0,
+        invalidAuthShape: 0,
         missingIdentities: 0,
         nonReservedMembers: 0,
       });

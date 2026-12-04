@@ -10,9 +10,15 @@ create schema auth authorization supabase_auth_admin;
 grant usage on schema auth to anon, authenticated, service_role, postgres;
 
 create table auth.users (
+  instance_id uuid,
   id uuid primary key,
+  aud text,
+  role text,
   email text unique,
   email_confirmed_at timestamptz,
+  confirmed_at timestamptz,
+  raw_app_meta_data jsonb,
+  raw_user_meta_data jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
