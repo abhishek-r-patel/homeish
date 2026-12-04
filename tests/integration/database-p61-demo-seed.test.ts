@@ -209,6 +209,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
                     and identity.provider = 'email'
                     and identity.provider_id = profile.id::text
                     and identity.email = profile.email::text
+                    and identity.updated_at is not null
                 )
             )::integer as "missingIdentities",
             (
