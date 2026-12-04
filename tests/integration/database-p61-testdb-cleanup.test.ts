@@ -154,6 +154,15 @@ describe.skipIf(!hasDatabase)('database P61 one-time testdb cleanup', () => {
       expect(functionDefinition.rows[0]?.definition).toContain(
         'version = version + 1\n  WHERE society_id IS NOT NULL;',
       );
+      expect(functionDefinition.rows[0]?.definition).toContain(
+        'DELETE FROM public.societies WHERE id IS NOT NULL;',
+      );
+      expect(functionDefinition.rows[0]?.definition).toContain(
+        'DELETE FROM public.auth_code_challenges WHERE email_key IS NOT NULL;',
+      );
+      expect(functionDefinition.rows[0]?.definition).toContain(
+        'DELETE FROM public.rate_limits WHERE key IS NOT NULL;',
+      );
       const before = await inventory(database);
       expect(before).toMatchObject({
         alreadyCompleted: false,
