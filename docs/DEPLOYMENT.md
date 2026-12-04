@@ -16,7 +16,8 @@ Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 | Local       | none                            | any          | `homeish-testdb` (`.env.testdb.local`) | `local`               | `shared`         | Synthetic                    |
 | Beta        | `beta-homeish`                  | `beta`       | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic only               |
 | Production  | `homeish`                       | `main`       | `homeish-live` (paused)                | `production`          | `shared`         | Real societies; never copied |
-| Demo        | `demo-homeish` (created, empty) | `main` (P61) | `homeish-demo` (paused)                | set in P61            | `demo` (P61)     | Synthetic, resettable        |
+| Beta demo   | `beta-homeish`                  | `beta`       | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
+| Public demo | `demo-homeish` (created, empty) | `main` (P61) | `homeish-demo` (paused)                | set in P61.10         | `demo`           | Synthetic, resettable        |
 
 **Planned 2026-11-25 (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
 
@@ -28,9 +29,9 @@ Merging to `beta` updates beta and the beta demo; merging to `main` updates the 
 **Addresses (checked 2026-11-25):** Vercel refuses new nested free addresses (`demo.homeish.vercel.app` and `beta.demo-homeish.vercel.app` were both refused, even on the owning project), so every address is a flat `-homeish.vercel.app` name until a custom domain exists. Societies get `<slug>-homeish.vercel.app`, claimed in the `homeish` project when the society is onboarded (OPERATIONS "Society onboarding"). Already claimed:
 
 - `demo-homeish.vercel.app` on `demo-homeish` (no deployment yet, so it returns 404);
-- `demo-beta-homeish.vercel.app` on `beta-homeish`, as a temporary 307 redirect to `beta-homeish.vercel.app`. P61 changes it to serve the beta demo. It is a redirect, not a production address, so beta's own address does not change.
+- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment and serving the beta demo with health 200. Beta's own address is unchanged.
 
-The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is verified locally; the address starts serving Maplewood's disabled placeholder when this change reaches the project's deployment.
+The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is implemented; the address remains reserved until the matching public release and onboarding approval.
 
 Vercel's project settings currently show `iad1` for `homeish`, `beta-homeish` and `demo-homeish`. The owner approved Mumbai for all Homeish server-side functions; `vercel.json` now sets `regions: ["bom1"]`. Vercel requires a new deployment for this setting to take effect, so the existing deployments remain in `iad1` until redeployed. When `demo-homeish` is connected to Git (P61.10), it will use the shared region setting. Static assets remain on Vercel's global network. All three Supabase projects are already in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
 

@@ -120,16 +120,15 @@ describe('implementation plan documentation', () => {
     ]);
   });
 
-  it('keeps other deferred and blocked phase exceptions visible', () => {
+  it('keeps current phase exceptions and completed demo status visible', () => {
     expect(cellsForPhase(PLAN, 'P36')[8]).toContain(
       '💤 Deferred: [P36.6](#p36-6)/[P36.8](#p36-8)',
     );
     expect(cellsForPhase(PLAN, 'P51')[8]).toContain(
       '🚧 Blocked: legal review pending',
     );
-    expect(cellsForPhase(PLAN, 'P57')[8]).toContain(
-      '🚧 Blocked: [P57.6](#p57-6) until demo setup [P61.7](#p61-7)',
-    );
+    expect(cellsForPhase(PLAN, 'P57')[8]).toContain('🟠 On Beta/TestDB');
+    expect(cellsForPhase(PLAN, 'P61')[8]).toContain('🔵 In progress');
   });
 
   it('links P44 requirements and prerequisites to their source sections', () => {

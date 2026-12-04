@@ -51,11 +51,11 @@
 | 3    | Redirect                                                   | Based on state: no active membership → "waiting for approval" / registration screen; several societies → society picker (S-03); otherwise the home screen. Redirect targets are chosen by the server from a fixed list, never from a client-supplied address                                                                                                  |
 | —    | `auth.signOut`                                             | Ends the session                                                                                                                                                                                                                                                                                                                                              |
 
-There are **no magic links**: the email template contains only the six-digit code, which is typed in and expires after 10 minutes. The server keeps a private, hashed-email challenge with an atomic five-failure lockout; a new code starts a new challenge. No callback URL or open-redirect target is used. For registration, the caller supplies an active society code; the response remains generic whether the code is valid or not. The verified challenge is bound to the code, and completing sign-in does not grant society access until an administrator approves the later registration request. Future methods (mobile OTP, passwords, Google) are added as extra `auth.*` operations without changing user data (PRD A-35).
+Normal sign-in uses **no magic links**: the email template contains only the six-digit code, which is typed in and expires after 10 minutes. The server keeps a private, hashed-email challenge with an atomic five-failure lockout; a new code starts a new challenge. No callback URL or open-redirect target is used. The separately isolated P61 Try-as flow exchanges a server-generated one-time token only inside the demo host and never exposes that token to the browser. For registration, the caller supplies an active society code; the response remains generic whether the code is valid or not. The verified challenge is bound to the code, and completing sign-in does not grant society access until an administrator approves the later registration request. Future methods (mobile OTP, passwords, Google) are added as extra `auth.*` operations without changing user data (PRD A-35).
 
 For `signin`, the server checks `public.has_signin_access(email)` through the service-role boundary; that function returns only a boolean and is not callable by clients. After code verification, the authenticated session calls `public.claim_memberships()` to activate and link eligible invitations before loading the request context. Both eligible and ineligible addresses receive the same request-code response; provisioning or delivery failures are logged without changing that response. Malformed input and rate limits remain explicit errors.
 
-**Verified locally for P61 — "Try as" demo sign-in (PRD D-97, DEMO-4):**
+**P61 "Try as" demo sign-in — deployed on beta/TestDB and hosted-smoke verified (PRD D-97, DEMO-4):**
 
 - **`demo.tryAs` (role, society):** `role` is one of `admin`, `committee`, `resident_owner`, `tenant`, `guard` or `housekeeping_supervisor`; `society` is one of the two demo societies, defaulting to Green Meadows Residency.
 - **Where it works:** only on the two demo addresses, `demo-homeish.vercel.app` and `demo-beta-homeish.vercel.app` (ARCHITECTURE AD-15). Anywhere else, including the beta address, it returns `NOT_FOUND`.
@@ -66,7 +66,7 @@ For `signin`, the server checks `public.has_signin_access(email)` through the se
 - **Audit:** each call writes a platform audit row (role, society, time; no network address).
 - **Other sign-in:** email-code sign-in for demo accounts is not offered. Their addresses cannot receive mail.
 
-**Verified locally for P61.3 — internal demo reset operations:** the service-role-only
+**P61.3 internal demo reset operations — deployed on beta/TestDB:** the service-role-only
 `demo_reset_plan`, `demo_reset_apply`, `demo_file_cleanup_pending` and
 `demo_file_cleanup_complete` RPCs inspect and replace labelled demo data only.
 `demo_reset_apply(reset_day, request_trace)` validates reserved-account scope,
