@@ -228,6 +228,11 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
                   or account.raw_user_meta_data is distinct from
                     jsonb_build_object('email_verified', true)
                   or account.confirmed_at is null
+                  or account.encrypted_password is null
+                  or account.confirmation_token is null
+                  or account.recovery_token is null
+                  or account.email_change_token_new is null
+                  or account.email_change is null
                 )
             )::integer as "invalidAuthShape",
             (
