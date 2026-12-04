@@ -122,12 +122,12 @@ Beta email, 2026-11-11:
    escalation is not lost. Escalation email uses the same transactional email
    setup as the other alerts.
 
-### Demo data reset (verified locally 2026-12-03, PRD D-97; IMPLEMENTATION_PLAN P61)
+### Demo data reset (on beta/TestDB 2026-12-04, PRD D-97; IMPLEMENTATION_PLAN P61)
 
-The seed, transactional database reset, durable file cleanup, daily scheduler, developer card and safe command-line tooling are built and verified locally. They are not yet deployed or owner-UAT approved.
+The seed, transactional database reset, durable file cleanup, daily scheduler, developer card and safe command-line tooling are deployed on the beta demo. TestDB backup, one-time cleanup, P61 migrations and the 80-flat seed are complete; all integrity checks pass, and hosted Admin, Resident and all six Auth-role link checks pass. Full owner UAT and the public-demo/main release remain open.
 
-Before the first P61 beta seed, the owner-approved one-time testdb transition
-uses `scripts/testdb-backup.mjs` and `scripts/testdb-cleanup.mjs`. The backup
+The owner-approved one-time TestDB transition used
+`scripts/testdb-backup.mjs` and `scripts/testdb-cleanup.mjs`. The backup
 command requires a new absolute directory outside the repository, dumps the
 database with PostgreSQL 17 custom format, downloads every physical Storage
 object with a SHA-256 manifest, validates the archive with `pg_restore --list`,
@@ -140,6 +140,11 @@ platform-level settings/audit remain; old societies, tenant data, non-developer
 logins and Storage objects are removed. If physical Storage deletion fails after
 the transaction commits, `resume-files` retries the durable queue. Do not use
 this transition for `homeish-demo` or live.
+
+Current beta seed: Green Meadows Residency has 50 flats and 27 enabled
+modules; Gulmohar Apartments has 30 flats and 6 enabled modules. The fixed
+demo account set contains 114 reserved profiles/Auth users. The initial
+cleanup completed once and will refuse a second run.
 
 - **Where the demo lives.**
   - The beta demo uses the demo-labelled societies in `homeish-testdb` and is

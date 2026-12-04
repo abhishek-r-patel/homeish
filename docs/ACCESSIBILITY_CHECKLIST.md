@@ -6,11 +6,11 @@ focus ring on every keyboard stop. They run on the public pages and every
 fixture page. They cannot judge whether announcements make sense, so the owner
 completes this checklist on real devices before go-live (DESIGN.md Section 14).
 
-Use Beta (`https://beta-homeish.vercel.app`) with the synthetic society on
-testdb. Record the device, OS, browser and date for each pass, and log any
+Use the beta demo (`https://demo-beta-homeish.vercel.app`) and the seeded
+synthetic societies in TestDB. Record the device, OS, browser and date for each pass, and log any
 failure with its screen, step and what was heard.
 
-Homepage/P18–P21 changes are local-only until an approved release. Use the synthetic local fixtures for preliminary checks, then repeat against beta after authorised rollout. Do not upload real personal proofs during fixture checks.
+Homepage and P18–P21 changes are deployed on beta. Use the synthetic local fixtures for quick checks, then repeat the manual checks on the beta demo. Full owner acceptance and the public release remain open. Do not upload real personal proofs during fixture checks.
 
 ## Devices
 
@@ -56,7 +56,7 @@ Homepage/P18–P21 changes are local-only until an approved release. Use the syn
 | 13  | Admin           | Generate bills, verify a payment, export a CSV                                                                     | [ ]      | [ ]       |
 | 14  | Anyone          | Profile: change font preference, copy session ID, sign out                                                         | [ ]      | [ ]       |
 | 15  | Anyone          | Error page reads the reference ID                                                                                  | [ ]      | [ ]       |
-| 16  | Anyone          | Homepage: understand testing labels, synthetic screenshots and disabled demo; use FAQs and society entry           | [ ]      | [ ]       |
+| 16  | Anyone          | Homepage: understand testing labels, synthetic screenshots and connected demo entry; use FAQs and society entry    | [ ]      | [ ]       |
 | 17  | Resident/owner  | Create a move, upload then attach proof, recover an error and give owner consent without early access              | [ ]      | [ ]       |
 | 18  | Admin           | Confirm a moving decision with a reason where required; complete only after checks; issue and reopen a private NOC | [ ]      | [ ]       |
 | 19  | Guard/committee | Filter and page the status-only moving schedule without tenant identity or document controls                       | [ ]      | [ ]       |
@@ -67,7 +67,7 @@ Homepage/P18–P21 changes are local-only until an approved release. Use the syn
 ## Homepage refresh (H1/H2)
 
 - [ ] Read the committee-first heading, availability limits and screenshot alternatives in a sensible order.
-- [ ] Open **Try demo**, choose a role card and hear the persistent demo notice banner. The local P61 browser pass is complete; manual TalkBack/VoiceOver remains open.
+- [ ] Open **Try demo**, choose a role card and hear the persistent demo notice banner. Hosted P61 smoke and axe checks pass; manual TalkBack/VoiceOver remains open.
 - [ ] Reach the main content through the skip link; use the section links, utility sign-in and privacy policy.
 - [ ] Expand and collapse FAQs with keyboard and both screen readers.
 - [ ] At actual 200% browser zoom and enlarged phone text, check for clipped text, overlapping sections or lost controls; repeat at 320px.

@@ -1,18 +1,18 @@
 # UAT script (P10.7)
 
-The owner runs this script on Beta (`https://beta-homeish.vercel.app`) against
-`homeish-testdb` before a module is enabled for a real society. Use synthetic
-data only. Record each step as Pass, Fail (with the reference ID or a
-screenshot) or Not run.
+Run this script on the beta demo (`https://demo-beta-homeish.vercel.app`)
+against `homeish-testdb` before owner sign-off or any real-society enablement.
+Use synthetic data only. Record each step as Pass, Fail (with the reference ID
+or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
+entry smoke pass; the full owner UAT remains open.
 
 ## Setup
 
-> **Planned replacement (PRD D-97, DEMO-8; IMPLEMENTATION_PLAN P61.8):** once
-> P61.8: reset the beta demo, then open
-> `https://demo-beta-homeish.vercel.app` and use **Try as**. Do not create a
-> society or invent accounts. Email-code sign-in, delivered email, and phone
-> push are intentionally not part of the demo; test those separately on an
-> approved real-address UAT account and mark the demo row **Not run**.
+> Open `https://demo-beta-homeish.vercel.app`, choose a society and use
+> **Try as**. Do not create a society or invent accounts. Email-code sign-in,
+> delivered email and phone push are intentionally not part of this demo;
+> test those separately on an approved real-address UAT account and mark the
+> demo row **Not run**.
 
 1. **Reset.** Open the beta developer portal and use **Reset now**, or run
    `scripts/demo-reset.mjs` through the testdb profile. Confirm the dialog and

@@ -42,17 +42,17 @@ Approved hosting topology (revised 2026-11-25, PRD D-97 and ARCHITECTURE AD-15).
 | `homeish.vercel.app`           | `homeish`      | `main`     | Public marketing website and live societies            |
 | `demo-homeish.vercel.app`      | `demo-homeish` | `main`     | Public demo (P61; project created, connection pending) |
 | `beta-homeish.vercel.app`      | `beta-homeish` | `beta`     | Beta website and testing                               |
-| `demo-beta-homeish.vercel.app` | `beta-homeish` | `beta`     | Beta demo (P61 locally verified; release pending)      |
+| `demo-beta-homeish.vercel.app` | `beta-homeish` | `beta`     | Beta demo (P61 on beta; hosted smoke verified)         |
 | `maplewood-homeish.vercel.app` | `homeish`      | `main`     | Claimed; local flat-host routing is verified           |
 | `<slug>-homeish.vercel.app`    | `homeish`      | `main`     | Future society addresses, claimed at onboarding        |
 
-**Checked 2026-11-25:** Vercel refused nested free addresses, so P61 uses these flat names. `demo-homeish.vercel.app` and `demo-beta-homeish.vercel.app` are claimed; `maplewood-homeish.vercel.app` was also claimed on `homeish` by owner approval on 2026-11-25. P61's flat-host routing is verified locally; the new hosts take effect after the matching deployment. See [Deployment](docs/DEPLOYMENT.md) section 1.
+**Checked 2026-11-25:** Vercel refused nested free addresses, so P61 uses these flat names. `demo-beta-homeish.vercel.app` is connected to `beta-homeish` and serves Production; `demo-homeish.vercel.app` is claimed but the public demo is not connected yet. `maplewood-homeish.vercel.app` is also claimed on `homeish`; P61's flat-host routing is verified locally and the address is reserved until onboarding is approved. See [Deployment](docs/DEPLOYMENT.md) section 1.
 
 `APP_DEPLOYMENT=shared` serves the website and society hosts; `APP_DEPLOYMENT=demo` serves the public demo; `APP_DEPLOYMENT=beta` serves beta and the beta demo. `APP_BASE_DOMAIN` defaults to `homeish.vercel.app`. Unknown society hosts return 404, never another society or the public demo. Provider-supplied deployment aliases resolve only to their own project's surface. Hostnames select a screen, not an authenticated society or permission.
 
-The working P61 demo is implemented locally and uses two labelled synthetic societies in isolated demo data: Green Meadows Residency (50 flats, English, every released feature) and Gulmohar Apartments (30 flats, Hindi, core features plus Language Support). A host-locked **Try as** flow opens one of six fixed roles, and database resets revoke demo sessions and rebuild the data. It has not been seeded on beta or owner-UAT approved yet. Maplewood remains disabled in code (`src/core/config/societies.ts`), and its flat host serves only a noindexed "Maplewood is not open yet" page after release. Beta uses the shared non-production `homeish-testdb` backend with synthetic data only (see Beta configuration below).
+The working P61 beta demo uses two labelled synthetic societies in `homeish-testdb`: Green Meadows Residency (50 flats, English, 27 enabled modules) and Gulmohar Apartments (30 flats, Hindi, the MVP modules plus Language Support). The host-locked **Try as** flow is hosted-smoke verified for all six roles; database resets revoke demo sessions and rebuild the data. Full owner UAT and the public-demo/main release remain open. Maplewood remains disabled in code (`src/core/config/societies.ts`), and its flat host serves only a noindexed "Maplewood is not open yet" page after release. Beta uses only synthetic data in `homeish-testdb`.
 
-**Homepage and demo (verified locally 2026-12-03):** the committee-first page links **Try demo** to the branch's own demo address and exposes one-tap Green Meadows entry for resident, guard and admin. The demo host shows all six roles. The previous browser-memory visitor illustration was removed; the connected demo uses the real app and resets from its labelled database only. Hosted UAT and release remain separate gates.
+**Homepage and demo (hosted beta, 2026-12-04):** the committee-first page uses one **Try demo** entry at each call to action. The demo host chooses a society and one of all six roles. The connected demo uses the real app, shows the persistent reset banner, and resets only its labelled database. Hosted Admin and Resident smoke checks pass; full owner UAT and public-demo/main release remain separate gates.
 
 **Tenancy (P18 T1–T3, 2026-11-15):** the disabled-by-default move workflow, private proofs/NOC, Core occupancy integration and authenticated screens are implemented and verified locally. Owner UAT, real Storage/Auth-provider checks and an approved release remain pending. The development-only `/fixtures/tenancy` uses synthetic records and in-memory file transport by default; it is not present in production. Local implementation does not change public roadmap availability. See [the implementation plan](docs/IMPLEMENTATION_PLAN.md#phase-p18--tenancy-move-in-and-move-out-tenancy) for evidence and remaining gates.
 
@@ -79,7 +79,7 @@ Until database/auth foundations exist, hosted entry pages may use `NEXT_PUBLIC_A
 ### Beta configuration (2026-11-11)
 
 - `beta-homeish` is connected to the shared non-production `homeish-testdb` project (synthetic data only), with Brevo transactional email, Sentry error reporting and an external uptime monitor. Its Production target uses `NEXT_PUBLIC_APP_ENV=staging`. See [Operations](docs/OPERATIONS.md) for monitoring, email and configuration-change procedures.
-- Beta runs the P5–P7 release (`9010a32`). After a cache-free rebuild, `https://beta-homeish.vercel.app/api/health` returned `200`. P9 is not yet released.
+- Beta is live on `homeish-testdb`, the P61 migration set and 80-flat seed are applied, and `https://beta-homeish.vercel.app/api/health` plus `https://demo-beta-homeish.vercel.app/api/health` return `200`.
 - `homeish` and the paused `homeish-live` project are unchanged; no real society credentials are connected.
 
 ### Off-site backup setup

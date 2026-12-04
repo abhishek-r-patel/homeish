@@ -87,13 +87,13 @@ set to the Supabase root certificate (the repository variable
 
 Database commands load `.env.testdb.local` and run against the address in it. To target the demo project once it is resumed: `npm run env -- demo node scripts/db.mjs push`. They refuse `homeish-live` and an unset password, and hide database addresses in their output.
 
-**Planned demo data commands (PRD D-97; IMPLEMENTATION_PLAN P61.2–P61.3; not built, names fixed at coding):**
+**P61 demo data commands (PRD D-97; IMPLEMENTATION_PLAN P61.2–P61.3):**
 
-- **Seed:** a demo seed command creates Green Meadows Residency (50 flats) and Gulmohar Apartments (30 flats).
-- **Reset:** a reset command deletes and rebuilds only demo-labelled data.
+- **Seed:** `node scripts/with-env.mjs testdb node scripts/demo-seed.mjs` creates Green Meadows Residency (50 flats) and Gulmohar Apartments (30 flats).
+- **Reset:** `node scripts/with-env.mjs testdb node scripts/demo-reset.mjs` deletes and rebuilds only demo-labelled data.
 - **Where they run:** both accept only a throwaway local database, `testdb` or `demo`. They refuse live or any unknown address.
-- **Dry run:** both print a plan first and change data only with `--apply`.
-- **Approval:** running them on testdb or demo is a hosted data change, so it needs the owner's approval each time until the scheduled reset is live.
+- **Dry run:** both print a plan first and change data only with `--apply`. The public demo additionally requires `--confirm-demo`.
+- **Current state:** the owner-approved TestDB transition, migrations and seed are complete. Both commands remain destructive hosted data changes and are used only with the current approval and target guards.
 
 ### Database integration tests
 
