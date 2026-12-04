@@ -19,31 +19,12 @@ import { SocietyEntry } from './society-entry';
 
 function DemoAction({ demoOrigin }: { demoOrigin: string }) {
   return (
-    <div className="flex flex-wrap items-center gap-space-3">
-      <a
-        className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-brand px-space-4 text-body-strong text-on-brand transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-brand-hover"
-        href={demoOrigin}
-      >
-        {copy.demo.action}
-      </a>
-      {[
-        ['resident', 'Try as resident'],
-        ['guard', 'Try as guard'],
-        ['admin', 'Try as admin'],
-      ].map(([role, label]) => {
-        const href = new URL('/', demoOrigin);
-        href.searchParams.set('tryAs', role);
-        return (
-          <a
-            className="inline-flex min-h-12 items-center justify-center rounded-md border border-rule-strong bg-surface px-space-4 text-body-strong text-ink transition hover:border-brand/40 hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            href={href.toString()}
-            key={role}
-          >
-            {label}
-          </a>
-        );
-      })}
-    </div>
+    <a
+      className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-brand px-space-4 text-body-strong text-on-brand transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-brand-hover"
+      href={demoOrigin}
+    >
+      {copy.demo.action}
+    </a>
   );
 }
 

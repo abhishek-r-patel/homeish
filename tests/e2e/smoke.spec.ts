@@ -2,7 +2,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
 
-test('explains homepage availability and links every demo CTA to the demo host', async ({
+test('explains homepage availability and links only the demo CTA to the demo host', async ({
   page,
 }) => {
   await page.goto('/');
@@ -22,7 +22,7 @@ test('explains homepage availability and links every demo CTA to the demo host',
     await expect(action).toHaveAttribute('href', 'http://demo.localhost:3000');
   }
   for (const label of ['Try as resident', 'Try as guard', 'Try as admin']) {
-    await expect(page.getByRole('link', { name: label })).toHaveCount(2);
+    await expect(page.getByRole('link', { name: label })).toHaveCount(0);
   }
 
   const testing = page.getByRole('region', {
