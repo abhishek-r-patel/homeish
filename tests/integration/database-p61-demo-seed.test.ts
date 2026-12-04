@@ -177,6 +177,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         client.query<{
           fixedAccounts: number;
           foreignAccounts: number;
+          missingIdentities: number;
           nonReservedMembers: number;
         }>(`
           select
@@ -198,6 +199,19 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
             )::integer as "foreignAccounts",
             (
               select count(*)
+              from public.profiles as profile
+              where profile.email ~* '@demo[.]homeish[.]invalid$'
+                and not exists (
+                  select 1
+                  from auth.identities as identity
+                  where identity.user_id = profile.id
+                    and identity.provider = 'email'
+                    and identity.provider_id = profile.id::text
+                    and identity.email = profile.email::text
+                )
+            )::integer as "missingIdentities",
+            (
+              select count(*)
               from public.memberships as membership
               join public.profiles as profile on profile.id = membership.user_id
               join public.societies as society on society.id = membership.society_id
@@ -209,6 +223,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
       expect(accountSafety.rows[0]).toEqual({
         fixedAccounts: 5,
         foreignAccounts: 0,
+        missingIdentities: 0,
         nonReservedMembers: 0,
       });
 

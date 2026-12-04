@@ -13,10 +13,26 @@ create table auth.users (
   id uuid primary key,
   email text unique,
   email_confirmed_at timestamptz,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 alter table auth.users owner to supabase_auth_admin;
 grant all on auth.users to postgres;
+
+create table auth.identities (
+  provider_id text not null,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  identity_data jsonb not null,
+  provider text not null,
+  last_sign_in_at timestamptz,
+  created_at timestamptz,
+  updated_at timestamptz,
+  email text,
+  id uuid primary key default gen_random_uuid(),
+  unique (provider_id, provider)
+);
+alter table auth.identities owner to supabase_auth_admin;
+grant all on auth.identities to postgres;
 
 create table auth.sessions (
   id uuid primary key default gen_random_uuid(),
