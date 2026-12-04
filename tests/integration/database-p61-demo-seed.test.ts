@@ -21,6 +21,63 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         requestTrace: 'p61-seed-test',
       });
 
+      const rejectedReading = await database.asSuperuser((client) =>
+        client.query<{
+          source: string;
+          photoPath: string | null;
+          photoContentType: string | null;
+          photoSizeBytes: number | null;
+          creatorEmail: string;
+          rejectionReason: string;
+        }>(`
+          select
+            reading.source,
+            reading.photo_path as "photoPath",
+            reading.photo_content_type as "photoContentType",
+            reading.photo_size_bytes as "photoSizeBytes",
+            creator.email as "creatorEmail",
+            reading.rejection_reason as "rejectionReason"
+          from public.metering_readings as reading
+          join public.societies as society
+            on society.id = reading.society_id
+          join public.profiles as creator
+            on creator.id = reading.created_by
+          where society.slug = 'green-meadows'
+            and reading.reading_value = 999
+            and reading.status = 'rejected'
+        `),
+      );
+      expect(rejectedReading.rows).toEqual([
+        {
+          source: 'admin',
+          photoPath: null,
+          photoContentType: null,
+          photoSizeBytes: null,
+          creatorEmail: 'admin.green-meadows@demo.homeish.invalid',
+          rejectionReason: 'Synthetic rejected reading for demonstration.',
+        },
+      ]);
+
+      const unauthorizedRepair = await dbError(
+        database.asSuperuser((client) =>
+          client.query(`
+            do $$
+            begin
+              perform private.demo_operation_begin('seed');
+              update public.metering_readings as reading
+              set status = 'pending'
+              from public.societies as society
+              where society.id = reading.society_id
+                and society.slug = 'green-meadows'
+                and reading.reading_value = 999
+                and reading.status = 'rejected';
+            end;
+            $$
+          `),
+        ),
+      );
+      expect(unauthorizedRepair.code).toBe('23514');
+
       const rows = await database.asSuperuser((client) =>
         client.query<{
           societyName: string;

@@ -12,6 +12,13 @@ import {
 import { MODULE_REGISTRY } from '../../src/core/modules';
 import { ERROR_MESSAGES } from '../../src/core/errors';
 import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
+import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/request-labels';
+import {
+  CATEGORY_LABELS,
+  PRIORITY_LABELS,
+  STATUS_LABELS,
+} from '@/modules/major-works/components/project-labels';
+import { STAGE_LABELS } from '@/modules/major-works/components/proposal-labels';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
@@ -103,6 +110,41 @@ describe('interface translations', () => {
   it('provides non-empty Hindi messages for the current common catalog', () => {
     expect(Object.keys(HINDI_MESSAGES).length).toBeGreaterThan(0);
     expect(Object.values(HINDI_MESSAGES).every(Boolean)).toBe(true);
+  });
+
+  it('translates every Coming up source label into Hindi', () => {
+    const labels = [
+      'Meeting',
+      'Society event',
+      'Bill due',
+      'Amenity booking',
+      'AMC renewal',
+      'Poll closes',
+    ] as const;
+    expect(labels.map((label) => translateMessage('hi', label))).toEqual([
+      'बैठक',
+      'सोसायटी का कार्यक्रम',
+      'बिल की देय तिथि',
+      'सुविधा बुकिंग',
+      'AMC नवीनीकरण',
+      'मतदान समाप्त होगा',
+    ]);
+  });
+
+  it('translates shared service-request and major-works labels into Hindi', () => {
+    const labels = [
+      ...Object.values(INTAKE_SOURCE_LABELS),
+      ...Object.values(CATEGORY_LABELS),
+      ...Object.values(PRIORITY_LABELS),
+      ...Object.values(STATUS_LABELS),
+      ...Object.values(STAGE_LABELS),
+    ];
+    expect(
+      labels.filter((label) => !Object.hasOwn(HINDI_MESSAGES, label)),
+    ).toEqual([]);
+    for (const label of labels) {
+      expect(translateMessage('hi', label)).not.toBe('');
+    }
   });
 
   it('keeps English copy unchanged', () => {

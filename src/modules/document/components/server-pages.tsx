@@ -18,9 +18,9 @@ import {
   DOCUMENT_PAGE_SIZE,
   DocumentRouteState,
   DocumentWorkspaceView,
-  documentHref,
   type DocumentMode,
 } from './workspace';
+import { documentHref } from './document-links';
 import type { GovernanceSelection } from './governance';
 import type { DocumentGovernanceSourceKind } from '@/modules/document/schemas/governance-validation';
 import { getOfficialCaseWorkspace } from '@/modules/document/server/official-cases';

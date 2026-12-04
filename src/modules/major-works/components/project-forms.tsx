@@ -15,34 +15,7 @@ import { SelectInput } from '@/components/ui/select-input';
 import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
-
-const CATEGORY_LABELS = {
-  structure: 'Structure',
-  waterproofing: 'Waterproofing',
-  painting: 'Painting',
-  lifts: 'Lifts',
-  plumbing: 'Plumbing',
-  electrical: 'Electrical',
-  fire_safety: 'Fire safety',
-  other: 'Other',
-} as const;
-
-const PRIORITY_LABELS = {
-  low: 'Low',
-  medium: 'Medium',
-  high: 'High',
-  urgent: 'Urgent',
-} as const;
-
-const STATUS_LABELS = {
-  planned: 'Planned',
-  quoting: 'Quoting',
-  approved: 'Approved',
-  in_progress: 'In progress',
-  on_hold: 'On hold',
-  completed: 'Completed',
-  cancelled: 'Cancelled',
-} as const;
+import { CATEGORY_LABELS, PRIORITY_LABELS } from './project-labels';
 
 export function MajorWorksProjectForm({
   action = saveMajorWorksProjectAction,
@@ -201,5 +174,3 @@ export function MajorWorksProjectForm({
     </ModuleActionForm>
   );
 }
-
-export { CATEGORY_LABELS, PRIORITY_LABELS, STATUS_LABELS };

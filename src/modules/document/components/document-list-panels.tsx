@@ -17,10 +17,10 @@ import {
   DocumentVersionArchiveForm,
   DocumentVersionForm,
 } from './admin';
+import { documentHref, type DocumentSelection } from './document-links';
 import { DocumentDownloadButton, type DocumentActions } from './files';
 import { useDocumentPresentation } from './presentation';
-import type { DocumentMode, DocumentSelection } from './workspace';
-import { documentHref } from './workspace';
+import type { DocumentMode } from './workspace';
 
 const linkClass =
   'inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus';

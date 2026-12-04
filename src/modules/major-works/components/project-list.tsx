@@ -8,12 +8,12 @@ import {
 import { translateMessage } from '@/core/i18n/messages';
 import { MajorWorksAdminList } from '@/modules/major-works/schemas/summary-validation';
 import Link from 'next/link';
+import { MajorWorksProjectForm } from './project-forms';
 import {
   CATEGORY_LABELS,
-  MajorWorksProjectForm,
   PRIORITY_LABELS,
   STATUS_LABELS,
-} from './project-forms';
+} from './project-labels';
 import {
   MajorWorksSpendTagForm,
   MajorWorksSpendTagRemoveForm,

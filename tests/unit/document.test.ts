@@ -16,6 +16,7 @@ import {
   documentUploadPath,
   formatDocumentFileSize,
 } from '../../src/modules/document/server/presentation';
+import { documentHref } from '@/modules/document/components/document-links';
 
 const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
@@ -252,6 +253,17 @@ describe('document validation', () => {
 });
 
 describe('document presentation', () => {
+  it('builds document workspace links from the selected filters', () => {
+    expect(documentHref('/admin/documents', {})).toBe('/admin/documents');
+    expect(
+      documentHref('/admin/documents', {
+        folder: folderId,
+        archived: true,
+        offset: 25,
+      }),
+    ).toBe(`/admin/documents?folder=${folderId}&archived=1&offset=25`);
+  });
+
   it('formats sizes, unit labels, upload paths and file names', () => {
     expect(formatDocumentFileSize(300)).toBe('1 KB');
     expect(formatDocumentFileSize(2.5 * 1024 * 1024)).toBe('2.5 MB');

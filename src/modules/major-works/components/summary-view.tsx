@@ -8,8 +8,8 @@ import {
 import { translateMessage } from '@/core/i18n/messages';
 import { MajorWorksSummary } from '@/modules/major-works/schemas/summary-validation';
 import Link from 'next/link';
-import { STATUS_LABELS } from './project-forms';
-import { STAGE_LABELS } from './proposal-forms';
+import { STAGE_LABELS } from './proposal-labels';
+import { STATUS_LABELS } from './project-labels';
 
 export function MajorWorksSummaryView({
   locale,

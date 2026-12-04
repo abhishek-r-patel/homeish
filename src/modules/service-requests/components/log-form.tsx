@@ -9,20 +9,12 @@ import {
   type RequestFormAction,
 } from './action-form';
 import { ServiceRequestPriorityField } from './priority-field';
+import { INTAKE_SOURCE_LABELS } from './request-labels';
 import type { ServiceRequestIntakeSource } from '@/modules/service-requests/schemas/validation';
 import type { ServiceRequestIntakeOptions } from '@/modules/service-requests/schemas/report-validation';
 
 const fieldClass =
   'min-h-12 w-full min-w-0 rounded-md border border-rule-strong bg-surface px-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus';
-
-export const INTAKE_SOURCE_LABELS = {
-  walk_in: 'Walk-in',
-  phone: 'Phone',
-  whatsapp: 'WhatsApp',
-  email: 'Email',
-  helpdesk_app: 'Helpdesk app',
-  daily_rounds: 'Daily rounds',
-} as const satisfies Record<ServiceRequestIntakeSource, string>;
 
 const LOGGED_SOURCES = [
   'walk_in',

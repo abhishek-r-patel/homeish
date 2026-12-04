@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/record-display';
 import { formatLocalizedDate } from '@/core/i18n/format';
 import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
-import { STATUS_LABELS } from '@/modules/major-works/components/project-forms';
+import { STATUS_LABELS } from '@/modules/major-works/components/project-labels';
 import { listResidentMajorWorksProjects } from '@/modules/major-works/server/project-operations';
 import { listMyMajorWorksConsents } from '@/modules/major-works/server/proposal-consent-operations';
 

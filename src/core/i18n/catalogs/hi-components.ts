@@ -232,7 +232,11 @@ export const HI_COMPONENTS: Readonly<Record<string, string>> = {
   'Valid {from} – {to}': '{from} से {to} तक मान्य',
   'Check in visitor': 'आगंतुक का प्रवेश दर्ज करें',
   'Visitor checked in.': 'आगंतुक का प्रवेश दर्ज हो गया।',
+  'AMC renewal': 'AMC नवीनीकरण',
   'Amenity booking': 'सुविधा बुकिंग',
+  'Bill due': 'बिल की देय तिथि',
+  'Poll closes': 'मतदान समाप्त होगा',
+  'Society event': 'सोसायटी का कार्यक्रम',
   'One exclusive reservation per slot. Book at least 24 hours ahead; no maximum booking horizon or daily unit limit. All times use {timezone}.':
     'हर स्लॉट के लिए केवल एक बुकिंग की जा सकती है। कम से कम 24 घंटे पहले बुक करें; बुकिंग की अधिकतम अवधि या रोज़ाना बुकिंग सीमा नहीं है। सभी समय {timezone} के अनुसार हैं।',
   'Booking date': 'बुकिंग की तारीख',
@@ -909,6 +913,18 @@ export const HI_COMPONENTS: Readonly<Record<string, string>> = {
   'Correction note and evidence reference': 'सुधार नोट और साक्ष्य संदर्भ',
   'P19 evidence document': 'P19 साक्ष्य दस्तावेज़',
   'No linked evidence': 'कोई जुड़ा साक्ष्य नहीं',
+  'Walk-in': 'सीधे आकर',
+  'Helpdesk app': 'हेल्पडेस्क ऐप',
+  'Daily rounds': 'दैनिक निरीक्षण',
+  Waterproofing: 'जलरोधी काम',
+  Painting: 'रंगाई',
+  Lifts: 'लिफ्ट',
+  Plumbing: 'प्लंबिंग',
+  Electrical: 'बिजली',
+  'Fire safety': 'अग्नि सुरक्षा',
+  Quoting: 'कोटेशन आमंत्रित',
+  Shortlisted: 'चुनी गई सूची',
+  Selected: 'चुना गया',
 };
 
 export type ComponentTranslator = (

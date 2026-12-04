@@ -16,17 +16,9 @@ import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
 import { MajorWorksAuditFileUpload } from './audit-file-upload';
+import { STAGE_LABELS } from './proposal-labels';
 
 export type MajorWorksProposal = MajorWorksProposals['proposals'][number];
-
-const STAGE_LABELS = {
-  received: 'Received',
-  under_review: 'Under review',
-  shortlisted: 'Shortlisted',
-  selected: 'Selected',
-  rejected: 'Rejected',
-  withdrawn: 'Withdrawn',
-} as const;
 
 export function MajorWorksProposalForm({
   action = saveMajorWorksProposalAction,
@@ -283,5 +275,3 @@ export function MajorWorksProposalArchiveForm({
     </ModuleActionForm>
   );
 }
-
-export { STAGE_LABELS };

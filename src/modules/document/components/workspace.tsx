@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/feedback';
 import { DEFAULT_DOCUMENT_ACTIONS, type DocumentActions } from './files';
 import { DocumentDetailPanel, DocumentRow } from './document-list-panels';
+import { documentHref, type DocumentSelection } from './document-links';
 import { useDocumentPresentation } from './presentation';
 import {
   type GovernanceActions,
@@ -41,31 +42,10 @@ import { DocumentWorkspaceManagement } from './workspace-management';
 export type DocumentMode = 'resident' | 'management';
 export type DocumentRouteStateKind =
   'loading' | 'disabled' | 'denied' | 'not_found' | 'error';
-export type DocumentSelection = {
-  folder?: string;
-  unit?: string;
-  document?: string;
-  archived: boolean;
-  offset: number;
-};
 
 export const DOCUMENT_PAGE_SIZE = 25;
 const linkClass =
   'inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus';
-
-export function documentHref(
-  baseHref: string,
-  selection: Partial<DocumentSelection>,
-): string {
-  const params = new URLSearchParams();
-  if (selection.folder) params.set('folder', selection.folder);
-  if (selection.unit) params.set('unit', selection.unit);
-  if (selection.document) params.set('document', selection.document);
-  if (selection.archived) params.set('archived', '1');
-  if (selection.offset) params.set('offset', String(selection.offset));
-  const query = params.toString();
-  return query ? `${baseHref}?${query}` : baseHref;
-}
 
 export function DocumentRouteState({
   kind,
