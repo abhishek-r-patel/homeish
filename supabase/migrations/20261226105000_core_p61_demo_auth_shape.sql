@@ -26,7 +26,6 @@ BEGIN
     role,
     email,
     email_confirmed_at,
-    confirmed_at,
     raw_app_meta_data,
     raw_user_meta_data,
     created_at,
@@ -38,7 +37,6 @@ BEGIN
     'authenticated',
     'authenticated',
     lower(p_email),
-    p_created_at,
     p_created_at,
     jsonb_build_object('provider', 'email', 'providers', ARRAY['email']),
     jsonb_build_object('email_verified', true),
@@ -86,7 +84,6 @@ UPDATE auth.users AS account
 SET instance_id = '00000000-0000-0000-0000-000000000000'::uuid,
     aud = 'authenticated',
     role = 'authenticated',
-    confirmed_at = coalesce(account.confirmed_at, account.email_confirmed_at),
     raw_app_meta_data =
       jsonb_build_object('provider', 'email', 'providers', ARRAY['email']),
     raw_user_meta_data = jsonb_build_object('email_verified', true),

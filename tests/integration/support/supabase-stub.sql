@@ -16,7 +16,7 @@ create table auth.users (
   role text,
   email text unique,
   email_confirmed_at timestamptz,
-  confirmed_at timestamptz,
+  confirmed_at timestamptz generated always as (email_confirmed_at) stored,
   raw_app_meta_data jsonb,
   raw_user_meta_data jsonb,
   created_at timestamptz not null default now(),
