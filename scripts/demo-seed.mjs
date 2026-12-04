@@ -101,16 +101,40 @@ export function describeSeedTarget(urlValue) {
     );
   }
   if (LOCAL_HOSTS.has(url.hostname)) {
+    if (
+      url.protocol !== 'http:' ||
+      url.pathname !== '/' ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash
+    ) {
+      throw new DemoSeedError(
+        'The local Supabase URL must be an HTTP origin without credentials or a path.',
+      );
+    }
     return { kind: 'local', label: 'local disposable database', url };
   }
-  const projectRef = url.hostname.split('.')[0];
-  if (projectRef === LIVE_PROJECT_REF) {
+  if (
+    url.protocol !== 'https:' ||
+    url.username ||
+    url.password ||
+    url.port ||
+    url.pathname !== '/' ||
+    url.search ||
+    url.hash
+  ) {
+    throw new DemoSeedError(
+      'Hosted Supabase targets must use their exact HTTPS origin.',
+    );
+  }
+  if (url.origin === `https://${LIVE_PROJECT_REF}.supabase.co`) {
     throw new DemoSeedError('Live is never a demo seed target.');
   }
-  if (projectRef === TESTDB_PROJECT_REF) {
+  if (url.origin === `https://${TESTDB_PROJECT_REF}.supabase.co`) {
     return { kind: 'testdb', label: 'homeish-testdb', url };
   }
-  if (projectRef === DEMO_PROJECT_REF) {
+  if (url.origin === `https://${DEMO_PROJECT_REF}.supabase.co`) {
     return { kind: 'demo', label: 'homeish-demo', url };
   }
   throw new DemoSeedError(

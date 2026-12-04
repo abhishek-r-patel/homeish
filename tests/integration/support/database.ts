@@ -44,6 +44,7 @@ export interface Claims {
   sub?: string;
   email?: string;
   role?: string;
+  ref?: string;
   session_id?: string;
   aal?: string;
 }

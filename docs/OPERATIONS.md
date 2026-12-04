@@ -126,6 +126,21 @@ Beta email, 2026-11-11:
 
 The seed, transactional database reset, durable file cleanup, daily scheduler, developer card and safe command-line tooling are built and verified locally. They are not yet deployed or owner-UAT approved.
 
+Before the first P61 beta seed, the owner-approved one-time testdb transition
+uses `scripts/testdb-backup.mjs` and `scripts/testdb-cleanup.mjs`. The backup
+command requires a new absolute directory outside the repository, dumps the
+database with PostgreSQL 17 custom format, downloads every physical Storage
+object with a SHA-256 manifest, validates the archive with `pg_restore --list`,
+and records the names/counts-only cleanup inventory. The cleanup command is
+hard-coded to `homeish-testdb`, requires the manifest and inventory fingerprints
+recorded by that backup, and runs only once. The database also verifies the
+service-role JWT's signed project-ref claim before either inventory or deletion;
+the known project literal alone is not sufficient. Verified developer accounts and
+platform-level settings/audit remain; old societies, tenant data, non-developer
+logins and Storage objects are removed. If physical Storage deletion fails after
+the transaction commits, `resume-files` retries the durable queue. Do not use
+this transition for `homeish-demo` or live.
+
 - **Where the demo lives.**
   - The beta demo uses the demo-labelled societies in `homeish-testdb` and is
     served by `beta-homeish` at `demo-beta-homeish.vercel.app`.

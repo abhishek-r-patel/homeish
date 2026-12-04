@@ -30,6 +30,17 @@ describe('P61 demo seed command', () => {
     expect(() =>
       describeSeedTarget('https://unknown-project.supabase.co'),
     ).toThrow('Unknown Supabase target');
+    expect(() =>
+      describeSeedTarget(
+        'https://oqyagsabodaueghtrocv.supabase.co.attacker.invalid',
+      ),
+    ).toThrow('Unknown Supabase target');
+    expect(() =>
+      describeSeedTarget('https://oqyagsabodaueghtrocv.supabase.co:444'),
+    ).toThrow('exact HTTPS origin');
+    expect(() =>
+      describeSeedTarget('https://oqyagsabodaueghtrocv.supabase.co/redirect'),
+    ).toThrow('exact HTTPS origin');
   });
 
   it('requires a separate confirmation for hosted demo', () => {

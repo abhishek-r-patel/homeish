@@ -1,4 +1,5 @@
-// Generated database types from pm run db:types; do not edit by hand.\n
+// Generated database types from `npm run db:types`; do not edit by hand.
+
 export type Json =
   | string
   | number
@@ -22612,6 +22613,24 @@ export type Database = {
       };
       demo_seed_apply: {
         Args: { p_request_trace: string; p_reset_day: string };
+        Returns: Json;
+      };
+      demo_testdb_cleanup_apply: {
+        Args: {
+          p_expected_deletion_fingerprint: string;
+          p_expected_developer_count: number;
+          p_expected_developer_fingerprint: string;
+          p_expected_society_count: number;
+          p_expected_society_fingerprint: string;
+          p_expected_storage_fingerprint: string;
+          p_expected_tenant_fingerprint: string;
+          p_project_ref: string;
+          p_request_trace: string;
+        };
+        Returns: Json;
+      };
+      demo_testdb_cleanup_inventory: {
+        Args: { p_project_ref: string };
         Returns: Json;
       };
       demo_try_as_account: {
