@@ -182,6 +182,9 @@ export function createTransactionalEmailSender({
     }
     const parsed = emailMessageSchema.safeParse(input);
     if (!parsed.success) return { sent: false, reason: 'invalid' };
+    if (parsed.data.to.email.toLowerCase().endsWith('@demo.homeish.invalid')) {
+      return { sent: false, reason: 'invalid' };
+    }
 
     let quota: EmailQuotaReservation;
     try {

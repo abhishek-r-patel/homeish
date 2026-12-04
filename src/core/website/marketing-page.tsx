@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { RiCheckLine } from '@remixicon/react';
 import { Brand } from '@/components/ui/brand';
-import { Button } from '@/components/ui/button';
 import { Accordion } from '@/components/ui/accordion';
 import { Chip } from '@/components/ui/data-display';
 import { ModuleIconTile } from '@/components/ui/module-icon';
@@ -18,24 +17,45 @@ import type { ResolvedTheme } from '@/core/theme';
 import { websiteContent as copy } from './content';
 import { SocietyEntry } from './society-entry';
 
-function DemoAction() {
+function DemoAction({ demoOrigin }: { demoOrigin: string }) {
   return (
-    <div className="grid justify-items-start gap-space-3">
-      <Button disabled>{copy.demo.action}</Button>
-      <p className="text-caption font-semibold text-ink-muted">
-        {copy.demo.notice}
-      </p>
+    <div className="flex flex-wrap items-center gap-space-3">
+      <a
+        className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-brand px-space-4 text-body-strong text-on-brand transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-brand-hover"
+        href={demoOrigin}
+      >
+        {copy.demo.action}
+      </a>
+      {[
+        ['resident', 'Try as resident'],
+        ['guard', 'Try as guard'],
+        ['admin', 'Try as admin'],
+      ].map(([role, label]) => {
+        const href = new URL('/', demoOrigin);
+        href.searchParams.set('tryAs', role);
+        return (
+          <a
+            className="inline-flex min-h-12 items-center justify-center rounded-md border border-rule-strong bg-surface px-space-4 text-body-strong text-ink transition hover:border-brand/40 hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            href={href.toString()}
+            key={role}
+          >
+            {label}
+          </a>
+        );
+      })}
     </div>
   );
 }
 
 export function MarketingPage({
+  demoOrigin,
   websiteOrigin,
   isBeta = false,
   enquiryAction,
   contactSettingsAction,
   initialTheme = 'light',
 }: {
+  demoOrigin: string;
   websiteOrigin: string;
   isBeta?: boolean;
   enquiryAction?: (formData: FormData) => Promise<ServerActionResult>;
@@ -129,7 +149,7 @@ export function MarketingPage({
               ))}
             </ul>
             <div className="mt-space-6 flex flex-wrap items-start gap-space-5">
-              <DemoAction />
+              <DemoAction demoOrigin={demoOrigin} />
               <WebsiteContactActions settingsAction={contactSettingsAction} />
             </div>
             <p className="mt-space-4 text-caption text-ink-muted">
@@ -503,11 +523,12 @@ export function MarketingPage({
                 {copy.closingDescription}
               </p>
             </div>
-            <DemoAction />
+            <DemoAction demoOrigin={demoOrigin} />
           </div>
         </section>
       </main>
       <SiteFooter
+        demoHref={demoOrigin}
         linkToWebsiteOrigin={isBeta}
         websiteOrigin={websiteOrigin}
         showSignIn={!isBeta}

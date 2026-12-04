@@ -4,6 +4,7 @@ import { LanguageProvider } from '@/components/language-provider';
 import { GuardShell } from '@/components/shell-views';
 import { createRequestId } from '@/core/errors';
 import { getAllowedQuickActions } from '@/core/home/workspace-operations';
+import { getDemoShellNotice } from '@/core/demo/notice';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { getShellData } from '@/core/tenancy/shell-data';
 import { HandledByControl } from '@/modules/guards/components/handled-by-control';
@@ -19,6 +20,7 @@ export default async function GuardLayout({
     getShellData(context),
     getAllowedQuickActions(context, 'guard'),
   ]);
+  const demoNotice = await getDemoShellNotice(context);
   return (
     <LanguageProvider
       hindiEnabled={guardState.isHindiEnabled}
@@ -27,6 +29,9 @@ export default async function GuardLayout({
     >
       <GuardShell
         activeSocietyId={shellData.activeSocietyId ?? undefined}
+        demoNextResetDay={demoNotice.nextResetDay}
+        enabledModules={[...context.enabledModules]}
+        isDemo={demoNotice.isDemo}
         places={shellData.places}
         quickActions={quickActions}
         societies={shellData.societies}

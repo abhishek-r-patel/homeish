@@ -35,7 +35,9 @@ export type SocietyShellProps = {
   activeSocietyId?: string;
   societyContact?: SocietyContact | null;
   children: ReactNode;
+  demoNextResetDay?: string | null;
   enabledModules?: readonly ModuleKey[];
+  isDemo?: boolean;
   onSocietyChange?: (societyId: string) => void;
   switchSociety?: (societyId: string) => Promise<{
     ok: boolean;

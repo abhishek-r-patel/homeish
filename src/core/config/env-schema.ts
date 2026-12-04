@@ -8,7 +8,7 @@ const hostnameSchema = z
   .regex(/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/);
 
 const routingSchema = z.object({
-  APP_DEPLOYMENT: z.enum(['shared', 'beta']).default('shared'),
+  APP_DEPLOYMENT: z.enum(['shared', 'demo', 'beta']).default('shared'),
   APP_BASE_DOMAIN: hostnameSchema.default('homeish.vercel.app'),
   VERCEL_URL: hostnameSchema.optional(),
   VERCEL_PROJECT_PRODUCTION_URL: hostnameSchema.optional(),

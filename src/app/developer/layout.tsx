@@ -1,8 +1,11 @@
 // Developer route boundary with its isolated dark shell.
 import { DeveloperShell } from '@/components/shell-views';
+import { resolveSiteSurface } from '@/core/config/host-routing';
+import { serverEnvironment } from '@/core/config/server-env';
 import { AppError, createRequestId } from '@/core/errors';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 
 export default async function DeveloperLayout({
@@ -25,5 +28,10 @@ export default async function DeveloperLayout({
   if (!context.isDeveloper || !context.mfaVerified) {
     redirect('/developer/login');
   }
-  return <DeveloperShell>{children}</DeveloperShell>;
+  const isDemo =
+    resolveSiteSurface(
+      (await headers()).get('host'),
+      serverEnvironment.routing,
+    ) === 'demo';
+  return <DeveloperShell isDemo={isDemo}>{children}</DeveloperShell>;
 }

@@ -26,7 +26,7 @@ import { ActionMessage } from './console-shared';
 
 type SocietyRow = Omit<
   Database['public']['Tables']['societies']['Row'],
-  'join_code' | 'slug'
+  'is_demo' | 'join_code' | 'slug'
 >;
 
 const societyStatusDescriptions: Readonly<

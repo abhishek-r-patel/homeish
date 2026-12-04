@@ -122,9 +122,24 @@ Beta email, 2026-11-11:
    escalation is not lost. Escalation email uses the same transactional email
    setup as the other alerts.
 
-### Demo data reset (planned, PRD D-97; IMPLEMENTATION_PLAN P61)
+### Demo data reset (verified locally 2026-12-03, PRD D-97; IMPLEMENTATION_PLAN P61)
 
-Not built yet. This is the intended runbook.
+The seed, transactional database reset, durable file cleanup, daily scheduler, developer card and safe command-line tooling are built and verified locally. They are not yet deployed or owner-UAT approved.
+
+Before the first P61 beta seed, the owner-approved one-time testdb transition
+uses `scripts/testdb-backup.mjs` and `scripts/testdb-cleanup.mjs`. The backup
+command requires a new absolute directory outside the repository, dumps the
+database with PostgreSQL 17 custom format, downloads every physical Storage
+object with a SHA-256 manifest, validates the archive with `pg_restore --list`,
+and records the names/counts-only cleanup inventory. The cleanup command is
+hard-coded to `homeish-testdb`, requires the manifest and inventory fingerprints
+recorded by that backup, and runs only once. The database also verifies the
+service-role JWT's signed project-ref claim before either inventory or deletion;
+the known project literal alone is not sufficient. Verified developer accounts and
+platform-level settings/audit remain; old societies, tenant data, non-developer
+logins and Storage objects are removed. If physical Storage deletion fails after
+the transaction commits, `resume-files` retries the durable queue. Do not use
+this transition for `homeish-demo` or live.
 
 - **Where the demo lives.**
   - The beta demo uses the demo-labelled societies in `homeish-testdb` and is
@@ -141,16 +156,27 @@ Not built yet. This is the intended runbook.
   - Pause it with the switch in the developer portal's Demo data card: on
     `demo-homeish.vercel.app/developer` for the public demo, and in beta's
     developer portal for the beta demo. Each demo has its own settings.
-- **Reset now.** Use the Demo data card in either portal, or run the reset
-  script against local, testdb or demo. The script refuses any other database,
-  including live.
+- **Reset now.** Use the Demo data card in either portal, or run
+  `node scripts/demo-reset.mjs` through an allowed environment profile. The
+  command is a dry run by default; add `--apply` only after reviewing the named
+  target and reset date. Local and testdb are accepted. Hosted demo requires
+  `--confirm-demo`. Live and unknown databases are refused.
 - **What a reset does.** It deletes every demo society's records and files,
   including normally permanent ones (DATABASE DBD-6), and signs out all demo
-  sessions. It then rebuilds both societies with dates counted back from
-  today. Demo sign-in accounts are kept.
+  sessions. It then rebuilds both societies with dates counted from the reset
+  day and recreates their reserved sign-in accounts. A private transaction
+  checks every demo account and blocks the reset before deletion if any
+  membership points to a non-demo account or a demo account also belongs to a
+  real society. A durable file-cleanup batch survives retries; file removal is
+  retried idempotently before the next reset and the batch is closed only
+  after Storage confirms removal.
 - **If a reset fails.**
-  - The old demo data stays, and a `critical` error is logged with a
-    reference ID.
+  - Any database or reseed failure rolls back the transaction, so the old
+    demo rows, Auth sessions and Storage metadata stay. P61.6 turns the
+    failure into a `critical` log and developer email.
+  - If the database phase succeeds but physical Storage deletion fails, the
+    file-cleanup batch remains queued and the command does not report success.
+    The next run retries it before another reset.
   - Open Error Logs and fix the cause, then use **Reset now**.
   - Do not delete the run key to force a scheduled retry; use **Reset now**
     instead.

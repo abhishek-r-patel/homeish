@@ -30,7 +30,7 @@ Merging to `beta` updates beta and the beta demo; merging to `main` updates the 
 - `demo-homeish.vercel.app` on `demo-homeish` (no deployment yet, so it returns 404);
 - `demo-beta-homeish.vercel.app` on `beta-homeish`, as a temporary 307 redirect to `beta-homeish.vercel.app`. P61 changes it to serve the beta demo. It is a redirect, not a production address, so beta's own address does not change.
 
-The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. The current app still needs P61's flat host routing before that address serves Maplewood's disabled placeholder.
+The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is verified locally; the address starts serving Maplewood's disabled placeholder when this change reaches the project's deployment.
 
 Vercel's project settings currently show `iad1` for `homeish`, `beta-homeish` and `demo-homeish`. The owner approved Mumbai for all Homeish server-side functions; `vercel.json` now sets `regions: ["bom1"]`. Vercel requires a new deployment for this setting to take effect, so the existing deployments remain in `iad1` until redeployed. When `demo-homeish` is connected to Git (P61.10), it will use the shared region setting. Static assets remain on Vercel's global network. All three Supabase projects are already in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
 
@@ -128,10 +128,42 @@ function parameters with defaults first; remove old ones only in a later
 release once no running build uses them.
 
 **Fresh start for the redesign (owner approved).** The redesign replaces the
-existing app, so testdb and, at launch, homeish-live start empty instead of
-being upgraded. Testdb holds synthetic data only (AD-13); nothing on it is kept
-and no backup is taken. Older beta and local builds are retired; do not run them
-against the new schema.
+existing app, so new empty databases use the fresh-install flow below instead
+of being upgraded. For the P61 beta transition only, the owner separately
+approved replacing all old tenant data in `homeish-testdb` while keeping
+verified developer accounts and platform settings. That transition takes a
+verified PostgreSQL 17 database dump plus all physical Storage objects to an
+external directory before deletion, inventories names/counts, applies pending
+migrations, and then runs the one-time guarded cleanup and seed. It is never
+used for `homeish-live`. Testdb otherwise holds synthetic data only (AD-13).
+
+The P61 transition commands are:
+
+```powershell
+npm run db:list
+npm run db:push
+node scripts/with-env.mjs testdb node scripts/testdb-backup.mjs --output C:\secure\outside-repo\homeish-testdb-YYYYMMDD
+node scripts/with-env.mjs testdb node scripts/testdb-cleanup.mjs inventory
+node scripts/with-env.mjs testdb node scripts/testdb-cleanup.mjs apply --backup-manifest C:\secure\outside-repo\homeish-testdb-YYYYMMDD\manifest.json --society-count N --society-fingerprint HASH --developer-count N --developer-fingerprint HASH --tenant-fingerprint HASH --storage-fingerprint HASH --deletion-fingerprint HASH --request-trace P61-CLEAN-YYYYMMDD
+```
+
+The apply command refuses a mismatched inventory or backup, any invalid
+developer, an already-completed run, and any demo-labelled society. It queues
+Storage deletion in the database before removing physical files. If physical
+cleanup is interrupted, rerun the last step with the same profile as:
+
+```powershell
+node scripts/with-env.mjs testdb node scripts/testdb-cleanup.mjs resume-files
+```
+
+Freeze beta/demo writes and scheduled jobs from the start of the backup until
+cleanup completes. The database transaction additionally takes an access-exclusive
+maintenance lock on the affected tenant, Auth and Storage metadata tables and
+rechecks row-content fingerprints. The cleanup scripts also re-download every
+backed-up Storage object before apply and compare its SHA-256 digest.
+
+Only after a zero-society/zero-non-developer/zero-Storage verification passes,
+run the P61 dry-run and seed through `scripts/demo-seed.mjs`.
 
 `node scripts\db.mjs fresh-install` applies every migration on the profile's
 database, each in its own transaction together with its Supabase migration
@@ -202,7 +234,7 @@ values for every secret.
 | Variable                                                                                                     | Beta              | Production            | Notes                                                                                      |
 | ------------------------------------------------------------------------------------------------------------ | ----------------- | --------------------- | ------------------------------------------------------------------------------------------ |
 | `NEXT_PUBLIC_APP_ENV`                                                                                        | `staging`         | `production`          | Controls secure cookies and production-only limits                                         |
-| `APP_DEPLOYMENT`, `APP_BASE_DOMAIN`                                                                          | yes               | yes                   | `beta` / `shared` (P61 adds `demo` for `demo-homeish`); parent host for society subdomains |
+| `APP_DEPLOYMENT`, `APP_BASE_DOMAIN`                                                                          | yes               | yes                   | `beta` / `shared` / `demo`; parent host used to build flat `-homeish.vercel.app` addresses |
 | `NEXT_PUBLIC_APP_URL`, `APP_VERSION`                                                                         | yes               | yes                   |                                                                                            |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`                                                  | testdb            | live                  | Public                                                                                     |
 | `SUPABASE_SERVICE_ROLE_KEY`                                                                                  | testdb            | live                  | Server only; used by the strict privileged list (ARCHITECTURE 8.4)                         |

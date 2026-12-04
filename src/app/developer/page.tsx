@@ -1,5 +1,7 @@
 // List societies and begin new Core Platform setup.
 import { DeveloperFeatureRequests } from '@/components/developer/onboarding-controls';
+import { DeveloperEnvironmentCard } from '@/components/developer/environment-card';
+import { DeveloperDemoDataCard } from '@/components/developer/demo-data-card';
 import { SocietyList } from '@/components/developer/society-list';
 import {
   DeveloperWebsiteEnquiries,
@@ -7,6 +9,9 @@ import {
 } from '@/components/developer/website-controls';
 import { ErrorPanel } from '@/components/ui/feedback';
 import { Card } from '@/components/ui/record-display';
+import { serverEnvironment } from '@/core/config/server-env';
+import { getDeveloperEnvironmentStatus } from '@/core/developer/environment-status';
+import { getDeveloperDemoData } from '@/core/developer/demo-operations';
 import { pageSchema } from '@/core/developer/schemas';
 import {
   getDeveloperFeatureRequests,
@@ -17,6 +22,7 @@ import {
   getDeveloperWebsiteSettings,
 } from '@/core/website/enquiries';
 import Link from 'next/link';
+import { headers } from 'next/headers';
 
 export const metadata = {
   title: 'Societies | Developer Console | Homeish',
@@ -31,6 +37,7 @@ export default async function DeveloperHomePage({
   searchParams,
 }: SocietyPageProps) {
   const query = await searchParams;
+  const host = (await headers()).get('host') ?? '';
   const parsedPage = pageSchema.safeParse({
     page: query.page ?? '1',
     pageSize: query.pageSize ?? '25',
@@ -44,13 +51,22 @@ export default async function DeveloperHomePage({
     );
   }
 
-  const [result, featureRequests, websiteSettings, enquiries] =
-    await Promise.all([
-      getDeveloperSocieties(parsedPage.data.page, parsedPage.data.pageSize),
-      getDeveloperFeatureRequests(),
-      getDeveloperWebsiteSettings(),
-      getDeveloperWebsiteEnquiries(),
-    ]);
+  const demoDeployment = serverEnvironment.routing.APP_DEPLOYMENT !== 'shared';
+  const [
+    result,
+    featureRequests,
+    websiteSettings,
+    enquiries,
+    environments,
+    demoSettings,
+  ] = await Promise.all([
+    getDeveloperSocieties(parsedPage.data.page, parsedPage.data.pageSize),
+    getDeveloperFeatureRequests(),
+    getDeveloperWebsiteSettings(),
+    getDeveloperWebsiteEnquiries(),
+    getDeveloperEnvironmentStatus(host, serverEnvironment.routing),
+    demoDeployment ? getDeveloperDemoData() : Promise.resolve(null),
+  ]);
   return (
     <section className="grid gap-space-5">
       <header className="holo-surface-teal flex flex-wrap items-start justify-between gap-space-5 rounded-lg p-space-5 shadow-float medium:p-space-6">
@@ -75,6 +91,17 @@ export default async function DeveloperHomePage({
           </Link>
         </div>
       </header>
+      <DeveloperEnvironmentCard environments={environments} />
+      {demoSettings ? (
+        <DeveloperDemoDataCard
+          demoName={
+            serverEnvironment.routing.APP_DEPLOYMENT === 'demo'
+              ? 'Public demo'
+              : 'Beta demo'
+          }
+          settings={demoSettings}
+        />
+      ) : null}
       <Card
         description={`${featureRequests.filter(({ status }) => status === 'new').length} new requests`}
         title="Feature requests"

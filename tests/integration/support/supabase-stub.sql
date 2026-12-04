@@ -10,13 +10,40 @@ create schema auth authorization supabase_auth_admin;
 grant usage on schema auth to anon, authenticated, service_role, postgres;
 
 create table auth.users (
+  instance_id uuid,
   id uuid primary key,
+  aud text,
+  role text,
   email text unique,
+  encrypted_password text,
   email_confirmed_at timestamptz,
-  created_at timestamptz not null default now()
+  confirmation_token text,
+  recovery_token text,
+  email_change_token_new text,
+  email_change text,
+  confirmed_at timestamptz generated always as (email_confirmed_at) stored,
+  raw_app_meta_data jsonb,
+  raw_user_meta_data jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 alter table auth.users owner to supabase_auth_admin;
 grant all on auth.users to postgres;
+
+create table auth.identities (
+  provider_id text not null,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  identity_data jsonb not null,
+  provider text not null,
+  last_sign_in_at timestamptz,
+  created_at timestamptz,
+  updated_at timestamptz,
+  email text generated always as (identity_data ->> 'email') stored,
+  id uuid primary key default gen_random_uuid(),
+  unique (provider_id, provider)
+);
+alter table auth.identities owner to supabase_auth_admin;
+grant all on auth.identities to postgres;
 
 create table auth.sessions (
   id uuid primary key default gen_random_uuid(),

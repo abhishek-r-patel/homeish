@@ -15,13 +15,17 @@ export function SocietyEntry({ websiteOrigin }: { websiteOrigin: string }) {
       .toLowerCase();
     if (
       !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slug) ||
-      ['www', 'demo', 'beta', 'admin', 'api'].includes(slug)
+      ['www', 'demo', 'demo-beta', 'beta', 'admin', 'api'].includes(slug)
     ) {
       setError('Enter your society’s address name, not a full website URL.');
       return;
     }
     const target = new URL(websiteOrigin);
-    target.hostname = `${slug}.${target.hostname}`;
+    target.hostname = target.hostname.endsWith('.localhost')
+      ? `${slug}.${target.hostname}`
+      : target.hostname === 'localhost'
+        ? `${slug}.localhost`
+        : `${slug}-${target.hostname}`;
     window.location.assign(target.origin);
   }
 

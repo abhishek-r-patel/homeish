@@ -2,7 +2,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
 
-test('explains homepage availability and keeps the unconfigured demo disabled', async ({
+test('explains homepage availability and links every demo CTA to the demo host', async ({
   page,
 }) => {
   await page.goto('/');
@@ -13,16 +13,17 @@ test('explains homepage availability and keeps the unconfigured demo disabled', 
       name: 'A clearer day for your committee. A calmer day for everyone.',
     }),
   ).toBeVisible();
-  const demoActions = page.getByRole('button', {
+  const demoActions = page.getByRole('link', {
     name: 'Try demo',
     exact: true,
   });
   await expect(demoActions).toHaveCount(2);
   for (const action of await demoActions.all()) {
-    await expect(action).toBeDisabled();
-    await expect(action.locator('..')).toContainText('Demo coming soon');
+    await expect(action).toHaveAttribute('href', 'http://demo.localhost:3000');
   }
-  await expect(page.locator('a[href*="demo."]')).toHaveCount(0);
+  for (const label of ['Try as resident', 'Try as guard', 'Try as admin']) {
+    await expect(page.getByRole('link', { name: label })).toHaveCount(2);
+  }
 
   const testing = page.getByRole('region', {
     name: 'Features grouped around everyday society work.',
@@ -87,7 +88,7 @@ test('supports the skip link and keyboard FAQ use with reduced motion', async ({
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
 
-  const question = page.getByText('Why is Try demo unavailable?', {
+  const question = page.getByText('What can I try in the demo?', {
     exact: true,
   });
   const summary = question.locator('..');
@@ -95,7 +96,7 @@ test('supports the skip link and keyboard FAQ use with reduced motion', async ({
   await summary.focus();
   await page.keyboard.press('Enter');
   await expect(disclosure).toHaveAttribute('open', '');
-  await expect(disclosure).toContainText('button stays disabled');
+  await expect(disclosure).toContainText('any of six roles');
   await page.keyboard.press('Space');
   await expect(disclosure).not.toHaveAttribute('open', '');
   await expect(page.locator('.holo-surface')).toHaveCount(1);
@@ -147,7 +148,10 @@ test('shares the public footer without leaking sign-in onto unavailable hosts', 
     'href',
     '/login',
   );
-  await expect(footer.getByRole('link', { name: 'Demo' })).toHaveCount(0);
+  await expect(footer.getByRole('link', { name: 'Demo' })).toHaveAttribute(
+    'href',
+    'http://demo.localhost:3000',
+  );
   await expect(page.getByText('Not open for live society use.')).toHaveCount(0);
 
   await page.goto('/privacy');
@@ -255,26 +259,23 @@ test('marketing reflows from phone to desktop and society-address errors stay ex
   await expect(societyPage.getByRole('textbox')).toHaveCount(0);
 });
 
-test('demo interactions are synthetic and reset manually and periodically', async ({
+test('demo picker lists both societies and all six Try as roles', async ({
   page,
 }) => {
-  await page.clock.install();
   const response = await page.goto('http://demo.localhost:3000');
   expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
   await expect(
-    page.getByRole('heading', { name: 'Meet your sample society' }),
+    page.getByRole('heading', {
+      name: 'Explore Homeish with made-up data',
+    }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Allow Sample Visitor' }).click();
-  await expect(page.getByRole('status')).toHaveText('Sample visitor allowed');
-  await page.getByRole('button', { name: 'Reset Demo' }).click();
-  await page.getByRole('button', { name: 'Deny Sample Visitor' }).click();
-  await expect(page.getByRole('status')).toHaveText('Sample visitor denied');
-  await page.clock.fastForward(15 * 60 * 1000);
-  await expect(page.getByRole('status')).toHaveText(
-    'Awaiting your sample decision',
-  );
+  await expect(page.getByRole('tab')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: /^Try as / })).toHaveCount(6);
+  await page.getByRole('tab', { name: /Gulmohar Apartments/ }).click();
   await expect(
-    page.getByText('The synthetic example was automatically reset.'),
+    page.getByRole('button', {
+      name: /Try as Housekeeping supervisor/,
+    }),
   ).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
@@ -285,27 +286,28 @@ test('rejects unconfigured hosts and beta on the shared deployment', async ({
   for (const host of [
     'unknown.homeish.vercel.app',
     'beta.homeish.vercel.app',
+    'demo.homeish.vercel.app',
   ]) {
     const response = await request.get('/', { headers: { Host: host } });
     expect(response.status()).toBe(404);
     expect(response.headers()['x-robots-tag']).toBe('noindex, nofollow');
   }
   const maplewood = await request.get('/', {
-    headers: { Host: 'maplewood.homeish.vercel.app' },
+    headers: { Host: 'maplewood-homeish.vercel.app' },
   });
   expect(maplewood.status()).toBe(200);
   expect(maplewood.headers()['x-robots-tag']).toBe('noindex, nofollow');
   expect(await maplewood.text()).toContain('Maplewood is not open yet');
   const demo = await request.get('/', {
     headers: {
-      Host: 'demo.homeish.vercel.app',
+      Host: 'demo.localhost',
       'x-homeish-surface': 'maplewood',
     },
   });
-  expect(await demo.text()).toContain('Meet your sample society');
+  expect(await demo.text()).toContain('Explore Homeish with made-up data');
   expect(await demo.text()).not.toContain('Maplewood is not open yet');
   const blockedLogin = await request.get('/login', {
-    headers: { Host: 'maplewood.homeish.vercel.app' },
+    headers: { Host: 'maplewood-homeish.vercel.app' },
   });
   expect(blockedLogin.status()).toBe(404);
 });

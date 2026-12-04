@@ -49,6 +49,12 @@ export const RATE_LIMIT_POLICIES = {
     windowSeconds: 900,
     failureMode: 'closed',
   },
+  demoTryAsIp: {
+    key: 'demo:try-as:ip',
+    limit: 30,
+    windowSeconds: 600,
+    failureMode: 'closed',
+  },
   visitorPreApprovalGuardFailures: {
     key: 'visitor:guard-session:failures',
     limit: 10,
