@@ -1,5 +1,6 @@
 // Check the target, path and confirmation guards for P61 testdb preparation.
 import { describe, expect, it } from 'vitest';
+import { join, resolve } from 'node:path';
 import {
   externalBackupDirectory,
   parseBackupArgs,
@@ -46,18 +47,15 @@ describe('P61 testdb preparation guards', () => {
   });
 
   it('requires a new absolute backup path outside the repository', () => {
+    const repository = resolve('repository-root-for-test');
+    const outside = resolve(repository, '..', 'homeish-testdb-backup');
     expect(parseBackupArgs([]).errors).toEqual(['--output is required.']);
     expect(() =>
-      externalBackupDirectory('relative-backup', 'C:\\Apps\\homeish'),
+      externalBackupDirectory('relative-backup', repository),
     ).toThrow(/absolute path outside/i);
-    expect(
-      externalBackupDirectory(
-        'C:\\Users\\operator\\homeish-testdb-backup',
-        'C:\\Apps\\homeish',
-      ),
-    ).toBe('C:\\Users\\operator\\homeish-testdb-backup');
+    expect(externalBackupDirectory(outside, repository)).toBe(outside);
     expect(() =>
-      externalBackupDirectory('C:\\Apps\\homeish\\backup', 'C:\\Apps\\homeish'),
+      externalBackupDirectory(join(repository, 'backup'), repository),
     ).toThrow(/outside/i);
   });
 
