@@ -362,7 +362,7 @@ export async function runTestdbCleanupWithClient({
       committed.completedRequestTrace !== values.requestTrace
     ) {
       throw new TestdbCleanupError(
-        'The guarded database cleanup failed and no matching run committed; verify the inventory before retrying.',
+        `The guarded database cleanup failed and no matching run committed: ${error.message}`,
       );
     }
     result = committed.completedResult;

@@ -144,6 +144,16 @@ describe.skipIf(!hasDatabase)('database P61 one-time testdb cleanup', () => {
     const database = await createTestDatabase();
     try {
       const fixture = await setupCleanupFixture(database);
+      const functionDefinition = await database.asSuperuser((client) =>
+        client.query<{ definition: string }>(`
+          select pg_get_functiondef(
+            'public.demo_testdb_cleanup_apply(text,integer,text,integer,text,text,text,text,text)'::regprocedure
+          ) as definition
+        `),
+      );
+      expect(functionDefinition.rows[0]?.definition).toContain(
+        'version = version + 1\n  WHERE society_id IS NOT NULL;',
+      );
       const before = await inventory(database);
       expect(before).toMatchObject({
         alreadyCompleted: false,
