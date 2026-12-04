@@ -16,7 +16,7 @@ import { SelectInput } from '@/components/ui/select-input';
 import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
-import { STATUS_LABELS } from './project-forms';
+import { STATUS_LABELS } from './project-labels';
 
 export function MajorWorksStatusForm({
   action = setMajorWorksProjectStatusAction,

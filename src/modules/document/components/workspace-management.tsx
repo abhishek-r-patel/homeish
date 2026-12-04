@@ -9,8 +9,8 @@ import {
   DocumentPublishForm,
 } from './admin';
 import type { DocumentActions } from './files';
+import type { DocumentSelection } from './document-links';
 import { useDocumentPresentation } from './presentation';
-import type { DocumentSelection } from './workspace';
 
 export function DocumentWorkspaceManagement({
   workspace,

@@ -25,7 +25,7 @@ import { useState, useTransition } from 'react';
 
 const SOURCE_LABELS: Readonly<Record<ComingUpItem['source'], string>> = {
   meeting: 'Meeting',
-  event: 'Event',
+  event: 'Society event',
   bill: 'Bill due',
   amenity: 'Amenity booking',
   amc: 'AMC renewal',

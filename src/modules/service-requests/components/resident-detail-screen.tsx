@@ -15,7 +15,7 @@ import {
   ESCALATION_RESPONSE_LABELS,
   ServiceRequestHelpdeskControls,
 } from '@/modules/service-requests/components/helpdesk-controls';
-import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/log-form';
+import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/request-labels';
 import { ServiceRequestUpvote } from '@/modules/service-requests/components/upvote';
 import {
   getServiceRequestAssignees,

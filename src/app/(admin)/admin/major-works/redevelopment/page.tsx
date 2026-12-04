@@ -12,8 +12,8 @@ import {
   MajorWorksProposalFileForm,
   MajorWorksProposalForm,
   MajorWorksProposalStageForm,
-  STAGE_LABELS,
 } from '@/modules/major-works/components/proposal-forms';
+import { STAGE_LABELS } from '@/modules/major-works/components/proposal-labels';
 import { listMajorWorksProposals } from '@/modules/major-works/server/proposal-lifecycle-operations';
 import Link from 'next/link';
 

@@ -10,10 +10,8 @@ import {
   ServiceRequestCategoryManager,
   ServiceRequestEscalationSettingsForm,
 } from '@/modules/service-requests/components/category-manager';
-import {
-  INTAKE_SOURCE_LABELS,
-  ServiceRequestLogForm,
-} from '@/modules/service-requests/components/log-form';
+import { ServiceRequestLogForm } from '@/modules/service-requests/components/log-form';
+import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/request-labels';
 import {
   ServiceRequestReportView,
   ServiceRequestRoundsReportView,
