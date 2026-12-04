@@ -27,7 +27,7 @@ create table auth.identities (
   last_sign_in_at timestamptz,
   created_at timestamptz,
   updated_at timestamptz,
-  email text,
+  email text generated always as (identity_data ->> 'email') stored,
   id uuid primary key default gen_random_uuid(),
   unique (provider_id, provider)
 );

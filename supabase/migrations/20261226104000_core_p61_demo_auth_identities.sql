@@ -27,7 +27,6 @@ BEGIN
     user_id,
     identity_data,
     provider,
-    email,
     created_at,
     updated_at
   )
@@ -41,7 +40,6 @@ BEGIN
       'phone_verified', false
     ),
     'email',
-    lower(p_email),
     p_created_at,
     p_created_at
   );
@@ -65,7 +63,6 @@ INSERT INTO auth.identities (
   user_id,
   identity_data,
   provider,
-  email,
   created_at,
   updated_at
 )
@@ -79,7 +76,6 @@ SELECT
     'phone_verified', false
   ),
   'email',
-  account.email,
   account.created_at,
   account.updated_at
 FROM auth.users AS account
