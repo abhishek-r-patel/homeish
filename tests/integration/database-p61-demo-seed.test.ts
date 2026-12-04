@@ -251,6 +251,77 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         expect(row.requestStatuses).toHaveLength(7);
       }
 
+      const billingIntegrity = await database.asSuperuser((client) =>
+        client.query<{
+          invalidBillAllocations: number;
+          invalidUnitLedgers: number;
+        }>(`
+          select
+            (
+              select count(*)::integer
+              from (
+                select bill.id
+                from public.billing_bills as bill
+                left join public.billing_payment_allocations as allocation
+                  on allocation.society_id = bill.society_id
+                  and allocation.bill_id = bill.id
+                group by bill.id, bill.paid_paise
+                having bill.paid_paise <>
+                  coalesce(sum(allocation.amount_paise), 0)
+              ) as invalid_bills
+            ) as "invalidBillAllocations",
+            (
+              select count(*)::integer
+              from (
+                with bill_totals as (
+                  select society_id, unit_id,
+                    sum(total_paise)::numeric as billed,
+                    sum(waived_paise)::numeric as waived
+                  from public.billing_bills
+                  group by society_id, unit_id
+                ),
+                payment_totals as (
+                  select society_id, unit_id,
+                    sum(amount_paise)::numeric as paid
+                  from public.billing_payments
+                  where status = 'confirmed'
+                  group by society_id, unit_id
+                ),
+                ledger_totals as (
+                  select society_id, unit_id,
+                    sum(
+                      case direction
+                        when 'debit' then amount_paise
+                        else -amount_paise
+                      end
+                    )::numeric as balance
+                  from public.billing_ledger_entries
+                  group by society_id, unit_id
+                )
+                select unit.id
+                from public.units as unit
+                left join bill_totals as bills
+                  on bills.society_id = unit.society_id
+                  and bills.unit_id = unit.id
+                left join payment_totals as payments
+                  on payments.society_id = unit.society_id
+                  and payments.unit_id = unit.id
+                left join ledger_totals as ledger
+                  on ledger.society_id = unit.society_id
+                  and ledger.unit_id = unit.id
+                where coalesce(ledger.balance, 0) <>
+                  coalesce(bills.billed, 0)
+                  - coalesce(payments.paid, 0)
+                  - coalesce(bills.waived, 0)
+              ) as invalid_units
+            ) as "invalidUnitLedgers"
+        `),
+      );
+      expect(billingIntegrity.rows[0]).toEqual({
+        invalidBillAllocations: 0,
+        invalidUnitLedgers: 0,
+      });
+
       const fullModuleCoverage = await database.asSuperuser((client) =>
         client.query<{
           tableCounts: Record<string, number>;
