@@ -1,5 +1,4 @@
-// Generated database types from `npm run db:types`; do not edit by hand.
-
+// Generated database types from pm run db:types; do not edit by hand.\n
 export type Json =
   | string
   | number
@@ -3513,6 +3512,34 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      demo_settings: {
+        Row: {
+          id: boolean;
+          last_run_at: string | null;
+          last_run_message: string | null;
+          last_run_result: string | null;
+          schedule_enabled: boolean;
+          schedule_weekdays: number[];
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: boolean;
+          last_run_at?: string | null;
+          last_run_message?: string | null;
+          last_run_result?: string | null;
+          schedule_enabled?: boolean;
+          schedule_weekdays?: number[];
+        };
+        Update: {
+          id?: boolean;
+          last_run_at?: string | null;
+          last_run_message?: string | null;
+          last_run_result?: string | null;
+          schedule_enabled?: boolean;
+          schedule_weekdays?: number[];
+        };
+        Relationships: [];
       };
       developers: {
         Row: {
@@ -16207,6 +16234,7 @@ export type Database = {
           guard_identification: string;
           hindi_available: boolean;
           id: string;
+          is_demo: boolean;
           join_code: string | null;
           logo_path: string | null;
           name: string;
@@ -16231,6 +16259,7 @@ export type Database = {
           guard_identification?: string;
           hindi_available?: boolean;
           id?: string;
+          is_demo?: boolean;
           join_code?: string | null;
           logo_path?: string | null;
           name: string;
@@ -16254,6 +16283,7 @@ export type Database = {
           guard_identification?: string;
           hindi_available?: boolean;
           id?: string;
+          is_demo?: boolean;
           join_code?: string | null;
           logo_path?: string | null;
           name?: string;
@@ -22540,6 +22570,58 @@ export type Database = {
         Args: { p_request_id: string; p_settings: Json; p_society_id: string };
         Returns: Json;
       };
+      demo_file_cleanup_complete: {
+        Args: { p_batch_id: string };
+        Returns: number;
+      };
+      demo_file_cleanup_pending: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      demo_next_reset_get: { Args: { p_society_id: string }; Returns: string };
+      demo_notice_get: { Args: { p_society_id: string }; Returns: Json };
+      demo_notification_allowed: {
+        Args: { p_notification_id: string };
+        Returns: boolean;
+      };
+      demo_reset_apply: {
+        Args: { p_request_trace: string; p_reset_day: string };
+        Returns: Json;
+      };
+      demo_reset_lock_acquire: {
+        Args: { p_request_trace: string };
+        Returns: undefined;
+      };
+      demo_reset_lock_release: {
+        Args: { p_request_trace: string };
+        Returns: undefined;
+      };
+      demo_reset_plan: { Args: Record<PropertyKey, never>; Returns: Json };
+      demo_reset_record_result: {
+        Args: {
+          p_message: string;
+          p_request_trace: string;
+          p_result: string;
+          p_run_date: string;
+        };
+        Returns: undefined;
+      };
+      demo_scheduled_reset_claim: {
+        Args: { p_request_trace: string; p_run_date: string };
+        Returns: boolean;
+      };
+      demo_seed_apply: {
+        Args: { p_request_trace: string; p_reset_day: string };
+        Returns: Json;
+      };
+      demo_try_as_account: {
+        Args: {
+          p_request_trace: string;
+          p_role: string;
+          p_society_slug: string;
+        };
+        Returns: Json;
+      };
       developer_committee_history_set: {
         Args: {
           p_enabled: boolean;
@@ -22601,6 +22683,18 @@ export type Database = {
           p_unit_label: string;
         };
         Returns: string;
+      };
+      developer_demo_settings_get: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      developer_demo_settings_save: {
+        Args: {
+          p_request_trace: string;
+          p_schedule_enabled: boolean;
+          p_schedule_weekdays: number[];
+        };
+        Returns: Json;
       };
       developer_feature_request_status_set: {
         Args: { p_request_id: string; p_status: string };
@@ -22723,6 +22817,7 @@ export type Database = {
           guard_identification: string;
           hindi_available: boolean;
           id: string;
+          is_demo: boolean;
           join_code: string | null;
           logo_path: string | null;
           name: string;
@@ -22755,6 +22850,7 @@ export type Database = {
           guard_identification: string;
           hindi_available: boolean;
           id: string;
+          is_demo: boolean;
           join_code: string | null;
           logo_path: string | null;
           name: string;
@@ -22849,6 +22945,7 @@ export type Database = {
           guard_identification: string;
           hindi_available: boolean;
           id: string;
+          is_demo: boolean;
           join_code: string | null;
           logo_path: string | null;
           name: string;
@@ -22885,6 +22982,7 @@ export type Database = {
           guard_identification: string;
           hindi_available: boolean;
           id: string;
+          is_demo: boolean;
           join_code: string | null;
           logo_path: string | null;
           name: string;

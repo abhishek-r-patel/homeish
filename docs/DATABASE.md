@@ -181,15 +181,19 @@ Authenticated members can read `hindi_available` through a column-only grant and
 
 Daily jobs discover trial and active society IDs through the service-role-only `daily_job_societies()` function; direct table access remains revoked.
 
-**Planned for P61 (PRD D-97; not built, exact names fixed at coding):**
+**P61 demo boundary (PRD D-97; P61.1–P61.8 verified locally 2026-12-03, hosted UAT/release open):**
 
-- **Demo label:** `societies.is_demo boolean not null default false`. It can be set only when a society is created by the demo seed's privileged function, and never changed afterwards; a trigger rejects any update. No API role can write it.
-- **Demo settings:** a singleton `demo_settings` table with no API grants, read and written only through developer-only functions, each change audited:
+- **Demo label:** `societies.is_demo boolean not null default false`. The private seed function `demo_seed_create_society` opens a transaction-local private seed context before inserting the labelled row. No API role can call that function; the label trigger rejects a raw insert without the context and rejects every later label change.
+- **Demo settings:** a singleton, row-level-security-protected `demo_settings` table with no API grants, read and written only through developer-only functions, each change audited:
   - `schedule_enabled` (default `true`);
   - `schedule_weekdays` (ISO weekday numbers, default Monday only);
   - `last_run_at`, `last_run_result` (`succeeded`, `failed` or `stopped`) and a short `last_run_message` without personal data.
-- **Reset run key:** one row per IST date in `job_run_keys` (global, demo task name), so a scheduled reset never runs twice in a day.
-- **Reserved accounts:** demo accounts use `@demo.homeish.invalid` emails. A check in the reset function stops with nothing deleted when any membership in a demo society belongs to another address.
+- **Reset run key:** one row per IST date in the private `demo_reset_runs` table, so a scheduled reset never runs twice in a day and the key survives replacement of the demo societies.
+- **Reserved accounts:** demo accounts use `@demo.homeish.invalid` emails. Before a reset, the database collects the exact profile/Auth IDs linked to demo societies or their `created_by` rows and aborts if any account also belongs to a non-demo society or any demo membership uses another address. Only those exact IDs are deleted; unrelated reserved-domain profiles are left alone.
+- **Reset delete context:** `demo_reset_apply` opens a private transaction-local reset context. Shared and independent append-only guards allow a `DELETE` only while that context exists and the row's `society_id` belongs to a demo-labelled society. Updates, truncates, non-demo rows and API-created context remain refused with the existing error codes. Tenant rows are deleted through dependency-ordered retries; the same transaction then deletes the exact demo accounts/sessions and reseeds. The old state remains after any database failure.
+- **File cleanup:** the reset never drops Storage metadata in SQL. It records every old demo object in a private durable cleanup batch and keeps the metadata available to Supabase Storage. `scripts/demo-reset.mjs` retries queued batches, removes the physical objects idempotently and closes the batch through a service-role function. A cleanup failure keeps the batch and prevents a success report.
+
+`daily_job_societies()`, the daily-job health summary and the developer usage overview exclude demo societies.
 
 ### 3.4 `modules` — reference data
 
@@ -1933,7 +1937,7 @@ The first migration installs `pgcrypto` and `citext` in the unexposed `extension
 
 ### 14.3 Seed data (non-production only)
 
-- **Local/staging seed:** two demo societies with a few blocks and about 20 units, one developer, one admin, two guards (one society per gate-login mode), several residents, sample visitors, deliveries, bills, UPI details, payments in each state and requests in each status. **Replaced in P61 (PRD D-97, DEMO-3):** the demo seed creates Green Meadows Residency (50 flats, every released module) and Gulmohar Apartments (30 flats, MVP modules plus Language Support). Both carry `is_demo`, have every role and every module status, hold several months of history dated back from the reset day, and include English and Hindi text. The same seed serves local, testdb (UAT and the beta demo) and `homeish-demo`. It writes through the app's own SQL functions where they exist, so records follow the same rules as real ones.
+- **P61 demo seed (verified locally 2026-12-03, PRD D-97, DEMO-3):** `demo_seed_apply(reset_day, request_trace)` creates Green Meadows Residency (50 flats, every released module) and Gulmohar Apartments (30 flats, MVP modules plus Language Support). Both carry `is_demo`; Green Meadows includes representative rows and all key lifecycle states for every released module, with 12 months of relative history and English/Hindi sample text. Gulmohar is Hindi-first and holds only MVP plus Language Support records. The same database function serves local, testdb and `homeish-demo`. `scripts/demo-seed.mjs` calls it through the service role, is dry-run by default, refuses live and unknown projects, and requires `--confirm-demo` for the hosted public demo.
 - All emails use a reserved example domain; names and numbers are synthetic; no real people. The demo seed uses `@demo.homeish.invalid` only (DEMO-2).
 - **Production:** created only through the developer console (create society → function creates the `core` row, default categories and settings).
 - Test fixtures for automated tests are built per test through the same functions, not by loading shared dumps.

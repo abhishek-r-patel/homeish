@@ -1,0 +1,437 @@
+// Verify P61 reset atomicity, demo-only deletion and session/audit behaviour.
+import { describe, expect, it } from 'vitest';
+import {
+  createTestDatabase,
+  dbError,
+  hasDatabase,
+  newAuthUser,
+} from './support/database';
+
+describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
+  it('replaces demo data but preserves non-demo rows, sessions and a platform audit', async () => {
+    const database = await createTestDatabase();
+    try {
+      await database.asRole(
+        'service_role',
+        { role: 'service_role' },
+        (client) =>
+          client.query('select public.demo_seed_apply($1, $2)', [
+            '2026-11-25',
+            'p61-reset-seed',
+          ]),
+        { commit: true },
+      );
+      const fixture = await database.asSuperuser(async (client) => {
+        const realOwner = await newAuthUser(
+          client,
+          'p61-reset-real@example.test',
+        );
+        await client.query(
+          `insert into public.profiles (id, email, full_name)
+           values ($1, $2, $3)`,
+          [realOwner, 'p61-reset-real@example.test', 'P61 Real Owner'],
+        );
+        const realSociety = (
+          await client.query<{ id: string }>(
+            `insert into public.societies (name, created_by)
+             values ('Reset Real Society', $1) returning id`,
+            [realOwner],
+          )
+        ).rows[0]!.id;
+        const oldDemo = (
+          await client.query<{
+            id: string;
+            adminId: string;
+          }>(`
+            select society.id, profile.id as "adminId"
+            from public.societies as society
+            join public.profiles as profile
+              on profile.id = society.created_by
+            where society.is_demo
+            order by society.slug
+            limit 1
+          `)
+        ).rows[0]!;
+        const oldDemoSession = (
+          await client.query<{ id: string }>(
+            'insert into auth.sessions (user_id) values ($1) returning id',
+            [oldDemo.adminId],
+          )
+        ).rows[0]!.id;
+        const realSession = (
+          await client.query<{ id: string }>(
+            'insert into auth.sessions (user_id) values ($1) returning id',
+            [realOwner],
+          )
+        ).rows[0]!.id;
+        const unrelatedReserved = await newAuthUser(
+          client,
+          'unrelated@demo.homeish.invalid',
+        );
+        await client.query(
+          `insert into public.profiles (id, email, full_name)
+           values ($1, $2, $3)`,
+          [
+            unrelatedReserved,
+            'unrelated@demo.homeish.invalid',
+            'Unrelated Reserved Account',
+          ],
+        );
+        return {
+          oldDemoAdmin: oldDemo.adminId,
+          oldDemoSession,
+          oldDemoSociety: oldDemo.id,
+          realOwner,
+          realSession,
+          realSociety,
+          unrelatedReserved,
+        };
+      });
+
+      const reset = await database.asRole(
+        'service_role',
+        { role: 'service_role' },
+        (client) =>
+          client.query<{ result: Record<string, unknown> }>(
+            'select public.demo_reset_apply($1, $2) as result',
+            ['2026-12-02', 'p61-reset-first'],
+          ),
+        { commit: true },
+      );
+      expect(reset.rows[0]!.result).toMatchObject({
+        resetDay: '2026-12-02',
+        result: 'pending_file_cleanup',
+      });
+      expect(
+        (
+          reset.rows[0]!.result.storagePaths as Array<{
+            bucket: string;
+            path: string;
+          }>
+        ).some(
+          (entry) =>
+            entry.bucket === 'document-files' &&
+            entry.path.endsWith('/demo-private.pdf'),
+        ),
+      ).toBe(true);
+
+      const after = await database.asSuperuser((client) =>
+        client.query<{
+          demoSocieties: number;
+          demoFlats: number;
+          oldDemoAdmin: number;
+          oldDemoSession: number;
+          oldDemoSociety: number;
+          platformAudit: number;
+          realSession: number;
+          realSociety: number;
+          unrelatedReserved: number;
+        }>(
+          `
+          select
+            (select count(*) from public.societies where is_demo)::integer
+              as "demoSocieties",
+            (select count(*) from public.units as unit
+              join public.societies as society on society.id = unit.society_id
+              where society.is_demo)::integer as "demoFlats",
+            (select count(*) from public.profiles where id = $1)::integer
+              as "oldDemoAdmin",
+            (select count(*) from auth.sessions where id = $2)::integer
+              as "oldDemoSession",
+            (select count(*) from public.societies where id = $3)::integer
+              as "oldDemoSociety",
+            (select count(*) from public.audit_logs
+              where action = 'demo.reset.database' and society_id is null
+                and request_id = 'p61-reset-first')::integer
+              as "platformAudit",
+            (select count(*) from auth.sessions where id = $4)::integer
+              as "realSession",
+            (select count(*) from public.societies where id = $5)::integer
+              as "realSociety",
+            (select count(*) from public.profiles where id = $6)::integer
+              as "unrelatedReserved"
+        `,
+          [
+            fixture.oldDemoAdmin,
+            fixture.oldDemoSession,
+            fixture.oldDemoSociety,
+            fixture.realSession,
+            fixture.realSociety,
+            fixture.unrelatedReserved,
+          ],
+        ),
+      );
+      expect(after.rows[0]).toEqual({
+        demoSocieties: 2,
+        demoFlats: 80,
+        oldDemoAdmin: 0,
+        oldDemoSession: 0,
+        oldDemoSociety: 0,
+        platformAudit: 1,
+        realSession: 1,
+        realSociety: 1,
+        unrelatedReserved: 1,
+      });
+
+      const pendingCleanup = await database.asRole(
+        'service_role',
+        { role: 'service_role' },
+        (client) =>
+          client.query<{ rows: Array<Record<string, unknown>> }>(
+            'select public.demo_file_cleanup_pending() as rows',
+          ),
+      );
+      expect(pendingCleanup.rows[0]!.rows).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            batchId: 'p61-reset-first',
+            bucket: 'document-files',
+          }),
+        ]),
+      );
+
+      const repeat = await database.asRole(
+        'service_role',
+        { role: 'service_role' },
+        (client) =>
+          client.query('select public.demo_reset_apply($1, $2) as result', [
+            '2026-12-02',
+            'p61-reset-repeat',
+          ]),
+        { commit: true },
+      );
+      expect(repeat.rows[0]?.result).toMatchObject({
+        result: 'pending_file_cleanup',
+      });
+      const repeatedCounts = await database.asSuperuser((client) =>
+        client.query<{ flats: number; societies: number }>(`
+          select
+            (select count(*) from public.societies where is_demo)::integer
+              as societies,
+            (select count(*) from public.units as unit
+              join public.societies as society on society.id = unit.society_id
+              where society.is_demo)::integer as flats
+        `),
+      );
+      expect(repeatedCounts.rows[0]).toEqual({ societies: 2, flats: 80 });
+    } finally {
+      await database.drop();
+    }
+  });
+
+  it('stops before deletion when a demo society is contaminated', async () => {
+    const database = await createTestDatabase();
+    try {
+      await database.asRole(
+        'service_role',
+        { role: 'service_role' },
+        (client) =>
+          client.query('select public.demo_seed_apply($1, $2)', [
+            '2026-12-03',
+            'p61-reset-unsafe-seed',
+          ]),
+        { commit: true },
+      );
+      const oldId = await database.asSuperuser(async (client) => {
+        const foreignUser = await newAuthUser(
+          client,
+          'p61-reset-foreign@example.test',
+        );
+        await client.query(
+          `insert into public.profiles (id, email, full_name)
+           values ($1, $2, $3)`,
+          [foreignUser, 'p61-reset-foreign@example.test', 'P61 Foreign User'],
+        );
+        const demoSociety = (
+          await client.query<{ id: string }>(
+            `select id from public.societies
+             where is_demo order by name limit 1`,
+          )
+        ).rows[0]!.id;
+        await client.query(
+          'alter table public.memberships disable trigger memberships_guard_demo_account',
+        );
+        await client.query(
+          `insert into public.memberships
+             (society_id, user_id, roles, status)
+           values ($1, $2, ARRAY['resident']::text[], 'active')`,
+          [demoSociety, foreignUser],
+        );
+        await client.query(
+          'alter table public.memberships enable trigger memberships_guard_demo_account',
+        );
+        return demoSociety;
+      });
+
+      const failure = await dbError(
+        database.asRole(
+          'service_role',
+          { role: 'service_role' },
+          (client) =>
+            client.query('select public.demo_reset_apply($1, $2)', [
+              '2026-12-10',
+              'p61-reset-unsafe',
+            ]),
+          { commit: true },
+        ),
+      );
+      expect(failure.code).toBe('23514');
+
+      const remains = await database.asSuperuser((client) =>
+        client.query<{ count: number }>(
+          'select count(*)::integer from public.societies where id = $1',
+          [oldId],
+        ),
+      );
+      expect(remains.rows[0]?.count).toBe(1);
+    } finally {
+      await database.drop();
+    }
+  });
+
+  it('refuses a demo society with a non-reserved creator account', async () => {
+    const database = await createTestDatabase();
+    try {
+      await database.asRole(
+        'service_role',
+        { role: 'service_role' },
+        (client) =>
+          client.query('select public.demo_seed_apply($1, $2)', [
+            '2026-12-02',
+            'p61-reset-owner-seed',
+          ]),
+        { commit: true },
+      );
+      const creator = await database.asDeployment(async (client) => {
+        const id = await newAuthUser(client, 'p61-reset-owner@example.test');
+        await client.query(
+          `insert into public.profiles (id, email, full_name)
+           values ($1, $2, $3)`,
+          [id, 'p61-reset-owner@example.test', 'P61 Real Creator'],
+        );
+        await client.query(
+          `select private.demo_seed_create_society(
+             'Unsafe Demo Creator',
+             'unsafe-demo-creator',
+             'Synthetic Road',
+             'Pune',
+             $1,
+             'individual',
+             'pick_name'
+           )`,
+          [id],
+        );
+        return id;
+      });
+
+      const failure = await dbError(
+        database.asRole(
+          'service_role',
+          { role: 'service_role' },
+          (client) =>
+            client.query('select public.demo_reset_apply($1, $2)', [
+              '2026-12-02',
+              'p61-reset-owner-check',
+            ]),
+          { commit: true },
+        ),
+      );
+      expect(failure.code).toBe('23514');
+
+      const account = await database.asSuperuser((client) =>
+        client.query<{ count: number }>(
+          'select count(*)::integer from public.profiles where id = $1',
+          [creator],
+        ),
+      );
+      expect(account.rows[0]?.count).toBe(1);
+    } finally {
+      await database.drop();
+    }
+  });
+
+  it('rolls back a failure raised after tenant deletion has started', async () => {
+    const database = await createTestDatabase();
+    try {
+      await database.asRole(
+        'service_role',
+        { role: 'service_role' },
+        (client) =>
+          client.query('select public.demo_seed_apply($1, $2)', [
+            '2026-12-02',
+            'p61-reset-rollback-seed',
+          ]),
+        { commit: true },
+      );
+      const before = await database.asSuperuser(async (client) => {
+        const society = (
+          await client.query<{ id: string }>(
+            'select id from public.societies where is_demo order by name limit 1',
+          )
+        ).rows[0]!.id;
+        await client.query(`
+          create function public.p61_reset_failure_guard()
+          returns trigger language plpgsql as $$
+          begin
+            raise exception 'Forced late demo reset failure.' using errcode = '55000';
+          end;
+          $$;
+          create trigger p61_reset_failure_guard
+            before delete on public.visitor_entries
+            for each row execute function public.p61_reset_failure_guard();
+        `);
+        const sessionId = (
+          await client.query<{ id: string }>(
+            `
+            insert into auth.sessions (user_id)
+            select created_by from public.societies
+            where id = $1 returning id
+          `,
+            [society],
+          )
+        ).rows[0]!.id;
+        return { sessionId, society };
+      });
+
+      expect(
+        (
+          await dbError(
+            database.asRole(
+              'service_role',
+              { role: 'service_role' },
+              (client) =>
+                client.query('select public.demo_reset_apply($1, $2)', [
+                  '2026-12-02',
+                  'p61-reset-rollback',
+                ]),
+              { commit: true },
+            ),
+          )
+        ).code,
+      ).toBe('55000');
+
+      const after = await database.asSuperuser((client) =>
+        client.query<{ flats: number; session: number; visitors: number }>(
+          `select
+             (select count(*)::integer from public.units as unit
+               join public.societies as society on society.id = unit.society_id
+               where society.is_demo) as flats,
+             (select count(*)::integer from auth.sessions where id = $1)
+               as session,
+             (select count(*)::integer from public.visitor_entries
+               where society_id in (
+                 select id from public.societies where is_demo
+               )) as visitors`,
+          [before.sessionId],
+        ),
+      );
+      expect(after.rows[0]).toEqual({
+        flats: 80,
+        session: 1,
+        visitors: 12,
+      });
+    } finally {
+      await database.drop();
+    }
+  });
+});
