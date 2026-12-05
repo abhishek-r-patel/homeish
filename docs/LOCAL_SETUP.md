@@ -28,9 +28,27 @@ Some company networks inspect secure web traffic with their own certificate. Win
 $env:NODE_USE_SYSTEM_CA = '1'
 ```
 
-Direct PostgreSQL integrity checks also require Supabase's server root
-certificate in `SUPABASE_DB_CA_CERT`; system CA trust alone is not a
-substitute. Keep `verify-full` enabled.
+Direct PostgreSQL tooling also requires Supabase's server root certificate;
+system CA trust alone is not a substitute. Keep `verify-full` enabled.
+
+Download the CA certificate from **homeish-testdb → Database Settings → SSL
+Configuration** and save it as `certificates\supabase-homeish-testdb.crt` in
+the repository root. The local `certificates` folder is ignored by Git.
+Store only public CA certificates there, never private keys or passwords.
+
+The TestDB profile runner automatically loads this named file for integrity
+checks, developer-account tooling, fresh installs and TestDB backups. It
+checks that the certificate is a valid, unexpired CA and that the database
+URL targets TestDB. The file takes precedence over `SUPABASE_DB_CA_CERT`,
+so there is no need to paste certificate text into `.env.testdb.local`.
+If the file is absent, an existing `SUPABASE_DB_CA_CERT` value remains
+supported and is validated. Missing or invalid certificates stop these
+commands with an error. Other files in the folder are not automatically
+trusted, and the folder is not loaded for app development or builds.
+
+GitHub Actions continues to use the repository variable
+`SUPABASE_TESTDB_CA_CERT`; this local folder does not replace CI settings
+or grant approval for hosted changes.
 
 ## 3. Supabase projects
 

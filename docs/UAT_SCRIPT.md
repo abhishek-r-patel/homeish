@@ -299,7 +299,7 @@ entry smoke pass; the full owner UAT remains open.
 | Amenities             |        |      |       |
 | Directory             |        |      |       |
 | Expenses              |        |      |       |
-| Tenancy/documents     |        |      |       |
+| Tenancy/documents     | Fail   |      |       |
 | Parking               |        |      |       |
 | SOS                   |        |      |       |
 | Vendors               |        |      |       |
@@ -308,6 +308,8 @@ entry smoke pass; the full owner UAT remains open.
 | Polls/meetings/events |        |      |       |
 | Community/language    |        |      |       |
 | Major works           |        |      |       |
+
+Assistant check (2026-12-05): Admin and Committee Documents showed “Could not load documents” / “Check the highlighted fields” (`ERR-0631F1F0B6`); the initial Resident Documents view loaded. Locally, the server rejected the page size before it reached the database because it was imported from a browser-only component. The shared page-size fix passed all 14 focused Documents unit tests; the beta result stays **Fail** until retested. Retest the initial page and a selected folder for all three roles, then complete the document access and version-history steps. Full module UAT and owner sign-off remain open.
 
 After sign-off, record the result in IMPLEMENTATION_PLAN.md (P10.7) and tick
 the UAT line in DEPLOYMENT.md's go-live checklist.
