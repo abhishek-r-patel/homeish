@@ -122,7 +122,7 @@ export function PrivacyPage({
         className="mx-auto max-w-content-default px-space-5 py-space-8"
         id="main"
       >
-        <h1 className="text-display font-bold">Privacy policy</h1>
+        <h1 className="text-display font-bold">Privacy Policy</h1>
         <p className="mt-space-3 text-ink-muted">
           Effective {privacyEffectiveDate}
         </p>

@@ -94,10 +94,10 @@ export function DeveloperSignInFlow() {
         <div className="grid gap-space-2">
           <h1 className="text-heading font-semibold">
             {step.step === 'credentials'
-              ? 'Developer sign in'
+              ? 'Developer Sign In'
               : step.step === 'enroll'
-                ? 'Set up your authenticator'
-                : 'Verify your authenticator'}
+                ? 'Set Up Your Authenticator'
+                : 'Verify Your Authenticator'}
           </h1>
           <p className="text-body text-ink-muted">
             {step.step === 'credentials'
@@ -119,7 +119,7 @@ export function DeveloperSignInFlow() {
             <TextInput
               autoComplete="username"
               id="developer-email"
-              label="Developer email"
+              label="Developer Email"
               maxLength={254}
               name="email"
               required
@@ -158,12 +158,12 @@ export function DeveloperSignInFlow() {
             <CodeInput
               autoFocus
               id="developer-mfa-code"
-              label="Authenticator code"
+              label="Authenticator Code"
               name="code"
               required
             />
             <Button disabled={isPending} loading={isPending} type="submit">
-              {step.step === 'enroll' ? 'Verify and finish setup' : 'Verify'}
+              {step.step === 'enroll' ? 'Verify and Finish Setup' : 'Verify'}
             </Button>
           </form>
         )}

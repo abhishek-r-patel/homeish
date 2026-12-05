@@ -33,7 +33,7 @@ import {
   ADMIN_ACTIVITY_LABELS,
   adminActionLabel,
 } from '../../src/core/home/admin-presentation';
-import { HINDI_MESSAGES } from '../../src/core/i18n/messages';
+import { hasHindiMessage } from '../../src/core/i18n/messages';
 import { buildRequestContext } from '../../src/core/tenancy/request-context';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -168,8 +168,6 @@ describe('admin home', () => {
       ...Object.values(ADMIN_ACTIVITY_LABELS),
       adminActionLabel('unknown.action'),
     ];
-    expect(
-      labels.filter((label) => !Object.hasOwn(HINDI_MESSAGES, label)),
-    ).toEqual([]);
+    expect(labels.filter((label) => !hasHindiMessage(label))).toEqual([]);
   });
 });

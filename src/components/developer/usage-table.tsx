@@ -24,12 +24,12 @@ export function DeveloperUsageTable({
         <thead>
           <tr className="border-b border-rule">
             <th className="p-space-3">Society</th>
-            <th className="p-space-3">People joined</th>
-            <th className="p-space-3">Visitors 30d</th>
-            <th className="p-space-3">Requests 30d</th>
-            <th className="p-space-3">Bills 30d</th>
-            <th className="p-space-3">Notices 30d</th>
-            <th className="p-space-3">Modules on</th>
+            <th className="p-space-3">People Joined</th>
+            <th className="p-space-3">Visitors 30D</th>
+            <th className="p-space-3">Requests 30D</th>
+            <th className="p-space-3">Bills 30D</th>
+            <th className="p-space-3">Notices 30D</th>
+            <th className="p-space-3">Modules On</th>
           </tr>
         </thead>
         <tbody>

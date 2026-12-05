@@ -28,7 +28,7 @@ export function SocietyHomePage({
           className="mt-space-6 inline-flex min-h-12 items-center rounded-md border border-brand bg-brand px-space-5 text-body-strong text-on-brand hover:bg-brand-hover"
           href="/login?returnTo=%2Fsession"
         >
-          Sign in
+          Sign In
         </a>
       </main>
       <SiteFooter

@@ -110,7 +110,7 @@ export function ErrorList({
 
   return (
     <DataTable
-      caption="Error log"
+      caption="Error Log"
       columns={columns}
       getRowHref={(row) => `/developer/errors/${row.id}`}
       getRowId={(row) => row.id}

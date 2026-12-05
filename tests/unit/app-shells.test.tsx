@@ -117,7 +117,7 @@ describe('navigation icons', () => {
       const items = normalizeRoleNavigation(
         [
           ...getRoleNavigation([role], MODULE_KEYS),
-          { href: '/petty-cash', label: 'Petty cash', moduleKey: 'expense' },
+          { href: '/petty-cash', label: 'Petty Cash', moduleKey: 'expense' },
         ],
         role,
         (source) => source,

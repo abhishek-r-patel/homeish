@@ -28,7 +28,7 @@ export function GettingStartedControl() {
         }
         variant="secondary"
       >
-        {t('Show Getting started')}
+        {t('Show Getting Started')}
       </Button>
       {message ? (
         <p aria-live="polite" className="text-caption" role="status">

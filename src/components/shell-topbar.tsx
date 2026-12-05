@@ -106,7 +106,7 @@ export function TopBar({
         place.societyId === activeSocietyId &&
         (pathname === place.href || pathname.startsWith(`${place.href}/`)) &&
         (place.active || place.href !== '/home'),
-    )?.label ?? (role === 'resident' ? 'My home' : 'Work');
+    )?.label ?? (role === 'resident' ? 'My Home' : 'Work');
   useEffect(() => {
     const message = window.sessionStorage.getItem('homeish:place-announcement');
     if (message) {
@@ -322,7 +322,7 @@ export function TopBar({
                 className={`rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
                 href="/admin/whats-new"
               >
-                {translate("What's new")}
+                {translate("What's New")}
               </Link>
             ) : null}
             <Link

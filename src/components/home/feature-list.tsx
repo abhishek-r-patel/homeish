@@ -19,7 +19,7 @@ export function FeatureList({ data }: { data: FeatureData }) {
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Homeish features')}</h1>
+        <h1 className="text-title font-semibold">{t('Homeish Features')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Review what is available for this society. Asking for a feature never switches it on.',
@@ -64,11 +64,11 @@ export function FeatureList({ data }: { data: FeatureData }) {
                         return createFeatureRequestAction(formData);
                       }}
                       input={(form) => ({ note: form.get('note') })}
-                      submitLabel={t('Send request')}
+                      submitLabel={t('Send Request')}
                     >
                       <TextAreaInput
                         id={`feature-note-${feature.key}`}
-                        label={t('Note (optional)')}
+                        label={t('Note (Optional)')}
                         maxLength={500}
                         name="note"
                         rows={3}
@@ -79,7 +79,7 @@ export function FeatureList({ data }: { data: FeatureData }) {
                       onClick={() => setRequesting(feature.key)}
                       variant="secondary"
                     >
-                      {t('Ask for this feature')}
+                      {t('Ask for This Feature')}
                     </Button>
                   )
                 ) : null}

@@ -89,7 +89,7 @@ export function AuditHistoryList({
               {detail(row.before) || detail(row.after) ? (
                 <details>
                   <summary className="min-h-12 cursor-pointer content-center font-semibold">
-                    {t('View changed values')}
+                    {t('View Changed Values')}
                   </summary>
                   <div className="mt-space-3 grid gap-space-3 medium:grid-cols-2">
                     <div>
@@ -116,7 +116,7 @@ export function AuditHistoryList({
         </ol>
       )}
       <ConfirmDialog
-        actionLabel={t('Undo change')}
+        actionLabel={t('Undo Change')}
         description={
           selected
             ? `Undo ${selected.action}? The previous setting value will be restored.`
@@ -124,7 +124,7 @@ export function AuditHistoryList({
         }
         id="audit-setting-undo"
         loading={pending}
-        title={t('Undo this setting change?')}
+        title={t('Undo This Setting Change?')}
         onConfirm={undo}
         onOpenChange={(open) => {
           if (!open) setSelected(null);

@@ -190,7 +190,7 @@ export function AdminHome({
       />
 
       {attention.length ? (
-        <Section id="admin-home-attention" title={t('Needs attention')}>
+        <Section id="admin-home-attention" title={t('Needs Attention')}>
           <ul className={listClass}>
             {attention.map((row) => (
               <li key={row.key}>
@@ -230,10 +230,10 @@ export function AdminHome({
       <ComingUp items={comingUp} timezone={snapshot.timezone} />
 
       {activity ? (
-        <Section id="admin-home-activity" title={t('Society activity')}>
+        <Section id="admin-home-activity" title={t('Society Activity')}>
           {activity.status === 'unavailable' ? (
             <div className="rounded-md border border-rule bg-surface">
-              <UnavailableRow label={t('Society activity')} />
+              <UnavailableRow label={t('Society Activity')} />
             </div>
           ) : activity.items.length ? (
             <ul className={listClass}>
@@ -271,7 +271,7 @@ export function AdminHome({
               description={t(
                 'Requests, notices, meetings and registrations from the last 30 days will appear here.',
               )}
-              title={t('No recent activity')}
+              title={t('No Recent Activity')}
             />
           )}
         </Section>

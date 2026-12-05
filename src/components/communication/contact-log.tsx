@@ -57,7 +57,7 @@ export function ContactLogScreen({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Contact log')}</h1>
+        <h1 className="text-title font-semibold">{t('Contact Log')}</h1>
         <p className="text-ink-muted">
           {t(
             'Record queries, complaints and other contacts with members that happen outside Homeish, and follow them up until they are closed.',
@@ -98,7 +98,7 @@ export function ContactLogScreen({
       </nav>
       {view.can_manage && adding ? (
         <div className="grid gap-space-3 rounded-md border border-rule p-space-4">
-          <h2 className="text-body-strong">{t('Add contact')}</h2>
+          <h2 className="text-body-strong">{t('Add Contact')}</h2>
           <ContactLogForm
             view={view}
             today={today}
@@ -114,12 +114,12 @@ export function ContactLogScreen({
         </div>
       ) : view.can_manage ? (
         <div>
-          <Button onClick={() => setAdding(true)}>{t('Add contact')}</Button>
+          <Button onClick={() => setAdding(true)}>{t('Add Contact')}</Button>
         </div>
       ) : null}
       {view.logs.length === 0 ? (
         <EmptyState
-          title={t('No contacts logged')}
+          title={t('No Contacts Logged')}
           description={
             filter === 'all'
               ? t(
@@ -192,11 +192,11 @@ function ContactLogRow({
       <dl className="grid min-w-0 gap-space-1 medium:grid-cols-2">
         <div>
           <dt className="text-caption text-ink-muted">{t('Unit')}</dt>
-          <dd>{entry.unit_label ?? t('Not linked')}</dd>
+          <dd>{entry.unit_label ?? t('Not Linked')}</dd>
         </div>
         <div>
-          <dt className="text-caption text-ink-muted">{t('Handled by')}</dt>
-          <dd>{entry.handled_by_name ?? t('Former member')}</dd>
+          <dt className="text-caption text-ink-muted">{t('Handled By')}</dt>
+          <dd>{entry.handled_by_name ?? t('Former Member')}</dd>
         </div>
         <div>
           <dt className="text-caption text-ink-muted">{t('Direction')}</dt>
@@ -204,7 +204,7 @@ function ContactLogRow({
         </div>
         <div>
           <dt className="text-caption text-ink-muted">
-            {entry.status === 'closed' ? t('Closed') : t('Days open')}
+            {entry.status === 'closed' ? t('Closed') : t('Days Open')}
           </dt>
           <dd>
             {entry.status === 'closed' && entry.closed_at
@@ -215,7 +215,7 @@ function ContactLogRow({
         {entry.follow_up_on ? (
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('Follow-up date')}
+              {t('Follow-up Date')}
             </dt>
             <dd>{dates.date(entry.follow_up_on)}</dd>
           </div>
@@ -223,9 +223,9 @@ function ContactLogRow({
         {entry.service_request_id ? (
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('Service request')}
+              {t('Service Request')}
             </dt>
-            <dd>{request?.label ?? t('Linked request')}</dd>
+            <dd>{request?.label ?? t('Linked Request')}</dd>
           </div>
         ) : null}
       </dl>
@@ -280,7 +280,7 @@ function ContactLogForm({
           ...view.handlers,
           {
             id: entry.handled_by,
-            name: entry.handled_by_name ?? t('Former member'),
+            name: entry.handled_by_name ?? t('Former Member'),
           },
         ]
       : view.handlers;
@@ -294,7 +294,7 @@ function ContactLogForm({
       action={action}
       idempotent={!entry}
       onSaved={onSaved}
-      submitLabel={entry ? t('Save contact') : t('Add contact')}
+      submitLabel={entry ? t('Save Contact') : t('Add Contact')}
       input={(form) =>
         contactLogSaveInputSchema.parse({
           logId: entry?.id ?? null,
@@ -317,7 +317,7 @@ function ContactLogForm({
         id={`${id}-contact-on`}
         name="contactOn"
         type="date"
-        label={t('Contact date')}
+        label={t('Contact Date')}
         max={today}
         required
         defaultValue={entry?.contact_on ?? today}
@@ -325,7 +325,7 @@ function ContactLogForm({
       <SelectInput
         id={`${id}-type`}
         name="contactType"
-        label={t('Contact type')}
+        label={t('Contact Type')}
         defaultValue={entry?.contact_type ?? 'query'}
         options={CONTACT_TYPES.map((value) => ({
           value,
@@ -358,7 +358,7 @@ function ContactLogForm({
         label={t('Unit')}
         defaultValue={entry?.unit_id ?? ''}
         options={[
-          { value: '', label: t('Not linked') },
+          { value: '', label: t('Not Linked') },
           ...view.units.map((unit) => ({ value: unit.id, label: unit.label })),
         ]}
       />
@@ -376,11 +376,11 @@ function ContactLogForm({
       <SelectInput
         id={`${id}-handler`}
         name="handledBy"
-        label={t('Handled by')}
+        label={t('Handled By')}
         defaultValue={defaultHandler}
         options={handlers.map((handler) => ({
           value: handler.id,
-          label: handler.name ?? t('Former member'),
+          label: handler.name ?? t('Former Member'),
         }))}
       />
       <SelectInput
@@ -397,7 +397,7 @@ function ContactLogForm({
         id={`${id}-follow-up`}
         name="followUpOn"
         type="date"
-        label={t('Follow-up date')}
+        label={t('Follow-up Date')}
         helpText={t('Required when the status is Follow-up.')}
         defaultValue={entry?.follow_up_on ?? ''}
       />
@@ -405,11 +405,11 @@ function ContactLogForm({
         <SelectInput
           id={`${id}-request`}
           name="serviceRequestId"
-          label={t('Service request')}
+          label={t('Service Request')}
           helpText={t('Optional. Link the request this contact is about.')}
           defaultValue={entry?.service_request_id ?? ''}
           options={[
-            { value: '', label: t('Not linked') },
+            { value: '', label: t('Not Linked') },
             ...view.requests.map((request) => ({
               value: request.id,
               label: request.label,
@@ -421,7 +421,7 @@ function ContactLogForm({
               ? [
                   {
                     value: entry.service_request_id,
-                    label: t('Linked request'),
+                    label: t('Linked Request'),
                   },
                 ]
               : []),

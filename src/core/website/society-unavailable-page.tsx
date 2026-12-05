@@ -31,7 +31,7 @@ export function SocietyUnavailablePage({
           className="mt-space-6 inline-flex min-h-12 items-center text-brand underline underline-offset-4"
           href={websiteOrigin}
         >
-          Back to the Homeish website
+          Back to the Homeish Website
         </a>
       </main>
       <SiteFooter linkToWebsiteOrigin websiteOrigin={websiteOrigin} />

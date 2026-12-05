@@ -48,7 +48,7 @@ export const CONTACT_TYPE_LABELS: Readonly<Record<ContactType, string>> = {
 };
 export const CONTACT_CHANNEL_LABELS: Readonly<Record<ContactChannel, string>> =
   {
-    in_person: 'In person',
+    in_person: 'In Person',
     phone: 'Phone',
     email: 'Email',
     letter: 'Letter',
@@ -57,7 +57,7 @@ export const CONTACT_CHANNEL_LABELS: Readonly<Record<ContactChannel, string>> =
   };
 export const CONTACT_DIRECTION_LABELS: Readonly<
   Record<ContactDirection, string>
-> = { incoming: 'From the member', outgoing: 'To the member' };
+> = { incoming: 'From the Member', outgoing: 'To the Member' };
 export const CONTACT_STATUS_LABELS: Readonly<Record<ContactStatus, string>> = {
   open: 'Open',
   follow_up: 'Follow-up',

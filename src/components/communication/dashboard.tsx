@@ -48,7 +48,7 @@ export function CommunicationDashboardScreen({
           href={`${COMMUNICATION_HREF}?month=${previous}`}
           className="inline-flex min-h-12 items-center text-brand underline"
         >
-          {t('Previous month')}
+          {t('Previous Month')}
         </a>
         <label className="grid gap-space-1">
           <span className="text-caption text-ink-muted">{t('Month')}</span>
@@ -71,7 +71,7 @@ export function CommunicationDashboardScreen({
             href={`${COMMUNICATION_HREF}?month=${next}`}
             className="inline-flex min-h-12 items-center text-brand underline"
           >
-            {t('Next month')}
+            {t('Next Month')}
           </a>
         ) : null}
       </form>
@@ -94,7 +94,7 @@ export function CommunicationDashboardScreen({
             context={t('Posted notices withdrawn or expired this month.')}
           />
           <StatTile
-            label={t('Planned now')}
+            label={t('Planned Now')}
             value={notices.planned_now}
             context={t('Drafts and scheduled notices waiting to be posted.')}
           />
@@ -103,7 +103,7 @@ export function CommunicationDashboardScreen({
       {meetings ? (
         <DashboardSection title={t('Meetings')}>
           <StatTile
-            label={t('Meeting notices issued')}
+            label={t('Meeting Notices Issued')}
             value={meetings.notices_issued}
             context={t('Meetings scheduled to take place this month.')}
           />
@@ -112,7 +112,7 @@ export function CommunicationDashboardScreen({
       {events ? (
         <DashboardSection title={t('Events')}>
           <StatTile
-            label={t('Events published')}
+            label={t('Events Published')}
             value={events.published}
             context={t('Events shared with members this month.')}
           />
@@ -121,7 +121,7 @@ export function CommunicationDashboardScreen({
       {sos ? (
         <DashboardSection title={t('SOS')}>
           <StatTile
-            label={t('Alerts raised')}
+            label={t('Alerts Raised')}
             value={sos.raised}
             context={t(
               'SOS alerts raised this month, not counting cancelled ones.',
@@ -130,7 +130,7 @@ export function CommunicationDashboardScreen({
         </DashboardSection>
       ) : null}
       {requests ? (
-        <DashboardSection title={t('Service requests')}>
+        <DashboardSection title={t('Service Requests')}>
           <StatTile
             label={t('Received')}
             value={requests.received}
@@ -142,31 +142,31 @@ export function CommunicationDashboardScreen({
             context={t('Requests resolved this month.')}
           />
           <StatTile
-            label={t('Average days to resolve')}
+            label={t('Average Days to Resolve')}
             value={requests.avg_days ?? '—'}
             context={t('For requests resolved this month.')}
           />
         </DashboardSection>
       ) : null}
-      <DashboardSection title={t('Contact log')}>
+      <DashboardSection title={t('Contact Log')}>
         <StatTile
-          label={t('Contacts logged')}
+          label={t('Contacts Logged')}
           value={contact_log.logged}
           context={t('Contacts dated this month.')}
         />
         <StatTile
-          label={t('Contacts closed')}
+          label={t('Contacts Closed')}
           value={contact_log.closed}
           context={t('Entries closed this month.')}
         />
         <StatTile
-          label={t('Open now')}
+          label={t('Open Now')}
           value={contact_log.open_now}
           href="/admin/contact-log?status=open"
           context={t('Entries not yet closed, today.')}
         />
         <StatTile
-          label={t('Follow-up overdue')}
+          label={t('Follow-up Overdue')}
           value={contact_log.follow_up_overdue}
           context={t('Open entries whose follow-up date has passed, today.')}
         />

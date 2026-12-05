@@ -44,7 +44,7 @@ export function AdoptionScreen({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Adoption tracker')}</h1>
+        <h1 className="text-title font-semibold">{t('Adoption Tracker')}</h1>
         <p className="text-ink-muted">
           {t(
             'Track how far your society has adopted each Homeish module, who owns it and when to review it.',
@@ -58,22 +58,22 @@ export function AdoptionScreen({
       </Banner>
       <div className="grid min-w-0 gap-space-3 medium:grid-cols-2 large:grid-cols-4">
         <StatTile
-          label={t('In use or mastered')}
+          label={t('In Use or Mastered')}
           value={summary.inUse}
           context={t('of {total} modules', {
             total: view.capabilities.length,
           })}
         />
         <StatTile label={t('Exploring')} value={summary.exploring} />
-        <StatTile label={t('Review due')} value={summary.reviewPending} />
+        <StatTile label={t('Review Due')} value={summary.reviewPending} />
         <StatTile
-          label={t('High priority, not started')}
+          label={t('High Priority, Not Started')}
           value={summary.highPriorityNotStarted}
         />
       </div>
       {view.capabilities.length === 0 ? (
         <EmptyState
-          title={t('No modules to track')}
+          title={t('No Modules to Track')}
           description={t('Modules appear here once Homeish lists them.')}
         />
       ) : (
@@ -151,10 +151,10 @@ function AdoptionRow({
           <dd>{item.owner_name ?? t(NOT_ADDED)}</dd>
         </div>
         <div>
-          <dt className="text-caption text-ink-muted">{t('Review date')}</dt>
+          <dt className="text-caption text-ink-muted">{t('Review Date')}</dt>
           <dd>
             {item.review_on ? dates.date(item.review_on) : t(NOT_ADDED)}
-            {reviewDue ? ` · ${t('Review due')}` : ''}
+            {reviewDue ? ` · ${t('Review Due')}` : ''}
           </dd>
         </div>
         {item.notes ? (
@@ -169,7 +169,7 @@ function AdoptionRow({
           <div className="grid gap-space-3">
             <ModuleActionForm
               action={action}
-              submitLabel={t('Save adoption')}
+              submitLabel={t('Save Adoption')}
               input={(form) =>
                 capabilityAdoptionSaveInputSchema.parse({
                   moduleKey: item.module_key,
@@ -209,7 +209,7 @@ function AdoptionRow({
                 helpText={t('An active admin or committee member.')}
                 defaultValue={item.owner_membership_id ?? ''}
                 options={[
-                  { value: '', label: t('Not assigned') },
+                  { value: '', label: t('Not Assigned') },
                   ...ownerOptions.map((owner) => ({
                     value: owner.membershipId,
                     label: owner.label,
@@ -220,7 +220,7 @@ function AdoptionRow({
                 id={`${id}-review`}
                 name="reviewOn"
                 type="date"
-                label={t('Review date')}
+                label={t('Review Date')}
                 defaultValue={item.review_on ?? ''}
               />
               <TextAreaInput

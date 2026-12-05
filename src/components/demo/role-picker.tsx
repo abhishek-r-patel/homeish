@@ -95,7 +95,7 @@ export function DemoRolePicker({ websiteOrigin }: { websiteOrigin: string }) {
             Made-up data
           </p>
           <h1 className="text-display font-bold">
-            Explore Homeish with made-up data
+            Explore Homeish with Made-up Data
           </h1>
           <p className="max-w-content-narrow text-body text-ink-muted">
             Choose a society, then open one role. Everyone shares this sandbox
@@ -105,7 +105,7 @@ export function DemoRolePicker({ websiteOrigin }: { websiteOrigin: string }) {
 
         <section className="mt-space-7" aria-labelledby="demo-society-heading">
           <h2 className="text-subheading" id="demo-society-heading">
-            Choose society
+            Choose Society
           </h2>
           <div
             aria-label="Demo society"
@@ -136,7 +136,7 @@ export function DemoRolePicker({ websiteOrigin }: { websiteOrigin: string }) {
 
         <section className="mt-space-7" aria-labelledby="demo-role-heading">
           <h2 className="text-subheading" id="demo-role-heading">
-            Choose role
+            Choose Role
           </h2>
           {state && !state.ok ? (
             <div
@@ -180,7 +180,7 @@ export function DemoRolePicker({ websiteOrigin }: { websiteOrigin: string }) {
             className="text-brand underline underline-offset-2"
             href="/developer/login"
           >
-            Open developer sign-in
+            Open Developer Sign-in
           </a>
         </p>
       </main>

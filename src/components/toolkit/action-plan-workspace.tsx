@@ -66,7 +66,7 @@ export function ActionPlansWorkspace({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Action plans')}</h1>
+        <h1 className="text-title font-semibold">{t('Action Plans')}</h1>
         <p className="text-ink-muted">
           {t(
             'Plan committee work as dated tasks with owners, track progress week by week and spot overdue items.',
@@ -85,14 +85,14 @@ export function ActionPlansWorkspace({
             variant={creating ? 'secondary' : 'primary'}
             onClick={() => setCreating((value) => !value)}
           >
-            {creating ? t('Close') : t('New plan')}
+            {creating ? t('Close') : t('New Plan')}
           </Button>
         ) : null}
         <a
           className="text-body text-brand underline"
           href={showArchived ? activeHref : archivedHref}
         >
-          {showArchived ? t('Hide archived plans') : t('Show archived plans')}
+          {showArchived ? t('Hide Archived Plans') : t('Show Archived Plans')}
         </a>
       </div>
       {creating && view.can_manage ? (
@@ -108,7 +108,7 @@ export function ActionPlansWorkspace({
       ) : null}
       {selected === null ? (
         <EmptyState
-          title={t('No action plans yet')}
+          title={t('No Action Plans Yet')}
           description={
             view.can_manage
               ? t('Create a blank plan or start from the sample plan.')
@@ -160,10 +160,10 @@ export function NewPlanForms({
   const { translate: t } = useUiTranslator();
   return (
     <div className="grid min-w-0 gap-space-4 large:grid-cols-2">
-      <Card title={t('Blank plan')}>
+      <Card title={t('Blank Plan')}>
         <ModuleActionForm
           action={actions.savePlan}
-          submitLabel={t('Create plan')}
+          submitLabel={t('Create Plan')}
           idempotent
           onSaved={(data, message) => onCreated(savedPlanId(data), message)}
           input={(form, clientRequestId) =>
@@ -180,7 +180,7 @@ export function NewPlanForms({
           <TextInput
             id="new-plan-name"
             name="name"
-            label={t('Plan name')}
+            label={t('Plan Name')}
             maxLength={ACTION_PLAN_NAME_MAX}
             required
           />
@@ -188,7 +188,7 @@ export function NewPlanForms({
             id="new-plan-start"
             name="startOn"
             type="date"
-            label={t('Start date')}
+            label={t('Start Date')}
             defaultValue={today}
             required
           />
@@ -200,7 +200,7 @@ export function NewPlanForms({
           />
         </ModuleActionForm>
       </Card>
-      <Card title={t('From the sample plan')}>
+      <Card title={t('From the Sample Plan')}>
         <p className="text-caption text-ink-muted">
           {t(
             'Copies a starter 90-day plan with suggested tasks. Owners stay empty until you assign them.',
@@ -208,7 +208,7 @@ export function NewPlanForms({
         </p>
         <ModuleActionForm
           action={actions.createSamplePlan}
-          submitLabel={t('Create from sample')}
+          submitLabel={t('Create from Sample')}
           idempotent
           onSaved={(data, message) => onCreated(savedPlanId(data), message)}
           input={(form, clientRequestId) =>
@@ -222,7 +222,7 @@ export function NewPlanForms({
           <TextInput
             id="sample-plan-name"
             name="name"
-            label={t('Plan name')}
+            label={t('Plan Name')}
             helpText={t('Leave blank to use the sample name.')}
             maxLength={ACTION_PLAN_NAME_MAX}
           />
@@ -230,7 +230,7 @@ export function NewPlanForms({
             id="sample-plan-start"
             name="startOn"
             type="date"
-            label={t('Start date')}
+            label={t('Start Date')}
             defaultValue={today}
           />
         </ModuleActionForm>
@@ -295,7 +295,7 @@ export function PlanDetail({
               variant="secondary"
               onClick={() => setEditingPlan((value) => !value)}
             >
-              {editingPlan ? t('Close') : t('Edit plan')}
+              {editingPlan ? t('Close') : t('Edit Plan')}
             </Button>
           ) : null}
           <ModuleActionForm
@@ -320,10 +320,10 @@ export function PlanDetail({
         </div>
       ) : null}
       {editingPlan && editable ? (
-        <Card title={t('Edit plan')}>
+        <Card title={t('Edit Plan')}>
           <ModuleActionForm
             action={actions.savePlan}
-            submitLabel={t('Save plan')}
+            submitLabel={t('Save Plan')}
             onSaved={(_data, message) => {
               onSaved(message ?? 'Plan saved.');
               setEditingPlan(false);
@@ -342,7 +342,7 @@ export function PlanDetail({
             <TextInput
               id={`plan-${plan.id}-name`}
               name="name"
-              label={t('Plan name')}
+              label={t('Plan Name')}
               maxLength={ACTION_PLAN_NAME_MAX}
               defaultValue={plan.name}
               required
@@ -351,7 +351,7 @@ export function PlanDetail({
               id={`plan-${plan.id}-start`}
               name="startOn"
               type="date"
-              label={t('Start date')}
+              label={t('Start Date')}
               helpText={t('Task dates move with the start date.')}
               defaultValue={plan.start_on}
               required
@@ -369,18 +369,18 @@ export function PlanDetail({
       <div className="grid min-w-0 gap-space-3 medium:grid-cols-2 large:grid-cols-4">
         <StatTile label={t('Total')} value={summary.total} />
         <StatTile label={t('Completed')} value={summary.completed} />
-        <StatTile label={t('In progress')} value={summary.inProgress} />
+        <StatTile label={t('In Progress')} value={summary.inProgress} />
         <StatTile label={t('Overdue')} value={summary.overdue} />
         <StatTile
-          label={t('High priority open')}
+          label={t('High Priority Open')}
           value={summary.highPriorityOpen}
         />
         <StatTile
-          label={t('Overall progress')}
+          label={t('Overall Progress')}
           value={`${summary.progressPercent}%`}
         />
         <StatTile
-          label={t('Due in next 7 days')}
+          label={t('Due in Next 7 Days')}
           value={summary.nextSevenDays}
         />
       </div>
@@ -390,12 +390,12 @@ export function PlanDetail({
             variant={addingTask ? 'secondary' : 'primary'}
             onClick={() => setAddingTask((value) => !value)}
           >
-            {addingTask ? t('Close') : t('Add task')}
+            {addingTask ? t('Close') : t('Add Task')}
           </Button>
         </div>
       ) : null}
       {addingTask && editable ? (
-        <Card title={t('Add task')}>
+        <Card title={t('Add Task')}>
           <TaskForm
             planId={plan.id}
             task={null}
@@ -410,14 +410,14 @@ export function PlanDetail({
         </Card>
       ) : null}
       <SegmentedControl
-        label={t('Task view')}
+        label={t('Task View')}
         value={mode}
         onChange={setMode}
         options={VIEW_OPTIONS}
       />
       {plan.tasks.length === 0 ? (
         <EmptyState
-          title={t('No tasks in this plan')}
+          title={t('No Tasks in This Plan')}
           description={
             editable
               ? t('Add the first task to start tracking progress.')

@@ -21,7 +21,7 @@ import {
 const LABELS: Readonly<Record<BulkImportKind, string>> = {
   units: 'Units',
   residents: 'Residents',
-  opening_dues: 'Opening dues',
+  opening_dues: 'Opening Dues',
   vehicles: 'Vehicles',
   staff: 'Staff',
   assets: 'Assets',
@@ -131,7 +131,7 @@ export function BulkImportControl({
   return (
     <div className="grid min-w-0 gap-space-4">
       <ol className="grid grid-cols-2 gap-space-2 medium:grid-cols-4">
-        {['Download template', 'Upload CSV', 'Check rows', 'Save all'].map(
+        {['Download template', 'Upload CSV', 'Check Rows', 'Save All'].map(
           (step, index) => (
             <li
               className="min-w-0 break-words rounded-md border border-rule bg-surface-sunken p-space-3 text-caption"
@@ -149,10 +149,10 @@ export function BulkImportControl({
         download={`homeish-${kind}-template.csv`}
         href={templateUrl}
       >
-        {t('Download CSV template')}
+        {t('Download CSV Template')}
       </a>
       <label className="grid gap-space-1 text-body-strong" htmlFor={inputId}>
-        {t('{list} CSV file', { list: t(LABELS[kind]) })}
+        {t('{list} CSV File', { list: t(LABELS[kind]) })}
         <input
           accept=".csv,text/csv"
           className="min-h-12 w-full min-w-0 max-w-full rounded-md border border-rule-strong bg-surface px-space-3 py-space-2 text-body text-ink"
@@ -187,19 +187,19 @@ export function BulkImportControl({
           onClick={checkRows}
           variant="secondary"
         >
-          {t('Check rows')}
+          {t('Check Rows')}
         </Button>
         <Button
           disabled={!preview || issueCount > 0 || !rowCount || savePending}
           onClick={() => setConfirmOpen(true)}
         >
-          {t('Save all')}
+          {t('Save All')}
         </Button>
       </div>
       {preview ? (
         <section aria-live="polite" className="grid gap-space-2" role="status">
           <h3 className="text-body-strong">
-            {t('{rows} rows checked · {issues} issues', {
+            {t('{rows} Rows Checked · {issues} Issues', {
               rows: rowCount,
               issues: issueCount,
             })}
@@ -232,12 +232,12 @@ export function BulkImportControl({
         <p className="text-body text-success">
           {t('{count} rows were saved together.', { count: rowCount })}{' '}
           <a className="font-semibold underline" href={resultHref}>
-            {t('View import result')}
+            {t('View Import Result')}
           </a>
         </p>
       ) : null}
       <ConfirmDialog
-        actionLabel={t('Save all rows')}
+        actionLabel={t('Save All Rows')}
         description={t(
           'Save all {count} checked rows together? One invalid row or database conflict cancels the whole import.',
           { count: rowCount },
@@ -247,7 +247,7 @@ export function BulkImportControl({
         onConfirm={saveRows}
         onOpenChange={setConfirmOpen}
         open={confirmOpen}
-        title={t('Confirm CSV import')}
+        title={t('Confirm CSV Import')}
         variant="primary"
       />
       <p className="text-caption text-ink-muted">

@@ -64,7 +64,7 @@ export function Pagination({
         <SelectInput
           className="min-w-28"
           id={`page-size-${id}`}
-          label={translate('Rows per page')}
+          label={translate('Rows per Page')}
           onChange={(event) => {
             const value = Number(event.currentTarget.value);
             if (isPageSize(value)) {
@@ -78,7 +78,7 @@ export function Pagination({
           value={String(pageSize)}
         />
         <Button
-          aria-label={translate('First page')}
+          aria-label={translate('First Page')}
           disabled={page <= 1}
           onClick={() => onPageChange(1)}
           variant="secondary"
@@ -86,7 +86,7 @@ export function Pagination({
           {translate('First')}
         </Button>
         <Button
-          aria-label={translate('Previous page')}
+          aria-label={translate('Previous Page')}
           disabled={page <= 1}
           onClick={() => onPageChange(Math.max(1, page - 1))}
           variant="secondary"
@@ -94,7 +94,7 @@ export function Pagination({
           {translate('Previous')}
         </Button>
         <Button
-          aria-label={translate('Next page')}
+          aria-label={translate('Next Page')}
           disabled={page >= totalPages}
           onClick={() => onPageChange(Math.min(totalPages, page + 1))}
           variant="secondary"
@@ -102,7 +102,7 @@ export function Pagination({
           {translate('Next')}
         </Button>
         <Button
-          aria-label={translate('Last page')}
+          aria-label={translate('Last Page')}
           disabled={page >= totalPages}
           onClick={() => onPageChange(totalPages)}
           variant="secondary"
@@ -315,12 +315,12 @@ export function FilterBar({
             onClick={onClearAll}
             variant="tertiary"
           >
-            {translate('Clear all')}
+            {translate('Clear All')}
           </Button>
         </div>
       ) : (
         <Button disabled onClick={onClearAll} variant="tertiary">
-          {translate('Clear all')}
+          {translate('Clear All')}
         </Button>
       )}
       {compact ? (
@@ -333,7 +333,7 @@ export function FilterBar({
           {children}
           <div className="mt-space-4 flex justify-end">
             <Button onClick={() => setOpen(false)} variant="primary">
-              {translate('Apply filters')}
+              {translate('Apply Filters')}
             </Button>
           </div>
         </Dialog>
@@ -370,7 +370,7 @@ export function FilterBar({
           {children}
           <div className="mt-space-4 flex justify-end">
             <Button onClick={closePopover} variant="primary">
-              {translate('Apply filters')}
+              {translate('Apply Filters')}
             </Button>
           </div>
         </div>

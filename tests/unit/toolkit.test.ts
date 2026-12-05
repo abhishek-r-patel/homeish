@@ -27,7 +27,7 @@ vi.mock('../../src/core/privileged/notification-delivery', () => ({
   sendNotificationPushesForRequest: mocks.sendPushes,
 }));
 
-import { HINDI_MESSAGES } from '../../src/core/i18n/messages';
+import { hasHindiMessage } from '../../src/core/i18n/messages';
 import {
   ACTION_TASK_CATEGORY_LABELS,
   ACTION_TASK_STATUS_LABELS,
@@ -359,12 +359,10 @@ describe('toolkit Hindi labels', () => {
       'Done',
       'Overdue',
       'Upcoming',
-      'On track',
+      'On Track',
       'Tasks',
-      'Weekly timeline',
+      'Weekly Timeline',
     ];
-    expect(
-      labels.filter((label) => !Object.hasOwn(HINDI_MESSAGES, label)),
-    ).toEqual([]);
+    expect(labels.filter((label) => !hasHindiMessage(label))).toEqual([]);
   });
 });

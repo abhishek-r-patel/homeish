@@ -171,7 +171,7 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
             <TextInput
               autoComplete="email"
               id="sign-in-email"
-              label={t('Email address')}
+              label={t('Email Address')}
               maxLength={254}
               name="email"
               required
@@ -185,7 +185,7 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
               loading={isPending && pendingAction === 'send'}
               type="submit"
             >
-              {t('Send code')}
+              {t('Send Code')}
             </Button>
           </form>
           <p className="text-caption text-ink-muted">
@@ -199,7 +199,7 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
               className="text-brand underline underline-offset-2"
               href="/register"
             >
-              {t('Request access')}
+              {t('Request Access')}
             </Link>
           </p>
         </>
@@ -210,7 +210,7 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
               {t('Verify your email')}
             </p>
             <h1 className="text-heading font-semibold">
-              {t('Enter your code')}
+              {t('Enter Your Code')}
             </h1>
             <p className="text-body text-ink-muted">
               {t(
@@ -237,7 +237,7 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
             <CodeInput
               autoFocus
               id="sign-in-code"
-              label={t('Six-digit code')}
+              label={t('Six-digit Code')}
               name="code"
               required
               value={code}
@@ -252,7 +252,7 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
               loading={isPending && pendingAction === 'verify'}
               type="submit"
             >
-              {t('Verify code')}
+              {t('Verify Code')}
             </Button>
           </form>
           <div className="grid gap-space-2">
@@ -274,7 +274,7 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
                 type="submit"
                 variant="secondary"
               >
-                {t('Resend code')}
+                {t('Resend Code')}
               </Button>
             </form>
             <Button
@@ -284,7 +284,7 @@ export function SignInFlow({ returnTo }: { returnTo: string | null }) {
               type="button"
               variant="tertiary"
             >
-              {t('Use a different email')}
+              {t('Use a Different Email')}
             </Button>
           </div>
         </>

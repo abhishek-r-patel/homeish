@@ -44,7 +44,7 @@ export function ManagingBodyName({
           'Use a preset or your own name. This appears in the place picker and society work headings.',
         )}
         id="managing-body-name"
-        label={t('Managing-body name')}
+        label={t('Managing-body Name')}
         list="managing-body-presets"
         maxLength={24}
         name="name"
@@ -59,7 +59,7 @@ export function ManagingBodyName({
         <option value="Office" />
       </datalist>
       <Button disabled={pending} loading={pending} type="submit">
-        {t('Save name')}
+        {t('Save Name')}
       </Button>
       {result?.message ? (
         <p

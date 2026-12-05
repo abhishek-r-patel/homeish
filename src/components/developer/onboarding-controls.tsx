@@ -82,7 +82,7 @@ export function DeveloperOnboardingForm({
             name="stage"
           >
             <option value="agreed">Agreed</option>
-            <option value="setting_up">Setting up</option>
+            <option value="setting_up">Setting Up</option>
             <option value="live">Live</option>
             <option value="paused">Paused</option>
           </select>
@@ -90,12 +90,12 @@ export function DeveloperOnboardingForm({
         <TextInput
           defaultValue={record.go_live_on ?? ''}
           id={`onboarding-go-live-${societyId}`}
-          label="Go-live date"
+          label="Go-live Date"
           name="goLiveOn"
           type="date"
         />
         <fieldset className="grid gap-space-2">
-          <legend className="text-body-strong">Agreed modules</legend>
+          <legend className="text-body-strong">Agreed Modules</legend>
           {MODULE_KEYS.filter((key) => key !== 'core').map((key) => (
             <label className="flex min-h-10 items-center gap-space-2" key={key}>
               <input
@@ -111,21 +111,21 @@ export function DeveloperOnboardingForm({
         <TextInput
           defaultValue={record.contact_name ?? ''}
           id={`onboarding-contact-name-${societyId}`}
-          label="Contact name"
+          label="Contact Name"
           maxLength={120}
           name="contactName"
         />
         <TextInput
           defaultValue={record.contact_phone ?? ''}
           id={`onboarding-contact-phone-${societyId}`}
-          label="Contact phone"
+          label="Contact Phone"
           maxLength={16}
           name="contactPhone"
         />
         <TextInput
           defaultValue={record.contact_email ?? ''}
           id={`onboarding-contact-email-${societyId}`}
-          label="Contact email"
+          label="Contact Email"
           maxLength={254}
           name="contactEmail"
           type="email"
@@ -133,13 +133,13 @@ export function DeveloperOnboardingForm({
         <TextAreaInput
           defaultValue={record.notes ?? ''}
           id={`onboarding-notes-${societyId}`}
-          label="Private notes"
+          label="Private Notes"
           maxLength={1000}
           name="notes"
           rows={4}
         />
         <Button disabled={pending} loading={pending} type="submit">
-          Save onboarding
+          Save Onboarding
         </Button>
       </form>
       <form
@@ -150,14 +150,14 @@ export function DeveloperOnboardingForm({
           defaultValue={record.progress.residents_joined_percent}
           id={`onboarding-percent-${societyId}`}
           inputMode="numeric"
-          label="Residents-joined target (%)"
+          label="Residents-joined Target (%)"
           max={100}
           min={1}
           name="percent"
           type="number"
         />
         <Button disabled={pending} type="submit" variant="secondary">
-          Save threshold
+          Save Threshold
         </Button>
       </form>
       {state ? <ActionMessage state={state} /> : null}

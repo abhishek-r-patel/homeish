@@ -10,7 +10,7 @@ export type ReportCatalogueItem = {
   moduleKey: ModuleKey;
   permission: string;
   href: string;
-  topic: 'Money' | 'Gate & security' | 'Upkeep' | 'Community';
+  topic: 'Money' | 'Gate & Security' | 'Upkeep' | 'Community';
 };
 
 export const REPORTS_CATALOGUE: readonly ReportCatalogueItem[] = [

@@ -13,8 +13,8 @@ import {
 const sourceLabels = {
   meeting: 'Meeting',
   event: 'Event',
-  amenity: 'Amenity booking',
-  bill: 'Bill due',
+  amenity: 'Amenity Booking',
+  bill: 'Bill Due',
 } as const;
 
 export function SocietyCalendar({

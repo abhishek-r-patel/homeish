@@ -72,13 +72,13 @@ export function CommitteeHistoryControl({
           type="checkbox"
           value="true"
         />
-        <span>Committee can see change history</span>
+        <span>Committee Can See Change History</span>
       </label>
       <p className="text-caption text-ink-muted">
         Current state: {enabled ? 'On' : 'Off'}. Admin access stays on.
       </p>
       <Button disabled={pending} loading={pending} type="submit">
-        Save history access
+        Save History Access
       </Button>
     </form>
   );
@@ -131,7 +131,7 @@ export function SocietyForm({
         autoComplete="organization"
         defaultValue={initial?.name ?? ''}
         id="society-name"
-        label="Society name"
+        label="Society Name"
         maxLength={120}
         minLength={2}
         name="name"
@@ -157,7 +157,7 @@ export function SocietyForm({
         autoComplete="email"
         defaultValue={initial?.contact_email ?? ''}
         id="society-contact-email"
-        label="Contact email"
+        label="Contact Email"
         maxLength={254}
         name="contactEmail"
         type="email"
@@ -166,7 +166,7 @@ export function SocietyForm({
         autoComplete="tel"
         defaultValue={initial?.contact_phone ?? ''}
         id="society-contact-phone"
-        label="Contact phone"
+        label="Contact Phone"
         maxLength={16}
         name="contactPhone"
         pattern="^\+?[0-9]{10,15}$"
@@ -176,7 +176,7 @@ export function SocietyForm({
       <TextInput
         defaultValue={initial?.currency ?? 'INR'}
         id="society-currency"
-        label="Currency code"
+        label="Currency Code"
         maxLength={3}
         minLength={3}
         name="currency"
@@ -186,7 +186,7 @@ export function SocietyForm({
       <TextInput
         defaultValue={initial?.unit_label ?? 'Unit'}
         id="society-unit-label"
-        label="Unit label"
+        label="Unit Label"
         helpText="Use 1–24 letters or spaces, for example Flat."
         maxLength={24}
         name="unitLabel"
@@ -287,7 +287,7 @@ export function SocietyStatusControl({
               : 'secondary'
           }
         >
-          Review status change
+          Review Status Change
         </Button>
       </div>
       <ConfirmDialog
@@ -335,7 +335,7 @@ export function FirstAdminForm({ societyId }: { societyId: string }) {
       <TextInput
         autoComplete="email"
         id={`first-admin-email-${societyId}`}
-        label="First admin email"
+        label="First Admin Email"
         maxLength={254}
         name="email"
         required
@@ -343,7 +343,7 @@ export function FirstAdminForm({ societyId }: { societyId: string }) {
       />
       {state ? <ActionMessage state={state} /> : null}
       <Button disabled={pending} loading={pending} type="submit">
-        Create first admin invitation
+        Create First Admin Invitation
       </Button>
     </form>
   );

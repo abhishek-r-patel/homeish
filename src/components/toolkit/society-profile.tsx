@@ -72,7 +72,7 @@ export function SocietyProfileScreen({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Society profile')}</h1>
+        <h1 className="text-title font-semibold">{t('Society Profile')}</h1>
         <p className="text-ink-muted">
           {t(
             'Reference details for your society. They never change billing, late fees or reports.',
@@ -89,7 +89,7 @@ export function SocietyProfileScreen({
       </header>
 
       <Card
-        title={t('Setup checklist')}
+        title={t('Setup Checklist')}
         description={t('{filled} of {total} required fields filled', {
           filled: view.completeness.filled_count,
           total: view.completeness.required_count,
@@ -131,7 +131,7 @@ export function SocietyProfileScreen({
 
       {view.can_manage && view.restricted_visible ? (
         editing ? (
-          <Card title={t('Edit society profile')}>
+          <Card title={t('Edit Society Profile')}>
             <ProfileForm view={view} action={actions.saveProfile} />
             <Button variant="secondary" onClick={() => setEditing(false)}>
               {t('Cancel')}
@@ -140,7 +140,7 @@ export function SocietyProfileScreen({
         ) : (
           <div>
             <Button onClick={() => setEditing(true)}>
-              {t('Edit profile')}
+              {t('Edit Profile')}
             </Button>
           </div>
         )
@@ -216,7 +216,7 @@ function ProfileForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save profile')}
+      submitLabel={t('Save Profile')}
       input={(form) =>
         societyProfileSaveInputSchema.parse({
           values: Object.fromEntries(

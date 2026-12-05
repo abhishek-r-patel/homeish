@@ -36,7 +36,7 @@ export function QuickActionDefaultsControls({
   return (
     <div className="grid gap-space-4">
       <label className="grid gap-space-1 text-body-strong">
-        Applies to
+        Applies To
         <select
           className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
           onChange={(event) =>
@@ -45,8 +45,8 @@ export function QuickActionDefaultsControls({
 
           value={scope}
         >
-          <option value="society">This society</option>
-          <option value="all">All societies</option>
+          <option value="society">This Society</option>
+          <option value="all">All Societies</option>
         </select>
       </label>
       {QUICK_ACTION_ROLES.map((role) => {
@@ -144,7 +144,7 @@ export function QuickActionRoleEditor({
       </div>
       <div className="flex flex-wrap gap-space-2">
         <Button disabled={pending} loading={pending} type="submit">
-          Save defaults
+          Save Defaults
         </Button>
         {showReset ? (
           <Button
@@ -153,7 +153,7 @@ export function QuickActionRoleEditor({
             type="button"
             variant="secondary"
           >
-            Reset to all societies
+            Reset to All Societies
           </Button>
         ) : null}
       </div>

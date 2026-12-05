@@ -77,7 +77,7 @@ export function AppFooter({
             ) : null}
             <li>
               <Link className={informationLinkClass} href="/privacy">
-                {translate('Privacy policy')}
+                {translate('Privacy Policy')}
               </Link>
             </li>
           </ul>

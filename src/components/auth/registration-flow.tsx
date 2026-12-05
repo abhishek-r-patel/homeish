@@ -193,8 +193,8 @@ export function RegistrationFlow() {
         </p>
         <h1 className="text-heading font-semibold">
           {screen === 'verify'
-            ? t('Verify your email')
-            : t('Request society access')}
+            ? t('Verify Your Email')
+            : t('Request Society Access')}
         </h1>
         <p className="text-body text-ink-muted">
           {screen === 'verify'
@@ -216,7 +216,7 @@ export function RegistrationFlow() {
           <TextInput
             autoComplete="off"
             id="registration-join-code"
-            label={t('Society join code')}
+            label={t('Society Join Code')}
             maxLength={8}
             name="joinCode"
             required
@@ -226,7 +226,7 @@ export function RegistrationFlow() {
             }
           />
           <Button disabled={pending} loading={pending} type="submit">
-            {t('Find society')}
+            {t('Find Society')}
           </Button>
         </form>
       ) : null}
@@ -242,7 +242,7 @@ export function RegistrationFlow() {
               <TextInput
                 autoComplete="name"
                 id="registration-full-name"
-                label={t('Full name')}
+                label={t('Full Name')}
                 maxLength={120}
                 name="fullName"
                 required
@@ -252,7 +252,7 @@ export function RegistrationFlow() {
               <TextInput
                 autoComplete="email"
                 id="registration-email"
-                label={t('Email address')}
+                label={t('Email Address')}
                 maxLength={254}
                 name="email"
                 required
@@ -303,7 +303,7 @@ export function RegistrationFlow() {
                 </select>
               </label>
               <Button disabled={pending} loading={pending} type="submit">
-                {t('Send verification code')}
+                {t('Send Verification Code')}
               </Button>
               <Button
                 disabled={pending}
@@ -311,7 +311,7 @@ export function RegistrationFlow() {
                 type="button"
                 variant="tertiary"
               >
-                {t('Use a different code')}
+                {t('Use a Different Code')}
               </Button>
             </form>
           ) : (
@@ -332,7 +332,7 @@ export function RegistrationFlow() {
           <CodeInput
             autoFocus
             id="registration-verification-code"
-            label={t('Six-digit code')}
+            label={t('Six-digit Code')}
             name="code"
             required
             value={code}
@@ -345,7 +345,7 @@ export function RegistrationFlow() {
             loading={pending}
             type="submit"
           >
-            {t('Verify and request access')}
+            {t('Verify and Request Access')}
           </Button>
           <Button
             disabled={pending}
@@ -353,7 +353,7 @@ export function RegistrationFlow() {
             type="button"
             variant="tertiary"
           >
-            {t('Use a different email')}
+            {t('Use a Different Email')}
           </Button>
           <div className="grid gap-space-2">
             <p aria-live="polite" className="text-caption text-ink-muted">
@@ -371,7 +371,7 @@ export function RegistrationFlow() {
               type="button"
               variant="secondary"
             >
-              {t('Resend code')}
+              {t('Resend Code')}
             </Button>
           </div>
         </form>

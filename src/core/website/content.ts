@@ -54,20 +54,20 @@ export const websiteContent = {
     'Homeish brings society records, daily work and resident communication into one installable web app. Explore its features, sample previews and guided setup.',
   navigation: [
     { href: '#features', label: 'Features' },
-    { href: '#roles', label: 'For every person' },
-    { href: '#product-preview', label: 'Product preview' },
+    { href: '#roles', label: 'For Every Person' },
+    { href: '#product-preview', label: 'Product Preview' },
     { href: '#how-it-works', label: 'Setup' },
-    { href: '#enquiry', label: 'Talk to us' },
+    { href: '#enquiry', label: 'Talk to Us' },
   ],
   labels: {
-    skip: 'Skip to content',
-    home: 'Homeish home',
-    navigation: 'Main navigation',
-    societyNavigation: 'Society access',
-    society: 'Your society',
-    signIn: 'Sign in',
-    privacy: 'Privacy policy',
-    screenshot: 'Sample preview',
+    skip: 'Skip to Content',
+    home: 'Homeish Home',
+    navigation: 'Main Navigation',
+    societyNavigation: 'Society Access',
+    society: 'Your Society',
+    signIn: 'Sign In',
+    privacy: 'Privacy Policy',
+    screenshot: 'Sample Preview',
   },
   eyebrow: 'For societies and their managing committees',
   headline: 'A clearer day for your committee. A calmer day for everyone.',
@@ -83,13 +83,13 @@ export const websiteContent = {
     'UPI payments go directly to the society',
   ],
   demo: {
-    action: 'Try demo',
+    action: 'Try Demo',
     description:
       'Explore the connected demo with made-up data. It resets on a schedule and never contains real society records.',
   },
   contact: {
-    action: 'Talk to us',
-    enquiryAction: 'Send an enquiry',
+    action: 'Talk to Us',
+    enquiryAction: 'Send an Enquiry',
   },
   heroCaption:
     'Sharing payment details is not a payment confirmation. Your society administrator checks the payment first.',
@@ -97,25 +97,25 @@ export const websiteContent = {
     image: { dark: billingPreviewDark, light: billingPreview },
     alt: 'Synthetic payment-details form showing Rs. 2,500 and fields for a UPI reference and payment date.',
   },
-  boundariesTitle: 'Clear boundaries from the start.',
+  boundariesTitle: 'Clear Boundaries from the Start.',
   boundaries: [
     {
-      name: 'Separate society spaces',
+      name: 'Separate Society Spaces',
       description:
         'Each society keeps its own records, settings and selected features.',
     },
     {
-      name: 'Access shaped by responsibility',
+      name: 'Access Shaped by Responsibility',
       description:
         'Residents, guards, committee members, administrators and housekeeping supervisors see only the work meant for them.',
     },
     {
-      name: 'Examples using fictional data',
+      name: 'Examples Using Fictional Data',
       description:
         'Public screenshots use invented data. No real resident names, contacts, vehicles or society directory are published.',
     },
   ],
-  problemsTitle: 'Problems Homeish solves.',
+  problemsTitle: 'Problems Homeish Solves.',
   problemsDescription:
     'Everyday society work becomes easier to find, follow and close.',
   problems: [
@@ -140,12 +140,12 @@ export const websiteContent = {
       after: 'Residents find selected society notices in one notice board.',
     },
   ],
-  featuresTitle: 'Features grouped around everyday society work.',
+  featuresTitle: 'Features Grouped Around Everyday Society Work.',
   featuresDescription:
     'These features are available for beta testing. Go-live checks are separate, and each society uses only the features selected for it.',
-  testingLabel: 'Released for testing',
+  testingLabel: 'Released for Testing',
   moduleGroups,
-  peopleTitle: 'One app. The right view for every person.',
+  peopleTitle: 'One App. The Right View for Every Person.',
   peopleDescription:
     'Each person gets a focused workspace with the information and actions they need.',
   people: [
@@ -164,21 +164,21 @@ export const websiteContent = {
       alt: 'Synthetic guard dashboard with visitor, delivery, round and vehicle actions.',
     },
     {
-      name: 'Committee members',
+      name: 'Committee Members',
       description:
         'Review society work, meetings and reports with clear read-only limits where required.',
       image: { dark: committeePreviewDark, light: committeePreview },
       alt: 'Synthetic committee dashboard with society figures, quick actions and upcoming work.',
     },
     {
-      name: 'Society administrators',
+      name: 'Society Administrators',
       description:
         'Manage bills, requests, people and everyday follow-through from one organized workspace.',
       image: { dark: adminPreviewDark, light: adminPreview },
       alt: 'Synthetic administrator dashboard with four figures and grouped society actions.',
     },
     {
-      name: 'Housekeeping supervisors',
+      name: 'Housekeeping Supervisors',
       description:
         'Record stock, log issues and follow daily work without seeing unrelated society areas.',
       image: {
@@ -188,13 +188,13 @@ export const websiteContent = {
       alt: 'Synthetic housekeeping dashboard with inventory, request and daily-check actions.',
     },
   ],
-  dayTitle: 'One day in your society.',
+  dayTitle: 'One Day In Your Society.',
   dayDescription:
     'Five small moments, from the morning gate to the evening notice board.',
   day: [
     {
       time: '8:00 AM',
-      title: 'A guest is expected',
+      title: 'A Guest Is Expected',
       description:
         'The resident approves the visitor, and the guard sees the right arrival at the gate.',
       image: { dark: dayVisitorPreviewDark, light: dayVisitorPreview },
@@ -202,7 +202,7 @@ export const websiteContent = {
     },
     {
       time: '11:30 AM',
-      title: 'A parcel is recorded',
+      title: 'A Parcel Is Recorded',
       description:
         'The delivery stays traceable until the resident responds and the gate closes the handover.',
       image: { dark: dayDeliveryPreviewDark, light: dayDeliveryPreview },
@@ -210,7 +210,7 @@ export const websiteContent = {
     },
     {
       time: '2:00 PM',
-      title: 'A bill is ready',
+      title: 'A Bill Is Ready',
       description:
         'The resident sees the society bill and submits payment details for the society administrator to check.',
       image: { dark: dayBillPreviewDark, light: dayBillPreview },
@@ -218,7 +218,7 @@ export const websiteContent = {
     },
     {
       time: '5:00 PM',
-      title: 'A request is resolved',
+      title: 'A Request Is Resolved',
       description:
         'The repair moves from reported work to a clear resolved state without a separate chase thread.',
       image: { dark: dayRequestPreviewDark, light: dayRequestPreview },
@@ -226,19 +226,19 @@ export const websiteContent = {
     },
     {
       time: '7:00 PM',
-      title: 'A notice is read',
+      title: 'A Notice Is Read',
       description:
         'The chosen audience can open the notice and managers can see the aggregate read count.',
       image: { dark: dayNoticePreviewDark, light: dayNoticePreview },
       alt: 'Synthetic close-up showing a society notice opened by its intended audience.',
     },
   ],
-  previewsTitle: 'A look at the new Homeish design.',
+  previewsTitle: 'A Look at the New Homeish Design.',
   previewsDescription:
     'Sample previews use fictional data. They are not a connected demo.',
   previews: [
     {
-      title: 'Calm administrator overview',
+      title: 'Calm Administrator Overview',
       description:
         'A grouped workspace with four figures, quick actions and the next society dates.',
       image: { dark: adminPreviewDark, light: adminPreview },
@@ -252,7 +252,7 @@ export const websiteContent = {
       alt: 'Synthetic resident Home screen using the new quick-action layout.',
     },
     {
-      title: 'Focused housekeeping work',
+      title: 'Focused Housekeeping Work',
       description:
         'Supervisors see stock and daily tasks without unrelated society controls.',
       image: {
@@ -262,37 +262,37 @@ export const websiteContent = {
       alt: 'Synthetic housekeeping supervisor dashboard with stock and request actions.',
     },
   ],
-  nextTitle: 'What comes next',
+  nextTitle: 'What Comes Next',
   nextDescription:
     'A short list of work being considered or prepared. It is not available yet.',
   next: [
     {
-      name: 'Try Homeish by person',
+      name: 'Try Homeish by Person',
       description:
         'Available only after a separately approved demo is set up, checked and reset safely.',
     },
     {
-      name: 'More regional languages',
+      name: 'More Regional Languages',
       description:
         'Possible future Pro languages, only if demand and willingness to pay are clear.',
     },
   ],
-  stepsTitle: 'How setup works.',
+  stepsTitle: 'How Setup Works.',
   stepsDescription:
     'Setup is guided by the Homeish team. New societies are not opened through open sign-up.',
   steps: [
     {
-      name: 'Set up the society',
+      name: 'Set Up the Society',
       description:
         'The Homeish team works with your committee to understand the society, flats and required features.',
     },
     {
-      name: 'Switch on the agreed tools',
+      name: 'Switch on the Agreed Tools',
       description:
         'Your committee and the Homeish team agree which features and settings are needed.',
     },
     {
-      name: 'Complete the administrator checklist',
+      name: 'Complete the Administrator Checklist',
       description:
         'The society administrator follows the Getting started checklist for society details, people and payment setup.',
     },
@@ -308,7 +308,7 @@ export const websiteContent = {
   societyTitle: 'Already have a society address?',
   societyDescription:
     'Use the address shared by your society administrator. This does not register a new society or open an unconfigured one.',
-  questionsTitle: 'A few things worth knowing',
+  questionsTitle: 'A Few Things Worth Knowing',
   questions: [
     {
       question: 'Can we use Homeish for our society today?',
@@ -346,10 +346,10 @@ export const websiteContent = {
         'No. Homeish is an installable web app that works in a phone or laptop browser and can be added to the home screen. It requires a network connection.',
     },
   ],
-  enquiryTitle: 'Talk to us.',
+  enquiryTitle: 'Talk to Us.',
   enquiryDescription:
     'Tell us about your society. Enter an email address or phone number so the Homeish team can reply.',
-  closingTitle: 'Less chasing. More clarity.',
+  closingTitle: 'Less Chasing. More Clarity.',
   closingDescription:
     'Built to help every part of a society keep work moving, with clear limits and no claims about work that is not available yet.',
   tagline: 'Homeish. A little more like home.',

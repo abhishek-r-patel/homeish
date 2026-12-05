@@ -19,8 +19,8 @@ export type RolePreviewRole = (typeof ROLE_PREVIEW_ROLES)[number];
 export const ROLE_PREVIEW_LABELS: Record<RolePreviewRole, string> = {
   guard: 'Guard',
   resident: 'Resident',
-  committee: 'Committee member',
-  hk_supervisor: 'Housekeeping supervisor',
+  committee: 'Committee Member',
+  hk_supervisor: 'Housekeeping Supervisor',
 };
 
 export function buildRolePreview(

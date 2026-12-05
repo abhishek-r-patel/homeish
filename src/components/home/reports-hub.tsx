@@ -38,7 +38,7 @@ export function ReportsHub({
                       className="mt-space-4 inline-flex min-h-12 items-center text-brand underline"
                       href={report.href}
                     >
-                      {t('Open report')}
+                      {t('Open Report')}
                     </Link>
                   </Card>
                 </li>

@@ -74,12 +74,12 @@ export function SocietyList({ result }: { result: SocietyList }) {
       render: (society) => society.plan ?? 'Not set',
     },
     {
-      header: 'Enabled modules',
+      header: 'Enabled Modules',
       id: 'modules',
       render: (society) => society.enabledModuleCount,
     },
     {
-      header: 'Last error',
+      header: 'Last Error',
       id: 'last-error',
       render: (society) => formatTime(society.lastErrorAt),
     },
@@ -94,7 +94,7 @@ export function SocietyList({ result }: { result: SocietyList }) {
       <Card>
         <EmptyState
           description="Create the first society to begin setting up its Core Platform."
-          title="No societies yet"
+          title="No Societies Yet"
         />
       </Card>
     );

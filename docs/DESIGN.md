@@ -47,7 +47,8 @@ Homeish should feel like a premium consumer app, not a paper register. The page 
 
 ### 1.3 Brand Voice (UI copy)
 
-- Plain, short, active. Sentence case for headings and labels. Title Case only for primary button labels (e.g., "Pay Now", "Generate Bills").
+- Plain, short, active. Use Title Case for English UI labels: navigation items, buttons, page and section headings, tabs, field and detail labels, table headers, options, action links, metadata titles, badges and status chips (e.g., "Pay Now", "Generate Bills", "Payment Settings", "Awaiting Owner Consent").
+- Keep body copy, helper text, validation messages, confirmation descriptions, user-created content and complete sentences in sentence case. Preserve existing uppercase text, acronyms, proper names, interpolation placeholders and configured society wording. Do not use CSS or automatic casing on dynamic values.
 - Address the user directly ("Your dues", "Allow this visitor?").
 - No exclamation marks, no emoji, no humour in errors.
 - Dates: `Sat, 9 Nov 2026`. Times: `6:30 PM` (12-hour), always India Standard Time. If a zone label is needed, show **IST**, not the device timezone or a GMT offset. Date-only values keep their recorded calendar day. **[DA-01]**
@@ -169,7 +170,7 @@ The `holo-surface` utility is a cyan → lilac → pink → yellow gradient that
 - One `title` (single H1) per page. Heading levels follow document structure, not appearance.
 - Inputs and body text never below 16px (prevents mobile zoom and aids older residents).
 - Line length for paragraphs ≤ 70 characters; forms are constrained to the form width in Section 5.
-- No all-caps passages. Chips may use sentence case only, no forced uppercase.
+- No all-caps passages. Where a label is deliberately rendered as uppercase (for example navigation section dividers), preserve the uppercase rendering and treat it as an exception rather than changing the source text.
 - Letter spacing is default everywhere.
 - Truncate with ellipsis only for secondary text (e.g., a long email in a list). Never truncate amounts, names in confirmation dialogs, unit numbers, status text or codes.
 - Visitor/pre-approval codes: `display` size, `code` family, tabular, grouped (`482 915`) for readability and verbal reading.
@@ -340,7 +341,7 @@ Each component has: anatomy, states (default, hover, pressed, focus, disabled, l
 
 Rules:
 
-- Height 48px (guard 56px). Radius `radius-md`. Label is Title Case, verb-first ("Pay Now", "Record Payment").
+- Height 48px (guard 56px). Radius `radius-md`. Label is Title Case, verb-first ("Pay Now", "Record Payment"), matching the shared UI-label rule in Section 1.3.
 - Full width on `compact`; auto width (min 120px) on larger screens. Button groups: primary on the right on desktop; stacked with primary on top on `compact`.
 - **Decision pairs** (Allow / Deny for visitor and delivery) are equal size side by side, Deny as secondary-danger outline (danger border + text) and Allow as success fill. Never place the destructive choice where the accidental tap is likely. Pair spacing ≥ 16px.
 - **Loading:** label stays, a spinner replaces the leading icon, button is `aria-busy` and disabled for repeat taps (prevents double submission, especially payments and entries). Width must not change.

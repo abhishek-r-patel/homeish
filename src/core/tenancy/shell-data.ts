@@ -94,7 +94,7 @@ export async function getShellData(context: RequestContext) {
                 societyId: membership.societyId,
                 societyName,
                 href: '/home',
-                label: `${option.label} · My home`,
+                label: `${option.label} · My Home`,
                 active: option.selected,
                 unitId: option.unit_id,
                 allFlats: false,
@@ -103,7 +103,7 @@ export async function getShellData(context: RequestContext) {
                 societyId: membership.societyId,
                 societyName,
                 href: '/home',
-                label: 'All my flats · My home',
+                label: 'All My Flats · My Home',
                 active: flatOptions.some((option) => option.all_flats),
                 unitId: null,
                 allFlats: true,
@@ -115,8 +115,8 @@ export async function getShellData(context: RequestContext) {
               societyName,
               href: '/home',
               label: flatOptions[0]
-                ? `${flatOptions[0].label} · My home`
-                : 'My home',
+                ? `${flatOptions[0].label} · My Home`
+                : 'My Home',
               active: true,
               unitId: flatOptions[0]?.unit_id,
               allFlats: false,
@@ -137,7 +137,7 @@ export async function getShellData(context: RequestContext) {
             societyId: membership.societyId,
             societyName,
             href: '/guard',
-            label: 'Gate desk',
+            label: 'Gate Desk',
             active: false,
           });
         }

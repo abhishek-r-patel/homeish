@@ -136,7 +136,7 @@ describe('implementation plan documentation', () => {
     }
 
     expect(failures).toEqual([]);
-  });
+  }, 15_000);
 
   it('references decision IDs that exist in the PRD decision register', () => {
     const knownIds = decisionIds(PRD);

@@ -32,7 +32,7 @@ export function SocietyEntry({ websiteOrigin }: { websiteOrigin: string }) {
   return (
     <form className="mt-space-5" onSubmit={openSociety}>
       <label className="block text-body-strong" htmlFor="society">
-        Society address name
+        Society Address Name
       </label>
       <p className="mt-space-2 text-caption text-ink-muted" id="society-help">
         Use the name shared by your society administrator. Do not enter a

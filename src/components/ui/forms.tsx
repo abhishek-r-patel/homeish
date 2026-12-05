@@ -76,7 +76,7 @@ export function UnsavedChangesPrompt({
         }
       }}
       open={open}
-      title={translate('Leave without saving?')}
+      title={translate('Leave Without Saving?')}
       variant="primary"
     />
   );

@@ -21,7 +21,7 @@ export type ActionPlanActions = {
 
 export const VIEW_OPTIONS = [
   { id: 'tasks', label: 'Tasks' },
-  { id: 'timeline', label: 'Weekly timeline' },
+  { id: 'timeline', label: 'Weekly Timeline' },
 ] as const;
 
 export function MyTasksView({ view }: { view: ActionPlansView }) {
@@ -30,7 +30,7 @@ export function MyTasksView({ view }: { view: ActionPlansView }) {
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('My tasks')}</h1>
+        <h1 className="text-title font-semibold">{t('My Tasks')}</h1>
         <p className="text-ink-muted">
           {t(
             'Committee action-plan tasks assigned to you. Ask a committee member to update their status.',
@@ -39,7 +39,7 @@ export function MyTasksView({ view }: { view: ActionPlansView }) {
       </header>
       {plans.length === 0 ? (
         <EmptyState
-          title={t('No tasks assigned to you')}
+          title={t('No Tasks Assigned to You')}
           description={t(
             'When the committee assigns you an action-plan task, it appears here.',
           )}

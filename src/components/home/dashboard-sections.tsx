@@ -62,7 +62,7 @@ export function GettingStartedCard({
             {t('Getting started')}
           </p>
           <h2 className="text-heading">
-            {t('{done} of {total} setup steps complete', {
+            {t('{done} of {total} Setup Steps Complete', {
               done: completed,
               total: setup.steps.length,
             })}
@@ -74,7 +74,7 @@ export function GettingStartedCard({
           onClick={dismiss}
           type="button"
         >
-          {t('Hide for now')}
+          {t('Hide for Now')}
         </button>
       </header>
       <progress
@@ -174,14 +174,14 @@ export function QuickActionTiles({
     <section className="grid gap-space-3" aria-labelledby="quick-actions-title">
       <div className="flex items-end justify-between gap-space-3">
         <h2 className="text-heading" id="quick-actions-title">
-          {t('Quick actions')}
+          {t('Quick Actions')}
         </h2>
         <button
           className="min-h-10 text-body-strong text-brand underline"
           onClick={() => setEditing(true)}
           type="button"
         >
-          {t('Edit actions')}
+          {t('Edit Actions')}
         </button>
       </div>
       {actions.length ? (
@@ -208,7 +208,7 @@ export function QuickActionTiles({
           description={t(
             'Actions become available when their module and permission are available.',
           )}
-          title={t('No quick actions available')}
+          title={t('No Quick Actions Available')}
         />
       )}
       <Dialog
@@ -218,7 +218,7 @@ export function QuickActionTiles({
         id="quick-action-editor"
         onOpenChange={setEditing}
         open={editing}
-        title={t('Edit quick actions')}
+        title={t('Edit Quick Actions')}
       >
         <div className="grid gap-space-3">
           <ol className="grid gap-space-2">
@@ -271,7 +271,7 @@ export function QuickActionTiles({
             })}
           </ol>
           <div className="grid gap-space-2">
-            <h3 className="text-body-strong">{t('Available actions')}</h3>
+            <h3 className="text-body-strong">{t('Available Actions')}</h3>
             {availableActions
               .filter((action) => !selected.includes(action.key))
               .map((action) => (
@@ -296,10 +296,10 @@ export function QuickActionTiles({
           ) : null}
           <div className="flex flex-wrap gap-space-2">
             <Button disabled={pending} loading={pending} onClick={save}>
-              {t('Save actions')}
+              {t('Save Actions')}
             </Button>
             <Button disabled={pending} onClick={reset} variant="secondary">
-              {t('Reset to default')}
+              {t('Reset to Default')}
             </Button>
           </div>
         </div>

@@ -43,7 +43,7 @@ export function ErrorStatusControl({
       {state ? <ActionMessage state={state} /> : null}
       <TextAreaInput
         id={`error-note-${errorId}`}
-        label="Note (optional)"
+        label="Note (Optional)"
         maxLength={500}
         onChange={(event) => setNote(event.currentTarget.value)}
         value={note}

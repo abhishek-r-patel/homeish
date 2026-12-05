@@ -189,7 +189,7 @@ export function FormDialog({
           className="grid gap-space-4"
         >
           <h3 className="text-heading font-semibold" id={`${id}-discard-title`}>
-            {translate('Leave without saving?')}
+            {translate('Leave Without Saving?')}
           </h3>
           <p className="text-body text-ink-muted">
             {translate('Your changes will be lost.')}

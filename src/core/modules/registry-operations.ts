@@ -164,7 +164,7 @@ export const OperationsModules: Readonly<
       guard: [
         {
           href: '/guard/directory',
-          label: 'Vehicle lookup',
+          label: 'Vehicle Lookup',
           permission: 'directory:lookup_vehicle',
         },
       ],

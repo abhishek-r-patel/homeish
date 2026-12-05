@@ -12,19 +12,19 @@ export type ModuleNavigationItem = {
 
 export const ADMIN_NAVIGATION_TOPICS = [
   'Today',
-  'Gate & security',
+  'Gate & Security',
   'Money',
-  'Residents & homes',
+  'Residents & Homes',
   'Upkeep',
-  'Community & meetings',
-  'Settings & help',
+  'Community & Meetings',
+  'Settings & Help',
 ] as const;
 
 export const RESIDENT_NAVIGATION_TOPICS = [
-  'My home',
-  'Get help',
+  'My Home',
+  'Get Help',
   'Society',
-  'Have your say',
+  'Have Your Say',
 ] as const;
 
 export type NavigationTopic =

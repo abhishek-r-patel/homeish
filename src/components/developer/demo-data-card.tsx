@@ -82,7 +82,7 @@ export function DeveloperDemoDataCard({
             checked={enabled}
             disabled={pending}
             id="demo-reset-enabled"
-            label="Reset on schedule"
+            label="Reset on Schedule"
             onChange={(event) => setEnabled(event.currentTarget.checked)}
           />
           <fieldset className="grid gap-space-2">
@@ -122,7 +122,7 @@ export function DeveloperDemoDataCard({
             loading={pending && !confirmOpen}
             type="submit"
           >
-            Save schedule
+            Save Schedule
           </Button>
         </form>
 
@@ -142,7 +142,7 @@ export function DeveloperDemoDataCard({
                 {settings.lastRunResult}
               </Chip>
             ) : (
-              <Chip tone="neutral">Not run</Chip>
+              <Chip tone="neutral">Not Run</Chip>
             )}
           </div>
           <p className="text-caption text-ink-muted">
@@ -161,14 +161,14 @@ export function DeveloperDemoDataCard({
             onClick={() => setConfirmOpen(true)}
             variant="secondary"
           >
-            Reset now
+            Reset Now
           </Button>
         </div>
         {state ? <ActionMessage state={state} /> : null}
       </div>
 
       <ConfirmDialog
-        actionLabel="Reset demo data"
+        actionLabel="Reset Demo Data"
         description="This deletes every demo record and file and signs out everyone using the demo. Real societies are not affected."
         error={state && !state.ok ? state.message : undefined}
         id="demo-reset-now"

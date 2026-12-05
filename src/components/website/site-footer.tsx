@@ -48,7 +48,7 @@ export function SiteFooter({
           <ul className="mt-space-2 grid gap-space-1">
             <li>
               <a className={linkClass} href={privacyHref}>
-                Privacy policy
+                Privacy Policy
               </a>
             </li>
             <li>
@@ -59,7 +59,7 @@ export function SiteFooter({
             {showSignIn ? (
               <li>
                 <a className={linkClass} href="/login">
-                  Sign in
+                  Sign In
                 </a>
               </li>
             ) : null}

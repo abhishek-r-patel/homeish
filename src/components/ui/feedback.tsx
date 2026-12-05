@@ -178,7 +178,7 @@ export function ErrorSummary({ errors, title }: ErrorSummaryProps) {
       tabIndex={-1}
     >
       <h2 className="text-subheading" id={`${id}-title`}>
-        {title ?? translate('There is a problem')}
+        {title ?? translate('There Is a Problem')}
       </h2>
       <ul className="mt-space-2 list-inside list-disc">
         {errors.map((error) => (
@@ -216,7 +216,7 @@ export function ErrorPanel({
       role="alert"
     >
       <h2 className="text-heading" id={`${id}-title`}>
-        {title ?? translate('We could not complete that request')}
+        {title ?? translate('We Could Not Complete That Request')}
       </h2>
       <p className="text-body">{message}</p>
       {referenceId ? (

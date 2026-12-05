@@ -167,21 +167,21 @@ export const EngagementModules: Readonly<
       resident: [
         {
           href: '/home-services',
-          label: 'Home services',
+          label: 'Home Services',
           permission: 'home_services:list',
         },
       ],
       admin: [
         {
           href: '/admin/home-services',
-          label: 'Home services',
+          label: 'Home Services',
           permission: 'home_services:list',
         },
       ],
       committee: [
         {
           href: '/admin/home-services',
-          label: 'Home services',
+          label: 'Home Services',
           permission: 'home_services:list',
         },
       ],
@@ -324,26 +324,26 @@ export const EngagementModules: Readonly<
     core: false,
     defaultSettings: DEFAULT_MAJOR_WORKS_SETTINGS,
     key: 'major_works',
-    name: 'Major repairs & redevelopment',
+    name: 'Major Repairs & Redevelopment',
     navigation: {
       admin: [
         {
           href: '/admin/major-works',
-          label: 'Major works',
+          label: 'Major Works',
           permission: 'major_works:list',
         },
       ],
       committee: [
         {
           href: '/admin/major-works',
-          label: 'Major works',
+          label: 'Major Works',
           permission: 'major_works:list',
         },
       ],
       resident: [
         {
           href: '/major-works',
-          label: 'Major works',
+          label: 'Major Works',
           permission: 'major_works:resident_read',
         },
       ],

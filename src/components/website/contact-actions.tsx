@@ -45,7 +45,7 @@ export function WebsiteContactActions({
           className="inline-flex min-h-12 items-center rounded-md border border-rule-strong px-space-4 font-semibold text-brand underline underline-offset-4"
           href={`mailto:${state.email}`}
         >
-          Talk to us
+          Talk to Us
         </a>
       ) : (
         <p className="text-caption text-ink-muted">
@@ -58,7 +58,7 @@ export function WebsiteContactActions({
         className="inline-flex min-h-12 items-center rounded-md bg-brand px-space-4 font-semibold text-on-brand"
         href="#enquiry"
       >
-        Send an enquiry
+        Send an Enquiry
       </a>
     </div>
   );
