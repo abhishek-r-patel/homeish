@@ -22571,6 +22571,19 @@ export type Database = {
         Args: { p_request_id: string; p_settings: Json; p_society_id: string };
         Returns: Json;
       };
+      demo_apply_prepared: {
+        Args: {
+          p_document_batch_id: string;
+          p_request_trace: string;
+          p_reset: boolean;
+          p_reset_day: string;
+        };
+        Returns: Json;
+      };
+      demo_document_prepare: {
+        Args: { p_request_trace: string };
+        Returns: Json;
+      };
       demo_file_cleanup_complete: {
         Args: { p_batch_id: string };
         Returns: number;

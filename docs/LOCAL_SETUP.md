@@ -111,6 +111,7 @@ Database commands load `.env.testdb.local` and run against the address in it. To
 - **Reset:** `node scripts/with-env.mjs testdb node scripts/demo-reset.mjs` deletes and rebuilds only demo-labelled data.
 - **Where they run:** both accept only a throwaway local database, `testdb` or `demo`. They refuse live or any unknown address.
 - **Dry run:** both print a plan first and change data only with `--apply`. The public demo additionally requires `--confirm-demo`.
+- **Private demo PDF (P61.9, local):** applying either command requires the matching migration and a running Supabase Storage service. The PostgreSQL-only tests exercise the database side with a Storage catalog stand-in.
 - **Current state:** the owner-approved TestDB transition, migrations and seed are complete. Both commands remain destructive hosted data changes and are used only with the current approval and target guards.
 
 ### Database integration tests
@@ -126,7 +127,13 @@ $env:PG_BIN = 'C:\path\to\postgresql\bin'
 npm run test:integration:local
 ```
 
-The script creates a temporary server on `127.0.0.1:54329`, runs the tests, then stops the server and deletes its files. It prints numbered steps, then one line per finished test file with a counter, elapsed time and a rough time-left estimate (shown after the first four files), and ends with the total time. CI prints the same per-file lines. It stops if its own server cannot start, including when that port is already in use; it never substitutes an existing server. Without a server, `npm run test:integration` skips these tests locally; in CI a missing server is an error. GitHub Actions divides the same tests into four Vitest shards. Each shard has its own `postgres:17` service container and still runs up to four test files at a time, so no database password is stored in GitHub and failures remain independent. The unchanged `database` summary check passes only after every shard passes, preserving the branch-protection check name. Playwright browser tests are split the same way: four `e2e` shards (`npm run e2e -- --shard=N/4`), each starting its own app server with `.env.example` values and allowed 30 minutes, and an `e2e` summary check that fails if any shard fails, times out or is cancelled. Locally, `npx playwright test` still runs the whole suite.
+During development, pass only the files you need; the script forwards them to Vitest. The full suite runs in CI's four shards on the pull request (see [DEPLOYMENT Section 2](./DEPLOYMENT.md#2-release-pipeline)). Run the full local suite when CI is unavailable or you change this script.
+
+```powershell
+npm run test:integration:local -- tests/integration/database-visitors.test.ts tests/integration/database-cross-society.test.ts
+```
+
+The script creates a temporary server on `127.0.0.1:54329`, runs the tests, then stops the server and deletes its files. It prints numbered steps, then one line per finished test file with a counter, elapsed time and a rough time-left estimate (shown after the first four files), and ends with the total time. CI prints the same per-file lines. It stops if its own server cannot start, including when that port is already in use; it never substitutes an existing server. Without a server, `npm run test:integration` skips these tests locally; in CI a missing server is an error. GitHub Actions divides the same tests into four Vitest shards. Each shard has its own `postgres:17` service container and still runs up to four test files at a time, so no database password is stored in GitHub and failures remain independent. The unchanged `database` summary check passes only after every shard passes, preserving the branch-protection check name. Playwright browser tests are split the same way: four `e2e` shards (`npm run e2e -- --shard=N/4`), each starting its own app server with `.env.example` values and allowed 30 minutes, and an `e2e` summary check that fails if any shard fails, times out or is cancelled. Locally, pass only the affected specs, for example `npx playwright test tests/e2e/visitor-pass.spec.ts`; the full browser suite runs in the CI shards (see [DEPLOYMENT Section 2](./DEPLOYMENT.md#2-release-pipeline)), and `npx playwright test` without file names still runs it all.
 
 ### Migration rules (DATABASE 14.1)
 

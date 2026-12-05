@@ -69,14 +69,26 @@ restriction is not remotely enforced until that first promotion; direct pushes
 are already blocked.
 
 1. **Feature branch.** Work happens on a feature branch. Before pushing, run the
-   full local gate on its head:
+   local gate on its head:
 
    ```powershell
    npm run check
-   npm run test:integration:local
+   npm run test:integration:local -- <affected test files>
    npm run build
-   npx playwright test
+   npx playwright test <affected specs>
    ```
+
+   Locally, run only the database test files and browser specs for the
+   affected areas. When a change touches shared permissions, tenancy, the test
+   harness or adds a migration, also run `database-cross-society`,
+   `database-authorization` and `database-schema-checks`. When it touches
+   shared UI (`src/components/ui/`, layouts, navigation, styles or the module
+   registry), also run the `accessibility`, `app-shell` and `smoke` specs. The
+   full database and browser suites run in the four CI `database` and `e2e`
+   shards on the pull request (owner, 2026-12-05); until both are green on the
+   latest PR commit, the change is not fully verified. Run the full local
+   suites instead when CI is unavailable or the change touches
+   `scripts/test-integration-local.ps1` or `playwright.config.ts`.
 
    Stop the local testdb dev server first and load `.env.example` values for
    Playwright, as CI does (`cp .env.example .env.local`). Push only the feature
@@ -107,6 +119,49 @@ are already blocked.
 5. Nothing is committed, pushed or merged, and no hosted migration is applied,
    without the owner's approval (AGENTS.md).
 
+### 2.1 Feature-to-beta flow and failures
+
+Quick, focused checks run locally; the full database and browser suites run in
+CI's four shards each (owner, 2026-12-05). Nothing reaches beta or testdb until every PR
+check is green on the latest commit.
+
+```mermaid
+flowchart TD
+    A[Build the feature locally] --> B[Focused local checks:<br/>affected database files and browser specs,<br/>related unit tests, typecheck]
+    B -->|fail| A
+    B -->|pass| C[Local gate: npm run check,<br/>npm run build]
+    C -->|fail| A
+    C -->|pass| D{Owner approves<br/>commit and push?}
+    D -->|no| A
+    D -->|yes| E[Push feature branch,<br/>open PR to beta]
+    E --> F[CI: checks, 4 database shards,<br/>4 e2e shards, CodeQL, release-path]
+    F -->|any check fails| G[Read the failing shard log,<br/>rerun that file locally]
+    G --> A
+    F -->|all green| H{Migration in<br/>this change?}
+    H -->|yes, owner approves| I[testdb: db:list, db:push,<br/>db:types:check]
+    I -->|fails| J[Stop and report;<br/>fix forward with a new migration]
+    H -->|no| K[Merge PR to beta]
+    I -->|pass| K
+    K --> L[Vercel deploys beta;<br/>run Section 6 checks]
+    L -->|broken| M[Fix on the feature branch,<br/>new PR through the same flow]
+    L -->|good| N[Merge origin/beta back<br/>into the feature branch]
+```
+
+| What fails                       | What you see                                                | What to do                                                                                                        |
+| -------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Focused local test               | Red test in the terminal                                    | Fix and rerun that file; nothing has left the machine                                                             |
+| `npm run check` or build         | Lint, type or build error                                   | Fix before pushing                                                                                                |
+| One CI database or e2e shard     | `database shard N/4` or `e2e shard N/4` and its summary red | Find the failing file in the log, run only that file locally, fix and push; the newer push cancels the older run. |
+| A test in an untouched area      | Red shard for a file the change did not edit                | The accepted cost of focused local runs; CI catches it before beta. Fix the same way                              |
+| Test passes only on rerun        | Green after retry without a fix                             | Not a pass on its own; record the unreliable test and fix it separately                                           |
+| CI unavailable or out of minutes | Checks queued or not starting                               | Run the full local suites (`npm run test:integration:local`, `npx playwright test`) and report CI as pending      |
+| testdb migration                 | `db:push` error                                             | Stop and report; never edit the applied migration, fix forward with a new one                                     |
+| Beta deploys but is broken       | Section 6 checks fail                                       | Fix on the feature branch and open a new PR; never push directly to beta                                          |
+| e2e failure unclear from the log | Text log lacks enough detail, even after a local rerun      | CI keeps no Playwright traces by owner choice (2026-12-05); propose enabling trace uploads and wait for approval  |
+
+Until CI is green on the latest PR commit, report a change as "focused checks
+passed; full suite pending in CI", not as verified.
+
 ## 3. Database migrations
 
 Migrations live in `supabase/migrations`, are forward-only, and are never edited
@@ -115,13 +170,13 @@ after they reach a hosted project (DATABASE Section 14).
 The table below is for normal releases to a database that already holds the
 schema. An empty database is set up with the fresh install below instead.
 
-| Step | testdb (beta)                                                            | homeish-live (production)                                      |
-| ---- | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| 1    | Pass `npm run test:integration:local` (every migration on PostgreSQL 17) | Same commit already applied to testdb and verified on beta     |
-| 2    | `npm run db:list` to see pending migrations                              | Take a fresh backup and confirm the last nightly off-site copy |
-| 3    | `npm run db:push` (add `-- --yes` only in agent mode, after approval)    | Apply from the approved operator session with the live profile |
-| 4    | Merge the approved pull request to `beta`                                | Merge the approved pull request to `main`                      |
-| 5    | `npm run db:types:check` stays clean                                     | `npm run integrity:check` against live; check `/api/health`    |
+| Step | testdb (beta)                                                             | homeish-live (production)                                      |
+| ---- | ------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 1    | The PR's `database` check is green on the latest commit (all four shards) | Same commit already applied to testdb and verified on beta     |
+| 2    | `npm run db:list` to see pending migrations                               | Take a fresh backup and confirm the last nightly off-site copy |
+| 3    | `npm run db:push` (add `-- --yes` only in agent mode, after approval)     | Apply from the approved operator session with the live profile |
+| 4    | Merge the approved pull request to `beta`                                 | Merge the approved pull request to `main`                      |
+| 5    | `npm run db:types:check` stays clean                                      | `npm run integrity:check` against live; check `/api/health`    |
 
 Order matters: **migrate first, then deploy code.** Every migration must keep
 the previous app build working (expand/contract): add tables, columns and new

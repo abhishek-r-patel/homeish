@@ -74,6 +74,15 @@ opens the private reset context, atomically rebuilds the database and returns a
 durable Storage cleanup batch. Browser and normal authenticated roles cannot
 call these operations.
 
+**P61.9 private demo PDF fix (local, not deployed):** while holding the
+existing demo reset lock, `demo_document_prepare(request_trace)` returns a
+cleanup batch ID and a fresh private `document-files` path. After the upload,
+`demo_apply_prepared(reset_day, request_trace, document_batch_id, reset)`
+verifies the prepared object and seeds or resets atomically using the same
+database guards. Both calls are service-role-only. The previous seed and
+reset signatures remain callable during rollout; no browser operation or
+normal Documents permission changes.
+
 ### 2.2 Developer sign-in
 
 `auth.developerSignIn` (email + password) followed by `auth.developerVerifyMfa` (authenticator code) on a separate screen/route (S-05). Enrollment is available only after password authentication for an existing developer account. Developer access is bound to the Supabase session ID, expires four hours after that session was created, and requires TOTP verification within the previous 15 minutes; otherwise it fails with `MFA_REQUIRED`. Developer accounts are created only by a database administrator (ARCHITECTURE 8.1).

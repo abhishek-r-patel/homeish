@@ -3,7 +3,11 @@ import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { createClient } from '@supabase/supabase-js';
+import {
+  applyDemoWithDocument,
+  createDemoDocumentClient,
+  DemoDocumentError,
+} from '../src/core/privileged/demo-document.mjs';
 
 export const TESTDB_PROJECT_REF = 'oqyagsabodaueghtrocv';
 export const DEMO_PROJECT_REF = 'iauusmylbymplqtheinp';
@@ -165,17 +169,25 @@ export async function applyDemoSeed(target, input, environment = process.env) {
   if (!serviceRoleKey) {
     throw new DemoSeedError('SUPABASE_SERVICE_ROLE_KEY is not set.');
   }
-  const client = createClient(target.url.origin, serviceRoleKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
-  const { data, error } = await client.rpc('demo_seed_apply', {
-    p_reset_day: input.resetDay,
+  const client = createDemoDocumentClient(target.url.origin, serviceRoleKey);
+  const { error: lockError } = await client.rpc('demo_reset_lock_acquire', {
     p_request_trace: input.requestTrace,
   });
-  if (error) {
-    throw new DemoSeedError(`Demo seed failed: ${error.message}`);
+  if (lockError) {
+    throw new DemoSeedError(`Demo seed lock failed: ${lockError.message}`);
   }
-  return data;
+  try {
+    return await applyDemoWithDocument(client, input, false);
+  } finally {
+    const { error } = await client.rpc('demo_reset_lock_release', {
+      p_request_trace: input.requestTrace,
+    });
+    if (error) {
+      throw new DemoSeedError(
+        `The demo seed lock could not be released: ${error.message}`,
+      );
+    }
+  }
 }
 
 async function main() {
@@ -205,7 +217,9 @@ if (
     await main();
   } catch (error) {
     console.error(
-      error instanceof DemoSeedError ? error.message : 'Demo seed failed.',
+      error instanceof DemoSeedError || error instanceof DemoDocumentError
+        ? error.message
+        : 'Demo seed failed.',
     );
     process.exitCode = 1;
   }

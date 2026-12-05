@@ -1,6 +1,11 @@
 // Narrow privileged boundary for P61 Auth Admin, reset and Storage operations.
 import 'server-only';
 import { z } from 'zod';
+import { serverEnvironment } from '../config/server-env';
+import {
+  applyDemoWithDocument,
+  createDemoDocumentClient,
+} from './demo-document.mjs';
 import { privilegedClient } from './server-client';
 
 export async function resolveDemoTryAsAccount(input: {
@@ -67,13 +72,11 @@ export const planDemoReset = async () =>
   );
 
 export async function applyDemoReset(resetDay: string, requestTrace: string) {
-  return requireRpcData(
-    await privilegedClient.rpc('demo_reset_apply', {
-      p_request_trace: requestTrace,
-      p_reset_day: resetDay,
-    }),
-    'Demo reset',
+  const client = createDemoDocumentClient(
+    serverEnvironment.public.NEXT_PUBLIC_SUPABASE_URL,
+    serverEnvironment.server.SUPABASE_SERVICE_ROLE_KEY,
   );
+  return applyDemoWithDocument(client, { resetDay, requestTrace }, true);
 }
 
 export async function pendingDemoFileCleanup() {

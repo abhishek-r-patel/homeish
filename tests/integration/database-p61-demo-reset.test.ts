@@ -8,6 +8,190 @@ import {
 } from './support/database';
 
 describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
+  it('requires the uploaded brief before replacing the demo and keeps it on the normal download path', async () => {
+    const database = await createTestDatabase();
+    try {
+      const asService = (sql: string, args: string[]) =>
+        database.asRole(
+          'service_role',
+          { role: 'service_role' },
+          (client) =>
+            client.query<{ result: { batchId: string; path: string } }>(
+              sql,
+              args,
+            ),
+          { commit: true },
+        );
+
+      await asService('select public.demo_seed_apply($1, $2)', [
+        '2026-11-25',
+        'document-legacy-seed',
+      ]);
+      const before = await database.asSuperuser((client) =>
+        client.query<{ id: string }>(
+          `select id from public.societies where slug = 'green-meadows'`,
+        ),
+      );
+      const trace = 'document-prepared-reset';
+      await asService('select public.demo_reset_lock_acquire($1)', [trace]);
+      const prepared = await asService(
+        'select public.demo_document_prepare($1) as result',
+        [trace],
+      );
+      const { batchId, path } = prepared.rows[0]!.result;
+      const readPending = () =>
+        asService('select public.demo_file_cleanup_pending() as result', []);
+      const apply = () =>
+        asService('select public.demo_apply_prepared($1, $2, $3, true)', [
+          '2026-12-02',
+          trace,
+          batchId,
+        ]);
+      await expect(apply()).rejects.toMatchObject({ code: '55000' });
+      expect((await readPending()).rows[0]?.result).toEqual([]);
+      const afterFailure = await database.asSuperuser((client) =>
+        client.query<{ id: string }>(
+          `select id from public.societies where slug = 'green-meadows'`,
+        ),
+      );
+      expect(afterFailure.rows).toEqual(before.rows);
+
+      await database.asSuperuser((client) =>
+        client.query(
+          `insert into storage.objects (bucket_id, name, metadata)
+           values ('document-files', $1, '{"mimetype":"application/pdf","size":792}')`,
+          [path],
+        ),
+      );
+      expect((await readPending()).rows[0]?.result).toEqual([]);
+      await apply();
+      const {
+        rows: [version],
+      } = await database.asSuperuser((client) =>
+        client.query<{
+          id: string;
+          societyId: string;
+          path: string;
+          size: number;
+        }>(
+          `select version.id, version.society_id as "societyId", version.path,
+                  version.size_bytes as size
+           from public.document_versions version
+           join public.documents document on document.id = version.document_id
+           where document.title = 'Demo private committee brief'`,
+        ),
+      );
+      expect(version).toMatchObject({ path, size: 792 });
+      expect(version!.societyId).not.toBe(before.rows[0]!.id);
+      const pending = await database.asSuperuser((client) =>
+        client.query<{ path: string }>(
+          `select path from private.demo_reset_file_cleanup where bucket_id = 'document-files'`,
+        ),
+      );
+      expect(pending.rows).toEqual([
+        { path: expect.stringContaining(`${before.rows[0]!.id}/documents/`) },
+      ]);
+
+      const {
+        rows: [roles],
+      } = await database.asSuperuser((client) =>
+        client.query<{ admin: string; committee: string; resident: string }>(
+          `select
+             (select id from public.profiles where email = 'admin.green-meadows@demo.homeish.invalid') as admin,
+             (select id from public.profiles where email = 'committee-1.green-meadows@demo.homeish.invalid') as committee,
+             (select id from public.profiles where email = 'resident-owner.green-meadows@demo.homeish.invalid') as resident`,
+        ),
+      );
+      const download = (userId: string) =>
+        database.asRole(
+          'authenticated',
+          { sub: userId, role: 'authenticated' },
+          async (client) => {
+            await client.query(
+              'select public.document_download_issue($1, $2, $3)',
+              [version!.societyId, version!.id, 'seeded-brief-download'],
+            );
+            return client.query(
+              `select name from storage.objects where bucket_id = 'document-files' and name = $1`,
+              [path],
+            );
+          },
+        );
+      const committeeRead = await download(roles!.committee);
+      expect(committeeRead.rows).toEqual([{ name: path }]);
+      expect((await download(roles!.admin)).rows).toEqual([{ name: path }]);
+      await expect(download(roles!.resident)).rejects.toMatchObject({
+        code: 'P0002',
+      });
+    } finally {
+      await database.drop();
+    }
+  });
+
+  it('retires an expired upload before cleanup sees it and attaches only the fresh file on initial seed', async () => {
+    const database = await createTestDatabase();
+    try {
+      const trace = 'document-prepared-seed';
+      const asService = (sql: string, args: string[] = []) =>
+        database.asRole(
+          'service_role',
+          { role: 'service_role' },
+          (client) =>
+            client.query<{ result: { batchId: string; path: string } }>(
+              sql,
+              args,
+            ),
+          { commit: true },
+        );
+      await asService('select public.demo_reset_lock_acquire($1)', [trace]);
+      const prepare = async () =>
+        (
+          await asService('select public.demo_document_prepare($1) as result', [
+            trace,
+          ])
+        ).rows[0]!.result;
+      const abandoned = await prepare();
+      const staged = await prepare();
+      await database.asSuperuser(async (client) => {
+        await client.query(
+          `insert into storage.objects (bucket_id, name, metadata) values
+           ('document-files', $1, '{"mimetype":"application/pdf","size":792}'),
+           ('document-files', $2, '{"mimetype":"application/pdf","size":792}')`,
+          [abandoned.path, staged.path],
+        );
+        await client.query(
+          `update private.demo_reset_file_cleanup
+           set created_at = clock_timestamp() - interval '16 minutes' where batch_id = $1`,
+          [abandoned.batchId],
+        );
+      });
+      expect(
+        (await asService('select public.demo_file_cleanup_pending() as result'))
+          .rows[0]?.result,
+      ).toEqual([{ ...abandoned, bucket: 'document-files' }]);
+      const seed = (batchId: string) =>
+        asService('select public.demo_apply_prepared($1, $2, $3, false)', [
+          '2026-12-02',
+          trace,
+          batchId,
+        ]);
+      await expect(seed(abandoned.batchId)).rejects.toMatchObject({
+        code: '55000',
+      });
+      await seed(staged.batchId);
+      const briefs = await database.asSuperuser((client) =>
+        client.query(
+          `select version.path from public.document_versions version
+           join public.documents document on document.id = version.document_id
+           where document.title = 'Demo private committee brief'`,
+        ),
+      );
+      expect(briefs.rows).toEqual([{ path: staged.path }]);
+    } finally {
+      await database.drop();
+    }
+  });
+
   it('replaces demo data but preserves non-demo rows, sessions and a platform audit', async () => {
     const database = await createTestDatabase();
     try {

@@ -1,7 +1,11 @@
 // Reset only labelled P61 demo data, keeping platform audit and non-demo rows.
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createClient } from '@supabase/supabase-js';
+import {
+  applyDemoWithDocument,
+  createDemoDocumentClient,
+  DemoDocumentError,
+} from '../src/core/privileged/demo-document.mjs';
 import {
   assertSeedApplyAllowed,
   DemoSeedError,
@@ -68,9 +72,7 @@ export async function applyDemoReset(target, input, environment = process.env) {
   if (!serviceRoleKey) {
     throw new DemoSeedError('SUPABASE_SERVICE_ROLE_KEY is not set.');
   }
-  const client = createClient(target.url.origin, serviceRoleKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
+  const client = createDemoDocumentClient(target.url.origin, serviceRoleKey);
   let lockAcquired = false;
   try {
     const { error: lockError } = await client.rpc('demo_reset_lock_acquire', {
@@ -94,18 +96,18 @@ export async function applyDemoReset(target, input, environment = process.env) {
     if (planError) {
       throw new DemoSeedError(`Demo reset plan failed: ${planError.message}`);
     }
-    const { data, error } = await client.rpc('demo_reset_apply', {
-      p_reset_day: input.resetDay,
-      p_request_trace: input.requestTrace,
-    });
-    if (error) {
-      throw new DemoSeedError(`Demo reset failed: ${error.message}`);
+    const data = await applyDemoWithDocument(client, input, true);
+    if (
+      typeof data?.cleanupBatchId !== 'string' ||
+      !Array.isArray(data.storagePaths)
+    ) {
+      throw new DemoSeedError('Demo reset returned an invalid cleanup batch.');
     }
     await cleanupFiles(
       client,
-      (data?.storagePaths ?? []).map((entry) => ({
+      data.storagePaths.map((entry) => ({
         ...entry,
-        batchId: data?.cleanupBatchId,
+        batchId: data.cleanupBatchId,
       })),
     );
     const { error: resultError } = await client.rpc(
@@ -185,7 +187,9 @@ if (
     await main();
   } catch (error) {
     console.error(
-      error instanceof DemoSeedError ? error.message : 'Demo reset failed.',
+      error instanceof DemoSeedError || error instanceof DemoDocumentError
+        ? error.message
+        : 'Demo reset failed.',
     );
     process.exitCode = 1;
   }
