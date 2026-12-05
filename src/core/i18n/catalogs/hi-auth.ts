@@ -113,6 +113,19 @@ export const HI_AUTH: Readonly<Record<string, string>> = {
 
 export type AuthTranslator = (source: string, values?: MessageValues) => string;
 
+const CASE_INSENSITIVE_HI_AUTH = new Map(
+  Object.entries(HI_AUTH).map(([source, message]) => [
+    source.toLowerCase(),
+    message,
+  ]),
+);
+const CASE_INSENSITIVE_HI_COMMON = new Map(
+  Object.entries(HI_COMMON).map(([source, message]) => [
+    source.toLowerCase(),
+    message,
+  ]),
+);
+
 function interpolate(source: string, values?: MessageValues): string {
   return source.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key: string) => {
     const value = values?.[key];
@@ -130,10 +143,14 @@ export function translateAuthMessage(
   translateShared?: AuthTranslator,
 ): string {
   if (locale === 'en') return interpolate(source, values);
-  if (Object.hasOwn(HI_AUTH, source)) {
-    return interpolate(HI_AUTH[source]!, values);
-  }
-  if (Object.hasOwn(HI_COMMON, source) && translateShared) {
+  const authMessage = Object.hasOwn(HI_AUTH, source)
+    ? HI_AUTH[source]
+    : CASE_INSENSITIVE_HI_AUTH.get(source.toLowerCase());
+  if (authMessage !== undefined) return interpolate(authMessage, values);
+  const commonMessage =
+    Object.hasOwn(HI_COMMON, source) ||
+    CASE_INSENSITIVE_HI_COMMON.has(source.toLowerCase());
+  if (commonMessage && translateShared) {
     return translateShared(source, values);
   }
   throw new Error(`Missing Hindi authentication translation for: ${source}`);

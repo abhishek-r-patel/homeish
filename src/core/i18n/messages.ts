@@ -62,6 +62,22 @@ export const HINDI_MESSAGES: Readonly<Record<string, string>> = {
   ...HI_COMMUNICATION,
 };
 
+const CASE_INSENSITIVE_HINDI_MESSAGES = new Map(
+  Object.entries(HINDI_MESSAGES).map(([source, message]) => [
+    source.toLowerCase(),
+    message,
+  ]),
+);
+
+function getHindiMessage(source: string): string | undefined {
+  if (Object.hasOwn(HINDI_MESSAGES, source)) return HINDI_MESSAGES[source];
+  return CASE_INSENSITIVE_HINDI_MESSAGES.get(source.toLowerCase());
+}
+
+export function hasHindiMessage(source: string): boolean {
+  return getHindiMessage(source) !== undefined;
+}
+
 export type MessageValues = Readonly<Record<string, string | number>>;
 
 export function translateMessage(
@@ -69,12 +85,7 @@ export function translateMessage(
   source: string,
   values?: MessageValues,
 ): string {
-  const message =
-    locale === 'en'
-      ? source
-      : Object.hasOwn(HINDI_MESSAGES, source)
-        ? HINDI_MESSAGES[source]
-        : undefined;
+  const message = locale === 'en' ? source : getHindiMessage(source);
   if (message === undefined) {
     throw new Error(`Missing Hindi translation for: ${source}`);
   }
@@ -92,8 +103,7 @@ export function translateFeedbackMessage(
   source: string,
 ): string {
   if (!source || locale === 'en') return source;
-  if (Object.hasOwn(HINDI_MESSAGES, source))
-    return translateMessage(locale, source);
+  if (hasHindiMessage(source)) return translateMessage(locale, source);
   if (
     [
       'Failed to fetch',
