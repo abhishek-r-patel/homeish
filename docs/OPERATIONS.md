@@ -176,8 +176,8 @@ cleanup completed once and will refuse a second run.
   retried idempotently before the next reset and the batch is closed only
   after Storage confirms removal.
 - **If a reset fails.**
-  - The P61.9 private PDF fix (deployed on beta/TestDB; reset still pending)
-    stages the new PDF before replacing data. A failed upload leaves the
+  - The P61.9 private PDF fix (deployed on beta/TestDB) stages a new PDF before
+    replacing data. A failed upload leaves the
     current demo and sessions intact. An unused upload becomes eligible for
     cleanup after the 15-minute reset lock window and is cleared by the next
     reset after that.
