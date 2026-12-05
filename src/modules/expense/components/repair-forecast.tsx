@@ -148,7 +148,6 @@ export function RepairForecastArchiveForm({
   item: ExpenseRepairForecastItem;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   const restoring = item.archived_at !== null;
   return (
     <ModuleActionForm
@@ -157,6 +156,16 @@ export function RepairForecastArchiveForm({
         restoring
           ? undefined
           : 'Archive this forecast item? Its history stays saved.'
+      }
+      confirmReason={
+        restoring
+          ? undefined
+          : {
+              field: 'reason',
+              label: t('Archive reason'),
+              maxLength: 500,
+              minLength: 5,
+            }
       }
       idempotent
       submitLabel={restoring ? t('Restore item') : t('Archive item')}
@@ -167,17 +176,7 @@ export function RepairForecastArchiveForm({
         expectedUpdatedAt: item.updated_at,
       })}
     >
-      {!restoring ? (
-        <TextAreaInput
-          id={`${id}-reason`}
-          label={t('Archive reason')}
-          maxLength={500}
-          minLength={5}
-          name="reason"
-          required
-          rows={2}
-        />
-      ) : null}
+      {null}
     </ModuleActionForm>
   );
 }

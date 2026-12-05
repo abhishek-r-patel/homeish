@@ -158,6 +158,7 @@ export function TransferCaseView({
                 ? 'Complete this transfer case? If a linked unit handover is open, confirming records Complete anyway in the audit log.'
                 : 'Advance this transfer case to the next stage? The current authoritative dues are checked where required.',
             )}
+            confirmVariant={next === 'completed' ? 'destructive' : 'primary'}
             submitLabel={t('Advance to {stage}', {
               stage: t(
                 TRANSFER_STAGE_LABELS[
@@ -274,6 +275,7 @@ export function TransferCaseView({
                   confirmMessage={t(
                     'Approve this conditional handover? Current dues and evidence are rechecked, and unit money remains unpaid.',
                   )}
+                  confirmVariant="primary"
                   submitLabel={t('Approve Handover')}
                   input={() =>
                     clearanceHandoverActionInputSchema.parse({

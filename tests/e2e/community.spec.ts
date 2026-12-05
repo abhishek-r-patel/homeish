@@ -1,6 +1,6 @@
 // Exercise the resident listing, reply and report journeys and the administrator review, removal and mute journeys with synthetic actions.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { confirmDialogAction, expect, test, type Page } from './fixtures';
 
 async function expectNoViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page })
@@ -86,19 +86,15 @@ test('administrator approves a listing, removes a hidden post and mutes its auth
   ).toBeVisible();
   await expectNoViolations(page);
 
-  await page
-    .getByLabel('Why is it being removed?')
-    .fill('Advertising is not allowed in groups.');
-  const dialogPromise = page.waitForEvent('dialog');
-  const clickPromise = page
-    .getByRole('button', { name: 'Remove post' })
-    .click();
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toBe(
+  await page.getByRole('button', { name: 'Remove post' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText(
     'Remove this post? Residents will no longer see it, and it is erased after 30 days.',
   );
-  await dialog.accept();
-  await clickPromise;
+  await confirmDialogAction(page, 'Remove post', {
+    label: 'Why is it being removed? (required)',
+    value: 'Advertising is not allowed in groups.',
+  });
   await expectFormSuccess(page, 'Remove post');
 
   await page.getByText('30 days', { exact: true }).click();

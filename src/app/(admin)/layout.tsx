@@ -9,9 +9,20 @@ import { getDemoShellNotice } from '@/core/demo/notice';
 import { PERMISSION_MAPS } from '@/core/permissions';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { getShellData } from '@/core/tenancy/shell-data';
-import type { ReactNode } from 'react';
+import { RouteLoading } from '@/components/ui/feedback';
+import { Suspense, type ReactNode } from 'react';
 
-export default async function AdminLayout({
+export default function AdminLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      <AdminLayoutContent>{children}</AdminLayoutContent>
+    </Suspense>
+  );
+}
+
+async function AdminLayoutContent({
   children,
 }: Readonly<{ children: ReactNode }>) {
   const context = await buildRequestContext(createRequestId());

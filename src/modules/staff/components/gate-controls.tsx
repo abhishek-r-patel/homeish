@@ -67,6 +67,7 @@ export function GateStaffCodeForm({
     <StaffActionForm
       action={action}
       className="grid gap-space-3 sm:grid-cols-[minmax(0,1fr)_auto]"
+      protectUnsavedChanges={false}
       input={(formData) => ({
         unitId,
         staffCode: formData.get('staffCode'),
@@ -127,6 +128,7 @@ function GateStaffCard({
             <StaffActionForm
               action={checkOutAction}
               className="grid"
+              protectUnsavedChanges={false}
               input={() => ({
                 attendanceId: staff.open_attendance_id,
               })}
@@ -144,6 +146,7 @@ function GateStaffCard({
           <StaffActionForm
             action={checkInAction}
             className="grid"
+            protectUnsavedChanges={false}
             input={() => ({
               unitId: staff.unitId,
               staffCode: staff.staff_code,

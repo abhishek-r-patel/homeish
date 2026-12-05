@@ -6,7 +6,6 @@ import {
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
 import { Card } from '@/components/ui/record-display';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import {
   EVENT_REASON_MAX,
   eventCancelInputSchema,
@@ -14,7 +13,6 @@ import {
   type EventAdminDetail,
 } from '@/modules/event/schemas/validation';
 import Link from 'next/link';
-import { useId } from 'react';
 import { EVENT_LINK_CLASS } from './shared';
 
 export type EventAdminActions = {
@@ -33,6 +31,7 @@ function VersionAction({
   version,
   label,
   confirmMessage,
+  confirmVariant = 'destructive',
   note,
   disabled = false,
 }: {
@@ -41,6 +40,7 @@ function VersionAction({
   version: number;
   label: string;
   confirmMessage: string;
+  confirmVariant?: 'primary' | 'destructive';
   note: string;
   disabled?: boolean;
 }) {
@@ -49,6 +49,7 @@ function VersionAction({
       action={action}
       submitLabel={label}
       confirmMessage={confirmMessage}
+      confirmVariant={confirmVariant}
       submitDisabled={disabled}
       input={() =>
         eventVersionInputSchema.parse({ eventId, expectedVersion: version })
@@ -71,7 +72,6 @@ function CancelAction({
   hasContribution: boolean;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={action}
@@ -81,6 +81,12 @@ function CancelAction({
           ? 'Cancel this event? Residents will be notified and every contribution will be credited back.'
           : 'Cancel this event? Residents will be notified.',
       )}
+      confirmReason={{
+        field: 'reason',
+        helpText: t('Residents see this reason.'),
+        label: t('Reason for cancelling'),
+        maxLength: EVENT_REASON_MAX,
+      }}
       input={(form) =>
         eventCancelInputSchema.parse({
           eventId,
@@ -89,15 +95,7 @@ function CancelAction({
         })
       }
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason for cancelling')}
-        helpText={t('Residents see this reason.')}
-        maxLength={EVENT_REASON_MAX}
-        rows={2}
-        required
-      />
+      {null}
     </ModuleActionForm>
   );
 }
@@ -131,6 +129,7 @@ export function EventLifecycle({
             confirmMessage={t(
               'Publish this event? Residents in the audience will be notified.',
             )}
+            confirmVariant="primary"
             note={t(
               billingBlocked
                 ? 'Turn on Billing, or remove the contribution, before publishing.'

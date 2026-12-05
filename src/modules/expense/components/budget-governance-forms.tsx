@@ -12,7 +12,6 @@ import {
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { ExpenseBudget } from '@/modules/expense/schemas/budget-read-validation';
 
 export function ExpenseBudgetChangeVoidForm({
@@ -25,7 +24,6 @@ export function ExpenseBudgetChangeVoidForm({
   action?: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   const budget = workspace.budget;
   if (!budget || budget.status !== 'approved') return null;
   return (
@@ -36,19 +34,18 @@ export function ExpenseBudgetChangeVoidForm({
       confirmMessage={t(
         'Cancel this change? It stays in history. Both halves of a move are cancelled together.',
       )}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason'),
+        maxLength: 500,
+      }}
       input={(data) => ({
         changeId,
         reason: data.get('reason'),
         expectedVersion: budget.version,
       })}
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason')}
-        required
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

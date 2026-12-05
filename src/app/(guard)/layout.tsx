@@ -9,9 +9,20 @@ import { buildRequestContext } from '@/core/tenancy/request-context';
 import { getShellData } from '@/core/tenancy/shell-data';
 import { HandledByControl } from '@/modules/guards/components/handled-by-control';
 import { getGuardDutyState } from '@/modules/guards/server/operations';
-import type { ReactNode } from 'react';
+import { RouteLoading } from '@/components/ui/feedback';
+import { Suspense, type ReactNode } from 'react';
 
-export default async function GuardLayout({
+export default function GuardLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      <GuardLayoutContent>{children}</GuardLayoutContent>
+    </Suspense>
+  );
+}
+
+async function GuardLayoutContent({
   children,
 }: Readonly<{ children: ReactNode }>) {
   const guardState = await getGuardDutyState();

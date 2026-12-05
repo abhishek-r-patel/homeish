@@ -10,6 +10,7 @@ import {
 } from './admin';
 import type { DocumentActions } from './files';
 import type { DocumentSelection } from './document-links';
+import { DocumentFormDialog } from './form-dialog';
 import { useDocumentPresentation } from './presentation';
 
 export function DocumentWorkspaceManagement({
@@ -32,14 +33,28 @@ export function DocumentWorkspaceManagement({
           'Residents in the audience are notified when you publish.',
         )}
       >
-        <DocumentPublishForm
-          key={`${selection.folder ?? ''}${selection.unit ?? ''}`}
-          workspace={workspace}
-          folderId={selection.folder ?? null}
-          unitId={selection.unit ?? null}
-          actions={actions}
-          request={request}
-        />
+        <DocumentFormDialog
+          actionLabel={t('Publish document')}
+          description={t(
+            'Residents in the audience are notified when you publish.',
+          )}
+          title={t('Publish document')}
+          triggerVariant="primary"
+        >
+          {({ onSaved, onDirtyChange, onPendingChange }) => (
+            <DocumentPublishForm
+              key={`${selection.folder ?? ''}${selection.unit ?? ''}`}
+              workspace={workspace}
+              folderId={selection.folder ?? null}
+              unitId={selection.unit ?? null}
+              actions={actions}
+              request={request}
+              onDirtyChange={onDirtyChange}
+              onPendingChange={onPendingChange}
+              onSaved={onSaved}
+            />
+          )}
+        </DocumentFormDialog>
       </Card>
       <Card
         title={t('Manage folders')}
@@ -48,7 +63,20 @@ export function DocumentWorkspaceManagement({
         )}
       >
         <div className="grid gap-space-5">
-          <DocumentFolderForm folder={null} action={actions.saveFolder} />
+          <DocumentFormDialog
+            actionLabel={t('Add folder')}
+            title={t('Add folder')}
+          >
+            {({ onSaved, onDirtyChange, onPendingChange }) => (
+              <DocumentFolderForm
+                folder={null}
+                action={actions.saveFolder}
+                onDirtyChange={onDirtyChange}
+                onPendingChange={onPendingChange}
+                onSaved={onSaved}
+              />
+            )}
+          </DocumentFormDialog>
           {workspace.folders.map((folder) => (
             <section
               key={`${folder.id}-${folder.version}`}
@@ -60,10 +88,20 @@ export function DocumentWorkspaceManagement({
                 {folder.archived_at ? t(' (archived)') : ''}
               </h3>
               {folder.archived_at ? null : (
-                <DocumentFolderForm
-                  folder={folder}
-                  action={actions.saveFolder}
-                />
+                <DocumentFormDialog
+                  actionLabel={t('Edit {name}', { name: folder.name })}
+                  title={t('Edit folder {name}', { name: folder.name })}
+                >
+                  {({ onSaved, onDirtyChange, onPendingChange }) => (
+                    <DocumentFolderForm
+                      folder={folder}
+                      action={actions.saveFolder}
+                      onDirtyChange={onDirtyChange}
+                      onPendingChange={onPendingChange}
+                      onSaved={onSaved}
+                    />
+                  )}
+                </DocumentFormDialog>
               )}
               <DocumentFolderArchiveForm
                 folder={folder}

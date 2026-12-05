@@ -1,5 +1,6 @@
 // Show one purchase request with quotes, approvals and lifecycle actions.
 'use client';
+import { ActionMenu } from '@/components/ui/action-menu';
 import { Banner } from '@/components/ui/feedback';
 import { Card } from '@/components/ui/record-display';
 import {
@@ -164,8 +165,35 @@ export function PurchaseRequestView({
                     />
                   ) : null}
                   {detail.can_edit ? (
-                    <div className="flex flex-wrap gap-space-3">
-                      {quote.selected ? null : (
+                    quote.selected ? (
+                      <VendorQuickAction
+                        action={actions.removeQuote}
+                        input={{ quoteId: quote.id }}
+                        label={t('Remove quote from {name}', {
+                          name: quote.vendor_name,
+                        })}
+                        confirmMessage={t('Remove this quote?')}
+                      />
+                    ) : (
+                      <div className="flex flex-wrap gap-space-3">
+                        <ActionMenu
+                          items={[
+                            {
+                              formId: `select-${quote.id}`,
+                              label: t('Select {name}', {
+                                name: quote.vendor_name,
+                              }),
+                            },
+                            {
+                              destructive: true,
+                              formId: `remove-${quote.id}`,
+                              label: t('Remove quote from {name}', {
+                                name: quote.vendor_name,
+                              }),
+                            },
+                          ]}
+                          name={quote.vendor_name}
+                        />
                         <VendorQuickAction
                           action={actions.selectQuote}
                           input={{
@@ -176,17 +204,21 @@ export function PurchaseRequestView({
                           label={t('Select {name}', {
                             name: quote.vendor_name,
                           })}
+                          formId={`select-${quote.id}`}
+                          hideSubmitButton
                         />
-                      )}
-                      <VendorQuickAction
-                        action={actions.removeQuote}
-                        input={{ quoteId: quote.id }}
-                        label={t('Remove quote from {name}', {
-                          name: quote.vendor_name,
-                        })}
-                        confirmMessage={t('Remove this quote?')}
-                      />
-                    </div>
+                        <VendorQuickAction
+                          action={actions.removeQuote}
+                          input={{ quoteId: quote.id }}
+                          label={t('Remove quote from {name}', {
+                            name: quote.vendor_name,
+                          })}
+                          confirmMessage={t('Remove this quote?')}
+                          formId={`remove-${quote.id}`}
+                          hideSubmitButton
+                        />
+                      </div>
+                    )
                   ) : null}
                 </li>
               ))}
@@ -245,11 +277,12 @@ export function PurchaseRequestView({
               confirmMessage={t('Approve this purchase of {amount}?', {
                 amount: money(rule.basis_amount_paise),
               })}
+              confirmVariant="primary"
             />
           ) : null}
           {detail.can_reject ? (
             <ReasonForm
-              label={t('Reason for rejecting (required)')}
+              label={t('Reason for rejecting')}
               submitLabel={t('Reject')}
               confirmMessage={t(
                 'Reject this request? The requester is notified with your reason.',
@@ -318,6 +351,7 @@ export function PurchaseRequestView({
                 confirmMessage={t(
                   'Submit this request? Quotes cannot change afterwards.',
                 )}
+                confirmVariant="primary"
               />
             ) : null}
           </Card>

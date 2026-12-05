@@ -369,13 +369,13 @@ test('Hindi directory workflows preserve entered identifiers and translate retry
     .getByLabel('Household unit')
     .inputValue();
   await vehicleForm.getByLabel('Registration number').fill('MH02CD5678');
-  page.once('dialog', async (dialog) => {
-    expect(dialog.message()).toContain('unsaved changes');
-    await dialog.accept();
-  });
   await page
     .getByRole('combobox', { name: 'Choose a language' })
     .selectOption('hi');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Change language' })
+    .click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
   await expect(
     page.getByRole('heading', { name: 'निवासी डायरेक्टरी', exact: true }),

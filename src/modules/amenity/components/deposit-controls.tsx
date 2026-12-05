@@ -259,6 +259,11 @@ function DepositHistory({
                 confirmMessage={t(
                   'Void this deposit event and preserve a permanent correction?',
                 )}
+                confirmReason={{
+                  field: 'reason',
+                  label: t('Void reason'),
+                  maxLength: 500,
+                }}
                 idempotent
                 input={(form) => ({
                   eventId: event.id,
@@ -266,13 +271,7 @@ function DepositHistory({
                 })}
                 submitLabel={t('Void event')}
               >
-                <TextInput
-                  id={`void-${event.id}-reason`}
-                  label={t('Void reason')}
-                  maxLength={500}
-                  name="reason"
-                  required
-                />
+                {null}
               </ModuleActionForm>
             ) : null}
           </li>

@@ -64,6 +64,7 @@ export async function GuardVisitorsScreen() {
           <VisitorActionForm
             action={createVisitorEntryAction}
             className="grid gap-space-3"
+            protectUnsavedChanges={false}
             requestIdStorageKey={`homeish:visitor-entry:${societyId}`}
           >
             <input name="clientRequestId" type="hidden" value="" />
@@ -204,6 +205,7 @@ export async function GuardVisitorsScreen() {
                   <VisitorActionForm
                     action={overrideVisitorAction}
                     className="grid gap-space-2"
+                    protectUnsavedChanges={false}
                   >
                     <input name="entryId" type="hidden" value={entry.id} />
                     <label
@@ -260,7 +262,10 @@ export async function GuardVisitorsScreen() {
                       : t('Still inside')}
                   </p>
                 </div>
-                <VisitorActionForm action={checkOutVisitorAction}>
+                <VisitorActionForm
+                  action={checkOutVisitorAction}
+                  protectUnsavedChanges={false}
+                >
                   <input name="entryId" type="hidden" value={entry.id} />
                   <button
                     className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold"

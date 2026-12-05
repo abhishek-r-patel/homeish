@@ -49,6 +49,7 @@ export function AmcExpirySettingsForm({
     <ModuleActionForm
       action={action}
       submitLabel={t('Save settings')}
+      successFeedback="toast"
       input={(data) => ({
         dueSoonDays: Number(data.get('dueSoonDays')),
         urgentDays: Number(data.get('urgentDays')),

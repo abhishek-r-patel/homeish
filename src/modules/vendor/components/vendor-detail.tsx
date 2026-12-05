@@ -1,6 +1,7 @@
 // Show one vendor with its private documents, ratings and quotes to the admin and committee.
 'use client';
 import { Banner } from '@/components/ui/feedback';
+import { ActionMenu } from '@/components/ui/action-menu';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
@@ -123,7 +124,6 @@ function BlacklistForm({
   actions: VendorActions;
 }) {
   const { t } = useVendorPresentation();
-  const id = useId();
   const vendor = detail.vendor;
   return (
     <ModuleActionForm
@@ -136,6 +136,13 @@ function BlacklistForm({
           ? 'Remove this vendor from the blacklist? The reason will be recorded.'
           : 'Blacklist this vendor? New purchases and assignments will show a warning but will not be blocked.',
       )}
+      confirmReason={{
+        field: 'reason',
+        helpText: t('This reason is recorded in the audit log.'),
+        label: t('Reason for blacklist change'),
+        maxLength: 500,
+      }}
+      confirmVariant={vendor.blacklisted ? 'primary' : 'destructive'}
       input={(form) =>
         vendorBlacklistInputSchema.parse({
           vendorId: vendor.id,
@@ -145,14 +152,7 @@ function BlacklistForm({
         })
       }
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason for blacklist change')}
-        helpText={t('This reason is recorded in the audit log.')}
-        required
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }
@@ -289,14 +289,32 @@ export function VendorDetailView({
                     fileLink={actions.fileLink}
                   />
                   {detail.can_manage ? (
-                    <VendorQuickAction
-                      action={actions.archiveDocument}
-                      input={{ documentId: document.id }}
-                      label={t('Archive {title}', { title: document.title })}
-                      confirmMessage={t(
-                        'Archive this document? It is kept but hidden.',
-                      )}
-                    />
+                    <>
+                      <ActionMenu
+                        items={[
+                          {
+                            destructive: true,
+                            formId: `archive-${document.id}`,
+                            label: t('Archive {title}', {
+                              title: document.title,
+                            }),
+                          },
+                        ]}
+                        name={document.title}
+                      />
+                      <VendorQuickAction
+                        action={actions.archiveDocument}
+                        input={{ documentId: document.id }}
+                        label={t('Archive {title}', {
+                          title: document.title,
+                        })}
+                        confirmMessage={t(
+                          'Archive this document? It is kept but hidden.',
+                        )}
+                        formId={`archive-${document.id}`}
+                        hideSubmitButton
+                      />
+                    </>
                   ) : null}
                 </li>
               ))}

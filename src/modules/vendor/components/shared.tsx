@@ -208,11 +208,17 @@ export function VendorQuickAction({
   input,
   label,
   confirmMessage,
+  confirmVariant,
+  formId,
+  hideSubmitButton,
 }: {
   action: ModuleFormAction;
   input: unknown;
   label: string;
   confirmMessage?: string;
+  confirmVariant?: 'primary' | 'destructive';
+  formId?: string;
+  hideSubmitButton?: boolean;
 }) {
   return (
     <ModuleActionForm
@@ -220,6 +226,9 @@ export function VendorQuickAction({
       input={() => input}
       submitLabel={label}
       confirmMessage={confirmMessage}
+      confirmVariant={confirmVariant}
+      formId={formId}
+      hideSubmitButton={hideSubmitButton}
     >
       {null}
     </ModuleActionForm>

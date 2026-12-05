@@ -6,9 +6,20 @@ import { AppError, createRequestId } from '@/core/errors';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
-import type { ReactNode } from 'react';
+import { RouteLoading } from '@/components/ui/feedback';
+import { Suspense, type ReactNode } from 'react';
 
-export default async function DeveloperLayout({
+export default function DeveloperLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      <DeveloperLayoutContent>{children}</DeveloperLayoutContent>
+    </Suspense>
+  );
+}
+
+async function DeveloperLayoutContent({
   children,
 }: Readonly<{ children: ReactNode }>) {
   let context;

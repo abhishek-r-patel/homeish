@@ -39,6 +39,7 @@ export function PatrolPhotoRetention({
         <ModuleActionForm
           action={actions.saveSettings}
           submitLabel={t('Save retention')}
+          successFeedback="toast"
           input={(form) =>
             patrolSettingsInputSchema.parse({
               photoRetentionDays: Number(form.get('photoRetentionDays')),

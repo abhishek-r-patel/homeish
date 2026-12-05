@@ -15,7 +15,6 @@ import {
 } from '@/modules/poll/schemas/poll-inputs';
 import type { PollAdminVote } from '@/modules/poll/schemas/validation';
 import Link from 'next/link';
-import { useId } from 'react';
 import { z } from 'zod';
 import { PollDateTimePicker } from './admin-date-time';
 
@@ -35,12 +34,16 @@ function ReasonAction({
   confirmMessage: string;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={action}
       submitLabel={label}
       confirmMessage={confirmMessage}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason'),
+        maxLength: 500,
+      }}
       input={(form) =>
         pollReasonInputSchema.parse({
           voteId,
@@ -48,13 +51,7 @@ function ReasonAction({
         })
       }
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason')}
-        maxLength={500}
-        required
-      />
+      {null}
     </ModuleActionForm>
   );
 }
@@ -96,6 +93,7 @@ export function PollLifecycle({
             confirmMessage={t(
               'Open this poll now? Its voter list will be frozen.',
             )}
+            confirmVariant="primary"
             input={() =>
               pollVoteInputSchema
                 .extend({

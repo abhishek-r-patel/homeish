@@ -8,8 +8,9 @@ import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
 import Image from 'next/image';
 import type { FormEvent, ReactNode } from 'react';
-import { useRef, useState, useTransition } from 'react';
+import { useId, useRef, useState, useTransition } from 'react';
 import { GuestPassShare, type GuestPassShareAction } from './guest-pass-share';
+import { UnsavedChangesPrompt, useUnsavedChanges } from '@/components/ui/forms';
 
 export type VisitorFormAction = (
   formData: FormData,
@@ -60,16 +61,19 @@ export function VisitorActionForm({
   children,
   className,
   preApprovalShareAction,
+  protectUnsavedChanges = true,
   requestIdStorageKey,
 }: {
   action: VisitorFormAction;
   children: ReactNode;
   className?: string;
   preApprovalShareAction?: GuestPassShareAction;
+  protectUnsavedChanges?: boolean;
   requestIdStorageKey?: string;
 }) {
   const { locale, translate } = useLanguage();
   const t = createComponentTranslator(locale, translate);
+  const promptId = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [result, setResult] = useState<ServerActionResult<unknown> | null>(
     null,
@@ -77,6 +81,8 @@ export function VisitorActionForm({
   const [formMessage, setFormMessage] = useState<string | null>(null);
   const [completed, setCompleted] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [dirty, setDirty] = useState(false);
+  const unsavedChanges = useUnsavedChanges(dirty && protectUnsavedChanges);
   const approval =
     result?.ok && isVisitorApprovalView(result.data) ? result.data : null;
 
@@ -87,6 +93,7 @@ export function VisitorActionForm({
       setResult(null);
       setFormMessage(null);
       setCompleted(false);
+      setDirty(false);
     } catch {
       setFormMessage(
         'Could not clear the saved retry key. Refresh the page before creating another entry.',
@@ -123,6 +130,7 @@ export function VisitorActionForm({
       try {
         const actionResult = await action(formData);
         setResult(actionResult);
+        if (actionResult.ok) setDirty(false);
         if (actionResult.ok && requestIdStorageKey) {
           setCompleted(true);
           try {
@@ -142,92 +150,108 @@ export function VisitorActionForm({
   }
 
   return (
-    <form className={className} onSubmit={submit} ref={formRef}>
-      {children}
-      {completed ? (
-        <button
-          className="min-h-12 w-fit rounded-md border border-rule-strong px-space-4 font-semibold"
-          onClick={startAnotherEntry}
-          type="button"
-        >
-          {t('Log another visitor')}
-        </button>
-      ) : null}
-      {formMessage ? (
-        <p
-          aria-live="polite"
-          className="text-caption text-danger"
-          role="status"
-        >
-          {t(formMessage)}
-        </p>
-      ) : null}
-      {result ? (
-        <p
-          aria-live="polite"
-          className={`text-caption ${result.ok ? 'text-ink-muted' : 'text-danger'}`}
-          role="status"
-        >
-          {result.message ? t(result.message) : ''}
-          {!result.ok && result.referenceId
-            ? ` ${t('Reference:')} ${result.referenceId}`
-            : ''}
-        </p>
-      ) : null}
-      {approval ? (
-        preApprovalShareAction &&
-        approval.id &&
-        approval.societyName &&
-        approval.timezone &&
-        approval.valid_from &&
-        approval.valid_to &&
-        approval.visitor_name ? (
-          <GuestPassShare
-            action={preApprovalShareAction}
-            details={{
-              id: approval.id,
-              code: approval.code,
-              societyName: approval.societyName,
-              timezone: approval.timezone,
-              validFrom: approval.valid_from,
-              validTo: approval.valid_to,
-              visitorName: approval.visitor_name,
-            }}
-            qrCode={approval.qrCode}
-          />
-        ) : (
-          <CodeDisplay
-            label={t('Entry code for {visitor}', {
-              visitor: approval.visitor_name ?? t('visitor'),
-            })}
-            qrCode={
-              <Image
-                alt={t('QR code for the visitor entry code')}
-                height={192}
-                src={approval.qrCode}
-                unoptimized
-                width={192}
-              />
-            }
-            singleUse
-            validity={
-              approval.valid_to
-                ? t('Valid until {date}', {
-                    date: formatVisitorDateTime(
-                      approval.valid_to,
-                      locale,
-                      approval.timezone,
-                    ),
-                  })
-                : undefined
-            }
-            value={approval.code}
-          />
-        )
-      ) : null}
-      <span aria-live="polite" className="sr-only" role="status">
-        {pending ? t('Working…') : ''}
-      </span>
-    </form>
+    <>
+      <form
+        className={className}
+        onChange={() => setDirty(true)}
+        onSubmit={submit}
+        ref={formRef}
+      >
+        {children}
+        {completed ? (
+          <button
+            className="min-h-12 w-fit rounded-md border border-rule-strong px-space-4 font-semibold"
+            onClick={startAnotherEntry}
+            type="button"
+          >
+            {t('Log another visitor')}
+          </button>
+        ) : null}
+        {formMessage ? (
+          <p
+            aria-live="polite"
+            className="text-caption text-danger"
+            role="status"
+          >
+            {t(formMessage)}
+          </p>
+        ) : null}
+        {result ? (
+          <p
+            aria-live="polite"
+            className={`text-caption ${result.ok ? 'text-ink-muted' : 'text-danger'}`}
+            role="status"
+          >
+            {result.message ? t(result.message) : ''}
+            {!result.ok && result.referenceId
+              ? ` ${t('Reference:')} ${result.referenceId}`
+              : ''}
+          </p>
+        ) : null}
+        {approval ? (
+          preApprovalShareAction &&
+          approval.id &&
+          approval.societyName &&
+          approval.timezone &&
+          approval.valid_from &&
+          approval.valid_to &&
+          approval.visitor_name ? (
+            <GuestPassShare
+              action={preApprovalShareAction}
+              details={{
+                id: approval.id,
+                code: approval.code,
+                societyName: approval.societyName,
+                timezone: approval.timezone,
+                validFrom: approval.valid_from,
+                validTo: approval.valid_to,
+                visitorName: approval.visitor_name,
+              }}
+              qrCode={approval.qrCode}
+            />
+          ) : (
+            <CodeDisplay
+              label={t('Entry code for {visitor}', {
+                visitor: approval.visitor_name ?? t('visitor'),
+              })}
+              qrCode={
+                <Image
+                  alt={t('QR code for the visitor entry code')}
+                  height={192}
+                  src={approval.qrCode}
+                  unoptimized
+                  width={192}
+                />
+              }
+              singleUse
+              validity={
+                approval.valid_to
+                  ? t('Valid until {date}', {
+                      date: formatVisitorDateTime(
+                        approval.valid_to,
+                        locale,
+                        approval.timezone,
+                      ),
+                    })
+                  : undefined
+              }
+              value={approval.code}
+            />
+          )
+        ) : null}
+        <span aria-live="polite" className="sr-only" role="status">
+          {pending ? t('Working…') : ''}
+        </span>
+      </form>
+      <UnsavedChangesPrompt
+        id={`${promptId}-unsaved`}
+        onCancel={unsavedChanges.cancelNavigation}
+        onLeave={() => {
+          setDirty(false);
+          unsavedChanges.confirmNavigation();
+        }}
+        open={unsavedChanges.isPromptOpen}
+      />
+    </>
   );
 }

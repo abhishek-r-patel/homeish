@@ -124,3 +124,62 @@ test('a blacklisted vendor can still be quoted after its warning', async ({
     page.getByText('Quote added. (synthetic, nothing saved)', { exact: true }),
   ).toBeVisible();
 });
+
+test('required rejection reason lives in the confirmation dialog', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/vendor');
+  await page.getByLabel('Fixture screen').selectOption('request');
+  await page.getByRole('button', { name: 'Reject', exact: true }).click();
+
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: 'Reject' })).toBeVisible();
+  await expect(
+    dialog.getByLabel('Reason for rejecting (required)'),
+  ).toBeVisible();
+  const confirm = dialog.getByRole('button', { name: 'Reject', exact: true });
+  await expect(confirm).toBeDisabled();
+  await dialog
+    .getByLabel('Reason for rejecting (required)')
+    .fill('Missing one quoted comparison.');
+  await expect(confirm).toBeEnabled();
+  await confirm.click();
+
+  await expect(page.getByText(/Request rejected\./)).toBeVisible();
+});
+
+test('purchase approval uses a primary confirmation action', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/vendor');
+  await page.getByLabel('Fixture role').selectOption('committee');
+  await page.getByLabel('Fixture screen').selectOption('request');
+  await page.getByRole('button', { name: 'Approve', exact: true }).click();
+
+  const dialog = page.getByRole('dialog');
+  const confirm = dialog.getByRole('button', { name: 'Approve', exact: true });
+  await expect(confirm).toHaveClass(/bg-brand/);
+  await expect(confirm).not.toHaveClass(/bg-danger/);
+  await confirm.click();
+  await expect(page.getByText(/Approval recorded\./)).toBeVisible();
+});
+
+test('quote and document actions use row menus', async ({ page }) => {
+  await page.goto('/fixtures/vendor');
+  await page.getByLabel('Fixture screen').selectOption('request');
+  await page.getByLabel('Fixture scenario').selectOption('draft_rule_unmet');
+  await page
+    .getByRole('button', { name: 'Actions for Volt Electricals' })
+    .click();
+  await page.getByRole('menuitem', { name: 'Select Volt Electricals' }).click();
+  await expect(page.getByText(/Quote selected\./)).toBeVisible();
+
+  await page.getByLabel('Fixture screen').selectOption('vendor');
+  await page.getByRole('button', { name: 'Actions for Trade licence' }).click();
+  await page.getByRole('menuitem', { name: 'Archive Trade licence' }).click();
+  const confirmDialog = page.getByRole('dialog');
+  await confirmDialog
+    .getByRole('button', { name: 'Archive Trade licence' })
+    .click();
+  await expect(page.getByText(/Document archived\./)).toBeVisible();
+});

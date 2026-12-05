@@ -236,19 +236,30 @@ export function ExpenseDecisionForm({
           ? t('Approve this expense and post it to the books?')
           : t('Reject this expense? It will not be posted.')
       }
+      confirmReason={
+        approve
+          ? undefined
+          : {
+              field: 'note',
+              label: t('Reason for rejecting'),
+              maxLength: 1000,
+            }
+      }
+      confirmVariant={approve ? 'primary' : 'destructive'}
       input={(data) => ({
         expenseId,
         approve,
         note: data.get('note') ?? '',
       })}
     >
-      <TextAreaInput
-        id={`${id}-note`}
-        label={approve ? t('Approval note') : t('Reason for rejecting')}
-        name="note"
-        required={!approve}
-        maxLength={1000}
-      />
+      {approve ? (
+        <TextAreaInput
+          id={`${id}-note`}
+          label={t('Approval note')}
+          name="note"
+          maxLength={1000}
+        />
+      ) : null}
     </ModuleActionForm>
   );
 }
@@ -272,6 +283,11 @@ export function ExpenseReverseForm({
       confirmMessage={t(
         'Record a reversing entry? The original entry stays in the books.',
       )}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason'),
+        maxLength: 1000,
+      }}
       input={(data) => ({
         entryId,
         reverseOn: data.get('reverseOn'),
@@ -287,13 +303,7 @@ export function ExpenseReverseForm({
         max={today}
         defaultValue={today}
       />
-      <TextAreaInput
-        id={`${id}-reason`}
-        label={t('Reason')}
-        name="reason"
-        required
-        maxLength={1000}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

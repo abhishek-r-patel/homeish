@@ -1,6 +1,7 @@
 // Committee action-plan workspace (plans, tasks, weekly timeline, summaries) and the read-only "My tasks" view.
 'use client';
 import { Button } from '@/components/ui/button';
+import { ActionMenu } from '@/components/ui/action-menu';
 import { StatusChip } from '@/components/ui/data-display';
 import { useUiTranslator } from '@/components/ui/language';
 import {
@@ -95,6 +96,8 @@ export function TaskItem({
   const dates = useToolkitDates();
   const [editing, setEditing] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const [removePending, setRemovePending] = useState(false);
+  const hasActionsMenu = Boolean(editable && action && deleteAction);
   return (
     <li
       className="grid min-w-0 gap-space-2 rounded-md border border-rule p-space-4"
@@ -178,7 +181,54 @@ export function TaskItem({
           </div>
         ) : null}
       </dl>
-      {editable && action ? (
+      {hasActionsMenu && !editing ? (
+        <div className="flex justify-end">
+          <ActionMenu
+            disabled={removePending}
+            items={[
+              {
+                id: `edit-${task.id}`,
+                label: t('Edit task'),
+                onSelect: () => setEditing(true),
+              },
+              {
+                destructive: true,
+                formId: `remove-${task.id}`,
+                label: t('Remove task'),
+              },
+            ]}
+            name={task.title}
+          />
+          <ModuleActionForm
+            action={deleteAction!}
+            submitLabel={t('Remove task')}
+            confirmMessage={t(
+              'Remove this task? Its history is retained and any linked meeting action stays unchanged.',
+            )}
+            confirmReason={{
+              field: 'reason',
+              label: t('Reason for removal'),
+              maxLength: 300,
+            }}
+            formId={`remove-${task.id}`}
+            hideSubmitButton
+            onPendingChange={setRemovePending}
+            onSaved={(_data, message) => {
+              onSaved?.(message ?? 'Task removed. Its history is retained.');
+            }}
+            input={(form) =>
+              actionTaskDeleteInputSchema.parse({
+                taskId: task.id,
+                expectedVersion: task.version,
+                reason: String(form.get('reason') ?? ''),
+              })
+            }
+          >
+            {null}
+          </ModuleActionForm>
+        </div>
+      ) : null}
+      {editable && action && (!hasActionsMenu || editing) ? (
         editing ? (
           <div className="grid gap-space-3">
             <TaskForm
@@ -204,7 +254,7 @@ export function TaskItem({
           </div>
         )
       ) : null}
-      {deleteAction ? (
+      {deleteAction && !hasActionsMenu ? (
         removing ? (
           <ModuleActionForm
             action={deleteAction}
@@ -212,6 +262,11 @@ export function TaskItem({
             confirmMessage={t(
               'Remove this task? Its history is retained and any linked meeting action stays unchanged.',
             )}
+            confirmReason={{
+              field: 'reason',
+              label: t('Reason for removal'),
+              maxLength: 300,
+            }}
             onSaved={(_data, message) => {
               onSaved?.(message ?? 'Task removed. Its history is retained.');
               setRemoving(false);
@@ -224,13 +279,6 @@ export function TaskItem({
               })
             }
           >
-            <TextAreaInput
-              id={`remove-${task.id}`}
-              name="reason"
-              label={t('Reason for removal')}
-              required
-              maxLength={300}
-            />
             <Button variant="secondary" onClick={() => setRemoving(false)}>
               {t('Cancel')}
             </Button>

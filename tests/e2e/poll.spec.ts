@@ -1,6 +1,6 @@
 // Exercise the representative ballot and read-only committee journeys with synthetic actions.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { confirmDialogAction, expect, test, type Page } from './fixtures';
 
 async function expectNoViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page })
@@ -32,16 +32,11 @@ test('resident reviews and submits a private ballot without exposing its choice'
   await expect(page.getByRole('list')).toContainText('Synthetic Candidate A');
   await expectNoViolations(page);
 
-  const dialogPromise = page.waitForEvent('dialog');
-  const submitPromise = page
-    .getByRole('button', { name: 'Confirm and submit ballot' })
-    .click();
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toBe(
+  await page.getByRole('button', { name: 'Confirm and submit ballot' }).click();
+  await expect(page.getByRole('dialog')).toContainText(
     'Submit this private ballot? You cannot change it after submission.',
   );
-  await dialog.accept();
-  await submitPromise;
+  await confirmDialogAction(page, 'Confirm and submit ballot');
 
   const acknowledgement = page.getByText(
     'Synthetic action complete. Nothing was saved.',
@@ -84,7 +79,6 @@ test('administrator edits a poll draft and committee members cannot manage it', 
 test('P46 settings, nomination and secret ballot controls stay usable on phones', async ({
   page,
 }) => {
-  page.on('dialog', (dialog) => dialog.accept());
   await page.goto('/fixtures/poll-election');
   const setting = page.getByRole('region', {
     name: 'Official voting setting',
@@ -123,6 +117,7 @@ test('P46 settings, nomination and secret ballot controls stay usable on phones'
   const ballot = page.getByRole('region', { name: 'Secret ballot' });
   await ballot.getByRole('checkbox', { name: 'Synthetic Candidate' }).check();
   await ballot.getByRole('button', { name: 'Submit secret ballot' }).click();
+  await confirmDialogAction(page, 'Submit secret ballot');
   await expect(ballot.getByRole('status')).toContainText('Ballot submitted');
 
   for (const width of [320, 390, 768, 1280]) {

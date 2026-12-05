@@ -73,6 +73,7 @@ export function AmenityCalendarSettings({
             <ModuleActionForm
               action={action}
               submitLabel={t('Save amenity calendar visibility')}
+              successFeedback="toast"
               input={(form) =>
                 amenityCalendarVisibilityInputSchema.parse({
                   identity: form.get('identity'),
@@ -103,6 +104,7 @@ export function AmenityCalendarSettings({
                 policy: form.get('depositPolicy'),
               })}
               submitLabel={t('Save deposit confirmation policy')}
+              successFeedback="toast"
             >
               <SelectInput
                 id={`${id}-deposit-policy`}

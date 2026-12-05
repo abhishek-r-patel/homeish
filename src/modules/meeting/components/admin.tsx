@@ -426,6 +426,7 @@ export function MeetingSettingsView({
           <ModuleActionForm
             action={action}
             submitLabel={t('Save settings')}
+            successFeedback="toast"
             input={(form) => {
               const values = settingsFormSchema.parse(
                 Object.fromEntries(form.entries()),

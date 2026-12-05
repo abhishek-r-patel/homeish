@@ -19,6 +19,7 @@ import {
 } from './admin';
 import { documentHref, type DocumentSelection } from './document-links';
 import { DocumentDownloadButton, type DocumentActions } from './files';
+import { DocumentFormDialog } from './form-dialog';
 import { useDocumentPresentation } from './presentation';
 import type { DocumentMode } from './workspace';
 
@@ -161,20 +162,44 @@ export function DocumentDetailPanel({
           ))}
         </ol>
         {canEdit ? (
-          <>
-            <h3 className="text-subheading">{t('Publish a new version')}</h3>
-            <DocumentVersionForm
-              document={document}
-              actions={actions}
-              request={request}
-            />
-            <h3 className="text-subheading">{t('Edit details')}</h3>
-            <DocumentDetailsForm document={document} action={actions.update} />
+          <div className="grid gap-space-4">
+            <div className="grid gap-space-3 medium:grid-cols-2">
+              <DocumentFormDialog
+                actionLabel={t('Publish a new version')}
+                title={t('Publish a new version')}
+                triggerVariant="primary"
+              >
+                {({ onSaved, onDirtyChange, onPendingChange }) => (
+                  <DocumentVersionForm
+                    document={document}
+                    actions={actions}
+                    request={request}
+                    onDirtyChange={onDirtyChange}
+                    onPendingChange={onPendingChange}
+                    onSaved={onSaved}
+                  />
+                )}
+              </DocumentFormDialog>
+              <DocumentFormDialog
+                actionLabel={t('Edit details')}
+                title={t('Edit details for {title}', { title: document.title })}
+              >
+                {({ onSaved, onDirtyChange, onPendingChange }) => (
+                  <DocumentDetailsForm
+                    document={document}
+                    action={actions.update}
+                    onDirtyChange={onDirtyChange}
+                    onPendingChange={onPendingChange}
+                    onSaved={onSaved}
+                  />
+                )}
+              </DocumentFormDialog>
+            </div>
             <DocumentArchiveForm
               document={document}
               action={actions.setArchived}
             />
-          </>
+          </div>
         ) : null}
         <a
           href={documentHref(baseHref, { ...selection, document: undefined })}

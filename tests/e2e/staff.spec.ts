@@ -122,12 +122,16 @@ test('resident, administrator and guard complete staff workflows accessibly', as
       .getByRole('listitem')
       .filter({ hasText: 'Needs ladder safety training.' }),
   ).toBeVisible();
-  page.once('dialog', (dialog) => void dialog.accept());
-  await admin
+  const deleteNote = admin
     .getByRole('listitem')
     .filter({ hasText: 'Fixed the lobby lights quickly.' })
-    .getByRole('button', { name: 'Delete note' })
-    .click();
+    .getByRole('button', { name: 'Delete note' });
+  await deleteNote.click();
+  const deleteDialog = page.getByRole('dialog');
+  await expect(
+    deleteDialog.getByRole('button', { name: 'Cancel' }),
+  ).toBeFocused();
+  await deleteDialog.getByRole('button', { name: 'Delete note' }).click();
   await expect(admin.getByText('Fixed the lobby lights quickly.')).toHaveCount(
     0,
   );

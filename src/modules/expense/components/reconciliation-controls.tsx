@@ -122,7 +122,6 @@ export function StatementCancelForm({
   action?: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={action}
@@ -130,15 +129,14 @@ export function StatementCancelForm({
       confirmMessage={t(
         'Cancel this statement item? It stays on record with your reason.',
       )}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason for cancelling'),
+        maxLength: 1000,
+      }}
       input={(data) => ({ itemId, reason: data.get('reason') })}
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        label={t('Reason for cancelling')}
-        name="reason"
-        required
-        maxLength={1000}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

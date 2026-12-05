@@ -1,7 +1,13 @@
 // Verify synthetic moving journeys, private files, role projections and accessible screen states.
 import AxeBuilder from '@axe-core/playwright';
 import { z } from 'zod';
-import { expect, test, type Page, type Route } from './fixtures';
+import {
+  confirmDialogAction,
+  expect,
+  test,
+  type Page,
+  type Route,
+} from './fixtures';
 
 const SOCIETY_ID = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const OTHER_MOVE_ID = 'f0d55fc3-0751-4b79-86c1-5b3e25942392';
@@ -313,10 +319,10 @@ test('move-out blocks positive dues, retains failures for retry, and expires pri
   await page
     .getByLabel('Signatory designation (required)')
     .fill('Society Secretary');
-  page.once('dialog', (dialog) => dialog.accept());
   await page
     .getByRole('button', { name: 'Issue Numbered Certificate', exact: true })
     .click();
+  await confirmDialogAction(page, 'Issue Numbered Certificate');
   const certificate = page.getByRole('region', {
     name: 'Conditional handover and certificate',
   });
@@ -326,10 +332,10 @@ test('move-out blocks positive dues, retains failures for retry, and expires pri
   await expect(
     page.getByRole('button', { name: 'View Move-out NOC', exact: true }),
   ).toHaveCount(0);
-  page.once('dialog', (dialog) => dialog.accept());
   await page
     .getByRole('button', { name: 'Issue Numbered Certificate', exact: true })
     .click();
+  await confirmDialogAction(page, 'Issue Numbered Certificate');
   await expect(
     details.getByText('Available in private documents'),
   ).toBeVisible();

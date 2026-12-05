@@ -1,11 +1,10 @@
 // Verify rules acknowledgement, immutable fee snapshots and full-credit cancellation controls.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from './fixtures';
+import { confirmDialogAction, expect, test } from './fixtures';
 test('amenity bookings retain accepted rules and fees when an administrator changes the schedule', async ({
   page,
 }) => {
   await page.goto('/fixtures/amenity');
-  page.on('dialog', (dialog) => void dialog.accept());
   const definition = page.getByRole('region', { name: 'Amenity definition' });
   await definition.getByLabel('Amenity name').fill('Hall');
   await definition.getByLabel('Maximum guests per booking').fill('4');
@@ -61,11 +60,12 @@ test('amenity bookings retain accepted rules and fees when an administrator chan
     name: 'Administrator cancellation',
   });
   await adminCancel
-    .getByLabel('Administrator cancellation reason')
-    .fill('Maintenance closure');
-  await adminCancel
     .getByRole('button', { name: 'Cancel booking', exact: true })
     .click();
+  await confirmDialogAction(page, 'Cancel booking', {
+    label: 'Administrator cancellation reason (required)',
+    value: 'Maintenance closure',
+  });
   await expect(
     page.getByText('Status: cancelled', { exact: true }),
   ).toBeVisible();

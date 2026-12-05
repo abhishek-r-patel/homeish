@@ -39,6 +39,7 @@ function AlertsForm({
     <ModuleActionForm
       action={action}
       submitLabel={t('Save alert setting')}
+      successFeedback="toast"
       input={() =>
         communityPreferencesInputSchema.parse({ newListingAlerts: checked })
       }

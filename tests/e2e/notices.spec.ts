@@ -203,8 +203,12 @@ test('committee proposes planning details and an admin accepts them', async ({
     page.getByRole('button', { name: 'Accept proposal' }),
   ).toHaveCount(0);
   await page.getByLabel('Fixture role').selectOption('admin');
-  page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Accept proposal' }).click();
+  const confirmDialog = page.getByRole('dialog');
+  await expect(
+    confirmDialog.getByRole('button', { name: 'Cancel' }),
+  ).toBeFocused();
+  await confirmDialog.getByRole('button', { name: 'Accept proposal' }).click();
   await expect(
     page.getByRole('region', { name: 'Official planning details' }),
   ).toContainText('Garden board');

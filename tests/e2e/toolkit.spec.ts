@@ -87,7 +87,12 @@ test('action plans show summaries, a weekly timeline and protect linked meeting 
     name: 'Check fire-safety equipment and emergency contacts',
   });
   await expect(linked).toContainText('Upcoming');
-  await linked.getByRole('button', { name: 'Edit task' }).click();
+  await linked
+    .getByRole('button', {
+      name: 'Actions for Check fire-safety equipment and emergency contacts',
+    })
+    .click();
+  await page.getByRole('menuitem', { name: 'Edit task' }).click();
   await expect(
     linked.getByLabel('Status').locator('option[value="done"]'),
   ).toBeDisabled();
@@ -139,13 +144,30 @@ test('admin removes a task with a reason and confirmation; committee cannot remo
   const task = page.getByRole('listitem', {
     name: 'Check fire-safety equipment and emergency contacts',
   });
-  await task.getByRole('button', { name: 'Remove task', exact: true }).click();
-  await task.getByLabel('Reason for removal').fill('Duplicate planning task');
-  page.once('dialog', (dialog) => dialog.dismiss());
-  await task.getByRole('button', { name: 'Remove task', exact: true }).click();
+  await task
+    .getByRole('button', {
+      name: 'Actions for Check fire-safety equipment and emergency contacts',
+    })
+    .click();
+  await page.getByRole('menuitem', { name: 'Remove task' }).click();
+  let dialog = page.getByRole('dialog');
+  await dialog
+    .getByLabel('Reason for removal (required)')
+    .fill('Duplicate planning task');
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(task).toBeVisible();
-  page.once('dialog', (dialog) => dialog.accept());
-  await task.getByRole('button', { name: 'Remove task', exact: true }).click();
+
+  await task
+    .getByRole('button', {
+      name: 'Actions for Check fire-safety equipment and emergency contacts',
+    })
+    .click();
+  await page.getByRole('menuitem', { name: 'Remove task' }).click();
+  dialog = page.getByRole('dialog');
+  await dialog
+    .getByLabel('Reason for removal (required)')
+    .fill('Duplicate planning task');
+  await dialog.getByRole('button', { name: 'Remove task' }).click();
   await expect(task).toHaveCount(0);
   await expect(
     page

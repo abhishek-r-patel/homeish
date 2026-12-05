@@ -190,6 +190,12 @@ function WorkOrderManage({
           confirmMessage={t(
             'Cancel this work order? It stays in the register with the reason.',
           )}
+          confirmReason={{
+            field: 'reason',
+            helpText: t('This reason is recorded in the audit log.'),
+            label: t('Reason for cancelling'),
+            maxLength: 500,
+          }}
           input={(form) =>
             vendorWorkOrderStatusInputSchema.parse({
               workOrderId: order.id,
@@ -200,14 +206,7 @@ function WorkOrderManage({
             })
           }
         >
-          <TextAreaInput
-            id={`${id}-reason`}
-            name="reason"
-            label={t('Reason for cancelling')}
-            helpText={t('This reason is recorded in the audit log.')}
-            required
-            maxLength={500}
-          />
+          {null}
         </ModuleActionForm>
       </MoreForm>
     </div>

@@ -38,6 +38,7 @@ export function PollSettingsView({
         <ModuleActionForm
           action={action}
           submitLabel={t('Save settings')}
+          successFeedback="toast"
           input={(form) =>
             pollSettingsInputSchema.parse({
               tenant_voting_default: form.get('tenantVotingDefault') === 'true',

@@ -128,6 +128,7 @@ export function MoveClearancePanel({
                 confirmMessage={t(
                   'Approve this conditional handover? Current dues and all required evidence are rechecked; unit money remains unpaid.',
                 )}
+                confirmVariant="primary"
                 submitLabel={t('Approve Handover')}
                 input={() =>
                   clearanceHandoverActionInputSchema.parse({
@@ -216,6 +217,7 @@ export function MoveClearancePanel({
           confirmMessage={t(
             'Issue this numbered certificate after a fresh dues recheck and exact PDF verification?',
           )}
+          confirmVariant="primary"
           idempotent
           submitDisabled={!designation}
           submitLabel={t('Issue Numbered Certificate')}

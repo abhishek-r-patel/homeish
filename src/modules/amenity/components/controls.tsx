@@ -326,7 +326,6 @@ export function AmenityCancellationForm({
   admin: boolean;
   action?: ModuleFormAction;
 }) {
-  const id = useId();
   const { t } = useAmenityCopy();
   return (
     <ModuleActionForm
@@ -335,20 +334,21 @@ export function AmenityCancellationForm({
       confirmMessage={t(
         'Cancel this booking and credit any fee to the unit ledger?',
       )}
+      confirmReason={
+        admin
+          ? {
+              field: 'reason',
+              label: t('Administrator cancellation reason'),
+              maxLength: 500,
+            }
+          : undefined
+      }
       input={(data) => ({
         bookingId: booking.id,
         reason: admin ? data.get('reason') : null,
       })}
     >
-      {admin ? (
-        <TextInput
-          id={id}
-          label={t('Administrator cancellation reason')}
-          name="reason"
-          required
-          maxLength={500}
-        />
-      ) : null}
+      {null}
     </ModuleActionForm>
   );
 }
