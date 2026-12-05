@@ -32,7 +32,7 @@ test('billing setup fits phones and remains accessible through charge editing', 
     .click();
   await expect(dialog).not.toBeVisible();
   await expect(
-    page.getByText('Per square foot - INR 1.25', { exact: true }),
+    page.getByText('Per Square Foot - INR 1.25', { exact: true }),
   ).toBeVisible();
   await page
     .getByRole('button', { name: 'Edit Area maintenance', exact: true })
@@ -158,7 +158,10 @@ test('society admins can set per-society due day and rounding preferences', asyn
   page,
 }) => {
   await page.goto('/fixtures/billing');
-  await page.getByLabel('Monthly Due Date').selectOption('last_day');
+  const dueDate = page.getByLabel('Monthly Due Date');
+  await dueDate.selectOption({ label: '1st of Each Month' });
+  await expect(dueDate).toHaveValue('1');
+  await dueDate.selectOption({ label: 'Last Day of Each Month' });
   await page.getByLabel('Per-square-foot Rounding').selectOption('paise');
   await page.getByLabel('Email bill PDF when published').uncheck();
   await page

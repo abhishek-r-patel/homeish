@@ -45,6 +45,34 @@ test('shows four figures, quick actions, Coming up and both activity lists', asy
   await expect(page.getByRole('img', { name: /Collected %: / })).toBeVisible();
 });
 
+test('keeps dashboard currency amounts on one line across screen widths', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/admin-home');
+  const today = page.getByRole('region', { name: 'Today' });
+  const amounts = [
+    today.locator('a.holo-surface .text-display'),
+    today.getByRole('link', { name: /Outstanding/ }).locator('.text-display'),
+  ];
+
+  for (const width of [320, 360, 600, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const amount of amounts) {
+      await expect
+        .poll(() =>
+          amount.evaluate((element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            return new Set(
+              [...range.getClientRects()].map((rect) => Math.round(rect.top)),
+            ).size;
+          }),
+        )
+        .toBe(1);
+    }
+  }
+});
+
 test('shows the collections holo card and module icons in the admin frame', async ({
   page,
 }) => {
@@ -126,10 +154,10 @@ test('marks failed sections unavailable with a retry instead of showing zero', a
   await page.goto('/fixtures/admin-home?state=unavailable');
   const today = page.getByRole('region', { name: 'Today' });
   await expect(
-    today.getByRole('link', { name: /Open requests.*Unavailable/ }),
+    today.getByRole('link', { name: /Open Requests.*Unavailable/ }),
   ).toHaveAttribute('href', '/admin');
   await expect(
-    today.getByRole('link', { name: /Visitors today/ }),
+    today.getByRole('link', { name: /Visitors Today/ }),
   ).toContainText('12');
   for (const name of ['Society Activity', 'Admin Actions']) {
     await expect(
@@ -148,7 +176,7 @@ test('explains empty, suspended and loading states', async ({ page }) => {
   await expect(page.getByText('Your Week Is Clear')).toBeVisible();
   await expect(page.getByText('No Recent Activity')).toBeVisible();
   await expect(page.getByText('No Admin Actions This Week')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Visitors today/ })).toHaveCount(
+  await expect(page.getByRole('link', { name: /Visitors Today/ })).toHaveCount(
     0,
   );
   await page.goto('/fixtures/admin-home?state=suspended');
