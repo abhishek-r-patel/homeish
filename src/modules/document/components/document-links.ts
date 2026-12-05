@@ -1,4 +1,6 @@
-// Build document workspace links without crossing the client boundary.
+// Share document pagination and workspace links between server and client.
+export const DOCUMENT_PAGE_SIZE = 25;
+
 export type DocumentSelection = {
   folder?: string;
   unit?: string;

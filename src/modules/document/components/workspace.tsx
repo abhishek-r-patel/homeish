@@ -27,7 +27,11 @@ import {
 } from '@/components/ui/feedback';
 import { DEFAULT_DOCUMENT_ACTIONS, type DocumentActions } from './files';
 import { DocumentDetailPanel, DocumentRow } from './document-list-panels';
-import { documentHref, type DocumentSelection } from './document-links';
+import {
+  DOCUMENT_PAGE_SIZE,
+  documentHref,
+  type DocumentSelection,
+} from './document-links';
 import { useDocumentPresentation } from './presentation';
 import {
   type GovernanceActions,
@@ -43,7 +47,6 @@ export type DocumentMode = 'resident' | 'management';
 export type DocumentRouteStateKind =
   'loading' | 'disabled' | 'denied' | 'not_found' | 'error';
 
-export const DOCUMENT_PAGE_SIZE = 25;
 const linkClass =
   'inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus';
 
