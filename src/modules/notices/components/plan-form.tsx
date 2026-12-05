@@ -236,6 +236,7 @@ export function NoticePlanProposals({
                             )
                           : t('Reject this planning proposal?')
                       }
+                      confirmVariant={accept ? 'primary' : 'destructive'}
                       submitVariant="secondary"
                     />
                   ))}

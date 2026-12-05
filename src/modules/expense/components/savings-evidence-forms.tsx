@@ -112,7 +112,6 @@ export function ExpenseSavingsEvidenceVoidForm({
   action?: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={action}
@@ -121,18 +120,17 @@ export function ExpenseSavingsEvidenceVoidForm({
       confirmMessage={t(
         'Void this evidence? It stays in history and stops counting toward realised savings.',
       )}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason'),
+        maxLength: 500,
+      }}
       input={(data) => ({
         evidenceId,
         reason: data.get('reason'),
       })}
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason')}
-        required
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

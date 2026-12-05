@@ -120,6 +120,7 @@ export function ExpenseBudgetApprovalForm({
         'Approve this budget? The original figures will be locked and later corrections must be recorded as changes.',
       )}
       submitLabel={t('Approve budget')}
+      confirmVariant="primary"
       input={(data) => ({
         budgetId: budget.id,
         approvedBody: data.get('approvedBody'),
@@ -151,7 +152,6 @@ export function ExpenseBudgetDiscardForm({
   action?: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   const budget = workspace.budget;
   if (!budget || budget.status !== 'draft') return null;
   return (
@@ -162,19 +162,18 @@ export function ExpenseBudgetDiscardForm({
       confirmMessage={t(
         'Discard this draft? The record and reason stay in history.',
       )}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason'),
+        maxLength: 500,
+      }}
       input={(data) => ({
         budgetId: budget.id,
         reason: data.get('reason'),
         expectedVersion: budget.version,
       })}
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason')}
-        required
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

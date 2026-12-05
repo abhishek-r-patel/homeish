@@ -52,16 +52,12 @@ test('administrator records a proxy, sees quorum and publishes minutes', async (
     page.getByText(SYNTHETIC_SUCCESS, { exact: true }).first(),
   ).toBeVisible();
 
-  const dialogPromise = page.waitForEvent('dialog');
-  const publishPromise = page
-    .getByRole('button', { name: 'Publish minutes' })
-    .click();
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toBe(
+  await page.getByRole('button', { name: 'Publish minutes' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText(
     'Publish these minutes? They cannot be changed afterwards and invitees will be notified.',
   );
-  await dialog.accept();
-  await publishPromise;
+  await dialog.getByRole('button', { name: 'Publish minutes' }).click();
   await expect(
     page
       .locator('form')
@@ -99,13 +95,10 @@ test('administrator uses duration estimates and meeting agenda templates', async
   await page
     .getByLabel('Use an agenda template (optional)')
     .selectOption({ label: 'Annual meeting standard' });
-  const applyPromise = page
-    .getByRole('button', { name: 'Apply template' })
-    .click();
-  const replaceDialog = await page.waitForEvent('dialog');
-  expect(replaceDialog.message()).toContain('Replace the current agenda?');
-  await replaceDialog.accept();
-  await applyPromise;
+  await page.getByRole('button', { name: 'Apply template' }).click();
+  const replaceDialog = page.getByRole('dialog');
+  await expect(replaceDialog).toContainText('Replace the current agenda?');
+  await replaceDialog.getByRole('button', { name: 'Apply template' }).click();
   const meetingForm = page
     .locator('form')
     .filter({ has: page.getByRole('button', { name: 'Save changes' }) });
@@ -123,7 +116,7 @@ test('administrator uses duration estimates and meeting agenda templates', async
   await templateForm.getByLabel('Agenda item 1 title').fill('Open meeting');
   await templateForm.getByRole('button', { name: 'Create template' }).click();
   await expect(
-    page.getByText(SYNTHETIC_SUCCESS, { exact: true }),
+    templateForm.getByText(SYNTHETIC_SUCCESS, { exact: true }),
   ).toBeVisible();
   for (const width of [640, 320]) {
     await page.setViewportSize({ width, height: 900 });

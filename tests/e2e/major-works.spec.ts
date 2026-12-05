@@ -1,11 +1,10 @@
 // Verify P40.9 and P50.1 controls at supported widths and accessibility states.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from './fixtures';
+import { confirmDialogAction, expect, test } from './fixtures';
 
 test('repair forecast and project controls stay usable on phones', async ({
   page,
 }) => {
-  page.on('dialog', (dialog) => dialog.accept());
   await page.goto('/fixtures/major-works');
 
   const forecast = page.getByRole('region', { name: 'Repair forecast item' });
@@ -75,6 +74,7 @@ test('repair forecast and project controls stay usable on phones', async ({
   );
   await criteria.getByLabel('Scoring action').selectOption('open');
   await criteria.getByRole('button', { name: 'Update scoring state' }).click();
+  await confirmDialogAction(page, 'Update scoring state');
   await expect(criteria.getByRole('status').nth(1)).toContainText(
     'Scoring state updated',
   );
@@ -147,6 +147,7 @@ test('repair forecast and project controls stay usable on phones', async ({
     'Redevelopment milestone saved',
   );
   await page.getByRole('button', { name: 'Archive proposal' }).click();
+  await confirmDialogAction(page, 'Archive proposal');
   await expect(
     page.getByRole('region', { name: 'Proposal archive' }).getByRole('status'),
   ).toContainText('Proposal archived');

@@ -108,6 +108,7 @@ export function ExpenseMonthCloseForm({
       confirmMessage={t(
         'Close this month? No entries can be added or reversed in it until an administrator reopens it.',
       )}
+      confirmVariant="primary"
       input={() => ({ month })}
     >
       {null}

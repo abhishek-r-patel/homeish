@@ -44,6 +44,12 @@ const unitAudienceOptions = DOCUMENT_UNIT_AUDIENCES.map((value) => ({
   label: DOCUMENT_UNIT_AUDIENCE_LABELS[value],
 }));
 
+type DocumentFormLifecycle = {
+  onDirtyChange?: (dirty: boolean) => void;
+  onPendingChange?: (pending: boolean) => void;
+  onSaved?: (message?: string) => void;
+};
+
 function text(form: FormData, name: string) {
   const value = form.get(name);
   return typeof value === 'string' ? value : '';
@@ -52,16 +58,22 @@ function text(form: FormData, name: string) {
 export function DocumentFolderForm({
   folder,
   action,
+  onDirtyChange,
+  onPendingChange,
+  onSaved,
 }: {
   folder: DocumentFolder | null;
   action: DocumentActions['saveFolder'];
-}) {
+} & DocumentFormLifecycle) {
   const { t } = useDocumentPresentation();
   const id = useId();
   const [audience, setAudience] = useState(folder?.audience ?? 'all_residents');
   return (
     <ModuleActionForm
       action={action}
+      onDirtyChange={onDirtyChange}
+      onPendingChange={onPendingChange}
+      onSaved={(_data, message) => onSaved?.(message)}
       submitLabel={
         folder ? t('Save {name}', { name: folder.name }) : t('Add folder')
       }
@@ -142,13 +154,16 @@ export function DocumentPublishForm({
   unitId,
   actions,
   request,
+  onDirtyChange,
+  onPendingChange,
+  onSaved,
 }: {
   workspace: DocumentWorkspace;
   folderId: string | null;
   unitId: string | null;
   actions: DocumentActions;
   request?: typeof fetch;
-}) {
+} & DocumentFormLifecycle) {
   const { t } = useDocumentPresentation();
   const id = useId();
   const folders = workspace.folders.filter((folder) => !folder.archived_at);
@@ -162,7 +177,12 @@ export function DocumentPublishForm({
       idempotent
       submitLabel={t('Publish document')}
       submitDisabled={!file}
-      onSaved={() => setFile(null)}
+      onDirtyChange={onDirtyChange}
+      onPendingChange={onPendingChange}
+      onSaved={(_data, message) => {
+        setFile(null);
+        onSaved?.(message);
+      }}
       input={(form, clientRequestId) => {
         const unit = target === 'unit';
         return documentCreateInputSchema.parse({
@@ -259,11 +279,14 @@ export function DocumentVersionForm({
   document,
   actions,
   request,
+  onDirtyChange,
+  onPendingChange,
+  onSaved,
 }: {
   document: DocumentItem;
   actions: DocumentActions;
   request?: typeof fetch;
-}) {
+} & DocumentFormLifecycle) {
   const { t } = useDocumentPresentation();
   const id = useId();
   const [file, setFile] = useState<UploadedDocumentFile | null>(null);
@@ -272,7 +295,12 @@ export function DocumentVersionForm({
       action={actions.addVersion}
       submitLabel={t('Publish new version')}
       submitDisabled={!file}
-      onSaved={() => setFile(null)}
+      onDirtyChange={onDirtyChange}
+      onPendingChange={onPendingChange}
+      onSaved={(_data, message) => {
+        setFile(null);
+        onSaved?.(message);
+      }}
       input={(form) =>
         documentVersionInputSchema.parse({
           documentId: document.id,
@@ -302,15 +330,21 @@ export function DocumentVersionForm({
 export function DocumentDetailsForm({
   document,
   action,
+  onDirtyChange,
+  onPendingChange,
+  onSaved,
 }: {
   document: DocumentItem;
   action: DocumentActions['update'];
-}) {
+} & DocumentFormLifecycle) {
   const { t } = useDocumentPresentation();
   const id = useId();
   return (
     <ModuleActionForm
       action={action}
+      onDirtyChange={onDirtyChange}
+      onPendingChange={onPendingChange}
+      onSaved={(_data, message) => onSaved?.(message)}
       submitLabel={t('Save details')}
       input={(form) =>
         documentUpdateInputSchema.parse({

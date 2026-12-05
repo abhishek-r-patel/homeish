@@ -1,12 +1,11 @@
 // Verify account setup, threshold approval, reversals, vouchers, bank reconciliation,
 // petty-cash counts, mobile layout and accessibility.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from './fixtures';
+import { confirmDialogAction, expect, test } from './fixtures';
 
 test('expenses above the threshold wait for approval and posted entries reverse', async ({
   page,
 }) => {
-  page.on('dialog', (dialog) => dialog.accept());
   await page.goto('/fixtures/expense');
   const setup = page.getByRole('region', { name: 'Add account' });
   await setup.getByLabel('Account name').fill('Main bank');
@@ -33,11 +32,15 @@ test('expenses above the threshold wait for approval and posted entries reverse'
   await expect(pending).toContainText('Pending: Lift vendor');
   await expect(balances).toContainText('Rs. 100000.00');
   await pending.getByRole('button', { name: 'Approve and post' }).click();
+  await confirmDialogAction(page, 'Approve and post');
   await expect(balances).toContainText('Main bank balance: Rs. 40000.00');
 
   const book = page.getByRole('region', { name: 'Book' });
-  await book.getByLabel('Reason').fill('Duplicate bill');
   await book.getByRole('button', { name: 'Record reversal' }).click();
+  await confirmDialogAction(page, 'Record reversal', {
+    label: 'Reason (required)',
+    value: 'Duplicate bill',
+  });
   await expect(book).toContainText('Entry: Reversal of Paid Lift vendor');
   await expect(balances).toContainText('Main bank balance: Rs. 100000.00');
 
@@ -53,7 +56,6 @@ test('expenses above the threshold wait for approval and posted entries reverse'
 test('book entries carry vouchers, statement items match or cancel and petty cash counts show differences', async ({
   page,
 }) => {
-  page.on('dialog', (dialog) => dialog.accept());
   await page.goto('/fixtures/expense');
   const setup = page.getByRole('region', { name: 'Add account' });
   await setup.getByLabel('Account name').fill('Main bank');
@@ -88,8 +90,11 @@ test('book entries carry vouchers, statement items match or cancel and petty cas
   await expect(items.nth(1).getByRole('button', { name: 'Match' })).toHaveCount(
     0,
   );
-  await items.nth(1).getByLabel('Reason for cancelling').fill('Bank error');
   await items.nth(1).getByRole('button', { name: 'Cancel item' }).click();
+  await confirmDialogAction(page, 'Cancel item', {
+    label: 'Reason for cancelling (required)',
+    value: 'Bank error',
+  });
   await expect(items.nth(1)).toContainText('Cancelled: Bank error');
 
   const petty = page.getByRole('region', { name: 'Petty cash' });
@@ -214,8 +219,8 @@ test('P42 category, mapping and savings controls stay usable on phones', async (
   const approvalForm = budget
     .getByRole('button', { name: 'Approve budget' })
     .locator('xpath=ancestor::form');
-  page.once('dialog', (dialog) => dialog.accept());
   await approvalForm.getByRole('button', { name: 'Approve budget' }).click();
+  await confirmDialogAction(page, 'Approve budget');
   await expect(
     approvalForm.getByRole('status').filter({ hasText: 'Budget approved' }),
   ).toContainText('Budget approved');

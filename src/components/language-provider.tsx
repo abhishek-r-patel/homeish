@@ -21,6 +21,7 @@ import {
   type LanguageContextValue,
   type LanguageChangeResult,
 } from './language-context';
+import { ConfirmDialog } from './ui/dialog';
 
 type LanguageMode = 'account' | 'device';
 
@@ -127,8 +128,12 @@ export function LanguageProvider({
   const locale = localeState.locale;
   const activeLocale = locale === 'hi' && !hindiAvailable ? 'en' : locale;
   const [pending, setPending] = useState(false);
+  const [pendingLocale, setPendingLocale] = useState<Locale | null>(null);
   const changeInProgress = useRef(false);
   const initialFormValues = useRef(new WeakMap<FormControl, FormValue>());
+  const pendingResolution = useRef<
+    ((result: LanguageChangeResult) => void) | null
+  >(null);
 
   useEffect(() => {
     document.documentElement.lang = activeLocale;
@@ -160,25 +165,13 @@ export function LanguageProvider({
       document.removeEventListener('focusin', captureInitialFormValue);
   }, []);
 
-  const changeLocale = useCallback(
+  const saveLocale = useCallback(
     async (nextLocale: Locale): Promise<LanguageChangeResult> => {
       if (nextLocale === 'hi' && !hindiAvailable) {
         return { status: 'cancelled' };
       }
       if (nextLocale === activeLocale) return { status: 'saved' };
       if (changeInProgress.current) return { status: 'cancelled' };
-
-      if (
-        hasUnsavedFormChanges(initialFormValues.current) &&
-        !window.confirm(
-          translateMessage(
-            activeLocale,
-            'You have unsaved changes. Change the language and keep editing?',
-          ),
-        )
-      ) {
-        return { status: 'cancelled' };
-      }
 
       changeInProgress.current = true;
       setPending(true);
@@ -206,6 +199,21 @@ export function LanguageProvider({
     },
     [activeLocale, hindiAvailable, initialLocale, mode, router],
   );
+  const changeLocale = useCallback(
+    (nextLocale: Locale): Promise<LanguageChangeResult> => {
+      if (
+        nextLocale === activeLocale ||
+        !hasUnsavedFormChanges(initialFormValues.current)
+      ) {
+        return saveLocale(nextLocale);
+      }
+      return new Promise((resolve) => {
+        pendingResolution.current = resolve;
+        setPendingLocale(nextLocale);
+      });
+    },
+    [activeLocale, saveLocale],
+  );
   const translate = useCallback(
     (source: string, values?: MessageValues) =>
       translateMessage(activeLocale, source, values),
@@ -223,6 +231,32 @@ export function LanguageProvider({
   return (
     <LanguageContext.Provider value={value}>
       {children}
+      <ConfirmDialog
+        actionLabel={translateMessage(activeLocale, 'Change language')}
+        description={translateMessage(
+          activeLocale,
+          'Your open form has unsaved changes. Change the language anyway?',
+        )}
+        id="language-change-confirmation"
+        loading={pending}
+        onConfirm={() => {
+          const nextLocale = pendingLocale;
+          const resolve = pendingResolution.current;
+          pendingResolution.current = null;
+          setPendingLocale(null);
+          if (!nextLocale || !resolve) return;
+          void saveLocale(nextLocale).then(resolve);
+        }}
+        onOpenChange={(open) => {
+          if (open || !pendingLocale) return;
+          pendingResolution.current?.({ status: 'cancelled' });
+          pendingResolution.current = null;
+          setPendingLocale(null);
+        }}
+        open={pendingLocale !== null}
+        title={translateMessage(activeLocale, 'Change language?')}
+        variant="primary"
+      />
     </LanguageContext.Provider>
   );
 }

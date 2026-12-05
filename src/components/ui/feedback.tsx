@@ -287,6 +287,14 @@ export function Skeleton({ label, rows = 3 }: SkeletonProps) {
   );
 }
 
+export function RouteLoading() {
+  return (
+    <section className="mx-auto grid min-h-80 w-full max-w-content-default content-start px-space-4 py-space-6">
+      <Skeleton rows={6} />
+    </section>
+  );
+}
+
 type SpinnerProps = {
   label?: string;
 };

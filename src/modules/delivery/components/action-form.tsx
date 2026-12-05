@@ -2,9 +2,10 @@
 'use client';
 
 import { useUiTranslator } from '@/components/ui/language';
-import { useRef, useState, useTransition } from 'react';
+import { useId, useRef, useState, useTransition } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import type { ServerActionResult } from '@/core/actions/server-action';
+import { UnsavedChangesPrompt, useUnsavedChanges } from '@/components/ui/forms';
 
 export type DeliveryFormAction = (
   formData: FormData,
@@ -14,21 +15,26 @@ export function DeliveryActionForm({
   action,
   children,
   className,
+  protectUnsavedChanges = true,
   requestIdStorageKey,
 }: {
   action: DeliveryFormAction;
   children: ReactNode;
   className?: string;
+  protectUnsavedChanges?: boolean;
   requestIdStorageKey?: string;
 }) {
   const { translate: t, translateFeedback } = useUiTranslator();
   const formRef = useRef<HTMLFormElement>(null);
+  const promptId = useId();
   const [result, setResult] = useState<ServerActionResult<unknown> | null>(
     null,
   );
   const [message, setMessage] = useState<string | null>(null);
   const [completed, setCompleted] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [dirty, setDirty] = useState(false);
+  const unsavedChanges = useUnsavedChanges(dirty && protectUnsavedChanges);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,6 +65,7 @@ export function DeliveryActionForm({
       try {
         const nextResult = await action(formData);
         setResult(nextResult);
+        if (nextResult.ok) setDirty(false);
         if (nextResult.ok && requestIdStorageKey) {
           setCompleted(true);
           try {
@@ -84,47 +91,64 @@ export function DeliveryActionForm({
       setResult(null);
       setMessage(null);
       setCompleted(false);
+      setDirty(false);
     } catch {
       setMessage('Could not reset the form. Refresh before creating another.');
     }
   }
 
   return (
-    <form className={className} onSubmit={submit} ref={formRef}>
-      {children}
-      {completed ? (
-        <button
-          className="min-h-12 w-fit rounded-md border border-rule-strong px-space-4 font-semibold"
-          onClick={startAnotherEntry}
-          type="button"
-        >
-          {t('Log another delivery')}
-        </button>
-      ) : null}
-      {message ? (
-        <p
-          aria-live="polite"
-          className="text-caption text-danger"
-          role="status"
-        >
-          {translateFeedback(message)}
-        </p>
-      ) : null}
-      {result ? (
-        <p
-          aria-live="polite"
-          className={`text-caption ${result.ok ? 'text-ink-muted' : 'text-danger'}`}
-          role="status"
-        >
-          {result.message ? translateFeedback(result.message) : null}
-          {!result.ok && result.referenceId
-            ? ` ${t('Reference: {id}', { id: result.referenceId })}`
-            : ''}
-        </p>
-      ) : null}
-      <span aria-live="polite" className="sr-only" role="status">
-        {pending ? t('Working…') : ''}
-      </span>
-    </form>
+    <>
+      <form
+        className={className}
+        onChange={() => setDirty(true)}
+        onSubmit={submit}
+        ref={formRef}
+      >
+        {children}
+        {completed ? (
+          <button
+            className="min-h-12 w-fit rounded-md border border-rule-strong px-space-4 font-semibold"
+            onClick={startAnotherEntry}
+            type="button"
+          >
+            {t('Log another delivery')}
+          </button>
+        ) : null}
+        {message ? (
+          <p
+            aria-live="polite"
+            className="text-caption text-danger"
+            role="status"
+          >
+            {translateFeedback(message)}
+          </p>
+        ) : null}
+        {result ? (
+          <p
+            aria-live="polite"
+            className={`text-caption ${result.ok ? 'text-ink-muted' : 'text-danger'}`}
+            role="status"
+          >
+            {result.message ? translateFeedback(result.message) : null}
+            {!result.ok && result.referenceId
+              ? ` ${t('Reference: {id}', { id: result.referenceId })}`
+              : ''}
+          </p>
+        ) : null}
+        <span aria-live="polite" className="sr-only" role="status">
+          {pending ? t('Working…') : ''}
+        </span>
+      </form>
+      <UnsavedChangesPrompt
+        id={`${promptId}-unsaved`}
+        onCancel={unsavedChanges.cancelNavigation}
+        onLeave={() => {
+          setDirty(false);
+          unsavedChanges.confirmNavigation();
+        }}
+        open={unsavedChanges.isPromptOpen}
+      />
+    </>
   );
 }

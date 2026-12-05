@@ -8,7 +8,6 @@ import {
 } from '@/modules/expense/actions/reporting-actions';
 import { useUiTranslator } from '@/components/ui/language';
 import { SelectInput } from '@/components/ui/select-input';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { ExpenseVendorSpend } from '@/modules/expense/schemas/vendor-savings-validation';
@@ -59,7 +58,6 @@ export function ExpensePayeeMappingRemoveForm({
   action?: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={action}
@@ -68,18 +66,17 @@ export function ExpensePayeeMappingRemoveForm({
       confirmMessage={t(
         'Remove this payee mapping? Past report history stays unchanged.',
       )}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason'),
+        maxLength: 500,
+      }}
       input={(data) => ({
         mappingId: mapping.id,
         reason: data.get('reason'),
       })}
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        label={t('Reason')}
-        name="reason"
-        required
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

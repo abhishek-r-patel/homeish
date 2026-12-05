@@ -376,6 +376,7 @@ export function DocumentGovernanceWorkspace({
               <ModuleActionForm
                 action={actions.settings}
                 submitLabel={t('Save reminder setting')}
+                successFeedback="toast"
                 input={(form) =>
                   documentSettingsInputSchema.parse({
                     expiryRemindersEnabled:

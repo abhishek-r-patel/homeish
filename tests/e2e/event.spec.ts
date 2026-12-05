@@ -17,13 +17,13 @@ async function submitWithConfirm(
   page: Page,
   buttonName: string,
   expectedMessage: string,
+  reason?: { label: string; value: string },
 ) {
-  const dialogPromise = page.waitForEvent('dialog');
-  const clickPromise = page.getByRole('button', { name: buttonName }).click();
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toBe(expectedMessage);
-  await dialog.accept();
-  await clickPromise;
+  await page.getByRole('button', { name: buttonName }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText(expectedMessage);
+  if (reason) await dialog.getByLabel(reason.label).fill(reason.value);
+  await dialog.getByRole('button', { name: buttonName }).click();
   await expect(
     page
       .locator('form')
@@ -96,13 +96,14 @@ test('administrator publishes a draft, then cancels the event with a reason', as
   await expect(page.getByText('₹1250.00')).toBeVisible();
   await expectNoViolations(page);
 
-  await page
-    .getByLabel('Reason for cancelling')
-    .fill('Heavy rain is forecast, so the lawn cannot be used.');
   await submitWithConfirm(
     page,
     'Cancel Event',
     'Cancel this event? Residents will be notified and every contribution will be credited back.',
+    {
+      label: 'Reason for cancelling (required)',
+      value: 'Heavy rain is forecast, so the lawn cannot be used.',
+    },
   );
 });
 
@@ -113,14 +114,13 @@ test('Hindi event UI preserves written content, formats dates and keeps form inp
   await page.getByLabel('Fixture screen').selectOption('resident-open');
   await page.getByLabel('How many people are coming?').fill('3');
 
-  const confirmation = page.waitForEvent('dialog');
-  const changing = page
+  await page
     .getByRole('combobox', { name: 'Choose a language' })
     .selectOption('hi');
-  const dialog = await confirmation;
-  expect(dialog.message()).toContain('unsaved changes');
-  await dialog.accept();
-  await changing;
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Change language' })
+    .click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
   await expect(

@@ -8,9 +8,20 @@ import { getDemoShellNotice } from '@/core/demo/notice';
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { getShellData } from '@/core/tenancy/shell-data';
 import { isPettyCashCustodian } from '@/modules/expense/server/reconciliation-operations';
-import type { ReactNode } from 'react';
+import { RouteLoading } from '@/components/ui/feedback';
+import { Suspense, type ReactNode } from 'react';
 
-export default async function ResidentLayout({
+export default function ResidentLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      <ResidentLayoutContent>{children}</ResidentLayoutContent>
+    </Suspense>
+  );
+}
+
+async function ResidentLayoutContent({
   children,
 }: Readonly<{ children: ReactNode }>) {
   const context = await buildRequestContext(createRequestId());

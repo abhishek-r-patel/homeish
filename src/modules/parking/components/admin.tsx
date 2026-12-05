@@ -275,6 +275,7 @@ export function ParkingAdminView({
           <ModuleActionForm
             action={actions.saveSettings}
             submitLabel={t('Save retention')}
+            successFeedback="toast"
             input={(form) =>
               parkingSettingsInputSchema.parse({
                 photoRetentionDays: Number(form.get('photoRetentionDays')),

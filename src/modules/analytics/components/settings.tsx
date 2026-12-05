@@ -97,6 +97,7 @@ export function AnalyticsSettingsView({
           expectedVersion: settings.version,
         })}
         submitLabel={t('Save settings')}
+        successFeedback="toast"
       >
         <div className="flex flex-wrap items-center justify-between gap-space-3">
           <p aria-live="polite" className="text-caption text-ink-muted">

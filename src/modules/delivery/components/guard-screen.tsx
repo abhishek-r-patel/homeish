@@ -80,6 +80,7 @@ export async function GuardDeliveriesScreen() {
           <DeliveryActionForm
             action={createDeliveryEntryAction}
             className="grid gap-space-3"
+            protectUnsavedChanges={false}
             requestIdStorageKey={`homeish:delivery-entry:${societyId}`}
           >
             <input name="clientRequestId" type="hidden" value="" />
@@ -227,6 +228,7 @@ export async function GuardDeliveriesScreen() {
                   <DeliveryActionForm
                     action={overrideDeliveryAction}
                     className="grid gap-space-2"
+                    protectUnsavedChanges={false}
                   >
                     <input name="entryId" type="hidden" value={entry.id} />
                     <label
@@ -322,6 +324,7 @@ export async function GuardDeliveriesScreen() {
                 <DeliveryActionForm
                   action={collectDeliveryAsGuardAction}
                   className="w-fit"
+                  protectUnsavedChanges={false}
                 >
                   <input name="entryId" type="hidden" value={entry.id} />
                   <button

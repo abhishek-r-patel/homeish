@@ -16,8 +16,22 @@ import {
 import { buildRequestContext } from '@/core/tenancy/request-context';
 import { getShellData } from '@/core/tenancy/shell-data';
 import { isPettyCashCustodian } from '@/modules/expense/server/reconciliation-operations';
-import type { ReactNode } from 'react';
-export default async function HousekeepingLayout({
+import { RouteLoading } from '@/components/ui/feedback';
+import { Suspense, type ReactNode } from 'react';
+
+export default function HousekeepingLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      <HousekeepingLayoutContent>{children}</HousekeepingLayoutContent>
+    </Suspense>
+  );
+}
+
+async function HousekeepingLayoutContent({
   children,
 }: {
   children: ReactNode;

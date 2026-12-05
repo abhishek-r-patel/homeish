@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from 'react';
 import { useUiTranslator } from '@/components/ui/language';
 import { formatLocalizedNumber, formatLocalizedTime } from '@/core/i18n/format';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/dialog';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
@@ -211,6 +212,7 @@ export function TemplatePicker({
   const { translate: t } = useUiTranslator();
   const id = useId();
   const [selectedId, setSelectedId] = useState('');
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const available = templates.filter(
     (template) =>
       template.archivedAt === null &&
@@ -260,20 +262,29 @@ export function TemplatePicker({
         variant="secondary"
         disabled={!selected}
         onClick={() => {
-          if (
-            agenda.length === 0 ||
-            window.confirm(
-              t(
-                'Replace the current agenda? The copied template items stay editable, and nothing is saved until you save the meeting.',
-              ),
-            )
-          ) {
+          if (agenda.length === 0) {
             apply();
+          } else {
+            setConfirmOpen(true);
           }
         }}
       >
         {t('Apply template')}
       </Button>
+      <ConfirmDialog
+        actionLabel={t('Apply template')}
+        description={t(
+          'The copied template items replace the current agenda, stay editable and are not saved until you save the meeting.',
+        )}
+        id={`${id}-template-confirm`}
+        onConfirm={() => {
+          setConfirmOpen(false);
+          apply();
+        }}
+        onOpenChange={setConfirmOpen}
+        open={confirmOpen}
+        title={t('Replace the current agenda?')}
+      />
     </div>
   );
 }

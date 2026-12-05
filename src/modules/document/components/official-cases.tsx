@@ -40,6 +40,7 @@ export function OfficialCasesWorkspace({
               action={saveOfficialCaseRemindersAction}
               input={(form) => ({ enabled: form.get('enabled') === 'on' })}
               submitLabel={t('Save official case reminders')}
+              successFeedback="toast"
             >
               <label className="flex items-start gap-space-3">
                 <input

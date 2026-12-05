@@ -6,6 +6,7 @@ import {
   withdrawPlatformUpdateAction,
 } from '@/app/developer/website-actions';
 import { Button } from '@/components/ui/button';
+import { ActionMenu } from '@/components/ui/action-menu';
 import { Banner } from '@/components/ui/feedback';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
@@ -130,23 +131,33 @@ export function DeveloperPlatformUpdates({
                 </p>
               </div>
               <div className="flex flex-wrap gap-space-2">
-                <Button
-                  onClick={() => setEditing(update)}
-                  type="button"
-                  variant="secondary"
-                >
-                  Edit
-                </Button>
                 {update.publishedAt && !update.withdrawnAt ? (
-                  <Button
+                  <ActionMenu
                     disabled={pending}
-                    onClick={() => withdraw(update)}
+                    items={[
+                      {
+                        id: `edit-${update.id}`,
+                        label: 'Edit',
+                        onSelect: () => setEditing(update),
+                      },
+                      {
+                        destructive: true,
+                        id: `withdraw-${update.id}`,
+                        label: 'Withdraw',
+                        onSelect: () => void withdraw(update),
+                      },
+                    ]}
+                    name={update.title}
+                  />
+                ) : (
+                  <Button
+                    onClick={() => setEditing(update)}
                     type="button"
-                    variant="destructive"
+                    variant="secondary"
                   >
-                    Withdraw
+                    Edit
                   </Button>
-                ) : null}
+                )}
               </div>
             </div>
           </li>

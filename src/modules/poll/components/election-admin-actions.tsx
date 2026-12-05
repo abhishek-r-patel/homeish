@@ -11,7 +11,6 @@ import {
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import type { PollElectionDetail } from '@/modules/poll/server/election-read-model';
 
@@ -21,12 +20,12 @@ export function PollElectionStageForm({
   election: PollElectionDetail;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={advancePollElectionAction}
       submitLabel={t('Advance stage')}
       confirmMessage={t('Advance the official election to its next stage?')}
+      confirmVariant="primary"
       input={() => ({
         electionId: election.id,
         expectedRevision: election.revision,
@@ -35,12 +34,7 @@ export function PollElectionStageForm({
       <p>
         {t('Current stage')}: {t(election.stage.replaceAll('_', ' '))}
       </p>
-      <TextAreaInput
-        id={`${id}-cancel`}
-        label={t('Cancellation reason (use only in the separate cancel form)')}
-        name="unusedReason"
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }
@@ -51,25 +45,23 @@ export function PollElectionCancelForm({
   election: PollElectionDetail;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={cancelPollElectionAction}
       submitLabel={t('Cancel election')}
       confirmMessage={t('Cancel this official election?')}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason'),
+        maxLength: 500,
+      }}
       input={(data) => ({
         electionId: election.id,
         expectedRevision: election.revision,
         reason: data.get('reason'),
       })}
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason')}
-        required
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }
@@ -87,19 +79,18 @@ export function PollElectionOfficerForm({
         action={revokePollElectionOfficerAction}
         submitLabel={t('Revoke returning officer')}
         confirmMessage={t('Revoke this returning officer’s access?')}
+        confirmReason={{
+          field: 'reason',
+          label: t('Reason'),
+          maxLength: 500,
+        }}
         input={(data) => ({
           officerId: election.officer!.id,
           reason: data.get('reason'),
         })}
       >
         <p>{election.officer.name}</p>
-        <TextAreaInput
-          id={`${id}-reason`}
-          name="reason"
-          label={t('Reason')}
-          required
-          maxLength={500}
-        />
+        {null}
       </ModuleActionForm>
     );
   }

@@ -143,6 +143,7 @@ export function MajorWorksScoringTransitionForm({
           ? 'Open scoring? Quotes and criteria will lock.'
           : undefined
       }
+      confirmVariant="primary"
       submitLabel={t('Update scoring state')}
       input={(form) => ({
         projectId: data.project_id,

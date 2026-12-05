@@ -102,6 +102,7 @@ export function BillingCard({
             confirmMessage={t(
               "Add approved usage up to this date to each unit's bills? Usage already billed is never added again.",
             )}
+            confirmVariant="primary"
             input={(form) =>
               meteringBillingRunInputSchema.parse({
                 billDate: String(form.get('billDate') ?? ''),

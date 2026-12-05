@@ -154,12 +154,17 @@ export function MajorWorksAuditVoidForm({
   audit: MajorWorksAudit;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   if (audit.voided_at) return null;
   return (
     <ModuleActionForm
       action={action}
       confirmMessage="Void this structural audit? The report and history stay saved."
+      confirmReason={{
+        field: 'reason',
+        label: t('Void reason'),
+        maxLength: 500,
+        minLength: 5,
+      }}
       idempotent
       submitLabel={t('Void structural audit')}
       input={(data) => ({
@@ -168,15 +173,7 @@ export function MajorWorksAuditVoidForm({
         expectedUpdatedAt: audit.updated_at,
       })}
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        label={t('Void reason')}
-        maxLength={500}
-        minLength={5}
-        name="reason"
-        required
-        rows={2}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

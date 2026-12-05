@@ -6,7 +6,6 @@ import {
   type ModuleFormAction,
 } from '@/components/ui/module-action-form';
 import { Card } from '@/components/ui/record-display';
-import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import {
   meetingCancelInputSchema,
   meetingCheckinSetInputSchema,
@@ -17,7 +16,6 @@ import {
   isUnitMeeting,
 } from '@/modules/meeting/schemas/validation';
 import Link from 'next/link';
-import { useId } from 'react';
 import type { MeetingAdminActions, MeetingAdminDetailModel } from './admin';
 import { MEETING_LINK_CLASS } from './shared';
 
@@ -30,6 +28,7 @@ function VersionAction({
   version,
   label,
   confirmMessage,
+  confirmVariant = 'destructive',
   note,
 }: {
   action: ModuleFormAction;
@@ -37,6 +36,7 @@ function VersionAction({
   version: number;
   label: string;
   confirmMessage: string;
+  confirmVariant?: 'primary' | 'destructive';
   note: string;
 }) {
   return (
@@ -44,6 +44,7 @@ function VersionAction({
       action={action}
       submitLabel={label}
       confirmMessage={confirmMessage}
+      confirmVariant={confirmVariant}
       input={() =>
         meetingVersionInputSchema.parse({ meetingId, expectedVersion: version })
       }
@@ -63,12 +64,16 @@ function CancelAction({
   version: number;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={action}
       submitLabel={t('Cancel meeting')}
       confirmMessage={t('Cancel this meeting? Invitees will be notified.')}
+      confirmReason={{
+        field: 'reason',
+        label: t('Reason for cancelling'),
+        maxLength: MEETING_REASON_MAX,
+      }}
       input={(form) =>
         meetingCancelInputSchema.parse({
           meetingId,
@@ -77,14 +82,7 @@ function CancelAction({
         })
       }
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason for cancelling')}
-        maxLength={MEETING_REASON_MAX}
-        rows={2}
-        required
-      />
+      {null}
     </ModuleActionForm>
   );
 }
@@ -117,6 +115,7 @@ export function MeetingLifecycle({
             confirmMessage={t(
               'Schedule this meeting? Every invitee will be notified.',
             )}
+            confirmVariant="primary"
             note={t(
               'Scheduling fixes the invitee list, notice period and quorum rule, and notifies invitees.',
             )}
@@ -175,6 +174,7 @@ export function MeetingLifecycle({
             confirmMessage={t(
               'Mark this meeting as held? Invitees and details will be frozen and check-in will close.',
             )}
+            confirmVariant="primary"
             note={t(
               'After this you can record outcomes and write the minutes.',
             )}

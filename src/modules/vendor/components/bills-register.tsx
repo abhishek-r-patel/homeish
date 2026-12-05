@@ -284,6 +284,12 @@ function BillItem({
               confirmMessage={t(
                 'Cancel this bill? It stays in the register with the reason.',
               )}
+              confirmReason={{
+                field: 'reason',
+                helpText: t('This reason is recorded in the audit log.'),
+                label: t('Reason for cancelling'),
+                maxLength: 500,
+              }}
               input={(form) =>
                 vendorBillCancelInputSchema.parse({
                   billId: bill.id,
@@ -292,14 +298,7 @@ function BillItem({
                 })
               }
             >
-              <TextAreaInput
-                id={`${id}-cancel-reason`}
-                name="reason"
-                label={t('Reason for cancelling')}
-                helpText={t('This reason is recorded in the audit log.')}
-                required
-                maxLength={500}
-              />
+              {null}
             </ModuleActionForm>
           </MoreForm>
         </>

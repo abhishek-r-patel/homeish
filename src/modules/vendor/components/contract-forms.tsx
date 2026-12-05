@@ -251,6 +251,12 @@ export function TerminateForm({
       confirmMessage={t(
         'End this contract early? It stays in the register with the reason.',
       )}
+      confirmReason={{
+        field: 'reason',
+        helpText: t('This reason is recorded in the audit log.'),
+        label: t('Reason for ending early'),
+        maxLength: 500,
+      }}
       input={(form) =>
         vendorContractTerminateInputSchema.parse({
           contractId: contract.id,
@@ -270,14 +276,7 @@ export function TerminateForm({
         required
         defaultValue={defaultDate}
       />
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason for ending early')}
-        helpText={t('This reason is recorded in the audit log.')}
-        required
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

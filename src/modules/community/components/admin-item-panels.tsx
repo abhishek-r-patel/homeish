@@ -65,6 +65,7 @@ export function CommunityAdminItemPanels({
                 'Restore this {item}? Open reports are dismissed and residents can see it again.',
                 { item: noun },
               )}
+              confirmVariant="primary"
             />
           ) : null}
           {removable ? (

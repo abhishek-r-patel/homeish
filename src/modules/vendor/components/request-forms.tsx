@@ -109,7 +109,6 @@ export function OverrideForm({
   actions: VendorActions;
 }) {
   const { t } = useVendorPresentation();
-  const id = useId();
   const request = detail.request;
   if (request.quote_override_reason) {
     return (
@@ -131,6 +130,14 @@ export function OverrideForm({
       confirmMessage={t(
         'Override the quote rule for this request? Your reason is recorded in the audit log.',
       )}
+      confirmReason={{
+        field: 'reason',
+        helpText: t('For example: only one supplier stocks this part.'),
+        label: t('Reason for overriding'),
+        maxLength: 500,
+        minLength: 5,
+      }}
+      confirmVariant="primary"
       input={(form) =>
         vendorQuoteOverrideInputSchema.parse({
           purchaseRequestId: request.id,
@@ -139,15 +146,7 @@ export function OverrideForm({
         })
       }
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={t('Reason for overriding (required)')}
-        helpText={t('For example: only one supplier stocks this part.')}
-        required
-        minLength={5}
-        maxLength={500}
-      />
+      {null}
     </ModuleActionForm>
   );
 }
@@ -173,15 +172,25 @@ export function ReasonForm({
       action={action}
       submitLabel={submitLabel}
       confirmMessage={confirmMessage}
+      confirmReason={
+        required
+          ? {
+              field: 'reason',
+              label,
+              maxLength: 500,
+            }
+          : undefined
+      }
       input={(form) => parse(String(form.get('reason') ?? ''))}
     >
-      <TextAreaInput
-        id={`${id}-reason`}
-        name="reason"
-        label={label}
-        required={required}
-        maxLength={500}
-      />
+      {required ? null : (
+        <TextAreaInput
+          id={`${id}-reason`}
+          name="reason"
+          label={label}
+          maxLength={500}
+        />
+      )}
     </ModuleActionForm>
   );
 }

@@ -41,6 +41,7 @@ export function ModerateForm({
   decision,
   submitLabel,
   confirmMessage,
+  confirmVariant,
   reasonLabel,
 }: {
   targetType: CommunityTargetType;
@@ -49,15 +50,26 @@ export function ModerateForm({
   decision: CommunityModerationAction;
   submitLabel: string;
   confirmMessage?: string;
+  confirmVariant?: 'primary' | 'destructive';
   reasonLabel?: string;
 }) {
   const { translate: t } = useUiTranslator();
-  const id = useId();
   return (
     <ModuleActionForm
       action={action}
       submitLabel={submitLabel}
       confirmMessage={confirmMessage}
+      confirmVariant={confirmVariant}
+      confirmReason={
+        reasonLabel
+          ? {
+              field: 'reason',
+              label: reasonLabel,
+              maxLength: COMMUNITY_REASON_MAX,
+              helpText: t('The author sees this reason.'),
+            }
+          : undefined
+      }
       input={(form) =>
         communityModerateInputSchema.parse({
           targetType,
@@ -67,16 +79,7 @@ export function ModerateForm({
         })
       }
     >
-      {reasonLabel ? (
-        <TextAreaInput
-          id={`${id}-reason`}
-          name="reason"
-          label={reasonLabel}
-          required
-          maxLength={COMMUNITY_REASON_MAX}
-          helpText={t('The author sees this reason.')}
-        />
-      ) : null}
+      {null}
     </ModuleActionForm>
   );
 }

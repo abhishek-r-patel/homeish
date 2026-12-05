@@ -61,6 +61,7 @@ export function DecisionForm({
       confirmMessage={t(
         'Issue this numbered certificate after a fresh dues recheck and exact PDF verification?',
       )}
+      confirmVariant="primary"
       idempotent
       submitDisabled={!reference || !resolutionDate}
       submitLabel={t(detail.decision ? 'Update Decision' : 'Record Decision')}
@@ -367,8 +368,6 @@ export function CaseEditForm({
 
 export function SupersedeForm({ detail }: { detail: TransferCaseDetail }) {
   const { t } = useTenancyPresentation();
-  const id = useId();
-  const [reason, setReason] = useState('');
   const current = detail.certificates.at(-1);
   const previous = detail.certificates.at(-2);
   if (!current || !previous) return null;
@@ -378,23 +377,21 @@ export function SupersedeForm({ detail }: { detail: TransferCaseDetail }) {
       confirmMessage={t(
         'Mark this earlier certificate superseded? The original PDF will remain unchanged.',
       )}
-      submitDisabled={!reason.trim()}
+      confirmReason={{
+        field: 'reason',
+        label: t('Correction reason'),
+        maxLength: 500,
+      }}
       submitLabel={t('Mark Earlier Certificate Superseded')}
-      input={() =>
+      input={(form) =>
         certificateSupersedeInputSchema.parse({
           certificateId: previous.id,
           replacementCertificateId: current.id,
-          reason,
+          reason: form.get('reason'),
         })
       }
     >
-      <TextInput
-        id={`${id}-reason`}
-        label={t('Correction reason')}
-        onChange={(event) => setReason(event.currentTarget.value)}
-        required
-        value={reason}
-      />
+      {null}
     </ModuleActionForm>
   );
 }
@@ -403,21 +400,24 @@ export function CloseCaseForm({ detail }: { detail: TransferCaseDetail }) {
   const { t } = useTenancyPresentation();
   const id = useId();
   const [stage, setStage] = useState<'rejected' | 'withdrawn'>('withdrawn');
-  const [reason, setReason] = useState('');
   return (
     <ModuleActionForm
       action={advanceTransferCaseAction}
       confirmMessage={t(
         'Close this transfer case with the entered status and reason? History will be preserved.',
       )}
-      submitDisabled={!reason.trim()}
+      confirmReason={{
+        field: 'reason',
+        label: t('Closing reason'),
+        maxLength: 500,
+      }}
       submitLabel={t(stage === 'withdrawn' ? 'Withdraw Case' : 'Reject Case')}
-      input={() =>
+      input={(form) =>
         advanceTransferCaseInputSchema.parse({
           caseId: detail.case.id,
           expectedVersion: detail.case.version,
           nextStage: stage,
-          reason,
+          reason: form.get('reason'),
           overrideOpenHandover: false,
         })
       }
@@ -436,13 +436,7 @@ export function CloseCaseForm({ detail }: { detail: TransferCaseDetail }) {
         ]}
         value={stage}
       />
-      <TextInput
-        id={`${id}-reason`}
-        label={t('Closing reason')}
-        onChange={(event) => setReason(event.currentTarget.value)}
-        required
-        value={reason}
-      />
+      {null}
     </ModuleActionForm>
   );
 }

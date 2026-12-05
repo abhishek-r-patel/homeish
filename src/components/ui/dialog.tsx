@@ -26,6 +26,17 @@ type DialogProps = {
   title: string;
 };
 
+export type FormDialogProps = {
+  children: ReactNode;
+  description?: ReactNode;
+  dirty: boolean;
+  id: string;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  pending?: boolean;
+  title: string;
+};
+
 function subscribeToHydration() {
   return () => {};
 }
@@ -130,6 +141,82 @@ export function Dialog({
   );
 }
 
+export function FormDialog({
+  children,
+  description,
+  dirty,
+  id,
+  onOpenChange,
+  open,
+  pending = false,
+  title,
+}: FormDialogProps) {
+  const { translate } = useUiTranslator();
+  const [discardOpen, setDiscardOpen] = useState(false);
+  const stayRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (discardOpen) stayRef.current?.focus();
+  }, [discardOpen]);
+
+  function requestOpenChange(nextOpen: boolean) {
+    if (nextOpen) {
+      onOpenChange(true);
+      return;
+    }
+    if (pending) return;
+    if (dirty) {
+      setDiscardOpen(true);
+      return;
+    }
+    onOpenChange(false);
+  }
+
+  return (
+    <Dialog
+      closeDisabled={pending || discardOpen}
+      description={description}
+      id={id}
+      initialFocusRef={stayRef}
+      onOpenChange={requestOpenChange}
+      open={open}
+      title={title}
+    >
+      <div hidden={discardOpen}>{children}</div>
+      {discardOpen ? (
+        <section
+          aria-labelledby={`${id}-discard-title`}
+          className="grid gap-space-4"
+        >
+          <h3 className="text-heading font-semibold" id={`${id}-discard-title`}>
+            {translate('Leave without saving?')}
+          </h3>
+          <p className="text-body text-ink-muted">
+            {translate('Your changes will be lost.')}
+          </p>
+          <div className="flex flex-col-reverse gap-space-2 medium:flex-row medium:justify-end">
+            <Button
+              buttonRef={stayRef}
+              onClick={() => setDiscardOpen(false)}
+              variant="secondary"
+            >
+              {translate('Cancel')}
+            </Button>
+            <Button
+              onClick={() => {
+                setDiscardOpen(false);
+                onOpenChange(false);
+              }}
+            >
+              {translate('Leave')}
+            </Button>
+          </div>
+        </section>
+      ) : null}
+    </Dialog>
+  );
+}
+
 export type ConfirmDialogProps = {
   actionLabel: string;
   description: ReactNode;
@@ -140,6 +227,10 @@ export type ConfirmDialogProps = {
   onOpenChange: (open: boolean) => void;
   open: boolean;
   requiresReason?: boolean;
+  reasonHelpText?: string;
+  reasonLabel?: string;
+  reasonMaxLength?: number;
+  reasonMinLength?: number;
   title: string;
   variant?: 'primary' | 'destructive';
 };
@@ -153,6 +244,10 @@ type ConfirmDialogFormProps = {
   onCancel: () => void;
   onConfirm: (reason: string | null) => void;
   requiresReason: boolean;
+  reasonHelpText?: string;
+  reasonLabel: string;
+  reasonMaxLength: number;
+  reasonMinLength?: number;
   variant: 'primary' | 'destructive';
 };
 
@@ -165,6 +260,10 @@ function ConfirmDialogForm({
   onCancel,
   onConfirm,
   requiresReason,
+  reasonHelpText,
+  reasonLabel,
+  reasonMaxLength,
+  reasonMinLength,
   variant,
 }: ConfirmDialogFormProps) {
   const { translate } = useUiTranslator();
@@ -183,8 +282,10 @@ function ConfirmDialogForm({
       {requiresReason ? (
         <TextAreaInput
           id={`${id}-reason`}
-          label={translate('Reason')}
-          maxLength={500}
+          helpText={reasonHelpText}
+          label={reasonLabel}
+          maxLength={reasonMaxLength}
+          minLength={reasonMinLength}
           onChange={(event) => setReason(event.currentTarget.value)}
           required
           value={reason}
@@ -227,10 +328,15 @@ export function ConfirmDialog({
   onOpenChange,
   open,
   requiresReason = false,
+  reasonHelpText,
+  reasonLabel,
+  reasonMaxLength = 500,
+  reasonMinLength,
   title,
   variant = 'destructive',
 }: ConfirmDialogProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const { translate } = useUiTranslator();
 
   function close() {
     if (loading) {
@@ -259,6 +365,10 @@ export function ConfirmDialog({
           onCancel={close}
           onConfirm={onConfirm}
           requiresReason={requiresReason}
+          reasonHelpText={reasonHelpText}
+          reasonLabel={reasonLabel ?? translate('Reason')}
+          reasonMaxLength={reasonMaxLength}
+          reasonMinLength={reasonMinLength}
           variant={variant}
         />
       ) : null}

@@ -29,12 +29,12 @@ test('keeps the previous language when a dirty form change is cancelled', async 
   const email = page.getByLabel('Email address');
   await email.fill('resident@example.test');
 
-  const dialogPromise = page.waitForEvent('dialog');
-  const changePromise = page.getByLabel('Choose a language').selectOption('hi');
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toContain('unsaved');
-  await dialog.dismiss();
-  await changePromise;
+  await page.getByLabel('Choose a language').selectOption('hi');
+  const dialog = page.getByRole('dialog');
+  await expect(
+    dialog.getByRole('heading', { name: 'Change language?' }),
+  ).toBeVisible();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(email).toHaveValue('resident@example.test');
@@ -47,10 +47,11 @@ test('keeps form input when the user confirms a language change', async ({
   const email = page.getByLabel('Email address');
   await email.fill('resident@example.test');
 
-  const dialogPromise = page.waitForEvent('dialog');
-  const changePromise = page.getByLabel('Choose a language').selectOption('hi');
-  await (await dialogPromise).accept();
-  await changePromise;
+  await page.getByLabel('Choose a language').selectOption('hi');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Change language' })
+    .click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
   await expect(page.locator('#sign-in-email')).toHaveValue(
@@ -76,21 +77,18 @@ test('only confirms edits to a newly rendered prefilled select', async ({
     form.append(select);
     document.body.append(form);
   });
-  const prompts: string[] = [];
-  page.on('dialog', async (dialog) => {
-    prompts.push(dialog.message());
-    await dialog.accept();
-  });
   await page.getByLabel('भाषा चुनें').selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  expect(prompts).toEqual([]);
   const select = page.locator('#synthetic-prefilled-select');
   await expect(select).toHaveValue('approved');
   await select.focus();
   await select.selectOption('pending');
   await page.getByLabel('Choose a language').selectOption('hi');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Change language' })
+    .click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
-  expect(prompts).toHaveLength(1);
   await expect(select).toHaveValue('pending');
 });
 
@@ -180,14 +178,12 @@ test('confirms an SOS draft language change without losing the note or emergency
   await page
     .getByLabel('Short note (optional)')
     .fill('Keep this synthetic note.');
-  const prompts: string[] = [];
-  page.on('dialog', async (dialog) => {
-    prompts.push(dialog.message());
-    await dialog.accept();
-  });
   await page.getByLabel('Choose a language').selectOption('hi');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Change language' })
+    .click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
-  expect(prompts).toHaveLength(1);
   await expect(page.getByLabel('छोटी टिप्पणी (वैकल्पिक)')).toHaveValue(
     'Keep this synthetic note.',
   );

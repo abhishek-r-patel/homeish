@@ -177,6 +177,7 @@ export function Minutes({
             confirmMessage={t(
               'Publish these minutes? They cannot be changed afterwards and invitees will be notified.',
             )}
+            confirmVariant="primary"
             input={(form) =>
               meetingMinutesPublishInputSchema.parse({
                 meetingId: meeting.id,

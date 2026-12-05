@@ -2,12 +2,14 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useId, useRef, useState, useTransition } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import { Button } from '@/components/ui/button';
 import { useUiTranslator } from '@/components/ui/language';
 import { ValidationError } from '@/core/errors';
+import { ConfirmDialog } from '@/components/ui/dialog';
+import { UnsavedChangesPrompt, useUnsavedChanges } from '@/components/ui/forms';
 
 export type NoticeFormAction = (
   formData: FormData,
@@ -18,6 +20,7 @@ export function NoticeActionForm({
   children,
   className = 'grid min-w-0 grid-cols-1 gap-space-4',
   confirmMessage,
+  confirmVariant,
   input,
   noValidate = false,
   onSuccess,
@@ -29,6 +32,7 @@ export function NoticeActionForm({
   children?: ReactNode;
   className?: string;
   confirmMessage?: string;
+  confirmVariant?: 'primary' | 'destructive';
   input: (formData: FormData) => unknown;
   noValidate?: boolean;
   onSuccess?: (data: unknown) => void;
@@ -38,20 +42,22 @@ export function NoticeActionForm({
 }) {
   const { translate: t, translateFeedback } = useUiTranslator();
   const router = useRouter();
+  const confirmationId = useId();
+  const pendingFormData = useRef<FormData | null>(null);
   const [pending, startTransition] = useTransition();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const unsavedChanges = useUnsavedChanges(dirty);
   const [result, setResult] = useState<ServerActionResult<unknown> | null>(
     null,
   );
   const [localError, setLocalError] = useState<string | null>(null);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+  function execute(formData: FormData) {
     if (formData.get('uploadPending') === 'true') {
       setLocalError('Wait for the attachment to finish uploading.');
       return;
     }
-    if (confirmMessage && !window.confirm(confirmMessage)) return;
     try {
       formData.set('input', JSON.stringify(input(formData)));
     } catch (error) {
@@ -68,6 +74,7 @@ export function NoticeActionForm({
         const nextResult = await action(formData);
         setResult(nextResult);
         if (nextResult.ok) {
+          setDirty(false);
           onSuccess?.(nextResult.data);
           if (refresh) router.refresh();
         }
@@ -79,42 +86,100 @@ export function NoticeActionForm({
     });
   }
 
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    if (formData.get('uploadPending') === 'true') {
+      setLocalError('Wait for the attachment to finish uploading.');
+      return;
+    }
+    if (confirmMessage) {
+      pendingFormData.current = formData;
+      setConfirmOpen(true);
+      return;
+    }
+    execute(formData);
+  }
+
+  function confirmAction() {
+    const formData = pendingFormData.current;
+    pendingFormData.current = null;
+    setConfirmOpen(false);
+    if (formData) execute(formData);
+  }
+
+  function changeConfirmationOpen(open: boolean) {
+    setConfirmOpen(open);
+    if (!open) pendingFormData.current = null;
+  }
+
   return (
-    <form className={className} onSubmit={submit} noValidate={noValidate}>
-      {children}
-      {localError ? (
-        <p className="text-caption text-danger" role="alert">
-          {translateFeedback(localError)}
-        </p>
-      ) : null}
-      {result ? (
-        <div
-          className={`grid gap-space-2 text-caption ${result.ok ? 'text-ink-muted' : 'text-danger'}`}
-          role={result.ok ? 'status' : 'alert'}
-        >
-          <p>
-            {result.message ? translateFeedback(result.message) : null}
-            {!result.ok && result.referenceId
-              ? ` ${t('Reference: {id}', { id: result.referenceId })}`
-              : ''}
-          </p>
-          {!result.ok && result.fieldErrors ? (
-            <ul className="list-disc pl-space-5">
-              {Object.entries(result.fieldErrors).map(([field, message]) => (
-                <li key={field}>{translateFeedback(message)}</li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-      ) : null}
-      <Button
-        disabled={pending}
-        loading={pending}
-        type="submit"
-        variant={submitVariant}
+    <>
+      <form
+        className={className}
+        onChange={() => setDirty(true)}
+        onSubmit={submit}
+        noValidate={noValidate}
       >
-        {submitLabel}
-      </Button>
-    </form>
+        {children}
+        {localError ? (
+          <p className="text-caption text-danger" role="alert">
+            {translateFeedback(localError)}
+          </p>
+        ) : null}
+        {result ? (
+          <div
+            className={`grid gap-space-2 text-caption ${result.ok ? 'text-ink-muted' : 'text-danger'}`}
+            role={result.ok ? 'status' : 'alert'}
+          >
+            <p>
+              {result.message ? translateFeedback(result.message) : null}
+              {!result.ok && result.referenceId
+                ? ` ${t('Reference: {id}', { id: result.referenceId })}`
+                : ''}
+            </p>
+            {!result.ok && result.fieldErrors ? (
+              <ul className="list-disc pl-space-5">
+                {Object.entries(result.fieldErrors).map(([field, message]) => (
+                  <li key={field}>{translateFeedback(message)}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        ) : null}
+        <Button
+          disabled={pending}
+          loading={pending}
+          type="submit"
+          variant={submitVariant}
+        >
+          {submitLabel}
+        </Button>
+      </form>
+      {confirmMessage ? (
+        <ConfirmDialog
+          actionLabel={submitLabel}
+          description={confirmMessage}
+          id={confirmationId}
+          onConfirm={confirmAction}
+          onOpenChange={changeConfirmationOpen}
+          open={confirmOpen}
+          title={submitLabel}
+          variant={
+            confirmVariant ??
+            (submitVariant === 'destructive' ? 'destructive' : 'primary')
+          }
+        />
+      ) : null}
+      <UnsavedChangesPrompt
+        id={`${confirmationId}-unsaved`}
+        onCancel={unsavedChanges.cancelNavigation}
+        onLeave={() => {
+          setDirty(false);
+          unsavedChanges.confirmNavigation();
+        }}
+        open={unsavedChanges.isPromptOpen}
+      />
+    </>
   );
 }

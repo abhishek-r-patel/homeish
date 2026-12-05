@@ -306,6 +306,7 @@ export function PlanDetail({
                 ? t('Restore this plan?')
                 : t('Archive this plan? Its tasks stay saved but read-only.')
             }
+            confirmVariant={archived ? 'primary' : 'destructive'}
             input={() =>
               actionPlanArchiveInputSchema.parse({
                 planId: plan.id,
