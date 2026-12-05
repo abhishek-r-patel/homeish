@@ -38,9 +38,72 @@ import {
 import {
   DEVELOPER_NAVIGATION,
   NavigationIcon,
+  isActivePath,
   normalizeRoleNavigation,
 } from '../../src/components/app-shells';
+import { SideNavigation } from '../../src/components/shell-navigation';
 import { getRoleNavigation, MODULE_KEYS } from '../../src/core/modules';
+
+describe('sidebar group headers', () => {
+  for (const role of ['admin', 'committee'] as const) {
+    it(`gives ${role} groups one linked heading and a separate toggle`, () => {
+      const items = normalizeRoleNavigation(
+        getRoleNavigation([role], MODULE_KEYS),
+        role,
+        (source) => source,
+      );
+      const markup = renderToStaticMarkup(
+        <SideNavigation
+          items={items}
+          pathname="/admin/billing"
+          translate={(source, values) =>
+            source.replace('{section}', String(values?.section))
+          }
+        />,
+      );
+      expect(markup).toContain('href="/admin/groups/today"');
+      expect(markup).not.toContain('Open Today');
+      expect(markup).toContain('aria-label="Collapse Today"');
+      expect(markup).toContain('aria-controls=');
+      const headers = markup.match(/<h2[^>]*>[\s\S]*?<\/h2>/g) ?? [];
+      expect(headers.find((header) => header.includes('Money'))).toContain(
+        'aria-current="location"',
+      );
+      expect(headers.find((header) => header.includes('Today'))).not.toContain(
+        'aria-current',
+      );
+    });
+  }
+
+  it('keeps group URLs independent of translated headings', () => {
+    const items = normalizeRoleNavigation(
+      getRoleNavigation(['admin'], ['core']),
+      'admin',
+      (source) => `translated ${source}`,
+    );
+    const markup = renderToStaticMarkup(
+      <SideNavigation
+        items={items}
+        pathname="/admin"
+        translate={(source) => source}
+      />,
+    );
+    expect(markup).toContain('translated Today');
+    expect(markup).toContain('href="/admin/groups/today"');
+    expect(markup).not.toContain('/admin/groups/translated');
+  });
+
+  it('does not mark role home pages active for sibling destinations', () => {
+    expect(isActivePath('/admin/billing', '/admin')).toBe(false);
+    expect(isActivePath('/developer/errors', '/developer')).toBe(false);
+    expect(isActivePath('/housekeeping/rounds', '/housekeeping')).toBe(false);
+    expect(isActivePath('/admin', '/admin')).toBe(true);
+    expect(isActivePath('/admin/billing/example', '/admin/billing')).toBe(true);
+    expect(isActivePath('/admin/billing-settings', '/admin/billing')).toBe(
+      false,
+    );
+  });
+});
 
 describe('navigation icons', () => {
   for (const role of [

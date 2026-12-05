@@ -94,6 +94,7 @@ export type ShellNavigationItem = {
   label: string;
   moduleKey?: ModuleKey;
   section: string;
+  sectionHref?: string;
 };
 
 export const DEVELOPER_NAVIGATION: readonly ShellNavigationItem[] = [
@@ -142,7 +143,15 @@ export const DEVELOPER_NAVIGATION: readonly ShellNavigationItem[] = [
 ];
 
 export function isActivePath(pathname: string, href: string) {
-  return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+  const isRoleHome = [
+    '/',
+    '/admin',
+    '/developer',
+    '/guard',
+    '/home',
+    '/housekeeping',
+  ].includes(href);
+  return pathname === href || (!isRoleHome && pathname.startsWith(`${href}/`));
 }
 
 const ROUTE_LABELS: Readonly<Record<string, string>> = {
@@ -258,13 +267,21 @@ export function normalizeRoleNavigation(
   role: SocietyRole,
   translate: Translate,
 ): ShellNavigationItem[] {
-  return items.map((item) => ({
-    href: item.href,
-    icon: item.moduleKey,
-    label: translate(item.label),
-    moduleKey: item.moduleKey,
-    section: translate(item.topic ?? item.section ?? 'Other'),
-  }));
+  return items.map((item) => {
+    const section = item.topic ?? item.section ?? 'Other';
+    return {
+      href: item.href,
+      icon: item.moduleKey,
+      label: translate(item.label),
+      moduleKey: item.moduleKey,
+      section: translate(section),
+      ...(role === 'admin' || role === 'committee'
+        ? {
+            sectionHref: `/admin/groups/${encodeURIComponent(section.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'))}`,
+          }
+        : {}),
+    };
+  });
 }
 
 export function Breadcrumbs({

@@ -382,6 +382,45 @@ this pass; write-dependent and unavailable checks remain open.
 | MTG1: Admin reviews meeting lifecycle states         | Pass    | `/admin/meetings` listed draft, scheduled, held and cancelled demo meetings with their displayed dates.                                                                                                          |
 | EVT1: Admin reviews event lifecycle states           | Pass    | `/admin/events?filter=all` listed draft, published and cancelled events with dates, venue and status.                                                                                                            |
 | EVT2: Resident views published event and RSVP        | Partial | Admin view showed the date, Demo Clubhouse, invited-flat scope and one synthetic Going RSVP for A-01A (3 people); resident access was not checked.                                                               |
+| V1: Resident pre-approves a visitor                  | Pass    | Created the synthetic `P61 UAT Visitor 2`; its active single-use six-digit code rendered. The code itself was not recorded.                                                                                      |
+| V2: Guard checks in pre-approved visitor             | Not run | The code-check attempt did not confirm an entry, and the pre-approval remained active. A later Resident Visitors load failed with React `#441` (`ERR-13B94A9F8B`); stopped retrying the failing route.           |
+| D3: Guard opens Deliveries                           | Fail    | `/guard/deliveries` failed with React `#441` before interaction. No parcel change was attempted; the existing `P61 UAT Parcel Co` remains shown as collected in Resident recent activity.                        |
+
+## Additional core and module UAT checks — 2026-12-05
+
+| Check                                      | Result  | Evidence                                                                                                                                                                           |
+| ------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B3: Resident opens a bill and downloads it | Partial | Bill details showed the Rs. 3,500 charge and total, with a 10 Dec 2026 due date. The PDF link started a download, but the browser harness did not expose the file for inspection.  |
+| B8: Admin exports billing CSVs             | Fail    | Clicking **Export Collections CSV** left the button disabled; no download or success message appeared, so totals and formula-safe cells could not be checked.                      |
+| C4: Resident views household members       | Pass    | `/household` showed only Demo Resident 1 in A-01A.                                                                                                                                 |
+| C5: Resident opens an admin URL            | Fail    | `/admin/billing` showed a generic “Something went wrong” page with React error `#441`, not the expected no-access page; no billing data was rendered.                              |
+| DIR1: Resident checks directory visibility | Partial | Profile preferences showed name off, unit on and phone off. Searching for A-01A returned no resident entry, so visibility from another resident account was not verified.          |
+| HS1: Resident opens approved plumber       | Pass    | `Demo Approved Plumber` and its rating loaded; the resident saw the synthetic comment marked hidden.                                                                               |
+| COM1: Resident opens Garden Group          | Pass    | `/community/groups/499d58fc-e712-4eac-8bea-525b055da2b3` showed membership and the hidden, approved and pending synthetic posts.                                                   |
+| NTC1: Resident opens water-tank notice     | Partial | The published English notice opened. The page did not expose whether its read state was recorded.                                                                                  |
+| LANG2: Resident switches Gulmohar language | Pass    | The profile saved English and then Hindi; Home returned in Hindi and the society remained Gulmohar Apartments.                                                                     |
+| R2: Tenant views common-area request       | Pass    | The existing P61 synthetic common-area Lift request appeared in the Tenant request list as Open, with one upvote.                                                                  |
+| V8: Admin reviews visitor dashboard        | Partial | The Admin page listed the P61 visitor outcomes and seeded states, but exposed no export control or aggregate counts to verify the CSV expectation.                                 |
+| D6: Admin reviews delivery dashboard       | Partial | The Admin page listed P61 denied/collected and seeded delivery states; no summary counts appeared for comparison with the script.                                                  |
+| R7: Admin reviews request dashboard        | Partial | The page showed 6 open, 1 resolved and 1 closed requests, plus category averages; totals were not independently reconciled against all records.                                    |
+| ST1: Admin opens maintenance worker        | Partial | The active worker detail showed A-01B linked. Pending, rejected and inactive unit-link states and their audit history were not shown in the opened detail.                         |
+| N5: Any role opens a broken request link   | Fail    | The synthetic missing-request URL showed the generic React `#441` error page and no friendly reference ID.                                                                         |
+| R6: Tenant opens owner's private request   | Fail    | The Tenant view showed generic React `#441`, not the expected not-found/no-access page. No private request details rendered.                                                       |
+| ST3: Guard opens staff gate view           | Partial | The gate page loaded, but A-01B showed no registered domestic staff. No active domestic staff member was available to verify gate-only details.                                    |
+| H1: Supervisor reviews floor-cleaner stock | Partial | Current stock was 13.000 litres; the 1–5 Dec report showed 0 usage and one -1.000-litre adjustment on 2 Dec. No stock-in/out entries appeared to reconcile the balance or history. |
+| H3: Gulmohar housekeeping remains disabled | Fail    | The supervisor page showed generic React `#441` (`ERR-24A1B65A51`), not the disabled-module page. Resident `/requests` still loaded all seven seeded requests.                     |
+
+## Synthetic write-dependent UAT — 2026-12-05
+
+This pass used only the shared beta demo and synthetic values. No real payment
+was made, no external UPI app was opened, no reset was run, and queued bill-email
+jobs were left untouched.
+
+| Check                                           | Result  | Evidence                                                                                                                                                                                                    |
+| ----------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B4: Resident records a UPI payment              | Pass    | Two synthetic Rs. 1.00 submissions appeared as Awaiting confirmation. No payment was transferred.                                                                                                           |
+| B5: Admin confirms and rejects test payments    | Partial | Rejection succeeded and the Resident saw its reason. Confirming the other submission failed twice with “This action can no longer be completed. Refresh and try again”; it remains pending with no receipt. |
+| N1: Resident opens and marks notifications read | Fail    | The bill notification opened its bill detail. After **Mark all as read**, eight notifications remained unread and the action stayed available.                                                              |
 
 ## Sign-off
 

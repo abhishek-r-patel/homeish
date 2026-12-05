@@ -122,12 +122,6 @@ export function SocietyShell({
               : () => setRailExpanded((expanded) => !expanded)
           }
           pathname={pathname}
-          topicHref={
-            role === 'admin' || role === 'committee'
-              ? (topic) =>
-                  `/admin/groups/${encodeURIComponent(topic.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'))}`
-              : undefined
-          }
           desktopOnly={isResident}
           translate={translate}
         />

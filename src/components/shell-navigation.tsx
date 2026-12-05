@@ -3,13 +3,14 @@
 
 import {
   RiAddLine,
+  RiArrowDownSLine,
   RiMoreLine,
   RiSidebarFoldLine,
   RiSidebarUnfoldLine,
 } from '@remixicon/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Dialog } from './ui/dialog';
 
 import {
@@ -28,7 +29,6 @@ export function SideNavigation({
   pathname,
   collapsed = false,
   onToggle,
-  topicHref,
   desktopOnly = false,
   translate,
 }: {
@@ -38,11 +38,23 @@ export function SideNavigation({
   pathname: string;
   collapsed?: boolean;
   onToggle?: () => void;
-  topicHref?: (topic: string) => string;
   desktopOnly?: boolean;
   translate: Translate;
 }) {
   const sections = [...new Set(items.map((item) => item.section))];
+  const navigationId = useId();
+  const activeSection = items.find(
+    (item) =>
+      pathname === item.sectionHref || isActivePath(pathname, item.href),
+  )?.section;
+  const [closedSections, setClosedSections] = useState<readonly string[]>([]);
+  const [previousPathname, setPreviousPathname] = useState(pathname);
+  if (previousPathname !== pathname) {
+    setPreviousPathname(pathname);
+    setClosedSections((closed) =>
+      closed.filter((section) => section !== activeSection),
+    );
+  }
   const surface = dark
     ? 'border-dev-label/30 bg-dev-bar text-surface'
     : developerAccent
@@ -82,44 +94,72 @@ export function SideNavigation({
         className="flex-1 overflow-y-auto px-space-2 pb-space-4"
         aria-label={translate('Sections')}
       >
-        {sections.map((section) => (
-          <details
-            className="group mb-space-4"
-            key={section}
-            onToggle={(event) => {
-              const containsCurrentPage = items.some(
-                (item) =>
-                  item.section === section && isActivePath(pathname, item.href),
-              );
-              if (containsCurrentPage && !event.currentTarget.open) {
-                event.currentTarget.open = true;
-              }
-            }}
-            open
-          >
-            <summary
-              className={`flex min-h-12 cursor-pointer list-none items-center justify-between px-space-3 py-space-2 text-micro font-semibold uppercase tracking-wide ${dark ? 'text-dev-label' : developerAccent ? 'text-accent-teal' : 'text-ink-muted'} ${collapsed ? 'medium:sr-only expanded:not-sr-only' : ''}`}
-            >
-              <h2>{section}</h2>
-              <span
-                aria-hidden="true"
-                className="transition-transform group-open:rotate-180"
+        {sections.map((section, index) => {
+          const sectionItems = items.filter((item) => item.section === section);
+          const sectionHref = sectionItems[0]?.sectionHref;
+          const active = section === activeSection || pathname === sectionHref;
+          const open = !closedSections.includes(section);
+          const contentId = `${navigationId}-section-${index}`;
+          return (
+            <div className="mb-space-4" key={section}>
+              <div
+                className={`relative flex items-center gap-space-2 rounded-md text-micro font-semibold uppercase tracking-wide ${active ? (dark ? 'bg-surface/10 text-dev-label' : developerAccent ? 'bg-accent-teal-tint text-accent-teal' : 'bg-brand-tint text-brand') : dark ? 'text-dev-label' : developerAccent ? 'text-accent-teal' : 'text-ink-muted'} ${collapsed ? 'medium:hidden expanded:flex' : ''}`}
               >
-                ▾
-              </span>
-            </summary>
-            {topicHref ? (
-              <Link
-                className={`mx-space-3 mb-space-1 inline-flex min-h-11 items-center text-caption underline-offset-2 hover:underline ${dark ? 'text-dev-label' : 'text-brand'}`}
-                href={topicHref(section)}
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute bottom-1 left-0 top-1 w-[3px] rounded-r ${dark ? 'bg-dev-label' : developerAccent ? 'bg-accent-teal' : 'bg-brand'}`}
+                  />
+                ) : null}
+                <h2 className="min-w-0 flex-1">
+                  {sectionHref ? (
+                    <Link
+                      aria-current={active ? 'location' : undefined}
+                      className="flex min-h-12 items-center rounded-md px-space-3 py-space-2 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+                      href={sectionHref}
+                    >
+                      {section}
+                    </Link>
+                  ) : (
+                    <span className="flex min-h-12 items-center px-space-3 py-space-2">
+                      {section}
+                      {active ? (
+                        <span className="sr-only">
+                          {' '}
+                          {translate('Current page group')}
+                        </span>
+                      ) : null}
+                    </span>
+                  )}
+                </h2>
+                <button
+                  aria-controls={contentId}
+                  aria-expanded={open}
+                  aria-label={translate(
+                    open ? 'Collapse {section}' : 'Expand {section}',
+                    { section },
+                  )}
+                  className={`flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-md outline-none focus-visible:outline-2 focus-visible:outline-focus ${dark ? 'hover:bg-surface/10' : 'hover:bg-surface-sunken'}`}
+                  onClick={() =>
+                    setClosedSections((closed) =>
+                      open
+                        ? [...closed, section]
+                        : closed.filter((value) => value !== section),
+                    )
+                  }
+                  type="button"
+                >
+                  <RiArrowDownSLine
+                    aria-hidden="true"
+                    className={`size-6 transition-transform duration-motion-fast motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+                  />
+                </button>
+              </div>
+              <ul
+                className={`gap-space-1 ${open ? 'grid' : collapsed ? 'hidden medium:grid expanded:hidden' : 'hidden'}`}
+                id={contentId}
               >
-                {translate('Open {section}', { section })}
-              </Link>
-            ) : null}
-            <ul className="grid gap-space-1">
-              {items
-                .filter((item) => item.section === section)
-                .map((item) => {
+                {sectionItems.map((item) => {
                   const active = isActivePath(pathname, item.href);
                   return (
                     <li key={item.href}>
@@ -149,9 +189,10 @@ export function SideNavigation({
                     </li>
                   );
                 })}
-            </ul>
-          </details>
-        ))}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
     </aside>
   );

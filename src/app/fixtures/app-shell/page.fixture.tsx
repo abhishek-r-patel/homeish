@@ -1,7 +1,9 @@
 // Preview the shared Holo app frame for browser and responsive checks.
 'use client';
 
-import { LanguageProvider } from '@/components/language-provider';
+import { normalizeRoleNavigation } from '@/components/app-shells';
+import { LanguageProvider, useLanguage } from '@/components/language-provider';
+import { SideNavigation } from '@/components/shell-navigation';
 import {
   DeveloperShell,
   GuardShell,
@@ -9,10 +11,10 @@ import {
   ResidentShell,
 } from '@/components/shell-views';
 import { Card } from '@/components/ui/record-display';
-import type { ModuleKey } from '@/core/modules';
+import { getRoleNavigation, type ModuleKey } from '@/core/modules';
 import { CallGate } from '@/modules/guards/components/call-gate';
 import { useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 
 const modules: ModuleKey[] = [
   'core',
@@ -36,8 +38,63 @@ const contact = {
   contactPhone: '+91 90000 00000',
 };
 
+function NavigationFixture({ role }: { role: 'admin' | 'committee' }) {
+  const { locale, translate } = useLanguage();
+  const [pathname, setPathname] = useState('/admin');
+  const [collapsed, setCollapsed] = useState(false);
+  const items = normalizeRoleNavigation(
+    getRoleNavigation([role], modules),
+    role,
+    translate,
+  );
+  return (
+    <div className="min-h-dvh bg-paper text-ink" lang={locale}>
+      <SideNavigation
+        collapsed={collapsed}
+        items={items}
+        onToggle={() => setCollapsed((value) => !value)}
+        pathname={pathname}
+        translate={translate}
+      />
+      <main className="grid gap-space-4 p-space-5 medium:ml-64">
+        <h1 className="text-title">Sidebar group preview</h1>
+        <p>Synthetic navigation only; no society data is accessed.</p>
+        <p>Current synthetic route: {pathname}</p>
+        <div className="flex flex-wrap gap-space-2">
+          {[
+            ['Show Dashboard', '/admin'],
+            ['Show Billing', '/admin/billing'],
+            ['Show Today group', '/admin/groups/today'],
+          ].map(([label, href]) => (
+            <button
+              className="min-h-12 rounded-md border border-rule-strong px-space-4 focus-visible:outline-2 focus-visible:outline-focus"
+              key={href}
+              onClick={() => setPathname(href)}
+              type="button"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+}
+
 function Fixture() {
   const params = useSearchParams();
+  if (params.get('view') === 'navigation') {
+    return (
+      <LanguageProvider
+        initialLocale={params.get('locale') === 'hi' ? 'hi' : 'en'}
+        mode="device"
+      >
+        <NavigationFixture
+          role={params.get('role') === 'committee' ? 'committee' : 'admin'}
+        />
+      </LanguageProvider>
+    );
+  }
   if (params.get('role') === 'developer') {
     return (
       <DeveloperShell>
