@@ -8,9 +8,11 @@
 | Depends on | [PRD.md](./PRD.md), [DESIGN.md](./DESIGN.md), [ARCHITECTURE.md](./ARCHITECTURE.md), [DATABASE.md](./DATABASE.md), [API.md](./API.md), [AGENTS.md](./AGENTS.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | Scope      | MVP: Core, Visitor, Delivery, Billing, Service Request (PRD D-02, approved). Post-MVP modules (P11–P15) and the approved expansion phases P16–P34 (PRD D-38) follow P10. Accepted M25 housing-toolkit additions are planned in P35, M03 unit/ownership additions in P36, M08 billing additions in P37, M09 dues additions in P38, M11 accounts additions in P39, M10 funds additions in P40, M12 financial-report additions in P41, M13 expense-control additions in P42, M01 command-center additions in P43, M04 registration/governing-document additions in P44, M06 agenda additions in P45, and M07 election-governance/gated official-voting additions in P46, M14 vendor/contract/AMC additions in P47, M15 non-pay staff-record additions in P48, M16 helpdesk additions in P49, M17 repairs/redevelopment additions in P50, M18 transfer/clearance additions in P51, M19 tenant/parking/facility additions in P52, and M23 communication additions in P53 and P35.13; M24 insurance/legal items were all rejected; M06's meeting-summary addition extends P43.5, and M20 audit/compliance additions extend P41/P43/P44. Budget management remains out of MVP; D-83's P42.5, P41.3 and P42.2 are on beta/testdb. The navigation and dashboard redesign (PRD D-91, DESIGN DD-10) has P54–P56 on beta/testdb. Everyday polish and admin confidence (PRD D-96, DESIGN DD-11) have P58–P60 on beta/testdb. The working demo, shared UAT data and scheduled reset (PRD D-97, DESIGN DD-12) are P61; P61.1–P61.8 and P61.11–P61.12 are on beta/TestDB, hosted assistant smoke is complete, while full owner UAT and the public-demo release remain open. The Holo look and quick wins (PRD D-98, DESIGN DD-13–DD-15) are P62 on beta/testdb, including P62.17–P62.19. Architecture and code health is P63 on beta/testdb. |
 
+**Planning update (2026-12-05):** [P64 — App Interaction Polish](#p64) is approved for planning under [D-100: App interaction polish](./PRD.md#d-100). The build has not started and awaits a separate owner request.
+
 ## Quick navigation
 
-- **Phase overviews:** [MVP (P0–P10)](#overview-mvp) · [Post-MVP and expansion (P11–P34)](#overview-expansion) · [Toolkit additions (P35–P53)](#overview-toolkit) · [Redesign, polish, demo, Holo look and code health (P54–P63)](#overview-redesign)
+- **Phase overviews:** [MVP (P0–P10)](#overview-mvp) · [Post-MVP and expansion (P11–P34)](#overview-expansion) · [Redesign, polish, demo and app quality (P54–P64)](#overview-redesign)
 - **Planning and delivery:** [How to read this plan](#how-to-read-this-plan) · [Rules that apply to every phase](#2-rules-that-apply-to-every-phase) · [Build batches](#build-batches) · [Current next steps](#current-next-steps)
 - **Reference:** [Future Android app](#future-android-app) · [Documents to write](#documents-to-write-alongside-the-build) · [Assumptions and decisions](#plan-decisions) · [Toolkit review decisions](#toolkit-review-decisions)
 
@@ -263,7 +265,7 @@ Proposed totals: 126 tasks, about 241 blocks. Sizes and blocks are first estimat
 
 <a id="overview-redesign"></a><a id="overview-polish"></a><a id="overview-demo"></a><a id="overview-holo"></a><a id="overview-code-health"></a>
 
-### 1.3 Redesign, polish, demo, Holo look and code health (P54–P63)
+### 1.3 Redesign, polish, demo and app quality (P54–P64)
 
 These phases change how existing features look, are reached and are built; none adds a module key, and switching modules on or off stays with the developer (MOD-1, MOD-7). Each group was approved for planning separately:
 
@@ -272,6 +274,7 @@ These phases change how existing features look, are reached and are built; none 
 - **Holo look and quick wins (P62):** [D-98](./PRD.md#d-98) and DESIGN DD-13, to beat MyGate, NoBrokerHood and ADDA. VIS-11 sits in `visitor`; CORE-51 and CORE-52 in Core. It runs **before** the P61 seed and UAT.
 - **Working demo, UAT data and scheduled reset (P61):** [D-97](./PRD.md#d-97), ARCHITECTURE AD-15 and DESIGN DD-12. It builds the made-up data that UAT and the public demo share, one-click "Try as" sign-in, and a reset the developer schedules from the portal.
 - **Architecture and code health (P63):** the owner's decision on 2026-12-02. It does not block P62 review or P61.
+- **App interaction polish (P64):** [D-100: App interaction polish](./PRD.md#d-100) and [DD-16: App interaction patterns](./DESIGN.md#dd-16). Reuses the Holo controls for six independently verifiable UI slices, with Documents as the only dialog-form pilot. Does not wait for or change P61 UAT.
 
 ```mermaid
 flowchart TD
@@ -285,7 +288,7 @@ flowchart TD
   end
   subgraph R3[Look, demo and code health]
     direction LR
-    P62[P62 Holo look and quick wins] ~~~ P61[P61 Working demo<br/>after P62; then testdb UAT<br/>and the public demo] ~~~ P63[P63 Architecture and code health]
+    P62[P62 Holo look and quick wins] ~~~ P61[P61 Working demo<br/>after P62; then testdb UAT<br/>and the public demo] ~~~ P63[P63 Architecture and code health] ~~~ P64[P64 App interaction polish<br/>planned; uses P62.14 controls]
   end
   R1 --> R2 --> R3
 ```
@@ -304,10 +307,11 @@ Arrows between groups are the order the groups were planned and built; "after Px
 | [P61](#p61) | Working demo                   | Core platform, developer portal, public website, operations | [DEMO-1–DEMO-10](./PRD.md#prd-demo); [WEB-8](./PRD.md#prd-homepage); [D-97](./PRD.md#d-97)                                                 | 4 S, 7 M, 1 L       | 21     | Every module, [P10.7](#p10) UAT script, daily jobs, D-34 hosts, [P57](#p57) site                                                          | D-97, AD-15, DD-12           | 🔵 In progress    |
 | [P62](#p62) | Holo look and quick wins       | Core app shells and homes; `visitor`                        | [CORE-51–CORE-54](./PRD.md#prd-core); [VIS-11](./PRD.md#prd-visitor); [WEB-12](./PRD.md#prd-homepage); [D-98](./PRD.md#d-98)               | 1 S, 13 M, 4 L (+7) | 46     | [P54](#p54) shells and homes, [P5](#p5) visitor pre-approval, [P4E](#p4) gate settings                                                    | D-98, DD-13                  | 🟠 On Beta/TestDB |
 | [P63](#p63) | Architecture and code health   | Whole app and shared Core                                   | Existing product, security and technical contracts                                                                                         | 5 S, 5 M, 3 L       | 24     | Current implementation and tests                                                                                                          | Owner request                | 🟠 On Beta/TestDB |
+| [P64](#p64) | App Interaction Polish         | Core shared UI and `document` pilot                         | [CORE-55](./PRD.md#prd-core), [DOC-10](./PRD.md#prd-document), [D-100: App interaction polish](./PRD.md#d-100)                             | 1 M, 5 L            | 17     | [P62.14](#p62-14) shared controls, [P19](#p19) Documents                                                                                  | D-100, DD-16                 | ⬜ Planned        |
 
-Totals (S = 1, M = 2, L = 3 blocks): P54–P56 29 tasks, about 60 blocks; P57 6 tasks, about 11 blocks; P58–P60 16 tasks, about 30 blocks; P61 12 tasks, about 21 blocks; P62 18 tasks, about 46 blocks; P63 13 tasks, about 24 blocks (P63.5, P63.6 and P63.12 were sized after the build on 2026-12-03). Altogether 94 tasks, about 192 blocks, separate from the totals above. P54–P56 sizes were first estimates like Section 1.2's.
+Totals (S = 1, M = 2, L = 3 blocks): P54–P56 29 tasks, about 60 blocks; P57 6 tasks, about 11 blocks; P58–P60 16 tasks, about 30 blocks; P61 12 tasks, about 21 blocks; P62 18 tasks, about 46 blocks; P63 13 tasks, about 24 blocks (P63.5, P63.6 and P63.12 were sized after the build on 2026-12-03); P64 6 tasks, about 17 blocks (first estimate, confirm or re-split at kickoff). Altogether 100 tasks, about 209 blocks, separate from the totals above. P54–P56 sizes were first estimates like Section 1.2's.
 
-Status: P54–P60, P62 and P63 are on beta/testdb, with owner sign-off and the `main` release still separate. P57.6 is built with the P61 demo entry; the current source keeps society and role selection inside the demo picker. P61 is in hosted owner-UAT progress. P62.17–P62.19 are on beta/testdb. Build order, branch and release rules are in Sections 2.7 (P54–P57), 2.8 (P58–P60), 2.9 (P61) and 2.10 (P62).
+Status: P54–P60, P62 and P63 are on beta/testdb, with owner sign-off and the `main` release still separate. P57.6 is built with the P61 demo entry; the current source keeps society and role selection inside the demo picker. P61 is in hosted owner-UAT progress. P62.17–P62.19 are on beta/testdb. P64 is planned, not started. Build order, branch and release rules are in Sections 2.7 (P54–P57), 2.8 (P58–P60), 2.9 (P61), 2.10 (P62) and the [P64 sequence](#p64).
 
 ---
 
@@ -4046,6 +4050,52 @@ Each area reviews files at about 300 lines, splits by separate jobs rather than 
 
 ---
 
+<a id="p64"></a>
+
+# Phase P64 — App Interaction Polish
+
+[Back to phase overview](#overview-redesign)
+
+**Goal:** make day-to-day Homeish work feel like one application: keep lists focused on records, open forms when needed, protect unfinished edits and make waiting and save outcomes clear. Keep the current Holo look and existing feature rules.
+
+**Source and approval:** the [local browser audit](#compact-ux-audit), [D-100: App interaction polish](./PRD.md#d-100), CORE-55, DOC-10 and [DD-16: App interaction patterns](./DESIGN.md#dd-16). The owner confirmed the interaction choices on 2026-12-05 and asked for a separate phase. This is planning approval only.
+
+**Prerequisites:** the existing [P62.14 shared controls](#p62-14), [P19 Documents workflows](#p19) and synthetic local fixtures. P61 demo and hosted UAT are not prerequisites. **Proposed size:** 6 tasks, about 17 six-hour blocks (1 M, 5 L); confirm the scope and split large module batches into separately verifiable tasks at kickoff, updating the totals before building.
+
+## P64 kickoff decisions (owner, 2026-12-05)
+
+- **Confirmations:** replace the browser confirmation in the agreed shared action-form flow with the Homeish confirm dialog. Classify the action instead of using the same emphasis everywhere: destructive for destructive or irreversible changes, primary for normal submit or approve actions where appropriate. Keep the consequence, explicit action name, Cancel first and any required reason (inside the dialog where DESIGN 6.10 requires it). Cancel does not submit.
+- **Documents pilot:** on the existing admin Documents screen, open add/edit folder, edit document details, publish document and publish new version on demand (dialog on larger screens, bottom sheet on phones). Long governance and official-case forms remain in their current page context. Keep audience and notification warnings, file validation and upload progress. After submitting, close only on confirmed success; on an error retain the inputs and any usable uploaded file for retry. An explicit discard can abort an in-progress upload; any unattached private file remains subject to the existing 24-hour cleanup, not immediate deletion.
+- **Row actions:** keep the main row action visible; place secondary actions in one named **Actions for …** menu on applicable lists, preserving links, permissions and confirmation safeguards.
+- **Unfinished edits:** warn before closing or leaving a meaningfully changed form, including existing full-page editors. Cancel preserves the changes; navigation or close proceeds only after confirmed discard or a successful save. Clean forms, search and filters do not prompt. Use a single dialog with an inline discard step when a form is already open, not stacked dialogs.
+- **Save feedback:** use one toast in place of inline success for low-risk saves only. Keep validation and server errors, money outcomes, approvals and other important results persistent, including after a dialog closes.
+- **Loading placeholders:** use skeletons where a route can visibly wait for its server data. Reuse existing route/module fallbacks when they cover the wait. Do not add placeholders to static pages or replace already-visible data during a refresh.
+
+**Scope boundaries:** no new layout density rules, non-Documents form dialogs or wide-screen side panels in P64. Long notice, poll, meeting and event editors, bill generation and imports keep their existing page layouts and specialized feedback. Guard gate and SOS flows remain unchanged.
+
+| ID                      | Task                                                                                                                                                         | Size | Depends on | Sources                                            | Status     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- | ---------- | -------------------------------------------------- | ---------- |
+| <a id="p64-1"></a>P64.1 | Shared confirmations (UXI-01): replace the browser popup, classify affected actions in reviewable batches and preserve existing safeguards                   | L    | None       | D-100, CORE-55, DD-16, DESIGN 6.10, 11.4           | ⬜ Planned |
+| <a id="p64-2"></a>P64.2 | Documents pilot (UXI-02): move the five approved form actions into dialogs/sheets with dirty-form protection and safe upload, failure and success behavior   | L    | None       | D-100, DOC-10, DD-16, DESIGN 6.10, 6.11, 7.4, 12.9 | ⬜ Planned |
+| <a id="p64-3"></a>P64.3 | Row-action menus (UXI-03): adopt the accessible menu one list/module batch at a time, reusing shared confirmations for consequential actions                 | L    | P64.1      | D-100, CORE-55, DD-16, DESIGN 6.12                 | ⬜ Planned |
+| <a id="p64-4"></a>P64.4 | Unsaved edits (UXI-04): extend the tested Documents leave/discard pattern to meaningful editable forms, one route/module batch at a time                     | L    | P64.2      | D-100, CORE-55, DD-16, DESIGN 7.4                  | ⬜ Planned |
+| <a id="p64-5"></a>P64.5 | Save feedback (UXI-05): use the shared toast for eligible low-risk saves only, with one announcement per outcome and persistent errors and important results | M    | None       | D-100, CORE-55, DD-16, DESIGN 6.11                 | ⬜ Planned |
+| <a id="p64-6"></a>P64.6 | Loading states (UXI-07): verify which data routes lack effective coverage and add or reuse layout-matched placeholders by role/module                        | L    | None       | D-100, CORE-55, DD-16, DESIGN 9.1                  | ⬜ Planned |
+
+**Status notes:** P64.1–P64.6: scope confirmed for planning; all build and verification work is pending the owner's separate build request.
+
+**Build sequence:** start with P64.1, then the Documents pilot. Verify each slice before starting the next, then proceed through menus, unsaved edits, save feedback and loading. The table lists actual prerequisites, not just the review order. At kickoff, list the affected callers and routes for each cross-module slice, including exclusions and their tests. Each batch must leave the app working and be testable on its own with existing local tools and synthetic data; a missing signed-in fixture is a coverage gap to report, not a reason to use hosted data. Pause for an owner decision if a consequential behavior is not covered here.
+
+**Database and API changes:** none. Keep existing routes, server actions, validation, role and society checks, module gates, file rules, retry protection, error references and audit history. Do not add a dependency, migration, configuration switch or new storage operation.
+
+**Tests:** run the focused unit and Playwright checks for each changed batch and `npm run check` for the assembled phase. Cover Cancel and Escape without submission, one save per confirmation, required reasons, keyboard menu and dialog use, focus return, dirty versus clean exits (including Back and in-app navigation), failed saves retaining values, and a single success announcement. Exercise Documents upload, retry and discard with local fakes; check writable admin, read-only admin and committee, resident visibility, module-off and route error/empty states. Test an actual wait and refresh for loading changes, and verify excluded flows are unchanged. Compare identical synthetic states before and after at 360px and 1280px, with keyboard and axe checks, and check reflow at 320px, enlarged text, English/Hindi and light/dark. Signed-in coverage gaps and real-device/screen-reader acceptance are reported separately.
+
+**Completion criteria:** each agreed batch is implemented and locally verified without waiting for hosted UAT; changed screens use the approved patterns without changing data, access, safeguards or excluded workflows. Record the evidence and any remaining route coverage in this phase. Owner acceptance, commits, hosted access and release follow their separate approvals.
+
+**Status:** ⬜ Planned. Approved for planning on 2026-12-05; no implementation, verification or release for P64 has started.
+
+---
+
 <a id="future-android-app"></a>
 
 # Future — Android App for Residents and Guards (reference only)
@@ -4409,8 +4459,26 @@ Future batches extend this register for every Accept/Reject/Defer. Rejected conf
 
 ---
 
+<a id="compact-ux-audit"></a>
+
+## Compactness and consistency audit (2026-12-05)
+
+The owner requested a browser-first review of empty space, uneven buttons and label spacing before any UI changes. The local development audit uses synthetic fixtures and anonymous entry pages; signed-in routes without complete fixtures still require synthetic role sessions and records. Fixture screenshots are component/state evidence, not proof that every authenticated route was inspected. The current Holo design remains the standard.
+
+Audit recommendations in review order. Only the interaction scope in [P64](#p64) is approved for planning; the other items remain proposals:
+
+1. **Shared controls:** remove unused button icon slots and centre text-only labels while keeping loading layouts stable; restore 48px targets on smaller hand-written controls and use the documented icon-only pagination pattern. Preserve 56px guard controls and 64px gate tiles (DESIGN 4.3, 6.1, 6.13).
+2. **Responsive correctness:** replace unsupported `large:` grid prefixes with the existing intended breakpoint, contain wide metering/developer reports inside their own labelled scroll regions, and prevent dashboard amounts and labels from splitting or colliding with icons (DESIGN 3.3, 4.5, 6.12, 10).
+3. **Alignment and surfaces:** align activity text beside its icon and simplify nested stat/list surfaces without removing the approved Holo outer cards (DESIGN 1.1, 4.1, 4.2).
+4. **App-like interactions (UXI-01–UXI-05, UXI-07):** tracked in [P64](#p64) with Documents as the only on-demand form pilot. Other candidates (Vendor, Staff, Major works and Expense categories) and wide-screen side panels (UXI-06) remain outside the phase.
+5. **Density proposal:** review sparse action grids, compact staff metric rows and missing-contact footers. Any change to section spacing or how forms open needs a DESIGN proposal and owner approval first. Keep existing gutters, body/input sizes, narrow form widths, warnings, confirmations and bottom-navigation clearance.
+6. **Verification:** compare identical synthetic states before/after at 360px and 1280px; check 320/390/430/768/1024/1440px, exact money, English/Hindi, dark theme, enlarged text, focus and role permissions. Run affected existing tests after implementation; complete uncovered routes using approved synthetic signed-in sessions. Physical-device and screen-reader acceptance remain separate.
+
+The audit is not build, hosted access or release approval and does not change existing phase estimates or release/UAT status. The screenshot report and per-route access prerequisites are session deliverables.
+
 # Current Next Steps
 
+- **App Interaction Polish — [P64](#p64):** ⬜ Planned under [D-100: App interaction polish](./PRD.md#d-100) and [DD-16: App interaction patterns](./DESIGN.md#dd-16). Await the owner's build request, then confirm the first confirmation batch and its local test coverage. Other [browser-audit recommendations](#compact-ux-audit) and signed-in coverage beyond local fixtures remain separate.
 - **Holo look rollout and competitor quick wins — [P62](#p62) (D-98, DD-13):** 🟠 on Beta/TestDB: P62.1–P62.8 and P62.10–P62.12 from 2026-12-02, P62.13–P62.16 and [P62.17](#p62-17)–[P62.19](#p62-19) from 2026-12-03. The local gate, beta CI and CodeQL passed. Owner visual review and UAT remain open; `main` and owner acceptance are separate. The child exit alert was removed from the plan (owner, 2026-11-26). In-app payment stays deferred and is revisited after the pilot.
 - **Redesign P54–P56 (D-91–D-93, DD-10):** P54–P56 are on beta/testdb; owner UAT and main release remain separate. `main` keeps the existing app until the owner confirms the redesign is complete.
 - **Public homepage refresh 2 — P57 (D-95, WEB-1–WEB-8):** 🟠 P57.1–P57.6 are on beta/testdb. The public page opens the demo through **Try demo**, and society/role selection stays in the demo picker.
