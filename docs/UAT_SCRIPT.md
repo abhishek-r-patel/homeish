@@ -308,41 +308,59 @@ be downloaded. The repair passed local PDF and access tests and merged to beta
 in PR #12. Its approved migration was applied to TestDB after required checks
 passed; generated types matched and the post-migration integrity check passed
 all 13 checks with zero violations. The latest beta deployment completed
-successfully and both beta health endpoints return 200. However, the shared
-demo data has not been reset, so the repaired seed has not yet replaced the
-existing placeholder record. After a confirmed quiet window and the approved
-reset, repeat DOC1 by opening the actual PDF, then repeat DOC2 against that
-same document. DOC2 above was verified against the pre-repair record.
+successfully and both beta health endpoints return 200. At the time of this
+pre-repair retest, the shared demo data had not yet been reset, so the repaired
+seed was not in use. DOC2 above was verified against the pre-repair record;
+the post-reset results are recorded below.
 
-All other steps were **Not run** in this pass. The reset still needs a window
-where no one needs the current demo data. No signed-in developer session was
-available for the developer-only steps; owner acceptance remains open.
+All other steps were **Not run** in this earlier pass. A quiet window was
+confirmed afterward for the reset documented below. No signed-in developer
+session was available for the developer-only steps; owner acceptance remains
+open.
+
+## Post-reset DOC retest — 2026-12-05
+
+After the owner-confirmed quiet-window reset and reseed, DOC1–DOC3 were retested
+on beta through the normal application flows. The historical DOC1 failure above
+was from before the private PDF repair.
+
+| Check                                     | Result | Evidence                                                                                                                                                                                                          |
+| ----------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TestDB reset and integrity                | Pass   | The guarded reset/reseed completed; `npm run integrity:check:testdb` passed all 13 checks with zero violations and TLS verification enabled                                                                       |
+| DOC1: Committee opens and downloads file  | Pass   | The app opened the PDF in a new tab; the response was HTTP 200 `application/pdf`. The file was valid, 969 bytes and one page. [Committee document](./uat-screenshots/p61-beta-documents-committee-post-reset.png) |
+| DOC2: deny the same document to Resident  | Pass   | With the same document and folder query, Resident saw “Document unavailable”; the private title and download link were not exposed                                                                                |
+| DOC3: archive and view an earlier version | Pass   | Admin published and archived a synthetic version 2. Version 1 remained current and opened as a valid PDF                                                                                                          |
+
+The archived synthetic version 2 remains visible in the shared beta demo. A
+later demo reset will replace it. The remaining scripted module UAT,
+coordinated developer-only checks and owner acceptance are still open; P61.10
+public-demo release remains separate.
 
 ## Sign-off
 
-| Module                | Result | Date       | Notes                                                                  |
-| --------------------- | ------ | ---------- | ---------------------------------------------------------------------- |
-| Core platform         |        |            |                                                                        |
-| Visitors              |        |            |                                                                        |
-| Deliveries            |        |            |                                                                        |
-| Billing               |        |            |                                                                        |
-| Service requests      |        |            |                                                                        |
-| Staff                 |        |            |                                                                        |
-| Housekeeping          |        |            |                                                                        |
-| AMC and assets        |        |            |                                                                        |
-| Notices               |        |            |                                                                        |
-| Amenities             |        |            |                                                                        |
-| Directory             |        |            |                                                                        |
-| Expenses              |        |            |                                                                        |
-| Tenancy/documents     | Fail   | 2026-12-05 | Assistant DOC1 download failed; full Tenancy and owner checks are open |
-| Parking               |        |            |                                                                        |
-| SOS                   |        |            |                                                                        |
-| Vendors               |        |            |                                                                        |
-| Patrol/metering       |        |            |                                                                        |
-| Home services         |        |            |                                                                        |
-| Polls/meetings/events |        |            |                                                                        |
-| Community/language    |        |            |                                                                        |
-| Major works           |        |            |                                                                        |
+| Module                | Result  | Date       | Notes                                                                     |
+| --------------------- | ------- | ---------- | ------------------------------------------------------------------------- |
+| Core platform         |         |            |                                                                           |
+| Visitors              |         |            |                                                                           |
+| Deliveries            |         |            |                                                                           |
+| Billing               |         |            |                                                                           |
+| Service requests      |         |            |                                                                           |
+| Staff                 |         |            |                                                                           |
+| Housekeeping          |         |            |                                                                           |
+| AMC and assets        |         |            |                                                                           |
+| Notices               |         |            |                                                                           |
+| Amenities             |         |            |                                                                           |
+| Directory             |         |            |                                                                           |
+| Expenses              |         |            |                                                                           |
+| Tenancy/documents     | Partial | 2026-12-05 | DOC1–DOC3 passed after reset; remaining Tenancy and owner checks are open |
+| Parking               |         |            |                                                                           |
+| SOS                   |         |            |                                                                           |
+| Vendors               |         |            |                                                                           |
+| Patrol/metering       |         |            |                                                                           |
+| Home services         |         |            |                                                                           |
+| Polls/meetings/events |         |            |                                                                           |
+| Community/language    |         |            |                                                                           |
+| Major works           |         |            |                                                                           |
 
 After sign-off, record the result in IMPLEMENTATION_PLAN.md (P10.7) and tick
 the UAT line in DEPLOYMENT.md's go-live checklist.

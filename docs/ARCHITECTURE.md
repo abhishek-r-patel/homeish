@@ -436,8 +436,8 @@ Confirming a payment, changing UPI details and similar admin actions are **not**
 The P61.9 demo fix, deployed on beta/TestDB, takes this same privileged
 seed/reset path to upload one synthetic PDF before replacing the demo. Its
 path is reserved for the next demo society, not an active society. Normal
-document downloads still use the signed-in caller's session; the post-reset
-download has not yet been retested.
+document downloads still use the signed-in caller's session. Post-reset DOC1–DOC3
+verification passed on beta on 2026-12-05; see the [UAT record](./UAT_SCRIPT.md#post-reset-doc-retest--2026-12-05).
 
 Each privileged function takes an explicit society ID and re-checks it; none returns data across societies to non-developers.
 
