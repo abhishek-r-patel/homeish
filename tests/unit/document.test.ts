@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
   invokeUntypedRpc: vi.fn(),
   enforceRateLimit: vi.fn(),
+  documentWorkspaceView: vi.fn(() => null),
 }));
 vi.mock('server-only', () => ({}));
 vi.mock('../../src/core/tenancy/request-context', () => ({
@@ -33,7 +34,14 @@ vi.mock('../../src/core/db/untyped-rpc', () => ({
 vi.mock('../../src/core/rate-limit', () => ({
   enforceRateLimit: mocks.enforceRateLimit,
 }));
+vi.mock('@/modules/document/components/workspace', () => ({
+  // Next.js gives server code a reference, not the value of a client export.
+  DOCUMENT_PAGE_SIZE: vi.fn(),
+  DocumentRouteState: vi.fn(() => null),
+  DocumentWorkspaceView: mocks.documentWorkspaceView,
+}));
 
+import { DocumentIndexPage } from '@/modules/document/components/server-pages';
 import {
   getDocumentWorkspace,
   saveDocumentFolder,
@@ -285,6 +293,51 @@ describe('document operations', () => {
     mocks.buildRequestContext.mockReset();
     mocks.invokeUntypedRpc.mockReset();
     mocks.enforceRateLimit.mockReset();
+  });
+
+  it('loads committee documents and governance with numeric page limits', async () => {
+    mocks.buildRequestContext.mockResolvedValue(context(['committee']));
+    mocks.invokeUntypedRpc
+      .mockResolvedValueOnce({
+        can_manage: false,
+        is_staff: true,
+        writable: true,
+        tenancy_enabled: false,
+        folders: [],
+        units: [],
+      })
+      .mockResolvedValueOnce({
+        folder: null,
+        unit: null,
+        total: 0,
+        items: [],
+        tenancy_nocs: [],
+      })
+      .mockResolvedValueOnce({
+        total: 0,
+        items: [],
+        settings: { expiryRemindersEnabled: false },
+        tenancyEnabled: false,
+        meetingEnabled: false,
+      });
+
+    const page = await DocumentIndexPage({
+      mode: 'management',
+      baseHref: '/admin/documents',
+      searchParams: Promise.resolve({ folder: folderId }),
+    });
+
+    expect(mocks.invokeUntypedRpc).toHaveBeenCalledWith(
+      {},
+      'document_list',
+      expect.objectContaining({ p_folder_id: folderId, p_limit: 25 }),
+    );
+    expect(mocks.invokeUntypedRpc).toHaveBeenCalledWith(
+      {},
+      'document_governance_list',
+      expect.objectContaining({ p_limit: 25 }),
+    );
+    expect(page.type).toBe(mocks.documentWorkspaceView);
   });
 
   it('refuses reads when the module is disabled', async () => {

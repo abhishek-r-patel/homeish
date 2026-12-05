@@ -15,12 +15,11 @@ import {
 } from '../server/governance-operations';
 import { documentSearchSchema } from '../schemas/document-validation';
 import {
-  DOCUMENT_PAGE_SIZE,
   DocumentRouteState,
   DocumentWorkspaceView,
   type DocumentMode,
 } from './workspace';
-import { documentHref } from './document-links';
+import { DOCUMENT_PAGE_SIZE, documentHref } from './document-links';
 import type { GovernanceSelection } from './governance';
 import type { DocumentGovernanceSourceKind } from '@/modules/document/schemas/governance-validation';
 import { getOfficialCaseWorkspace } from '@/modules/document/server/official-cases';
