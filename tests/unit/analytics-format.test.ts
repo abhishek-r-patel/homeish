@@ -57,6 +57,7 @@ describe('analytics formatting', () => {
       'Awaiting Approval',
     );
     expect(formatAnalyticsItemLabel('Pest control')).toBe('Pest Control');
+    expect(formatAnalyticsItemLabel('Society staff')).toBe('Society Staff');
     expect(formatAnalyticsItemLabel('AMC status')).toBe('AMC Status');
     expect(formatAnalyticsItemLabel('Pest control', 'hi')).toBe('कीट नियंत्रण');
   });

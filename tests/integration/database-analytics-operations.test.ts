@@ -690,8 +690,8 @@ describe.skipIf(!hasDatabase)('analytics operations metrics', () => {
         rate: 75,
       });
       expect(metric('staff.active_by_type').items).toEqual([
-        { label: 'Society Staff', values: { staff: 2 } },
-        { label: 'Domestic Staff', values: { staff: 1 } },
+        { label: 'Society staff', values: { staff: 2 } },
+        { label: 'Domestic staff', values: { staff: 1 } },
       ]);
 
       const consumption = metric('housekeeping.consumption');

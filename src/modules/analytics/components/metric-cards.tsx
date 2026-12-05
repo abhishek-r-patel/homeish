@@ -168,6 +168,7 @@ function BreakdownList({ metric }: { metric: AnalyticsBreakdown }) {
     'metering.consumption',
     'home_services.providers',
     'home_services.ratings',
+    'staff.active_by_type',
   ].includes(metric.key);
   const [primary, ...others] = metric.series;
   if (metric.items.length === 0 || !primary) return <NoData />;
