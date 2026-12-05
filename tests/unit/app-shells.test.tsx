@@ -35,6 +35,63 @@ import {
   GuardShell,
   ResidentShell,
 } from '../../src/components/shell-views';
+import {
+  DEVELOPER_NAVIGATION,
+  NavigationIcon,
+  normalizeRoleNavigation,
+} from '../../src/components/app-shells';
+import { getRoleNavigation, MODULE_KEYS } from '../../src/core/modules';
+
+describe('navigation icons', () => {
+  for (const role of [
+    'admin',
+    'committee',
+    'resident',
+    'guard',
+    'hk_supervisor',
+  ] as const) {
+    it(`gives every ${role} destination a distinct decorative line icon`, () => {
+      const items = normalizeRoleNavigation(
+        [
+          ...getRoleNavigation([role], MODULE_KEYS),
+          { href: '/petty-cash', label: 'Petty cash', moduleKey: 'expense' },
+        ],
+        role,
+        (source) => source,
+      );
+      const icons = items.map((item) =>
+        renderToStaticMarkup(<NavigationIcon item={item} />),
+      );
+
+      for (const icon of icons) {
+        expect(icon).toContain('<svg');
+        expect(icon).toContain('aria-hidden="true"');
+        expect(icon).toContain('size-6');
+      }
+      expect(new Set(icons).size).toBe(items.length);
+    });
+  }
+
+  it('keeps developer destinations distinct', () => {
+    const icons = DEVELOPER_NAVIGATION.map((item) =>
+      renderToStaticMarkup(<NavigationIcon item={item} />),
+    );
+    expect(new Set(icons).size).toBe(DEVELOPER_NAVIGATION.length);
+  });
+
+  it('uses the same icon for a shared destination across roles and languages', () => {
+    const icons = (['admin', 'committee'] as const).map((role) => {
+      const item = normalizeRoleNavigation(
+        getRoleNavigation([role], MODULE_KEYS),
+        role,
+        (source) => (role === 'admin' ? source : `translated ${source}`),
+      ).find((item) => item.href === '/admin/calendar');
+      expect(item).toBeDefined();
+      return item ? renderToStaticMarkup(<NavigationIcon item={item} />) : '';
+    });
+    expect(icons[0]).toBe(icons[1]);
+  });
+});
 
 describe('application shells', () => {
   it('renders resident bottom navigation and the expanded left rail', () => {

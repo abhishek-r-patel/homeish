@@ -236,7 +236,7 @@ const DEVELOPER_ICONS: Readonly<Record<string, RemixLineIcon>> = {
 
 export function NavigationIcon({ item }: { item: ShellNavigationItem }) {
   if (item.moduleKey) {
-    return <ModuleIcon moduleKey={item.moduleKey} />;
+    return <ModuleIcon moduleKey={item.moduleKey} navigationHref={item.href} />;
   }
   const DeveloperIcon = DEVELOPER_ICONS[item.href];
   if (DeveloperIcon) {

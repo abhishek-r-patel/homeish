@@ -1,6 +1,44 @@
 // Verify the shared Holo frame, frosted mobile tabs and developer accent.
 import { expect, test } from './fixtures';
 
+for (const [role, path] of [
+  ['admin', '/fixtures/admin-home'],
+  ['committee', '/fixtures/admin-home?state=committee'],
+  ['resident', '/fixtures/app-shell'],
+  ['housekeeping', '/fixtures/app-shell?role=housekeeping'],
+  ['developer', '/fixtures/app-shell?role=developer'],
+] as const) {
+  test(`shows distinct destination icons in the ${role} sidebar`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(path);
+    const icons = page.locator('aside nav ul a > svg');
+    await expect(icons.first()).toBeVisible();
+    const glyphs = await icons.evaluateAll((elements) =>
+      elements.map((element) => element.innerHTML),
+    );
+    expect(new Set(glyphs).size).toBe(glyphs.length);
+    for (const icon of await icons.all()) {
+      await expect(icon).toHaveAttribute('aria-hidden', 'true');
+      await expect(icon).toHaveCSS('width', '24px');
+      await expect(icon).toHaveCSS('height', '24px');
+    }
+
+    if (role === 'admin') {
+      const calendar = page.locator('aside a[href="/admin/calendar"] > svg');
+      const glyph = await calendar.innerHTML();
+      await page.setViewportSize({ width: 360, height: 900 });
+      await page.getByRole('button', { name: /^More/ }).click();
+      const moreCalendar = page
+        .getByRole('dialog', { name: 'More', exact: true })
+        .locator('a[href="/admin/calendar"] > svg');
+      await expect(moreCalendar).toBeVisible();
+      expect(await moreCalendar.innerHTML()).toBe(glyph);
+    }
+  });
+}
+
 test('frosts the resident top bar and phone tabs without losing destinations', async ({
   page,
 }) => {

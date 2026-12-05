@@ -1037,6 +1037,7 @@ P42.5's draft, approval and change screens and P41.3's comparison, cash-flow, do
 ## 13. Iconography and Imagery
 
 - One icon library, **Remix Icon** (`@remixicon/react`, DD-15, implemented locally in P62.14 on 2026-12-02), line style, 24px default (20px in chips and small tiles, 28px on guard tiles). No filled/line mixing. Module icons come only from `MODULE_VISUALS` in `src/components/ui/module-icon.tsx`; `lucide-react` is removed. Remix Icon's licence allows app use but not logos or brand marks, so the DD-07 mark stays as is.
+- Navigation uses distinct icons for different destinations within each role menu, including sidebar, bottom tabs and More. The same destination keeps its icon across roles and languages. Destination overrides live in `NAVIGATION_ICONS` beside `MODULE_VISUALS` in `src/components/ui/module-icon.tsx`; module tiles retain their existing icons and accents. Developer destinations keep their existing distinct mapping in `src/components/app-shells.tsx`. Guards have no sidebar; their shared menu uses the same destination rules.
 - Icons accompany text; icon-only controls always have accessible names and tooltips (desktop). Decorative icons are hidden from assistive tech.
 - No stock illustrations. Empty states use a single line icon. Photos appear only as user-provided content (visitor, parcel, request, society logo).
 - Society logo: optional, shown in top bar (max 32px high) and on printed bills; default is the society's name as text in `heading` weight.

@@ -1,31 +1,57 @@
 // Map each module to one Remix line icon and accent colour for navigation and home tiles.
 import {
   RiAlarmWarningLine,
+  RiApps2Line,
   RiArchiveStackLine,
   RiBardLine,
+  RiBarChartBoxLine,
   RiBillLine,
+  RiBuilding4Line,
   RiCalendarCheckLine,
+  RiCalendarLine,
+  RiCarLine,
   RiChat3Line,
   RiCheckboxLine,
   RiContactsBookLine,
+  RiCoinsLine,
+  RiDashboardLine,
   RiDashboard3Line,
+  RiFileChartLine,
+  RiFileShield2Line,
   RiFolderOpenLine,
   RiGiftLine,
   RiHammerLine,
+  RiHistoryLine,
   RiHomeLine,
   RiIdCardLine,
   RiInboxLine,
   RiKey2Line,
+  RiLineChartLine,
+  RiListCheck3,
+  RiMailLine,
   RiMegaphoneLine,
+  RiMessage2Line,
+  RiOrganizationChart,
   RiParkingBoxLine,
+  RiPhoneLine,
+  RiPieChart2Line,
   RiPresentationLine,
+  RiQuestionLine,
   RiRoadMapLine,
   RiShieldCheckLine,
+  RiShieldUserLine,
+  RiSparklingLine,
   RiStore2Line,
+  RiTaskLine,
+  RiTeamLine,
+  RiTimerLine,
   RiTodoLine,
   RiToolsLine,
   RiTranslate2,
+  RiGroupLine,
+  RiUserAddLine,
   RiUserFollowLine,
+  RiUserSettingsLine,
   RiWalletLine,
 } from '@remixicon/react';
 import type { ModuleKey } from '@/core/modules';
@@ -74,6 +100,38 @@ const MODULE_VISUALS: Readonly<
   major_works: { icon: RiRoadMapLine, accent: 'amber' },
 };
 
+const NAVIGATION_ICONS: Readonly<Record<string, RemixLineIcon>> = {
+  '/admin': RiDashboardLine,
+  '/admin/analytics': RiBarChartBoxLine,
+  '/admin/reports': RiFileChartLine,
+  '/admin/communication': RiMessage2Line,
+  '/admin/structure': RiOrganizationChart,
+  '/admin/members': RiGroupLine,
+  '/admin/settings': RiUserAddLine,
+  '/admin/guards': RiShieldUserLine,
+  '/admin/society-profile': RiBuilding4Line,
+  '/admin/adoption': RiLineChartLine,
+  '/admin/features': RiApps2Line,
+  '/admin/calendar': RiCalendarLine,
+  '/calendar': RiCalendarLine,
+  '/admin/jobs': RiTimerLine,
+  '/admin/action-plans': RiTaskLine,
+  '/action-plans': RiTaskLine,
+  '/admin/letters': RiMailLine,
+  '/admin/contact-log': RiPhoneLine,
+  '/admin/compliance': RiFileShield2Line,
+  '/admin/history': RiHistoryLine,
+  '/admin/whats-new': RiSparklingLine,
+  '/admin/role-preview': RiUserSettingsLine,
+  '/help': RiQuestionLine,
+  '/household': RiTeamLine,
+  '/housekeeping/rounds': RiListCheck3,
+  '/guard/rounds': RiListCheck3,
+  '/guard/directory': RiCarLine,
+  '/budget': RiPieChart2Line,
+  '/petty-cash': RiCoinsLine,
+};
+
 // Full class names so Tailwind can find them at build time.
 const ACCENT_CLASSES: Readonly<Record<Accent, string>> = {
   indigo: 'bg-accent-indigo-tint text-accent-indigo',
@@ -88,12 +146,16 @@ const ACCENT_CLASSES: Readonly<Record<Accent, string>> = {
 
 export function ModuleIcon({
   moduleKey,
+  navigationHref,
   className = 'size-6',
 }: {
   moduleKey: ModuleKey;
+  navigationHref?: string;
   className?: string;
 }) {
-  const Icon = MODULE_VISUALS[moduleKey].icon;
+  const Icon =
+    (navigationHref ? NAVIGATION_ICONS[navigationHref] : undefined) ??
+    MODULE_VISUALS[moduleKey].icon;
   return <Icon aria-hidden="true" className={`shrink-0 ${className}`} />;
 }
 

@@ -283,6 +283,8 @@ entry smoke pass; the full owner UAT remains open.
 | N4  | Developer | Health after the 18:30 UTC daily run                                        | Daily job fresh; no new critical errors            |
 | N5  | Any       | Open a broken link such as `/requests/00000000-0000-0000-0000-000000000000` | Friendly page with a reference ID                  |
 
+<a id="assistant-beta-retest--2026-12-05"></a>
+
 ## Assistant beta retest — 2026-12-05
 
 PR #11 was deployed to beta. The retest used the existing synthetic data; no
@@ -336,31 +338,76 @@ later demo reset will replace it. The remaining scripted module UAT,
 coordinated developer-only checks and owner acceptance are still open; P61.10
 public-demo release remains separate.
 
+## Read-only UAT continuation — 2026-12-05
+
+This pass stayed on the beta demo and used existing synthetic records only.
+No demo records were created or changed, no reset was run, and queued bill-email
+jobs were left untouched. Results below cover the checks actually completed in
+this pass; write-dependent and unavailable checks remain open.
+
+| Check                                                | Result  | Evidence                                                                                                                                                                                                         |
+| ---------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AM1: Resident opens confirmed Demo Clubhouse booking | Pass    | `/amenities?date=2026-12-08&month=2026-12` shows confirmed, 12 guests and Rs. 0.00. The home shortcut `/amenities/34d21862-73fd-4dd5-a62c-93ae997372f7` returned 404; opening the date from the calendar worked. |
+| AM2: Admin opens second cancelled booking            | Fail    | `/admin/amenities?date=2026-12-15&month=2026-12` shows cancelled status and `Synthetic schedule change`, but not cancellation time or actor.                                                                     |
+| AM3: Resident tries overlapping booking              | Not run | Would submit a booking attempt; no shared-demo writes were authorized.                                                                                                                                           |
+| PK2: Resident reviews parking request states         | Pass    | `/parking` shows a waiting request, a slot allocated on 6 Nov 2026 and a cancelled request dated 3 Dec 2026.                                                                                                     |
+| PK3: Guard looks up KADEMO0001                       | Fail    | `/guard/directory` found an active car registered to Unit A-01A, but showed no parking-slot context.                                                                                                             |
+| SOS1: Resident opens raised and cancelled alerts     | Pass    | `/sos` showed the resident's own raised alert and cancelled history entry.                                                                                                                                       |
+| P2: Resident opens active poll                       | Fail    | `/polls/3e25a3d5-837b-4df6-9d90-73dca26ecc93` displayed “We cannot find this poll.”                                                                                                                              |
+| P3: Committee reviews completed poll results         | Fail    | `/admin/polls/8c6fb08c-7b1f-4946-aa3b-3bee0e0a5584` showed “Could not load polls” with React error `#441`.                                                                                                       |
+| MTG2: Committee reviews draft and scheduled agendas  | Pass    | Both meeting details showed the synthetic maintenance agenda; the Committee view stated only administrators can make other changes.                                                                              |
+| MTG3: Resident opens public held-meeting details     | Fail    | `/meetings` showed no upcoming or past meetings, while the Admin list contained a held demo meeting.                                                                                                             |
+| COM2: Admin compares moderation states               | Partial | Pending, hidden, rejected and removed examples were visible. Approved was seen in the resident group feed; withdrawn and a full Admin comparison were not verified.                                              |
+| COM3: Resident browses seeded marketplace listings   | Fail    | `/community/marketplace` showed only 1 listing, rather than the 6 expected; its detail showed an expiry date and no contact details.                                                                             |
+| VEN2: Committee reviews purchase lifecycle           | Pass    | `/admin/vendors` listed draft, submitted, approved, rejected and cancelled requests. Approved, rejected and cancelled details showed quotes and decision history.                                                |
+| MW2: Committee reviews in-progress and on-hold work  | Fail    | `/admin/major-works` showed progress and the hold reason, but no resume state.                                                                                                                                   |
+| Expense report reconciliation (EXP1)                 | Fail    | The Accounts list showed a posted ₹1,250 Demo Plumbing Supplier expense, while the Apr–Dec 2026 report showed ₹0 expenditure.                                                                                    |
+| A1: Admin compares lift-contract states              | Pass    | The Admin view showed expired, current and upcoming contracts, with 60/30-day expiry reminders.                                                                                                                  |
+| A2: Committee opens the current contract visit       | Pass    | The current contract had a read-only Demo Technician visit with a synthetic summary.                                                                                                                             |
+| DIR2: Admin compares vehicle registrations           | Partial | `KADEMO0001` was active and verified; `KADEMO0002` was inactive. Allocation eligibility was not verified.                                                                                                        |
+| DIR3: Admin reviews emergency contacts               | Partial | The selected B-01B unit had no emergency contacts. Active and inactive contact visibility for other units was not verified.                                                                                      |
+| EXP2: Committee reviews expense decision states      | Partial | Pending, posted and rejected expenses showed their decision actors. Totals were not compared; the report mismatch is recorded under EXP1.                                                                        |
+| TEN1: Admin reviews non-completed tenant moves       | Pass    | The list showed awaiting owner consent, awaiting admin review, scheduled, rejected and cancelled. E-04A's detail confirmed `Schedule approved`; occupancy remains pending actual completion.                     |
+| TEN2: Admin reviews completed tenant move            | Fail    | B-05B showed actual completion and activated occupancy, while the same detail still marked owner consent and required proofs pending.                                                                            |
+| A3: Admin reviews seeded lift assets                 | Pass    | `/admin/assets` showed `Demo Lift Active` in use, `Demo Lift Repair` under repair and `Demo Lift Retired` retired.                                                                                               |
+| NTC2: Admin reviews archived Hindi notice            | Pass    | `/admin/notices?tab=archive` showed the Hindi notice as withdrawn with the `Demo Block A` audience.                                                                                                              |
+| H2: Admin reviews retired mop                        | Partial | The inventory listed `Demo Retired Mop` as inactive; its transaction history was not opened.                                                                                                                     |
+| PAT2: Admin reviews patrol incidents and handover    | Pass    | `/admin/patrol` showed open and closed synthetic incidents and the handover note with its acknowledgement time and guard.                                                                                        |
+| MTR1: Admin reviews meter readings                   | Pass    | `/admin/metering` showed an approved 1,025 kL reading, a pending reading and a rejected 999 kL reading with its synthetic reason.                                                                                |
+| SOS2: Guard incident alert history                   | Partial | Admin could see acknowledged, closed and cancelled synthetic alerts; transition actors and timestamps were not visible in the reviewed list.                                                                     |
+| SOS3: Admin reviews gate-desk contact                | Partial | `/admin/sos` showed the invented `Demo gate desk` contact; whether it is read-only in the society settings view was not verified.                                                                                |
+| HS2: Admin reviews suggested electrician             | Partial | `/admin/home-services` showed `Demo Suggested Electrician` pending; approval/rejection actions were not exercised.                                                                                               |
+| HS3: Admin reviews rejected painter                  | Pass    | `/admin/home-services` retained the `Demo Rejected Painter` rejection reason, `Synthetic verification failed`.                                                                                                   |
+| PK1: Admin reviews seeded parking slot               | Pass    | `/admin/parking` showed `Demo Car Slot 1` allocated to A-01A since 5 Nov 2026; no vehicle was marked on the slot.                                                                                                |
+| MTG1: Admin reviews meeting lifecycle states         | Pass    | `/admin/meetings` listed draft, scheduled, held and cancelled demo meetings with their displayed dates.                                                                                                          |
+| EVT1: Admin reviews event lifecycle states           | Pass    | `/admin/events?filter=all` listed draft, published and cancelled events with dates, venue and status.                                                                                                            |
+| EVT2: Resident views published event and RSVP        | Partial | Admin view showed the date, Demo Clubhouse, invited-flat scope and one synthetic Going RSVP for A-01A (3 people); resident access was not checked.                                                               |
+
 ## Sign-off
 
-| Module                | Result  | Date       | Notes                                                                     |
-| --------------------- | ------- | ---------- | ------------------------------------------------------------------------- |
-| Core platform         |         |            |                                                                           |
-| Visitors              |         |            |                                                                           |
-| Deliveries            |         |            |                                                                           |
-| Billing               |         |            |                                                                           |
-| Service requests      |         |            |                                                                           |
-| Staff                 |         |            |                                                                           |
-| Housekeeping          |         |            |                                                                           |
-| AMC and assets        |         |            |                                                                           |
-| Notices               |         |            |                                                                           |
-| Amenities             |         |            |                                                                           |
-| Directory             |         |            |                                                                           |
-| Expenses              |         |            |                                                                           |
-| Tenancy/documents     | Partial | 2026-12-05 | DOC1–DOC3 passed after reset; remaining Tenancy and owner checks are open |
-| Parking               |         |            |                                                                           |
-| SOS                   |         |            |                                                                           |
-| Vendors               |         |            |                                                                           |
-| Patrol/metering       |         |            |                                                                           |
-| Home services         |         |            |                                                                           |
-| Polls/meetings/events |         |            |                                                                           |
-| Community/language    |         |            |                                                                           |
-| Major works           |         |            |                                                                           |
+| Module                | Result  | Date       | Notes                                                                                |
+| --------------------- | ------- | ---------- | ------------------------------------------------------------------------------------ |
+| Core platform         |         |            |                                                                                      |
+| Visitors              |         |            |                                                                                      |
+| Deliveries            |         |            |                                                                                      |
+| Billing               |         |            |                                                                                      |
+| Service requests      |         |            |                                                                                      |
+| Staff                 |         |            |                                                                                      |
+| Housekeeping          |         |            |                                                                                      |
+| AMC and assets        |         |            |                                                                                      |
+| Notices               |         |            |                                                                                      |
+| Amenities             |         |            |                                                                                      |
+| Directory             |         |            |                                                                                      |
+| Expenses              |         |            |                                                                                      |
+| Tenancy/documents     | Partial | 2026-12-05 | DOC1–DOC3 passed after reset; TEN1 partial and TEN2 failed; owner checks remain open |
+| Parking               |         |            |                                                                                      |
+| SOS                   |         |            |                                                                                      |
+| Vendors               |         |            |                                                                                      |
+| Patrol/metering       |         |            |                                                                                      |
+| Home services         |         |            |                                                                                      |
+| Polls/meetings/events |         |            |                                                                                      |
+| Community/language    |         |            |                                                                                      |
+| Major works           |         |            |                                                                                      |
 
 After sign-off, record the result in IMPLEMENTATION_PLAN.md (P10.7) and tick
 the UAT line in DEPLOYMENT.md's go-live checklist.
