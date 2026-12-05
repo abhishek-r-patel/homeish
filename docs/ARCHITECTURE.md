@@ -433,6 +433,11 @@ Allowed only in a single isolated server module (`src/core/privileged/`), never 
 
 Confirming a payment, changing UPI details and similar admin actions are **not** privileged: they run under the admin's own session and are checked by RLS and SQL functions.
 
+The local P61.9 demo fix takes this same privileged seed/reset path to upload
+one synthetic PDF before replacing the demo. Its path is reserved for the
+next demo society, not an active society. Normal document downloads still
+use the signed-in caller's session.
+
 Each privileged function takes an explicit society ID and re-checks it; none returns data across societies to non-developers.
 
 ---

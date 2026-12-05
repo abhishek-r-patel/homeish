@@ -1,7 +1,12 @@
 // Verify P61 reset command planning keeps the same target boundary as seeding.
-import { describe, expect, it } from 'vitest';
+import { PDFDocument } from 'pdf-lib';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildResetPlan } from '../../scripts/demo-reset.mjs';
 import { describeSeedTarget } from '../../scripts/demo-seed.mjs';
+import {
+  applyDemoWithDocument,
+  createDemoDocumentClient,
+} from '../../src/core/privileged/demo-document.mjs';
 
 describe('P61 demo reset command', () => {
   it('states the demo-only scope without exposing a project URL', () => {
@@ -18,6 +23,84 @@ describe('P61 demo reset command', () => {
     expect(plan).toContain('homeish-testdb');
     expect(plan).toContain('reserved demo accounts only');
     expect(plan).not.toContain('supabase.co');
+  });
+
+  describe('P61 demo Storage preparation', () => {
+    const path =
+      'ca98b806-4e25-47f2-a2d3-1489321588bb/documents/47d8ceaf-d776-4a56-ae16-e65a251628ba.pdf';
+    const input = {
+      resetDay: '2026-12-03',
+      requestTrace: 'prepared-brief-test',
+    };
+
+    function runWithStorageStatus(status: number) {
+      const fetch = vi.fn<typeof globalThis.fetch>(async (input, init) => {
+        const endpoint = new URL(String(input)).pathname;
+        if (endpoint === '/rest/v1/rpc/demo_document_prepare') {
+          return Response.json({ batchId: 'demo-document-test', path });
+        }
+        if (endpoint === `/storage/v1/object/document-files/${path}`) {
+          if (status !== 200) {
+            return Response.json(
+              { message: 'Storage unavailable' },
+              { status },
+            );
+          }
+          const body = init?.body;
+          if (!Buffer.isBuffer(body)) throw new Error('Expected PDF bytes');
+          const document = await PDFDocument.load(body);
+          expect(document.getPageCount()).toBe(1);
+          expect(new Headers(init?.headers).get('content-type')).toBe(
+            'application/pdf',
+          );
+          expect(new Headers(init?.headers).get('x-upsert')).toBe('false');
+          return Response.json({ Id: 'synthetic-object', Key: path });
+        }
+        if (endpoint === '/rest/v1/rpc/demo_apply_prepared') {
+          return Response.json({ result: 'pending_file_cleanup' });
+        }
+        throw new Error(`Unexpected request: ${endpoint}`);
+      });
+      vi.stubGlobal('fetch', fetch);
+      return {
+        client: createDemoDocumentClient('http://127.0.0.1:54321', 'synthetic'),
+        fetch,
+      };
+    }
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('sends a readable private PDF before the apply call', async () => {
+      const { client, fetch } = runWithStorageStatus(200);
+      await expect(applyDemoWithDocument(client, input, true)).resolves.toEqual(
+        {
+          result: 'pending_file_cleanup',
+        },
+      );
+      expect(
+        fetch.mock.calls.map(([url]) => new URL(String(url)).pathname),
+      ).toEqual([
+        '/rest/v1/rpc/demo_document_prepare',
+        `/storage/v1/object/document-files/${path}`,
+        '/rest/v1/rpc/demo_apply_prepared',
+      ]);
+      expect(fetch.mock.calls[2]?.[1]?.body).toEqual(
+        expect.stringContaining('"p_document_batch_id":"demo-document-test"'),
+      );
+    });
+
+    it('never calls the database apply when Storage rejects the upload', async () => {
+      const { client, fetch } = runWithStorageStatus(503);
+      await expect(applyDemoWithDocument(client, input, true)).rejects.toThrow(
+        'Existing demo data was not reset',
+      );
+      expect(
+        fetch.mock.calls.map(([url]) => new URL(String(url)).pathname),
+      ).toEqual([
+        '/rest/v1/rpc/demo_document_prepare',
+        `/storage/v1/object/document-files/${path}`,
+      ]);
+    });
   });
 
   it('still refuses live through the shared target guard', () => {

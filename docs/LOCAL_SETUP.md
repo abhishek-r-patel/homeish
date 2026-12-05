@@ -111,6 +111,7 @@ Database commands load `.env.testdb.local` and run against the address in it. To
 - **Reset:** `node scripts/with-env.mjs testdb node scripts/demo-reset.mjs` deletes and rebuilds only demo-labelled data.
 - **Where they run:** both accept only a throwaway local database, `testdb` or `demo`. They refuse live or any unknown address.
 - **Dry run:** both print a plan first and change data only with `--apply`. The public demo additionally requires `--confirm-demo`.
+- **Private demo PDF (P61.9, local):** applying either command requires the matching migration and a running Supabase Storage service. The PostgreSQL-only tests exercise the database side with a Storage catalog stand-in.
 - **Current state:** the owner-approved TestDB transition, migrations and seed are complete. Both commands remain destructive hosted data changes and are used only with the current approval and target guards.
 
 ### Database integration tests
