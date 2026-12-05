@@ -74,7 +74,8 @@ opens the private reset context, atomically rebuilds the database and returns a
 durable Storage cleanup batch. Browser and normal authenticated roles cannot
 call these operations.
 
-**P61.9 private demo PDF fix (local, not deployed):** while holding the
+**P61.9 private demo PDF fix (deployed on beta/TestDB; post-reset download
+retest pending):** while holding the
 existing demo reset lock, `demo_document_prepare(request_trace)` returns a
 cleanup batch ID and a fresh private `document-files` path. After the upload,
 `demo_apply_prepared(reset_day, request_trace, document_batch_id, reset)`

@@ -300,16 +300,19 @@ Resident. This is a partial retest, not full module acceptance.
 | Admin Requests, Meters and Major works     | Pass    | The pages loaded on beta; the full workflow for each module was not run                                                                                 |
 | TestDB integrity                           | Pass    | `npm run integrity:check:testdb` loaded the TestDB CA and passed all 13 checks with zero violations                                                     |
 
-The seed records a placeholder PDF and a Storage entry, but does not upload a
-PDF. Its `demo-private.pdf` path also fails the normal private-file naming
-rule. The integrity checker sees the Storage entry; it does not prove that
-the file can be downloaded. The private PDF repair passes local PDF and
-access tests but is not deployed. Its approved migration was applied to
-TestDB after the PR's required checks passed; the generated types match and
-the post-migration integrity check passed all 13 checks with zero violations.
-The application still awaits PR merge and beta deployment. After the repaired
-seed or reset reaches beta, repeat DOC1 by opening the actual PDF, then repeat
-DOC2 against that same document.
+The 2026-12-05 DOC1 failure predates the P61.9 private PDF repair: the seed
+recorded a placeholder PDF and a Storage entry, but did not upload a PDF, and
+its `demo-private.pdf` path failed the normal private-file naming rule. The
+integrity checker sees the Storage entry; it does not prove that the file can
+be downloaded. The repair passed local PDF and access tests and merged to beta
+in PR #12. Its approved migration was applied to TestDB after required checks
+passed; generated types matched and the post-migration integrity check passed
+all 13 checks with zero violations. The latest beta deployment completed
+successfully and both beta health endpoints return 200. However, the shared
+demo data has not been reset, so the repaired seed has not yet replaced the
+existing placeholder record. After a confirmed quiet window and the approved
+reset, repeat DOC1 by opening the actual PDF, then repeat DOC2 against that
+same document. DOC2 above was verified against the pre-repair record.
 
 All other steps were **Not run** in this pass. The reset still needs a window
 where no one needs the current demo data. No signed-in developer session was
