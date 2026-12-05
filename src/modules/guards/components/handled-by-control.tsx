@@ -59,7 +59,7 @@ export function HandledByControl({ state }: { state: GuardDutyState }) {
             }}
             variant="secondary"
           >
-            {t('Switch guard')}
+            {t('Switch Guard')}
           </Button>
         ) : null}
       </div>
@@ -84,13 +84,13 @@ export function HandledByControl({ state }: { state: GuardDutyState }) {
         state.guards.length > 0 ? (
           <form action={submit} className="grid gap-space-3">
             <label className="grid gap-space-1 text-body-strong">
-              {t('Guard name')}
+              {t('Guard Name')}
               <select
                 className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body"
                 name="guardId"
                 required
               >
-                <option value="">{t('Choose your name')}</option>
+                <option value="">{t('Choose Your Name')}</option>
                 {state.guards.map((guard) => (
                   <option key={guard.id} value={guard.id}>
                     {guard.name}
@@ -112,7 +112,7 @@ export function HandledByControl({ state }: { state: GuardDutyState }) {
               />
             ) : null}
             <Button disabled={pending} type="submit">
-              {t('Confirm who is on duty')}
+              {t('Confirm Who Is on Duty')}
             </Button>
           </form>
         ) : (

@@ -7,13 +7,13 @@ test('resident searches visible names and units without searching phone numbers'
 }) => {
   await page.goto('/fixtures/directory');
   await expect(
-    page.getByRole('heading', { name: 'Resident directory', exact: true }),
+    page.getByRole('heading', { name: 'Resident Directory', exact: true }),
   ).toBeVisible();
   const entries = page
     .getByRole('list', { name: 'Residents' })
     .getByRole('listitem');
   const search = page.getByRole('searchbox', {
-    name: 'Search by name or unit',
+    name: 'Search by Name or Unit',
   });
   await expect(entries).toHaveCount(3);
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(1);
@@ -38,7 +38,7 @@ test('resident searches visible names and units without searching phone numbers'
   await search.fill('+12025550123');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(
-    page.getByRole('heading', { name: 'No matching residents' }),
+    page.getByRole('heading', { name: 'No Matching Residents' }),
   ).toBeVisible();
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear search' }).click();
@@ -51,7 +51,7 @@ test('directory browser remains accessible without horizontal overflow', async (
 }) => {
   await page.goto('/fixtures/directory');
   await expect(
-    page.getByRole('heading', { name: 'Resident directory', exact: true }),
+    page.getByRole('heading', { name: 'Resident Directory', exact: true }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Use larger sample' }).click();
   await expect(
@@ -77,14 +77,14 @@ test('directory paging resets after search or page-size changes', async ({
     .getByRole('listitem');
   const pager = page.getByRole('navigation', { name: 'Pagination' });
   const search = page.getByRole('searchbox', {
-    name: 'Search by name or unit',
+    name: 'Search by Name or Unit',
   });
   await expect(entries).toHaveCount(10);
   await expect(pager).toContainText('Page 1 of 5');
-  await pager.getByRole('button', { name: 'Next page' }).click();
+  await pager.getByRole('button', { name: 'Next Page' }).click();
   await expect(pager).toContainText('Page 2 of 5');
   await expect(entries.first()).toContainText('Sample Resident 08');
-  await pager.getByRole('button', { name: 'Previous page' }).click();
+  await pager.getByRole('button', { name: 'Previous Page' }).click();
   await expect(pager).toContainText('Page 1 of 5');
   await pager.getByRole('button', { name: 'Last page' }).click();
   await expect(entries).toHaveCount(3);
@@ -97,17 +97,17 @@ test('directory paging resets after search or page-size changes', async ({
   await expect(entries).toHaveCount(10);
   await expect(pager).toContainText('Page 1 of 5');
 
-  await pager.getByRole('button', { name: 'Next page' }).click();
-  await pager.getByLabel('Rows per page').selectOption('25');
+  await pager.getByRole('button', { name: 'Next Page' }).click();
+  await pager.getByLabel('Rows per Page').selectOption('25');
   await expect(entries).toHaveCount(25);
   await expect(pager).toContainText('Page 1 of 2');
   await pager.getByRole('button', { name: 'Last page' }).click();
   await expect(entries).toHaveCount(18);
-  await expect(pager.getByRole('button', { name: 'Next page' })).toBeDisabled();
-  await pager.getByLabel('Rows per page').selectOption('50');
+  await expect(pager.getByRole('button', { name: 'Next Page' })).toBeDisabled();
+  await pager.getByLabel('Rows per Page').selectOption('50');
   await expect(entries).toHaveCount(43);
   await expect(pager).toBeVisible();
-  await pager.getByLabel('Rows per page').selectOption('10');
+  await pager.getByLabel('Rows per Page').selectOption('10');
   await expect(entries).toHaveCount(10);
   await page.getByRole('button', { name: 'Use small sample' }).click();
   await expect(entries).toHaveCount(3);
@@ -128,20 +128,20 @@ test('resident maintains only their records and retries a save with the same req
     .getByRole('listitem')
     .filter({ hasText: 'Co-occupant Contact' });
   await expect(
-    coOccupant.getByText('Edit contact', { exact: true }),
+    coOccupant.getByText('Edit Contact', { exact: true }),
   ).toHaveCount(0);
   await expect(coOccupant.getByRole('button')).toHaveCount(0);
 
   const vehicleForm = workspace.locator('form').filter({
-    has: page.getByRole('button', { name: 'Add vehicle', exact: true }),
+    has: page.getByRole('button', { name: 'Add Vehicle', exact: true }),
   });
   await vehicleForm
-    .getByLabel('Household unit')
+    .getByLabel('Household Unit')
     .selectOption({ label: 'A-101' });
-  await vehicleForm.getByLabel('Registration number').fill('MH02CD5678');
+  await vehicleForm.getByLabel('Registration Number').fill('MH02CD5678');
   await workspace.getByLabel('Simulate action failure').check();
   await vehicleForm
-    .getByRole('button', { name: 'Add vehicle', exact: true })
+    .getByRole('button', { name: 'Add Vehicle', exact: true })
     .click();
   await expect(vehicleForm.getByRole('status')).toContainText(
     'directory-fixture-reference',
@@ -151,7 +151,7 @@ test('resident maintains only their records and retries a save with the same req
     .innerText();
   await workspace.getByLabel('Simulate action failure').uncheck();
   await vehicleForm
-    .getByRole('button', { name: 'Add vehicle', exact: true })
+    .getByRole('button', { name: 'Add Vehicle', exact: true })
     .click();
   await expect(workspace.getByTestId('directory-request-id')).toHaveText(
     retryKey,
@@ -160,56 +160,56 @@ test('resident maintains only their records and retries a save with the same req
     .getByRole('listitem')
     .filter({ hasText: 'MH02CD5678' });
   await expect(addedVehicle).toHaveCount(1);
-  await addedVehicle.getByText('Edit vehicle', { exact: true }).click();
-  await addedVehicle.getByLabel('Registration number').fill('MH02CD9999');
+  await addedVehicle.getByText('Edit Vehicle', { exact: true }).click();
+  await addedVehicle.getByLabel('Registration Number').fill('MH02CD9999');
   await addedVehicle
-    .getByRole('button', { name: 'Save vehicle', exact: true })
+    .getByRole('button', { name: 'Save Vehicle', exact: true })
     .click();
   const editedVehicle = workspace
     .getByRole('listitem')
     .filter({ hasText: 'MH02CD9999' });
   await expect(editedVehicle).toContainText('awaiting verification');
   await editedVehicle
-    .getByRole('button', { name: 'Deactivate vehicle' })
+    .getByRole('button', { name: 'Deactivate Vehicle' })
     .click();
   await expect(editedVehicle).toContainText('inactive');
   await expect(
-    editedVehicle.getByText('Edit vehicle', { exact: true }),
+    editedVehicle.getByText('Edit Vehicle', { exact: true }),
   ).toHaveCount(0);
 
-  await workspace.getByLabel('Share my phone number with residents').check();
-  await workspace.getByRole('button', { name: 'Save visibility' }).click();
+  await workspace.getByLabel('Share My Phone Number with Residents').check();
+  await workspace.getByRole('button', { name: 'Save Visibility' }).click();
   await expect(workspace.getByTestId('directory-phone-preference')).toHaveText(
     'Phone sharing: enabled',
   );
   await expect(
-    workspace.getByLabel('Share my phone number with residents'),
+    workspace.getByLabel('Share My Phone Number with Residents'),
   ).toBeChecked();
   const contactForm = workspace.locator('form').filter({
     has: page.getByRole('button', {
-      name: 'Add emergency contact',
+      name: 'Add Emergency Contact',
       exact: true,
     }),
   });
-  await contactForm.getByLabel('Contact name').fill('New Synthetic Contact');
+  await contactForm.getByLabel('Contact Name').fill('New Synthetic Contact');
   await contactForm.getByLabel('Relationship').fill('Friend');
-  await contactForm.getByLabel('Phone number').fill('+12025550125');
+  await contactForm.getByLabel('Phone Number').fill('+12025550125');
   await contactForm
-    .getByRole('button', { name: 'Add emergency contact', exact: true })
+    .getByRole('button', { name: 'Add Emergency Contact', exact: true })
     .click();
   const addedContact = workspace
     .getByRole('listitem')
     .filter({ hasText: 'New Synthetic Contact' });
-  await addedContact.getByText('Edit contact', { exact: true }).click();
+  await addedContact.getByText('Edit Contact', { exact: true }).click();
   await addedContact
-    .getByLabel('Contact name')
+    .getByLabel('Contact Name')
     .fill('Updated Synthetic Contact');
-  await addedContact.getByRole('button', { name: 'Save contact' }).click();
+  await addedContact.getByRole('button', { name: 'Save Contact' }).click();
   const editedContact = workspace
     .getByRole('listitem')
     .filter({ hasText: 'Updated Synthetic Contact' });
   await editedContact
-    .getByRole('button', { name: 'Deactivate contact' })
+    .getByRole('button', { name: 'Deactivate Contact' })
     .click();
   await expect(editedContact).toHaveCount(0);
 });
@@ -226,8 +226,8 @@ test('admin verifies and edits vehicles, committee stays read-only and guard see
   });
   const role = workspace.getByLabel('Fixture role');
   await role.selectOption('guard');
-  await workspace.getByLabel('Vehicle registration number').fill('MH01AB1234');
-  await workspace.getByRole('button', { name: 'Look up vehicle' }).click();
+  await workspace.getByLabel('Vehicle Registration Number').fill('MH01AB1234');
+  await workspace.getByRole('button', { name: 'Look up Vehicle' }).click();
   await expect(workspace.getByRole('status')).toContainText(
     'No verified active vehicle',
   );
@@ -237,40 +237,40 @@ test('admin verifies and edits vehicles, committee stays read-only and guard see
     .getByRole('listitem')
     .filter({ hasText: 'MH01AB1234' });
   await vehicle
-    .getByRole('button', { name: 'Verify vehicle', exact: true })
+    .getByRole('button', { name: 'Verify Vehicle', exact: true })
     .click();
   await expect(
-    vehicle.getByRole('button', { name: 'Revoke verification' }),
+    vehicle.getByRole('button', { name: 'Revoke Verification' }),
   ).toBeVisible();
   await role.selectOption('guard');
   await workspace
-    .getByLabel('Vehicle registration number')
+    .getByLabel('Vehicle Registration Number')
     .fill('mh 01-ab 1234');
-  await workspace.getByRole('button', { name: 'Look up vehicle' }).click();
+  await workspace.getByRole('button', { name: 'Look up Vehicle' }).click();
   await expect(workspace.getByRole('status')).toContainText('car · Unit A-101');
   await expect(workspace.getByRole('status')).not.toContainText('MH01AB1234');
   await expect(workspace).not.toContainText('Synthetic Emergency Contact');
   await expect(workspace).not.toContainText('+12025550123');
-  await workspace.getByLabel('Vehicle registration number').fill('MH01');
+  await workspace.getByLabel('Vehicle Registration Number').fill('MH01');
   await expect(
     workspace.getByText('Verified vehicle found', { exact: true }),
   ).toHaveCount(0);
-  await workspace.getByRole('button', { name: 'Look up vehicle' }).click();
+  await workspace.getByRole('button', { name: 'Look up Vehicle' }).click();
   await expect(workspace.getByRole('status')).toContainText(
     'No verified active vehicle',
   );
 
   await role.selectOption('admin');
-  await vehicle.getByText('Edit vehicle', { exact: true }).click();
-  await vehicle.getByLabel('Vehicle type').selectOption('two_wheeler');
-  await vehicle.getByRole('button', { name: 'Save vehicle' }).click();
+  await vehicle.getByText('Edit Vehicle', { exact: true }).click();
+  await vehicle.getByLabel('Vehicle Type').selectOption('two_wheeler');
+  await vehicle.getByRole('button', { name: 'Save Vehicle' }).click();
   await expect(vehicle).toContainText('awaiting verification');
   await role.selectOption('committee');
   await expect(
-    workspace.getByText('Edit vehicle', { exact: true }),
+    workspace.getByText('Edit Vehicle', { exact: true }),
   ).toHaveCount(0);
   await expect(
-    workspace.getByText('Edit contact', { exact: true }),
+    workspace.getByText('Edit Contact', { exact: true }),
   ).toHaveCount(0);
   await expect(
     workspace.getByRole('button', { name: /Verify|Deactivate|Save|Add/ }),
@@ -307,14 +307,14 @@ test('failed resident and manager reads remain retryable without showing an empt
   await page.goto('/fixtures/directory');
   await page.getByLabel('Simulate directory read failure').check();
   await page
-    .getByRole('searchbox', { name: 'Search by name or unit' })
+    .getByRole('searchbox', { name: 'Search by Name or Unit' })
     .fill('Alpha');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(
-    page.getByRole('alert', { name: 'Could not load directory results' }),
+    page.getByRole('alert', { name: 'Could Not Load Directory Results' }),
   ).toContainText('directory-read-reference');
   await expect(
-    page.getByText('No matching residents', { exact: true }),
+    page.getByText('No Matching Residents', { exact: true }),
   ).toHaveCount(0);
   await page.getByLabel('Simulate directory read failure').uncheck();
   await page.getByRole('button', { name: 'Search', exact: true }).click();
@@ -334,7 +334,7 @@ test('failed resident and manager reads remain retryable without showing an empt
     'Synthetic action failed',
   );
   await workspace.getByLabel('Simulate action failure').uncheck();
-  await workspace.getByRole('button', { name: 'Retry directory read' }).click();
+  await workspace.getByRole('button', { name: 'Retry Directory Read' }).click();
   await expect(workspace.getByRole('alert')).toHaveCount(0);
   await expect(
     workspace.getByRole('region', { name: 'Residents', exact: true }),
@@ -351,7 +351,7 @@ test('Hindi directory workflows preserve entered identifiers and translate retry
   });
   await page.goto('/fixtures/directory');
   await expect(
-    page.getByRole('heading', { name: 'Resident directory', exact: true }),
+    page.getByRole('heading', { name: 'Resident Directory', exact: true }),
   ).toBeVisible();
   await page
     .getByText('Test household and management workflows', { exact: true })
@@ -360,15 +360,15 @@ test('Hindi directory workflows preserve entered identifiers and translate retry
     name: 'Synthetic directory workflows',
   });
   const vehicleForm = workspace.locator('form').filter({
-    has: page.getByRole('button', { name: 'Add vehicle', exact: true }),
+    has: page.getByRole('button', { name: 'Add Vehicle', exact: true }),
   });
   await vehicleForm
-    .getByLabel('Household unit')
+    .getByLabel('Household Unit')
     .selectOption({ label: 'A-101' });
   const selectedHouseholdValue = await vehicleForm
-    .getByLabel('Household unit')
+    .getByLabel('Household Unit')
     .inputValue();
-  await vehicleForm.getByLabel('Registration number').fill('MH02CD5678');
+  await vehicleForm.getByLabel('Registration Number').fill('MH02CD5678');
   await page
     .getByRole('combobox', { name: 'Choose a language' })
     .selectOption('hi');

@@ -37,7 +37,7 @@ export function AmenityDepositControls({
   if (!deposit) return null;
   return (
     <section className="grid gap-space-3 border-t border-rule pt-space-3">
-      <h3 className="text-body-strong">{t('Refundable deposit')}</h3>
+      <h3 className="text-body-strong">{t('Refundable Deposit')}</h3>
       <dl className="grid gap-space-2 text-body">
         <DepositAmount
           label={t('Required')}
@@ -46,9 +46,9 @@ export function AmenityDepositControls({
         <DepositAmount label={t('Received')} value={deposit.received_paise} />
         <DepositAmount label={t('Refunded')} value={deposit.refunded_paise} />
         <DepositAmount label={t('Deducted')} value={deposit.deducted_paise} />
-        <DepositAmount label={t('Still held')} value={deposit.held_paise} />
+        <DepositAmount label={t('Still Held')} value={deposit.held_paise} />
         <DepositAmount
-          label={t('Still to receive')}
+          label={t('Still to Receive')}
           value={deposit.remaining_paise}
         />
       </dl>
@@ -94,13 +94,13 @@ function DepositOverride({
         amountRupees: form.get('amountRupees'),
         reason: form.get('reason'),
       })}
-      submitLabel={t('Change deposit amount')}
+      submitLabel={t('Change Deposit Amount')}
     >
-      <h4 className="font-semibold">{t('Deposit amount override')}</h4>
+      <h4 className="font-semibold">{t('Deposit Amount Override')}</h4>
       <TextInput
         defaultValue={rupeesFromPaise(deposit.current_amount_paise)}
         id={`${id}-amount`}
-        label={t('Deposit amount in rupees')}
+        label={t('Deposit Amount in Rupees')}
         name="amountRupees"
         inputMode="decimal"
         required
@@ -146,9 +146,9 @@ function DepositEventForm({
         reason: String(form.get('reason') ?? '').trim() || null,
         evidencePath: kind === 'deduction' ? evidencePath : null,
       })}
-      submitLabel={t('Record deposit event')}
+      submitLabel={t('Record Deposit Event')}
     >
-      <h4 className="font-semibold">{t('Record external deposit movement')}</h4>
+      <h4 className="font-semibold">{t('Record External Deposit Movement')}</h4>
       <label className="grid gap-space-1">
         {t('Event')}
         <select
@@ -168,7 +168,7 @@ function DepositEventForm({
       </label>
       <TextInput
         id={`${id}-amount`}
-        label={t('Amount in rupees')}
+        label={t('Amount in Rupees')}
         name="amountRupees"
         inputMode="decimal"
         required
@@ -187,9 +187,9 @@ function DepositEventForm({
         />
       ) : (
         <label className="grid gap-space-1">
-          {t('Cash or bank account')}
+          {t('Cash or Bank Account')}
           <select className={control} name="accountId" required>
-            <option value="">{t('Choose an account')}</option>
+            <option value="">{t('Choose an Account')}</option>
             {accounts.map((account) => (
               <option key={account.id} value={account.id}>
                 {account.name} ·{' '}
@@ -201,13 +201,13 @@ function DepositEventForm({
       )}
       <TextInput
         id={`${id}-reference`}
-        label={t('Reference (optional)')}
+        label={t('Reference (Optional)')}
         maxLength={120}
         name="reference"
       />
       <TextInput
         id={`${id}-reason`}
-        label={t(kind === 'receipt' ? 'Reason (optional)' : 'Reason')}
+        label={t(kind === 'receipt' ? 'Reason (Optional)' : 'Reason')}
         maxLength={500}
         name="reason"
         required={kind !== 'receipt'}
@@ -232,7 +232,7 @@ function DepositHistory({
   if (deposit.events.length === 0) return <p>{t('No deposit events yet.')}</p>;
   return (
     <div className="grid gap-space-2">
-      <h4 className="font-semibold">{t('Deposit history')}</h4>
+      <h4 className="font-semibold">{t('Deposit History')}</h4>
       <ul className="grid gap-space-2">
         {deposit.events.map((event) => (
           <li
@@ -261,7 +261,7 @@ function DepositHistory({
                 )}
                 confirmReason={{
                   field: 'reason',
-                  label: t('Void reason'),
+                  label: t('Void Reason'),
                   maxLength: 500,
                 }}
                 idempotent
@@ -269,7 +269,7 @@ function DepositHistory({
                   eventId: event.id,
                   reason: form.get('reason'),
                 })}
-                submitLabel={t('Void event')}
+                submitLabel={t('Void Event')}
               >
                 {null}
               </ModuleActionForm>

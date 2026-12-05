@@ -112,7 +112,7 @@ export function DeliveryActionForm({
             onClick={startAnotherEntry}
             type="button"
           >
-            {t('Log another delivery')}
+            {t('Log Another Delivery')}
           </button>
         ) : null}
         {message ? (

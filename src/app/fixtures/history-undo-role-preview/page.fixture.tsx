@@ -48,7 +48,7 @@ export default function P59Fixture() {
   return (
     <main className="mx-auto grid max-w-content-wide gap-space-6 p-space-5">
       <h1 className="text-title font-semibold">P59 synthetic admin preview</h1>
-      <Card title="Change history">
+      <Card title="Change History">
         <AuditHistoryList
           rows={rows}
           undoAction={async () => ({
@@ -57,9 +57,9 @@ export default function P59Fixture() {
           })}
         />
       </Card>
-      <Card title="Role preview">
+      <Card title="Role Preview">
         <label className="grid max-w-sm gap-space-1 text-body-strong">
-          Preview role
+          Preview Role
           <select
             className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
             onChange={(event) =>
@@ -69,8 +69,8 @@ export default function P59Fixture() {
           >
             <option value="resident">Resident</option>
             <option value="guard">Guard</option>
-            <option value="committee">Committee member</option>
-            <option value="hk_supervisor">Housekeeping supervisor</option>
+            <option value="committee">Committee Member</option>
+            <option value="hk_supervisor">Housekeeping Supervisor</option>
           </select>
         </label>
         <div

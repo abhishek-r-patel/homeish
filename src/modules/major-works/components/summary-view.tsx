@@ -34,12 +34,12 @@ export function MajorWorksSummaryView({
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
         <Link className="text-brand underline" href="/admin/major-works">
-          {t('Back to major works')}
+          {t('Back to Major Works')}
         </Link>
-        <h1 className="text-title font-semibold">{t('Major works summary')}</h1>
+        <h1 className="text-title font-semibold">{t('Major Works Summary')}</h1>
       </header>
       {summary.overdue_audits ? (
-        <Banner title={t('Structural audit overdue')} tone="warning">
+        <Banner title={t('Structural Audit Overdue')} tone="warning">
           {t(
             'The latest non-voided structural audit is past its next due date.',
           )}
@@ -53,7 +53,7 @@ export function MajorWorksSummaryView({
         ))}
       </div>
       <Card
-        title={t('Active repair projects')}
+        title={t('Active Repair Projects')}
         description={t(
           'Budget, spend, progress and delay only. Consent details and private files are not included.',
         )}
@@ -94,7 +94,7 @@ export function MajorWorksSummaryView({
                   </div>
                   <div>
                     <dt className="text-caption text-ink-muted">
-                      {t('Planned end')}
+                      {t('Planned End')}
                     </dt>
                     <dd>
                       {date(project.planned_end_on)}

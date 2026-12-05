@@ -111,7 +111,7 @@ export function CommunityMuteForm({
       <RadioGroup
         id={`${id}-duration`}
         name={`${id}-duration`}
-        label={t('How long?')}
+        label={t('How Long?')}
         value={duration}
         onChange={(value) =>
           setDuration(
@@ -152,7 +152,7 @@ export function UnmuteForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Lift mute for {name}', { name })}
+      submitLabel={t('Lift Mute for {name}', { name })}
       input={() => communityUnmuteInputSchema.parse({ membershipId })}
     >
       {null}
@@ -173,7 +173,7 @@ export function GroupForm({
     <ModuleActionForm
       action={action}
       submitLabel={
-        group ? t('Save {name}', { name: group.name }) : t('Create group')
+        group ? t('Save {name}', { name: group.name }) : t('Create Group')
       }
       input={(form) =>
         communityGroupSaveInputSchema.parse({
@@ -187,7 +187,7 @@ export function GroupForm({
       <TextInput
         id={`${id}-name`}
         name="name"
-        label={t('Group name')}
+        label={t('Group Name')}
         required
         maxLength={COMMUNITY_GROUP_NAME_MAX}
         defaultValue={group?.name ?? ''}
@@ -196,7 +196,7 @@ export function GroupForm({
       <TextAreaInput
         id={`${id}-description`}
         name="description"
-        label={t('Description (optional)')}
+        label={t('Description (Optional)')}
         maxLength={COMMUNITY_GROUP_DESCRIPTION_MAX}
         defaultValue={group?.description ?? ''}
       />
@@ -209,10 +209,10 @@ export function GroupForm({
 const MUTED_SETTING_LABELS = [
   {
     key: 'muted_can_edit_pending',
-    label: 'Edit their posts and listings still waiting for review',
+    label: 'Edit Their Posts and Listings Still Waiting for Review',
   },
-  { key: 'muted_can_report', label: 'Report posts, listings and replies' },
-  { key: 'muted_can_renew', label: 'Renew their marketplace listings' },
+  { key: 'muted_can_report', label: 'Report Posts, Listings and Replies' },
+  { key: 'muted_can_renew', label: 'Renew Their Marketplace Listings' },
 ] as const;
 
 export function CommunityMuteSettingsCard({
@@ -226,7 +226,7 @@ export function CommunityMuteSettingsCard({
   const id = useId();
   return (
     <Card
-      title={t('What muted residents can still do')}
+      title={t('What Muted Residents Can Still Do')}
       description={t(
         'Muted residents can always read, delete their own posts and listings, and close listings. They can never post, list or reply. Choose what else they may do.',
       )}
@@ -234,7 +234,7 @@ export function CommunityMuteSettingsCard({
       <ModuleActionForm
         key={settings.updatedAt}
         action={action}
-        submitLabel={t('Save settings')}
+        submitLabel={t('Save Settings')}
         input={(form) =>
           communitySettingsInputSchema.parse({
             settings: Object.fromEntries(

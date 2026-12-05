@@ -36,7 +36,7 @@ export function ExpenseFundCorpusForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={record ? t('Save corpus record') : t('Add corpus record')}
+      submitLabel={record ? t('Save Corpus Record') : t('Add Corpus Record')}
       input={(data) => ({
         recordId: record?.id ?? null,
         unitId: data.get('unitId'),
@@ -70,7 +70,7 @@ export function ExpenseFundCorpusForm({
       />
       <TextAreaInput
         id={`${id}-description`}
-        label={t('Corpus event description')}
+        label={t('Corpus Event Description')}
         name="eventDescription"
         required
         maxLength={1000}
@@ -78,7 +78,7 @@ export function ExpenseFundCorpusForm({
       />
       <TextInput
         id={`${id}-date`}
-        label={t('Event date')}
+        label={t('Event Date')}
         name="eventOn"
         type="date"
         required
@@ -87,7 +87,7 @@ export function ExpenseFundCorpusForm({
       />
       <AmountInput
         id={`${id}-reported`}
-        label={t('Reported amount')}
+        label={t('Reported Amount')}
         name="reportedAmountRupees"
         required
         defaultValue={
@@ -103,14 +103,14 @@ export function ExpenseFundCorpusForm({
       />
       <TextAreaInput
         id={`${id}-concession-reason`}
-        label={t('Concession reason')}
+        label={t('Concession Reason')}
         name="concessionReason"
         maxLength={1000}
         defaultValue={record?.concession_reason ?? ''}
       />
       <TextInput
         id={`${id}-reference`}
-        label={t('Decision reference')}
+        label={t('Decision Reference')}
         name="decisionReference"
         required
         maxLength={120}
@@ -145,7 +145,7 @@ export function ExpenseFundReceiptLinkForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Link receipt')}
+      submitLabel={t('Link Receipt')}
       submitDisabled={!matching.length || record.remaining_paise <= 0}
       input={(data) => ({
         corpusRecordId: record.id,
@@ -155,7 +155,7 @@ export function ExpenseFundReceiptLinkForm({
     >
       <SelectInput
         id={`${id}-receipt`}
-        label={t('Accounts receipt')}
+        label={t('Accounts Receipt')}
         name="entryId"
         required
         options={matching.map((receipt) => ({
@@ -165,7 +165,7 @@ export function ExpenseFundReceiptLinkForm({
       />
       <AmountInput
         id={`${id}-amount`}
-        label={t('Amount to link')}
+        label={t('Amount to Link')}
         name="amountRupees"
         required
         helpText={t('A missing link is not proof that no payment was made.')}

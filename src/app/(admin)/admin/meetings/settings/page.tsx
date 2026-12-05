@@ -6,7 +6,7 @@ import { getMeetingSettings } from '@/modules/meeting/server/settings-operations
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
-  title: 'Meeting settings | Homeish',
+  title: 'Meeting Settings | Homeish',
   robots: { index: false, follow: false },
 };
 

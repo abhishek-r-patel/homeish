@@ -15,7 +15,7 @@ import {
 import { getStaffWorkspace } from '@/modules/staff/server/management-operations';
 
 export const metadata = {
-  title: 'Domestic staff | Homeish',
+  title: 'Domestic Staff | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -58,7 +58,7 @@ export default async function ResidentStaffPage() {
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Domestic staff')}</h1>
+        <h1 className="text-title font-semibold">{t('Domestic Staff')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Register staff for your unit, review gate attendance and block unit access for today when needed.',
@@ -70,7 +70,7 @@ export default async function ResidentStaffPage() {
         description={t(
           'A registration may be routed to an administrator if approval is required or the person matches an existing profile.',
         )}
-        title={t('Register staff')}
+        title={t('Register Staff')}
       >
         {workspace.units.length ? (
           <DomesticStaffRegistrationForm
@@ -84,7 +84,7 @@ export default async function ResidentStaffPage() {
         )}
       </Card>
 
-      <Card title={t('Waiting for administrator review')}>
+      <Card title={t('Waiting for Administrator Review')}>
         {pendingLinks.length ? (
           <ul className="grid gap-space-3">
             {pendingLinks.map(({ staff, link }) => (
@@ -114,7 +114,7 @@ export default async function ResidentStaffPage() {
         )}
       </Card>
 
-      <Card title={t('Staff linked to your units')}>
+      <Card title={t('Staff Linked to Your Units')}>
         {activeLinks.length ? (
           <ul className="grid gap-space-3">
             {activeLinks.map(({ staff, link }) => {
@@ -139,7 +139,7 @@ export default async function ResidentStaffPage() {
                   {attendance.length ? (
                     <div className="grid gap-space-1">
                       <h2 className="text-body-strong">
-                        {t('Gate attendance · {month}', {
+                        {t('Gate Attendance · {month}', {
                           month: attendanceMonth(workspace.month, locale),
                         })}
                       </h2>

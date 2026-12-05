@@ -134,7 +134,7 @@ function Fixture() {
           {
             key: 'notice.create',
             href: '/admin/notices/new',
-            label: 'Post a notice',
+            label: 'Post a Notice',
             moduleKey: 'notice',
           },
         ]}
@@ -156,7 +156,7 @@ function Fixture() {
                 kind: 'action',
                 key: 'notice.create',
                 href: '/admin/notices/new',
-                label: 'Post a notice',
+                label: 'Post a Notice',
                 moduleKey: 'notice',
                 permissions: { admin: 'notice:create' },
               },
@@ -294,14 +294,14 @@ function Fixture() {
                 {
                   key: 'notice.create',
                   href: '/admin/notices/new',
-                  label: 'Post a notice',
+                  label: 'Post a Notice',
                   moduleKey: 'notice',
                   permissions: { admin: 'notice:create' },
                 },
                 {
                   key: 'billing.generate',
                   href: '/admin/billing/generate',
-                  label: 'Generate monthly bills',
+                  label: 'Generate Monthly Bills',
                   moduleKey: 'billing',
                   permissions: { admin: 'billing:charges:manage' },
                 },
@@ -310,7 +310,7 @@ function Fixture() {
                 {
                   key: 'notice.create',
                   href: '/admin/notices/new',
-                  label: 'Post a notice',
+                  label: 'Post a Notice',
                   moduleKey: 'notice',
                   permissions: { admin: 'notice:create' },
                 },

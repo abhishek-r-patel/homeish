@@ -40,7 +40,7 @@ export default async function AdminNoticesPage({
       <FeatureTabs items={featureTabs} />
       <header className="flex flex-wrap items-end justify-between gap-space-3">
         <div className="grid gap-space-2">
-          <h1 className="text-title font-semibold">{t('Notice board')}</h1>
+          <h1 className="text-title font-semibold">{t('Notice Board')}</h1>
           <p className="text-body text-ink-muted">
             {t(
               'Publish announcements to residents and see how many have read them.',
@@ -51,7 +51,7 @@ export default async function AdminNoticesPage({
           className="inline-flex min-h-12 items-center rounded-md bg-brand px-space-4 font-semibold text-on-brand focus-visible:outline-2 focus-visible:outline-focus"
           href="/admin/notices/new"
         >
-          {t('New notice')}
+          {t('New Notice')}
         </Link>
       </header>
       <nav aria-label={t('Notice board sections')}>
@@ -80,10 +80,10 @@ export default async function AdminNoticesPage({
           }
           title={
             view === 'archive'
-              ? t('No archived notices')
+              ? t('No Archived Notices')
               : view === 'planned'
-                ? t('No planned notices')
-                : t('No notices yet')
+                ? t('No Planned Notices')
+                : t('No Notices Yet')
           }
         />
       ) : (

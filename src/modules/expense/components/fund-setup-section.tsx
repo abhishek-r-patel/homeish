@@ -34,7 +34,7 @@ export function FundSetupSection({
   return (
     <>
       <Card
-        title={t('Repair forecast')}
+        title={t('Repair Forecast')}
         description={t(
           'Estimate major repairs over the next ten financial years without creating a levy, bill or approval.',
         )}
@@ -43,12 +43,12 @@ export function FundSetupSection({
           className="text-brand underline"
           href="/admin/expenses/funds/forecast"
         >
-          {t('Open repair forecast')}
+          {t('Open Repair Forecast')}
         </Link>
       </Card>
 
       <Card
-        title={t('Fund names')}
+        title={t('Fund Names')}
         description={t(
           'Deactivate a fund instead of deleting it after the fund has been used.',
         )}
@@ -85,7 +85,7 @@ export function FundSetupSection({
         )}
         {workspace.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add fund')}</summary>
+            <summary className="cursor-pointer">{t('Add Fund')}</summary>
             <div className="mt-space-3">
               <ExpenseFundForm />
             </div>
@@ -95,13 +95,13 @@ export function FundSetupSection({
 
       {opening ? (
         <Card
-          title={t('Fund tracking active')}
+          title={t('Fund Tracking Active')}
           description={t(
             'The opening remains a snapshot of Accounts. Later changes will be reviewed in the next fund activity slice.',
           )}
         >
           {opening.review_required ? (
-            <Banner title={t('Opening needs review')} tone="danger">
+            <Banner title={t('Opening Needs Review')} tone="danger">
               <p>
                 {t(
                   'An Accounts change happened before the cutover. Review the new total and re-confirm the opening before relying on fund figures.',
@@ -131,7 +131,7 @@ export function FundSetupSection({
             </div>
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Accounts total')}
+                {t('Accounts Total')}
               </dt>
               <dd>
                 {formatLocalizedCurrency(opening.accounts_total_paise, locale)}
@@ -139,7 +139,7 @@ export function FundSetupSection({
             </div>
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Allocated to funds')}
+                {t('Allocated to Funds')}
               </dt>
               <dd>
                 {formatLocalizedCurrency(opening.allocated_total_paise, locale)}
@@ -180,8 +180,8 @@ export function FundSetupSection({
             <details className="mt-space-4 rounded-md border border-rule p-space-3">
               <summary className="cursor-pointer">
                 {opening.review_required
-                  ? t('Review and re-confirm opening')
-                  : t('Correct opening allocations')}
+                  ? t('Review and Re-confirm Opening')
+                  : t('Correct Opening Allocations')}
               </summary>
               <p className="mt-space-3 text-caption text-ink-muted">
                 {t('Current Accounts total at the cutover: {amount}', {
@@ -206,7 +206,7 @@ export function FundSetupSection({
         </Card>
       ) : (
         <Card
-          title={t('Activate fund tracking')}
+          title={t('Activate Fund Tracking')}
           description={t(
             'Choose a cutover after a closed month. The opening uses every Accounts balance at the end of the previous day.',
           )}
@@ -231,11 +231,11 @@ export function FundSetupSection({
                 type="submit"
                 className="min-h-12 self-end rounded-md border border-rule-strong"
               >
-                {t('Check opening total')}
+                {t('Check Opening Total')}
               </button>
             </form>
           ) : (
-            <Banner title={t('Close a month first')} tone="warning">
+            <Banner title={t('Close a Month First')} tone="warning">
               {t(
                 'The month before the cutover must be closed in the Accounts reports.',
               )}
@@ -257,14 +257,14 @@ export function FundSetupSection({
                 </span>
               </div>
               {preview.accounts_total_paise < 0 ? (
-                <Banner title={t('Accounts total is negative')} tone="danger">
+                <Banner title={t('Accounts Total Is Negative')} tone="danger">
                   {t(
                     'Reconcile the Accounts balances before activating fund tracking. Normal Accounts posting remains available.',
                   )}
                 </Banner>
               ) : null}
               {!activeFunds.length ? (
-                <Banner title={t('Add an active fund')} tone="info">
+                <Banner title={t('Add an Active Fund')} tone="info">
                   {t('Name at least one active fund before activation.')}
                 </Banner>
               ) : null}

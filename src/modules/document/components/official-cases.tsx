@@ -25,7 +25,7 @@ export function OfficialCasesWorkspace({
 }) {
   const { translate: t } = useUiTranslator();
   return (
-    <Card title={t('Official correspondence and cases')}>
+    <Card title={t('Official Correspondence and Cases')}>
       <div className="grid gap-space-5">
         <p>{t(workspace.warning)}</p>
         {!workspace.acknowledged ? (
@@ -39,7 +39,7 @@ export function OfficialCasesWorkspace({
             <ModuleActionForm
               action={saveOfficialCaseRemindersAction}
               input={(form) => ({ enabled: form.get('enabled') === 'on' })}
-              submitLabel={t('Save official case reminders')}
+              submitLabel={t('Save Official Case Reminders')}
               successFeedback="toast"
             >
               <label className="flex items-start gap-space-3">
@@ -124,12 +124,12 @@ export function OfficialCasesWorkspace({
                         caseId: item.id,
                         versionId: form.get('versionId'),
                       })}
-                      submitLabel={t('Link private case evidence')}
+                      submitLabel={t('Link Private Case Evidence')}
                     >
                       <label className="grid gap-space-1">
-                        {t('Admin-only evidence file')}
+                        {t('Admin-only Evidence File')}
                         <select className={control} name="versionId" required>
-                          <option value="">{t('Choose a private file')}</option>
+                          <option value="">{t('Choose a Private File')}</option>
                           {workspace.evidence_choices.map((choice) => (
                             <option
                               key={choice.version_id}
@@ -142,7 +142,7 @@ export function OfficialCasesWorkspace({
                       </label>
                     </ModuleActionForm>
                     <details>
-                      <summary>{t('Edit official case')}</summary>
+                      <summary>{t('Edit Official Case')}</summary>
                       <OfficialCaseForm item={item} workspace={workspace} />
                     </details>
                   </li>
@@ -193,12 +193,12 @@ function OfficialCaseForm({
         expectedVersion: item?.version ?? null,
         reason: item ? form.get('reason') : null,
       })}
-      submitLabel={t(item ? 'Save official case' : 'Add official case')}
+      submitLabel={t(item ? 'Save Official Case' : 'Add Official Case')}
     >
       <TextInput
         defaultValue={item?.authority ?? ''}
         id={`${id}-authority`}
-        label={t('Government or regulatory authority')}
+        label={t('Government or Regulatory Authority')}
         maxLength={120}
         name="authority"
         required
@@ -222,7 +222,7 @@ function OfficialCaseForm({
       <TextInput
         defaultValue={item?.relevant_period ?? ''}
         id={`${id}-period`}
-        label={t('Relevant period (optional)')}
+        label={t('Relevant Period (Optional)')}
         maxLength={120}
         name="relevantPeriod"
       />
@@ -246,14 +246,14 @@ function OfficialCaseForm({
       <TextInput
         defaultValue={item?.filing_mode ?? ''}
         id={`${id}-mode`}
-        label={t('Filing mode (optional)')}
+        label={t('Filing Mode (Optional)')}
         maxLength={120}
         name="filingMode"
       />
       <TextInput
         defaultValue={item?.filing_acknowledgement ?? ''}
         id={`${id}-ack`}
-        label={t('Filing acknowledgement (optional)')}
+        label={t('Filing Acknowledgement (Optional)')}
         maxLength={200}
         name="filingAcknowledgement"
       />
@@ -269,13 +269,13 @@ function OfficialCaseForm({
         </select>
       </label>
       <label className="grid gap-space-1">
-        {t('Reviewer (optional)')}
+        {t('Reviewer (Optional)')}
         <select
           className={control}
           defaultValue={item?.reviewer_membership_id ?? ''}
           name="reviewerMembershipId"
         >
-          <option value="">{t('No reviewer')}</option>
+          <option value="">{t('No Reviewer')}</option>
           {workspace.reviewer_choices.map((reviewer) => (
             <option key={reviewer.membership_id} value={reviewer.membership_id}>
               {reviewer.name}
@@ -284,13 +284,13 @@ function OfficialCaseForm({
         </select>
       </label>
       <label className="grid gap-space-1">
-        {t('Compliance record (optional)')}
+        {t('Compliance Record (Optional)')}
         <select
           className={control}
           defaultValue={item?.compliance_entry_id ?? ''}
           name="complianceEntryId"
         >
-          <option value="">{t('No compliance link')}</option>
+          <option value="">{t('No Compliance Link')}</option>
           {workspace.compliance_choices.map((choice) => (
             <option key={choice.id} value={choice.id}>
               {choice.title}
@@ -299,7 +299,7 @@ function OfficialCaseForm({
         </select>
       </label>
       <label className="grid gap-space-1">
-        {t('Factual case note')}
+        {t('Factual Case Note')}
         <textarea
           className={`${control} min-h-24`}
           defaultValue={item?.note ?? ''}
@@ -310,7 +310,7 @@ function OfficialCaseForm({
       {item ? (
         <TextInput
           id={`${id}-reason`}
-          label={t('Reason for this revision')}
+          label={t('Reason for This Revision')}
           maxLength={500}
           name="reason"
           required

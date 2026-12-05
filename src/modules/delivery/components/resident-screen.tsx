@@ -66,11 +66,11 @@ export async function ResidentDeliveriesScreen() {
     (entry) => entry.status === 'pending_response',
   );
   const responseOptions = [
-    { decision: 'allowed', label: t('Send inside') },
+    { decision: 'allowed', label: t('Send Inside') },
     ...(settings.leave_at_gate_enabled
-      ? [{ decision: 'left_at_gate', label: t('Leave at gate') }]
+      ? [{ decision: 'left_at_gate', label: t('Leave at Gate') }]
       : []),
-    { decision: 'denied', label: t('Deny / return') },
+    { decision: 'denied', label: t('Deny / Return') },
   ] as const;
 
   return (
@@ -89,7 +89,7 @@ export async function ResidentDeliveriesScreen() {
         description={t(
           "Only active unit approvers can change that unit's standing rule.",
         )}
-        title={t('Delivery preferences')}
+        title={t('Delivery Preferences')}
       >
         {preferences.length ? (
           <ul className="grid gap-space-3">
@@ -111,7 +111,7 @@ export async function ResidentDeliveriesScreen() {
                       className="grid gap-space-1 text-body-strong"
                       htmlFor={`delivery-rule-${unit.id}`}
                     >
-                      {t('When a delivery arrives')}
+                      {t('When a Delivery Arrives')}
                       <select
                         className="min-h-12 rounded-md border border-rule bg-surface px-space-3"
                         defaultValue={
@@ -123,13 +123,13 @@ export async function ResidentDeliveriesScreen() {
                         id={`delivery-rule-${unit.id}`}
                         name="rule"
                       >
-                        <option value="ask">{t('Ask me (default)')}</option>
+                        <option value="ask">{t('Ask Me (Default)')}</option>
                         <option value="always_allow">
-                          {t('Always allow inside')}
+                          {t('Always Allow Inside')}
                         </option>
                         {settings.leave_at_gate_enabled ? (
                           <option value="always_leave_at_gate">
-                            {t('Always leave at the gate')}
+                            {t('Always Leave at the Gate')}
                           </option>
                         ) : null}
                       </select>
@@ -138,7 +138,7 @@ export async function ResidentDeliveriesScreen() {
                       className="min-h-12 w-fit rounded-md bg-brand px-space-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-focus"
                       type="submit"
                     >
-                      {t('Save preference')}
+                      {t('Save Preference')}
                     </button>
                   </DeliveryActionForm>
                 ) : (
@@ -163,7 +163,7 @@ export async function ResidentDeliveriesScreen() {
         description={t(
           'Tell the gate about a delivery you expect. Guards see it until the window ends.',
         )}
-        title={t('Expected deliveries')}
+        title={t('Expected Deliveries')}
       >
         {units.length ? (
           <DeliveryActionForm
@@ -197,7 +197,7 @@ export async function ResidentDeliveriesScreen() {
               className="grid gap-space-1 text-body-strong"
               htmlFor="announce-platform"
             >
-              {t('Platform or sender')}
+              {t('Platform or Sender')}
               <input
                 autoComplete="off"
                 className="min-h-12 rounded-md border border-rule bg-surface px-space-3"
@@ -213,7 +213,7 @@ export async function ResidentDeliveriesScreen() {
                 className="grid min-w-0 gap-space-1 text-body-strong"
                 htmlFor="announce-from"
               >
-                {t('Expected from')}
+                {t('Expected From')}
                 <input
                   className="min-h-12 min-w-0 rounded-md border border-rule bg-surface px-space-3"
                   id="announce-from"
@@ -226,7 +226,7 @@ export async function ResidentDeliveriesScreen() {
                 className="grid min-w-0 gap-space-1 text-body-strong"
                 htmlFor="announce-to"
               >
-                {t('Expected until')}
+                {t('Expected Until')}
                 <input
                   aria-describedby="announce-window-help"
                   className="min-h-12 min-w-0 rounded-md border border-rule bg-surface px-space-3"
@@ -252,7 +252,7 @@ export async function ResidentDeliveriesScreen() {
               className="min-h-12 w-fit rounded-md bg-brand px-space-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-focus"
               type="submit"
             >
-              {t('Tell the gate')}
+              {t('Tell the Gate')}
             </button>
           </DeliveryActionForm>
         ) : (
@@ -308,7 +308,7 @@ export async function ResidentDeliveriesScreen() {
         description={t(
           'The first active unit approver to respond closes the request.',
         )}
-        title={t('Waiting for your response')}
+        title={t('Waiting for Your Response')}
       >
         {waiting.length ? (
           <ul className="grid gap-space-3">
@@ -366,7 +366,7 @@ export async function ResidentDeliveriesScreen() {
         )}
       </Card>
 
-      <Card title={t('Delivery history')}>
+      <Card title={t('Delivery History')}>
         {entries.length ? (
           <ol className="grid gap-space-3">
             {entries.map((entry) => (
@@ -397,7 +397,7 @@ export async function ResidentDeliveriesScreen() {
                       className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
                       type="submit"
                     >
-                      {t('Mark collected')}
+                      {t('Mark Collected')}
                     </button>
                   </DeliveryActionForm>
                 ) : null}

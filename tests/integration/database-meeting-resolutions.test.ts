@@ -124,7 +124,7 @@ describe.skipIf(!hasDatabase)('meeting resolution database contracts', () => {
       draft.meetingId,
       null,
       null,
-      { title: 'Approve budget', body: null, agendaItemId },
+      { title: 'Approve Budget', body: null, agendaItemId },
       request,
     );
     expect(created).toMatchObject({ version: 1 });

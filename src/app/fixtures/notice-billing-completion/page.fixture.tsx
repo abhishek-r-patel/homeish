@@ -13,35 +13,35 @@ function Preview() {
       actions={[
         {
           href: '/admin/billing?tab=bills',
-          label: 'View bills',
+          label: 'View Bills',
           primary: true,
         },
         { href: '/admin/billing', label: 'Back to Billing' },
       ]}
       outcome="2 bills were generated for the selected billing period."
       summary={[
-        { label: 'Billing month', value: 'November 2026' },
-        { label: 'Bills generated', value: '2' },
-        { label: 'Total amount', value: 'Rs. 5000.00' },
+        { label: 'Billing Month', value: 'November 2026' },
+        { label: 'Bills Generated', value: '2' },
+        { label: 'Total Amount', value: 'Rs. 5000.00' },
       ]}
-      title="Bills generated"
+      title="Bills Generated"
     />
   ) : (
     <ResultScreen
       actions={[
         {
           href: '/admin/notices/notice-id',
-          label: 'View notice',
+          label: 'View Notice',
           primary: true,
         },
-        { href: '/admin/notices/new', label: 'Post another' },
+        { href: '/admin/notices/new', label: 'Post Another' },
         { href: '/admin/notices', label: 'Back to Notices' },
       ]}
       outcome="“Water shutdown” will go out on 26 Nov 2026, 10:00 am."
       summary={[
-        { label: 'Audience', value: 'All residents' },
+        { label: 'Audience', value: 'All Residents' },
         { label: 'Reach', value: '6 residents' },
-        { label: 'Posting time', value: '26 Nov 2026, 10:00 am' },
+        { label: 'Posting Time', value: '26 Nov 2026, 10:00 am' },
       ]}
       title="Notice scheduled"
     />

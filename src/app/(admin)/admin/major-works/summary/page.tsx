@@ -4,7 +4,7 @@ import { getMajorWorksSummary } from '@/modules/major-works/server/summary-opera
 import { getRequestLocale } from '@/core/i18n/request-locale';
 
 export const metadata = {
-  title: 'Major works summary | Homeish',
+  title: 'Major Works Summary | Homeish',
   robots: { index: false, follow: false },
 };
 

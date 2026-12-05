@@ -106,9 +106,9 @@ export function PatrolAdminView({
 
   return (
     <section className="grid min-w-0 gap-space-5">
-      <h1 className="text-title font-semibold">{t('Guard patrol')}</h1>
+      <h1 className="text-title font-semibold">{t('Guard Patrol')}</h1>
       {manage ? null : (
-        <Banner tone="neutral" title={t('View only')}>
+        <Banner tone="neutral" title={t('View Only')}>
           {t(
             'Only administrators can change checkpoints, schedules, incidents and settings.',
           )}
@@ -116,7 +116,7 @@ export function PatrolAdminView({
       )}
 
       <Card
-        title={t('Missed checkpoints')}
+        title={t('Missed Checkpoints')}
         description={t(
           'Checkpoints not scanned within their round and grace period in the last {hours} hours.',
           { hours: number(MISSED_HOURS) },
@@ -153,7 +153,7 @@ export function PatrolAdminView({
       </Card>
 
       {current.length > 0 ? (
-        <Card title={t('Rounds in progress')}>
+        <Card title={t('Rounds in Progress')}>
           <ul className="grid gap-space-3">
             {current.map((round) => (
               <PatrolRoundItem
@@ -191,11 +191,11 @@ export function PatrolAdminView({
                   <div className="grid gap-space-3">
                     <details className="grid gap-space-2">
                       <summary className={summaryClass}>
-                        {t('Add a follow-up note')}
+                        {t('Add a Follow-up Note')}
                       </summary>
                       <ModuleActionForm
                         action={actions.addIncidentNote}
-                        submitLabel={t('Add note')}
+                        submitLabel={t('Add Note')}
                         input={(form) =>
                           patrolIncidentNoteInputSchema.parse({
                             incidentId: incident.id,
@@ -206,7 +206,7 @@ export function PatrolAdminView({
                         <TextAreaInput
                           id={`${id}-note-${incident.id}`}
                           name="body"
-                          label={t('Follow-up note')}
+                          label={t('Follow-up Note')}
                           required
                           maxLength={1000}
                         />
@@ -214,7 +214,7 @@ export function PatrolAdminView({
                     </details>
                     <details className="grid gap-space-2">
                       <summary className={summaryClass}>
-                        {t('Close {category} incident', {
+                        {t('Close {category} Incident', {
                           category: t(
                             PATROL_CATEGORY_LABELS[incident.category],
                           ).toLowerCase(),
@@ -222,7 +222,7 @@ export function PatrolAdminView({
                       </summary>
                       <ModuleActionForm
                         action={actions.closeIncident}
-                        submitLabel={t('Close incident')}
+                        submitLabel={t('Close Incident')}
                         input={(form) =>
                           patrolIncidentCloseInputSchema.parse({
                             incidentId: incident.id,
@@ -263,7 +263,7 @@ export function PatrolAdminView({
               href="/admin/patrol/print"
               className="inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
             >
-              {t('Print the QR sheet (A4)')}
+              {t('Print the QR Sheet (A4)')}
             </a>
           ) : null}
           {manage && active.length > 0 ? (
@@ -317,7 +317,7 @@ export function PatrolAdminView({
                         }}
                         label={t(
                           checkpoint.active
-                            ? 'Turn off {name}'
+                            ? 'Turn Off {name}'
                             : 'Turn on {name}',
                           { name: checkpoint.name },
                         )}
@@ -338,7 +338,7 @@ export function PatrolAdminView({
           {manage ? (
             <details className="grid gap-space-2">
               <summary className={summaryClass}>
-                {t('Add a checkpoint')}
+                {t('Add a Checkpoint')}
               </summary>
               <CheckpointForm checkpoint={null} actions={actions} />
             </details>
@@ -409,7 +409,7 @@ export function PatrolAdminView({
                         }}
                         label={t(
                           schedule.active
-                            ? 'Turn off {name}'
+                            ? 'Turn Off {name}'
                             : 'Turn on {name}',
                           { name: schedule.name },
                         )}
@@ -422,7 +422,7 @@ export function PatrolAdminView({
           )}
           {manage ? (
             <details className="grid gap-space-2">
-              <summary className={summaryClass}>{t('Add a schedule')}</summary>
+              <summary className={summaryClass}>{t('Add a Schedule')}</summary>
               <ScheduleForm
                 schedule={null}
                 checkpoints={active}
@@ -434,7 +434,7 @@ export function PatrolAdminView({
       </Card>
 
       <Card
-        title={t('Recent scans')}
+        title={t('Recent Scans')}
         description={t('Who scanned what in the last {hours} hours.', {
           hours: number(MISSED_HOURS),
         })}
@@ -457,7 +457,7 @@ export function PatrolAdminView({
         )}
       </Card>
 
-      <Card title={t('Shift handover notes')} description={t('Last 7 days.')}>
+      <Card title={t('Shift Handover Notes')} description={t('Last 7 days.')}>
         {workspace.handover_notes.length === 0 ? (
           <p className="text-body text-ink-muted">{t('No recent notes.')}</p>
         ) : (

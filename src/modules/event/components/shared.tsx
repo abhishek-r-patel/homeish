@@ -97,7 +97,7 @@ export function EventRouteState({
   if (kind === 'denied') {
     return (
       <EmptyState
-        title={t('You do not have access to this page')}
+        title={t('You Do Not Have Access to This Page')}
         description={t('Return to your Homeish home page.')}
         action={
           <Link className={EVENT_LINK_CLASS} href={returnHref}>
@@ -110,7 +110,7 @@ export function EventRouteState({
   if (kind === 'not-found') {
     return (
       <EmptyState
-        title={t('We cannot find this event')}
+        title={t('We Cannot Find This Event')}
         description={t(
           'It may have been removed, or it may not be open to your home.',
         )}
@@ -124,7 +124,7 @@ export function EventRouteState({
   }
   return (
     <ErrorPanel
-      title={t('Something went wrong')}
+      title={t('Something Went Wrong')}
       message={
         message
           ? translateFeedback(message)

@@ -364,7 +364,7 @@ describe.skipIf(!hasDatabase)('database notice board', () => {
 
       for (const invalid of [
         { title: ' ' },
-        { title: 'No blocks', audience: 'blocks' },
+        { title: 'No Blocks', audience: 'blocks' },
         { title: 'Stray blocks', blocks: [fixture.blockA] },
         {
           title: 'Foreign block',

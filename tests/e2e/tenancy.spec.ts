@@ -75,7 +75,7 @@ async function expectLayout(page: Page, width: number) {
 }
 async function expectTimeValuesFit(page: Page, width: number) {
   const controls = page
-    .getByRole('group', { name: /^Move (start|end) time \(required\)$/ })
+    .getByRole('group', { name: /^Move (Start|End) Time \(required\)$/ })
     .getByRole('spinbutton');
   await expect(controls).toHaveCount(6);
   const sizes = await controls.evaluateAll((elements) => {
@@ -148,7 +148,7 @@ async function files(page: Page, origin: string) {
 }
 async function prepareCreate(page: Page) {
   const tenant = page.getByRole('combobox', {
-    name: /Tenant or invitation/,
+    name: /Tenant or Invitation/,
   });
   await tenant.fill('Synthetic');
   await tenant.press('ArrowDown');
@@ -159,7 +159,7 @@ async function prepareCreate(page: Page) {
   const native = page.locator('input[type="date"]').last();
   if (await native.isVisible()) await native.fill('2026-11-30');
   else {
-    await page.getByRole('button', { name: /Rental agreement expiry/ }).click();
+    await page.getByRole('button', { name: /Rental Agreement expiry/ }).click();
     await page
       .getByRole('dialog', { name: 'Choose a date' })
       .getByRole('button', { name: /30 November.*2026/ })
@@ -188,7 +188,7 @@ async function check(page: Page, label: string) {
   await control.press('Space');
   await expect(control).toBeChecked();
 }
-function proofInput(page: Page, label = 'Rental agreement') {
+function proofInput(page: Page, label = 'Rental Agreement') {
   return page
     .locator('input[type="file"]')
     .and(page.getByLabel(label, { exact: true }));
@@ -198,7 +198,7 @@ function occupancy(page: Page) {
     .getByRole('status')
     .filter({ hasText: 'Synthetic Core tenant occupancy:' });
 }
-async function attach(page: Page, label = 'Rental agreement') {
+async function attach(page: Page, label = 'Rental Agreement') {
   await proofInput(page, label).setInputFiles(proof);
   await expect(
     page.getByText(
@@ -257,7 +257,7 @@ for (const width of [390, 1280]) {
     await page.getByLabel('Fixture role').selectOption('admin');
     await confirm(page, 'Approve Schedule');
     await expect(
-      page.getByText('Scheduled, not completed', { exact: true }),
+      page.getByText('Scheduled, Not Completed', { exact: true }),
     ).toBeVisible();
     await expect(occupancy(page)).toContainText('not active');
     await confirm(page, 'Confirm Actual Move-in');
@@ -278,10 +278,10 @@ test('move-out blocks positive dues, retains failures for retry, and expires pri
   const origin = await open(page);
   await files(page, origin);
   await page.getByLabel('Fixture scenario').selectOption('move_out');
-  const details = page.getByRole('region', { name: 'Request details' });
+  const details = page.getByRole('region', { name: 'Request Details' });
   await expect(details.getByText('No NOC available')).toBeVisible();
   await expect(
-    page.getByText('Dues: Not checked', { exact: true }),
+    page.getByText('Dues: Not Checked', { exact: true }),
   ).toBeVisible();
   await page.getByLabel('Fixture dues').selectOption('pending');
   await confirm(page, 'Approve Schedule');
@@ -324,7 +324,7 @@ test('move-out blocks positive dues, retains failures for retry, and expires pri
     .click();
   await confirmDialogAction(page, 'Issue Numbered Certificate');
   const certificate = page.getByRole('region', {
-    name: 'Conditional handover and certificate',
+    name: 'Conditional Handover and Certificate',
   });
   await expect(certificate.getByRole('alert')).toContainText(
     'No NOC was issued',
@@ -362,13 +362,13 @@ test('police-proof opt-in is confirmed and gates owner consent without collectin
 }) => {
   const origin = await open(page);
   await files(page, origin);
-  await check(page, 'Require police-verification proof');
+  await check(page, 'Require Police-verification Proof');
   await confirm(page, 'Save Proof Requirement');
   await create(page);
   await attach(page);
   await page.getByLabel('Fixture role').selectOption('owner');
-  const details = page.getByRole('region', { name: 'Request details' });
-  await expect(details.getByText('Rental agreement expiry')).toBeVisible();
+  const details = page.getByRole('region', { name: 'Request Details' });
+  await expect(details.getByText('Rental Agreement Expiry')).toBeVisible();
   await expect(
     details.getByText(
       'Required for this request; no retained proof is available.',
@@ -380,7 +380,7 @@ test('police-proof opt-in is confirmed and gates owner consent without collectin
   await expect(
     page.getByLabel(/Aadhaar|government ID/, { exact: true }),
   ).toHaveCount(0);
-  await attach(page, 'Police-verification proof');
+  await attach(page, 'Police-verification Proof');
   await expect(details.getByText('Proof attached')).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Give Owner Consent', exact: true }),
@@ -435,21 +435,21 @@ test('proof upload limits, Storage retries and attachment retries never imply pr
     'The file could not be uploaded',
   );
   await expect(
-    page.getByRole('button', { name: 'Attach Rental agreement', exact: true }),
+    page.getByRole('button', { name: 'Attach Rental Agreement', exact: true }),
   ).toBeDisabled();
   await page.unroute(pattern, failPut);
   await page
     .getByRole('button', { name: `Retry ${proof.name}`, exact: true })
     .click();
   await expect(
-    page.getByRole('button', { name: 'Attach Rental agreement', exact: true }),
+    page.getByRole('button', { name: 'Attach Rental Agreement', exact: true }),
   ).toBeEnabled();
   expect(requests.at(-1)?.sizeBytes).toBe(5 * 1024 * 1024);
   await expect(
     page.getByText('No retained documents are attached.', { exact: true }),
   ).toBeVisible();
   await page
-    .getByRole('button', { name: 'Attach Rental agreement', exact: true })
+    .getByRole('button', { name: 'Attach Rental Agreement', exact: true })
     .click();
   await expect(page.locator('main').getByRole('alert')).toContainText(
     'uploaded but not attached',
@@ -459,10 +459,10 @@ test('proof upload limits, Storage retries and attachment retries never imply pr
   );
   const signedRequests = requests.length;
   await page
-    .getByRole('button', { name: 'Attach Rental agreement', exact: true })
+    .getByRole('button', { name: 'Attach Rental Agreement', exact: true })
     .click();
   await expect(
-    page.getByRole('button', { name: 'View Rental agreement', exact: true }),
+    page.getByRole('button', { name: 'View Rental Agreement', exact: true }),
   ).toBeVisible();
   expect(requests).toHaveLength(signedRequests);
 });
@@ -506,7 +506,7 @@ for (const fault of ['scope', 'origin', 'url-path', 'url-encoding'] as const) {
     );
     await expect(
       page.getByRole('button', {
-        name: 'Attach Rental agreement',
+        name: 'Attach Rental Agreement',
         exact: true,
       }),
     ).toBeDisabled();
@@ -526,20 +526,20 @@ test('guard and committee schedules stay status-only through filtering and respo
       main.getByText('Synthetic Tenant', { exact: true }),
     ).toHaveCount(0);
     await expect(main.getByRole('link')).toHaveCount(0);
-    await expect(main.getByText('Rental agreement expiry')).toHaveCount(0);
-    await expect(main.getByText('Police-verification proof')).toHaveCount(0);
+    await expect(main.getByText('Rental Agreement Expiry')).toHaveCount(0);
+    await expect(main.getByText('Police-verification Proof')).toHaveCount(0);
     await expect(
       main.getByRole('button', {
-        name: /Create Move Request|View Rental agreement|Approve Schedule/,
+        name: /Create Move Request|View Rental Agreement|Approve Schedule/,
       }),
     ).toHaveCount(0);
     await page.getByRole('button', { name: /^Filters/ }).click();
     await page
-      .getByLabel('Move status', { exact: true })
+      .getByLabel('Move Status', { exact: true })
       .selectOption('completed');
     await page.keyboard.press('Escape');
     await expect(
-      main.getByText('No matching move requests', { exact: true }),
+      main.getByText('No Matching Move Requests', { exact: true }),
     ).toBeVisible();
     await page
       .getByRole('button', { name: 'Clear Filters', exact: true })
@@ -585,13 +585,13 @@ test('read-only history, private-link denial and every standard route state stay
     }),
   );
   await page
-    .getByRole('button', { name: 'View Rental agreement', exact: true })
+    .getByRole('button', { name: 'View Rental Agreement', exact: true })
     .click();
   await expect(page.locator('main').getByRole('alert')).toContainText(
     'ERR-F1A2B3C4D5',
   );
   await expect(
-    page.getByRole('link', { name: /^Open Rental agreement/ }),
+    page.getByRole('link', { name: /^Open Rental Agreement/ }),
   ).toHaveCount(0);
   for (const state of [
     'loading',
@@ -614,7 +614,7 @@ test('read-only history, private-link denial and every standard route state stay
       ).toBeVisible();
     else if (state === 'empty')
       await expect(
-        page.getByText('No move requests yet', { exact: true }),
+        page.getByText('No Move Requests Yet', { exact: true }),
       ).toBeVisible();
     else if (state === 'error') {
       await expect(
@@ -622,7 +622,7 @@ test('read-only history, private-link denial and every standard route state stay
       ).toBeVisible();
       await page.getByRole('button', { name: 'Retry', exact: true }).click();
       await expect(
-        page.getByText('No move requests yet', { exact: true }),
+        page.getByText('No Move Requests Yet', { exact: true }),
       ).toBeVisible();
     } else
       await expect(
@@ -688,14 +688,14 @@ test('a late response for a removed proof cannot replace or upload over the newe
   await expect(page.getByText('new.pdf', { exact: true })).toBeVisible();
   await expect(page.getByText('old.pdf', { exact: true })).toHaveCount(0);
   await page
-    .getByRole('button', { name: 'Attach Rental agreement', exact: true })
+    .getByRole('button', { name: 'Attach Rental Agreement', exact: true })
     .click();
   await page
-    .getByRole('button', { name: 'View Rental agreement', exact: true })
+    .getByRole('button', { name: 'View Rental Agreement', exact: true })
     .click();
   expect(storedPaths).toHaveLength(1);
   await expect(
-    page.getByRole('link', { name: /^Open Rental agreement/ }),
+    page.getByRole('link', { name: /^Open Rental Agreement/ }),
   ).toHaveAttribute(
     'href',
     `${origin}${storedPaths[0]!.replace('/upload/sign/', '/sign/')}?token=fixture`,
@@ -715,13 +715,13 @@ test('the default manual fixture keeps file operations in memory without any fil
   await create(page);
   await attach(page);
   await page
-    .getByRole('button', { name: 'View Rental agreement', exact: true })
+    .getByRole('button', { name: 'View Rental Agreement', exact: true })
     .click();
   await expect(page.locator('main').getByRole('alert')).toContainText(
     'does not issue real file links',
   );
   await expect(
-    page.getByRole('link', { name: /^Open Rental agreement/ }),
+    page.getByRole('link', { name: /^Open Rental Agreement/ }),
   ).toHaveCount(0);
   expect(requests).toEqual([]);
 });
@@ -748,34 +748,34 @@ test('schedule pagination preserves exact totals and resets offsets for page-siz
   await page.getByLabel('Fixture scenario').selectOption('pagination');
   const pagination = page.getByRole('navigation', { name: 'Pagination' });
   const rows = page
-    .getByRole('table', { name: 'Moving schedule' })
+    .getByRole('table', { name: 'Moving Schedule' })
     .getByRole('row');
   await expect(pagination).toContainText('Page 1 of 3');
   await expect(pagination).toContainText('27 results');
   await expect(rows).toHaveCount(11);
   await pagination
-    .getByRole('button', { name: 'Next page', exact: true })
+    .getByRole('button', { name: 'Next Page', exact: true })
     .click();
   await expect(pagination).toContainText('Page 2 of 3');
   await expect(rows).toHaveCount(11);
   await pagination
-    .getByRole('button', { name: 'Next page', exact: true })
+    .getByRole('button', { name: 'Next Page', exact: true })
     .click();
   await expect(pagination).toContainText('Page 3 of 3');
   await expect(rows).toHaveCount(8);
-  await page.getByLabel('Rows per page', { exact: true }).selectOption('25');
+  await page.getByLabel('Rows per Page', { exact: true }).selectOption('25');
   await expect(pagination).toContainText('Page 1 of 2');
   await expect(rows).toHaveCount(26);
   await pagination
-    .getByRole('button', { name: 'Next page', exact: true })
+    .getByRole('button', { name: 'Next Page', exact: true })
     .click();
   await expect(rows).toHaveCount(3);
   await expect(
-    pagination.getByRole('button', { name: 'Next page', exact: true }),
+    pagination.getByRole('button', { name: 'Next Page', exact: true }),
   ).toBeDisabled();
   await page.getByRole('button', { name: /^Filters/ }).click();
   await page
-    .getByLabel('Move status', { exact: true })
+    .getByLabel('Move Status', { exact: true })
     .selectOption('approved');
   await page.keyboard.press('Escape');
   await expect(pagination).toContainText('Page 1 of 1');

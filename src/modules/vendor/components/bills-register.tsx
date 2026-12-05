@@ -53,7 +53,7 @@ function BillForm({
     <ModuleActionForm
       action={actions.saveBill}
       idempotent={!bill}
-      submitLabel={t(bill ? 'Save bill' : 'Add bill')}
+      submitLabel={t(bill ? 'Save Bill' : 'Add Bill')}
       input={(form, clientRequestId) =>
         vendorBillInputSchema.parse({
           billId: bill?.id ?? null,
@@ -74,7 +74,7 @@ function BillForm({
           required
           defaultValue=""
           options={[
-            { value: '', label: t('Choose a vendor') },
+            { value: '', label: t('Choose a Vendor') },
             ...(vendors ?? []).map((vendor) => ({
               value: vendor.id,
               label: vendor.name,
@@ -85,7 +85,7 @@ function BillForm({
       <TextInput
         id={`${id}-number`}
         name="invoiceNumber"
-        label={t('Invoice number')}
+        label={t('Invoice Number')}
         required
         maxLength={60}
         defaultValue={bill?.invoice_number ?? ''}
@@ -95,7 +95,7 @@ function BillForm({
         id={`${id}-date`}
         name="invoiceDate"
         type="date"
-        label={t('Invoice date')}
+        label={t('Invoice Date')}
         required
         defaultValue={bill?.invoice_date ?? today}
       />
@@ -125,7 +125,7 @@ function BillLinkForm({
     <ModuleActionForm
       action={actions.linkBillPayment}
       idempotent
-      submitLabel={t('Link payment')}
+      submitLabel={t('Link Payment')}
       input={(form, clientRequestId) =>
         vendorBillPaymentLinkInputSchema.parse({
           billId: bill.id,
@@ -138,7 +138,7 @@ function BillLinkForm({
       <SelectInput
         id={`${id}-entry`}
         name="entryId"
-        label={t('Cash-book payment')}
+        label={t('Cash-book Payment')}
         required
         options={entries.map((entry) => ({
           value: entry.id,
@@ -148,7 +148,7 @@ function BillLinkForm({
       <AmountInput
         id={`${id}-amount`}
         name="amount"
-        label={t('Amount to link')}
+        label={t('Amount to Link')}
         helpText={t('Up to the bill balance and the unlinked amount.')}
         required
         defaultValue={paiseToRupeesInput(bill.outstanding_paise)}
@@ -231,10 +231,10 @@ function BillItem({
                   {t('Reversed – not counted')}
                 </span>
               ) : data.can_manage ? (
-                <MoreForm label={t('Unlink payment')}>
+                <MoreForm label={t('Unlink Payment')}>
                   <ModuleActionForm
                     action={actions.unlinkBillPayment}
-                    submitLabel={t('Unlink payment')}
+                    submitLabel={t('Unlink Payment')}
                     input={(form) =>
                       vendorBillPaymentUnlinkInputSchema.parse({
                         paymentId: payment.id,
@@ -245,7 +245,7 @@ function BillItem({
                     <TextAreaInput
                       id={`${id}-${payment.id}-reason`}
                       name="reason"
-                      label={t('Reason for unlinking')}
+                      label={t('Reason for Unlinking')}
                       helpText={t('This reason is recorded in the audit log.')}
                       required
                       maxLength={500}
@@ -259,7 +259,7 @@ function BillItem({
       ) : null}
       {data.can_manage && !cancelled && bill.outstanding_paise > 0 ? (
         data.linkable_entries.length > 0 ? (
-          <MoreForm label={t('Link a payment')}>
+          <MoreForm label={t('Link a Payment')}>
             <BillLinkForm
               bill={bill}
               entries={data.linkable_entries}
@@ -274,20 +274,20 @@ function BillItem({
       ) : null}
       {editable ? (
         <>
-          <MoreForm label={t('Edit bill')}>
+          <MoreForm label={t('Edit Bill')}>
             <BillForm bill={bill} today={data.today} actions={actions} />
           </MoreForm>
-          <MoreForm label={t('Cancel bill')}>
+          <MoreForm label={t('Cancel Bill')}>
             <ModuleActionForm
               action={actions.cancelBill}
-              submitLabel={t('Cancel bill')}
+              submitLabel={t('Cancel Bill')}
               confirmMessage={t(
                 'Cancel this bill? It stays in the register with the reason.',
               )}
               confirmReason={{
                 field: 'reason',
                 helpText: t('This reason is recorded in the audit log.'),
-                label: t('Reason for cancelling'),
+                label: t('Reason for Cancelling'),
                 maxLength: 500,
               }}
               input={(form) =>
@@ -334,7 +334,7 @@ export function BillsView({
           <div className="grid gap-space-4">
             {load.data.bills.length === 0 ? (
               <EmptyState
-                title={t('No bills recorded')}
+                title={t('No Bills Recorded')}
                 description={t(
                   load.data.can_manage
                     ? 'Add a vendor bill below to track what is owed.'
@@ -355,7 +355,7 @@ export function BillsView({
               </ul>
             )}
             {load.data.can_manage ? (
-              <MoreForm label={t('Add a bill')}>
+              <MoreForm label={t('Add a Bill')}>
                 <BillForm
                   vendors={vendors}
                   vendorId={vendorId}

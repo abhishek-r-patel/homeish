@@ -18,7 +18,7 @@ export default function BillsFixturePage() {
             amount="₹12,500.00"
             awaitingLine="₹2,000.00 awaiting society confirmation."
             dueLine="Overdue since 10 Nov 2026"
-            label="Amount due"
+            label="Amount Due"
             overdue
             payHref="/bills/pay"
             payLabel="Pay Now"

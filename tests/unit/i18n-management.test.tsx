@@ -71,12 +71,12 @@ describe('management Hindi interfaces', () => {
     expect(markup).toContain('Resident Alpha को +12025550123 पर कॉल करें');
     expect(markup).toContain('href="tel:+12025550123"');
     expect(markup).toContain('A-101');
-    expect(markup).not.toContain('Search by name or unit');
+    expect(markup).not.toContain('Search by Name or Unit');
   });
 
   it('preserves English fixtures and distinguishes a Hindi empty directory', () => {
     const english = render(<ResidentDirectory residents={directory} />);
-    expect(english).toContain('Search by name or unit');
+    expect(english).toContain('Search by Name or Unit');
     expect(english).toContain('1 directory entry available');
     expect(english).not.toContain('1 directory entries available');
     const empty = render(

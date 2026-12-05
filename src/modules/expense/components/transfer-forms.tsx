@@ -32,7 +32,7 @@ export function ExpenseTransferForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Record transfer')}
+      submitLabel={t('Record Transfer')}
       input={(data) => ({
         fromAccountId: data.get('fromAccountId'),
         toAccountId: data.get('toAccountId'),
@@ -44,7 +44,7 @@ export function ExpenseTransferForm({
     >
       <TextInput
         id={`${id}-date`}
-        label={t('Transfer date')}
+        label={t('Transfer Date')}
         name="transferOn"
         type="date"
         required
@@ -53,14 +53,14 @@ export function ExpenseTransferForm({
       />
       <SelectInput
         id={`${id}-from`}
-        label={t('From account')}
+        label={t('From Account')}
         name="fromAccountId"
         required
         options={expenseAccountOptions(accounts, t)}
       />
       <SelectInput
         id={`${id}-to`}
-        label={t('To account')}
+        label={t('To Account')}
         name="toAccountId"
         required
         options={expenseAccountOptions(accounts, t)}
@@ -102,7 +102,7 @@ export function ExpenseTransferReverseForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Reverse both transfer entries')}
+      submitLabel={t('Reverse Both Transfer Entries')}
       input={(data) => ({
         transferPairId,
         reverseOn: data.get('reverseOn'),
@@ -111,7 +111,7 @@ export function ExpenseTransferReverseForm({
     >
       <TextInput
         id={`${id}-date`}
-        label={t('Reversal date')}
+        label={t('Reversal Date')}
         name="reverseOn"
         type="date"
         required

@@ -548,8 +548,8 @@ describe('expense exports', () => {
     expect(lines[0]).toContain('In (Rs.),Out (Rs.)');
     expect(lines[0]).toMatch(/^Date,Voucher,/);
     expect(lines[1]).toContain('RV/2026-27/1');
-    expect(lines[1]).toContain('Maintenance collection');
-    expect(lines[1]).toContain('Maintenance collections');
+    expect(lines[1]).toContain('Maintenance Collection');
+    expect(lines[1]).toContain('Maintenance Collections');
     expect(lines[2]).toContain('Repairs');
     expect(lines[2]).not.toMatch(/,=HYPERLINK/);
     expect(formatSignedRupees(-150_050)).toMatch(/^-Rs\. 1,?500\.50$/);

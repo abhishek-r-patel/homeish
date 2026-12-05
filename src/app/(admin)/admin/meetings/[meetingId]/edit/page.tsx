@@ -16,7 +16,7 @@ import {
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
-  title: 'Edit meeting | Homeish',
+  title: 'Edit Meeting | Homeish',
   robots: { index: false, follow: false },
 };
 

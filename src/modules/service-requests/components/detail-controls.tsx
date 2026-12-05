@@ -32,9 +32,9 @@ type ListedVendor = {
 };
 
 const FEEDBACK_SCORES = [
-  { name: 'quality', label: 'Resolution quality' },
-  { name: 'speed', label: 'Response speed' },
-  { name: 'behaviour', label: 'Staff behaviour' },
+  { name: 'quality', label: 'Resolution Quality' },
+  { name: 'speed', label: 'Response Speed' },
+  { name: 'behaviour', label: 'Staff Behaviour' },
 ] as const;
 
 const fieldClass =
@@ -77,7 +77,7 @@ export function ServiceRequestDetailControls({
     <div className="grid gap-space-4">
       {canManage &&
       ['open', 'assigned', 'in_progress', 'reopened'].includes(status) ? (
-        <Card className="min-w-0" title={t('Assign request')}>
+        <Card className="min-w-0" title={t('Assign Request')}>
           <ServiceRequestActionForm
             action={assignServiceRequestAction}
             input={(formData) => {
@@ -100,20 +100,20 @@ export function ServiceRequestDetailControls({
                 note: String(formData.get('note') ?? '').trim() || null,
               };
             }}
-            submitLabel={t('Save assignment')}
+            submitLabel={t('Save Assignment')}
           >
             <label
               className="grid gap-space-1 text-body-strong"
               htmlFor="request-assignee"
             >
-              {t('Assign to member')}
+              {t('Assign to Member')}
               <select
                 className={fieldClass}
                 defaultValue=""
                 id="request-assignee"
                 name="membershipId"
               >
-                <option value="">{t('Choose a member or use a vendor')}</option>
+                <option value="">{t('Choose a Member or Use a Vendor')}</option>
                 {assignees.map((assignee) => (
                   <option
                     key={assignee.membership_id}
@@ -127,14 +127,14 @@ export function ServiceRequestDetailControls({
             </label>
             <fieldset className="grid gap-space-3 border-0 p-0">
               <legend className="text-body-strong">
-                {t('Or assign to a vendor')}
+                {t('Or Assign to a Vendor')}
               </legend>
               {vendors ? (
                 <label
                   className="grid gap-space-1"
                   htmlFor="request-vendor-listed"
                 >
-                  {t('Choose a vendor')}
+                  {t('Choose a Vendor')}
                   <select
                     className={fieldClass}
                     defaultValue=""
@@ -144,7 +144,7 @@ export function ServiceRequestDetailControls({
                       setSelectedVendorId(event.currentTarget.value)
                     }
                   >
-                    <option value="">{t('No listed vendor')}</option>
+                    <option value="">{t('No Listed Vendor')}</option>
                     {vendors.map((vendor) => (
                       <option key={vendor.id} value={vendor.id}>
                         {vendor.name}
@@ -156,7 +156,7 @@ export function ServiceRequestDetailControls({
                 </label>
               ) : null}
               {selectedVendor?.blacklisted ? (
-                <Banner tone="warning" title={t('Blacklisted vendor')}>
+                <Banner tone="warning" title={t('Blacklisted Vendor')}>
                   <p>
                     {t(
                       'This assignment can continue, but review the blacklist reason before saving.',
@@ -166,7 +166,7 @@ export function ServiceRequestDetailControls({
                 </Banner>
               ) : null}
               <label className="grid gap-space-1" htmlFor="request-vendor-name">
-                {t('Vendor name')}
+                {t('Vendor Name')}
                 <input
                   className={fieldClass}
                   id="request-vendor-name"
@@ -178,7 +178,7 @@ export function ServiceRequestDetailControls({
                 className="grid gap-space-1"
                 htmlFor="request-vendor-phone"
               >
-                {t('Vendor phone')}
+                {t('Vendor Phone')}
                 <input
                   className={fieldClass}
                   id="request-vendor-phone"
@@ -191,7 +191,7 @@ export function ServiceRequestDetailControls({
               className="grid gap-space-1"
               htmlFor="request-assignment-note"
             >
-              {t('Note (optional)')}
+              {t('Note (Optional)')}
               <textarea
                 className={fieldClass}
                 id="request-assignment-note"
@@ -203,14 +203,14 @@ export function ServiceRequestDetailControls({
         </Card>
       ) : null}
       {canUpdate && ['assigned', 'in_progress', 'reopened'].includes(status) ? (
-        <Card className="min-w-0" title={t('Update status')}>
+        <Card className="min-w-0" title={t('Update Status')}>
           <div className="flex flex-wrap gap-space-3">
             {status !== 'in_progress' ? (
               <ServiceRequestActionForm
                 action={updateServiceRequestStatusAction}
                 className="inline-grid"
                 input={() => ({ requestId, status: 'in_progress' })}
-                submitLabel={t('Mark in progress')}
+                submitLabel={t('Mark in Progress')}
               >
                 {null}
               </ServiceRequestActionForm>
@@ -219,7 +219,7 @@ export function ServiceRequestDetailControls({
               action={updateServiceRequestStatusAction}
               className="inline-grid"
               input={() => ({ requestId, status: 'resolved' })}
-              submitLabel={t('Mark resolved')}
+              submitLabel={t('Mark Resolved')}
             >
               {null}
             </ServiceRequestActionForm>
@@ -228,14 +228,14 @@ export function ServiceRequestDetailControls({
       ) : null}
       {canManage &&
       ['open', 'assigned', 'in_progress', 'reopened'].includes(status) ? (
-        <Card className="min-w-0" title={t('Reject request')}>
+        <Card className="min-w-0" title={t('Reject Request')}>
           <ServiceRequestActionForm
             action={rejectServiceRequestAction}
             input={(formData) => ({
               requestId,
               reason: String(formData.get('reason') ?? ''),
             })}
-            submitLabel={t('Reject request')}
+            submitLabel={t('Reject Request')}
           >
             <label className="grid gap-space-1" htmlFor="request-reject-reason">
               {t('Reason')}
@@ -252,13 +252,13 @@ export function ServiceRequestDetailControls({
         </Card>
       ) : null}
       {isRequester && status === 'resolved' ? (
-        <Card className="min-w-0" title={t('Confirm resolution')}>
+        <Card className="min-w-0" title={t('Confirm Resolution')}>
           <div className="flex flex-wrap gap-space-3">
             <ServiceRequestActionForm
               action={confirmServiceRequestCloseAction}
               className="inline-grid"
               input={() => ({ requestId })}
-              submitLabel={t('Close request')}
+              submitLabel={t('Close Request')}
             >
               {null}
             </ServiceRequestActionForm>
@@ -268,13 +268,13 @@ export function ServiceRequestDetailControls({
                 requestId,
                 reason: String(formData.get('reason') ?? ''),
               })}
-              submitLabel={t('Reopen request')}
+              submitLabel={t('Reopen Request')}
             >
               <label
                 className="grid gap-space-1"
                 htmlFor="request-reopen-resolved"
               >
-                {t('Not resolved? Tell us why')}
+                {t('Not Resolved? Tell Us Why')}
                 <textarea
                   className={fieldClass}
                   id="request-reopen-resolved"
@@ -291,7 +291,7 @@ export function ServiceRequestDetailControls({
       {isRequester && status === 'closed' ? (
         <>
           {!rated ? (
-            <Card className="min-w-0" title={t('Rate the resolution')}>
+            <Card className="min-w-0" title={t('Rate the Resolution')}>
               <ServiceRequestActionForm
                 action={rateServiceRequestAction}
                 input={(formData) => {
@@ -309,11 +309,11 @@ export function ServiceRequestDetailControls({
                     behaviour: score('behaviour'),
                   };
                 }}
-                submitLabel={t('Submit rating')}
+                submitLabel={t('Submit Rating')}
               >
                 <fieldset className="grid min-w-0 gap-space-3 border-0 p-0">
                   <legend className="text-body-strong">
-                    {t('Details (optional; rate all three or none)')}
+                    {t('Details (Optional; Rate All Three or None)')}
                   </legend>
                   {FEEDBACK_SCORES.map((score) => (
                     <label
@@ -328,10 +328,10 @@ export function ServiceRequestDetailControls({
                         id={`request-rating-${score.name}`}
                         name={score.name}
                       >
-                        <option value="">{t('Not rated')}</option>
+                        <option value="">{t('Not Rated')}</option>
                         {[5, 4, 3, 2, 1].map((value) => (
                           <option key={value} value={value}>
-                            {t(value === 1 ? '{count} star' : '{count} stars', {
+                            {t(value === 1 ? '{count} Star' : '{count} Stars', {
                               count: value,
                             })}
                           </option>
@@ -341,7 +341,7 @@ export function ServiceRequestDetailControls({
                   ))}
                 </fieldset>
                 <label className="grid gap-space-1" htmlFor="request-rating">
-                  {t('Overall rating')}
+                  {t('Overall Rating')}
                   <select
                     className={fieldClass}
                     defaultValue="5"
@@ -350,7 +350,7 @@ export function ServiceRequestDetailControls({
                   >
                     {[5, 4, 3, 2, 1].map((value) => (
                       <option key={value} value={value}>
-                        {t(value === 1 ? '{count} star' : '{count} stars', {
+                        {t(value === 1 ? '{count} Star' : '{count} Stars', {
                           count: value,
                         })}
                       </option>
@@ -361,7 +361,7 @@ export function ServiceRequestDetailControls({
                   className="grid gap-space-1"
                   htmlFor="request-rating-comment"
                 >
-                  {t('Comment (optional)')}
+                  {t('Comment (Optional)')}
                   <textarea
                     className={fieldClass}
                     id="request-rating-comment"
@@ -372,20 +372,20 @@ export function ServiceRequestDetailControls({
               </ServiceRequestActionForm>
             </Card>
           ) : null}
-          <Card className="min-w-0" title={t('Reopen request')}>
+          <Card className="min-w-0" title={t('Reopen Request')}>
             <ServiceRequestActionForm
               action={reopenServiceRequestAction}
               input={(formData) => ({
                 requestId,
                 reason: String(formData.get('reason') ?? ''),
               })}
-              submitLabel={t('Reopen request')}
+              submitLabel={t('Reopen Request')}
             >
               <label
                 className="grid gap-space-1"
                 htmlFor="request-reopen-closed"
               >
-                {t('Tell us why this needs more work')}
+                {t('Tell Us Why This Needs More Work')}
                 <textarea
                   className={fieldClass}
                   id="request-reopen-closed"
@@ -400,7 +400,7 @@ export function ServiceRequestDetailControls({
         </>
       ) : null}
       {canComment ? (
-        <Card className="min-w-0" title={t('Add a comment')}>
+        <Card className="min-w-0" title={t('Add a Comment')}>
           <ServiceRequestActionForm
             action={addServiceRequestCommentAction}
             input={(formData) => ({
@@ -409,7 +409,7 @@ export function ServiceRequestDetailControls({
               clientRequestId: ensureCommentId(),
             })}
             onSuccess={() => setCommentId(crypto.randomUUID())}
-            submitLabel={t('Add comment')}
+            submitLabel={t('Add Comment')}
           >
             <input name="clientRequestId" type="hidden" value={commentId} />
             <label className="grid gap-space-1" htmlFor="request-comment">

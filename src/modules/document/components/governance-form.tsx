@@ -125,7 +125,7 @@ export function GovernanceRecordForm({
     <ModuleActionForm
       action={action}
       idempotent={!record}
-      submitLabel={t(record ? 'Save record' : 'Add record')}
+      submitLabel={t(record ? 'Save Record' : 'Add Record')}
       input={(form, clientRequestId) =>
         documentGovernanceSaveInputSchema.parse({
           recordId: record?.id ?? null,
@@ -149,7 +149,7 @@ export function GovernanceRecordForm({
       <TextInput
         id={`${id}-title`}
         name="title"
-        label={t('Record title')}
+        label={t('Record Title')}
         required
         maxLength={160}
         defaultValue={record?.title ?? ''}
@@ -157,20 +157,20 @@ export function GovernanceRecordForm({
       <SelectInput
         id={`${id}-state`}
         name="state"
-        label={t('Record state')}
+        label={t('Record State')}
         value={state}
         onChange={(event) =>
           setState(event.target.value === 'verified' ? 'verified' : 'draft')
         }
         options={[
           { value: 'draft', label: t('Draft') },
-          { value: 'verified', label: t('Verified fact') },
+          { value: 'verified', label: t('Verified Fact') },
         ]}
         helpText={t(
           'Verified means the entered fact is backed by the linked evidence. It does not make a legal-compliance finding.',
         )}
       />
-      <Banner title={t('Who can see this draft')}>
+      <Banner title={t('Who Can See This Draft')}>
         {t(
           state === 'verified'
             ? 'Access follows every linked source. Removing or replacing evidence cannot recall information already viewed.'
@@ -189,14 +189,14 @@ export function GovernanceRecordForm({
         <SelectInput
           id={`${id}-decision`}
           name="approvingResolutionId"
-          label={t('Approving meeting decision')}
+          label={t('Approving Meeting Decision')}
           defaultValue={record?.houseRule?.approvingResolutionId ?? ''}
           placeholder={t('Choose a decision')}
           options={sourceOptions(decisionSources, {
             id: record?.houseRule?.approvingResolutionId,
             label:
               record?.houseRule?.approvingResolutionLabel ??
-              'Current meeting decision',
+              'Current Meeting Decision',
           })}
           helpText={t(
             'A passed decision is required only when this rule is published after the legal-review gate is separately opened.',
@@ -208,14 +208,14 @@ export function GovernanceRecordForm({
           <TextInput
             id={`${id}-authority`}
             name="issuingAuthority"
-            label={t('Issuing authority (optional)')}
+            label={t('Issuing Authority (Optional)')}
             maxLength={200}
             defaultValue={record?.validity?.issuingAuthority ?? ''}
           />
           <TextInput
             id={`${id}-reference`}
             name="reference"
-            label={t('Reference (optional)')}
+            label={t('Reference (Optional)')}
             maxLength={200}
             defaultValue={record?.validity?.reference ?? ''}
           />
@@ -223,7 +223,7 @@ export function GovernanceRecordForm({
             id={`${id}-issue-date`}
             name="issueDate"
             type="date"
-            label={t('Issue date (optional)')}
+            label={t('Issue Date (Optional)')}
             defaultValue={record?.validity?.issueDate ?? ''}
           />
           <SelectInput
@@ -238,7 +238,7 @@ export function GovernanceRecordForm({
             }
             options={[
               { value: 'unknown', label: t('Unknown') },
-              { value: 'dated', label: t('Dated expiry') },
+              { value: 'dated', label: t('Dated Expiry') },
               { value: 'perpetual', label: t('Perpetual') },
             ]}
           />
@@ -247,7 +247,7 @@ export function GovernanceRecordForm({
               id={`${id}-expiry-date`}
               name="expiryDate"
               type="date"
-              label={t('Expiry date')}
+              label={t('Expiry Date')}
               required={state === 'verified'}
               defaultValue={record?.validity?.expiryDate ?? ''}
             />
@@ -261,7 +261,7 @@ export function GovernanceRecordForm({
           <TextInput
             id={`${id}-register-name`}
             name="registerName"
-            label={t('Register name')}
+            label={t('Register Name')}
             required={state === 'verified'}
             maxLength={160}
             defaultValue={record?.register?.name ?? ''}
@@ -269,7 +269,7 @@ export function GovernanceRecordForm({
           <TextInput
             id={`${id}-register-type`}
             name="registerType"
-            label={t('Society-entered register type')}
+            label={t('Society-entered Register Type')}
             required={state === 'verified'}
             maxLength={120}
             defaultValue={record?.register?.type ?? ''}
@@ -277,7 +277,7 @@ export function GovernanceRecordForm({
           <TextAreaInput
             id={`${id}-basis`}
             name="basis"
-            label={t('Source or applicability basis')}
+            label={t('Source or Applicability Basis')}
             required={state === 'verified'}
             maxLength={500}
             defaultValue={record?.register?.basis ?? ''}
@@ -285,7 +285,7 @@ export function GovernanceRecordForm({
           <SelectInput
             id={`${id}-maintenance`}
             name="maintenanceState"
-            label={t('Recorded maintenance state (optional)')}
+            label={t('Recorded Maintenance State (Optional)')}
             defaultValue={record?.register?.maintenanceState ?? ''}
             placeholder={t('Not recorded')}
             options={DOCUMENT_GOVERNANCE_MAINTENANCE_STATES.map((value) => ({
@@ -296,28 +296,28 @@ export function GovernanceRecordForm({
           <TextInput
             id={`${id}-clause`}
             name="clauseOrPage"
-            label={t('Clause or page (optional)')}
+            label={t('Clause or Page (Optional)')}
             maxLength={200}
             defaultValue={record?.register?.clauseOrPage ?? ''}
           />
           <TextInput
             id={`${id}-format`}
             name="format"
-            label={t('Format (optional)')}
+            label={t('Format (Optional)')}
             maxLength={200}
             defaultValue={record?.register?.format ?? ''}
           />
           <TextInput
             id={`${id}-location`}
             name="physicalLocation"
-            label={t('Physical location — admin only (optional)')}
+            label={t('Physical Location — Admin Only (Optional)')}
             maxLength={200}
             defaultValue={record?.register?.physicalLocation ?? ''}
           />
           <TextInput
             id={`${id}-custodian`}
             name="custodian"
-            label={t('Custodian — admin only (optional)')}
+            label={t('Custodian — Admin Only (Optional)')}
             maxLength={200}
             defaultValue={record?.register?.custodian ?? ''}
           />
@@ -325,7 +325,7 @@ export function GovernanceRecordForm({
             id={`${id}-review-date`}
             name="reviewDate"
             type="date"
-            label={t('Review date (optional)')}
+            label={t('Review Date (Optional)')}
             defaultValue={record?.register?.reviewDate ?? ''}
           />
         </>
@@ -346,21 +346,21 @@ export function GovernanceRecordForm({
             id={`${id}-milestone-date`}
             name="milestoneDate"
             type="date"
-            label={t('Recorded date')}
+            label={t('Recorded Date')}
             required={state === 'verified'}
             defaultValue={record?.amendment?.milestoneDate ?? ''}
           />
           <TextAreaInput
             id={`${id}-note`}
             name="note"
-            label={t('Factual note (optional)')}
+            label={t('Factual Note (Optional)')}
             maxLength={500}
             defaultValue={record?.amendment?.note ?? ''}
           />
           <CheckboxInput
             id={`${id}-historical`}
             name="historicalEvidence"
-            label={t('This is retained historical evidence')}
+            label={t('This Is Retained Historical Evidence')}
             defaultChecked={record?.amendment?.historicalEvidence ?? false}
             description={t(
               'Use only for deliberately historical amendment evidence. It is not a current-document claim.',
@@ -373,7 +373,7 @@ export function GovernanceRecordForm({
           <TextAreaInput
             id={`${id}-rule-text`}
             name="ruleText"
-            label={t('House-rule text')}
+            label={t('House-rule Text')}
             required={state === 'verified'}
             maxLength={5000}
             defaultValue={record?.houseRule?.text ?? ''}
@@ -382,17 +382,17 @@ export function GovernanceRecordForm({
             id={`${id}-approval-date`}
             name="approvalDate"
             type="date"
-            label={t('Recorded approval date (optional)')}
+            label={t('Recorded Approval Date (Optional)')}
             defaultValue={record?.houseRule?.approvalDate ?? ''}
           />
           <TextInput
             id={`${id}-effective-date`}
             name="effectiveDate"
             type="date"
-            label={t('Recorded effective date (optional)')}
+            label={t('Recorded Effective Date (Optional)')}
             defaultValue={record?.houseRule?.effectiveDate ?? ''}
           />
-          <Banner title={t('Publishing is locked')} tone="warning">
+          <Banner title={t('Publishing Is Locked')} tone="warning">
             {t(
               'Draft and factual verification controls are available, but no society can publish. Qualified legal review and a separately approved unlock are required.',
             )}
@@ -403,7 +403,7 @@ export function GovernanceRecordForm({
         <TextAreaInput
           id={`${id}-reason`}
           name="reason"
-          label={t('Reason for correction')}
+          label={t('Reason for Correction')}
           required
           maxLength={500}
         />

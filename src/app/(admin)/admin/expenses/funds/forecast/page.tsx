@@ -15,7 +15,7 @@ import { getExpenseRepairForecast } from '@/modules/expense/server/repair-foreca
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Repair forecast | Accounts | Homeish',
+  title: 'Repair Forecast | Accounts | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -62,9 +62,9 @@ export default async function ExpenseRepairForecastPage({
           className="text-caption text-brand underline"
           href="/admin/expenses/funds"
         >
-          {t('Back to funds')}
+          {t('Back to Funds')}
         </Link>
-        <h1 className="text-title font-semibold">{t('Repair forecast')}</h1>
+        <h1 className="text-title font-semibold">{t('Repair Forecast')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             "Estimate the next ten financial years using each repair item's own cycle and inflation rate.",
@@ -76,13 +76,13 @@ export default async function ExpenseRepairForecastPage({
         current="funds"
         locale={locale}
       />
-      <Banner title={t('Estimate only')} tone="warning">
+      <Banner title={t('Estimate Only')} tone="warning">
         {t(
           'This forecast creates no levy, bill, budget, fund allocation, work approval or Accounts entry.',
         )}
       </Banner>
       {!forecast.can_manage ? (
-        <Banner title={t('View only')} tone="info">
+        <Banner title={t('View Only')} tone="info">
           {t(
             'Committee members can review the forecast but cannot change items or the gap fund.',
           )}
@@ -90,7 +90,7 @@ export default async function ExpenseRepairForecastPage({
       ) : null}
 
       <Card
-        title={t('Repair items')}
+        title={t('Repair Items')}
         description={t(
           'An unknown last-done year uses one manually entered next-due year.',
         )}
@@ -114,13 +114,13 @@ export default async function ExpenseRepairForecastPage({
                 <dl className="mt-space-3 grid gap-space-2 medium:grid-cols-3">
                   <div>
                     <dt className="text-caption text-ink-muted">
-                      {t('Next due')}
+                      {t('Next Due')}
                     </dt>
                     <dd>{item.next_due_year}</dd>
                   </div>
                   <div>
                     <dt className="text-caption text-ink-muted">
-                      {t("Today's cost")}
+                      {t("Today's Cost")}
                     </dt>
                     <dd>{estimate(BigInt(item.current_cost_paise), locale)}</dd>
                   </div>
@@ -157,7 +157,7 @@ export default async function ExpenseRepairForecastPage({
         )}
         {forecast.can_manage ? (
           <details className="mt-space-4 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add repair item')}</summary>
+            <summary className="cursor-pointer">{t('Add Repair Item')}</summary>
             <div className="mt-space-3 max-w-[42rem]">
               <RepairForecastItemForm />
             </div>
@@ -172,13 +172,13 @@ export default async function ExpenseRepairForecastPage({
           }
         >
           {includeArchived
-            ? t('Hide archived items')
-            : t('Show archived items')}
+            ? t('Hide Archived Items')
+            : t('Show Archived Items')}
         </Link>
       </Card>
 
       <Card
-        title={t('Ten-year estimate')}
+        title={t('Ten-year Estimate')}
         description={t(
           'Every figure is an estimate. Overdue items count in the current financial year and then repeat by cycle.',
         )}
@@ -228,7 +228,7 @@ export default async function ExpenseRepairForecastPage({
                 ))}
               <tr className="border-t border-rule-strong font-semibold">
                 <th className="sticky left-0 z-10 bg-surface px-space-2 py-space-2 text-left">
-                  {t('Year total - Estimate')}
+                  {t('Year Total - Estimate')}
                 </th>
                 {forecast.years.map((year) => (
                   <td
@@ -241,7 +241,7 @@ export default async function ExpenseRepairForecastPage({
               </tr>
               <tr className="border-t border-rule">
                 <th className="sticky left-0 z-10 bg-surface px-space-2 py-space-2 text-left">
-                  {t('Cumulative estimate')}
+                  {t('Cumulative Estimate')}
                 </th>
                 {cumulativeRows.map((row) => (
                   <td
@@ -254,7 +254,7 @@ export default async function ExpenseRepairForecastPage({
               </tr>
               <tr className="border-t border-rule">
                 <th className="sticky left-0 z-10 bg-surface px-space-2 py-space-2 text-left">
-                  {t('Estimated gap')}
+                  {t('Estimated Gap')}
                 </th>
                 {cumulativeRows.map((row) => (
                   <td
@@ -273,7 +273,7 @@ export default async function ExpenseRepairForecastPage({
       </Card>
 
       <Card
-        title={t('Fund gap')}
+        title={t('Fund Gap')}
         description={
           forecast.fund_balance_available && currentBalance !== null
             ? t('Current recorded balance: {amount}', {

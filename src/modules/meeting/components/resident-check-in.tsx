@@ -42,7 +42,7 @@ export function SelfCheckIn({
             ) : meeting.checkinOpen && unit.canCheckIn ? (
               <ModuleActionForm
                 action={action}
-                submitLabel={t('Check in unit {label}', { label: unit.label })}
+                submitLabel={t('Check In Unit {label}', { label: unit.label })}
                 input={() =>
                   meetingSelfCheckinInputSchema.parse({
                     meetingId: meeting.id,

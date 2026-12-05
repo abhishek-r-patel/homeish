@@ -14,7 +14,7 @@ import { getPollMemberElection } from '@/modules/poll/server/election-operations
 import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {
-  title: 'Official election | Homeish',
+  title: 'Official Election | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -61,12 +61,12 @@ export default async function ResidentPollElectionPage({
       </header>
 
       {election.my_unit_id && election.stage === 'nominations_open' ? (
-        <Card title={t('Nominate yourself')}>
+        <Card title={t('Nominate Yourself')}>
           <PollElectionNominationForm election={election} />
         </Card>
       ) : null}
       {ownNominations.length ? (
-        <Card title={t('Your nominations')}>
+        <Card title={t('Your Nominations')}>
           <PollElectionNominationList election={election} />
         </Card>
       ) : null}
@@ -74,8 +74,8 @@ export default async function ResidentPollElectionPage({
         <Card
           title={
             election.my_unit_has_voted
-              ? t('Your unit has voted')
-              : t('Secret ballot')
+              ? t('Your Unit Has Voted')
+              : t('Secret Ballot')
           }
         >
           {election.my_unit_has_voted ? (
@@ -88,7 +88,7 @@ export default async function ResidentPollElectionPage({
         </Card>
       ) : null}
       {winningElsewhere.length > 1 && election.stage === 'declared' ? (
-        <Card title={t('Choose which post to keep')}>
+        <Card title={t('Choose Which Post to Keep')}>
           <p>{t('You were elected to more than one post.')}</p>
           <PollElectionPostChoiceForm
             election={election}
@@ -97,7 +97,7 @@ export default async function ResidentPollElectionPage({
         </Card>
       ) : null}
       {['declared', 'closed'].includes(election.stage) ? (
-        <Card title={t('Declared results')}>
+        <Card title={t('Declared Results')}>
           {election.results.map((post) => (
             <div key={post.post_id} className="mb-space-4">
               <h2 className="font-semibold">{post.post_name}</h2>
@@ -127,7 +127,7 @@ export default async function ResidentPollElectionPage({
           {election.outside_results.length ? (
             <div className="mt-space-3">
               <h2 className="font-semibold">
-                {t('Recorded result — held outside the app')}
+                {t('Recorded Result — Held Outside the App')}
               </h2>
               <ul className="grid gap-space-1">
                 {election.outside_results.map((result) => (
@@ -158,7 +158,7 @@ export default async function ResidentPollElectionPage({
               </p>
               {dispute.file_url ? (
                 <a className="text-brand underline" href={dispute.file_url}>
-                  {t('Open private evidence')}
+                  {t('Open Private Evidence')}
                 </a>
               ) : null}
             </div>

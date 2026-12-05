@@ -54,7 +54,7 @@ export default async function GuardHomePage() {
             {t('Gate')}
           </p>
           <h1 className="text-heading font-semibold">
-            {guard ? t('Hello {name}', { name: guard.name }) : t('Gate home')}
+            {guard ? t('Hello {name}', { name: guard.name }) : t('Gate Home')}
           </h1>
         </div>
       </header>
@@ -99,7 +99,7 @@ export default async function GuardHomePage() {
           href="/petty-cash"
         >
           <ModuleIconTile moduleKey="expense" size="sm" />
-          {t('Petty cash')}
+          {t('Petty Cash')}
         </Link>
       ) : null}
       <QuickActionTiles

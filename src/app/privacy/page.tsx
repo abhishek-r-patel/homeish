@@ -11,7 +11,7 @@ import { serverEnvironment } from '@/core/config/server-env';
 import { PrivacyPage } from '@/core/website/privacy-page';
 
 export const metadata: Metadata = {
-  title: 'Homeish | Privacy policy',
+  title: 'Homeish | Privacy Policy',
   description:
     'How Homeish collects, uses, retains and protects personal data, including Google user data.',
 };

@@ -2,7 +2,7 @@
 import { ContactLogPage } from '@/components/communication/server-pages';
 import { TOOLKIT_PAGE_ROBOTS } from '@/components/toolkit/server-pages';
 export const metadata = {
-  title: 'Contact log | Homeish',
+  title: 'Contact Log | Homeish',
   robots: TOOLKIT_PAGE_ROBOTS,
 };
 export default function Page({

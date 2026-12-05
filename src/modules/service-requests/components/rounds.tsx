@@ -68,13 +68,13 @@ function IssueForm({
             : null,
         clientRequestId,
       })}
-      submitLabel={t('Record issue')}
+      submitLabel={t('Record Issue')}
     >
       <label
         className="grid gap-space-1 text-body-strong"
         htmlFor={`round-note-${point.id}`}
       >
-        {t('What is wrong?')}
+        {t('What Is Wrong?')}
         <textarea
           className={fieldClass}
           id={`round-note-${point.id}`}
@@ -84,7 +84,7 @@ function IssueForm({
         />
       </label>
       <fieldset className="grid min-w-0 gap-space-2 border-0 p-0">
-        <legend className="text-body-strong">{t('Next step')}</legend>
+        <legend className="text-body-strong">{t('Next Step')}</legend>
         {(
           [
             ['raise', 'Raise a request'],
@@ -117,7 +117,7 @@ function IssueForm({
               name="categoryId"
               required
             >
-              <option value="">{t('Choose a category')}</option>
+              <option value="">{t('Choose a Category')}</option>
               {options.categories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
@@ -157,7 +157,7 @@ function IssueForm({
             name="linkRequestId"
             required
           >
-            <option value="">{t('Choose a request')}</option>
+            <option value="">{t('Choose a Request')}</option>
             {options.open_common_requests.map((request) => (
               <option key={request.id} value={request.id}>
                 {request.category} · {request.summary}
@@ -277,7 +277,7 @@ export function ServiceRequestRoundsChecklist({
         })}
       </p>
       {points.length === 0 ? (
-        <Card title={t('No check points yet')}>
+        <Card title={t('No Check Points Yet')}>
           <p className="text-body text-ink-muted">
             {t('An admin adds the points to check each day.')}
           </p>
@@ -316,7 +316,7 @@ function PointForm({
         sortOrder: Number(formData.get('sortOrder') ?? 0),
         active: formData.has('active'),
       })}
-      submitLabel={point ? t('Save point') : t('Add point')}
+      submitLabel={point ? t('Save Point') : t('Add Point')}
     >
       <label className="grid min-w-0 gap-space-1 text-body-strong">
         {t('Name')}
@@ -329,7 +329,7 @@ function PointForm({
         />
       </label>
       <label className="grid min-w-0 gap-space-1 text-body-strong">
-        {t('Where to find it (optional)')}
+        {t('Where to Find It (Optional)')}
         <input
           className={fieldClass}
           defaultValue={point?.location_note ?? ''}
@@ -338,7 +338,7 @@ function PointForm({
         />
       </label>
       <label className="grid min-w-0 gap-space-1 text-body-strong">
-        {t('Display order')}
+        {t('Display Order')}
         <input
           className={fieldClass}
           defaultValue={point?.sort_order ?? 0}
@@ -371,7 +371,7 @@ export function ServiceRequestInspectionPointManager({
   const { translate: t } = useUiTranslator();
   return (
     <div className="grid gap-space-4">
-      <Card className="min-w-0" title={t('Add a check point')}>
+      <Card className="min-w-0" title={t('Add a Check Point')}>
         <PointForm action={action} />
       </Card>
       {points.map((point) => (

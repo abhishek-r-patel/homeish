@@ -36,7 +36,7 @@ export function MeetingSummaryHeadline({
           overdue: number(summary.actions.overdue),
         })}
         href="/admin/meetings/summary"
-        label={t('Meetings held in the last 12 months')}
+        label={t('Meetings Held in the Last 12 Months')}
         value={number(summary.meetings.held)}
       />
     </div>
@@ -63,7 +63,7 @@ export function MeetingSummaryView({
         <Link className={MEETING_LINK_CLASS} href="/admin/meetings">
           {t('← Meetings')}
         </Link>
-        <h1 className="text-title font-semibold">{t('Meeting summary')}</h1>
+        <h1 className="text-title font-semibold">{t('Meeting Summary')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Meetings from {from} to {to}. Action items show their current state.',
@@ -81,14 +81,14 @@ export function MeetingSummaryView({
             scheduled: number(summary.meetings.scheduled),
             cancelled: number(summary.meetings.cancelled),
           })}
-          label={t('Meetings held')}
+          label={t('Meetings Held')}
           value={number(summary.meetings.held)}
         />
         <StatTile
           context={t('Held meetings with a quorum rule: {count}', {
             count: number(summary.quorum.with_rule),
           })}
-          label={t('Quorum met')}
+          label={t('Quorum Met')}
           value={number(summary.quorum.met)}
         />
         <StatTile
@@ -98,7 +98,7 @@ export function MeetingSummaryView({
         />
         <StatTile
           context={t('Held meetings without published minutes')}
-          label={t('Minutes not published')}
+          label={t('Minutes Not Published')}
           value={number(summary.minutes_unpublished)}
         />
       </div>
@@ -120,7 +120,7 @@ export function MeetingSummaryView({
             ))}
           </dl>
         </Card>
-        <Card title={t('Action items')}>
+        <Card title={t('Action Items')}>
           <dl className="grid grid-cols-3 gap-space-3">
             {(
               [
@@ -141,16 +141,16 @@ export function MeetingSummaryView({
         description={t(
           'Open action items from these meetings, grouped by the person responsible and sorted by next due date. This is a follow-up list, not a ranking.',
         )}
-        title={t('Open action items by person')}
+        title={t('Open Action Items by Person')}
       >
         {summary.owners.length === 0 ? (
           <EmptyState
             description={t('Every action item from these meetings is done.')}
-            title={t('No open action items')}
+            title={t('No Open Action Items')}
           />
         ) : (
           <DataTable<Owner>
-            caption={t('Open action items by person')}
+            caption={t('Open Action Items by Person')}
             columns={[
               {
                 id: 'owner',
@@ -171,7 +171,7 @@ export function MeetingSummaryView({
               },
               {
                 id: 'next',
-                header: t('Next due'),
+                header: t('Next Due'),
                 render: (row) => formatMeetingDate(row.next_due_on, locale),
               },
             ]}

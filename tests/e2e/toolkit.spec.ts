@@ -26,19 +26,19 @@ test('society profile shows the advisory checklist and hides restricted fields f
   await expect(page.getByText('ABCDE1234F', { exact: true })).toBeVisible();
   await expect(page.getByText('Not added').first()).toBeVisible();
 
-  await page.getByRole('button', { name: 'Edit profile' }).click();
-  await page.getByLabel('PIN code').fill('0123');
-  await page.getByRole('button', { name: 'Save profile' }).click();
+  await page.getByRole('button', { name: 'Edit Profile' }).click();
+  await page.getByLabel('PIN Code').fill('0123');
+  await page.getByRole('button', { name: 'Save Profile' }).click();
   await expect(page.getByText('Enter a 6-digit PIN code.')).toBeVisible();
-  await page.getByLabel('PIN code').fill('400002');
-  await page.getByRole('button', { name: 'Save profile' }).click();
+  await page.getByLabel('PIN Code').fill('400002');
+  await page.getByRole('button', { name: 'Save Profile' }).click();
   await expect(
     page.getByText('Society profile saved. (synthetic, nothing saved)'),
   ).toBeVisible();
 
   await page.getByLabel('Fixture role').selectOption('committee');
   await expect(page.getByText('ABCDE1234F', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Edit profile' })).toHaveCount(
+  await expect(page.getByRole('button', { name: 'Edit Profile' })).toHaveCount(
     0,
   );
   await expect(
@@ -52,9 +52,9 @@ test('adoption tracker summarises modules and saves an admin edit without toggli
   page,
 }) => {
   await openScreen(page, 'adoption');
-  await expect(tile(page, 'In use or mastered')).toContainText('1');
-  await expect(tile(page, 'Review due')).toContainText('1');
-  await expect(tile(page, 'High priority, not started')).toContainText('1');
+  await expect(tile(page, 'In Use or Mastered')).toContainText('1');
+  await expect(tile(page, 'Review Due')).toContainText('1');
+  await expect(tile(page, 'High Priority, Not Started')).toContainText('1');
   const amenity = page.getByRole('listitem', { name: 'Amenity Booking' });
   await expect(amenity.getByText('Module is off')).toBeVisible();
 
@@ -66,7 +66,7 @@ test('adoption tracker summarises modules and saves an admin edit without toggli
   await expect(
     amenity.getByLabel('Owner').locator('option', { hasText: 'Meera Iyer' }),
   ).toHaveCount(0);
-  await amenity.getByRole('button', { name: 'Save adoption' }).click();
+  await amenity.getByRole('button', { name: 'Save Adoption' }).click();
   await expect(
     amenity.getByText('Adoption saved. (synthetic, nothing saved)'),
   ).toBeVisible();
@@ -80,8 +80,8 @@ test('action plans show summaries, a weekly timeline and protect linked meeting 
 }) => {
   await openScreen(page, 'plans');
   await expect(tile(page, 'Overdue')).toContainText('1');
-  await expect(tile(page, 'Overall progress')).toContainText('45%');
-  await expect(tile(page, 'Due in next 7 days')).toContainText('1');
+  await expect(tile(page, 'Overall Progress')).toContainText('45%');
+  await expect(tile(page, 'Due in Next 7 Days')).toContainText('1');
 
   const linked = page.getByRole('listitem', {
     name: 'Check fire-safety equipment and emergency contacts',
@@ -92,41 +92,41 @@ test('action plans show summaries, a weekly timeline and protect linked meeting 
       name: 'Actions for Check fire-safety equipment and emergency contacts',
     })
     .click();
-  await page.getByRole('menuitem', { name: 'Edit task' }).click();
+  await page.getByRole('menuitem', { name: 'Edit Task' }).click();
   await expect(
     linked.getByLabel('Status').locator('option[value="done"]'),
   ).toBeDisabled();
-  await linked.getByLabel('Linked meeting action').selectOption('');
+  await linked.getByLabel('Linked Meeting Action').selectOption('');
   await expect(
     linked.getByLabel('Status').locator('option[value="done"]'),
   ).toBeEnabled();
 
-  await page.getByRole('button', { name: 'Weekly timeline' }).click();
+  await page.getByRole('button', { name: 'Weekly Timeline' }).click();
   await expect(
     page.getByText('Week 2', { exact: false }).first(),
   ).toBeVisible();
   await expect(page.getByText('Week 13', { exact: false })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Add task' }).click();
-  const form = page.locator('form').filter({ hasText: 'Start day' }).last();
+  await page.getByRole('button', { name: 'Add Task' }).click();
+  const form = page.locator('form').filter({ hasText: 'Start Day' }).last();
   await form.getByLabel('Title').fill('Collect insurance quotes');
-  await form.getByLabel('Start day').fill('20');
-  await form.getByLabel('End day').fill('10');
-  await form.getByRole('button', { name: 'Add task' }).click();
+  await form.getByLabel('Start Day').fill('20');
+  await form.getByLabel('End Day').fill('10');
+  await form.getByRole('button', { name: 'Add Task' }).click();
   await expect(
     form.getByText('The end day must be on or after the start day.'),
   ).toBeVisible();
-  await form.getByLabel('End day').fill('30');
-  await form.getByRole('button', { name: 'Add task' }).click();
+  await form.getByLabel('End Day').fill('30');
+  await form.getByRole('button', { name: 'Add Task' }).click();
   await expect(form).toHaveCount(0);
   await expect(
     page.getByRole('status').filter({ hasText: 'Task saved.' }),
   ).toBeVisible();
 
-  await page.getByRole('button', { name: 'New plan' }).click();
-  await page.getByRole('button', { name: 'Create from sample' }).click();
+  await page.getByRole('button', { name: 'New Plan' }).click();
+  await page.getByRole('button', { name: 'Create from Sample' }).click();
   await expect(
-    page.getByRole('button', { name: 'Create from sample' }),
+    page.getByRole('button', { name: 'Create from Sample' }),
   ).toHaveCount(0);
   await expect(
     page.getByRole('status').filter({ hasText: 'Plan created.' }),
@@ -138,7 +138,7 @@ test('admin removes a task with a reason and confirmation; committee cannot remo
 }) => {
   await openScreen(page, 'plans', 'committee');
   await expect(
-    page.getByRole('button', { name: 'Remove task', exact: true }),
+    page.getByRole('button', { name: 'Remove Task', exact: true }),
   ).toHaveCount(0);
   await page.getByLabel('Fixture role').selectOption('admin');
   const task = page.getByRole('listitem', {
@@ -149,7 +149,7 @@ test('admin removes a task with a reason and confirmation; committee cannot remo
       name: 'Actions for Check fire-safety equipment and emergency contacts',
     })
     .click();
-  await page.getByRole('menuitem', { name: 'Remove task' }).click();
+  await page.getByRole('menuitem', { name: 'Remove Task' }).click();
   let dialog = page.getByRole('dialog');
   await dialog
     .getByLabel('Reason for removal (required)')
@@ -162,12 +162,12 @@ test('admin removes a task with a reason and confirmation; committee cannot remo
       name: 'Actions for Check fire-safety equipment and emergency contacts',
     })
     .click();
-  await page.getByRole('menuitem', { name: 'Remove task' }).click();
+  await page.getByRole('menuitem', { name: 'Remove Task' }).click();
   dialog = page.getByRole('dialog');
   await dialog
     .getByLabel('Reason for removal (required)')
     .fill('Duplicate planning task');
-  await dialog.getByRole('button', { name: 'Remove task' }).click();
+  await dialog.getByRole('button', { name: 'Remove Task' }).click();
   await expect(task).toHaveCount(0);
   await expect(
     page
@@ -180,15 +180,15 @@ test('my tasks is read-only and lists only the member’s own tasks', async ({
   page,
 }) => {
   await openScreen(page, 'my_tasks', 'resident');
-  await expect(page.getByRole('heading', { name: 'My tasks' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'My Tasks' })).toBeVisible();
   await expect(
     page.getByText('Check fire-safety equipment and emergency contacts'),
   ).toBeVisible();
   await expect(
     page.getByText('Review maintenance charge heads and due dates'),
   ).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Edit task' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Edit Task' })).toHaveCount(0);
 
   await page.getByLabel('Fixture scenario').selectOption('empty');
-  await expect(page.getByText('No tasks assigned to you')).toBeVisible();
+  await expect(page.getByText('No Tasks Assigned to You')).toBeVisible();
 });

@@ -17,7 +17,7 @@ import {
 import { getActionPlans } from '@/core/toolkit/operations';
 
 export const metadata = {
-  title: 'My tasks | Homeish',
+  title: 'My Tasks | Homeish',
   robots: TOOLKIT_PAGE_ROBOTS,
 };
 
@@ -55,7 +55,7 @@ export default async function MyActionPlanTasksPage() {
     >
       <main className="mx-auto grid min-h-dvh max-w-content-default min-w-0 content-start gap-space-5 px-space-4 py-space-6 [overflow-wrap:anywhere]">
         <Link href="/" className="text-brand underline">
-          {t('Back to home')}
+          {t('Back to Home')}
         </Link>
         {content}
       </main>

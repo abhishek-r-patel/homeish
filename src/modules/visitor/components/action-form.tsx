@@ -164,7 +164,7 @@ export function VisitorActionForm({
             onClick={startAnotherEntry}
             type="button"
           >
-            {t('Log another visitor')}
+            {t('Log Another Visitor')}
           </button>
         ) : null}
         {formMessage ? (
@@ -211,7 +211,7 @@ export function VisitorActionForm({
             />
           ) : (
             <CodeDisplay
-              label={t('Entry code for {visitor}', {
+              label={t('Entry Code for {visitor}', {
                 visitor: approval.visitor_name ?? t('visitor'),
               })}
               qrCode={

@@ -26,7 +26,7 @@ const moments = [
   },
   {
     time: '5:00 PM',
-    title: 'Request resolved',
+    title: 'Request Resolved',
     detail: 'The clubhouse water leak is now fixed.',
     tone: 'bg-warning-tint text-warning',
     label: 'Request updated',

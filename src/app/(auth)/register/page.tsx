@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { RegistrationFlow } from '@/components/auth/registration-flow';
 
 export const metadata: Metadata = {
-  title: 'Request access | Homeish',
+  title: 'Request Access | Homeish',
   robots: { index: false, follow: false },
 };
 

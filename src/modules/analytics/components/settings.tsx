@@ -76,7 +76,7 @@ export function AnalyticsSettingsView({
   return (
     <div className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Analytics settings')}</h1>
+        <h1 className="text-title font-semibold">{t('Analytics Settings')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Choose the figures the committee sees on the analytics page. Every figure is a society total; no names or flat numbers are shown.',
@@ -84,7 +84,7 @@ export function AnalyticsSettingsView({
         </p>
         <p>
           <Link className={linkClass} href={dashboardHref}>
-            {t('Back to analytics')}
+            {t('Back to Analytics')}
           </Link>
         </p>
       </header>
@@ -96,7 +96,7 @@ export function AnalyticsSettingsView({
             .map((entry) => entry.key),
           expectedVersion: settings.version,
         })}
-        submitLabel={t('Save settings')}
+        submitLabel={t('Save Settings')}
         successFeedback="toast"
       >
         <div className="flex flex-wrap items-center justify-between gap-space-3">
@@ -109,7 +109,7 @@ export function AnalyticsSettingsView({
             )}
           </p>
           <Button onClick={restoreDefaults} type="button" variant="secondary">
-            {t('Restore defaults')}
+            {t('Restore Defaults')}
           </Button>
         </div>
         {groups.map((group) => {

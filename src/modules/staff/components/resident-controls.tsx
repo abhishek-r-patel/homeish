@@ -38,13 +38,13 @@ export function DomesticStaffRegistrationForm({
       requestIdStorageKey={(formData) =>
         `homeish:staff-registration:${societyId}:${String(formData.get('unitId'))}`
       }
-      submitLabel={t('Submit staff registration')}
+      submitLabel={t('Submit Staff Registration')}
     >
       <label
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-unit`}
       >
-        {t('Register for unit')}
+        {t('Register for Unit')}
         <select
           className="min-h-12 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           id={`${prefix}-unit`}
@@ -62,7 +62,7 @@ export function DomesticStaffRegistrationForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-name`}
       >
-        {t('Full name')}
+        {t('Full Name')}
         <input
           className="min-h-12 rounded-md border border-rule px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           id={`${prefix}-name`}
@@ -75,7 +75,7 @@ export function DomesticStaffRegistrationForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-phone`}
       >
-        {t('Phone number')}
+        {t('Phone Number')}
         <input
           className="min-h-12 rounded-md border border-rule px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           id={`${prefix}-phone`}
@@ -89,7 +89,7 @@ export function DomesticStaffRegistrationForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-role`}
       >
-        {t('Role (for example, cook or electrician)')}
+        {t('Role (for Example, Cook or Electrician)')}
         <input
           className="min-h-12 rounded-md border border-rule px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           id={`${prefix}-role`}
@@ -102,14 +102,14 @@ export function DomesticStaffRegistrationForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-id-type`}
       >
-        {t('ID proof type (optional; do not enter a document number)')}
+        {t('ID Proof Type (Optional; Do Not Enter a Document Number)')}
         <select
           className="min-h-12 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           defaultValue=""
           id={`${prefix}-id-type`}
           name="idType"
         >
-          <option value="">{t('Not provided')}</option>
+          <option value="">{t('Not Provided')}</option>
           <option value="aadhaar">{t('Aadhaar')}</option>
           <option value="pan">{t('PAN')}</option>
           <option value="voter_id">{t('Voter ID')}</option>
@@ -121,7 +121,7 @@ export function DomesticStaffRegistrationForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-id-last-four`}
       >
-        {t('Last four characters only')}
+        {t('Last Four Characters Only')}
         <input
           autoComplete="off"
           className="min-h-12 rounded-md border border-rule px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
@@ -132,7 +132,7 @@ export function DomesticStaffRegistrationForm({
       </label>
       <label className="flex min-h-11 items-center gap-space-2 text-body">
         <input name="policeVerified" type="checkbox" />
-        {t('Police verification checked')}
+        {t('Police Verification Checked')}
       </label>
       <StaffPhotoUpload />
     </StaffActionForm>
@@ -162,7 +162,7 @@ export function UnitStaffDayBlockForm({
         { name: staffName, unit: unitLabel },
       )}
       input={() => ({ staffId, unitId })}
-      submitLabel={t('Block for today')}
+      submitLabel={t('Block for Today')}
       submitVariant="destructive"
     >
       <span className="sr-only">

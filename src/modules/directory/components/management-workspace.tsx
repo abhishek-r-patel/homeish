@@ -178,7 +178,7 @@ export function DirectoryManagementWorkspace({
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
         <h1 className="text-title font-semibold">
-          {t('Resident & vehicle directory')}
+          {t('Resident & Vehicle Directory')}
         </h1>
         <p className="text-body text-ink-muted">
           {t(
@@ -195,7 +195,7 @@ export function DirectoryManagementWorkspace({
           <>
             <ErrorPanel
               message={translateFeedback(loadError)}
-              title={t('Could not load directory data')}
+              title={t('Could Not Load Directory Data')}
             />
             {retryRead ? (
               <Button
@@ -213,7 +213,7 @@ export function DirectoryManagementWorkspace({
                 }}
                 variant="secondary"
               >
-                {t('Retry directory read')}
+                {t('Retry Directory Read')}
               </Button>
             ) : null}
           </>
@@ -274,7 +274,7 @@ export function DirectoryManagementWorkspace({
                       <div className="flex flex-wrap gap-space-3">
                         <details className="w-full">
                           <summary className="min-h-12 cursor-pointer content-center text-brand underline underline-offset-4">
-                            {t('Edit vehicle')}
+                            {t('Edit Vehicle')}
                           </summary>
                           <AdminVehicleForm
                             action={actions.saveDirectoryVehicleAction}
@@ -317,8 +317,8 @@ export function DirectoryManagementWorkspace({
                           >
                             {t(
                               vehicle.is_verified
-                                ? 'Revoke verification'
-                                : 'Verify vehicle',
+                                ? 'Revoke Verification'
+                                : 'Verify Vehicle',
                             )}
                           </Button>
                         </form>
@@ -337,7 +337,7 @@ export function DirectoryManagementWorkspace({
               description={t(
                 'Vehicle records will appear here when residents register them.',
               )}
-              title={t('No vehicles registered')}
+              title={t('No Vehicles Registered')}
             />
           )}
           {vehiclePage.total > 10 ? (
@@ -363,7 +363,7 @@ export function DirectoryManagementWorkspace({
           {canManage ? (
             <details className="mt-space-4">
               <summary className="min-h-12 cursor-pointer content-center text-brand underline underline-offset-4">
-                {t('Add a vehicle for an active resident')}
+                {t('Add a Vehicle for an Active Resident')}
               </summary>
               <div className="mt-space-3">
                 <AdminVehicleForm
@@ -375,7 +375,7 @@ export function DirectoryManagementWorkspace({
           ) : null}
         </Card>
 
-        <Card title={t('Emergency contacts')}>
+        <Card title={t('Emergency Contacts')}>
           {contactUnits.length ? (
             <SelectInput
               id="admin-contact-unit"
@@ -415,7 +415,7 @@ export function DirectoryManagementWorkspace({
                     <>
                       <details>
                         <summary className="min-h-12 cursor-pointer content-center text-brand underline underline-offset-4">
-                          {t('Edit contact')}
+                          {t('Edit Contact')}
                         </summary>
                         <div className="mt-space-3">
                           <AdminContactForm
@@ -441,7 +441,7 @@ export function DirectoryManagementWorkspace({
               description={t(
                 'Emergency contacts for the selected unit will appear here.',
               )}
-              title={t('No emergency contacts')}
+              title={t('No Emergency Contacts')}
             />
           )}
           {contactPage.total > 10 ? (
@@ -468,7 +468,7 @@ export function DirectoryManagementWorkspace({
           {canManage && contactUnitId ? (
             <details className="mt-space-4">
               <summary className="min-h-12 cursor-pointer content-center text-brand underline underline-offset-4">
-                {t('Add an emergency contact')}
+                {t('Add an Emergency Contact')}
               </summary>
               <div className="mt-space-3">
                 <AdminContactForm

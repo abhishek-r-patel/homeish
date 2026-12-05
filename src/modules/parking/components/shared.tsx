@@ -142,7 +142,7 @@ export function ParkingRouteState({
                 href={returnHref}
                 className="inline-flex min-h-12 items-center text-brand underline"
               >
-                {t('Back to your workspace')}
+                {t('Back to Your Workspace')}
               </a>
             </div>
           }

@@ -220,7 +220,7 @@ export function AnalyticsDashboardView({
       {headlines}
       {dashboard.metrics.length === 0 ? (
         <EmptyState
-          title={t('No analytics selected')}
+          title={t('No Analytics Selected')}
           description={
             canManage
               ? t(
@@ -233,7 +233,7 @@ export function AnalyticsDashboardView({
           action={
             canManage ? (
               <Link className={linkClass} href={settingsHref}>
-                {t('Choose analytics')}
+                {t('Choose Analytics')}
               </Link>
             ) : undefined
           }

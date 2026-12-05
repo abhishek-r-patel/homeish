@@ -16,7 +16,7 @@ import {
   type InventorySearch,
 } from '@/modules/housekeeping/components/workspace';
 export const metadata = {
-  title: 'Housekeeping inventory | Homeish',
+  title: 'Housekeeping Inventory | Homeish',
   robots: { index: false, follow: false },
 };
 export default async function HousekeepingPage({
@@ -43,7 +43,7 @@ export default async function HousekeepingPage({
               <p className="text-caption font-semibold uppercase tracking-wide text-brand">
                 Housekeeping
               </p>
-              <h1 className="text-heading font-semibold">Today’s work</h1>
+              <h1 className="text-heading font-semibold">Today’s Work</h1>
             </div>
             <CallGate contacts={gateContacts} />
           </div>

@@ -243,7 +243,7 @@ export function NoticeForm({
         />
       </label>
       <fieldset className="grid min-w-0 gap-space-2 border-0 p-0">
-        <legend className="text-body-strong">{t('Who should see it?')}</legend>
+        <legend className="text-body-strong">{t('Who Should See It?')}</legend>
         {(
           [
             ['all', 'All residents'],
@@ -306,7 +306,7 @@ export function NoticeForm({
         <DatePicker
           helpText={t('Residents stop seeing the notice after this day ends.')}
           id="notice-expires"
-          label={t('Expires on (optional)')}
+          label={t('Expires on (Optional)')}
           min={notice ? undefined : today}
           onChange={setExpiresOn}
           value={expiresOn}
@@ -317,7 +317,7 @@ export function NoticeForm({
             onClick={() => setExpiresOn('')}
             type="button"
           >
-            {t('Remove expiry')}
+            {t('Remove Expiry')}
           </button>
         ) : null}
       </div>
@@ -328,13 +328,13 @@ export function NoticeForm({
             name="pinned"
             type="checkbox"
           />
-          {t('Pin to the top as important')}
+          {t('Pin to the Top as Important')}
         </label>
       )}
       <NoticeAttachmentUpload initialPath={notice?.attachment_path ?? null} />
       {published ? null : (
         <fieldset className="grid min-w-0 gap-space-2 border-0 p-0">
-          <legend className="text-body-strong">{t('When to post')}</legend>
+          <legend className="text-body-strong">{t('When to Post')}</legend>
           {(
             [
               ...(notice ? [] : ([['now', 'Publish now']] as const)),
@@ -364,7 +364,7 @@ export function NoticeForm({
                   'The notice posts automatically at this India time when accessed. The daily job catches up and sends alerts, which may be delayed.',
                 )}
                 id="notice-scheduled-for"
-                label={t('Posting day')}
+                label={t('Posting Day')}
                 min={today}
                 onChange={setScheduledOn}
                 required
@@ -372,7 +372,7 @@ export function NoticeForm({
               />
               <TimePicker
                 id="notice-scheduled-time"
-                label={t('Posting time')}
+                label={t('Posting Time')}
                 required
                 timeZone="Asia/Kolkata (IST)"
                 value={scheduledTime}

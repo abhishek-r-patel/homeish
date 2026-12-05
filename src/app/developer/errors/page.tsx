@@ -36,7 +36,7 @@ export default async function DeveloperErrorsPage({
     return (
       <ErrorPanel
         message="Check the filters and dates, then try again."
-        title="Error log filters could not be applied"
+        title="Error Log Filters Could Not Be Applied"
       />
     );
   }
@@ -68,10 +68,10 @@ export default async function DeveloperErrorsPage({
           className="text-caption text-dev-label underline"
           href="/developer"
         >
-          Back to societies
+          Back to Societies
         </Link>
       </header>
-      <Card title="Find by reference ID">
+      <Card title="Find by Reference ID">
         <form
           action="/developer/errors"
           className="flex flex-col gap-space-3 medium:flex-row medium:items-end"
@@ -117,7 +117,7 @@ export default async function DeveloperErrorsPage({
               id="error-society"
               name="societyId"
             >
-              <option value="">All societies</option>
+              <option value="">All Societies</option>
               {societyList.societies.map((society) => (
                 <option key={society.id} value={society.id}>
                   {society.name}
@@ -136,7 +136,7 @@ export default async function DeveloperErrorsPage({
               id="error-module"
               name="moduleKey"
             >
-              <option value="">All modules</option>
+              <option value="">All Modules</option>
               {MODULE_KEYS.map((key) => (
                 <option key={key} value={key}>
                   {MODULE_REGISTRY[key].name}
@@ -155,7 +155,7 @@ export default async function DeveloperErrorsPage({
               id="error-severity"
               name="severity"
             >
-              <option value="">All severities</option>
+              <option value="">All Severities</option>
               {errorSeverities.map((severity) => (
                 <option key={severity} value={severity}>
                   {severity}
@@ -174,7 +174,7 @@ export default async function DeveloperErrorsPage({
               id="error-status"
               name="status"
             >
-              <option value="">All statuses</option>
+              <option value="">All Statuses</option>
               {errorStatuses.map((status) => (
                 <option key={status} value={status}>
                   {status}
@@ -193,7 +193,7 @@ export default async function DeveloperErrorsPage({
               id="error-source"
               name="source"
             >
-              <option value="">All sources</option>
+              <option value="">All Sources</option>
               {errorSources.map((source) => (
                 <option key={source} value={source}>
                   {source}
@@ -231,7 +231,7 @@ export default async function DeveloperErrorsPage({
             className="grid gap-space-1 text-body-strong"
             htmlFor="error-before"
           >
-            Before (IST, exclusive)
+            Before (IST, Exclusive)
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
               defaultValue={filters.data.before ?? ''}
@@ -244,7 +244,7 @@ export default async function DeveloperErrorsPage({
             className="grid gap-space-1 text-body-strong medium:col-span-2"
             htmlFor="error-text"
           >
-            Message contains
+            Message Contains
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
               defaultValue={filters.data.text ?? ''}

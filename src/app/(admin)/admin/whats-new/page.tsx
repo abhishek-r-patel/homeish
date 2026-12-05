@@ -6,7 +6,7 @@ import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
-  title: "What's new | Homeish",
+  title: "What's New | Homeish",
   robots: { index: false, follow: false },
 };
 
@@ -17,7 +17,7 @@ export default async function WhatsNewPage() {
   return (
     <section className="mx-auto grid max-w-content-narrow gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t("What's new")}</h1>
+        <h1 className="text-title font-semibold">{t("What's New")}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Product notes from the Homeish developer. There are no email or push alerts.',

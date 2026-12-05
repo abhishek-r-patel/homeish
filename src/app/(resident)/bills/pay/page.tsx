@@ -2,7 +2,7 @@
 import { ResidentPayScreen } from '@/modules/billing/components/resident-pay-screen';
 
 export const metadata = {
-  title: 'Pay maintenance | Homeish',
+  title: 'Pay Maintenance | Homeish',
   robots: { index: false, follow: false },
 };
 

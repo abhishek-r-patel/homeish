@@ -121,7 +121,7 @@ export function DocumentGovernanceWorkspace({
     <section className="grid gap-space-5" aria-labelledby="governance-title">
       <header className="grid gap-space-2">
         <h2 id="governance-title" className="text-heading">
-          {t('Document governance records')}
+          {t('Document Governance Records')}
         </h2>
         <p className="text-body text-ink-muted">
           {t(
@@ -129,13 +129,13 @@ export function DocumentGovernanceWorkspace({
           )}
         </p>
       </header>
-      <Banner title={t('No legal-compliance claim')} tone="warning">
+      <Banner title={t('No Legal-compliance Claim')} tone="warning">
         {t(
           'A recorded date, source, vote, filing or approval is not a determination of legal effect, completeness or compliance.',
         )}
       </Banner>
       {canManage && !writable ? (
-        <Banner title={t('Changes are paused')} tone="warning">
+        <Banner title={t('Changes Are Paused')} tone="warning">
           {t('Records remain available, but this society is read-only.')}
         </Banner>
       ) : null}
@@ -157,14 +157,14 @@ export function DocumentGovernanceWorkspace({
             >
               {t(
                 selection.archived
-                  ? 'Hide archived records'
-                  : 'Show archived records',
+                  ? 'Hide Archived Records'
+                  : 'Show Archived Records',
               )}
             </a>
           </div>
           {records.length === 0 ? (
             <EmptyState
-              title={t('No governance records yet')}
+              title={t('No Governance Records Yet')}
               description={t(
                 canManage
                   ? 'Choose a record kind and source below to create the first factual record.'
@@ -197,7 +197,7 @@ export function DocumentGovernanceWorkspace({
                     recordId: undefined,
                   })}
                 >
-                  {t('Previous records')}
+                  {t('Previous Records')}
                 </a>
               ) : null}
               {nextOffset < total ? (
@@ -208,7 +208,7 @@ export function DocumentGovernanceWorkspace({
                     recordId: undefined,
                   })}
                 >
-                  {t('Next records')}
+                  {t('Next Records')}
                 </a>
               ) : null}
             </nav>
@@ -217,13 +217,13 @@ export function DocumentGovernanceWorkspace({
       </Card>
       {canManage ? (
         <>
-          <Card title={t('Choose evidence')}>
+          <Card title={t('Choose Evidence')}>
             <div className="grid gap-space-4">
               <form method="get" action={baseHref} className="grid gap-space-3">
                 <SelectInput
                   id={`${id}-kind-filter`}
                   name="governanceKind"
-                  label={t('Record kind')}
+                  label={t('Record Kind')}
                   defaultValue={selection.kind}
                   options={DOCUMENT_GOVERNANCE_KINDS.map((value) => ({
                     value,
@@ -233,7 +233,7 @@ export function DocumentGovernanceWorkspace({
                 <SelectInput
                   id={`${id}-source-filter`}
                   name="governanceSourceKind"
-                  label={t('Evidence type')}
+                  label={t('Evidence Type')}
                   defaultValue={
                     selection.kind === 'house_rule'
                       ? 'document_version'
@@ -246,20 +246,20 @@ export function DocumentGovernanceWorkspace({
                   }))}
                 />
                 <Button type="submit" variant="secondary">
-                  {t('Load source choices')}
+                  {t('Load Source Choices')}
                 </Button>
               </form>
               {!meetingEnabled &&
               (selection.sourceKind === 'meeting_resolution' ||
                 selection.kind === 'house_rule') ? (
-                <Banner title={t('Meetings is off')} tone="warning">
+                <Banner title={t('Meetings Is Off')} tone="warning">
                   {t(
                     'Turn on Meetings before choosing a decision source. Existing related records and history are hidden while it is off.',
                   )}
                 </Banner>
               ) : sources.total === 0 ? (
                 <EmptyState
-                  title={t('No authorized evidence in this page')}
+                  title={t('No Authorized Evidence in This Page')}
                   description={t(
                     selection.kind === 'amendment'
                       ? 'Add or link an authorized document, NOC or meeting decision, or change the source type.'
@@ -289,7 +289,7 @@ export function DocumentGovernanceWorkspace({
                         sourceOffset: previousSourceOffset,
                       })}
                     >
-                      {t('Previous evidence')}
+                      {t('Previous Evidence')}
                     </a>
                   ) : null}
                   {nextSourceOffset < sources.total ? (
@@ -299,7 +299,7 @@ export function DocumentGovernanceWorkspace({
                         sourceOffset: nextSourceOffset,
                       })}
                     >
-                      {t('Next evidence')}
+                      {t('Next Evidence')}
                     </a>
                   ) : null}
                 </nav>
@@ -309,7 +309,7 @@ export function DocumentGovernanceWorkspace({
           {writable ? (
             <Card
               title={t(
-                detail ? 'Edit governance record' : 'Add governance record',
+                detail ? 'Edit Governance Record' : 'Add Governance Record',
               )}
               description={t(KIND_LABELS[selection.kind])}
             >
@@ -325,7 +325,7 @@ export function DocumentGovernanceWorkspace({
             </Card>
           ) : null}
           {detail ? (
-            <Card title={t('Private history')}>
+            <Card title={t('Private History')}>
               <div className="grid gap-space-4">
                 {history?.items.length ? (
                   <ol className="grid gap-space-3">
@@ -351,7 +351,7 @@ export function DocumentGovernanceWorkspace({
                   </ol>
                 ) : (
                   <EmptyState
-                    title={t('No history yet')}
+                    title={t('No History Yet')}
                     description={t(
                       'Corrections and archive changes will appear here.',
                     )}
@@ -368,14 +368,14 @@ export function DocumentGovernanceWorkspace({
           ) : null}
           {canEditSettings ? (
             <Card
-              title={t('Expiry reminders')}
+              title={t('Expiry Reminders')}
               description={t(
                 'Off by default. In-app notifications go only to active administrators at 30, 7 and 0 days. No email, SMS or push.',
               )}
             >
               <ModuleActionForm
                 action={actions.settings}
-                submitLabel={t('Save reminder setting')}
+                submitLabel={t('Save Reminder Setting')}
                 successFeedback="toast"
                 input={(form) =>
                   documentSettingsInputSchema.parse({
@@ -387,7 +387,7 @@ export function DocumentGovernanceWorkspace({
                 <CheckboxInput
                   id={`${id}-reminders`}
                   name="expiryRemindersEnabled"
-                  label={t('Enable document-expiry in-app reminders')}
+                  label={t('Enable Document-expiry In-app Reminders')}
                   defaultChecked={settings.expiryRemindersEnabled}
                   description={t(
                     'A missed schedule sends one catch-up for the latest crossed milestone. If no active administrator can receive it, it stays pending.',

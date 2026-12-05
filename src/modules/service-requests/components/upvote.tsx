@@ -51,7 +51,7 @@ export function ServiceRequestUpvote({
           type="button"
           variant="secondary"
         >
-          {upvoted ? 'Remove upvote' : 'Upvote'}
+          {upvoted ? 'Remove Upvote' : 'Upvote'}
         </Button>
       ) : null}
       {error ? (

@@ -23,7 +23,7 @@ test('admin and committee see the transfer tracker without exposing party-privat
   await page.goto('/fixtures/tenancy');
   await page.getByLabel('Fixture scenario').selectOption('transfers');
   await expect(
-    page.getByRole('heading', { name: 'Transfer cases', exact: true }),
+    page.getByRole('heading', { name: 'Transfer Cases', exact: true }),
   ).toBeVisible();
   await expect(
     page.getByText(

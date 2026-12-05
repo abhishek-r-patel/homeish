@@ -31,7 +31,7 @@ export function BudgetDraftSection({
   return (
     <>
       {!workspace.budget && !editingDraft ? (
-        <Card title={t('No budget for this year')}>
+        <Card title={t('No Budget for This Year')}>
           {workspace.can_manage ? (
             <form
               className="grid gap-space-3 medium:max-w-[36rem]"
@@ -39,18 +39,18 @@ export function BudgetDraftSection({
             >
               <input type="hidden" name="year" value={financialYear} />
               <label className="grid gap-space-1">
-                {t('Start with')}
+                {t('Start With')}
                 <select
                   className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
                   name="start"
                   defaultValue="blank"
                 >
-                  <option value="blank">{t('Blank budget')}</option>
-                  <option value="copy">{t('Copy last year’s actuals')}</option>
+                  <option value="blank">{t('Blank Budget')}</option>
+                  <option value="copy">{t('Copy Last Year’s Actuals')}</option>
                 </select>
               </label>
               <label className="grid gap-space-1">
-                {t('Change copied amounts by % (optional)')}
+                {t('Change Copied Amounts by % (Optional)')}
                 <input
                   className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
                   name="copyPercent"
@@ -62,7 +62,7 @@ export function BudgetDraftSection({
                 className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold"
                 type="submit"
               >
-                {t('Start a budget')}
+                {t('Start a Budget')}
               </button>
             </form>
           ) : (
@@ -73,7 +73,7 @@ export function BudgetDraftSection({
 
       {preview ? (
         <Card
-          title={t('Copy preview')}
+          title={t('Copy Preview')}
           description={t(
             'These are the previous financial year’s net actuals. Review every amount before saving.',
           )}
@@ -101,7 +101,7 @@ export function BudgetDraftSection({
 
       {editingDraft && (workspace.can_manage || workspace.budget) ? (
         <Card
-          title={workspace.budget ? t('Draft budget') : t('New budget')}
+          title={workspace.budget ? t('Draft Budget') : t('New Budget')}
           action={
             workspace.budget ? (
               <StatusChip status="expense_budget.draft" />
@@ -118,10 +118,10 @@ export function BudgetDraftSection({
 
       {workspace.budget?.status === 'draft' && workspace.can_manage ? (
         <div className="grid gap-space-5 medium:grid-cols-2">
-          <Card title={t('Approve budget')}>
+          <Card title={t('Approve Budget')}>
             <ExpenseBudgetApprovalForm workspace={workspace} />
           </Card>
-          <Card title={t('Discard draft')}>
+          <Card title={t('Discard Draft')}>
             <ExpenseBudgetDiscardForm workspace={workspace} />
           </Card>
         </div>

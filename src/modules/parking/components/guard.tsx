@@ -50,7 +50,7 @@ export function ParkingGuardView({
       <h1 className="text-title font-semibold">{t('Parking')}</h1>
 
       <Card
-        title={t('Find a slot holder')}
+        title={t('Find a Slot Holder')}
         description={t('Search by slot label or vehicle number.')}
       >
         <form
@@ -63,7 +63,7 @@ export function ParkingGuardView({
           <TextInput
             id={`${id}-query`}
             name="q"
-            label={t('Slot or vehicle number')}
+            label={t('Slot or Vehicle Number')}
             maxLength={40}
             autoComplete="off"
             value={query}
@@ -111,13 +111,13 @@ export function ParkingGuardView({
       </Card>
 
       <Card
-        title={t('Visitor passes')}
+        title={t('Visitor Passes')}
         description={t(
           'Current passes and those starting in the next 12 hours.',
         )}
       >
         {!board.visitor_enabled ? (
-          <Banner tone="neutral" title={t('Visitor passes are not available')}>
+          <Banner tone="neutral" title={t('Visitor Passes Are Not Available')}>
             {t('The Visitors module is turned off for this society.')}
           </Banner>
         ) : board.passes.length === 0 ? (
@@ -151,7 +151,7 @@ export function ParkingGuardView({
       </Card>
 
       <Card
-        title={t('Report wrong parking')}
+        title={t('Report Wrong Parking')}
         description={t(
           'The unit that holds the slot or owns the vehicle, and the administrators, are told.',
         )}

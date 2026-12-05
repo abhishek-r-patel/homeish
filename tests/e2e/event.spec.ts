@@ -42,7 +42,7 @@ test('resident changes their headcount, then says they are not going', async ({
   ).toBeVisible();
   await expectNoViolations(page);
 
-  await page.getByLabel('How many people are coming?').fill('3');
+  await page.getByLabel('How Many People Are Coming?').fill('3');
   await expect(
     page.getByText(
       '₹250.00 will be added to your flat’s bill (total ₹750.00 for this event).',
@@ -53,9 +53,9 @@ test('resident changes their headcount, then says they are not going', async ({
     page.getByText(SYNTHETIC_SUCCESS, { exact: true }),
   ).toBeVisible();
 
-  await page.getByText('Not going', { exact: true }).click();
-  await expect(page.getByRole('radio', { name: 'Not going' })).toBeChecked();
-  await expect(page.getByLabel('How many people are coming?')).toHaveCount(0);
+  await page.getByText('Not Going', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'Not Going' })).toBeChecked();
+  await expect(page.getByLabel('How Many People Are Coming?')).toHaveCount(0);
   await expect(
     page.getByText('₹500.00 will be credited back to your flat’s bill.'),
   ).toBeVisible();
@@ -92,7 +92,7 @@ test('administrator publishes a draft, then cancels the event with a reason', as
   );
 
   await page.getByLabel('Fixture screen').selectOption('admin-published');
-  await expect(page.getByText('People going')).toBeVisible();
+  await expect(page.getByText('People Going')).toBeVisible();
   await expect(page.getByText('₹1250.00')).toBeVisible();
   await expectNoViolations(page);
 
@@ -112,7 +112,7 @@ test('Hindi event UI preserves written content, formats dates and keeps form inp
 }) => {
   await page.goto('/fixtures/event');
   await page.getByLabel('Fixture screen').selectOption('resident-open');
-  await page.getByLabel('How many people are coming?').fill('3');
+  await page.getByLabel('How Many People Are Coming?').fill('3');
 
   await page
     .getByRole('combobox', { name: 'Choose a language' })

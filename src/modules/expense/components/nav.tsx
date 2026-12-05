@@ -20,7 +20,7 @@ const VIEWS = [
   {
     key: 'vendor-spend',
     href: '/admin/expenses/vendor-spend',
-    label: 'Vendor spend',
+    label: 'Vendor Spend',
     manageOnly: false,
   },
   {
@@ -38,13 +38,13 @@ const VIEWS = [
   {
     key: 'audit',
     href: '/admin/expenses/audit',
-    label: 'Audit tracker',
+    label: 'Audit Tracker',
     manageOnly: false,
   },
   {
     key: 'agm-report',
     href: '/admin/expenses/agm-report',
-    label: 'AGM draft',
+    label: 'AGM Draft',
     manageOnly: false,
   },
   {
@@ -56,7 +56,7 @@ const VIEWS = [
   {
     key: 'petty-cash',
     href: '/petty-cash',
-    label: 'Petty cash',
+    label: 'Petty Cash',
     manageOnly: false,
   },
   {

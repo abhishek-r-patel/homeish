@@ -74,10 +74,10 @@ export function SlotCard({
                       action={actions.setVehicleLink}
                       label={
                         vehicle.linked
-                          ? t('Stop using slot for {number}', {
+                          ? t('Stop Using Slot for {number}', {
                               number: vehicle.registration_number,
                             })
-                          : t('Use slot for {number}', {
+                          : t('Use Slot for {number}', {
                               number: vehicle.registration_number,
                             })
                       }
@@ -130,7 +130,7 @@ export function PassItem({
       {state === 'upcoming' || state === 'current' ? (
         <ParkingQuickAction
           action={actions.cancelPass}
-          label={t('Cancel pass for {name}', { name: pass.visitor_name })}
+          label={t('Cancel Pass for {name}', { name: pass.visitor_name })}
           confirmMessage={t('Cancel this visitor pass?')}
           input={{ passId: pass.id }}
         />

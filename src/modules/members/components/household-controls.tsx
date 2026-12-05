@@ -46,7 +46,7 @@ function ApproverControl({ member }: { member: HouseholdMember }) {
           onChange={(event) => submit(event.currentTarget.checked)}
           type="checkbox"
         />
-        {t('Can approve visitors')}
+        {t('Can Approve Visitors')}
       </label>
       {result ? (
         <p

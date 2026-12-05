@@ -16,10 +16,10 @@ test('vendor registers show contracts, checks, work orders and bills owed', asyn
   page,
 }) => {
   await page.goto('/fixtures/vendor');
-  const summary = page.getByRole('region', { name: 'Vendor summary' });
-  await expect(summary.getByText('Bills owed', { exact: true })).toBeVisible();
+  const summary = page.getByRole('region', { name: 'Vendor Summary' });
+  await expect(summary.getByText('Bills Owed', { exact: true })).toBeVisible();
   await expect(
-    summary.getByRole('link', { name: /Renewals due/ }),
+    summary.getByRole('link', { name: /Renewals Due/ }),
   ).toHaveAttribute('href', '#contracts');
 
   const contracts = page.locator('#contracts');
@@ -40,7 +40,7 @@ test('vendor registers show contracts, checks, work orders and bills owed', asyn
   ).toBeVisible();
 
   const bills = page.locator('#bills');
-  await expect(bills.getByText(/Partly paid$/).first()).toBeVisible();
+  await expect(bills.getByText(/Partly Paid$/).first()).toBeVisible();
   await expect(bills.getByText(/Overdue$/).first()).toBeVisible();
   await expect(
     bills.getByText('Unlinked – not counted: Linked to the wrong bill.', {
@@ -51,14 +51,14 @@ test('vendor registers show contracts, checks, work orders and bills owed', asyn
     bills.getByText('Reversed – not counted', { exact: true }),
   ).toBeVisible();
 
-  await contracts.getByText('Add a contract', { exact: true }).click();
+  await contracts.getByText('Add a Contract', { exact: true }).click();
   const addForm = contracts.locator('details[open]');
   await addForm.getByLabel('Vendor').selectOption({ index: 1 });
   await addForm.getByLabel('Scope').fill('Garden upkeep');
-  await addForm.getByLabel('End date').fill('2027-11-19');
-  await addForm.getByLabel('Annual value').fill('60000');
-  await addForm.getByLabel('Payment frequency').selectOption('monthly');
-  await addForm.getByRole('button', { name: 'Add contract' }).click();
+  await addForm.getByLabel('End Date').fill('2027-11-19');
+  await addForm.getByLabel('Annual Value').fill('60000');
+  await addForm.getByLabel('Payment Frequency').selectOption('monthly');
+  await addForm.getByRole('button', { name: 'Add Contract' }).click();
   await expect(
     page.getByText('Contract saved. (synthetic, nothing saved)', {
       exact: true,
@@ -78,10 +78,10 @@ test('committee members read vendor registers without write controls', async ({
       .filter({ hasText: /^Security staff, 4 guards$/ }),
   ).toBeVisible();
   for (const label of [
-    'Add a contract',
-    'Add an agency check',
-    'Issue a work order',
-    'Add a bill',
+    'Add a Contract',
+    'Add an Agency Check',
+    'Issue a Work Order',
+    'Add a Bill',
   ])
     await expect(page.getByText(label, { exact: true })).toHaveCount(0);
 });
@@ -116,9 +116,9 @@ test('a blacklisted vendor can still be quoted after its warning', async ({
     page.getByText('Repeated missed appointments.', { exact: true }),
   ).toBeVisible();
 
-  const addQuote = page.getByRole('button', { name: 'Add quote' });
+  const addQuote = page.getByRole('button', { name: 'Add Quote' });
   await expect(addQuote).toBeEnabled();
-  await page.getByLabel('Quoted amount').fill('1400');
+  await page.getByLabel('Quoted Amount').fill('1400');
   await addQuote.click();
   await expect(
     page.getByText('Quote added. (synthetic, nothing saved)', { exact: true }),

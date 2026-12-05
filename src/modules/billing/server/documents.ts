@@ -181,7 +181,7 @@ const MODE_LABELS = {
   upi: 'UPI',
   cash: 'Cash',
   cheque: 'Cheque',
-  bank_transfer: 'Bank transfer',
+  bank_transfer: 'Bank Transfer',
 } as const;
 
 export async function renderReceiptPdf(
@@ -220,7 +220,7 @@ export async function renderReceiptPdf(
   }));
   if (receipt.amount_paise > allocated) {
     rows.push({
-      label: 'Advance credit',
+      label: 'Advance Credit',
       amount: receipt.amount_paise - allocated,
     });
   }
@@ -238,7 +238,7 @@ export async function renderReceiptPdf(
 
 const BILL_STATUS_LABELS = {
   due: 'Due',
-  partially_paid: 'Partially paid',
+  partially_paid: 'Partially Paid',
   paid: 'Paid',
   waived: 'Waived',
   cancelled: 'Cancelled',

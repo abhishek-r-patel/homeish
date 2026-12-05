@@ -40,19 +40,19 @@ export default async function AdminPollsPage() {
             className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
             href="/admin/polls/representatives"
           >
-            {t('Voting representatives')}
+            {t('Voting Representatives')}
           </Link>
           <Link
             className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
             href="/admin/polls/settings"
           >
-            {t('Poll settings')}
+            {t('Poll Settings')}
           </Link>
           <Link
             className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
             href="/admin/polls/elections"
           >
-            {t('Official elections')}
+            {t('Official Elections')}
           </Link>
         </nav>
       ) : null}

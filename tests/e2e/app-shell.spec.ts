@@ -187,7 +187,7 @@ test('shows society contact and support links in the wide app footer', async ({
     '/help',
   );
   await expect(
-    footer.getByRole('link', { name: 'Privacy policy' }),
+    footer.getByRole('link', { name: 'Privacy Policy' }),
   ).toHaveAttribute('href', '/privacy');
   await expect(footer).toContainText('Homeish by Abhishek Patel');
 });
@@ -207,7 +207,7 @@ test('puts the society contact block at the end of More without repeating Help',
     dialog.getByRole('link', { name: 'Help', exact: true }),
   ).toHaveCount(1);
   await expect(
-    dialog.getByRole('link', { name: 'Privacy policy', exact: true }),
+    dialog.getByRole('link', { name: 'Privacy Policy', exact: true }),
   ).toHaveCount(1);
   await expect(dialog).toContainText('Homeish by Abhishek Patel');
 });
@@ -221,7 +221,7 @@ test('keeps footer links when society contact fails to load', async ({
   await expect(footer).not.toContainText('Green Meadows');
   await expect(footer.getByRole('link', { name: 'Help' })).toBeVisible();
   await expect(
-    footer.getByRole('link', { name: 'Privacy policy' }),
+    footer.getByRole('link', { name: 'Privacy Policy' }),
   ).toBeVisible();
   await expect(footer).toContainText('Homeish by Abhishek Patel');
 });

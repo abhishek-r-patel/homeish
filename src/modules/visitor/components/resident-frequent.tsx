@@ -36,7 +36,7 @@ export function ResidentFrequentVisitors({
         description={t(
           'Save people who visit often, then create a one-time code for them in one step.',
         )}
-        title={t('Frequent visitors')}
+        title={t('Frequent Visitors')}
       >
         {units.length ? (
           <div className="grid gap-space-4">
@@ -66,7 +66,7 @@ export function ResidentFrequentVisitors({
                 className="grid gap-space-1 text-body-strong"
                 htmlFor="frequent-name"
               >
-                {t('Visitor name')}
+                {t('Visitor Name')}
                 <input
                   className="min-h-12 rounded-md border border-rule px-space-3"
                   id="frequent-name"
@@ -79,7 +79,7 @@ export function ResidentFrequentVisitors({
                 className="grid gap-space-1 text-body-strong"
                 htmlFor="frequent-vehicle"
               >
-                {t('Vehicle number (optional)')}
+                {t('Vehicle Number (Optional)')}
                 <input
                   className="min-h-12 rounded-md border border-rule px-space-3"
                   id="frequent-vehicle"
@@ -91,7 +91,7 @@ export function ResidentFrequentVisitors({
                 className="min-h-12 w-fit rounded-md border border-rule-strong px-space-4 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
                 type="submit"
               >
-                {t('Save frequent visitor')}
+                {t('Save Frequent Visitor')}
               </button>
             </VisitorActionForm>
             {frequentByUnit.some(({ visitors }) => visitors.length) ? (
@@ -127,7 +127,7 @@ export function ResidentFrequentVisitors({
                           className="grid gap-space-1 text-caption"
                           htmlFor={`frequent-from-${visitor.id}`}
                         >
-                          {t('Valid from (society time)')}
+                          {t('Valid from (Society Time)')}
                           <input
                             className="min-h-11 rounded-md border border-rule px-space-3"
                             id={`frequent-from-${visitor.id}`}
@@ -140,7 +140,7 @@ export function ResidentFrequentVisitors({
                           className="grid gap-space-1 text-caption"
                           htmlFor={`frequent-to-${visitor.id}`}
                         >
-                          {t('Valid until (society time)')}
+                          {t('Valid Until (Society Time)')}
                           <input
                             className="min-h-11 rounded-md border border-rule px-space-3"
                             id={`frequent-to-${visitor.id}`}

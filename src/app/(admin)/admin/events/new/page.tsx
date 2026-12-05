@@ -6,7 +6,7 @@ import { getEventBlockOptions } from '@/modules/event/server/operations';
 import { loadEventPage } from '@/modules/event/server/page-access';
 
 export const metadata = {
-  title: 'New event | Homeish',
+  title: 'New Event | Homeish',
   robots: { index: false, follow: false },
 };
 

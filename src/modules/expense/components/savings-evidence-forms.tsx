@@ -37,7 +37,7 @@ export function ExpenseSavingsEvidenceForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Add evidence')}
+      submitLabel={t('Add Evidence')}
       input={(data) => {
         const source = String(data.get('source') ?? '');
         const [kind, sourceId] = source ? source.split(':') : ['', ''];
@@ -56,13 +56,13 @@ export function ExpenseSavingsEvidenceForm({
       <AmountInput
         id={`${id}-amount`}
         name="amountRupees"
-        label={t('Realised saving')}
+        label={t('Realised Saving')}
         required
       />
       <TextInput
         id={`${id}-date`}
         name="evidencedOn"
-        label={t('Evidence date')}
+        label={t('Evidence Date')}
         type="date"
         required
         max={today}
@@ -71,16 +71,16 @@ export function ExpenseSavingsEvidenceForm({
       <TextAreaInput
         id={`${id}-note`}
         name="note"
-        label={t('Evidence note')}
+        label={t('Evidence Note')}
         required
         maxLength={2000}
       />
       <SelectInput
         id={`${id}-source`}
         name="source"
-        label={t('Source record (optional)')}
+        label={t('Source Record (Optional)')}
         options={[
-          { value: '', label: t('No source link') },
+          { value: '', label: t('No Source Link') },
           ...workspace.source_choices.entries.map((entry) => ({
             value: `entry:${entry.id}`,
             label: `${t('Accounts entry')} · ${entry.label}`,
@@ -116,7 +116,7 @@ export function ExpenseSavingsEvidenceVoidForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Void evidence')}
+      submitLabel={t('Void Evidence')}
       confirmMessage={t(
         'Void this evidence? It stays in history and stops counting toward realised savings.',
       )}

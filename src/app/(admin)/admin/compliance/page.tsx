@@ -3,7 +3,7 @@ import { ComplianceWorkspaceView } from '@/modules/compliance/components/workspa
 import { getComplianceWorkspace } from '@/modules/compliance/server/operations';
 
 export const metadata = {
-  title: 'Compliance register | Homeish',
+  title: 'Compliance Register | Homeish',
   robots: { index: false, follow: false },
 };
 

@@ -210,7 +210,7 @@ export function BillingQrUpload({
           'Optional JPG or PNG, up to 5 MB. Check that the QR belongs to the displayed UPI account.',
         )}
         id="billing-qr-upload"
-        label={t('UPI QR image')}
+        label={t('UPI QR Image')}
         maxFileBytes={5 * 1024 * 1024}
         maxFiles={1}
         onFilesChange={(next) => void changeFiles(next)}

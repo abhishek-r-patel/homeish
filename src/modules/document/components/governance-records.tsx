@@ -36,7 +36,7 @@ export function GovernanceArchiveForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t(archived ? 'Restore record' : 'Archive record')}
+      submitLabel={t(archived ? 'Restore Record' : 'Archive Record')}
       input={(form) =>
         documentGovernanceArchiveInputSchema.parse({
           recordId: record.id,
@@ -49,7 +49,7 @@ export function GovernanceArchiveForm({
       <TextAreaInput
         id={`${id}-reason`}
         name="reason"
-        label={t(archived ? 'Reason for restore' : 'Reason for archive')}
+        label={t(archived ? 'Reason for Restore' : 'Reason for Archive')}
         required
         maxLength={500}
       />
@@ -103,7 +103,7 @@ export function GovernanceRecordSummary({
               recordId: record.id,
             })}
           >
-            {t('Edit and history')}
+            {t('Edit and History')}
           </a>
         ) : null}
       </div>

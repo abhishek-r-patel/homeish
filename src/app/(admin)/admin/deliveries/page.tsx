@@ -2,7 +2,7 @@
 import { AdminDeliveriesScreen } from '@/modules/delivery/components/admin-screen';
 
 export const metadata = {
-  title: 'Delivery management | Homeish',
+  title: 'Delivery Management | Homeish',
   robots: { index: false, follow: false },
 };
 

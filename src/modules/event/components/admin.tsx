@@ -93,7 +93,7 @@ export function EventAdminListView({
         </Link>
       </div>
       {needsBilling ? (
-        <Banner title={t('Billing is turned off')} tone="warning">
+        <Banner title={t('Billing Is Turned Off')} tone="warning">
           {t(
             'Some events have a contribution. Residents cannot RSVP going to them until Billing is turned on.',
           )}
@@ -120,15 +120,15 @@ export function EventAdminListView({
         <EmptyState
           title={t(
             filter === 'upcoming'
-              ? 'No upcoming events'
-              : 'No events match this filter',
+              ? 'No Upcoming Events'
+              : 'No Events Match This Filter',
           )}
           description={t(
             'Create an event draft, then publish it to notify residents.',
           )}
           action={
             <Link className={EVENT_LINK_CLASS} href="/admin/events/new">
-              {t('Create an event')}
+              {t('Create an Event')}
             </Link>
           }
         />
@@ -220,20 +220,20 @@ export function EventAdminDetailView({
         <EventStatusChip status={event.status} past={event.past} />
       </div>
       {event.status === 'cancelled' ? (
-        <Banner title={t('This event was cancelled')} tone="warning">
+        <Banner title={t('This Event Was Cancelled')} tone="warning">
           {event.cancellationReason ?? t('No reason was recorded.')}
         </Banner>
       ) : null}
       {event.contributionType !== 'none' &&
       !detail.billingEnabled &&
       event.status !== 'cancelled' ? (
-        <Banner title={t('Billing is turned off')} tone="warning">
+        <Banner title={t('Billing Is Turned Off')} tone="warning">
           {t(
             'This event has a contribution. It cannot be published, and residents cannot RSVP going, until Billing is turned on.',
           )}
         </Banner>
       ) : null}
-      <Card title={t('When and where')}>
+      <Card title={t('When and Where')}>
         <dl className="grid gap-space-2 text-body">
           <div>
             <dt className="text-caption text-ink-muted">{t('Starts (IST)')}</dt>
@@ -249,7 +249,7 @@ export function EventAdminDetailView({
           </div>
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('RSVP deadline (IST)')}
+              {t('RSVP Deadline (IST)')}
             </dt>
             <dd>
               {event.rsvpDeadline
@@ -259,7 +259,7 @@ export function EventAdminDetailView({
           </div>
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('Who is invited')}
+              {t('Who Is Invited')}
             </dt>
             <dd className="break-words">
               {audienceText(event.audience, blocks, locale)}
@@ -272,7 +272,7 @@ export function EventAdminDetailView({
           </p>
         ) : null}
       </Card>
-      <Card title={t('Limits and contribution')}>
+      <Card title={t('Limits and Contribution')}>
         <dl className="grid gap-space-2 text-body">
           <div>
             <dt className="text-caption text-ink-muted">{t('Capacity')}</dt>
@@ -284,7 +284,7 @@ export function EventAdminDetailView({
           </div>
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('Limit per flat')}
+              {t('Limit per Flat')}
             </dt>
             <dd>
               {event.maxPerUnit === null
@@ -314,7 +314,7 @@ export function EventAdminDetailView({
           <dl className="grid gap-space-3 text-body medium:grid-cols-2">
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('People going')}
+                {t('People Going')}
               </dt>
               <dd className="text-body-strong">
                 {event.capacity === null
@@ -327,7 +327,7 @@ export function EventAdminDetailView({
             </div>
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Flats going')}
+                {t('Flats Going')}
               </dt>
               <dd className="text-body-strong">
                 {t('{count} of {total} invited', {
@@ -338,7 +338,7 @@ export function EventAdminDetailView({
             </div>
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Flats not going')}
+                {t('Flats Not Going')}
               </dt>
               <dd className="text-body-strong">
                 {number(totals.notGoingUnits)}
@@ -347,7 +347,7 @@ export function EventAdminDetailView({
             {event.contributionType !== 'none' ? (
               <div>
                 <dt className="text-caption text-ink-muted">
-                  {t('Contributions on bills')}
+                  {t('Contributions on Bills')}
                 </dt>
                 <dd className="text-body-strong">
                   {formatEventMoney(totals.collectedPaise, locale)}

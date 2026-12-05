@@ -29,7 +29,7 @@ export default async function ResidentPollsPage() {
     <>
       <nav aria-label={t('Polls')} className="mb-space-4">
         <Link className="text-brand underline" href="/polls/elections">
-          {t('Official elections')}
+          {t('Official Elections')}
         </Link>
       </nav>
       <ResidentPollListView polls={result.data} />

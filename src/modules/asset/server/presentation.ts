@@ -48,8 +48,8 @@ export function formatAssetDate(value: string): string {
 }
 
 export const ASSET_STATUS_LABELS: Record<AssetStatus, string> = {
-  active: 'In use',
-  under_repair: 'Under repair',
+  active: 'In Use',
+  under_repair: 'Under Repair',
   retired: 'Retired',
 };
 
@@ -75,10 +75,10 @@ export function warrantyState(
 }
 
 export const WARRANTY_FILTER_LABELS: Record<WarrantyState, string> = {
-  active: 'Under warranty',
-  ending_soon: 'Warranty ending soon',
-  expired: 'Warranty ended',
-  none: 'No warranty recorded',
+  active: 'Under Warranty',
+  ending_soon: 'Warranty Ending Soon',
+  expired: 'Warranty Ended',
+  none: 'No Warranty Recorded',
 };
 
 export type AssetFilters = {

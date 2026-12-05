@@ -39,7 +39,7 @@ export function TenantMoveInForm({
           name="moveInOn"
           type="date"
           max={maxDate}
-          label={t('Actual move-in date')}
+          label={t('Actual Move-in Date')}
           required
           disabled={confirmation.pending}
         />

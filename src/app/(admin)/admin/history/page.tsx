@@ -7,7 +7,7 @@ import { getRequestLocale } from '@/core/i18n/request-locale';
 import { undoAuditSettingAction } from './actions';
 
 export const metadata = {
-  title: 'Change history | Homeish',
+  title: 'Change History | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -41,7 +41,7 @@ export default async function ChangeHistoryPage({
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Change history')}</h1>
+        <h1 className="text-title font-semibold">{t('Change History')}</h1>
         <p className="max-w-prose text-body text-ink-muted">
           {t(
             'Review society changes. Private values are hidden; only reversible settings may show Undo.',
@@ -79,7 +79,7 @@ export default async function ChangeHistoryPage({
               defaultValue={category}
               name="category"
             >
-              <option value="">{t('All categories')}</option>
+              <option value="">{t('All Categories')}</option>
               {categories.map((item) => (
                 <option key={item} value={item}>
                   {item}
@@ -91,11 +91,11 @@ export default async function ChangeHistoryPage({
             className="min-h-12 justify-self-start rounded-md border border-brand bg-brand px-space-4 font-semibold text-on-brand"
             type="submit"
           >
-            {t('Apply filters')}
+            {t('Apply Filters')}
           </button>
         </form>
       </Card>
-      <Card title={t('{count} recent changes', { count: rows.length })}>
+      <Card title={t('{count} Recent Changes', { count: rows.length })}>
         <AuditHistoryList
           rows={
             access.isAdmin

@@ -6,7 +6,7 @@ import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 import { getMeetingGovernanceSummary } from '@/modules/meeting/server/summary-operations';
 
 export const metadata = {
-  title: 'Meeting summary | Homeish',
+  title: 'Meeting Summary | Homeish',
   robots: { index: false, follow: false },
 };
 

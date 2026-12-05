@@ -79,7 +79,7 @@ export function AgendaEditor({
             >
               <TextInput
                 id={`${id}-${item.key}-title`}
-                label={t('Agenda item {number} title', {
+                label={t('Agenda Item {number} Title', {
                   number: number(index + 1),
                 })}
                 value={item.title}
@@ -90,7 +90,7 @@ export function AgendaEditor({
               />
               <TextAreaInput
                 id={`${id}-${item.key}-description`}
-                label={t('Agenda item {number} details (optional)', {
+                label={t('Agenda Item {number} Details (Optional)', {
                   number: number(index + 1),
                 })}
                 value={item.description}
@@ -102,7 +102,7 @@ export function AgendaEditor({
               />
               <TextInput
                 id={`${id}-${item.key}-duration`}
-                label={t('Duration in minutes (optional)')}
+                label={t('Duration in Minutes (Optional)')}
                 type="number"
                 inputMode="numeric"
                 min={1}
@@ -152,7 +152,7 @@ export function AgendaEditor({
                   disabled={index === 0}
                   onClick={() => move(index, -1)}
                 >
-                  {t('Move item {number} up', { number: number(index + 1) })}
+                  {t('Move Item {number} Up', { number: number(index + 1) })}
                 </Button>
                 <Button
                   type="button"
@@ -160,7 +160,7 @@ export function AgendaEditor({
                   disabled={index === items.length - 1}
                   onClick={() => move(index, 1)}
                 >
-                  {t('Move item {number} down', { number: number(index + 1) })}
+                  {t('Move Item {number} Down', { number: number(index + 1) })}
                 </Button>
                 <Button
                   type="button"
@@ -169,7 +169,7 @@ export function AgendaEditor({
                     onChange(items.filter((_, position) => position !== index))
                   }
                 >
-                  {t('Remove item {number}', { number: number(index + 1) })}
+                  {t('Remove Item {number}', { number: number(index + 1) })}
                 </Button>
               </div>
             </li>
@@ -192,7 +192,7 @@ export function AgendaEditor({
           ])
         }
       >
-        {t('Add agenda item')}
+        {t('Add Agenda Item')}
       </Button>
     </fieldset>
   );
@@ -248,7 +248,7 @@ export function TemplatePicker({
     <div className="grid gap-space-2">
       <SelectInput
         id={`${id}-template`}
-        label={t('Use an agenda template (optional)')}
+        label={t('Use an Agenda Template (Optional)')}
         value={selected?.id ?? ''}
         placeholder={t('Choose a template')}
         options={available.map((template) => ({
@@ -269,10 +269,10 @@ export function TemplatePicker({
           }
         }}
       >
-        {t('Apply template')}
+        {t('Apply Template')}
       </Button>
       <ConfirmDialog
-        actionLabel={t('Apply template')}
+        actionLabel={t('Apply Template')}
         description={t(
           'The copied template items replace the current agenda, stay editable and are not saved until you save the meeting.',
         )}
@@ -283,7 +283,7 @@ export function TemplatePicker({
         }}
         onOpenChange={setConfirmOpen}
         open={confirmOpen}
-        title={t('Replace the current agenda?')}
+        title={t('Replace the Current Agenda?')}
       />
     </div>
   );

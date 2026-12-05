@@ -39,19 +39,19 @@ export function MajorWorksConsentMethodForm({
       idempotent
       refresh={refresh}
       submitDisabled={method === 'poll' && !confirmed}
-      submitLabel={t('Save consent method')}
+      submitLabel={t('Save Consent Method')}
       input={() => ({ method, confirmed })}
     >
       <SelectInput
         id={`${id}-method`}
-        label={t('Consent method')}
+        label={t('Consent Method')}
         name="method"
         onChange={(event) =>
           setMethod(event.currentTarget.value as 'poll' | 'admin_recorded')
         }
         options={[
-          { value: 'poll', label: t('Poll answer counts as consent') },
-          { value: 'admin_recorded', label: t('Admin-recorded consent only') },
+          { value: 'poll', label: t('Poll Answer Counts as Consent') },
+          { value: 'admin_recorded', label: t('Admin-recorded Consent Only') },
         ]}
         value={method}
       />
@@ -89,7 +89,7 @@ export function MajorWorksConsentRecordForm({
       action={action}
       idempotent
       refresh={refresh}
-      submitLabel={t('Record unit consent')}
+      submitLabel={t('Record Unit Consent')}
       input={(form) => ({
         proposalId,
         unitId: record.unit_id,
@@ -101,18 +101,18 @@ export function MajorWorksConsentRecordForm({
       <SelectInput
         defaultValue={record.status === 'pending' ? 'consents' : record.status}
         id={`${id}-status`}
-        label={t('Unit {unit} consent', { unit: record.unit_number })}
+        label={t('Unit {unit} Consent', { unit: record.unit_number })}
         name="status"
         options={[
           { value: 'consents', label: t('Consents') },
-          { value: 'does_not_consent', label: t('Does not consent') },
+          { value: 'does_not_consent', label: t('Does Not Consent') },
         ]}
         required
       />
       <MajorWorksAuditFileUpload
         fieldName="consentPath"
         kind="consent_form"
-        label="Private signed form (optional: JPEG, PNG or PDF up to 10 MB)"
+        label="Private Signed Form (Optional: JPEG, PNG or PDF up to 10 MB)"
       />
     </ModuleActionForm>
   );
@@ -139,7 +139,7 @@ export function MajorWorksConsentPollForm({
       idempotent
       refresh={refresh}
       submitDisabled={!confirmed}
-      submitLabel={t('Create draft consent poll')}
+      submitLabel={t('Create Draft Consent Poll')}
       input={() => ({ proposalId, confirmed })}
     >
       <CheckboxInput
@@ -174,7 +174,7 @@ export function MajorWorksMilestoneForm({
       action={action}
       idempotent
       refresh={refresh}
-      submitLabel={milestone ? t('Save milestone') : t('Add milestone')}
+      submitLabel={milestone ? t('Save Milestone') : t('Add Milestone')}
       input={(form) => ({
         milestoneId: milestone?.id ?? null,
         proposalId,
@@ -190,7 +190,7 @@ export function MajorWorksMilestoneForm({
       <TextInput
         defaultValue={milestone?.title ?? ''}
         id={`${id}-title`}
-        label={t('Milestone title')}
+        label={t('Milestone Title')}
         maxLength={120}
         name="title"
         required
@@ -199,14 +199,14 @@ export function MajorWorksMilestoneForm({
         <TextInput
           defaultValue={milestone?.planned_on ?? ''}
           id={`${id}-planned`}
-          label={t('Planned date')}
+          label={t('Planned Date')}
           name="plannedOn"
           type="date"
         />
         <TextInput
           defaultValue={milestone?.actual_on ?? ''}
           id={`${id}-actual`}
-          label={t('Actual date')}
+          label={t('Actual Date')}
           name="actualOn"
           type="date"
         />
@@ -216,9 +216,9 @@ export function MajorWorksMilestoneForm({
           label={t('Status')}
           name="status"
           options={[
-            { value: 'todo', label: t('To do') },
+            { value: 'todo', label: t('To Do') },
             { value: 'done', label: t('Done') },
-            { value: 'not_needed', label: t('Not needed') },
+            { value: 'not_needed', label: t('Not Needed') },
           ]}
           required
         />

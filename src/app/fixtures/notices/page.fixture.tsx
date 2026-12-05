@@ -146,7 +146,7 @@ export default function NoticesFixturePage() {
       id: crypto.randomUUID(),
       notice_id: data.noticeId,
       status: 'pending',
-      proposed_by_name: 'Committee member',
+      proposed_by_name: 'Committee Member',
       created_at: new Date().toISOString(),
       reviewed_at: null,
       prepared_by: data.preparedBy,
@@ -259,8 +259,8 @@ export default function NoticesFixturePage() {
           <option value="committee">committee</option>
         </select>
       </label>
-      <h1 className="text-title font-semibold">Notice board</h1>
-      <Card className="min-w-0" title="New notice">
+      <h1 className="text-title font-semibold">Notice Board</h1>
+      <Card className="min-w-0" title="New Notice">
         <NoticeForm
           action={createAction}
           blocks={blocks}
@@ -286,7 +286,7 @@ export default function NoticesFixturePage() {
         />
       </Card>
       {role === 'admin' ? (
-        <Card className="min-w-0" title="Planning details">
+        <Card className="min-w-0" title="Planning Details">
           <NoticePlanForm
             key={proposals
               .filter(({ status }) => status === 'accepted')
@@ -298,7 +298,7 @@ export default function NoticesFixturePage() {
           />
         </Card>
       ) : (
-        <Card className="min-w-0" title="Propose planning details">
+        <Card className="min-w-0" title="Propose Planning Details">
           <NoticePlanForm
             key="committee"
             action={proposalAction}
@@ -308,8 +308,8 @@ export default function NoticesFixturePage() {
           />
         </Card>
       )}
-      <section aria-label="Official planning details">
-        {officialPlan?.display_location ?? 'Not set'}
+      <section aria-label="Official Planning Details">
+        {officialPlan?.display_location ?? 'Not Set'}
       </section>
       <NoticePlanProposals
         key={role}

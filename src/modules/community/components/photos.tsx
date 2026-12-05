@@ -230,7 +230,7 @@ export function CommunityPhotoField({
                 variant="tertiary"
                 onClick={() => state.removeKept(path)}
               >
-                {t('Remove photo {number}', { number: number(index + 1) })}
+                {t('Remove Photo {number}', { number: number(index + 1) })}
               </Button>
             </li>
           ))}
@@ -239,7 +239,7 @@ export function CommunityPhotoField({
       {room > 0 ? (
         <FileUpload
           id={id}
-          label={t('Photos (optional)')}
+          label={t('Photos (Optional)')}
           acceptedTypes={COMMUNITY_PHOTO_CONTENT_TYPES}
           maxFileBytes={COMMUNITY_PHOTO_MAX_BYTES}
           maxFiles={room}

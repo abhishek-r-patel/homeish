@@ -147,8 +147,8 @@ export default function PollElectionFixturePage() {
           refresh={false}
         />
       </section>
-      <section aria-label="Secret ballot" className="grid gap-space-3">
-        <h2 className="text-heading font-semibold">Secret ballot</h2>
+      <section aria-label="Secret Ballot" className="grid gap-space-3">
+        <h2 className="text-heading font-semibold">Secret Ballot</h2>
         <PollElectionBallotForm
           election={election}
           action={accept(pollElectionBallotInputSchema, 'Ballot submitted.')}

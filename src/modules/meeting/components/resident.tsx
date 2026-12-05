@@ -49,7 +49,7 @@ export function MyMeetingActionsList({
   if (actions.length === 0) {
     return (
       <EmptyState
-        title={t('No action items for you')}
+        title={t('No Action Items for You')}
         description={t(emptyDescription)}
       />
     );
@@ -104,7 +104,7 @@ function MyActionCard({
         {action ? (
           <ModuleActionForm
             action={action}
-            submitLabel={t(nextStatus === 'done' ? 'Mark as done' : 'Reopen')}
+            submitLabel={t(nextStatus === 'done' ? 'Mark as Done' : 'Reopen')}
             input={(form) =>
               meetingActionStatusInputSchema.parse({
                 actionId: item.id,
@@ -117,7 +117,7 @@ function MyActionCard({
             <TextAreaInput
               id={`${id}-note`}
               name="note"
-              label={t('Note (optional)')}
+              label={t('Note (Optional)')}
               maxLength={MEETING_ACTION_NOTE_MAX}
               rows={2}
             />
@@ -160,7 +160,7 @@ export function ResidentMeetingListView({
         </h2>
         <MeetingList
           meetings={upcoming}
-          emptyTitle={t('No upcoming meetings')}
+          emptyTitle={t('No Upcoming Meetings')}
           emptyDescription={t(
             'You will be notified when a meeting is scheduled.',
           )}
@@ -168,21 +168,21 @@ export function ResidentMeetingListView({
       </section>
       <section aria-labelledby="meetings-past" className="grid gap-space-3">
         <h2 id="meetings-past" className="text-subheading">
-          {t('Past and cancelled')}
+          {t('Past and Cancelled')}
         </h2>
         <MeetingList
           meetings={past}
-          emptyTitle={t('No past meetings')}
+          emptyTitle={t('No Past Meetings')}
           emptyDescription={t('Held and cancelled meetings will appear here.')}
         />
       </section>
       <section aria-labelledby="meetings-actions" className="grid gap-space-3">
         <div className="flex flex-wrap items-baseline justify-between gap-space-2">
           <h2 id="meetings-actions" className="text-subheading">
-            {t('My action items')}
+            {t('My Action Items')}
           </h2>
           <Link className={MEETING_LINK_CLASS} href="/meetings/actions">
-            {t('View all')}
+            {t('View All')}
           </Link>
         </div>
         <MyMeetingActionsList
@@ -223,11 +223,11 @@ export function ResidentMeetingDetailView({
         </p>
       </div>
       {meeting.status === 'cancelled' ? (
-        <Banner title={t('This meeting was cancelled')} tone="warning">
+        <Banner title={t('This Meeting Was Cancelled')} tone="warning">
           {meeting.cancellationReason ?? t('No reason was given.')}
         </Banner>
       ) : null}
-      <Card title={t('When and where')}>
+      <Card title={t('When and Where')}>
         <dl className="grid gap-space-2 text-body">
           <div>
             <dt className="text-caption text-ink-muted">{t('Starts (IST)')}</dt>
@@ -246,7 +246,7 @@ export function ResidentMeetingDetailView({
           {meeting.onlineUrl ? (
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Online link')}
+                {t('Online Link')}
               </dt>
               <dd className="break-all">
                 <a
@@ -255,7 +255,7 @@ export function ResidentMeetingDetailView({
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  {t('Join online')}
+                  {t('Join Online')}
                 </a>
               </dd>
             </div>
@@ -290,7 +290,7 @@ export function ResidentMeetingDetailView({
       </Card>
       {meeting.status === 'held' ? (
         <>
-          <Card title={t('Attendance summary')}>
+          <Card title={t('Attendance Summary')}>
             <QuorumIndicator
               invited={detail.quorum.invited}
               present={detail.quorum.present}
@@ -325,7 +325,7 @@ export function ResidentMeetingDetailView({
                         className={MEETING_LINK_CLASS}
                         href={`/polls/${resolution.poll.id}`}
                       >
-                        {t('View linked poll: {title}', {
+                        {t('View Linked Poll: {title}', {
                           title: resolution.poll.title,
                         })}
                       </Link>
@@ -379,7 +379,7 @@ export function MyMeetingActionsView({
         {t('Back to Meetings')}
       </Link>
       <div className="grid gap-space-1">
-        <h1 className="text-title font-semibold">{t('My action items')}</h1>
+        <h1 className="text-title font-semibold">{t('My Action Items')}</h1>
         <p className="text-body text-ink-muted">
           {t('Tasks assigned to you at society meetings.')}
         </p>

@@ -32,7 +32,7 @@ export function MajorWorksProjectForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={project ? t('Save repair project') : t('Add repair project')}
+      submitLabel={project ? t('Save Repair Project') : t('Add Repair Project')}
       input={(data) => ({
         projectId: project?.id ?? null,
         title: data.get('title'),
@@ -54,7 +54,7 @@ export function MajorWorksProjectForm({
         <TextInput
           defaultValue={project?.title ?? ''}
           id={`${id}-title`}
-          label={t('Project title')}
+          label={t('Project Title')}
           maxLength={120}
           name="title"
           required
@@ -114,10 +114,10 @@ export function MajorWorksProjectForm({
           'When linked, the server copies the forecast title, category and estimate.',
         )}
         id={`${id}-forecast`}
-        label={t('Repair forecast item')}
+        label={t('Repair Forecast Item')}
         name="forecastItemId"
         options={[
-          { value: '', label: t('No forecast link') },
+          { value: '', label: t('No Forecast Link') },
           ...forecastItems.map((item) => ({
             value: item.id,
             label: `${item.name} · ${t(CATEGORY_LABELS[item.category])}`,
@@ -127,7 +127,7 @@ export function MajorWorksProjectForm({
             ? [
                 {
                   value: project.forecast_item_id,
-                  label: t('Current forecast link'),
+                  label: t('Current Forecast Link'),
                 },
               ]
             : []),
@@ -137,28 +137,28 @@ export function MajorWorksProjectForm({
         <TextInput
           defaultValue={project?.planned_start_on ?? ''}
           id={`${id}-planned-start`}
-          label={t('Planned start')}
+          label={t('Planned Start')}
           name="plannedStartOn"
           type="date"
         />
         <TextInput
           defaultValue={project?.planned_end_on ?? ''}
           id={`${id}-planned-end`}
-          label={t('Planned end')}
+          label={t('Planned End')}
           name="plannedEndOn"
           type="date"
         />
         <TextInput
           defaultValue={project?.actual_start_on ?? ''}
           id={`${id}-actual-start`}
-          label={t('Actual start')}
+          label={t('Actual Start')}
           name="actualStartOn"
           type="date"
         />
         <TextInput
           defaultValue={project?.actual_end_on ?? ''}
           id={`${id}-actual-end`}
-          label={t('Actual end')}
+          label={t('Actual End')}
           name="actualEndOn"
           type="date"
         />

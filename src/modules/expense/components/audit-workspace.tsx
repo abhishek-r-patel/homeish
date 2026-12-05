@@ -48,7 +48,7 @@ export async function ExpenseAuditWorkspace({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <h1 className="text-title font-semibold">
-        {t('Accounts audit tracker')}
+        {t('Accounts Audit Tracker')}
       </h1>
       <ExpenseNav
         current="audit"
@@ -57,14 +57,14 @@ export async function ExpenseAuditWorkspace({
       />
       <Banner
         tone="warning"
-        title={t('Tracker only — not an audit or certification')}
+        title={t('Tracker Only — Not an Audit or Certification')}
       >
         {t(
           'This records society-entered facts. It does not generate an opinion, certify completion or submit anything.',
         )}
       </Banner>
 
-      <Card title={t('Financial year')}>
+      <Card title={t('Financial Year')}>
         <form method="get" className="flex flex-wrap items-end gap-space-3">
           <label className="grid min-w-0 gap-space-1">
             {t('Year')}
@@ -81,18 +81,18 @@ export async function ExpenseAuditWorkspace({
             </select>
           </label>
           <button className="min-h-12 rounded-md border border-rule px-space-4">
-            {t('Show year')}
+            {t('Show Year')}
           </button>
         </form>
       </Card>
 
       {!audit.warning_acknowledged_at ? (
         audit.can_manage ? (
-          <Card title={t('Acknowledge the warning')}>
+          <Card title={t('Acknowledge the Warning')}>
             <ExpenseAuditWarningForm />
           </Card>
         ) : (
-          <Card title={t('Waiting for an administrator')}>
+          <Card title={t('Waiting for an Administrator')}>
             <p>
               {t(
                 'An administrator must acknowledge the audit and AGM warning before this tracker can be used.',
@@ -103,7 +103,7 @@ export async function ExpenseAuditWorkspace({
       ) : (
         <>
           <Card
-            title={t('Appointment, report and opinion')}
+            title={t('Appointment, Report and Opinion')}
             description={t(
               'Keep the recorded opinion exactly as copied from the source report.',
             )}
@@ -140,7 +140,7 @@ export async function ExpenseAuditWorkspace({
 
           {auditYear ? (
             <>
-              <Card title={t('Year-end checks')}>
+              <Card title={t('Year-end Checks')}>
                 <ul className="grid gap-space-2">
                   {audit.checks.map((check) => (
                     <li
@@ -162,7 +162,7 @@ export async function ExpenseAuditWorkspace({
                 </ul>
               </Card>
 
-              <Card title={t('Auditor queries')}>
+              <Card title={t('Auditor Queries')}>
                 {audit.queries.length === 0 ? (
                   <p className="mb-space-3 text-ink-muted">
                     {t('No queries recorded.')}
@@ -185,7 +185,7 @@ export async function ExpenseAuditWorkspace({
                         {audit.can_manage ? (
                           <details className="mt-space-3">
                             <summary className="cursor-pointer">
-                              {t('Edit query')}
+                              {t('Edit Query')}
                             </summary>
                             <ExpenseAuditQueryForm
                               auditYearId={auditYear.id}
@@ -204,7 +204,7 @@ export async function ExpenseAuditWorkspace({
                 {audit.can_manage ? (
                   <details>
                     <summary className="cursor-pointer">
-                      {t('Add query')}
+                      {t('Add Query')}
                     </summary>
                     <ExpenseAuditQueryForm
                       auditYearId={auditYear.id}
@@ -216,7 +216,7 @@ export async function ExpenseAuditWorkspace({
                 ) : null}
               </Card>
 
-              <Card title={t('Objections and corrections')}>
+              <Card title={t('Objections and Corrections')}>
                 {audit.objections.length === 0 ? (
                   <p className="mb-space-3 text-ink-muted">
                     {t('No objections recorded.')}
@@ -238,7 +238,7 @@ export async function ExpenseAuditWorkspace({
                         {audit.can_manage ? (
                           <details className="mt-space-3">
                             <summary className="cursor-pointer">
-                              {t('Edit objection')}
+                              {t('Edit Objection')}
                             </summary>
                             <ExpenseAuditObjectionForm
                               auditYearId={auditYear.id}
@@ -260,7 +260,7 @@ export async function ExpenseAuditWorkspace({
                 {audit.can_manage ? (
                   <details>
                     <summary className="cursor-pointer">
-                      {t('Add objection')}
+                      {t('Add Objection')}
                     </summary>
                     <ExpenseAuditObjectionForm
                       auditYearId={auditYear.id}
@@ -273,7 +273,7 @@ export async function ExpenseAuditWorkspace({
                 ) : null}
               </Card>
 
-              <Card title={t('Change history')}>
+              <Card title={t('Change History')}>
                 {audit.revisions.length === 0 ? (
                   <p>{t('No changes yet.')}</p>
                 ) : (
@@ -289,7 +289,7 @@ export async function ExpenseAuditWorkspace({
               </Card>
             </>
           ) : (
-            <Card title={t('Year not started')}>
+            <Card title={t('Year Not Started')}>
               <p>
                 {t(
                   'Save the appointment, report and opinion details first. Queries, objections and checks follow.',

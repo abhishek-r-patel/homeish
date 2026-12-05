@@ -18,7 +18,7 @@ export default async function GuardsPage() {
         <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
           {t('Society settings')}
         </p>
-        <h1 className="text-heading font-semibold">{t('Gate and guards')}</h1>
+        <h1 className="text-heading font-semibold">{t('Gate and Guards')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Set how guards sign in and manage the names used in gate records.',

@@ -186,7 +186,7 @@ export function BillingSetup({
         description={t(
           'Configure charges before generating bills. Deactivating a charge keeps its history.',
         )}
-        title={t('Charge types')}
+        title={t('Charge Types')}
       >
         {savedMessage ? (
           <Banner tone="success">{translateFeedback(savedMessage)}</Banner>
@@ -258,7 +258,7 @@ export function BillingSetup({
       description={t(
         'Residents pay the society directly. Homeish never receives or holds the money.',
       )}
-      title={t('Payment settings')}
+      title={t('Payment Settings')}
     >
       {paymentMessage ? (
         <Banner tone="success">{translateFeedback(paymentMessage)}</Banner>

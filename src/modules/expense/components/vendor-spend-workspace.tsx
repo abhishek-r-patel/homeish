@@ -73,13 +73,13 @@ export async function ExpenseVendorSpendWorkspace({
 
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
-      <h1 className="text-title font-semibold">{t('Vendor spend')}</h1>
+      <h1 className="text-title font-semibold">{t('Vendor Spend')}</h1>
       <ExpenseNav
         current="vendor-spend"
         canManage={workspace.can_manage}
         locale={locale}
       />
-      <Card title={t('Report filters')}>
+      <Card title={t('Report Filters')}>
         <form
           method="get"
           className="grid min-w-0 gap-space-3 medium:grid-cols-3"
@@ -111,7 +111,7 @@ export async function ExpenseVendorSpendWorkspace({
               name="categoryId"
               defaultValue={search.categoryId ?? ''}
             >
-              <option value="">{t('All categories')}</option>
+              <option value="">{t('All Categories')}</option>
               {report.categories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
@@ -126,20 +126,20 @@ export async function ExpenseVendorSpendWorkspace({
               name="group"
               defaultValue={search.group ?? ''}
             >
-              <option value="">{t('All groups')}</option>
+              <option value="">{t('All Groups')}</option>
               {groups.map((group) => (
                 <option key={group}>{group}</option>
               ))}
             </select>
           </label>
           <label className="grid min-w-0 gap-space-1">
-            {t('Cost nature')}
+            {t('Cost Nature')}
             <select
               className={fieldClass}
               name="costNature"
               defaultValue={search.costNature ?? ''}
             >
-              <option value="">{t('All cost types')}</option>
+              <option value="">{t('All Cost Types')}</option>
               <option value="fixed">{t('Fixed')}</option>
               <option value="variable">{t('Variable')}</option>
               <option value="periodic">{t('Periodic')}</option>
@@ -149,7 +149,7 @@ export async function ExpenseVendorSpendWorkspace({
             type="submit"
             className="min-h-12 self-end rounded-md border border-rule px-space-3"
           >
-            {t('Show report')}
+            {t('Show Report')}
           </button>
         </form>
         <p className="mt-space-3 text-caption text-ink-muted">
@@ -176,11 +176,11 @@ export async function ExpenseVendorSpendWorkspace({
 
       <div className="grid gap-space-3 medium:grid-cols-3">
         <StatTile
-          label={t('Filtered expenditure')}
+          label={t('Filtered Expenditure')}
           value={formatLocalizedCurrency(report.total_expense_paise, locale)}
         />
         <StatTile
-          label={t('Accounts expenditure')}
+          label={t('Accounts Expenditure')}
           value={formatLocalizedCurrency(report.accounts_expense_paise, locale)}
         />
         <StatTile
@@ -213,7 +213,7 @@ export function VendorSpendRowsSection({
   return (
     <>
       <Card
-        title={t('By vendor or payee')}
+        title={t('By Vendor or Payee')}
         description={t(
           'High share means 40% or more of this report. It is a reporting signal, not a finding.',
         )}
@@ -268,7 +268,7 @@ export function VendorSpendRowsSection({
                 <div className="grid gap-space-2 medium:grid-cols-2">
                   <details>
                     <summary className="cursor-pointer">
-                      {t('Month by month')}
+                      {t('Month by Month')}
                     </summary>
                     <ul className="mt-space-2 grid gap-space-1">
                       {row.months.map((month) => (
@@ -289,7 +289,7 @@ export function VendorSpendRowsSection({
                   </details>
                   <details>
                     <summary className="cursor-pointer">
-                      {t('Category breakdown')}
+                      {t('Category Breakdown')}
                     </summary>
                     <ul className="mt-space-2 grid gap-space-1">
                       {row.categories.map((category) => (
@@ -335,7 +335,7 @@ export function VendorSpendMappingsSection({
     <>
       {report.vendor_enabled ? (
         <>
-          <Card title={t('Payee mapping suggestions')}>
+          <Card title={t('Payee Mapping Suggestions')}>
             {report.mapping_suggestions.length ? (
               <ul className="grid gap-space-3">
                 {report.mapping_suggestions.map((suggestion) => (
@@ -360,7 +360,7 @@ export function VendorSpendMappingsSection({
               <p>{t('No exact name matches need confirmation.')}</p>
             )}
           </Card>
-          <Card title={t('Confirmed mappings')}>
+          <Card title={t('Confirmed Mappings')}>
             {report.mappings.length ? (
               <ul className="grid gap-space-3">
                 {report.mappings.map((mapping) => (

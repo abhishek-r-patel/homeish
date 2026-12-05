@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title:
       surface === 'website'
-        ? 'Homeish | A little more like home'
+        ? 'Homeish | A Little More Like Home'
         : `Homeish | ${surface}`,
     description:
       surface === 'website'

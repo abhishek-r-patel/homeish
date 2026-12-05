@@ -46,20 +46,20 @@ export function TenancySettingsControl({
       (workspace.clearance_agreement_evidence ?? 'admin_note');
   return (
     <Card
-      title={t('Proof requirements')}
+      title={t('Proof Requirements')}
       description={t(
         'Rental agreements are always required. Police-verification proof is off by default. Never collect Aadhaar or other government ID copies.',
       )}
     >
       <CheckboxInput
         id={id}
-        label={t('Require police-verification proof')}
+        label={t('Require Police-verification Proof')}
         checked={required}
         onChange={(event) => setRequired(event.currentTarget.checked)}
       />
       <CheckboxInput
         id={`${id}-verification`}
-        label={t('Track optional verification status')}
+        label={t('Track Optional Verification Status')}
         checked={verificationTracking}
         onChange={(event) =>
           setVerificationTracking(event.currentTarget.checked)
@@ -70,11 +70,11 @@ export function TenancySettingsControl({
       />
       <SelectInput
         id={`${id}-basis`}
-        label={t('Conditional handover basis')}
+        label={t('Conditional Handover Basis')}
         value={handoverBasis}
         options={[
-          { value: 'bills', label: t('Specific unpaid bills (default)') },
-          { value: 'total', label: t('Total outstanding unit balance') },
+          { value: 'bills', label: t('Specific Unpaid Bills (Default)') },
+          { value: 'total', label: t('Total Outstanding Unit Balance') },
         ]}
         onChange={(event) =>
           setHandoverBasis(
@@ -84,14 +84,14 @@ export function TenancySettingsControl({
       />
       <SelectInput
         id={`${id}-evidence`}
-        label={t('Handover agreement evidence')}
+        label={t('Handover Agreement Evidence')}
         value={agreementEvidence}
         options={[
-          { value: 'admin_note', label: t('Administrator note (default)') },
-          { value: 'signed_upload', label: t('Uploaded signed agreement') },
+          { value: 'admin_note', label: t('Administrator Note (Default)') },
+          { value: 'signed_upload', label: t('Uploaded Signed Agreement') },
           {
             value: 'in_app_and_upload',
-            label: t('In-app consent and upload for parties without accounts'),
+            label: t('In-app Consent and Upload for Parties Without Accounts'),
           },
         ]}
         onChange={(event) =>

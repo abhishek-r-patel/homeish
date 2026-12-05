@@ -137,7 +137,7 @@ function PaymentPlanRow({
             <form className="grid gap-space-4" onSubmit={submit}>
               <AmountInput
                 id={`plan-${plan.id}-down-payment`}
-                label={t('Down payment')}
+                label={t('Down Payment')}
                 onChange={(event) =>
                   setDownPaymentRupees(event.currentTarget.value)
                 }
@@ -146,7 +146,7 @@ function PaymentPlanRow({
               />
               <TextInput
                 id={`plan-${plan.id}-installments`}
-                label={t('Number of installments')}
+                label={t('Number of Installments')}
                 min={1}
                 onChange={(event) =>
                   setInstallmentCount(event.currentTarget.value)
@@ -157,7 +157,7 @@ function PaymentPlanRow({
               />
               <DatePicker
                 id={`plan-${plan.id}-first-due`}
-                label={t('First installment date')}
+                label={t('First Installment Date')}
                 min={plan.plan_date}
                 onChange={setFirstDueDate}
                 required
@@ -165,14 +165,14 @@ function PaymentPlanRow({
               />
               <TextAreaInput
                 id={`plan-${plan.id}-remarks`}
-                label={t('Remarks (optional)')}
+                label={t('Remarks (Optional)')}
                 maxLength={500}
                 onChange={(event) => setRemarks(event.currentTarget.value)}
                 value={remarks}
               />
               <ActionResult result={save.result} />
               <Button loading={save.pending} type="submit">
-                {t('Save payment-plan terms')}
+                {t('Save Payment-plan Terms')}
               </Button>
             </form>
             <Button
@@ -182,10 +182,10 @@ function PaymentPlanRow({
               }}
               variant="destructive"
             >
-              {t('Cancel payment plan')}
+              {t('Cancel Payment Plan')}
             </Button>
             <ConfirmDialog
-              actionLabel={t('Cancel payment plan')}
+              actionLabel={t('Cancel Payment Plan')}
               description={t(
                 'This keeps the plan history and releases its bills for a replacement plan.',
               )}
@@ -211,7 +211,7 @@ function PaymentPlanRow({
               onOpenChange={setCancelOpen}
               open={cancelOpen}
               requiresReason
-              title={t('Cancel payment plan')}
+              title={t('Cancel Payment Plan')}
             />
             {cancel.result?.ok ? <ActionResult result={cancel.result} /> : null}
           </>
@@ -272,7 +272,7 @@ function PaymentPlanCreateForm({
 
   if (bills.length === 0) {
     return (
-      <Card title={t('Create payment plan')}>
+      <Card title={t('Create Payment Plan')}>
         <p className="text-body text-ink-muted">
           {t('There are no open bills available to add to a new plan.')}
         </p>
@@ -290,7 +290,7 @@ function PaymentPlanCreateForm({
       description={t(
         'Plans track selected open bills and do not change the ledger.',
       )}
-      title={t('Create payment plan')}
+      title={t('Create Payment Plan')}
     >
       <form className="grid gap-space-4" onSubmit={submit}>
         <SelectInput
@@ -305,7 +305,7 @@ function PaymentPlanCreateForm({
           value={currentUnitId}
         />
         <fieldset className="grid gap-space-2">
-          <legend className="text-body-strong">{t('Open bills')}</legend>
+          <legend className="text-body-strong">{t('Open Bills')}</legend>
           <p className="text-caption text-ink-muted">
             {t('Select one or more bills from this unit.')}
           </p>
@@ -338,14 +338,14 @@ function PaymentPlanCreateForm({
         </fieldset>
         <AmountInput
           id="plan-create-down-payment"
-          label={t('Down payment')}
+          label={t('Down Payment')}
           onChange={(event) => setDownPaymentRupees(event.currentTarget.value)}
           required
           value={downPaymentRupees}
         />
         <TextInput
           id="plan-create-installments"
-          label={t('Number of installments')}
+          label={t('Number of Installments')}
           min={1}
           onChange={(event) => setInstallmentCount(event.currentTarget.value)}
           required
@@ -354,7 +354,7 @@ function PaymentPlanCreateForm({
         />
         <DatePicker
           id="plan-create-first-due"
-          label={t('First installment date')}
+          label={t('First Installment Date')}
           min={today}
           onChange={setFirstDueDate}
           required
@@ -362,7 +362,7 @@ function PaymentPlanCreateForm({
         />
         <TextAreaInput
           id="plan-create-remarks"
-          label={t('Remarks (optional)')}
+          label={t('Remarks (Optional)')}
           maxLength={500}
           onChange={(event) => setRemarks(event.currentTarget.value)}
           value={remarks}
@@ -373,7 +373,7 @@ function PaymentPlanCreateForm({
           loading={save.pending}
           type="submit"
         >
-          {t('Create payment plan')}
+          {t('Create Payment Plan')}
         </Button>
       </form>
     </Card>
@@ -399,7 +399,7 @@ export function PaymentPlansPanel({
         description={t(
           'Progress counts confirmed payments dated on or after the plan date. Current ledger due remains authoritative.',
         )}
-        title={t('Payment plans')}
+        title={t('Payment Plans')}
       >
         {plans.length ? (
           <div className="grid gap-space-4">

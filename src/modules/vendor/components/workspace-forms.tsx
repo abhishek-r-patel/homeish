@@ -53,7 +53,7 @@ export function VendorForm({
     <ModuleActionForm
       action={actions.saveVendor}
       idempotent
-      submitLabel={t(vendor ? 'Save vendor' : 'Add vendor')}
+      submitLabel={t(vendor ? 'Save Vendor' : 'Add Vendor')}
       onSaved={(data) => {
         const saved = z.uuid().safeParse(data);
         if (saved.success) onSaved?.(saved.data);
@@ -82,7 +82,7 @@ export function VendorForm({
       <TextInput
         id={`${id}-name`}
         name="name"
-        label={t('Vendor name')}
+        label={t('Vendor Name')}
         required
         maxLength={120}
         defaultValue={vendor?.name}
@@ -101,7 +101,7 @@ export function VendorForm({
       <TextInput
         id={`${id}-contact`}
         name="contactPerson"
-        label={t('Contact person (optional)')}
+        label={t('Contact Person (Optional)')}
         maxLength={120}
         defaultValue={vendor?.contact_person ?? ''}
         autoComplete="off"
@@ -109,7 +109,7 @@ export function VendorForm({
       <TextInput
         id={`${id}-phone`}
         name="phone"
-        label={t('Phone (optional)')}
+        label={t('Phone (Optional)')}
         type="tel"
         inputMode="tel"
         maxLength={20}
@@ -119,7 +119,7 @@ export function VendorForm({
       <TextInput
         id={`${id}-email`}
         name="email"
-        label={t('Email (optional)')}
+        label={t('Email (Optional)')}
         type="email"
         maxLength={254}
         defaultValue={vendor?.email ?? ''}
@@ -150,7 +150,7 @@ export function VendorForm({
       <TextInput
         id={`${id}-payment-terms`}
         name="paymentTermsDays"
-        label={t('Payment terms in days (optional)')}
+        label={t('Payment Terms in Days (Optional)')}
         helpText={t(
           'Use 0 for due immediately, or leave blank for the five-day bill default.',
         )}
@@ -168,14 +168,14 @@ export function VendorForm({
       <TextInput
         id={`${id}-onboarded-date`}
         name="onboardedDate"
-        label={t('Onboarded date (optional)')}
+        label={t('Onboarded Date (Optional)')}
         type="date"
         defaultValue={vendor?.onboarded_date ?? ''}
       />
       <TextAreaInput
         id={`${id}-notes`}
         name="notes"
-        label={t('Notes (optional)')}
+        label={t('Notes (Optional)')}
         maxLength={1000}
         defaultValue={vendor?.notes ?? ''}
       />
@@ -201,7 +201,7 @@ export function SettingsForm({
   return (
     <ModuleActionForm
       action={actions.saveSettings}
-      submitLabel={t('Save approval settings')}
+      submitLabel={t('Save Approval Settings')}
       input={(form) =>
         vendorSettingsInputSchema.parse({
           quoteThresholdPaise:
@@ -216,7 +216,7 @@ export function SettingsForm({
       <AmountInput
         id={`${id}-threshold`}
         name="threshold"
-        label={t('Quote threshold')}
+        label={t('Quote Threshold')}
         helpText={t('Below this amount one quote is enough.')}
         required
         defaultValue={paiseToRupeesInput(settings.quote_threshold_paise)}
@@ -224,7 +224,7 @@ export function SettingsForm({
       <SelectInput
         id={`${id}-quotes`}
         name="quotes"
-        label={t('Quotes needed at or above the threshold')}
+        label={t('Quotes Needed at or Above the Threshold')}
         required
         defaultValue={String(settings.quotes_above_threshold)}
         options={counts(1, VENDOR_QUOTES_MAX)}
@@ -232,7 +232,7 @@ export function SettingsForm({
       <SelectInput
         id={`${id}-approvals`}
         name="approvals"
-        label={t('Approvals needed')}
+        label={t('Approvals Needed')}
         helpText={t(
           'Distinct admin or committee members. With 0, an admin approves alone. The person who raised a request never approves it.',
         )}
@@ -266,7 +266,7 @@ export function PurchaseRequestForm({
     <ModuleActionForm
       action={actions.saveRequest}
       idempotent
-      submitLabel={t(request ? 'Save request' : 'Create draft request')}
+      submitLabel={t(request ? 'Save Request' : 'Create Draft Request')}
       onSaved={(data) => {
         const saved = z.uuid().safeParse(data);
         if (saved.success) onSaved?.(saved.data);
@@ -290,7 +290,7 @@ export function PurchaseRequestForm({
       <TextInput
         id={`${id}-title`}
         name="title"
-        label={t('What do you want to buy?')}
+        label={t('What Do You Want to Buy?')}
         required
         maxLength={120}
         defaultValue={request?.title}
@@ -299,14 +299,14 @@ export function PurchaseRequestForm({
       <TextAreaInput
         id={`${id}-description`}
         name="description"
-        label={t('Details (optional)')}
+        label={t('Details (Optional)')}
         maxLength={2000}
         defaultValue={request?.description ?? ''}
       />
       <TextInput
         id={`${id}-category`}
         name="category"
-        label={t('Category (optional)')}
+        label={t('Category (Optional)')}
         helpText={t(
           'Used to pick the expense category when the request is approved.',
         )}
@@ -317,7 +317,7 @@ export function PurchaseRequestForm({
       <AmountInput
         id={`${id}-estimate`}
         name="estimate"
-        label={t('Estimated amount')}
+        label={t('Estimated Amount')}
         required
         defaultValue={
           request ? paiseToRupeesInput(request.estimated_amount_paise) : ''

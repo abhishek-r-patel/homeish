@@ -73,10 +73,10 @@ export function BillingGeneratorSelection(props: SelectionProps) {
       {step === 1 ? (
         <Card
           description={t('A billing period is one calendar month.')}
-          title={t('1. Choose a billing period')}
+          title={t('1. Choose a Billing Period')}
         >
           <label className="grid max-w-sm gap-space-1 text-body-strong">
-            {t('Billing month')}
+            {t('Billing Month')}
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body"
               onChange={(event) => {
@@ -164,7 +164,7 @@ export function BillingGeneratorSelection(props: SelectionProps) {
                           { unit: unit.number },
                         )}
                       >
-                        {t('Move-in dates')}
+                        {t('Move-in Dates')}
                       </Link>
                     </li>
                   ))}
@@ -176,7 +176,7 @@ export function BillingGeneratorSelection(props: SelectionProps) {
               )}
             </fieldset>
             <fieldset className="grid gap-space-2">
-              <legend className="text-body-strong">{t('Charge types')}</legend>
+              <legend className="text-body-strong">{t('Charge Types')}</legend>
               {charges.length ? (
                 <ul className="grid gap-space-2 sm:grid-cols-2">
                   {charges.map((charge) => (
@@ -216,7 +216,7 @@ export function BillingGeneratorSelection(props: SelectionProps) {
             {selectedCustomCharges.length ? (
               <fieldset className="grid gap-space-3">
                 <legend className="text-body-strong">
-                  {t('Custom amounts (INR)')}
+                  {t('Custom Amounts (INR)')}
                 </legend>
                 {selectedCustomCharges.map((charge) =>
                   unitIds.map((unitId) => {

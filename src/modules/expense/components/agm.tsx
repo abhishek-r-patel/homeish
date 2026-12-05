@@ -16,12 +16,12 @@ import { EXPENSE_AGM_SECTION_KEYS } from '@/modules/expense/schemas/audit-input-
 import { ExpenseAgmDraft } from '@/modules/expense/schemas/report-validation';
 
 const SECTION_LABELS = {
-  finances: "Year's finances",
-  comparison: 'Multi-year comparison',
+  finances: "Year's Finances",
+  comparison: 'Multi-year Comparison',
   funds: 'Funds',
-  audit: 'Audit status and opinion',
-  position: 'Financial-position summary',
-  written: 'Admin-written sections',
+  audit: 'Audit Status and Opinion',
+  position: 'Financial-position Summary',
+  written: 'Admin-written Sections',
 };
 
 export function ExpenseAgmSettingsForm({
@@ -38,7 +38,7 @@ export function ExpenseAgmSettingsForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save AGM sections')}
+      submitLabel={t('Save AGM Sections')}
       input={(data) => ({
         sections: Object.fromEntries(
           EXPENSE_AGM_SECTION_KEYS.map((key) => [key, data.get(key) === 'on']),
@@ -77,7 +77,7 @@ export function ExpenseAgmDraftForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t(draft ? 'Save AGM draft' : 'Create AGM draft')}
+      submitLabel={t(draft ? 'Save AGM Draft' : 'Create AGM Draft')}
       input={(data) => ({
         draftId: draft?.id ?? null,
         financialYearStart,
@@ -125,7 +125,7 @@ export function ExpenseAgmDraftForm({
               )
             }
           >
-            {t('Remove section')}
+            {t('Remove Section')}
           </Button>
         </fieldset>
       ))}

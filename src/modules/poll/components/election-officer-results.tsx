@@ -31,7 +31,7 @@ export function PollOfficerResultForms({
     <div className="grid gap-space-3">
       <ModuleActionForm
         action={resolvePollOfficerTieAction}
-        submitLabel={t('Resolve tie')}
+        submitLabel={t('Resolve Tie')}
         input={(data) => {
           const [postId, candidateUserId] = String(data.get('candidate')).split(
             ':',
@@ -50,7 +50,7 @@ export function PollOfficerResultForms({
         <SelectInput
           id="tie-candidate"
           name="candidate"
-          label={t('Selected candidate')}
+          label={t('Selected Candidate')}
           options={candidates}
         />
         <TextInput
@@ -70,7 +70,7 @@ export function PollOfficerResultForms({
       </ModuleActionForm>
       <ModuleActionForm
         action={decidePollOfficerPostAction}
-        submitLabel={t('Decide post for multiple winner')}
+        submitLabel={t('Decide Post for Multiple Winner')}
         input={(data) => {
           const [chosenPostId, candidateUserId] = String(
             data.get('candidatePost'),
@@ -88,7 +88,7 @@ export function PollOfficerResultForms({
         <SelectInput
           id="post-choice"
           name="candidatePost"
-          label={t('Candidate and post')}
+          label={t('Candidate and Post')}
           options={candidates}
         />
         <TextAreaInput
@@ -121,13 +121,13 @@ export function PollOfficerDisputes({
           <p className="whitespace-pre-wrap">{dispute.text}</p>
           {dispute.file_url ? (
             <a className="text-brand underline" href={dispute.file_url}>
-              {t('Open private evidence')}
+              {t('Open Private Evidence')}
             </a>
           ) : null}
           <p className="text-caption text-ink-muted">{t(dispute.status)}</p>
           <ModuleActionForm
             action={updatePollOfficerDisputeAction}
-            submitLabel={t('Update dispute')}
+            submitLabel={t('Update Dispute')}
             input={(data) => ({
               disputeId: dispute.id,
               status: data.get('status'),
@@ -144,7 +144,7 @@ export function PollOfficerDisputes({
                 dispute.status === 'open' ? 'under_review' : dispute.status
               }
               options={[
-                { value: 'under_review', label: t('Under review') },
+                { value: 'under_review', label: t('Under Review') },
                 { value: 'resolved', label: t('Resolved') },
                 { value: 'rejected', label: t('Rejected') },
               ]}
@@ -152,7 +152,7 @@ export function PollOfficerDisputes({
             <TextAreaInput
               id={`resolution-${dispute.id}`}
               name="resolutionNote"
-              label={t('Resolution note')}
+              label={t('Resolution Note')}
               maxLength={1000}
             />
           </ModuleActionForm>

@@ -2120,7 +2120,7 @@ describe.skipIf(!hasDatabase)('database expense foundation', () => {
         fixture.previous_month,
       );
       expect(await code(close(fixture.previous_month))).toBe('23514');
-      await decide('committee', pendingOld.id, false, 'Not approved');
+      await decide('committee', pendingOld.id, false, 'Not Approved');
       await close(fixture.previous_month);
       await close(fixture.previous_month);
       expect(

@@ -37,31 +37,31 @@ test('document short forms open on demand and protect dirty edits', async ({
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/fixtures/document');
     await expect(
-      page.getByRole('button', { name: 'Publish document' }),
+      page.getByRole('button', { name: 'Publish Document' }),
     ).toBeVisible();
-    await expect(page.getByLabel('Folder name')).toHaveCount(0);
-    await expect(page.getByLabel('Publish to')).toHaveCount(0);
+    await expect(page.getByLabel('Folder Name')).toHaveCount(0);
+    await expect(page.getByLabel('Publish To')).toHaveCount(0);
 
-    await page.getByRole('button', { name: 'Publish document' }).click();
+    await page.getByRole('button', { name: 'Publish Document' }).click();
     const publishDialog = page.getByRole('dialog');
-    await expect(publishDialog.getByLabel('Publish to')).toBeVisible();
+    await expect(publishDialog.getByLabel('Publish To')).toBeVisible();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await publishDialog.getByRole('button', { name: 'Close dialog' }).click();
     await expect(publishDialog).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Edit Bylaws' }).click();
     const editFolderDialog = page.getByRole('dialog');
-    await editFolderDialog.getByLabel('Folder name').fill('Society bylaws');
+    await editFolderDialog.getByLabel('Folder Name').fill('Society bylaws');
     await editFolderDialog
       .getByRole('button', { name: 'Close dialog' })
       .click();
     await expect(
-      editFolderDialog.getByRole('heading', { name: 'Leave without saving?' }),
+      editFolderDialog.getByRole('heading', { name: 'Leave Without Saving?' }),
     ).toBeVisible();
     await editFolderDialog
       .getByRole('button', { name: 'Cancel', exact: true })
       .click();
-    await expect(editFolderDialog.getByLabel('Folder name')).toHaveValue(
+    await expect(editFolderDialog.getByLabel('Folder Name')).toHaveValue(
       'Society bylaws',
     );
     await editFolderDialog
@@ -74,13 +74,13 @@ test('document short forms open on demand and protect dirty edits', async ({
     const versionHistory = page.getByRole('region', {
       name: /Version history: Society bylaws 2026/,
     });
-    await expect(page.getByLabel('New version file')).toHaveCount(0);
+    await expect(page.getByLabel('New Version File')).toHaveCount(0);
     await expect(versionHistory.getByLabel('Title')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Publish a new version' }).click();
+    await page.getByRole('button', { name: 'Publish a New Version' }).click();
     await expect(
       page
         .getByRole('dialog')
-        .getByRole('button', { name: 'New version file' }),
+        .getByRole('button', { name: 'New Version File' }),
     ).toBeVisible();
     await page
       .getByRole('dialog')
@@ -88,7 +88,7 @@ test('document short forms open on demand and protect dirty edits', async ({
       .click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
 
-    await page.getByRole('button', { name: 'Edit details' }).click();
+    await page.getByRole('button', { name: 'Edit Details' }).click();
     await expect(page.getByRole('dialog').getByLabel('Title')).toBeVisible();
     await page
       .getByRole('dialog')
@@ -100,10 +100,10 @@ test('document short forms open on demand and protect dirty edits', async ({
 
 test('add-folder dialog closes after a successful save', async ({ page }) => {
   await page.goto('/fixtures/document');
-  await page.getByRole('button', { name: 'Add folder' }).click();
+  await page.getByRole('button', { name: 'Add Folder' }).click();
   const dialog = page.getByRole('dialog');
-  await dialog.getByLabel('Folder name').fill('Insurance');
-  await dialog.getByRole('button', { name: 'Add folder' }).click();
+  await dialog.getByLabel('Folder Name').fill('Insurance');
+  await dialog.getByRole('button', { name: 'Add Folder' }).click();
 
   await expect(dialog).toHaveCount(0);
   await expect(page.getByText('Folder saved.')).toBeVisible();
@@ -114,7 +114,7 @@ test('shared action forms protect unsaved values before route changes', async ({
   page,
 }) => {
   await page.goto('/fixtures/document');
-  const title = page.getByLabel('Record title');
+  const title = page.getByLabel('Record Title');
   await title.fill('Unsaved governance draft');
   await page.evaluate(() => {
     const link = document.createElement('a');
@@ -127,7 +127,7 @@ test('shared action forms protect unsaved values before route changes', async ({
   await page.locator('#fixture-navigation-check').click();
   const prompt = page.getByRole('dialog');
   await expect(
-    prompt.getByRole('heading', { name: 'Leave without saving?' }),
+    prompt.getByRole('heading', { name: 'Leave Without Saving?' }),
   ).toBeVisible();
   await prompt.getByRole('button', { name: 'Cancel' }).click();
   await expect(title).toHaveValue('Unsaved governance draft');
@@ -143,7 +143,7 @@ test('official case log stays admin-only and accessible on phones', async ({
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('/fixtures/document');
   await expect(
-    page.getByRole('heading', { name: 'Official correspondence and cases' }),
+    page.getByRole('heading', { name: 'Official Correspondence and Cases' }),
   ).toBeVisible();
   await expect(
     page.getByText('These records are not legal advice or certification.'),
@@ -162,15 +162,15 @@ test('creates a factual governance record from paginated local sources', async (
 }) => {
   await page.goto('/fixtures/document?governanceKind=validity');
   await expect(
-    page.getByRole('heading', { name: 'Document governance records' }),
+    page.getByRole('heading', { name: 'Document Governance Records' }),
   ).toBeVisible();
-  await page.getByLabel('Record title').fill('Synthetic validity record');
-  await page.getByLabel('Issuing authority (optional)').fill('Registrar');
-  await page.getByLabel('Reference (optional)').fill('REG-TEST');
+  await page.getByLabel('Record Title').fill('Synthetic validity record');
+  await page.getByLabel('Issuing Authority (Optional)').fill('Registrar');
+  await page.getByLabel('Reference (Optional)').fill('REG-TEST');
   await page
     .getByLabel('Document version evidence (optional for drafts)')
     .selectOption('f2d55fc3-0751-4b79-86c1-5b3e25942392');
-  await page.getByRole('button', { name: 'Add record' }).click();
+  await page.getByRole('button', { name: 'Add Record' }).click();
   await expect(page.getByText('Governance record saved.')).toBeVisible();
 });
 
@@ -181,16 +181,16 @@ test('keeps house-rule publication locked and committee controls read-only', asy
     '/fixtures/document?governanceKind=house_rule&governanceSourceKind=document_version',
   );
   await expect(
-    page.getByRole('heading', { name: 'Add governance record' }),
+    page.getByRole('heading', { name: 'Add Governance Record' }),
   ).toBeVisible();
   await expect(
-    page.getByText('Publishing is locked', { exact: true }),
+    page.getByText('Publishing Is Locked', { exact: true }),
   ).toBeVisible();
   await expect(page.getByText(/Qualified legal review/)).toBeVisible();
 
   await page.getByLabel('Viewer', { exact: true }).selectOption('committee');
   await expect(
-    page.getByRole('heading', { name: 'Add governance record' }),
+    page.getByRole('heading', { name: 'Add Governance Record' }),
   ).toHaveCount(0);
-  await expect(page.getByText('Read-only view')).toBeVisible();
+  await expect(page.getByText('Read-only View')).toBeVisible();
 });

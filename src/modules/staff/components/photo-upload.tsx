@@ -132,7 +132,7 @@ export function StaffPhotoUpload({
       />
       <input name="photoPath" type="hidden" value={path ?? ''} />
       <label className="grid gap-space-1 text-body-strong" htmlFor={inputId}>
-        {t('Staff photo (JPEG or PNG, up to 5 MB)')}
+        {t('Staff Photo (JPEG or PNG, up to 5 MB)')}
         <input
           accept={ACCEPTED_TYPES.join(',')}
           className="min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3 py-space-2 focus-visible:outline-2 focus-visible:outline-focus"
@@ -155,7 +155,7 @@ export function StaffPhotoUpload({
             onClick={() => void removePhoto()}
             type="button"
           >
-            {removing ? t('Removing…') : t('Remove photo')}
+            {removing ? t('Removing…') : t('Remove Photo')}
           </button>
         </div>
       ) : null}

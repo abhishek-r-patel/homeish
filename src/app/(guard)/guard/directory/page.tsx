@@ -8,7 +8,7 @@ import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
-  title: 'Vehicle lookup | Homeish',
+  title: 'Vehicle Lookup | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ export default async function GuardDirectoryPage() {
           message={t(
             'Sign in with an authorized guard account for this society.',
           )}
-          title={t('Vehicle lookup is restricted')}
+          title={t('Vehicle Lookup Is Restricted')}
         />
       );
     }

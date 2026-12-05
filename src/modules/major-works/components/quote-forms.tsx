@@ -36,7 +36,7 @@ export function MajorWorksQuoteForm({
       action={action}
       idempotent
       refresh={refresh}
-      submitLabel={t('Add quote')}
+      submitLabel={t('Add Quote')}
       input={(data) => ({
         projectId,
         vendorQuoteId: vendorQuoteId || null,
@@ -52,11 +52,11 @@ export function MajorWorksQuoteForm({
       {vendorQuotes.length ? (
         <SelectInput
           id={`${id}-source`}
-          label={t('Vendor purchase-request quote')}
+          label={t('Vendor Purchase-request Quote')}
           name="vendorQuoteId"
           onChange={(event) => setVendorQuoteId(event.currentTarget.value)}
           options={[
-            { value: '', label: t('Type a quote instead') },
+            { value: '', label: t('Type a Quote Instead') },
             ...vendorQuotes.map((quote) => ({
               value: quote.id,
               label: `${quote.request_title} - ${quote.vendor_name}`,
@@ -69,20 +69,20 @@ export function MajorWorksQuoteForm({
         <>
           <TextInput
             id={`${id}-vendor`}
-            label={t('Vendor name')}
+            label={t('Vendor Name')}
             maxLength={120}
             name="vendorName"
             required
           />
           <AmountInput
             id={`${id}-amount`}
-            label={t('Quote amount')}
+            label={t('Quote Amount')}
             name="amountRupees"
             required
           />
           <TextAreaInput
             id={`${id}-scope`}
-            label={t('Scope note')}
+            label={t('Scope Note')}
             maxLength={500}
             name="scopeNote"
             required
@@ -91,7 +91,7 @@ export function MajorWorksQuoteForm({
           <MajorWorksAuditFileUpload
             fieldName="filePath"
             kind="quote"
-            label="Private quote file (optional: JPEG, PNG or PDF up to 10 MB)"
+            label="Private Quote File (Optional: JPEG, PNG or PDF up to 10 MB)"
           />
         </>
       ) : (
@@ -103,7 +103,7 @@ export function MajorWorksQuoteForm({
       )}
       <CheckboxInput
         id={`${id}-like`}
-        label={t('Like-for-like scope')}
+        label={t('Like-for-like Scope')}
         name="likeForLike"
       />
     </ModuleActionForm>
@@ -125,7 +125,7 @@ export function MajorWorksQuoteRemoveForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={exclude ? t('Exclude from scoring') : t('Remove quote')}
+      submitLabel={exclude ? t('Exclude from Scoring') : t('Remove Quote')}
       input={(data) => ({
         quoteId: quote.id,
         reason: data.get('reason'),
@@ -164,7 +164,7 @@ export function MajorWorksChosenQuoteForm({
     <ModuleActionForm
       action={action}
       refresh={refresh}
-      submitLabel={t('Record chosen quote')}
+      submitLabel={t('Record Chosen Quote')}
       input={(form) => ({
         projectId: data.project_id,
         quoteId: form.get('quoteId'),
@@ -176,7 +176,7 @@ export function MajorWorksChosenQuoteForm({
       <SelectInput
         defaultValue={data.chosen_quote_id ?? ''}
         id={`${id}-quote`}
-        label={t('Chosen quote')}
+        label={t('Chosen Quote')}
         name="quoteId"
         options={available.map((quote) => ({
           value: quote.id,
@@ -188,7 +188,7 @@ export function MajorWorksChosenQuoteForm({
       <TextAreaInput
         defaultValue={data.chosen_quote_reason ?? ''}
         id={`${id}-reason`}
-        label={t('Society decision reason')}
+        label={t('Society Decision Reason')}
         maxLength={500}
         minLength={5}
         name="reason"

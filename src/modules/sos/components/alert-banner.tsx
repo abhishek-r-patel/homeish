@@ -64,7 +64,7 @@ export function SosAlertBannerView({
         </p>
         {sound === 'blocked' && onEnableSound ? (
           <Button variant="destructive" onClick={onEnableSound}>
-            {t('Turn on alert sound')}
+            {t('Turn on Alert Sound')}
           </Button>
         ) : (sound === 'on' || sound === 'muted') && onToggleMute ? (
           <Button
@@ -73,8 +73,8 @@ export function SosAlertBannerView({
             onClick={onToggleMute}
           >
             {sound === 'muted'
-              ? t('Unmute alert sound')
-              : t('Mute alert sound')}
+              ? t('Unmute Alert Sound')
+              : t('Mute Alert Sound')}
           </Button>
         ) : null}
       </div>
@@ -134,7 +134,7 @@ export function SosAlertBannerView({
               >
                 {alert.audience === 'resident'
                   ? t('Dismiss')
-                  : t('Seen — stop alert')}
+                  : t('Seen — Stop Alert')}
               </Button>
             </div>
           </li>

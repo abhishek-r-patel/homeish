@@ -89,7 +89,7 @@ export function TenancyWorkspaceView({
     >
       <header className="grid gap-space-2">
         <h1 className="text-title font-semibold">
-          {t(audience === 'guard' ? 'Moving schedule' : 'Move-in / Move-out')}
+          {t(audience === 'guard' ? 'Moving Schedule' : 'Move-in / Move-out')}
         </h1>
         <p className="text-body text-ink-muted">
           {t(
@@ -122,7 +122,7 @@ export function TenancyWorkspaceView({
         />
       ) : null}
       <Card
-        title={t('Moving schedule')}
+        title={t('Moving Schedule')}
         description={t(
           'Times are shown in {timezone}. Latest moving dates are listed first.',
           { timezone: workspace.timezone },
@@ -145,10 +145,10 @@ export function TenancyWorkspaceView({
           >
             <SelectInput
               id={`${id}-status`}
-              label={t('Move status')}
+              label={t('Move Status')}
               value={status ?? ''}
               options={[
-                { value: '', label: t('All statuses') },
+                { value: '', label: t('All Statuses') },
                 ...TENANCY_STATUSES.map((value) => ({
                   value,
                   label: t(statusMap[`tenancy.${value}`].label),
@@ -170,7 +170,7 @@ export function TenancyWorkspaceView({
           ) : null}
           {page.items.length ? (
             <DataTable
-              caption={t('Moving schedule')}
+              caption={t('Moving Schedule')}
               rows={page.items}
               getRowId={(row) => row.id}
               getRowLabel={(row) =>
@@ -225,10 +225,10 @@ export function TenancyWorkspaceView({
             <EmptyState
               title={t(
                 page.offset > 0
-                  ? 'This page is empty'
+                  ? 'This Page Is Empty'
                   : status
-                    ? 'No matching move requests'
-                    : 'No move requests yet',
+                    ? 'No Matching Move Requests'
+                    : 'No Move Requests Yet',
               )}
               description={t(
                 page.offset > 0

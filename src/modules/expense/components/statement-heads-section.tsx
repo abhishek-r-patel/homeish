@@ -46,7 +46,7 @@ export function StatementHeadsSection({
   ];
   return (
     <>
-      <Card title={t('Receipts and payments')}>
+      <Card title={t('Receipts and Payments')}>
         <dl className="grid min-w-0 gap-space-2">
           {[
             [t('Opening money held'), statements.opening_money_paise],
@@ -81,7 +81,7 @@ export function StatementHeadsSection({
         </dl>
         <div className="mt-space-4 grid min-w-0 gap-space-4 medium:grid-cols-2">
           <div>
-            <h3 className="font-semibold">{t('Receipts by head')}</h3>
+            <h3 className="font-semibold">{t('Receipts by Head')}</h3>
             {statements.receipt_heads.length === 0 ? (
               <p className="mt-space-2 text-ink-muted">
                 {t('No receipts in this period.')}
@@ -101,7 +101,7 @@ export function StatementHeadsSection({
             )}
           </div>
           <div>
-            <h3 className="font-semibold">{t('Payments by head')}</h3>
+            <h3 className="font-semibold">{t('Payments by Head')}</h3>
             {statements.payment_heads.length === 0 ? (
               <p className="mt-space-2 text-ink-muted">
                 {t('No payments in this period.')}
@@ -123,7 +123,7 @@ export function StatementHeadsSection({
         </div>
       </Card>
 
-      <Card title={t('Month by head')}>
+      <Card title={t('Month by Head')}>
         {allHeads.length === 0 ? (
           <p>{t('No income or expenditure in this period.')}</p>
         ) : (
@@ -171,7 +171,7 @@ export function StatementHeadsSection({
         )}
       </Card>
 
-      <Card title={t('Expenditure share by category')}>
+      <Card title={t('Expenditure Share by Category')}>
         {statements.figures.category_shares.length === 0 ? (
           <p>{t('No expenditure in this period.')}</p>
         ) : (

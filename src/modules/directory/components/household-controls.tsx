@@ -125,7 +125,7 @@ export function HouseholdDirectoryControls({
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
         <h2 className="text-title font-semibold">
-          {t('Your directory details')}
+          {t('Your Directory Details')}
         </h2>
         <p className="text-body text-ink-muted">
           {t(
@@ -138,7 +138,7 @@ export function HouseholdDirectoryControls({
         className="grid min-w-0 gap-space-5"
         disabled={isPending}
       >
-        <Card title={t('Visibility preferences')}>
+        <Card title={t('Visibility Preferences')}>
           <form
             className="grid gap-space-3"
             onSubmit={(event) => visibility.submit(event)}
@@ -149,7 +149,7 @@ export function HouseholdDirectoryControls({
                 name="nameVisible"
                 type="checkbox"
               />
-              {t('Show my name to residents')}
+              {t('Show My Name to Residents')}
             </label>
             <label className="inline-flex min-h-12 items-center gap-space-2">
               <input
@@ -157,7 +157,7 @@ export function HouseholdDirectoryControls({
                 name="unitVisible"
                 type="checkbox"
               />
-              {t('Show my unit to residents')}
+              {t('Show My Unit to Residents')}
             </label>
             <label className="inline-flex min-h-12 items-center gap-space-2">
               <input
@@ -165,7 +165,7 @@ export function HouseholdDirectoryControls({
                 name="phoneVisible"
                 type="checkbox"
               />
-              {t('Share my phone number with residents')}
+              {t('Share My Phone Number with Residents')}
             </label>
             <p className="text-caption text-ink-muted">
               {t(
@@ -177,7 +177,7 @@ export function HouseholdDirectoryControls({
               loading={visibility.pending}
               type="submit"
             >
-              {t('Save visibility')}
+              {t('Save Visibility')}
             </Button>
             <ActionMessage result={visibility.result} />
           </form>
@@ -188,10 +188,10 @@ export function HouseholdDirectoryControls({
             <>
               <ErrorPanel
                 message={translateFeedback(vehicleFailure)}
-                title={t('Could not load vehicles')}
+                title={t('Could Not Load Vehicles')}
               />
               <Button onClick={() => loadVehicles(1)} variant="secondary">
-                {t('Retry loading vehicles')}
+                {t('Retry Loading Vehicles')}
               </Button>
             </>
           ) : null}
@@ -234,7 +234,7 @@ export function HouseholdDirectoryControls({
                     <div className="grid gap-space-3">
                       <details>
                         <summary className="min-h-12 cursor-pointer content-center text-brand underline underline-offset-4">
-                          {t('Edit vehicle')}
+                          {t('Edit Vehicle')}
                         </summary>
                         <div className="mt-space-3">
                           <VehicleForm
@@ -258,7 +258,7 @@ export function HouseholdDirectoryControls({
               description={t(
                 'Add a vehicle so your household records stay current.',
               )}
-              title={t('No vehicles registered')}
+              title={t('No Vehicles Registered')}
             />
           )}
           {vehiclePage.total > 10 ? (
@@ -281,11 +281,11 @@ export function HouseholdDirectoryControls({
           ) : null}
         </Card>
 
-        <Card title={t('Emergency contacts')}>
+        <Card title={t('Emergency Contacts')}>
           {households.length ? (
             <SelectInput
               id="contact-unit"
-              label={t('Household unit')}
+              label={t('Household Unit')}
               onChange={(event) => {
                 const nextUnitId = event.currentTarget.value;
                 setContactUnitId(nextUnitId);
@@ -302,13 +302,13 @@ export function HouseholdDirectoryControls({
             <>
               <ErrorPanel
                 message={translateFeedback(contactFailure)}
-                title={t('Could not load emergency contacts')}
+                title={t('Could Not Load Emergency Contacts')}
               />
               <Button
                 onClick={() => loadContacts(contactUnitId, 1, contactPageSize)}
                 variant="secondary"
               >
-                {t('Retry loading contacts')}
+                {t('Retry Loading Contacts')}
               </Button>
             </>
           ) : contactPage.items.length ? (
@@ -325,7 +325,7 @@ export function HouseholdDirectoryControls({
                   {contactHousehold?.membership_id === contact.membership_id ? (
                     <details>
                       <summary className="min-h-12 cursor-pointer content-center text-brand underline underline-offset-4">
-                        {t('Edit contact')}
+                        {t('Edit Contact')}
                       </summary>
                       <div className="mt-space-3">
                         <ContactForm
@@ -350,7 +350,7 @@ export function HouseholdDirectoryControls({
               description={t(
                 'Emergency contacts are available only to members of your active household, administrators and committee.',
               )}
-              title={t('No emergency contacts')}
+              title={t('No Emergency Contacts')}
             />
           )}
           {contactPage.total > 10 ? (

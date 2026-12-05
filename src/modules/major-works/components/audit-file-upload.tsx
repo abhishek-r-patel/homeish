@@ -123,7 +123,7 @@ export function MajorWorksAuditFileUpload({
           }}
           type="button"
         >
-          {t('Remove report')}
+          {t('Remove Report')}
         </button>
       ) : null}
       <p className="text-caption text-ink-muted" role="status">

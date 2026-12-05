@@ -5,7 +5,7 @@ import { createPollDraftAction } from '@/app/(admin)/admin/polls/actions';
 import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {
-  title: 'New poll | Homeish',
+  title: 'New Poll | Homeish',
   robots: { index: false, follow: false },
 };
 

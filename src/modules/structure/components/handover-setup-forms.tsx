@@ -26,7 +26,7 @@ export function UnitHandoverTemplateForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Save handover checklist')}
+      submitLabel={t('Save Handover Checklist')}
       input={(_, clientRequestId) => ({
         items,
         expectedVersion: template.version,
@@ -40,7 +40,7 @@ export function UnitHandoverTemplateForm({
         >
           <TextInput
             id={`handover-key-${index}`}
-            label={t('Checklist key')}
+            label={t('Checklist Key')}
             name={`key-${index}`}
             value={item.key}
             onChange={(event) =>
@@ -55,7 +55,7 @@ export function UnitHandoverTemplateForm({
           />
           <TextInput
             id={`handover-label-${index}`}
-            label={t('Checklist label')}
+            label={t('Checklist Label')}
             name={`label-${index}`}
             value={item.label}
             onChange={(event) =>
@@ -78,7 +78,7 @@ export function UnitHandoverTemplateForm({
               )
             }
           >
-            {t('Remove item')}
+            {t('Remove Item')}
           </button>
         </div>
       ))}
@@ -93,7 +93,7 @@ export function UnitHandoverTemplateForm({
           ])
         }
       >
-        {t('Add checklist item')}
+        {t('Add Checklist Item')}
       </Button>
     </ModuleActionForm>
   );
@@ -123,7 +123,7 @@ export function UnitHandoverCreateForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Start handover')}
+      submitLabel={t('Start Handover')}
       input={(data, clientRequestId) => ({
         unitId,
         eventType,
@@ -140,7 +140,7 @@ export function UnitHandoverCreateForm({
       <SelectInput
         id={`${id}-type`}
         name="eventType"
-        label={t('Handover type')}
+        label={t('Handover Type')}
         value={eventType}
         onChange={(event) =>
           setEventType(
@@ -149,17 +149,17 @@ export function UnitHandoverCreateForm({
           )
         }
         options={[
-          { value: 'standalone', label: t('Standalone check') },
-          { value: 'tenant_move_in', label: t('Tenant move-in') },
-          { value: 'tenant_move_out', label: t('Tenant move-out') },
-          { value: 'owner_transfer', label: t('Owner transfer') },
+          { value: 'standalone', label: t('Standalone Check') },
+          { value: 'tenant_move_in', label: t('Tenant Move-in') },
+          { value: 'tenant_move_out', label: t('Tenant Move-out') },
+          { value: 'owner_transfer', label: t('Owner Transfer') },
         ]}
       />
       {eventType === 'tenant_move_in' || eventType === 'tenant_move_out' ? (
         <SelectInput
           id={`${id}-move`}
           name="moveId"
-          label={t('Linked tenancy move')}
+          label={t('Linked Tenancy Move')}
           required
           defaultValue={linkedMoveId ?? ''}
           options={workspace.moves
@@ -175,7 +175,7 @@ export function UnitHandoverCreateForm({
         <SelectInput
           id={`${id}-case`}
           name="transferCaseId"
-          label={t('Linked owner-transfer case')}
+          label={t('Linked Owner-transfer Case')}
           required
           defaultValue={linkedCaseId ?? ''}
           options={workspace.transfer_cases.map((transfer) => ({
@@ -187,13 +187,13 @@ export function UnitHandoverCreateForm({
       <TextInput
         id={`${id}-date`}
         name="handoverOn"
-        label={t('Handover date')}
+        label={t('Handover Date')}
         type="date"
         defaultValue={workspace.today}
         required
       />
       <fieldset className="grid gap-space-2">
-        <legend className="font-semibold">{t('Parties (optional)')}</legend>
+        <legend className="font-semibold">{t('Parties (Optional)')}</legend>
         {workspace.parties.map((party) => (
           <CheckboxInput
             key={party.membership_id}
@@ -206,7 +206,7 @@ export function UnitHandoverCreateForm({
       <TextAreaInput
         id={`${id}-note`}
         name="note"
-        label={t('Handover note (optional)')}
+        label={t('Handover Note (Optional)')}
         maxLength={1000}
       />
     </ModuleActionForm>

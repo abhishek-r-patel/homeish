@@ -41,7 +41,7 @@ function DocumentForm({
     <ModuleActionForm
       action={actions.addDocument}
       idempotent
-      submitLabel={t('Attach document')}
+      submitLabel={t('Attach Document')}
       submitDisabled={!path}
       input={(form, clientRequestId) =>
         vendorDocumentInputSchema.parse({
@@ -55,14 +55,14 @@ function DocumentForm({
       <TextInput
         id={`${id}-title`}
         name="title"
-        label={t('Document title')}
+        label={t('Document Title')}
         helpText={t('For example Trade licence or Insurance certificate.')}
         required
         maxLength={120}
         autoComplete="off"
       />
       <VendorFilePicker
-        label={t('Document file')}
+        label={t('Document File')}
         prepareUpload={actions.prepareDocumentUpload}
         request={actions.uploadRequest}
         onChange={setPath}
@@ -83,7 +83,7 @@ function RatingForm({
   return (
     <ModuleActionForm
       action={actions.saveRating}
-      submitLabel={t(detail.my_rating ? 'Update my rating' : 'Save my rating')}
+      submitLabel={t(detail.my_rating ? 'Update My Rating' : 'Save My Rating')}
       input={(form) =>
         vendorRatingInputSchema.parse({
           vendorId: detail.vendor.id,
@@ -100,7 +100,7 @@ function RatingForm({
         defaultValue={String(detail.my_rating?.stars ?? 5)}
         options={[5, 4, 3, 2, 1].map((stars) => ({
           value: String(stars),
-          label: t(stars === 1 ? '{count} star' : '{count} stars', {
+          label: t(stars === 1 ? '{count} Star' : '{count} Stars', {
             count: stars,
           }),
         }))}
@@ -108,7 +108,7 @@ function RatingForm({
       <TextAreaInput
         id={`${id}-comment`}
         name="comment"
-        label={t('Comment (optional)')}
+        label={t('Comment (Optional)')}
         maxLength={500}
         defaultValue={detail.my_rating?.comment ?? ''}
       />
@@ -129,7 +129,7 @@ function BlacklistForm({
     <ModuleActionForm
       action={actions.setBlacklisted}
       submitLabel={t(
-        vendor.blacklisted ? 'Remove blacklist' : 'Blacklist vendor',
+        vendor.blacklisted ? 'Remove Blacklist' : 'Blacklist Vendor',
       )}
       confirmMessage={t(
         vendor.blacklisted
@@ -139,7 +139,7 @@ function BlacklistForm({
       confirmReason={{
         field: 'reason',
         helpText: t('This reason is recorded in the audit log.'),
-        label: t('Reason for blacklist change'),
+        label: t('Reason for Blacklist Change'),
         maxLength: 500,
       }}
       confirmVariant={vendor.blacklisted ? 'primary' : 'destructive'}
@@ -173,13 +173,13 @@ export function VendorDetailView({
   );
   const archived = detail.documents.length - documents.length;
   const contactRows: { label: string; value: string | null }[] = [
-    { label: 'Contact person', value: vendor.contact_person },
+    { label: 'Contact Person', value: vendor.contact_person },
     { label: 'Phone', value: vendor.phone },
     { label: 'Email', value: vendor.email },
     { label: 'GSTIN', value: vendor.gstin },
     ...(detail.can_manage ? [{ label: 'PAN', value: vendor.pan }] : []),
     {
-      label: 'Payment terms',
+      label: 'Payment Terms',
       value:
         vendor.payment_terms_days === null
           ? null
@@ -188,7 +188,7 @@ export function VendorDetailView({
             : t('{count} days', { count: vendor.payment_terms_days }),
     },
     {
-      label: 'Onboarded date',
+      label: 'Onboarded Date',
       value: vendor.onboarded_date ? date(vendor.onboarded_date) : null,
     },
     { label: 'Notes', value: vendor.notes },
@@ -200,17 +200,17 @@ export function VendorDetailView({
           href={VENDOR_BASE_HREF}
           className="inline-flex min-h-12 w-fit items-center text-brand underline"
         >
-          {t('Back to vendors and purchases')}
+          {t('Back to Vendors and Purchases')}
         </a>
         <h1 className="text-title font-semibold">{vendor.name}</h1>
         <p className="text-body text-ink-muted">
           {vendor.category}
           {vendor.active ? '' : t(' · Inactive, cannot receive new quotes')}
-          {vendor.blacklisted ? ` · ${t('Blacklisted vendor')}` : ''}
+          {vendor.blacklisted ? ` · ${t('Blacklisted Vendor')}` : ''}
         </p>
       </header>
       {vendor.blacklisted ? (
-        <Banner tone="warning" title={t('Blacklisted vendor')}>
+        <Banner tone="warning" title={t('Blacklisted Vendor')}>
           <p>
             {t(
               'New purchases and service-request assignments show a warning but are not blocked.',
@@ -329,7 +329,7 @@ export function VendorDetailView({
           ) : null}
         </div>
       </Card>
-      <Card title={t('Quotes from this vendor')}>
+      <Card title={t('Quotes from This Vendor')}>
         {detail.quotes.length > 0 ? (
           <ul className="grid gap-space-2">
             {detail.quotes.map((quote) => (
@@ -359,12 +359,12 @@ export function VendorDetailView({
       ) : null}
       {detail.can_manage ? (
         <>
-          <Card title={t('Edit vendor')}>
+          <Card title={t('Edit Vendor')}>
             <VendorForm vendor={vendor} actions={actions} />
           </Card>
           <Card
             title={t(
-              vendor.blacklisted ? 'Blacklist status' : 'Blacklist vendor',
+              vendor.blacklisted ? 'Blacklist Status' : 'Blacklist Vendor',
             )}
           >
             <BlacklistForm detail={detail} actions={actions} />
@@ -377,7 +377,7 @@ export function VendorDetailView({
                 active: !vendor.active,
                 expectedVersion: vendor.version,
               }}
-              label={t(vendor.active ? 'Mark inactive' : 'Mark active')}
+              label={t(vendor.active ? 'Mark Inactive' : 'Mark Active')}
               confirmMessage={
                 vendor.active
                   ? t(

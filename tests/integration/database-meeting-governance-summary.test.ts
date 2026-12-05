@@ -173,7 +173,7 @@ describe.skipIf(!hasDatabase)('database meeting governance summary', () => {
       minutes_unpublished: 1,
       owners: [
         {
-          owner_name: 'Committee member',
+          owner_name: 'Committee Member',
           open: 1,
           overdue: 1,
           next_due_on: '2025-04-01',

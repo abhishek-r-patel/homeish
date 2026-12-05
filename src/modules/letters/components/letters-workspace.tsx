@@ -237,11 +237,11 @@ export function LettersWorkspace({
 
   return (
     <div className="grid min-w-0 gap-space-5 expanded:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <Card title={t('Prepare a letter')}>
+      <Card title={t('Prepare a Letter')}>
         <div className="grid gap-space-4">
           <SelectInput
             id="letter-type"
-            label={t('Letter type')}
+            label={t('Letter Type')}
             options={typeOptions}
             placeholder={t('Choose a letter type')}
             value={letterType}
@@ -250,7 +250,7 @@ export function LettersWorkspace({
           {sourceType === 'amenity_booking' ? (
             <TextInput
               id="letter-booking-date"
-              label={t('Booking date')}
+              label={t('Booking Date')}
               type="date"
               defaultValue={workspace.amenityDate}
               onChange={(event) => changeAmenityDate(event.target.value)}
@@ -258,13 +258,13 @@ export function LettersWorkspace({
           ) : null}
           {sourceType ? (
             sources === null ? (
-              <Banner tone="warning" title={t('Records unavailable')}>
+              <Banner tone="warning" title={t('Records Unavailable')}>
                 {t(
                   'You cannot open these records, or their module is turned off.',
                 )}
               </Banner>
             ) : sources.length === 0 ? (
-              <Banner tone="info" title={t('No records to use')}>
+              <Banner tone="info" title={t('No Records to Use')}>
                 {t('There are no matching records for this letter type.')}
               </Banner>
             ) : (
@@ -291,7 +291,7 @@ export function LettersWorkspace({
               </p>
               <TextInput
                 id="letter-date"
-                label={t('Letter date')}
+                label={t('Letter Date')}
                 type="date"
                 value={letterDate}
                 error={errors.letterDate}
@@ -316,7 +316,7 @@ export function LettersWorkspace({
               />
               <TextAreaInput
                 id="letter-body"
-                label={t('Letter text')}
+                label={t('Letter Text')}
                 rows={14}
                 maxLength={LETTER_LIMITS.body}
                 value={body}
@@ -329,7 +329,7 @@ export function LettersWorkspace({
                   title={
                     message.tone === 'success'
                       ? t('Downloaded')
-                      : t('Could not download')
+                      : t('Could Not Download')
                   }
                 >
                   {message.text}
@@ -375,7 +375,7 @@ export function LettersWorkspace({
               </footer>
             </article>
             {placeholdersLeft ? (
-              <Banner tone="warning" title={t('Placeholders left')}>
+              <Banner tone="warning" title={t('Placeholders Left')}>
                 {t(
                   'Replace the text in [square brackets] before sending this letter.',
                 )}
@@ -384,7 +384,7 @@ export function LettersWorkspace({
           </Card>
         ) : null}
         <Card
-          title={t('Recent letters')}
+          title={t('Recent Letters')}
           description={t(
             'Downloads are logged. The PDFs themselves are not stored.',
           )}
@@ -411,7 +411,7 @@ export function LettersWorkspace({
             </div>
           ) : (
             <EmptyState
-              title={t('No letters yet')}
+              title={t('No Letters Yet')}
               description={t('Letters you download will be listed here.')}
             />
           )}

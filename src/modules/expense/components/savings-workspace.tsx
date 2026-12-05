@@ -65,11 +65,11 @@ export async function ExpenseSavingsWorkspace({
       </p>
       <div className="grid gap-space-3 medium:grid-cols-2">
         <StatTile
-          label={t('Expected annual savings')}
+          label={t('Expected Annual Savings')}
           value={formatLocalizedCurrency(totalExpected, locale)}
         />
         <StatTile
-          label={t('Realised to date')}
+          label={t('Realised to Date')}
           value={formatLocalizedCurrency(totalRealised, locale)}
         />
       </div>
@@ -119,7 +119,7 @@ export async function ExpenseSavingsWorkspace({
           {list.can_manage ? (
             <details className="mt-space-4 rounded-md border border-rule p-space-3">
               <summary className="cursor-pointer">
-                {t('Add initiative')}
+                {t('Add Initiative')}
               </summary>
               <ExpenseSavingsForm workspace={list} />
             </details>
@@ -173,7 +173,7 @@ export function SavingsDetailSection({
               </div>
               <div>
                 <dt className="text-caption text-ink-muted">
-                  {t('Saving type')}
+                  {t('Saving Type')}
                 </dt>
                 <dd>{t(KIND_LABELS[selected.kind])}</dd>
               </div>
@@ -188,7 +188,7 @@ export function SavingsDetailSection({
               </div>
               <div>
                 <dt className="text-caption text-ink-muted">
-                  {t('Category / vendor')}
+                  {t('Category / Vendor')}
                 </dt>
                 <dd>
                   {selected.category_name ?? t('No category')}
@@ -198,7 +198,7 @@ export function SavingsDetailSection({
               </div>
               <div>
                 <dt className="text-caption text-ink-muted">
-                  {t('Baseline annual cost')}
+                  {t('Baseline Annual Cost')}
                 </dt>
                 <dd>
                   {formatLocalizedCurrency(
@@ -209,7 +209,7 @@ export function SavingsDetailSection({
               </div>
               <div>
                 <dt className="text-caption text-ink-muted">
-                  {t('Expected / realised')}
+                  {t('Expected / Realised')}
                 </dt>
                 <dd>
                   {formatLocalizedCurrency(
@@ -230,7 +230,7 @@ export function SavingsDetailSection({
             {list.can_manage ? (
               <details className="mt-space-4 rounded-md border border-rule p-space-3">
                 <summary className="cursor-pointer">
-                  {t('Edit initiative')}
+                  {t('Edit Initiative')}
                 </summary>
                 <ExpenseSavingsForm workspace={list} initiative={selected} />
               </details>
@@ -278,7 +278,7 @@ export function SavingsDetailSection({
                         className="text-brand underline"
                         href={evidence.fileUrl}
                       >
-                        {t('Open private evidence')}
+                        {t('Open Private Evidence')}
                       </a>
                     ) : null}
                     {evidence.voided_at ? (
@@ -288,7 +288,7 @@ export function SavingsDetailSection({
                     ) : list.can_manage ? (
                       <details className="mt-space-2">
                         <summary className="cursor-pointer">
-                          {t('Void evidence')}
+                          {t('Void Evidence')}
                         </summary>
                         <ExpenseSavingsEvidenceVoidForm
                           evidenceId={evidence.id}
@@ -304,7 +304,7 @@ export function SavingsDetailSection({
             {list.can_manage ? (
               <details className="mt-space-4 rounded-md border border-rule p-space-3">
                 <summary className="cursor-pointer">
-                  {t('Add evidence')}
+                  {t('Add Evidence')}
                 </summary>
                 <ExpenseSavingsEvidenceForm
                   initiative={selected}
@@ -315,7 +315,7 @@ export function SavingsDetailSection({
             ) : null}
           </Card>
 
-          <Card title={t('Status history')}>
+          <Card title={t('Status History')}>
             {selected.status_events.length ? (
               <ul className="grid gap-space-2">
                 {selected.status_events.map((event) => (

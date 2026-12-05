@@ -16,7 +16,7 @@ export default function CreateSocietyPage() {
           className="text-caption text-dev-label underline"
           href="/developer"
         >
-          Back to societies
+          Back to Societies
         </Link>
         <h1 className="text-title font-semibold">Create Society</h1>
         <p className="text-body text-ink-muted">

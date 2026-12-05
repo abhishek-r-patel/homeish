@@ -184,7 +184,7 @@ export default function AmcFixturePage() {
         aria-label="AMC expiry settings"
         className="grid min-w-0 gap-space-3"
       >
-        <h2 className="text-heading font-semibold">AMC expiry windows</h2>
+        <h2 className="text-heading font-semibold">AMC Expiry Windows</h2>
         <AmcExpirySettingsForm
           settings={expirySettings}
           action={saveExpirySettings}
@@ -206,8 +206,8 @@ export default function AmcFixturePage() {
           <h2 className="text-heading font-semibold">{c.asset_label}</h2>
           <p>Contract ending {c.end_date}</p>
           <p>
-            Services per year: {c.services_per_year ?? 'Not set'} · Asset type:{' '}
-            {c.asset_category_name ?? 'Not set'} · Next service:{' '}
+            Services per year: {c.services_per_year ?? 'Not Set'} · Asset type:{' '}
+            {c.asset_category_name ?? 'Not Set'} · Next service:{' '}
             {c.next_service_date ?? 'Unscheduled'}
             {c.service_overdue ? ' · Service overdue' : ''}
           </p>

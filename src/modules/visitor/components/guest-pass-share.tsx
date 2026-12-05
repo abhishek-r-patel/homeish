@@ -145,7 +145,7 @@ export function GuestPassShare({
   return (
     <div className="grid gap-space-3">
       <CodeDisplay
-        label={t('Entry code for {visitor}', {
+        label={t('Entry Code for {visitor}', {
           visitor: details.visitorName,
         })}
         onCopy={copy}

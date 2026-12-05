@@ -4,7 +4,7 @@ import {
   TOOLKIT_PAGE_ROBOTS,
 } from '@/components/toolkit/server-pages';
 export const metadata = {
-  title: 'Society profile | Homeish',
+  title: 'Society Profile | Homeish',
   robots: TOOLKIT_PAGE_ROBOTS,
 };
 export default function Page() {

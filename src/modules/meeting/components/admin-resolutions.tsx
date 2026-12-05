@@ -54,7 +54,7 @@ function ResolutionForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t(resolution ? 'Save resolution' : 'Add resolution')}
+      submitLabel={t(resolution ? 'Save Resolution' : 'Add Resolution')}
       input={(form) =>
         meetingResolutionSaveInputSchema.parse({
           meetingId: detail.meeting.id,
@@ -71,7 +71,7 @@ function ResolutionForm({
       <TextInput
         id={`${id}-title`}
         name="title"
-        label={t('Resolution title')}
+        label={t('Resolution Title')}
         maxLength={MEETING_RESOLUTION_TITLE_MAX}
         defaultValue={resolution?.title ?? ''}
         required
@@ -79,7 +79,7 @@ function ResolutionForm({
       <TextAreaInput
         id={`${id}-body`}
         name="body"
-        label={t('Resolution text (optional)')}
+        label={t('Resolution Text (Optional)')}
         maxLength={MEETING_RESOLUTION_BODY_MAX}
         defaultValue={resolution?.body ?? ''}
         rows={3}
@@ -88,10 +88,10 @@ function ResolutionForm({
         <SelectInput
           id={`${id}-agenda`}
           name="agendaItemId"
-          label={t('Agenda item (optional)')}
+          label={t('Agenda Item (Optional)')}
           defaultValue={resolution?.agendaItemId ?? ''}
           options={[
-            { value: '', label: t('Not linked to an agenda item') },
+            { value: '', label: t('Not Linked to an Agenda Item') },
             ...detail.agenda.map((item, index) => ({
               value: item.id,
               label: `${index + 1}. ${item.title}`,
@@ -130,14 +130,14 @@ function ResolutionPoll({
             className={MEETING_LINK_CLASS}
             href={`/admin/polls/${resolution.poll.id}`}
           >
-            {resolution.poll.title || t('Untitled poll')}
+            {resolution.poll.title || t('Untitled Poll')}
           </Link>{' '}
           (<span>{t(resolution.poll.status)}</span>)
         </p>
         {detail.canManage ? (
           <ModuleActionForm
             action={actions.linkPoll}
-            submitLabel={t('Unlink poll')}
+            submitLabel={t('Unlink Poll')}
             confirmMessage={t(
               'Unlink this poll? The poll itself is not changed.',
             )}
@@ -166,7 +166,7 @@ function ResolutionPoll({
     <div className="grid min-w-0 gap-space-3 medium:grid-cols-2">
       <ModuleActionForm
         action={actions.linkPoll}
-        submitLabel={t('Link poll')}
+        submitLabel={t('Link Poll')}
         input={(form) =>
           meetingResolutionPollLinkInputSchema.parse({
             resolutionId: resolution.id,
@@ -178,14 +178,14 @@ function ResolutionPoll({
         <TextInput
           id={`${id}-poll`}
           name="pollVoteId"
-          label={t('Existing poll ID')}
+          label={t('Existing Poll ID')}
           helpText={t('Copy the ID from the poll’s address in Polls.')}
           required
         />
       </ModuleActionForm>
       <ModuleActionForm
         action={actions.createPoll}
-        submitLabel={t('Create poll draft')}
+        submitLabel={t('Create Poll Draft')}
         idempotent
         input={(_form, clientRequestId) =>
           meetingResolutionPollCreateInputSchema.parse({
@@ -218,7 +218,7 @@ function ResolutionOutcome({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save outcome')}
+      submitLabel={t('Save Outcome')}
       input={(form) =>
         meetingResolutionOutcomeInputSchema.parse({
           resolutionId: resolution.id,
@@ -244,21 +244,21 @@ function ResolutionOutcome({
         <TextInput
           id={`${id}-for`}
           name="votesFor"
-          label={t('Votes for (optional)')}
+          label={t('Votes for (Optional)')}
           inputMode="numeric"
           defaultValue={resolution.votesFor ?? ''}
         />
         <TextInput
           id={`${id}-against`}
           name="votesAgainst"
-          label={t('Votes against (optional)')}
+          label={t('Votes Against (Optional)')}
           inputMode="numeric"
           defaultValue={resolution.votesAgainst ?? ''}
         />
         <TextInput
           id={`${id}-abstain`}
           name="votesAbstain"
-          label={t('Abstentions (optional)')}
+          label={t('Abstentions (Optional)')}
           inputMode="numeric"
           defaultValue={resolution.votesAbstain ?? ''}
         />
@@ -331,7 +331,7 @@ export function Resolutions({
                 {canEdit ? (
                   <details className="grid gap-space-3">
                     <summary className="min-h-12 cursor-pointer py-space-2 text-body-strong text-brand">
-                      {t('Edit resolution {number}', {
+                      {t('Edit Resolution {number}', {
                         number: number(index + 1),
                       })}
                     </summary>
@@ -342,7 +342,7 @@ export function Resolutions({
                     />
                     <ModuleActionForm
                       action={actions.deleteResolution}
-                      submitLabel={t('Delete resolution {number}', {
+                      submitLabel={t('Delete Resolution {number}', {
                         number: number(index + 1),
                       })}
                       confirmMessage={t(
@@ -367,10 +367,10 @@ export function Resolutions({
         )}
         {canEdit ? (
           <section
-            aria-label={t('Add a resolution')}
+            aria-label={t('Add a Resolution')}
             className="grid gap-space-3"
           >
-            <h3 className="text-body-strong">{t('Add a resolution')}</h3>
+            <h3 className="text-body-strong">{t('Add a Resolution')}</h3>
             <ResolutionForm
               detail={detail}
               resolution={null}

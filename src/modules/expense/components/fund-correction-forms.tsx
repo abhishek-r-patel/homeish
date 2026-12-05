@@ -65,7 +65,7 @@ export function ExpenseFundOpeningCorrectionForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Re-confirm opening')}
+      submitLabel={t('Re-confirm Opening')}
       submitDisabled={!validAmounts || overTotal}
       input={(data) => ({
         allocations: funds.map((fund) => ({
@@ -156,7 +156,7 @@ export function ExpenseFundAllocationCorrectionForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Save correction')}
+      submitLabel={t('Save Correction')}
       submitDisabled={!validAmounts || overTotal}
       input={(data) => {
         const allocations: {

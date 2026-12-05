@@ -18,7 +18,7 @@ import { getMajorWorksScoring } from '@/modules/major-works/server/quote-scoring
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Quotes and scoring | Major works | Homeish',
+  title: 'Quotes and Scoring | Major Works | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -49,25 +49,25 @@ export default async function MajorWorksScoringPage({
           className="text-caption text-brand underline"
           href="/admin/major-works"
         >
-          {t('Back to major works')}
+          {t('Back to Major Works')}
         </Link>
-        <h1 className="text-title font-semibold">{t('Quotes and scoring')}</h1>
+        <h1 className="text-title font-semibold">{t('Quotes and Scoring')}</h1>
         <p className="text-ink-muted">
           {t(
             'Compare quotes and record private committee scores. Homeish never recommends or ranks a winner.',
           )}
         </p>
       </header>
-      <Banner title={t('Decision remains with the society')} tone="warning">
+      <Banner title={t('Decision Remains with the Society')} tone="warning">
         {t(
           'A weighted average and quote spread are factual aids only. The chosen quote and reason are recorded separately.',
         )}
       </Banner>
       <div className="grid gap-space-3 medium:grid-cols-2">
-        <Card title={t('Lowest quote')}>
+        <Card title={t('Lowest Quote')}>
           <p>{lowest === null ? t('No included quote') : money(lowest)}</p>
         </Card>
-        <Card title={t('Highest quote')}>
+        <Card title={t('Highest Quote')}>
           <p>{highest === null ? t('No included quote') : money(highest)}</p>
         </Card>
       </div>
@@ -121,7 +121,7 @@ export default async function MajorWorksScoringPage({
                 ) : null}
                 {quote.file_url ? (
                   <a className="text-brand underline" href={quote.file_url}>
-                    {t('Open private quote file')}
+                    {t('Open Private Quote File')}
                   </a>
                 ) : null}
                 {quote.exclusion_reason ? (
@@ -134,7 +134,7 @@ export default async function MajorWorksScoringPage({
                 {data.can_manage && data.scoring_state === 'setup' ? (
                   <details>
                     <summary className="cursor-pointer">
-                      {t('Change quote availability')}
+                      {t('Change Quote Availability')}
                     </summary>
                     <div className="mt-space-3 grid gap-space-4 medium:grid-cols-2">
                       <MajorWorksQuoteRemoveForm exclude quote={quote} />
@@ -153,7 +153,7 @@ export default async function MajorWorksScoringPage({
         )}
         {data.can_manage && data.scoring_state === 'setup' ? (
           <details className="mt-space-4 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add quote')}</summary>
+            <summary className="cursor-pointer">{t('Add Quote')}</summary>
             <div className="mt-space-3">
               <MajorWorksQuoteForm
                 projectId={projectId}
@@ -164,7 +164,7 @@ export default async function MajorWorksScoringPage({
         ) : null}
       </Card>
       <Card
-        title={t('Scoring criteria')}
+        title={t('Scoring Criteria')}
         description={t('Use 2 to 8 criteria with weights totalling 100%.')}
       >
         {data.criteria.length ? (
@@ -186,7 +186,7 @@ export default async function MajorWorksScoringPage({
       </Card>
       {data.scoring_state === 'open' ? (
         <Card
-          title={t('My private scores')}
+          title={t('My Private Scores')}
           description={t(
             'Only you can see your scores while scoring is open. Other members see only their own scores.',
           )}
@@ -195,7 +195,7 @@ export default async function MajorWorksScoringPage({
         </Card>
       ) : null}
       {data.can_manage ? (
-        <Card title={t('Scoring state')}>
+        <Card title={t('Scoring State')}>
           <MajorWorksScoringTransitionForm data={data} />
           {data.scoring_state === 'closed' ? (
             <div className="mt-space-4">

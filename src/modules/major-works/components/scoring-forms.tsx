@@ -41,7 +41,7 @@ export function MajorWorksCriteriaForm({
       idempotent
       refresh={refresh}
       submitDisabled={weightTotal !== 100}
-      submitLabel={t('Save scoring criteria')}
+      submitLabel={t('Save Scoring Criteria')}
       input={() => ({
         projectId: data.project_id,
         criteria,
@@ -99,7 +99,7 @@ export function MajorWorksCriteriaForm({
           type="button"
           variant="secondary"
         >
-          {t('Add criterion')}
+          {t('Add Criterion')}
         </Button>
         <Button
           disabled={criteria.length <= 2}
@@ -109,7 +109,7 @@ export function MajorWorksCriteriaForm({
           type="button"
           variant="secondary"
         >
-          {t('Remove last criterion')}
+          {t('Remove Last Criterion')}
         </Button>
       </div>
     </ModuleActionForm>
@@ -144,7 +144,7 @@ export function MajorWorksScoringTransitionForm({
           : undefined
       }
       confirmVariant="primary"
-      submitLabel={t('Update scoring state')}
+      submitLabel={t('Update Scoring State')}
       input={(form) => ({
         projectId: data.project_id,
         action: nextAction,
@@ -155,17 +155,17 @@ export function MajorWorksScoringTransitionForm({
     >
       <SelectInput
         id={`${id}-action`}
-        label={t('Scoring action')}
+        label={t('Scoring Action')}
         name="action"
         onChange={(event) => setNextAction(event.currentTarget.value)}
         options={actions.map((value) => ({
           value,
           label:
             value === 'open'
-              ? t('Open scoring')
+              ? t('Open Scoring')
               : value === 'close'
-                ? t('Close scoring')
-                : t('Mark not scored'),
+                ? t('Close Scoring')
+                : t('Mark Not Scored'),
         }))}
         placeholder={t('Choose action')}
         required
@@ -213,7 +213,7 @@ export function MajorWorksScoresForm({
     <ModuleActionForm
       action={action}
       refresh={refresh}
-      submitLabel={t('Save private scores')}
+      submitLabel={t('Save Private Scores')}
       input={(form) => ({
         projectId: data.project_id,
         items: data.quotes
@@ -246,7 +246,7 @@ export function MajorWorksScoresForm({
                   id={`${id}-${quote.id}-${criterion.id}`}
                   inputMode="numeric"
                   key={criterion.id}
-                  label={t('{criterion} (0 to 10)', {
+                  label={t('{criterion} (0 To 10)', {
                     criterion: criterion.name,
                   })}
                   maxLength={2}

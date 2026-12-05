@@ -83,7 +83,7 @@ export function HandoverFileUpload({
   return (
     <div className="grid gap-space-2">
       <label className="grid gap-space-1 font-semibold">
-        {t('Private handover file (optional)')}
+        {t('Private Handover File (Optional)')}
         <input
           ref={input}
           type="file"

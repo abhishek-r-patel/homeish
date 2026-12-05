@@ -16,7 +16,7 @@ export default function P57DeveloperFixture() {
     <DeveloperShell>
       <section className="grid gap-space-5">
         <h1 className="text-title font-semibold">Website controls</h1>
-        <Card title="Website settings">
+        <Card title="Website Settings">
           <DeveloperWebsiteSettings
             saveAction={async () => ({
               ok: true,
@@ -30,7 +30,7 @@ export default function P57DeveloperFixture() {
             }}
           />
         </Card>
-        <Card title="Website enquiries">
+        <Card title="Website Enquiries">
           {deleted ? (
             <p>No website enquiries.</p>
           ) : (

@@ -101,9 +101,9 @@ function EditForm({
 }
 
 const areaLabels = {
-  carpet_sqft: 'Carpet area (sq ft)',
-  built_up_sqft: 'Built-up area (sq ft)',
-  outdoor_sqft: 'Balcony or terrace (sq ft)',
+  carpet_sqft: 'Carpet Area (Sq Ft)',
+  built_up_sqft: 'Built-up Area (Sq Ft)',
+  outdoor_sqft: 'Balcony or Terrace (Sq Ft)',
 };
 const statuses = {
   pending: 'Pending',
@@ -139,7 +139,7 @@ export function UnitRecordPanels({
   return (
     <>
       <Card
-        title={t('Measured area')}
+        title={t('Measured Area')}
         description={t('Measurements do not change the area used for billing.')}
       >
         <div className="grid gap-space-4">
@@ -191,7 +191,7 @@ export function UnitRecordPanels({
               <SelectInput
                 id="unit-area-review"
                 name="status"
-                label={t('Measurement status')}
+                label={t('Measurement Status')}
                 required
                 defaultValue=""
                 placeholder={t('Choose a status')}
@@ -210,7 +210,7 @@ export function UnitRecordPanels({
             >
               <TextInput
                 id="unit-area-source"
-                label={t('Measurement source')}
+                label={t('Measurement Source')}
                 name="source"
                 maxLength={120}
                 required
@@ -240,7 +240,7 @@ export function UnitRecordPanels({
         </div>
       </Card>
       <Card
-        title={t('Vacancy follow-up')}
+        title={t('Vacancy Follow-up')}
         description={t(
           'Private to admins. This record does not change occupancy, access or billing.',
         )}
@@ -258,15 +258,15 @@ export function UnitRecordPanels({
                     {t(item.closed_at ? 'Closed' : 'Open')}
                   </p>
                   <p>
-                    {t('Start date')}: {date(item.starts_on)} ·{' '}
-                    {t('Assigned admin')}: {item.handler ?? t('Unavailable')}
+                    {t('Start Date')}: {date(item.starts_on)} ·{' '}
+                    {t('Assigned Admin')}: {item.handler ?? t('Unavailable')}
                   </p>
                   <p>
-                    {t('Inspection date')}:{' '}
+                    {t('Inspection Date')}:{' '}
                     {item.inspection_on
                       ? date(item.inspection_on)
                       : t('Not recorded')}{' '}
-                    · {t('Next follow-up')}: {date(item.follow_up_on)}
+                    · {t('Next Follow-up')}: {date(item.follow_up_on)}
                   </p>
                 </li>
               ))}
@@ -287,7 +287,7 @@ export function UnitRecordPanels({
               <SelectInput
                 id="unit-vacancy-kind"
                 name="kind"
-                label={t('Follow-up type')}
+                label={t('Follow-up Type')}
                 defaultValue={open?.kind ?? 'vacant'}
                 required
                 options={[
@@ -298,7 +298,7 @@ export function UnitRecordPanels({
               <SelectInput
                 id="unit-vacancy-admin"
                 name="assignedTo"
-                label={t('Assigned admin')}
+                label={t('Assigned Admin')}
                 defaultValue={open?.assigned_to ?? ''}
                 required
                 placeholder={t('Choose an admin')}
@@ -309,7 +309,7 @@ export function UnitRecordPanels({
               />
               <TextInput
                 id="unit-vacancy-start"
-                label={t('Start date')}
+                label={t('Start Date')}
                 name="startsOn"
                 type="date"
                 defaultValue={open?.starts_on ?? ''}
@@ -318,14 +318,14 @@ export function UnitRecordPanels({
               />
               <TextInput
                 id="unit-vacancy-inspect"
-                label={t('Inspection date')}
+                label={t('Inspection Date')}
                 name="inspectionOn"
                 type="date"
                 defaultValue={open?.inspection_on ?? ''}
               />
               <TextInput
                 id="unit-vacancy-next"
-                label={t('Next follow-up')}
+                label={t('Next Follow-up')}
                 name="followUpOn"
                 type="date"
                 defaultValue={open?.follow_up_on ?? ''}

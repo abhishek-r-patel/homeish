@@ -8,38 +8,38 @@ import {
 import type { GovernanceSelection } from './governance';
 
 export const KIND_LABELS: Record<DocumentGovernanceKind, string> = {
-  validity: 'Validity and expiry',
-  register: 'Register entry',
-  amendment: 'Amendment milestone',
-  house_rule: 'House rule',
+  validity: 'Validity and Expiry',
+  register: 'Register Entry',
+  amendment: 'Amendment Milestone',
+  house_rule: 'House Rule',
 };
 
 export const SOURCE_LABELS: Record<
   (typeof DOCUMENT_GOVERNANCE_SOURCE_KINDS)[number],
   string
 > = {
-  document_version: 'Document version',
+  document_version: 'Document Version',
   tenancy_noc: 'Tenancy NOC',
-  meeting_resolution: 'Meeting decision',
+  meeting_resolution: 'Meeting Decision',
 };
 
 export const MAINTENANCE_LABELS: Record<
   (typeof DOCUMENT_GOVERNANCE_MAINTENANCE_STATES)[number],
   string
 > = {
-  not_started: 'Not started',
+  not_started: 'Not Started',
   maintained: 'Maintained',
-  needs_review: 'Needs review',
-  not_applicable: 'Not applicable',
+  needs_review: 'Needs Review',
+  not_applicable: 'Not Applicable',
 };
 
 export const MILESTONE_LABELS: Record<
   (typeof DOCUMENT_GOVERNANCE_MILESTONE_KINDS)[number],
   string
 > = {
-  meeting: 'Meeting decision',
-  filing: 'Filing or submission',
-  registrar_approval: 'Registrar approval',
+  meeting: 'Meeting Decision',
+  filing: 'Filing or Submission',
+  registrar_approval: 'Registrar Approval',
 };
 
 export const GOVERNANCE_PAGE_SIZE = 25;

@@ -88,13 +88,13 @@ export function ResidentsImportControl() {
         download="homeish-residents-template.csv"
         href="/admin/members/template.csv"
       >
-        {t('Download CSV template')}
+        {t('Download CSV Template')}
       </a>
       <label
         className="grid gap-space-1 text-body-strong"
         htmlFor="residents-csv"
       >
-        {t('Resident CSV file')}
+        {t('Resident CSV File')}
         <input
           accept=".csv,text/csv"
           className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 py-space-2 text-body text-ink focus-visible:outline-2 focus-visible:outline-focus"
@@ -146,7 +146,7 @@ export function ResidentsImportControl() {
       {preview ? (
         <section aria-live="polite" className="grid gap-space-2" role="status">
           <h3 className="text-body-strong">
-            {t('{rows} rows checked · {issues} issues', {
+            {t('{rows} Rows Checked · {issues} Issues', {
               rows: preview.rows.length,
               issues: preview.issues.length,
             })}
@@ -174,7 +174,7 @@ export function ResidentsImportControl() {
         </section>
       ) : null}
       <ConfirmDialog
-        actionLabel={t('Create resident invitations')}
+        actionLabel={t('Create Resident Invitations')}
         description={t(
           'Create {count} resident invitations and review the import job?',
           { count: preview?.rows.length ?? 0 },
@@ -184,7 +184,7 @@ export function ResidentsImportControl() {
         onConfirm={confirmImport}
         onOpenChange={setConfirmOpen}
         open={confirmOpen}
-        title={t('Confirm resident import')}
+        title={t('Confirm Resident Import')}
         variant="primary"
       />
       <p className="text-caption text-ink-muted">

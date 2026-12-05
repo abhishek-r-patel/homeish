@@ -81,20 +81,20 @@ export function AssetWorkspaceView({
         >
           {workspace.can_manage ? (
             <a href={`${ASSET_BASE_HREF}/new`} className={ASSET_LINK_CLASS}>
-              {t('Add an asset')}
+              {t('Add an Asset')}
             </a>
           ) : null}
           <a
             href={`${ASSET_BASE_HREF}/categories`}
             className={ASSET_LINK_CLASS}
           >
-            {t(workspace.can_manage ? 'Manage categories' : 'View categories')}
+            {t(workspace.can_manage ? 'Manage Categories' : 'View Categories')}
           </a>
         </nav>
       </header>
       {workspace.can_manage ? (
         <Card
-          title={t('Import assets from CSV')}
+          title={t('Import Assets from CSV')}
           description={t(
             'Preview every row, then save all asset records together or save none.',
           )}
@@ -113,7 +113,7 @@ export function AssetWorkspaceView({
       >
         {workspace.assets.length === 0 ? (
           <EmptyState
-            title={t('No assets yet')}
+            title={t('No Assets Yet')}
             description={
               workspace.can_manage
                 ? workspace.categories.some((category) => category.active)
@@ -134,7 +134,7 @@ export function AssetWorkspaceView({
               onRemoveFilter={(filterId) =>
                 update({ [filterId]: '' } as Partial<AssetFilters>)
               }
-              searchLabel={t('Search assets')}
+              searchLabel={t('Search Assets')}
               searchValue={filters.search}
               onSearchChange={(search) => update({ search })}
             >
@@ -143,12 +143,12 @@ export function AssetWorkspaceView({
                 label={t('Category')}
                 value={filters.categoryId}
                 options={[
-                  { value: '', label: t('All categories') },
+                  { value: '', label: t('All Categories') },
                   ...workspace.categories.map((category) => ({
                     value: category.id,
                     label: category.active
                       ? category.name
-                      : t('{name} (inactive)', { name: category.name }),
+                      : t('{name} (Inactive)', { name: category.name }),
                   })),
                 ]}
                 onChange={(event) =>
@@ -160,7 +160,7 @@ export function AssetWorkspaceView({
                 label={t('Status')}
                 value={filters.status}
                 options={[
-                  { value: '', label: t('All statuses') },
+                  { value: '', label: t('All Statuses') },
                   ...ASSET_STATUSES.map((status) => ({
                     value: status,
                     label: t(ASSET_STATUS_LABELS[status]),
@@ -177,7 +177,7 @@ export function AssetWorkspaceView({
                 label={t('Warranty')}
                 value={filters.warranty}
                 options={[
-                  { value: '', label: t('Any warranty') },
+                  { value: '', label: t('Any Warranty') },
                   ...WARRANTY_STATES.map((state) => ({
                     value: state,
                     label: t(WARRANTY_FILTER_LABELS[state]),
@@ -206,7 +206,7 @@ export function AssetWorkspaceView({
             </p>
             {visible.length === 0 ? (
               <EmptyState
-                title={t('No assets match')}
+                title={t('No Assets Match')}
                 description={t('Change the search or clear the filters.')}
               />
             ) : (

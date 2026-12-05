@@ -48,13 +48,13 @@ const MODULE_LABELS: Readonly<Record<ModuleKey, string>> = {
   patrol: 'Patrol',
   metering: 'Metering',
   asset: 'Assets',
-  home_services: 'Home services',
+  home_services: 'Home Services',
   poll: 'Polls',
   meeting: 'Meetings',
   event: 'Events',
   community: 'Community',
   language: 'Language',
-  major_works: 'Major works',
+  major_works: 'Major Works',
 };
 
 export function analyticsModuleLabel(moduleKey: string): string {

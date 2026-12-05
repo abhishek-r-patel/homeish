@@ -37,7 +37,7 @@ export function BillingEstimatePanel({ charges }: { charges: ChargeType[] }) {
 
   return (
     <Card
-      title={t('Charge estimate')}
+      title={t('Charge Estimate')}
       description={t('An estimate only. No bill or unit is created.')}
     >
       {!charges.length ? (
@@ -51,14 +51,14 @@ export function BillingEstimatePanel({ charges }: { charges: ChargeType[] }) {
           <fieldset className="grid gap-space-4" disabled={estimate.pending}>
             <TextInput
               id="billing-estimate-area"
-              label={t('Area (sq ft)')}
+              label={t('Area (Sq Ft)')}
               name="areaSqft"
               inputMode="decimal"
               maxLength={9}
               required
             />
             <label className="grid gap-space-1 text-body-strong">
-              {t('Preview months')}
+              {t('Preview Months')}
               <select
                 className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
                 name="months"
@@ -128,7 +128,7 @@ export function BillingEstimatePanel({ charges }: { charges: ChargeType[] }) {
             </ul>
             {result.fund_breakdown.length ? (
               <div className="grid gap-space-2">
-                <h3 className="text-body-strong">{t('Fund breakdown')}</h3>
+                <h3 className="text-body-strong">{t('Fund Breakdown')}</h3>
                 <p className="text-caption text-ink-muted">
                   {t(
                     'Preview assumes rates and occupancy stay unchanged for {months} months.',
@@ -150,7 +150,7 @@ export function BillingEstimatePanel({ charges }: { charges: ChargeType[] }) {
             ) : null}
             {result.skipped.length ? (
               <div>
-                <h3 className="text-body-strong">{t('Omitted charges')}</h3>
+                <h3 className="text-body-strong">{t('Omitted Charges')}</h3>
                 <ul>
                   {result.skipped.map((line) => (
                     <li key={line.charge_type_id}>

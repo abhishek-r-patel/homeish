@@ -45,7 +45,7 @@ function FolderSelect({
     <SelectInput
       id={id}
       name="folderId"
-      label={t('Save a PDF copy in Documents folder')}
+      label={t('Save a PDF Copy in Documents Folder')}
       defaultValue={folders.defaultFolderId ?? folders.folders[0]?.id}
       options={folders.folders.map((folder) => ({
         value: folder.id,
@@ -81,13 +81,13 @@ export function Minutes({
           {copyFailed && detail.canManage ? (
             <Banner
               title={t(
-                'Minutes published; copying to Documents failed — Retry',
+                'Minutes Published; Copying to Documents Failed — Retry',
               )}
               tone="warning"
             >
               <ModuleActionForm
                 action={actions.retryCopy}
-                submitLabel={t('Retry copy to Documents')}
+                submitLabel={t('Retry Copy to Documents')}
                 input={(form) =>
                   meetingDocumentCopyInputSchema.parse({
                     meetingId: meeting.id,
@@ -143,7 +143,7 @@ export function Minutes({
         {detail.canWriteMinutes ? (
           <ModuleActionForm
             action={actions.saveMinutes}
-            submitLabel={t('Save minutes draft')}
+            submitLabel={t('Save Minutes Draft')}
             input={(form) =>
               meetingMinutesSaveInputSchema.parse({
                 meetingId: meeting.id,
@@ -173,7 +173,7 @@ export function Minutes({
         {detail.canManage && minutes ? (
           <ModuleActionForm
             action={actions.publishMinutes}
-            submitLabel={t('Publish minutes')}
+            submitLabel={t('Publish Minutes')}
             confirmMessage={t(
               'Publish these minutes? They cannot be changed afterwards and invitees will be notified.',
             )}

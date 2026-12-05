@@ -51,7 +51,7 @@ export function ClearanceDuesPanel({
   if (!dues) return null;
   if (dues.status === 'not_checked') {
     return (
-      <Banner title={t('Dues: Not checked')} tone="warning">
+      <Banner title={t('Dues: Not Checked')} tone="warning">
         {t(
           'Billing is disabled. This is not a clearance or a zero balance. The certificate will say dues were not checked.',
         )}
@@ -60,7 +60,7 @@ export function ClearanceDuesPanel({
   }
   return (
     <Banner
-      title={t(dues.status === 'owed' ? 'Dues outstanding' : 'No dues')}
+      title={t(dues.status === 'owed' ? 'Dues Outstanding' : 'No Dues')}
       tone={dues.status === 'owed' ? 'danger' : 'success'}
     >
       <p>
@@ -114,10 +114,10 @@ export function TransferCaseView({
   return (
     <section className="grid min-w-0 gap-space-5">
       <a className="min-h-12 text-brand underline" href={baseHref}>
-        {t('Back to transfer cases')}
+        {t('Back to Transfer Cases')}
       </a>
       <header>
-        <h1 className="text-title font-semibold">{t('Transfer case')}</h1>
+        <h1 className="text-title font-semibold">{t('Transfer Case')}</h1>
         <p className="text-body text-ink-muted">
           {t(TRANSFER_STAGE_LABELS[detail.case.stage])} ·{' '}
           {t('{count} days elapsed', {
@@ -132,7 +132,7 @@ export function TransferCaseView({
           })}
         </p>
       </header>
-      <Card title={t('Stage tracker')}>
+      <Card title={t('Stage Tracker')}>
         <ol className="grid gap-space-2">
           {transferStageSchema.options
             .filter((stage) => stage !== 'rejected' && stage !== 'withdrawn')
@@ -190,7 +190,7 @@ export function TransferCaseView({
       ) : null}
       {editable &&
       !['completed', 'rejected', 'withdrawn'].includes(detail.case.stage) ? (
-        <Card title={t('Close case')}>
+        <Card title={t('Close Case')}>
           <p className="text-caption text-ink-muted">
             {t('Closing preserves the case and history. A reason is required.')}
           </p>
@@ -209,7 +209,7 @@ export function TransferCaseView({
         ))}
       </Card>
       <ClearanceDuesPanel dues={dues} timezone={workspace.timezone} />
-      <Card title={t('Committee decision')}>
+      <Card title={t('Committee Decision')}>
         {detail.decision ? (
           <div className="grid gap-space-2">
             <p className="text-body-strong">
@@ -236,7 +236,7 @@ export function TransferCaseView({
         )}
         {editable ? <DecisionForm detail={detail} /> : null}
       </Card>
-      <Card title={t('Conditional handovers')}>
+      <Card title={t('Conditional Handovers')}>
         {dues?.status === 'owed' ? (
           <p className="text-body">
             {t(
@@ -318,7 +318,7 @@ export function TransferCaseView({
           ? detail.files.map((file) => (
               <TransferDocumentLink
                 key={file.id}
-                label={t('signed agreement')}
+                label={t('Signed Agreement')}
                 path={file.path}
               />
             ))
@@ -338,7 +338,7 @@ export function TransferCaseView({
           />
         )
       ) : null}
-      <Card title={t('Numbered certificates')}>
+      <Card title={t('Numbered Certificates')}>
         {detail.certificates.length ? (
           detail.certificates.map((certificate) => (
             <div
@@ -374,7 +374,7 @@ export function TransferCaseView({
         ) : null}
       </Card>
       {detail.revisions.length ? (
-        <Card title={t('Edit history')}>
+        <Card title={t('Edit History')}>
           {detail.revisions.map((revision) => (
             <p className="text-caption text-ink-muted" key={revision.id}>
               {revision.action} · {revision.changed_fields.join(', ')}

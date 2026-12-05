@@ -41,10 +41,10 @@ export function MeteringGuardView({
 
   return (
     <section className="grid min-w-0 gap-space-5">
-      <h1 className="text-title font-semibold">{t('Meter readings')}</h1>
+      <h1 className="text-title font-semibold">{t('Meter Readings')}</h1>
 
       <Card
-        title={t('Find a meter')}
+        title={t('Find a Meter')}
         description={t('Search by unit number, meter label or serial number.')}
       >
         <form
@@ -57,7 +57,7 @@ export function MeteringGuardView({
           <TextInput
             id={`${id}-query`}
             name="q"
-            label={t('Unit, label or serial')}
+            label={t('Unit, Label or Serial')}
             maxLength={40}
             autoComplete="off"
             value={query}
@@ -72,7 +72,7 @@ export function MeteringGuardView({
       <Card
         title={
           board.query
-            ? t('Meters matching “{query}”', { query: board.query })
+            ? t('Meters Matching “{query}”', { query: board.query })
             : t('Meters')
         }
         description={t(
@@ -136,7 +136,7 @@ export function MeteringGuardView({
         )}
       </Card>
 
-      <Card title={t('Recent readings')}>
+      <Card title={t('Recent Readings')}>
         {board.recent.length === 0 ? (
           <p className="text-body text-ink-muted">{t('No readings yet.')}</p>
         ) : (

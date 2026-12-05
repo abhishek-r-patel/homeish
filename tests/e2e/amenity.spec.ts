@@ -6,32 +6,32 @@ test('amenity bookings retain accepted rules and fees when an administrator chan
 }) => {
   await page.goto('/fixtures/amenity');
   const definition = page.getByRole('region', { name: 'Amenity definition' });
-  await definition.getByLabel('Amenity name').fill('Hall');
-  await definition.getByLabel('Maximum guests per booking').fill('4');
+  await definition.getByLabel('Amenity Name').fill('Hall');
+  await definition.getByLabel('Maximum Guests per Booking').fill('4');
   await definition.getByLabel('Fee per booking').fill('123.45');
   await definition
-    .getByLabel('Refundable deposit in rupees (0 to turn off)')
+    .getByLabel('Refundable Deposit in Rupees (0 to Turn Off)')
     .fill('500');
   await definition
-    .getByLabel('Require the full deposit before confirmation')
+    .getByLabel('Require the Full Deposit Before Confirmation')
     .check();
   await definition
-    .getByLabel('Amenity rules', { exact: true })
+    .getByLabel('Amenity Rules', { exact: true })
     .fill('No shoes');
   await definition
-    .getByRole('button', { name: 'Add amenity', exact: true })
+    .getByRole('button', { name: 'Add Amenity', exact: true })
     .click();
   const resident = page.getByRole('region', { name: 'Resident booking' });
-  await resident.getByLabel('Guest count').fill('2');
+  await resident.getByLabel('Guest Count').fill('2');
   await resident
-    .getByRole('button', { name: 'Confirm exclusive booking' })
+    .getByRole('button', { name: 'Confirm Exclusive Booking' })
     .click();
   await expect(
     page.getByText('Ledger entries: 0', { exact: true }),
   ).toBeVisible();
-  await resident.getByLabel('I acknowledge the current amenity rules').check();
+  await resident.getByLabel('I Acknowledge the Current Amenity Rules').check();
   await resident
-    .getByRole('button', { name: 'Confirm exclusive booking' })
+    .getByRole('button', { name: 'Confirm Exclusive Booking' })
     .click();
   await expect(
     page.getByText('Status: confirmed', { exact: true }),
@@ -41,11 +41,11 @@ test('amenity bookings retain accepted rules and fees when an administrator chan
   ).toBeVisible();
   await definition.getByLabel('Fee per booking').fill('0');
   await definition
-    .getByLabel('Amenity rules', { exact: true })
+    .getByLabel('Amenity Rules', { exact: true })
     .fill('New rules');
-  await definition.getByLabel('Slot end (society local time)').fill('11:00');
+  await definition.getByLabel('Slot End (Society Local Time)').fill('11:00');
   await definition
-    .getByRole('button', { name: 'Save amenity', exact: true })
+    .getByRole('button', { name: 'Save Amenity', exact: true })
     .click();
   await expect(
     page.getByText('Snapshot fee: Rs. 123.45', { exact: true }),
@@ -60,9 +60,9 @@ test('amenity bookings retain accepted rules and fees when an administrator chan
     name: 'Administrator cancellation',
   });
   await adminCancel
-    .getByRole('button', { name: 'Cancel booking', exact: true })
+    .getByRole('button', { name: 'Cancel Booking', exact: true })
     .click();
-  await confirmDialogAction(page, 'Cancel booking', {
+  await confirmDialogAction(page, 'Cancel Booking', {
     label: 'Administrator cancellation reason (required)',
     value: 'Maintenance closure',
   });
@@ -76,7 +76,7 @@ test('amenity bookings retain accepted rules and fees when an administrator chan
     page.getByText('Ledger balance: Rs. 0.00', { exact: true }),
   ).toBeVisible();
   await expect(
-    resident.getByLabel('I acknowledge the current amenity rules'),
+    resident.getByLabel('I Acknowledge the Current Amenity Rules'),
   ).not.toBeChecked();
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -104,32 +104,32 @@ test('P52 calendar and facility controls preserve privacy and source boundaries'
     ),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Previous month' }),
+    page.getByRole('link', { name: 'Previous Month' }),
   ).toHaveAttribute('href', '/fixtures/amenity?month=2026-10');
 
   await page
-    .getByLabel('Resident calendar identity')
+    .getByLabel('Resident Calendar Identity')
     .selectOption('booker_name_and_unit');
   await page
-    .getByRole('button', { name: 'Save amenity calendar visibility' })
+    .getByRole('button', { name: 'Save Amenity Calendar Visibility' })
     .click();
   await expect(page.getByText(/Calendar visibility saved:/)).toBeVisible();
   await page
-    .getByLabel('Booking confirmation when a deposit is configured')
+    .getByLabel('Booking Confirmation When a Deposit Is Configured')
     .selectOption('immediate');
   await page
-    .getByRole('button', { name: 'Save deposit confirmation policy' })
+    .getByRole('button', { name: 'Save Deposit Confirmation Policy' })
     .click();
   await expect(
     page.getByText('Amenity deposit confirmation policy saved.'),
   ).toBeVisible();
 
   await page
-    .getByLabel('Existing source')
+    .getByLabel('Existing Source')
     .selectOption(`asset:${'9a696d6f-774c-41d1-ae47-6254d4a8f4cf'}`);
   await page.getByLabel('Activity').selectOption('issue');
-  await page.getByLabel('Event time').fill('2026-11-22T10:00');
-  await page.getByRole('button', { name: 'Record facility activity' }).click();
+  await page.getByLabel('Event Time').fill('2026-11-22T10:00');
+  await page.getByRole('button', { name: 'Record Facility Activity' }).click();
   await expect(page.getByText('Facility activity recorded.')).toBeVisible();
 
   for (const width of [320, 390, 768, 1280]) {

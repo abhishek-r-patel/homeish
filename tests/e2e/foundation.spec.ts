@@ -167,7 +167,7 @@ test('foundation controls support keyboard, focus, calendar and file interaction
 
   await filtersTrigger.click();
   await expect(filterDialog).toBeVisible();
-  await filterDialog.getByRole('button', { name: 'Apply filters' }).click();
+  await filterDialog.getByRole('button', { name: 'Apply Filters' }).click();
   await expect(filterDialog).not.toBeVisible();
   await expect(filtersTrigger).toBeFocused();
 
@@ -176,7 +176,7 @@ test('foundation controls support keyboard, focus, calendar and file interaction
   const filterSheet = page.getByRole('dialog', { name: 'Filters' });
   await expect(filterSheet).toBeVisible();
   await expect(filterSheet).toHaveAttribute('aria-modal', 'true');
-  await filterSheet.getByRole('button', { name: 'Apply filters' }).click();
+  await filterSheet.getByRole('button', { name: 'Apply Filters' }).click();
   await expect(filterSheet).not.toBeVisible();
   await expect(filtersTrigger).toBeFocused();
 
@@ -208,7 +208,7 @@ test('foundation controls support keyboard, focus, calendar and file interaction
     '16 January 2026',
   );
   await page.locator('#fixture-date-range-expanded').click();
-  await page.getByRole('button', { name: '7 days' }).click();
+  await page.getByRole('button', { name: '7 Days' }).click();
   await page.getByRole('button', { name: 'Apply' }).click();
   await expect(page.locator('#fixture-date-range-value')).not.toHaveText(
     '2026-01-01 to 2026-01-31',

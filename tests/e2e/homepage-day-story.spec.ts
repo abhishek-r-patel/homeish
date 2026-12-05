@@ -7,7 +7,7 @@ test('shows the approved P58 homepage additions accessibly', async ({
 }) => {
   await page.goto('/fixtures/public-homepage');
   const problems = page.getByRole('region', {
-    name: 'Problems Homeish solves.',
+    name: 'Problems Homeish Solves.',
   });
   await expect(problems).toBeVisible();
   await expect(problems.getByText('Before', { exact: true })).toHaveCount(5);
@@ -15,7 +15,7 @@ test('shows the approved P58 homepage additions accessibly', async ({
     5,
   );
   const day = page.getByRole('region', {
-    name: 'One day in your society.',
+    name: 'One Day In Your Society.',
   });
   await expect(day).toBeVisible();
   await expect(day.getByRole('img')).toHaveCount(5);
@@ -26,8 +26,8 @@ test('shows the approved P58 homepage additions accessibly', async ({
 });
 
 for (const scenario of [
-  { kind: 'notice', title: 'Notice scheduled', button: 'View notice' },
-  { kind: 'billing', title: 'Bills generated', button: 'View bills' },
+  { kind: 'notice', title: 'Notice scheduled', button: 'View Notice' },
+  { kind: 'billing', title: 'Bills Generated', button: 'View Bills' },
 ] as const) {
   test(`${scenario.title} result stays safe to refresh and moves focus`, async ({
     page,

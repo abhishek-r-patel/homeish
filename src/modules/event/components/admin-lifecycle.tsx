@@ -84,7 +84,7 @@ function CancelAction({
       confirmReason={{
         field: 'reason',
         helpText: t('Residents see this reason.'),
-        label: t('Reason for cancelling'),
+        label: t('Reason for Cancelling'),
         maxLength: EVENT_REASON_MAX,
       }}
       input={(form) =>
@@ -113,13 +113,13 @@ export function EventLifecycle({
     event.contributionType !== 'none' && !detail.billingEnabled;
   if (event.status === 'draft') {
     return (
-      <Card title={t('Draft actions')}>
+      <Card title={t('Draft Actions')}>
         <div className="grid gap-space-4">
           <Link
             className={EVENT_LINK_CLASS}
             href={`/admin/events/${event.id}/edit`}
           >
-            {t('Edit draft')}
+            {t('Edit Draft')}
           </Link>
           <VersionAction
             action={actions.publish}
@@ -151,13 +151,13 @@ export function EventLifecycle({
   }
   if (event.status === 'published' && !event.past) {
     return (
-      <Card title={t('Event actions')}>
+      <Card title={t('Event Actions')}>
         <div className="grid gap-space-4">
           <Link
             className={EVENT_LINK_CLASS}
             href={`/admin/events/${event.id}/edit`}
           >
-            {t('Edit event')}
+            {t('Edit Event')}
           </Link>
           <CancelAction
             action={actions.cancel}

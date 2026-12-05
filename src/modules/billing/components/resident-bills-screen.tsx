@@ -63,7 +63,7 @@ export async function ResidentBillsScreen({
             'You are not linked to an active {unit}. Contact the society office if this is wrong.',
             { unit: billing.unitLabel.toLowerCase() },
           )}
-          title={t('No bills to show')}
+          title={t('No Bills to Show')}
         />
       </section>
     );
@@ -112,7 +112,7 @@ export async function ResidentBillsScreen({
               </Link>
             ) : undefined
           }
-          title={t('Payment rejected')}
+          title={t('Payment Rejected')}
           tone="danger"
         >
           {t('{amount} submitted on {date} was rejected', {
@@ -142,7 +142,7 @@ export async function ResidentBillsScreen({
                 })
             : t('You are all paid up.')
         }
-        label={t('Amount due')}
+        label={t('Amount Due')}
         missingPaymentDetails={
           outstanding > BigInt(0) && !billing.paymentDetails
             ? t(
@@ -176,7 +176,7 @@ export async function ResidentBillsScreen({
       {tab === 'bills' ? (
         <BillsTable
           bills={billing.bills}
-          caption={t('Your bills')}
+          caption={t('Your Bills')}
           hrefBase="/bills"
           showUnit={billing.units.length > 1}
           today={today}
@@ -186,10 +186,10 @@ export async function ResidentBillsScreen({
         ? billing.ledgers.map((ledger) => (
             <Card
               key={ledger.unitId}
-              title={t('{unit} ledger', { unit: unitName(ledger.unitId) })}
+              title={t('{unit} Ledger', { unit: unitName(ledger.unitId) })}
             >
               <LedgerTable
-                caption={t('{unit} ledger', { unit: unitName(ledger.unitId) })}
+                caption={t('{unit} Ledger', { unit: unitName(ledger.unitId) })}
                 entries={ledger.entries}
                 timeZone={billing.timezone}
               />
@@ -198,7 +198,7 @@ export async function ResidentBillsScreen({
         : null}
       {tab === 'payments' ? (
         <PaymentsTable
-          caption={t('Your payments')}
+          caption={t('Your Payments')}
           payments={billing.payments}
           showUnit={billing.units.length > 1}
         />

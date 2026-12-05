@@ -19,7 +19,7 @@ import { useId } from 'react';
 const control =
   'min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3';
 const recurrenceLabels = {
-  none: 'No repeat',
+  none: 'No Repeat',
   monthly: 'Monthly',
   quarterly: 'Quarterly',
   half_yearly: 'Half-yearly',
@@ -35,8 +35,8 @@ export function ComplianceWorkspaceView({
   if (workspace.acknowledged_at === null && !workspace.can_manage) {
     return (
       <section className="grid gap-space-4">
-        <h1 className="text-title font-semibold">{t('Compliance register')}</h1>
-        <Card title={t('Register not acknowledged yet')}>
+        <h1 className="text-title font-semibold">{t('Compliance Register')}</h1>
+        <Card title={t('Register Not Acknowledged Yet')}>
           <p>{t(workspace.warning)}</p>
           <p className="text-caption text-ink-muted">
             {t(
@@ -50,7 +50,7 @@ export function ComplianceWorkspaceView({
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Compliance register')}</h1>
+        <h1 className="text-title font-semibold">{t('Compliance Register')}</h1>
         <p>{t(workspace.warning)}</p>
         <p className="text-caption text-ink-muted">
           {t(
@@ -59,11 +59,11 @@ export function ComplianceWorkspaceView({
         </p>
       </header>
       {workspace.acknowledged_at === null ? (
-        <Card title={t('Acknowledgement required')}>
+        <Card title={t('Acknowledgement Required')}>
           <ModuleActionForm
             action={acknowledgeComplianceAction}
             input={() => ({})}
-            submitLabel={t('Acknowledge and continue')}
+            submitLabel={t('Acknowledge and Continue')}
           >
             <label className="flex items-start gap-space-3">
               <input
@@ -80,18 +80,18 @@ export function ComplianceWorkspaceView({
       ) : (
         <>
           {workspace.can_manage ? (
-            <Card title={t('Add compliance obligation')}>
+            <Card title={t('Add Compliance Obligation')}>
               <ComplianceEntryForm workspace={workspace} />
             </Card>
           ) : null}
-          <Card title={t('Reminder settings')}>
+          <Card title={t('Reminder Settings')}>
             {workspace.can_manage ? (
               <ModuleActionForm
                 action={saveComplianceRemindersAction}
                 input={(form) => ({
                   enabled: form.get('enabled') === 'on',
                 })}
-                submitLabel={t('Save compliance reminders')}
+                submitLabel={t('Save Compliance Reminders')}
               >
                 <label className="flex items-start gap-space-3">
                   <input
@@ -117,7 +117,7 @@ export function ComplianceWorkspaceView({
               </p>
             )}
           </Card>
-          <Card title={t('Obligations and evidence')}>
+          <Card title={t('Obligations and Evidence')}>
             {workspace.entries.length === 0 ? (
               <p>{t('No compliance obligations have been entered yet.')}</p>
             ) : (
@@ -152,20 +152,20 @@ export function ComplianceWorkspaceView({
                     <dl className="grid gap-space-2 text-body">
                       <div>
                         <dt className="inline font-semibold">
-                          {t('Due date')}:{' '}
+                          {t('Due Date')}:{' '}
                         </dt>
                         <dd className="inline">{entry.due_date}</dd>
                       </div>
                       <div>
                         <dt className="inline font-semibold">
-                          {t('Responsible member')}:{' '}
+                          {t('Responsible Member')}:{' '}
                         </dt>
                         <dd className="inline">{entry.responsible_name}</dd>
                       </div>
                       {entry.completed_on ? (
                         <div>
                           <dt className="inline font-semibold">
-                            {t('Completion date')}:{' '}
+                            {t('Completion Date')}:{' '}
                           </dt>
                           <dd className="inline">{entry.completed_on}</dd>
                         </div>
@@ -196,7 +196,7 @@ export function ComplianceWorkspaceView({
                     )}
                     {workspace.can_manage ? (
                       <details>
-                        <summary>{t('Edit factual record')}</summary>
+                        <summary>{t('Edit Factual Record')}</summary>
                         <ComplianceEntryForm
                           entry={entry}
                           workspace={workspace}
@@ -214,7 +214,7 @@ export function ComplianceWorkspaceView({
         className="text-brand underline"
         href="/admin/settings#data-cleanup"
       >
-        {t('Open data cleanup settings')}
+        {t('Open Data Cleanup Settings')}
       </Link>
     </section>
   );
@@ -227,7 +227,7 @@ function dueStateLabel(value: string) {
       due_today: 'Due today',
       overdue: 'Overdue',
       done: 'Done',
-      not_applicable: 'Not applicable',
+      not_applicable: 'Not Applicable',
     }[value] ?? value
   );
 }
@@ -259,12 +259,12 @@ function ComplianceEntryForm({
         expectedVersion: entry?.version ?? null,
         reason: entry ? form.get('reason') : null,
       })}
-      submitLabel={t(entry ? 'Save factual record' : 'Add factual record')}
+      submitLabel={t(entry ? 'Save Factual Record' : 'Add Factual Record')}
     >
       <TextInput
         defaultValue={entry?.title ?? ''}
         id={`${id}-title`}
-        label={t('Obligation title')}
+        label={t('Obligation Title')}
         maxLength={120}
         name="title"
         required
@@ -272,7 +272,7 @@ function ComplianceEntryForm({
       <TextInput
         defaultValue={entry?.authority ?? ''}
         id={`${id}-authority`}
-        label={t('Verified authority or source')}
+        label={t('Verified Authority or Source')}
         maxLength={120}
         name="authority"
         required
@@ -294,20 +294,20 @@ function ComplianceEntryForm({
       <TextInput
         defaultValue={entry?.due_date ?? ''}
         id={`${id}-due`}
-        label={t('Verified due date')}
+        label={t('Verified Due Date')}
         name="dueDate"
         required
         type="date"
       />
       <label className="grid gap-space-1">
-        {t('Responsible member')}
+        {t('Responsible Member')}
         <select
           className={control}
           defaultValue={entry?.responsible_membership_id ?? ''}
           name="responsibleMembershipId"
           required
         >
-          <option value="">{t('Choose a member')}</option>
+          <option value="">{t('Choose a Member')}</option>
           {workspace.responsible_choices.map((member) => (
             <option key={member.membership_id} value={member.membership_id}>
               {member.name}
@@ -316,7 +316,7 @@ function ComplianceEntryForm({
         </select>
       </label>
       <label className="grid gap-space-1">
-        {t('Recorded status')}
+        {t('Recorded Status')}
         <select
           className={control}
           defaultValue={entry?.status ?? 'pending'}
@@ -324,24 +324,24 @@ function ComplianceEntryForm({
         >
           <option value="pending">{t('Pending')}</option>
           <option value="done">{t('Done')}</option>
-          <option value="not_applicable">{t('Not applicable')}</option>
+          <option value="not_applicable">{t('Not Applicable')}</option>
         </select>
       </label>
       <TextInput
         defaultValue={entry?.completed_on ?? ''}
         id={`${id}-completed`}
-        label={t('Verified completion date (for Done)')}
+        label={t('Verified Completion Date (for Done)')}
         name="completedOn"
         type="date"
       />
       <label className="grid gap-space-1">
-        {t('Evidence file (optional)')}
+        {t('Evidence File (Optional)')}
         <select
           className={control}
           defaultValue={entry?.evidence_version_id ?? ''}
           name="evidenceVersionId"
         >
-          <option value="">{t('No file linked')}</option>
+          <option value="">{t('No File Linked')}</option>
           {workspace.evidence_choices.map((choice) => (
             <option key={choice.version_id} value={choice.version_id}>
               {choice.document_title} · {choice.file_name}
@@ -350,7 +350,7 @@ function ComplianceEntryForm({
         </select>
       </label>
       <label className="grid gap-space-1">
-        {t('Factual note')}
+        {t('Factual Note')}
         <textarea
           className={`${control} min-h-24`}
           defaultValue={entry?.note ?? ''}
@@ -361,7 +361,7 @@ function ComplianceEntryForm({
       {entry ? (
         <TextInput
           id={`${id}-reason`}
-          label={t('Reason for this revision')}
+          label={t('Reason for This Revision')}
           maxLength={500}
           name="reason"
           required

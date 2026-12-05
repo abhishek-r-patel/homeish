@@ -238,7 +238,7 @@ export function BillingPayForm({
   return (
     <div className="grid gap-space-5">
       {resubmitReason ? (
-        <Banner title={t('Previous submission rejected')} tone="warning">
+        <Banner title={t('Previous Submission Rejected')} tone="warning">
           <p>{resubmitReason}</p>
           <p className="mt-space-1">
             {t('Check the reason, then submit the corrected payment details.')}
@@ -249,7 +249,7 @@ export function BillingPayForm({
         description={t(
           'Pay the society directly with any UPI app. Homeish never receives or holds the money.',
         )}
-        title={t('Pay to')}
+        title={t('Pay To')}
       >
         <div className="grid gap-space-3">
           <p className="text-body-strong">{details.payee_name}</p>
@@ -299,7 +299,7 @@ export function BillingPayForm({
         description={t(
           'After paying, enter the UPI reference so the society can match it with its account.',
         )}
-        title={t('Submit payment details')}
+        title={t('Submit Payment Details')}
       >
         <form
           className="grid max-w-content-narrow gap-space-4"
@@ -334,7 +334,7 @@ export function BillingPayForm({
               label={unitLabel}
               onChange={(event) => changeUnit(event.currentTarget.value)}
               options={units.map((item) => ({
-                label: t('{unit} · {amount} due', {
+                label: t('{unit} · {amount} Due', {
                   unit: item.number,
                   amount: billingMoney(item.outstandingPaise, locale),
                 }),
@@ -356,7 +356,7 @@ export function BillingPayForm({
                 : undefined
             }
             id="billing-pay-amount"
-            label={t('Amount paid')}
+            label={t('Amount Paid')}
             onChange={(event) => setAmount(event.currentTarget.value)}
             required
             value={amount}
@@ -376,7 +376,7 @@ export function BillingPayForm({
               'The UPI transaction or UTR number from your UPI app (6 to 30 letters or numbers).',
             )}
             id="billing-pay-reference"
-            label={t('UPI reference number')}
+            label={t('UPI Reference Number')}
             maxLength={30}
             onChange={(event) =>
               setReference(
@@ -391,7 +391,7 @@ export function BillingPayForm({
           <DatePicker
             error={fieldError(submit.result, 'paidOn', 'paid_on')}
             id="billing-pay-date"
-            label={t('Paid on')}
+            label={t('Paid On')}
             max={today}
             onChange={setPaidOn}
             required
@@ -404,7 +404,7 @@ export function BillingPayForm({
               'Optional payment screenshot, JPG or PNG up to 5 MB. Only society administrators can view it.',
             )}
             id="billing-pay-proof"
-            label={t('Payment screenshot')}
+            label={t('Payment Screenshot')}
             maxFileBytes={5 * 1024 * 1024}
             maxFiles={1}
             onFilesChange={changeFiles}

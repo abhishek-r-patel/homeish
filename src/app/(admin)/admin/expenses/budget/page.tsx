@@ -2,7 +2,7 @@
 import { ExpenseBudgetWorkspace } from '@/modules/expense/components/budget-workspace';
 
 export const metadata = {
-  title: 'Society budget | Homeish',
+  title: 'Society Budget | Homeish',
   robots: { index: false, follow: false },
 };
 

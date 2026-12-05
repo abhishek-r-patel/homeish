@@ -12,8 +12,8 @@ export const HOME_SERVICE_TYPE_LABELS: Record<HomeServiceType, string> = {
   electrician: 'Electrician',
   carpenter: 'Carpenter',
   painter: 'Painter',
-  pest_control: 'Pest control',
-  appliance_repair: 'Appliance repair',
+  pest_control: 'Pest Control',
+  appliance_repair: 'Appliance Repair',
   cleaning: 'Cleaning',
   other: 'Other',
 };

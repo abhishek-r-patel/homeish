@@ -6,7 +6,7 @@ import { getAnalyticsSettings } from '@/modules/analytics/server/operations';
 import { loadAnalyticsPage } from '@/modules/analytics/server/page-access';
 
 export const metadata = {
-  title: 'Analytics settings | Homeish',
+  title: 'Analytics Settings | Homeish',
   robots: { index: false, follow: false },
 };
 

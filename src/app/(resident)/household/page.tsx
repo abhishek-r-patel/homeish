@@ -29,7 +29,7 @@ export default async function HouseholdPage() {
           message={t(
             'Only an owner or primary resident can manage household access.',
           )}
-          title={t('Household access is restricted')}
+          title={t('Household Access Is Restricted')}
         />
       );
     }
@@ -44,7 +44,7 @@ export default async function HouseholdPage() {
           {t('Manage who can approve visitors for your unit.')}
         </p>
       </header>
-      <Card title={t('Household members')}>
+      <Card title={t('Household Members')}>
         <HouseholdDirectory data={households} />
       </Card>
     </section>

@@ -165,7 +165,7 @@ function ReviewCard({
         id={`billing-confirm-${payment.id}`}
         onOpenChange={setConfirmOpen}
         open={confirmOpen}
-        title={t('Confirm payment')}
+        title={t('Confirm Payment')}
       >
         <form
           className="grid gap-space-4"
@@ -197,7 +197,7 @@ function ReviewCard({
               'Only if the amount received differs from the submitted amount.',
             )}
             id={`billing-confirm-amount-${payment.id}`}
-            label={t('Corrected amount (optional)')}
+            label={t('Corrected Amount (Optional)')}
             onChange={(event) => setCorrected(event.currentTarget.value)}
             value={corrected}
           />
@@ -244,7 +244,7 @@ function ReviewCard({
         onOpenChange={setRejectOpen}
         open={rejectOpen}
         requiresReason
-        title={t('Reject payment')}
+        title={t('Reject Payment')}
       />
     </li>
   );

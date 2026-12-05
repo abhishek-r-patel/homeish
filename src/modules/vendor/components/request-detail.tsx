@@ -90,7 +90,7 @@ export function PurchaseRequestView({
           href={VENDOR_BASE_HREF}
           className="inline-flex min-h-12 w-fit items-center text-brand underline"
         >
-          {t('Back to vendors and purchases')}
+          {t('Back to Vendors and Purchases')}
         </a>
         <h1 className="text-title font-semibold">{request.title}</h1>
         <p className="text-body text-ink-muted">
@@ -105,11 +105,11 @@ export function PurchaseRequestView({
         ) : null}
       </header>
 
-      <Card title={t('Quote rule')} description={quoteBasis(rule)}>
+      <Card title={t('Quote Rule')} description={quoteBasis(rule)}>
         <div className="grid gap-space-3">
           <p className="text-body-strong">{quoteRule(rule)}</p>
           {request.quote_override_reason ? (
-            <Banner tone="warning" title={t('Quote rule overridden')}>
+            <Banner tone="warning" title={t('Quote Rule Overridden')}>
               {request.quote_override_reason}
               {request.quote_override_by_name
                 ? ` (${request.quote_override_by_name})`
@@ -143,7 +143,7 @@ export function PurchaseRequestView({
                     {quote.selected ? t(' · Selected') : ''}
                   </p>
                   {quote.blacklisted ? (
-                    <Banner tone="warning" title={t('Blacklisted vendor')}>
+                    <Banner tone="warning" title={t('Blacklisted Vendor')}>
                       <p>
                         {t(
                           'This vendor was blacklisted. The quote remains unchanged.',
@@ -158,7 +158,7 @@ export function PurchaseRequestView({
                   {quote.file_path ? (
                     <VendorFileLink
                       path={quote.file_path}
-                      label={t('quote from {name}', {
+                      label={t('Quote from {name}', {
                         name: quote.vendor_name,
                       })}
                       fileLink={actions.fileLink}
@@ -169,7 +169,7 @@ export function PurchaseRequestView({
                       <VendorQuickAction
                         action={actions.removeQuote}
                         input={{ quoteId: quote.id }}
-                        label={t('Remove quote from {name}', {
+                        label={t('Remove Quote from {name}', {
                           name: quote.vendor_name,
                         })}
                         confirmMessage={t('Remove this quote?')}
@@ -187,7 +187,7 @@ export function PurchaseRequestView({
                             {
                               destructive: true,
                               formId: `remove-${quote.id}`,
-                              label: t('Remove quote from {name}', {
+                              label: t('Remove Quote from {name}', {
                                 name: quote.vendor_name,
                               }),
                             },
@@ -210,7 +210,7 @@ export function PurchaseRequestView({
                         <VendorQuickAction
                           action={actions.removeQuote}
                           input={{ quoteId: quote.id }}
-                          label={t('Remove quote from {name}', {
+                          label={t('Remove Quote from {name}', {
                             name: quote.vendor_name,
                           })}
                           confirmMessage={t('Remove this quote?')}
@@ -282,7 +282,7 @@ export function PurchaseRequestView({
           ) : null}
           {detail.can_reject ? (
             <ReasonForm
-              label={t('Reason for rejecting')}
+              label={t('Reason for Rejecting')}
               submitLabel={t('Reject')}
               confirmMessage={t(
                 'Reject this request? The requester is notified with your reason.',
@@ -301,7 +301,7 @@ export function PurchaseRequestView({
       </Card>
 
       {request.status === 'approved' ? (
-        <Card title={t('Expense draft')}>
+        <Card title={t('Expense Draft')}>
           <div className="grid gap-space-3">
             <p className="text-body">
               {t(
@@ -319,7 +319,7 @@ export function PurchaseRequestView({
               <VendorQuickAction
                 action={actions.retryExpense}
                 input={{ purchaseRequestId: request.id }}
-                label={t('Retry the expense draft')}
+                label={t('Retry the Expense Draft')}
               />
             ) : null}
           </div>
@@ -333,7 +333,7 @@ export function PurchaseRequestView({
       {detail.can_edit ? (
         <>
           <Card
-            title={t('Submit for approval')}
+            title={t('Submit for Approval')}
             description={t(
               canSubmit
                 ? 'Approvers are notified. Quotes are locked after this.'
@@ -347,7 +347,7 @@ export function PurchaseRequestView({
                   purchaseRequestId: request.id,
                   expectedVersion: request.version,
                 }}
-                label={t('Submit for approval')}
+                label={t('Submit for Approval')}
                 confirmMessage={t(
                   'Submit this request? Quotes cannot change afterwards.',
                 )}
@@ -355,17 +355,17 @@ export function PurchaseRequestView({
               />
             ) : null}
           </Card>
-          <Card title={t('Edit draft')}>
+          <Card title={t('Edit Draft')}>
             <PurchaseRequestForm request={request} actions={actions} />
           </Card>
         </>
       ) : null}
 
       {detail.can_cancel ? (
-        <Card title={t('Cancel request')}>
+        <Card title={t('Cancel Request')}>
           <ReasonForm
-            label={t('Reason (optional)')}
-            submitLabel={t('Cancel request')}
+            label={t('Reason (Optional)')}
+            submitLabel={t('Cancel Request')}
             confirmMessage={t('Cancel this request? It cannot be reopened.')}
             required={false}
             action={actions.cancel}

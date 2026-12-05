@@ -6,7 +6,7 @@ import { getMyMeetingActions } from '@/modules/meeting/server/operations';
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
-  title: 'My action items | Homeish',
+  title: 'My Action Items | Homeish',
   robots: { index: false, follow: false },
 };
 

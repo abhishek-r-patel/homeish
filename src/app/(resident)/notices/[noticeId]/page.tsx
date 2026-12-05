@@ -46,7 +46,7 @@ export default async function ResidentNoticeDetailPage({
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
         <Link className="text-body text-brand underline" href="/notices">
-          {t('Back to notices')}
+          {t('Back to Notices')}
         </Link>
         <h1 className="break-words text-title font-semibold">{notice.title}</h1>
         <NoticeStatusChips notice={notice} />
@@ -72,7 +72,7 @@ export default async function ResidentNoticeDetailPage({
               rel="noreferrer"
               target="_blank"
             >
-              {t('View attachment')}
+              {t('View Attachment')}
             </a>
           ) : null}
           {notice.expires_at ? (
@@ -89,7 +89,7 @@ export default async function ResidentNoticeDetailPage({
           className="text-body text-brand underline"
           href={`/admin/notices/${notice.id}`}
         >
-          {t('Open in notice management')}
+          {t('Open in Notice Management')}
         </Link>
       ) : null}
     </section>

@@ -101,7 +101,7 @@ export function ResidentDirectory({
   return (
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Resident directory')}</h1>
+        <h1 className="text-title font-semibold">{t('Resident Directory')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Find your neighbours by name or unit. Only details you are permitted to view appear here.',
@@ -113,7 +113,7 @@ export function ResidentDirectory({
         <ErrorPanel
           message={translateFeedback(failure.message)}
           referenceId={failure.referenceId}
-          title={t('Could not load directory results')}
+          title={t('Could Not Load Directory Results')}
         />
       ) : null}
       <fieldset className="grid min-w-0 gap-space-5">
@@ -129,7 +129,7 @@ export function ResidentDirectory({
             <SearchInput
               helpText={t('Searches only the names and units visible to you.')}
               id="directory-search"
-              label={t('Search by name or unit')}
+              label={t('Search by Name or Unit')}
               onChange={(event) => setQuery(event.currentTarget.value)}
               onClear={() => {
                 setQuery('');
@@ -172,7 +172,7 @@ export function ResidentDirectory({
                     : 'No resident entries are available to your account yet.',
                 )}
                 title={t(
-                  search ? 'No matching residents' : 'No residents to show',
+                  search ? 'No Matching Residents' : 'No Residents to Show',
                 )}
               />
             ) : (

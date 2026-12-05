@@ -2,7 +2,7 @@
 import { ExpenseAuditWorkspace } from '@/modules/expense/components/audit-workspace';
 
 export const metadata = {
-  title: 'Accounts audit tracker | Homeish',
+  title: 'Accounts Audit Tracker | Homeish',
   robots: { index: false, follow: false },
 };
 

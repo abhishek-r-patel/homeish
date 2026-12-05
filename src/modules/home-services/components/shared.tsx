@@ -115,7 +115,7 @@ export function HomeServicesRouteState({
                 </a>
               ) : null}
               <a href={returnHref} className={HOME_SERVICES_LINK_CLASS}>
-                {t('Back to your workspace')}
+                {t('Back to Your Workspace')}
               </a>
             </div>
           }

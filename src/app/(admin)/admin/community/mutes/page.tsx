@@ -6,7 +6,7 @@ import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityAdminActions } from '../action-set';
 
 export const metadata = {
-  title: 'Muted residents | Homeish',
+  title: 'Muted Residents | Homeish',
   robots: { index: false, follow: false },
 };
 

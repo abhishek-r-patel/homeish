@@ -68,7 +68,7 @@ function ProviderCard({ provider }: { provider: HomeServicesProvider }) {
             name: provider.name,
           })}
         >
-          {t('Details and ratings')}
+          {t('Details and Ratings')}
         </a>
       </div>
     </li>
@@ -94,7 +94,7 @@ export function HomeServicesDirectoryView({
   return (
     <section className="grid min-w-0 gap-space-4">
       <div className="grid gap-space-1">
-        <h1 className="text-title font-semibold">{t('Home services')}</h1>
+        <h1 className="text-title font-semibold">{t('Home Services')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Plumbers, electricians and other local help recommended by your society. Call providers directly; Homeish does not take bookings.',
@@ -103,7 +103,7 @@ export function HomeServicesDirectoryView({
       </div>
       {directory.providers.length === 0 ? (
         <EmptyState
-          title={t('No providers listed yet')}
+          title={t('No Providers Listed Yet')}
           description={t(
             'Your society administrators have not listed any home-service providers yet. Check back later.',
           )}
@@ -113,13 +113,13 @@ export function HomeServicesDirectoryView({
           <div className="grid gap-space-3 medium:grid-cols-2">
             <SelectInput
               id={`${id}-type`}
-              label={t('Service type')}
+              label={t('Service Type')}
               value={serviceType}
               onChange={(event) =>
                 setServiceType(event.target.value as HomeServiceType | 'all')
               }
               options={[
-                { value: 'all', label: t('All service types') },
+                { value: 'all', label: t('All Service Types') },
                 ...HOME_SERVICE_TYPES.map((value) => ({
                   value,
                   label: t(HOME_SERVICE_TYPE_LABELS[value]),
@@ -128,7 +128,7 @@ export function HomeServicesDirectoryView({
             />
             <SearchInput
               id={`${id}-search`}
-              label={t('Search by name, area or notes')}
+              label={t('Search by Name, Area or Notes')}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               onClear={() => setQuery('')}
@@ -151,7 +151,7 @@ export function HomeServicesDirectoryView({
           <HomeServicesTruncatedNote truncated={directory.truncated} />
           {shown.length === 0 ? (
             <EmptyState
-              title={t('No providers match')}
+              title={t('No Providers Match')}
               description={t('Try another service type or clear the search.')}
             />
           ) : (
@@ -180,13 +180,13 @@ function RatingForm({
   const [stars, setStars] = useState(mine ? String(mine.stars) : '');
   return (
     <Card
-      title={t(mine ? 'Your rating' : 'Rate this provider')}
+      title={t(mine ? 'Your Rating' : 'Rate This Provider')}
       description={t(
         'One rating per resident. You can change it at any time. Other residents see your comment without your name; administrators and committee members can see who wrote it.',
       )}
     >
       {mine?.comment_hidden ? (
-        <Banner tone="warning" title={t('Your comment is hidden')}>
+        <Banner tone="warning" title={t('Your Comment Is Hidden')}>
           {t(
             'An administrator hid your comment. Your stars still count. Only you and the administrators can see the comment.',
           )}
@@ -194,7 +194,7 @@ function RatingForm({
       ) : null}
       <ModuleActionForm
         action={actions.saveRating}
-        submitLabel={t(mine ? 'Update rating' : 'Save rating')}
+        submitLabel={t(mine ? 'Update Rating' : 'Save Rating')}
         input={(form) =>
           homeServicesRatingInputSchema.parse({
             providerId: detail.provider.id,
@@ -218,7 +218,7 @@ function RatingForm({
         <TextAreaInput
           id={`${id}-comment`}
           name="comment"
-          label={t('Comment (optional)')}
+          label={t('Comment (Optional)')}
           helpText={t(
             'Keep it short and about the work. Do not include phone numbers or personal details.',
           )}
@@ -244,7 +244,7 @@ export function HomeServicesProviderView({
   return (
     <section className="grid min-w-0 gap-space-4">
       <a href={backHref} className={HOME_SERVICES_LINK_CLASS}>
-        {t('Back to home services')}
+        {t('Back to Home Services')}
       </a>
       <div className="grid gap-space-1">
         <h1 className="text-title font-semibold break-words">
@@ -256,7 +256,7 @@ export function HomeServicesProviderView({
         </p>
       </div>
       {!detail.is_listed ? (
-        <Banner tone="warning" title={t('Not listed for residents')}>
+        <Banner tone="warning" title={t('Not Listed for Residents')}>
           {t(
             'Residents cannot see or rate this provider. It is awaiting approval, was not approved or has been archived.',
           )}
@@ -326,7 +326,7 @@ export function HomeServicesProviderView({
                       hidden: !comment.comment_hidden,
                     }}
                     label={t(
-                      comment.comment_hidden ? 'Show comment' : 'Hide comment',
+                      comment.comment_hidden ? 'Show Comment' : 'Hide Comment',
                     )}
                     confirmMessage={
                       comment.comment_hidden

@@ -25,11 +25,11 @@ import {
 } from '@/modules/billing/schemas/validation';
 
 const PHASING_LABELS = {
-  equal_monthly: 'Equal monthly',
+  equal_monthly: 'Equal Monthly',
   quarterly: 'Quarterly',
   half_yearly: 'Half-yearly',
-  first_month: 'First month',
-  custom: 'Month by month',
+  first_month: 'First Month',
+  custom: 'Month by Month',
 } as const;
 
 type DraftRow = {
@@ -163,7 +163,7 @@ export function ExpenseBudgetDraftForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Save draft')}
+      submitLabel={t('Save Draft')}
       input={() => ({
         financialYear: workspace.financial_year,
         lines: rows.map((row) => ({
@@ -184,7 +184,7 @@ export function ExpenseBudgetDraftForm({
       {(['income', 'spending'] as const).map((kind) => (
         <section className="grid min-w-0 gap-space-3" key={kind}>
           <h2 className="text-heading font-semibold">
-            {t(kind === 'income' ? 'Money in' : 'Spending')}
+            {t(kind === 'income' ? 'Money In' : 'Spending')}
           </h2>
           <div className="grid min-w-0 gap-space-4">
             {rows
@@ -200,7 +200,7 @@ export function ExpenseBudgetDraftForm({
                       <div className="self-end font-semibold">{row.name}</div>
                       <AmountInput
                         id={`${id}-${index}-annual`}
-                        label={t('Yearly amount')}
+                        label={t('Yearly Amount')}
                         value={row.annualRupees}
                         readOnly={row.phasing === 'custom'}
                         onChange={(event) =>

@@ -14,7 +14,7 @@ import { getPettyCash } from '@/modules/expense/server/reconciliation-operations
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Petty cash | Homeish',
+  title: 'Petty Cash | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -54,16 +54,16 @@ export default async function PettyCashPage() {
           href={staffView ? '/admin/expenses' : '/'}
           className="text-brand underline"
         >
-          {staffView ? t('Back to accounts') : t('Back to home')}
+          {staffView ? t('Back to Accounts') : t('Back to Home')}
         </Link>
-        <h1 className="text-title font-semibold">{t('Petty cash')}</h1>
+        <h1 className="text-title font-semibold">{t('Petty Cash')}</h1>
         <p>
           {t(
             'Counts are compared with the book. Differences are shown, never posted.',
           )}
         </p>
         {!view.account ? (
-          <Card title={t('Petty cash is not set up')}>
+          <Card title={t('Petty Cash Is Not Set Up')}>
             <p>
               {t(
                 'An administrator marks the cash account as petty cash and names a custodian in accounts setup.',
@@ -74,7 +74,7 @@ export default async function PettyCashPage() {
           <>
             <div className="grid min-w-0 gap-space-3 medium:grid-cols-2">
               <StatTile
-                label={t('Book amount today')}
+                label={t('Book Amount Today')}
                 value={formatSigned(view.book_paise ?? 0)}
                 context={view.account.name}
               />
@@ -84,14 +84,14 @@ export default async function PettyCashPage() {
               />
             </div>
             {view.can_record ? (
-              <Card title={t('Record a count')}>
+              <Card title={t('Record a Count')}>
                 <CashCountForm
                   today={view.today}
                   openingOn={view.account.opening_on}
                 />
               </Card>
             ) : null}
-            <Card title={t('Cash counts')}>
+            <Card title={t('Cash Counts')}>
               {view.counts.length ? (
                 <ul className="grid min-w-0 gap-space-3">
                   {view.counts.map((count) => (
@@ -130,7 +130,7 @@ export default async function PettyCashPage() {
                 <p>{t('No counts recorded yet.')}</p>
               )}
             </Card>
-            <Card title={t('Custodian history')}>
+            <Card title={t('Custodian History')}>
               {view.history.length ? (
                 <ul className="grid min-w-0 gap-space-2">
                   {view.history.map((row) => (

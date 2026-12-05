@@ -219,7 +219,7 @@ export function PatrolScanPanel({ action }: { action: ModuleFormAction }) {
               variant="secondary"
               onClick={() => setScanning(false)}
             >
-              {t('Stop camera')}
+              {t('Stop Camera')}
             </Button>
           </>
         ) : (
@@ -238,7 +238,7 @@ export function PatrolScanPanel({ action }: { action: ModuleFormAction }) {
               setScanning(true);
             }}
           >
-            {t('Scan checkpoint QR code')}
+            {t('Scan Checkpoint QR Code')}
           </Button>
         )}
         {supported === false ? (
@@ -265,7 +265,7 @@ export function PatrolScanPanel({ action }: { action: ModuleFormAction }) {
       <ModuleActionForm
         action={action}
         idempotent
-        submitLabel={t('Record checkpoint')}
+        submitLabel={t('Record Checkpoint')}
         input={(form, clientRequestId) =>
           patrolScanInputSchema.parse({
             code: String(form.get('code') ?? ''),
@@ -277,7 +277,7 @@ export function PatrolScanPanel({ action }: { action: ModuleFormAction }) {
         <TextInput
           id={`${id}-code`}
           name="code"
-          label={t('Or type the checkpoint code')}
+          label={t('Or Type the Checkpoint Code')}
           helpText={t(
             'The 6 letters and numbers printed under the QR code, for example K7M 2QX.',
           )}

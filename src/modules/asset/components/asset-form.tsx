@@ -115,7 +115,7 @@ export function AssetForm({
     <ModuleActionForm
       action={actions.saveAsset}
       idempotent
-      submitLabel={t(asset ? 'Save asset' : 'Add asset')}
+      submitLabel={t(asset ? 'Save Asset' : 'Add Asset')}
       onSaved={(data) => {
         const saved = z.uuid().safeParse(data);
         if (saved.success) onSaved?.(saved.data);
@@ -156,19 +156,19 @@ export function AssetForm({
         required
         defaultValue={asset?.category_id ?? ''}
         options={[
-          { value: '', label: t('Choose a category') },
+          { value: '', label: t('Choose a Category') },
           ...categories.map((category) => ({
             value: category.id,
             label: category.active
               ? category.name
-              : t('{name} (inactive)', { name: category.name }),
+              : t('{name} (Inactive)', { name: category.name }),
           })),
         ]}
       />
       <TextInput
         id={`${id}-name`}
         name="name"
-        label={t('Asset name')}
+        label={t('Asset Name')}
         helpText={t('For example Lift A1 or Borewell pump 2.')}
         required
         maxLength={120}
@@ -199,7 +199,7 @@ export function AssetForm({
       <TextInput
         id={`${id}-make`}
         name="make"
-        label={t('Make (optional)')}
+        label={t('Make (Optional)')}
         maxLength={80}
         defaultValue={asset?.make ?? ''}
         autoComplete="off"
@@ -207,7 +207,7 @@ export function AssetForm({
       <TextInput
         id={`${id}-model`}
         name="model"
-        label={t('Model (optional)')}
+        label={t('Model (Optional)')}
         maxLength={80}
         defaultValue={asset?.model ?? ''}
         autoComplete="off"
@@ -215,15 +215,15 @@ export function AssetForm({
       <TextInput
         id={`${id}-serial`}
         name="serialNumber"
-        label={t('Serial number (optional)')}
+        label={t('Serial Number (Optional)')}
         maxLength={80}
         defaultValue={asset?.serial_number ?? ''}
         autoComplete="off"
       />
       <OptionalDate
         id={`${id}-purchase-date`}
-        label={t('Purchase date (optional)')}
-        clearLabel={t('purchase date')}
+        label={t('Purchase Date (Optional)')}
+        clearLabel={t('Purchase Date')}
         value={purchaseDate}
         onChange={setPurchaseDate}
         max={options.today}
@@ -231,7 +231,7 @@ export function AssetForm({
       <AmountInput
         id={`${id}-cost`}
         name="purchaseCost"
-        label={t('Purchase cost (optional)')}
+        label={t('Purchase Cost (Optional)')}
         defaultValue={
           asset?.purchase_cost_paise != null
             ? paiseToRupeesInput(asset.purchase_cost_paise)
@@ -241,15 +241,15 @@ export function AssetForm({
       <TextInput
         id={`${id}-supplier`}
         name="supplier"
-        label={t('Supplier (optional)')}
+        label={t('Supplier (Optional)')}
         maxLength={120}
         defaultValue={asset?.supplier ?? ''}
         autoComplete="off"
       />
       <OptionalDate
         id={`${id}-warranty`}
-        label={t('Warranty end date (optional)')}
-        clearLabel={t('warranty end date')}
+        label={t('Warranty End Date (Optional)')}
+        clearLabel={t('Warranty End Date')}
         helpText={t('The register flags warranties ending within 30 days.')}
         value={warrantyEndDate}
         onChange={setWarrantyEndDate}
@@ -259,16 +259,16 @@ export function AssetForm({
         <SelectInput
           id={`${id}-amc`}
           name="amcContractId"
-          label={t('AMC contract (optional)')}
+          label={t('AMC Contract (Optional)')}
           helpText={t(
             "Linking shows the contract's service visits in this asset's history. Contracts are managed in AMC.",
           )}
           defaultValue={asset?.amc_contract_id ?? ''}
           options={[
-            { value: '', label: t('No AMC contract') },
+            { value: '', label: t('No AMC Contract') },
             ...options.amc_contracts.map((contract) => ({
               value: contract.id,
-              label: t('{asset} – {vendor} (ends {date})', {
+              label: t('{asset} – {vendor} (Ends {date})', {
                 asset: contract.asset_label,
                 vendor: contract.vendor_name,
                 date: assetDisplayDate(contract.end_date, locale),
@@ -280,7 +280,7 @@ export function AssetForm({
       <TextAreaInput
         id={`${id}-notes`}
         name="notes"
-        label={t('Notes (optional)')}
+        label={t('Notes (Optional)')}
         maxLength={1000}
         defaultValue={asset?.notes ?? ''}
       />
@@ -307,13 +307,13 @@ export function AssetFormView({
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
         <a href={backHref} className={ASSET_LINK_CLASS}>
-          {t(asset ? 'Back to the asset' : 'Back to the register')}
+          {t(asset ? 'Back to the Asset' : 'Back to the Register')}
         </a>
         <h1 className="text-title font-semibold break-words">
-          {asset ? t('Edit {name}', { name: asset.name }) : t('Add an asset')}
+          {asset ? t('Edit {name}', { name: asset.name }) : t('Add an Asset')}
         </h1>
       </header>
-      <Card title={t('Asset details')}>
+      <Card title={t('Asset Details')}>
         {hasCategory ? (
           <AssetForm
             asset={asset}
@@ -323,7 +323,7 @@ export function AssetFormView({
           />
         ) : (
           <EmptyState
-            title={t('Add a category first')}
+            title={t('Add a Category First')}
             description={t(
               'Every asset belongs to a category, such as Lifts or Pumps.',
             )}
@@ -332,7 +332,7 @@ export function AssetFormView({
                 href={`${ASSET_BASE_HREF}/categories`}
                 className={ASSET_LINK_CLASS}
               >
-                {t('Manage categories')}
+                {t('Manage Categories')}
               </a>
             }
           />

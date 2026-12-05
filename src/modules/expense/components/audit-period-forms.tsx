@@ -32,7 +32,7 @@ export function ExpenseAuditWarningForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Acknowledge and continue')}
+      submitLabel={t('Acknowledge and Continue')}
       input={(data) => ({ acknowledged: data.get('acknowledged') === 'on' })}
     >
       <p>{t(EXPENSE_AGM_WARNING)}</p>
@@ -40,7 +40,7 @@ export function ExpenseAuditWarningForm({
         id={`${id}-ack`}
         name="acknowledged"
         label={t(
-          'I understand the warning and will use this only as a tracker and draft.',
+          'I Understand the Warning and Will Use This Only as a Tracker and Draft.',
         )}
         required
       />
@@ -65,7 +65,7 @@ export function ExpenseAuditYearForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t(year ? 'Save audit year' : 'Start audit year')}
+      submitLabel={t(year ? 'Save Audit Year' : 'Start Audit Year')}
       input={(data) => ({
         yearId: year?.id ?? null,
         financialYearStart,
@@ -85,7 +85,7 @@ export function ExpenseAuditYearForm({
       <div className="grid min-w-0 gap-space-3 medium:grid-cols-2">
         <TextInput
           id={`${id}-auditor`}
-          label={t('Auditor name')}
+          label={t('Auditor Name')}
           name="auditorName"
           required
           maxLength={120}
@@ -101,7 +101,7 @@ export function ExpenseAuditYearForm({
         />
         <TextInput
           id={`${id}-appointed`}
-          label={t('Appointment date')}
+          label={t('Appointment Date')}
           name="appointedOn"
           type="date"
           required
@@ -109,18 +109,18 @@ export function ExpenseAuditYearForm({
         />
         <TextInput
           id={`${id}-reference`}
-          label={t('Appointment decision reference')}
+          label={t('Appointment Decision Reference')}
           name="appointmentReference"
           maxLength={160}
           defaultValue={year?.appointment_reference ?? ''}
         />
         <SelectInput
           id={`${id}-document`}
-          label={t('Appointment P19 document')}
+          label={t('Appointment P19 Document')}
           name="appointmentDocumentId"
           defaultValue={year?.appointment_document_id ?? ''}
           options={[
-            { value: '', label: t('No linked document') },
+            { value: '', label: t('No Linked Document') },
             ...documents.map((document) => ({
               value: document.id,
               label: document.title,
@@ -129,32 +129,32 @@ export function ExpenseAuditYearForm({
         />
         <TextInput
           id={`${id}-received`}
-          label={t('Report received on')}
+          label={t('Report Received On')}
           name="reportReceivedOn"
           type="date"
           defaultValue={year?.report_received_on ?? ''}
         />
         <TextInput
           id={`${id}-agm`}
-          label={t('Placed before AGM on')}
+          label={t('Placed Before AGM On')}
           name="placedBeforeAgmOn"
           type="date"
           defaultValue={year?.placed_before_agm_on ?? ''}
         />
         <TextInput
           id={`${id}-filed`}
-          label={t('Filed on')}
+          label={t('Filed On')}
           name="filedOn"
           type="date"
           defaultValue={year?.filed_on ?? ''}
         />
         <SelectInput
           id={`${id}-opinion`}
-          label={t('Opinion copied from the report')}
+          label={t('Opinion Copied from the Report')}
           name="opinion"
           defaultValue={year?.opinion ?? ''}
           options={[
-            { value: '', label: t('Not recorded') },
+            { value: '', label: t('Not Recorded') },
             { value: 'unmodified', label: t('Unmodified') },
             { value: 'qualified', label: t('Qualified') },
             { value: 'adverse', label: t('Adverse') },
@@ -165,7 +165,7 @@ export function ExpenseAuditYearForm({
       </div>
       <TextAreaInput
         id={`${id}-opinion-text`}
-        label={t('Opinion text from the source report')}
+        label={t('Opinion Text from the Source Report')}
         name="opinionText"
         maxLength={4000}
         defaultValue={year?.opinion_text ?? ''}

@@ -135,7 +135,7 @@ export function VehicleForm({
       ) : (
         <SelectInput
           id="vehicle-target"
-          label={t('Household unit')}
+          label={t('Household Unit')}
           name="target"
           options={options}
           placeholder={t('Choose a unit')}
@@ -145,7 +145,7 @@ export function VehicleForm({
       <SelectInput
         defaultValue={vehicle?.vehicle_type ?? 'car'}
         id={`vehicle-type-${vehicle?.id ?? 'new'}`}
-        label={t('Vehicle type')}
+        label={t('Vehicle Type')}
         name="vehicleType"
         options={[
           { label: t('Car'), value: 'car' },
@@ -158,7 +158,7 @@ export function VehicleForm({
         autoComplete="off"
         defaultValue={vehicle?.registration_number}
         id={`vehicle-registration-${vehicle?.id ?? 'new'}`}
-        label={t('Registration number')}
+        label={t('Registration Number')}
         maxLength={32}
         name="registrationNumber"
         required
@@ -166,12 +166,12 @@ export function VehicleForm({
       <TextInput
         defaultValue={vehicle?.tag_number ?? ''}
         id={`vehicle-tag-${vehicle?.id ?? 'new'}`}
-        label={t('Parking tag (optional)')}
+        label={t('Parking Tag (Optional)')}
         maxLength={40}
         name="tagNumber"
       />
       <Button disabled={pending} loading={pending} type="submit">
-        {t(vehicle ? 'Save vehicle' : 'Add vehicle')}
+        {t(vehicle ? 'Save Vehicle' : 'Add Vehicle')}
       </Button>
       <ActionMessage result={result} />
     </form>
@@ -206,7 +206,7 @@ export function ContactForm({
       <TextInput
         defaultValue={contact?.full_name}
         id={`contact-name-${contact?.id ?? household.unit_id}`}
-        label={t('Contact name')}
+        label={t('Contact Name')}
         maxLength={120}
         name="fullName"
         required
@@ -223,13 +223,13 @@ export function ContactForm({
         autoComplete="tel"
         defaultValue={contact?.phone}
         id={`contact-phone-${contact?.id ?? household.unit_id}`}
-        label={t('Phone number')}
+        label={t('Phone Number')}
         name="phone"
         required
         type="tel"
       />
       <Button disabled={pending} loading={pending} type="submit">
-        {t(contact ? 'Save contact' : 'Add emergency contact')}
+        {t(contact ? 'Save Contact' : 'Add Emergency Contact')}
       </Button>
       <ActionMessage result={result} />
     </form>
@@ -254,7 +254,7 @@ export function DeactivateVehicleForm({
         type="submit"
         variant="destructive"
       >
-        {t('Deactivate vehicle')}
+        {t('Deactivate Vehicle')}
       </Button>
       <ActionMessage result={result} />
     </form>
@@ -279,7 +279,7 @@ export function DeactivateContactForm({
         type="submit"
         variant="destructive"
       >
-        {t('Deactivate contact')}
+        {t('Deactivate Contact')}
       </Button>
       <ActionMessage result={result} />
     </form>

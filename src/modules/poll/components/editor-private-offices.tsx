@@ -38,7 +38,7 @@ export function PollPrivateOfficesEditor({
           <TextInput
             id={`${id}-office-${officeIndex}`}
             name={`office-${officeIndex}`}
-            label={t('Office name')}
+            label={t('Office Name')}
             value={office.name}
             onChange={(event) =>
               setOffices((current) =>
@@ -127,7 +127,7 @@ export function PollPrivateOfficesEditor({
               type="button"
               variant="secondary"
             >
-              {t('Add candidate')}
+              {t('Add Candidate')}
             </Button>
           ) : null}
           {offices.length > 1 ? (
@@ -140,7 +140,7 @@ export function PollPrivateOfficesEditor({
               type="button"
               variant="tertiary"
             >
-              {t('Remove office')}
+              {t('Remove Office')}
             </Button>
           ) : null}
         </fieldset>
@@ -156,7 +156,7 @@ export function PollPrivateOfficesEditor({
           type="button"
           variant="secondary"
         >
-          {t('Add office')}
+          {t('Add Office')}
         </Button>
       ) : null}
     </div>

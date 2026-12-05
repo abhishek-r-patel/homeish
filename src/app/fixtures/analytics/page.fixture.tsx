@@ -148,7 +148,7 @@ function buildDashboard(range: AnalyticsRange): AnalyticsDashboard {
       kind: 'breakdown',
       unit: 'rating',
       series: [
-        { key: 'average', label: 'Average rating' },
+        { key: 'average', label: 'Average Rating' },
         { key: 'ratings', label: 'Ratings' },
       ],
       items: [
@@ -320,11 +320,11 @@ function Fixture() {
             }
             kind="denied"
             returnHref={BASE_PATH}
-            returnLabel="Back to analytics"
+            returnLabel="Back to Analytics"
           />
         ) : screen === 'error' ? (
           <ErrorPanel
-            title="Could not load analytics"
+            title="Could Not Load Analytics"
             message="Nothing has changed. Try again in a moment."
             action={
               <Button
@@ -332,7 +332,7 @@ function Fixture() {
                 type="button"
                 variant="secondary"
               >
-                Try again
+                Try Again
               </Button>
             }
           />

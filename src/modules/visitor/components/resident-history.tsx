@@ -87,7 +87,7 @@ export function ResidentVisitorHistory({
         )}
       </Card>
 
-      <Card title={t('Visitor history')}>
+      <Card title={t('Visitor History')}>
         {entries.length ? (
           <ol className="grid gap-space-3">
             {entries.map((entry) => (

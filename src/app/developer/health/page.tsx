@@ -155,7 +155,7 @@ export default async function DeveloperHealthPage() {
     return (
       <ErrorPanel
         message="The health summary could not be read. Try again or review the error logs."
-        title="Platform health is unavailable"
+        title="Platform Health Is Unavailable"
       />
     );
   }
@@ -187,7 +187,7 @@ export default async function DeveloperHealthPage() {
         ))}
       </div>
       <div className="grid gap-space-4 expanded:grid-cols-2">
-        <Card title="Most affected routes">
+        <Card title="Most Affected Routes">
           {summary.topRoutes.length === 0 ? (
             <p className="text-body text-ink-muted">
               No route errors in the last 24 hours.
@@ -206,7 +206,7 @@ export default async function DeveloperHealthPage() {
             </ol>
           )}
         </Card>
-        <Card title="Societies with most errors">
+        <Card title="Societies with Most Errors">
           {summary.societyErrors.length === 0 ? (
             <p className="text-body text-ink-muted">
               No society errors in the last 24 hours.
@@ -234,7 +234,7 @@ export default async function DeveloperHealthPage() {
             </ol>
           )}
         </Card>
-        <Card title="Daily jobs">
+        <Card title="Daily Jobs">
           <div className="grid gap-space-2">
             <p className="text-body-strong">
               {dailyJobHealth.isFresh

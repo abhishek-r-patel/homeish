@@ -78,7 +78,7 @@ export function BuildingFloorEditor({
             <>
               <TextInput
                 id="floor-label"
-                label={t('Floor name')}
+                label={t('Floor Name')}
                 maxLength={30}
                 placeholder={defaultFloorName(floor.level)}
                 helpText={t(
@@ -97,19 +97,19 @@ export function BuildingFloorEditor({
               />
               <SelectInput
                 id="floor-use"
-                label={t('Floor use')}
+                label={t('Floor Use')}
                 value={floor.whole ? floor.spaces[0]!.kind : 'separate'}
                 options={[
-                  { value: 'separate', label: t('Separate spaces') },
-                  { value: 'parking', label: t('Whole floor: Parking') },
-                  { value: 'amenity', label: t('Whole floor: Amenity') },
+                  { value: 'separate', label: t('Separate Spaces') },
+                  { value: 'parking', label: t('Whole Floor: Parking') },
+                  { value: 'amenity', label: t('Whole Floor: Amenity') },
                   {
                     value: 'shop',
-                    label: t('Whole floor: Shop / commercial'),
+                    label: t('Whole Floor: Shop / Commercial'),
                   },
                   {
                     value: 'service',
-                    label: t('Whole floor: Service room'),
+                    label: t('Whole Floor: Service Room'),
                   },
                 ]}
                 onChange={(event) =>
@@ -125,7 +125,7 @@ export function BuildingFloorEditor({
               {floor.whole ? (
                 <TextInput
                   id="floor-whole-name"
-                  label={t('Name shown on the layout')}
+                  label={t('Name Shown on the Layout')}
                   maxLength={40}
                   placeholder={
                     floor.spaces[0]!.kind === 'upper'
@@ -146,17 +146,17 @@ export function BuildingFloorEditor({
               ) : null}
               <fieldset className="grid gap-space-3 rounded-md border border-rule p-space-3">
                 <legend className="px-space-1 text-body-strong">
-                  {t('Copy this floor’s layout')}
+                  {t('Copy This Floor’s Layout')}
                 </legend>
                 <div className="grid gap-space-3 medium:grid-cols-2">
                   {(['from', 'to'] as const).map((end) => (
                     <SelectInput
                       key={end}
                       id={`copy-${end}`}
-                      label={t(end === 'from' ? 'From floor' : 'To floor')}
+                      label={t(end === 'from' ? 'From Floor' : 'To Floor')}
                       value={copyRange[end]}
                       options={[
-                        { value: '', label: t('Choose a floor') },
+                        { value: '', label: t('Choose a Floor') },
                         ...[...floors].reverse().map((item) => ({
                           value: String(item.level),
                           label: floorName(item),
@@ -190,7 +190,7 @@ export function BuildingFloorEditor({
                       )
                     }
                   >
-                    {t('Copy layout to floors')}
+                    {t('Copy Layout to Floors')}
                   </Button>
                 </div>
               </fieldset>
@@ -204,7 +204,7 @@ export function BuildingFloorEditor({
                     if (!('error' in result)) setSelection(null);
                   }}
                 >
-                  {t('Remove floor')}
+                  {t('Remove Floor')}
                 </Button>
                 <Button onClick={closeEditor}>{t('Done')}</Button>
               </div>
@@ -255,7 +255,7 @@ export function BuildingSpaceEditor({
       onOpenChange={(open) => (open ? null : closeEditor())}
       title={
         floor && space
-          ? t('{floor} · spot {spot}', {
+          ? t('{floor} · Spot {spot}', {
               floor: floorName(floor),
               spot: spaceIndex + 1,
             })
@@ -295,7 +295,7 @@ export function BuildingSpaceEditor({
             <>
               <SelectInput
                 id="space-kind"
-                label={t('Space type')}
+                label={t('Space Type')}
                 value={space.kind === 'upper' ? 'unit' : space.kind}
                 options={SPACE_KINDS.map((kind) => ({
                   value: kind,
@@ -317,7 +317,7 @@ export function BuildingSpaceEditor({
               space.kind !== 'gap' ? (
                 <TextInput
                   id="space-name"
-                  label={t('Name shown on the layout')}
+                  label={t('Name Shown on the Layout')}
                   maxLength={40}
                   placeholder={kindName(space.kind)}
                   value={space.name}
@@ -354,7 +354,7 @@ export function BuildingSpaceEditor({
                     }
                   />
                   {t(
-                    'Duplex: this unit also uses the same spot on the floor above',
+                    'Duplex: This Unit Also Uses the Same Spot on the Floor Above',
                   )}
                 </label>
               ) : null}
@@ -366,7 +366,7 @@ export function BuildingSpaceEditor({
                     apply(moveSpace(draft, floor.key, space.key, -1))
                   }
                 >
-                  {t('Move left')}
+                  {t('Move Left')}
                 </Button>
                 <Button
                   variant="secondary"
@@ -375,7 +375,7 @@ export function BuildingSpaceEditor({
                     apply(moveSpace(draft, floor.key, space.key, 1))
                   }
                 >
-                  {t('Move right')}
+                  {t('Move Right')}
                 </Button>
               </div>
               {feedback}
@@ -388,7 +388,7 @@ export function BuildingSpaceEditor({
                     if (!('error' in result)) setSelection(null);
                   }}
                 >
-                  {t('Remove spot')}
+                  {t('Remove Spot')}
                 </Button>
                 <Button onClick={closeEditor}>{t('Done')}</Button>
               </div>

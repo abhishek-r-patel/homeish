@@ -64,7 +64,7 @@ export async function ReportsSection({
         description={t(
           'Bills are counted by due date and collections by payment date.',
         )}
-        title={t('Report period')}
+        title={t('Report Period')}
       >
         <form
           action="/admin/billing"
@@ -138,7 +138,7 @@ export async function ReportsSection({
       </div>
       <Card
         description={t('Units with the highest overdue balance today.')}
-        title={t('Top defaulters')}
+        title={t('Top Defaulters')}
       >
         {dashboard.top_defaulters.length ? (
           <ol className="grid gap-space-2">
@@ -171,7 +171,7 @@ export async function ReportsSection({
         )}
       </Card>
       <Card
-        title={t('Collections by payment mode')}
+        title={t('Collections by Payment Mode')}
         description={t('Confirmed payments dated in period')}
       >
         <dl className="grid gap-space-2">
@@ -201,7 +201,7 @@ export async function ReportsSection({
         </dl>
       </Card>
       <Card
-        title={t('Wing totals')}
+        title={t('Wing Totals')}
         description={t('Bills for the selected months, with current balances.')}
       >
         {!summary.block_totals.length ? (
@@ -214,7 +214,7 @@ export async function ReportsSection({
                 key={row.block_id ?? 'unassigned'}
               >
                 <h3 className="text-body-strong">
-                  {row.block_name ?? t('No wing assigned')}
+                  {row.block_name ?? t('No Wing Assigned')}
                 </h3>
                 <dl className="flex flex-wrap gap-space-3">
                   <div>
@@ -236,7 +236,7 @@ export async function ReportsSection({
         )}
       </Card>
       <Card
-        title={t('Bill status summary')}
+        title={t('Bill Status Summary')}
         description={t('Bills for the selected months, with current balances.')}
       >
         <ul className="grid gap-space-2">
@@ -273,7 +273,7 @@ export async function ReportsSection({
         </ul>
       </Card>
       <StatTile
-        label={t('Unapplied advance credit')}
+        label={t('Unapplied Advance Credit')}
         value={money(summary.unapplied_credit_paise)}
         context={t('As of {date}', { date: formatDate(summary.credit_as_of) })}
       />

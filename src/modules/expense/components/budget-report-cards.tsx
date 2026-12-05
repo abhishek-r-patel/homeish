@@ -29,7 +29,7 @@ export function BudgetReportCards({
   return (
     <>
       <Card
-        title={t('Budget against actual')}
+        title={t('Budget Against Actual')}
         description={t('Plan and actual figures are shown to {date}.', {
           date: report.as_of,
         })}
@@ -40,7 +40,7 @@ export function BudgetReportCards({
         >
           <input type="hidden" name="year" value={financialYear} />
           <label className="grid gap-space-1">
-            {t('As of')}
+            {t('As Of')}
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
               type="date"
@@ -58,7 +58,7 @@ export function BudgetReportCards({
             className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold"
             type="submit"
           >
-            {t('Update report')}
+            {t('Update Report')}
           </button>
         </form>
         <ExpenseBudgetReportTable locale={locale} report={report} />
@@ -67,17 +67,17 @@ export function BudgetReportCards({
             className="text-brand underline"
             href={`/api/expense/export?${budgetExport}&format=csv`}
           >
-            {t('Download budget CSV')}
+            {t('Download Budget CSV')}
           </a>
           <a
             className="text-brand underline"
             href={`/api/expense/export?${budgetExport}&format=pdf`}
           >
-            {t('Download budget PDF')}
+            {t('Download Budget PDF')}
           </a>
         </div>
       </Card>
-      <Card title={t('Month by head')}>
+      <Card title={t('Month by Head')}>
         <div className="overflow-x-auto">
           <table className="min-w-[64rem] w-full border-collapse text-caption">
             <thead>
@@ -141,7 +141,7 @@ export function BudgetReportCards({
         </div>
       </Card>
       <Card
-        title={t('Cash flow')}
+        title={t('Cash Flow')}
         description={t(
           'Cash flow is separate from the budget difference and any surplus.',
         )}
@@ -165,10 +165,10 @@ export function BudgetReportCards({
                 <th className="sticky left-0 bg-surface p-space-2">
                   {t('Month')}
                 </th>
-                <th className="p-space-2 text-right">{t('Money in')}</th>
-                <th className="p-space-2 text-right">{t('Money out')}</th>
+                <th className="p-space-2 text-right">{t('Money In')}</th>
+                <th className="p-space-2 text-right">{t('Money Out')}</th>
                 <th className="p-space-2 text-right">{t('Net')}</th>
-                <th className="p-space-2 text-right">{t('Running net')}</th>
+                <th className="p-space-2 text-right">{t('Running Net')}</th>
               </tr>
             </thead>
             <tbody>

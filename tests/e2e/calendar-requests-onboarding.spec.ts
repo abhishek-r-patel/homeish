@@ -7,7 +7,7 @@ test('shows P55 feature, calendar and developer controls accessibly', async ({
 }) => {
   await page.goto('/fixtures/calendar-requests-onboarding');
   await expect(
-    page.getByRole('heading', { name: 'Homeish features' }),
+    page.getByRole('heading', { name: 'Homeish Features' }),
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Visitor Management' }),
@@ -19,7 +19,7 @@ test('shows P55 feature, calendar and developer controls accessibly', async ({
   await expect(
     page.getByRole('link', { name: 'Monthly meeting' }),
   ).toBeVisible();
-  await expect(page.getByText('Agreed modules')).toBeVisible();
+  await expect(page.getByText('Agreed Modules')).toBeVisible();
   await expect(page.getByText('Synthetic Society · metering')).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

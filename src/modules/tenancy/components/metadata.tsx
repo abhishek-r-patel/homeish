@@ -30,7 +30,7 @@ export function TenancyMetadataControls({
       {detail.move.kind === 'move_in' ? (
         <ModuleActionForm
           action={saveTenancyAgreementMetadataAction}
-          submitLabel={t('Save agreement metadata')}
+          submitLabel={t('Save Agreement Metadata')}
           input={(form) =>
             tenancyAgreementMetadataInputSchema.parse({
               moveId: detail.move.id,
@@ -44,16 +44,16 @@ export function TenancyMetadataControls({
           <SelectInput
             id={`${prefix}-agreement-type`}
             name="agreementType"
-            label={t('Agreement type')}
+            label={t('Agreement Type')}
             defaultValue={progress.agreement.type ?? 'rental'}
             options={[
               { value: 'rental', label: t('Rental') },
               {
                 value: 'leave_and_licence',
-                label: t('Leave and licence'),
+                label: t('Leave and Licence'),
               },
-              { value: 'company_lease', label: t('Company lease') },
-              { value: 'paying_guest', label: t('Paying guest') },
+              { value: 'company_lease', label: t('Company Lease') },
+              { value: 'paying_guest', label: t('Paying Guest') },
               { value: 'other', label: t('Other') },
             ]}
           />
@@ -61,7 +61,7 @@ export function TenancyMetadataControls({
             id={`${prefix}-starts-on`}
             name="startsOn"
             type="date"
-            label={t('Agreement start date')}
+            label={t('Agreement Start Date')}
             defaultValue={progress.agreement.starts_on ?? ''}
             required
           />
@@ -69,7 +69,7 @@ export function TenancyMetadataControls({
             id={`${prefix}-expires-on`}
             name="expiresOn"
             type="date"
-            label={t('Agreement expiry date')}
+            label={t('Agreement Expiry Date')}
             defaultValue={progress.agreement.expires_on ?? ''}
             required
           />
@@ -78,7 +78,7 @@ export function TenancyMetadataControls({
       {progress.verification_tracking_enabled ? (
         <ModuleActionForm
           action={saveTenancyVerificationAction}
-          submitLabel={t('Save verification status')}
+          submitLabel={t('Save Verification Status')}
           input={(form) =>
             tenancyVerificationInputSchema.parse({
               moveId: detail.move.id,
@@ -92,7 +92,7 @@ export function TenancyMetadataControls({
           <SelectInput
             id={`${prefix}-verification-status`}
             name="status"
-            label={t('Verification status')}
+            label={t('Verification Status')}
             defaultValue={progress.verification.status ?? 'pending'}
             options={[
               { value: 'pending', label: t('Pending') },
@@ -104,14 +104,14 @@ export function TenancyMetadataControls({
             id={`${prefix}-recorded-on`}
             name="recordedOn"
             type="date"
-            label={t('Verification date')}
+            label={t('Verification Date')}
             defaultValue={progress.verification.checked_on ?? ''}
             required
           />
           <TextInput
             id={`${prefix}-reference`}
             name="reference"
-            label={t('Verification reference')}
+            label={t('Verification Reference')}
             maxLength={120}
             defaultValue={progress.verification.reference ?? ''}
             required

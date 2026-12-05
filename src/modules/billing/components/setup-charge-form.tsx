@@ -109,7 +109,7 @@ export function ChargeForm({
               : undefined
           }
           id="billing-charge-name"
-          label={t('Charge name')}
+          label={t('Charge Name')}
           maxLength={120}
           minLength={2}
           name="name"
@@ -119,7 +119,7 @@ export function ChargeForm({
           className="grid gap-space-1 text-body-strong"
           htmlFor="billing-charge-method"
         >
-          {t('Calculation method')}
+          {t('Calculation Method')}
           <select
             className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
             id="billing-charge-method"
@@ -143,7 +143,7 @@ export function ChargeForm({
           </select>
         </label>
         <label className="grid gap-space-1 text-body-strong">
-          {t('Apply to')}
+          {t('Apply To')}
           <select
             className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
             defaultValue={charge?.eligibility ?? 'all'}
@@ -159,14 +159,14 @@ export function ChargeForm({
         {method === 'percent_of_charge' ? (
           <>
             <label className="grid gap-space-1 text-body-strong">
-              {t('Base charge')}
+              {t('Base Charge')}
               <select
                 className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
                 defaultValue={charge?.base_charge_type_id ?? ''}
                 name="baseChargeTypeId"
                 required
               >
-                <option value="">{t('Choose a base charge')}</option>
+                <option value="">{t('Choose a Base Charge')}</option>
                 {charges
                   .filter(
                     (base) =>
@@ -184,7 +184,7 @@ export function ChargeForm({
             <TextInput
               id="billing-charge-percent"
               name="percentRate"
-              label={t('Percentage rate (%)')}
+              label={t('Percentage Rate (%)')}
               inputMode="decimal"
               maxLength={6}
               required
@@ -218,8 +218,8 @@ export function ChargeForm({
             inputMode="decimal"
             label={
               method === 'per_sqft'
-                ? t('Rate per square foot (INR)')
-                : t('Amount per unit (INR)')
+                ? t('Rate per Square Foot (INR)')
+                : t('Amount per Unit (INR)')
             }
             maxLength={32}
             name="amountRupees"
@@ -232,7 +232,7 @@ export function ChargeForm({
             name="active"
             type="checkbox"
           />
-          {t('Active for future bill generation')}
+          {t('Active for Future Bill Generation')}
         </label>
         <p className="text-caption text-ink-muted">
           {t(

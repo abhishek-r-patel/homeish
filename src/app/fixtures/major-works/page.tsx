@@ -347,8 +347,8 @@ export default function MajorWorksFixturePage() {
         Development-only simulated actions. No database writes.
       </Banner>
       <h1 className="text-title font-semibold">Major works controls</h1>
-      <section aria-label="Repair forecast item" className="grid gap-space-3">
-        <h2 className="text-heading font-semibold">Repair forecast item</h2>
+      <section aria-label="Repair Forecast Item" className="grid gap-space-3">
+        <h2 className="text-heading font-semibold">Repair Forecast Item</h2>
         <RepairForecastItemForm
           action={accept(
             expenseRepairForecastItemInputSchema,
@@ -443,8 +443,8 @@ export default function MajorWorksFixturePage() {
           vendorQuotes={[]}
         />
       </section>
-      <section aria-label="Scoring criteria" className="grid gap-space-3">
-        <h2 className="text-heading font-semibold">Scoring criteria</h2>
+      <section aria-label="Scoring Criteria" className="grid gap-space-3">
+        <h2 className="text-heading font-semibold">Scoring Criteria</h2>
         <MajorWorksCriteriaForm
           action={accept(
             majorWorksCriteriaInputSchema,
@@ -470,8 +470,8 @@ export default function MajorWorksFixturePage() {
           refresh={false}
         />
       </section>
-      <section aria-label="Chosen quote" className="grid gap-space-3">
-        <h2 className="text-heading font-semibold">Chosen quote</h2>
+      <section aria-label="Chosen Quote" className="grid gap-space-3">
+        <h2 className="text-heading font-semibold">Chosen Quote</h2>
         <MajorWorksChosenQuoteForm
           action={accept(
             majorWorksChosenQuoteInputSchema,

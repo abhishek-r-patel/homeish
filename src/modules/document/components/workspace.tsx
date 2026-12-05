@@ -108,7 +108,7 @@ export function DocumentRouteState({
                 </a>
               ) : null}
               <a href={returnHref} className={linkClass}>
-                {t('Back to workspace')}
+                {t('Back to Workspace')}
               </a>
             </div>
           }
@@ -176,14 +176,14 @@ export function DocumentWorkspaceView({
         </p>
       </header>
       {management && !workspace.can_manage ? (
-        <Banner title={t('Read-only view')}>
+        <Banner title={t('Read-only View')}>
           {t(
             'Committee members can view every document. Only administrators can publish, edit or archive.',
           )}
         </Banner>
       ) : null}
       {management && workspace.can_manage && !workspace.writable ? (
-        <Banner title={t('Changes are paused')} tone="warning">
+        <Banner title={t('Changes Are Paused')} tone="warning">
           {t('This society is read-only. Documents can still be viewed.')}
         </Banner>
       ) : null}
@@ -193,7 +193,7 @@ export function DocumentWorkspaceView({
           className="grid content-start gap-space-4"
         >
           <div className="grid gap-space-2">
-            <h2 className="text-subheading">{t('Society folders')}</h2>
+            <h2 className="text-subheading">{t('Society Folders')}</h2>
             {folders.length === 0 ? (
               <p className="text-body text-ink-muted">
                 {t('No folders to show.')}
@@ -219,7 +219,7 @@ export function DocumentWorkspaceView({
           </div>
           <div className="grid gap-space-2">
             <h2 className="text-subheading">
-              {t(management ? 'Unit documents' : 'My unit')}
+              {t(management ? 'Unit Documents' : 'My Unit')}
             </h2>
             {workspace.units.length === 0 ? (
               <p className="text-body text-ink-muted">
@@ -259,7 +259,7 @@ export function DocumentWorkspaceView({
                   }))}
                 />
                 <Button type="submit" variant="secondary">
-                  {t('Show unit documents')}
+                  {t('Show Unit Documents')}
                 </Button>
               </form>
             )}
@@ -305,14 +305,14 @@ export function DocumentWorkspaceView({
                 >
                   {t(
                     selection.archived
-                      ? 'Hide archived documents'
-                      : 'Show archived documents',
+                      ? 'Hide Archived Documents'
+                      : 'Show Archived Documents',
                   )}
                 </a>
               ) : null}
               {list.items.length === 0 ? (
                 <EmptyState
-                  title={t('No documents yet')}
+                  title={t('No Documents Yet')}
                   description={t(
                     canEdit
                       ? 'Publish a document below to share it with this audience.'
@@ -347,7 +347,7 @@ export function DocumentWorkspaceView({
                       })}
                       className={linkClass}
                     >
-                      {t('Previous page')}
+                      {t('Previous Page')}
                     </a>
                   ) : null}
                   {nextOffset < list.total ? (
@@ -359,7 +359,7 @@ export function DocumentWorkspaceView({
                       })}
                       className={linkClass}
                     >
-                      {t('Next page')}
+                      {t('Next Page')}
                     </a>
                   ) : null}
                 </nav>
@@ -387,7 +387,7 @@ export function DocumentWorkspaceView({
                         </p>
                         <TenancyDocumentLink
                           path={noc.path}
-                          label={t('move-out NOC of {date}', {
+                          label={t('Move-out NOC of {date}', {
                             date: date(noc.created_at),
                           })}
                           request={request}
@@ -400,7 +400,7 @@ export function DocumentWorkspaceView({
             </section>
           ) : (
             <EmptyState
-              title={t('Choose a folder or unit')}
+              title={t('Choose a Folder or Unit')}
               description={t(
                 'Pick a society folder or a unit to see its documents.',
               )}

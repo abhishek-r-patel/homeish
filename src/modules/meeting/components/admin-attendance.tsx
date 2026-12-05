@@ -66,7 +66,7 @@ function AttendanceRow({
         <div className="grid min-w-0 gap-space-2 medium:grid-cols-2">
           <ModuleActionForm
             action={actions.setAttendance}
-            submitLabel={t('Save attendance for {label}', { label })}
+            submitLabel={t('Save Attendance for {label}', { label })}
             input={(form) =>
               meetingAttendanceSetInputSchema.parse({
                 meetingId,
@@ -91,7 +91,7 @@ function AttendanceRow({
               <TextInput
                 id={`${id}-proxy`}
                 name="proxyName"
-                label={t('Proxy name for {label}', { label })}
+                label={t('Proxy Name for {label}', { label })}
                 maxLength={MEETING_PROXY_NAME_MAX}
                 defaultValue={record?.proxyName ?? ''}
                 required
@@ -101,7 +101,7 @@ function AttendanceRow({
           {record ? (
             <ModuleActionForm
               action={actions.removeAttendance}
-              submitLabel={t('Remove mark for {label}', { label })}
+              submitLabel={t('Remove Mark for {label}', { label })}
               confirmMessage={t('Remove the attendance mark for {label}?', {
                 label,
               })}
@@ -179,7 +179,7 @@ export function AttendanceBoard({
             {detail.invited.length > 10 ? (
               <TextInput
                 id={`${id}-filter`}
-                label={t('Find an invitee')}
+                label={t('Find an Invitee')}
                 type="search"
                 value={filter}
                 onChange={(event) => setFilter(event.currentTarget.value)}

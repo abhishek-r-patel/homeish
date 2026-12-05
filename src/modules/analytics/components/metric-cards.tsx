@@ -99,7 +99,7 @@ function TrendTable({
     ]),
   );
   return (
-    <ScrollTable label={t('{label} table', { label })}>
+    <ScrollTable label={t('{label} Table', { label })}>
       <table className="w-full min-w-max border-collapse text-caption">
         <caption className="sr-only">
           {t('{label}, by month. {range}', {

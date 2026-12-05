@@ -46,7 +46,7 @@ export default async function ResidentBudgetPage({
       <h1 className="text-title font-semibold">{t('Budget')}</h1>
       <form method="get" className="flex flex-wrap items-end gap-space-3">
         <label className="grid gap-space-1">
-          {t('Financial year')}
+          {t('Financial Year')}
           <input
             className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
             name="year"
@@ -60,17 +60,17 @@ export default async function ResidentBudgetPage({
           className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold"
           type="submit"
         >
-          {t('View year')}
+          {t('View Year')}
         </button>
       </form>
       {!summary.shared ? (
-        <Card title={t('Budget summary')}>
+        <Card title={t('Budget Summary')}>
           <p>{t('No budget has been shared yet')}</p>
         </Card>
       ) : (
         <>
           <Card
-            title={t('Approved budget')}
+            title={t('Approved Budget')}
             description={
               summary.approved_on
                 ? t('Approved on {date}.', {
@@ -96,12 +96,12 @@ export default async function ResidentBudgetPage({
                       {t('Head')}
                     </th>
                     <th className="p-space-2 text-right">
-                      {t('Current budget')}
+                      {t('Current Budget')}
                     </th>
                     <th className="p-space-2 text-right">
-                      {t('Actual to date')}
+                      {t('Actual to Date')}
                     </th>
-                    <th className="p-space-2 text-right">{t('% used')}</th>
+                    <th className="p-space-2 text-right">{t('% Used')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -133,7 +133,7 @@ export default async function ResidentBudgetPage({
                 <tfoot>
                   <tr className="border-t border-rule font-semibold">
                     <th className="sticky left-0 bg-surface p-space-2 text-left">
-                      {t('Money in')}
+                      {t('Money In')}
                     </th>
                     <td className="p-space-2 text-right" colSpan={3}>
                       {formatLocalizedCurrency(

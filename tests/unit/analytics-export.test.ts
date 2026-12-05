@@ -48,7 +48,7 @@ const ratings: AnalyticsMetric = {
   kind: 'breakdown',
   unit: 'rating',
   series: [
-    { key: 'average', label: 'Average rating' },
+    { key: 'average', label: 'Average Rating' },
     { key: 'ratings', label: 'Ratings' },
   ],
   items: [{ label: '=SUM(1)', values: { average: 4.3, ratings: 12 } }],
@@ -69,8 +69,8 @@ describe('analytics CSV export', () => {
     );
     expect(lines[0]).toBe(ANALYTICS_CSV_COLUMNS.join(','));
     expect(lines.slice(1)).toEqual([
-      'Collection trend,Billing,2026-10,Billed,123456.5,rupees',
-      'Collection trend,Billing,2026-10,Collected,,rupees',
+      'Collection Trend,Billing,2026-10,Billed,123456.5,rupees',
+      'Collection Trend,Billing,2026-10,Collected,,rupees',
     ]);
   });
 
@@ -83,7 +83,7 @@ describe('analytics CSV export', () => {
     );
     expect(lines[1]).toContain(`'=SUM(1)`);
     expect(lines[1]).not.toMatch(/,=SUM/);
-    expect(lines[1]).toMatch(/Average rating,4\.3,rating out of 5$/);
+    expect(lines[1]).toMatch(/Average Rating,4\.3,rating out of 5$/);
     expect(lines[2]).toMatch(/Ratings,12,count$/);
   });
 

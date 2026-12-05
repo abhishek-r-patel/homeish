@@ -44,7 +44,7 @@ export function QuoteForm({
     <ModuleActionForm
       action={actions.addQuote}
       idempotent
-      submitLabel={t('Add quote')}
+      submitLabel={t('Add Quote')}
       input={(form, clientRequestId) =>
         vendorQuoteInputSchema.parse({
           purchaseRequestId: detail.request.id,
@@ -70,7 +70,7 @@ export function QuoteForm({
         }))}
       />
       {selectedVendor?.blacklisted ? (
-        <Banner tone="warning" title={t('Blacklisted vendor')}>
+        <Banner tone="warning" title={t('Blacklisted Vendor')}>
           <p>
             {t(
               'This quote can still be added, but review the blacklist reason before continuing.',
@@ -82,17 +82,17 @@ export function QuoteForm({
       <AmountInput
         id={`${id}-amount`}
         name="amount"
-        label={t('Quoted amount')}
+        label={t('Quoted Amount')}
         required
       />
       <TextAreaInput
         id={`${id}-note`}
         name="note"
-        label={t('Note (optional)')}
+        label={t('Note (Optional)')}
         maxLength={500}
       />
       <VendorFilePicker
-        label={t('Quote file (optional)')}
+        label={t('Quote File (Optional)')}
         prepareUpload={actions.prepareQuoteUpload}
         request={actions.uploadRequest}
         onChange={setPath}
@@ -119,21 +119,21 @@ export function OverrideForm({
           reason: null,
           expectedVersion: request.version,
         }}
-        label={t('Remove the override')}
+        label={t('Remove the Override')}
       />
     );
   }
   return (
     <ModuleActionForm
       action={actions.overrideRule}
-      submitLabel={t('Override the quote rule')}
+      submitLabel={t('Override the Quote Rule')}
       confirmMessage={t(
         'Override the quote rule for this request? Your reason is recorded in the audit log.',
       )}
       confirmReason={{
         field: 'reason',
         helpText: t('For example: only one supplier stocks this part.'),
-        label: t('Reason for overriding'),
+        label: t('Reason for Overriding'),
         maxLength: 500,
         minLength: 5,
       }}

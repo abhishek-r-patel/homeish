@@ -96,7 +96,7 @@ export async function BillsSection({
         ) : null}
         <BillsTable
           bills={bills}
-          caption={t('Society bills')}
+          caption={t('Society Bills')}
           hrefBase="/admin/billing/bills"
           showUnit
           today={today}
@@ -133,7 +133,7 @@ export async function PaymentsSection({
           'Check each UPI reference against the society bank statement before confirming. Payments waiting {days} days or more are flagged.',
           { days: formatLocalizedNumber(staleDays, locale) },
         )}
-        title={t('Awaiting confirmation ({count})', {
+        title={t('Awaiting Confirmation ({count})', {
           count: formatLocalizedNumber(pending.length, locale),
         })}
       >
@@ -146,7 +146,7 @@ export async function PaymentsSection({
       </Card>
       <Card
         description={t('Confirmed payments include a downloadable receipt.')}
-        title={t('All payments')}
+        title={t('All Payments')}
       >
         <div className="grid gap-space-4">
           {canManage ? (
@@ -155,7 +155,7 @@ export async function PaymentsSection({
             </div>
           ) : null}
           <PaymentsTable
-            caption={t('Society payments')}
+            caption={t('Society Payments')}
             payments={recent}
             showUnit
           />
@@ -192,18 +192,18 @@ export async function FinesSection({
           description={t(
             'Fines are billed immediately and residents of the unit are notified.',
           )}
-          title={t('Add fine')}
+          title={t('Add Fine')}
         >
           <AddFineForm today={today} units={units} />
         </Card>
       ) : null}
       <Card
         description={t('Recent fines and automatic late fees.')}
-        title={t('Fines and late fees')}
+        title={t('Fines and Late Fees')}
       >
         <BillsTable
           bills={fines}
-          caption={t('Fines and late fees')}
+          caption={t('Fines and Late Fees')}
           hrefBase="/admin/billing/bills"
           showUnit
           today={today}

@@ -19,7 +19,7 @@ export function CallGate({ contacts }: { contacts: readonly GateContact[] }) {
     return (
       <a className={actionClass} href={dialTarget(contact.phone)}>
         <RiPhoneLine aria-hidden="true" className="size-5" />
-        {t('Call gate')}
+        {t('Call Gate')}
         <span className="sr-only"> · {contact.label}</span>
       </a>
     );
@@ -28,7 +28,7 @@ export function CallGate({ contacts }: { contacts: readonly GateContact[] }) {
     <details className="relative">
       <summary className={`${actionClass} cursor-pointer list-none`}>
         <RiPhoneLine aria-hidden="true" className="size-5" />
-        {t('Call gate')}
+        {t('Call Gate')}
         <span className="sr-only"> · {t('Choose a gate to call')}</span>
       </summary>
       <ul className="absolute right-0 top-full z-30 mt-space-2 grid min-w-48 gap-space-1 rounded-lg border border-rule bg-surface p-space-2 shadow-overlay">

@@ -45,7 +45,7 @@ export function HomeServicesAdminView({
   return (
     <section className="grid min-w-0 gap-space-4">
       <div className="grid gap-space-1">
-        <h1 className="text-title font-semibold">{t('Home services')}</h1>
+        <h1 className="text-title font-semibold">{t('Home Services')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Curate the local providers residents can call. Residents rate them; there are no provider logins or bookings.',
@@ -53,30 +53,30 @@ export function HomeServicesAdminView({
         </p>
       </div>
       {!canManage ? (
-        <Banner title={t('Committee view')}>
+        <Banner title={t('Committee View')}>
           {t(
             'You can see every provider and suggest new ones. An administrator approves suggestions before residents see them.',
           )}
         </Banner>
       ) : null}
       {canManage ? (
-        <Card title={t('Add a provider')}>
+        <Card title={t('Add a Provider')}>
           <details>
-            <summary className={SUMMARY_CLASS}>{t('Add a provider')}</summary>
+            <summary className={SUMMARY_CLASS}>{t('Add a Provider')}</summary>
             <ProviderForm provider={null} actions={actions} />
           </details>
         </Card>
       ) : null}
       {canSuggest ? (
         <Card
-          title={t('Suggest a provider')}
+          title={t('Suggest a Provider')}
           description={t(
             'An administrator reviews your suggestion before residents see it.',
           )}
         >
           <details>
             <summary className={SUMMARY_CLASS}>
-              {t('Suggest a provider')}
+              {t('Suggest a Provider')}
             </summary>
             <SuggestForm actions={actions} />
           </details>
@@ -85,7 +85,7 @@ export function HomeServicesAdminView({
       <HomeServicesTruncatedNote truncated={workspace.truncated} />
       {workspace.providers.length === 0 ? (
         <EmptyState
-          title={t('No providers yet')}
+          title={t('No Providers Yet')}
           description={t(
             canManage
               ? 'Add the first provider so residents can find trusted local help.'
@@ -95,7 +95,7 @@ export function HomeServicesAdminView({
       ) : (
         <>
           <ProviderList
-            title={t('Awaiting approval')}
+            title={t('Awaiting Approval')}
             description={t(
               'Committee suggestions are hidden from residents until approved.',
             )}
@@ -105,7 +105,7 @@ export function HomeServicesAdminView({
             actions={actions}
           />
           <ProviderList
-            title={t('Listed providers')}
+            title={t('Listed Providers')}
             providers={listed}
             empty={t('No providers are listed for residents.')}
             canManage={canManage}
@@ -113,7 +113,7 @@ export function HomeServicesAdminView({
           />
           {past.length > 0 ? (
             <ProviderList
-              title={t('Archived and not approved')}
+              title={t('Archived and Not Approved')}
               providers={past}
               empty=""
               canManage={canManage}
@@ -123,7 +123,7 @@ export function HomeServicesAdminView({
         </>
       )}
       <Card
-        title={t('Recent comments')}
+        title={t('Recent Comments')}
         description={t(
           "Hiding a comment removes it from residents' view. The stars still count in the average.",
         )}
@@ -161,7 +161,7 @@ export function HomeServicesAdminView({
                       hidden: !comment.comment_hidden,
                     }}
                     label={t(
-                      comment.comment_hidden ? 'Show comment' : 'Hide comment',
+                      comment.comment_hidden ? 'Show Comment' : 'Hide Comment',
                     )}
                     confirmMessage={
                       comment.comment_hidden

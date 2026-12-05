@@ -81,7 +81,7 @@ export function TenancyCreateForm({
   );
   return (
     <Card
-      title={t('New move request')}
+      title={t('New Move Request')}
       description={t(
         'Approval schedules the move only. An administrator confirms actual completion before household access changes.',
       )}
@@ -135,7 +135,7 @@ export function TenancyCreateForm({
       >
         <SelectInput
           id={`${id}-kind`}
-          label={t('Move type')}
+          label={t('Move Type')}
           value={kind}
           options={Object.entries(TENANCY_KIND_LABELS).map(
             ([value, label]) => ({ value, label: t(label) }),
@@ -165,7 +165,7 @@ export function TenancyCreateForm({
         />
         <Combobox
           id={`${id}-tenant`}
-          label={t('Tenant or invitation')}
+          label={t('Tenant or Invitation')}
           required
           value={tenantId}
           disabled={!unitId}
@@ -187,7 +187,7 @@ export function TenancyCreateForm({
           <div className="grid content-start gap-space-3">
             <DatePicker
               id={`${id}-start-date`}
-              label={t('Move start date')}
+              label={t('Move Start Date')}
               min={workspace.today}
               value={startDate}
               onChange={(value) => {
@@ -198,7 +198,7 @@ export function TenancyCreateForm({
             />
             <TimePicker
               id={`${id}-start-time`}
-              label={t('Move start time')}
+              label={t('Move Start Time')}
               required
               timeZone={workspace.timezone}
               value={startTime}
@@ -208,14 +208,14 @@ export function TenancyCreateForm({
           <div className="grid content-start gap-space-3">
             <DatePicker
               id={`${id}-end-date`}
-              label={t('Move end date')}
+              label={t('Move End Date')}
               min={startDate}
               value={endDate}
               onChange={setEndDate}
             />
             <TimePicker
               id={`${id}-end-time`}
-              label={t('Move end time')}
+              label={t('Move End Time')}
               required
               timeZone={workspace.timezone}
               value={endTime}
@@ -226,7 +226,7 @@ export function TenancyCreateForm({
         {kind === 'move_in' ? (
           <DatePicker
             id={`${id}-expiry`}
-            label={t('Rental agreement expiry (required)')}
+            label={t('Rental Agreement Expiry (Required)')}
             min={startDate}
             helpText={t(
               'Use the actual expiry date in the mandatory rental agreement.',
@@ -238,7 +238,7 @@ export function TenancyCreateForm({
         {workspace.amenity_enabled ? (
           <SelectInput
             id={`${id}-booking`}
-            label={t('Existing amenity booking (optional)')}
+            label={t('Existing Amenity Booking (Optional)')}
             helpText={t(
               'Only a confirmed booking for this household covering the entire window can be linked. This does not reserve anything.',
             )}
@@ -247,7 +247,7 @@ export function TenancyCreateForm({
               setBookingId(event.currentTarget.value || null)
             }
             options={[
-              { value: '', label: t('No linked booking') },
+              { value: '', label: t('No Linked Booking') },
               ...bookings.map((booking) => ({
                 value: booking.id,
                 label: `${booking.name}: ${time(booking.starts_at, workspace.timezone)}`,

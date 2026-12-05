@@ -18,7 +18,7 @@ export function CollectionEfficiencyPanel({
         description={t(
           'Confirmed payments allocated to bills due by this date; advance credit is excluded.',
         )}
-        title={t('As-of date: {date}', {
+        title={t('As-of Date: {date}', {
           date: billingDate(report.as_of_date, locale),
         })}
       >
@@ -29,7 +29,7 @@ export function CollectionEfficiencyPanel({
         >
           <input name="tab" type="hidden" value="collection-efficiency" />
           <label className="grid gap-space-1 text-body-strong">
-            {t('As-of date')}
+            {t('As-of Date')}
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body font-normal"
               defaultValue={report.as_of_date}
@@ -51,7 +51,7 @@ export function CollectionEfficiencyPanel({
         />
         <StatTile
           context={t('Original bill amounts less approved waivers')}
-          label={t('Billed after waivers')}
+          label={t('Billed After Waivers')}
           value={billingMoney(report.billed_paise, locale)}
         />
         <StatTile
@@ -65,7 +65,7 @@ export function CollectionEfficiencyPanel({
                   ).format(report.collection_percent),
                 })
           }
-          label={t('Collection efficiency')}
+          label={t('Collection Efficiency')}
           value={
             report.collection_percent === null
               ? t('Not available')

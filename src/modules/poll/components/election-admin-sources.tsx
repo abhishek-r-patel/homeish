@@ -35,7 +35,7 @@ export function PollElectionScheduleForm({
   return (
     <ModuleActionForm
       action={savePollElectionActivitiesAction}
-      submitLabel={t('Save schedule')}
+      submitLabel={t('Save Schedule')}
       input={() => ({ electionId: election.id, activities })}
     >
       <p className="text-caption text-ink-muted">
@@ -87,9 +87,9 @@ export function PollElectionScheduleForm({
               );
             }}
             options={[
-              { value: 'to_do', label: t('To do') },
+              { value: 'to_do', label: t('To Do') },
               { value: 'done', label: t('Done') },
-              { value: 'not_needed', label: t('Not needed') },
+              { value: 'not_needed', label: t('Not Needed') },
             ]}
           />
         </div>
@@ -111,7 +111,7 @@ export function PollElectionScheduleForm({
           ])
         }
       >
-        {t('Add activity')}
+        {t('Add Activity')}
       </Button>
     </ModuleActionForm>
   );
@@ -126,7 +126,7 @@ export function PollElectionHelpersForm({
   return (
     <ModuleActionForm
       action={savePollElectionHelpersAction}
-      submitLabel={t('Save assistants and observers')}
+      submitLabel={t('Save Assistants and Observers')}
       input={(data) => ({
         electionId: election.id,
         helpers: [
@@ -178,7 +178,7 @@ export function PollElectionSourceForm({
       {options.length ? (
         <ModuleActionForm
           action={linkPollElectionSourceAction}
-          submitLabel={t('Link source')}
+          submitLabel={t('Link Source')}
           idempotent
           input={(data) => {
             const [sourceType, sourceId] = String(data.get('source')).split(
@@ -190,7 +190,7 @@ export function PollElectionSourceForm({
           <SelectInput
             id="election-source"
             name="source"
-            label={t('Notice, meeting or document')}
+            label={t('Notice, Meeting or Document')}
             options={options}
           />
         </ModuleActionForm>
@@ -227,7 +227,7 @@ export function PollElectionExpenseForm({
   return election.expense_options.length ? (
     <ModuleActionForm
       action={linkPollElectionExpenseAction}
-      submitLabel={t('Link posted expense')}
+      submitLabel={t('Link Posted Expense')}
       input={(data) => ({
         electionId: election.id,
         expenseId: data.get('expenseId'),
@@ -236,7 +236,7 @@ export function PollElectionExpenseForm({
       <SelectInput
         id="election-expense"
         name="expenseId"
-        label={t('Posted Accounts entry')}
+        label={t('Posted Accounts Entry')}
         options={election.expense_options.map((expense) => ({
           value: expense.id,
           label: expense.label,

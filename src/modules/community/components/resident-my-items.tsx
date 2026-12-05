@@ -29,7 +29,7 @@ export function CommunityMyItemsView({ items }: { items: CommunityMyItems }) {
         {t('Back to Community')}
       </Link>
       <CommunityPageHeader
-        title={t('My posts and listings')}
+        title={t('My Posts and Listings')}
         description={t(
           'Everything you have posted, including items waiting for review, rejected or removed. Rejected, removed and deleted items are erased 30 days later.',
         )}
@@ -62,14 +62,14 @@ export function CommunityMyItemsView({ items }: { items: CommunityMyItems }) {
       {view === 'listings' ? (
         items.listings.length === 0 ? (
           <EmptyState
-            title={t('No listings yet')}
+            title={t('No Listings Yet')}
             description={t('Your marketplace listings will appear here.')}
             action={
               <Link
                 className={COMMUNITY_LINK_CLASS}
                 href="/community/marketplace/new"
               >
-                {t('Create a listing')}
+                {t('Create a Listing')}
               </Link>
             }
           />
@@ -104,7 +104,7 @@ export function CommunityMyItemsView({ items }: { items: CommunityMyItems }) {
         )
       ) : items.posts.length === 0 ? (
         <EmptyState
-          title={t('No posts yet')}
+          title={t('No Posts Yet')}
           description={t(
             'Join a group and share something with your neighbours.',
           )}

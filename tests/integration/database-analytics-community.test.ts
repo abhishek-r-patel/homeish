@@ -431,7 +431,7 @@ describe.skipIf(!hasDatabase)('community analytics metrics', () => {
     const requests = await metric(fixture, 'vendor.requests', FROM, TO);
     expect(requests.items).toEqual([
       { label: 'Approved', values: { requests: 2 } },
-      { label: 'Awaiting approval', values: { requests: 1 } },
+      { label: 'Awaiting Approval', values: { requests: 1 } },
       { label: 'Cancelled', values: { requests: 1 } },
       { label: 'Draft', values: { requests: 1 } },
       { label: 'Rejected', values: { requests: 1 } },
@@ -720,13 +720,13 @@ describe.skipIf(!hasDatabase)('community analytics metrics', () => {
       TO,
     );
     expect(providers.items).toEqual([
-      { label: 'Pest control', values: { providers: 1 } },
+      { label: 'Pest Control', values: { providers: 1 } },
       { label: 'Plumber', values: { providers: 1 } },
     ]);
     const ratings = await metric(fixture, 'home_services.ratings', FROM, TO);
     expect(ratings.items).toEqual([
       { label: 'Plumber', values: { average: 4.5, ratings: 2 } },
-      { label: 'Pest control', values: { average: 3, ratings: 1 } },
+      { label: 'Pest Control', values: { average: 3, ratings: 1 } },
     ]);
   });
 

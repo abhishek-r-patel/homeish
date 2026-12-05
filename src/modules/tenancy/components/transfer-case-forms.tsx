@@ -90,7 +90,7 @@ export function DecisionForm({
     >
       <SelectInput
         id={`${id}-decision`}
-        label={t('Committee decision')}
+        label={t('Committee Decision')}
         onChange={(event) =>
           setDecision(transferDecisionSchema.parse(event.currentTarget.value))
         }
@@ -102,14 +102,14 @@ export function DecisionForm({
       />
       <TextInput
         id={`${id}-reference`}
-        label={t('Resolution reference')}
+        label={t('Resolution Reference')}
         onChange={(event) => setReference(event.currentTarget.value)}
         required
         value={reference}
       />
       <DatePicker
         id={`${id}-date`}
-        label={t('Resolution date')}
+        label={t('Resolution Date')}
         onChange={setResolutionDate}
         value={resolutionDate}
       />
@@ -124,14 +124,14 @@ export function DecisionForm({
           />
           <TextInput
             id={`${id}-responsible`}
-            label={t('Responsible party')}
+            label={t('Responsible Party')}
             onChange={(event) => setResponsible(event.currentTarget.value)}
             required
             value={responsible}
           />
           <DatePicker
             id={`${id}-follow`}
-            label={t('Follow-up date (optional)')}
+            label={t('Follow-up Date (Optional)')}
             onChange={setFollowUp}
             value={followUp}
           />
@@ -174,7 +174,7 @@ export function HandoverDraftForm({
     >
       <SelectInput
         id={`${id}-party`}
-        label={t('Party responsible for unpaid dues')}
+        label={t('Party Responsible for Unpaid Dues')}
         onChange={(event) => setPartyId(event.currentTarget.value)}
         options={parties.map((item) => ({
           value: item.id,
@@ -187,7 +187,7 @@ export function HandoverDraftForm({
         helpText={t(
           'Required only when the society uses administrator-note evidence.',
         )}
-        label={t('Agreement evidence note')}
+        label={t('Agreement Evidence Note')}
         onChange={(event) => setNote(event.currentTarget.value)}
         value={note}
       />
@@ -226,14 +226,14 @@ export function CertificateForm({
     >
       <TextInput
         id={`${id}-purpose`}
-        label={t('Certificate purpose')}
+        label={t('Certificate Purpose')}
         onChange={(event) => setPurpose(event.currentTarget.value)}
         required
         value={purpose}
       />
       <TextInput
         id={`${id}-designation`}
-        label={t('Signatory designation')}
+        label={t('Signatory Designation')}
         onChange={(event) => setDesignation(event.currentTarget.value)}
         required
         value={designation}
@@ -243,7 +243,7 @@ export function CertificateForm({
           'The kind is derived from a new dues check. The next number is allocated only after the exact PDF is attested and issued.',
         )}
       </p>
-      <Banner title={t('Certificate preview')} tone="neutral">
+      <Banner title={t('Certificate Preview')} tone="neutral">
         <p>
           {t(
             'Number: NOC/{financial year}/next sequence (allocated only on final issue).',
@@ -286,7 +286,7 @@ export function CaseEditForm({
   const [email, setEmail] = useState(buyer?.email ?? '');
   const [receivedOn, setReceivedOn] = useState(detail.case.received_on);
   return (
-    <Card title={t('Edit transfer case')}>
+    <Card title={t('Edit Transfer Case')}>
       <ModuleActionForm
         action={saveTransferCaseAction}
         idempotent
@@ -311,7 +311,7 @@ export function CaseEditForm({
       >
         <DatePicker
           id={`${id}-received`}
-          label={t('Received date')}
+          label={t('Received Date')}
           max={workspace.today}
           onChange={setReceivedOn}
           value={receivedOn}
@@ -342,21 +342,21 @@ export function CaseEditForm({
         ))}
         <TextInput
           id={`${id}-buyer`}
-          label={t('Buyer name')}
+          label={t('Buyer Name')}
           onChange={(event) => setBuyerName(event.currentTarget.value)}
           required
           value={buyerName}
         />
         <TextInput
           id={`${id}-phone`}
-          label={t('Buyer phone (optional)')}
+          label={t('Buyer Phone (Optional)')}
           onChange={(event) => setPhone(event.currentTarget.value)}
           type="tel"
           value={phone}
         />
         <TextInput
           id={`${id}-email`}
-          label={t('Buyer email (optional)')}
+          label={t('Buyer Email (Optional)')}
           onChange={(event) => setEmail(event.currentTarget.value)}
           type="email"
           value={email}
@@ -379,7 +379,7 @@ export function SupersedeForm({ detail }: { detail: TransferCaseDetail }) {
       )}
       confirmReason={{
         field: 'reason',
-        label: t('Correction reason'),
+        label: t('Correction Reason'),
         maxLength: 500,
       }}
       submitLabel={t('Mark Earlier Certificate Superseded')}
@@ -408,7 +408,7 @@ export function CloseCaseForm({ detail }: { detail: TransferCaseDetail }) {
       )}
       confirmReason={{
         field: 'reason',
-        label: t('Closing reason'),
+        label: t('Closing Reason'),
         maxLength: 500,
       }}
       submitLabel={t(stage === 'withdrawn' ? 'Withdraw Case' : 'Reject Case')}
@@ -424,7 +424,7 @@ export function CloseCaseForm({ detail }: { detail: TransferCaseDetail }) {
     >
       <SelectInput
         id={`${id}-close`}
-        label={t('Close case as')}
+        label={t('Close Case As')}
         onChange={(event) =>
           setStage(
             z.enum(['rejected', 'withdrawn']).parse(event.currentTarget.value),

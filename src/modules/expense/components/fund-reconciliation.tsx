@@ -83,8 +83,8 @@ export function ExpenseFundReconciliation({
           <thead>
             <tr className="border-b border-rule">
               <th className="p-space-2">{t('Account')}</th>
-              <th className="p-space-2 text-right">{t('Book balance')}</th>
-              <th className="p-space-2 text-right">{t('Statement closing')}</th>
+              <th className="p-space-2 text-right">{t('Book Balance')}</th>
+              <th className="p-space-2 text-right">{t('Statement Closing')}</th>
               <th className="p-space-2 text-right">{t('Difference')}</th>
               <th className="p-space-2">{t('Note')}</th>
             </tr>
@@ -127,8 +127,8 @@ export function ExpenseFundReconciliation({
                     <details className="mt-space-2">
                       <summary className="cursor-pointer font-semibold">
                         {account.updated_at
-                          ? t('Update statement balance')
-                          : t('Enter statement balance')}
+                          ? t('Update Statement Balance')
+                          : t('Enter Statement Balance')}
                       </summary>
                       <div className="mt-space-3 min-w-[18rem]">
                         <ExpenseStatementBalanceForm
@@ -158,7 +158,7 @@ export function ExpenseFundReconciliation({
               <th className="p-space-2 text-right">{t('Balance')}</th>
               <th className="p-space-2 text-right">{t('Target')}</th>
               <th className="p-space-2 text-right">{t('Gap')}</th>
-              <th className="p-space-2 text-right">{t('Estimated monthly')}</th>
+              <th className="p-space-2 text-right">{t('Estimated Monthly')}</th>
               <th className="p-space-2">{t('Status')}</th>
             </tr>
           </thead>
@@ -212,7 +212,7 @@ export function ExpenseFundReconciliation({
                   {canManage ? (
                     <details className="mt-space-2">
                       <summary className="cursor-pointer font-semibold">
-                        {t('Edit target')}
+                        {t('Edit Target')}
                       </summary>
                       <div className="mt-space-3 min-w-[18rem]">
                         <ExpenseFundTargetForm fund={fund} />

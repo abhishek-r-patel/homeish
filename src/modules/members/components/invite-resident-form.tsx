@@ -54,7 +54,7 @@ export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
     <form className="grid gap-space-4" onSubmit={submit}>
       <TextInput
         id="invite-email"
-        label={t('Email address')}
+        label={t('Email Address')}
         name="email"
         required
         type="email"
@@ -70,7 +70,7 @@ export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
           name="unitId"
           required
         >
-          <option value="">{t('Choose a unit')}</option>
+          <option value="">{t('Choose a Unit')}</option>
           {units.map((unit) => (
             <option key={unit.id} value={unit.id}>
               {unit.number}
@@ -102,7 +102,7 @@ export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
         </select>
       </label>
       <fieldset className="grid gap-space-2">
-        <legend className="text-body-strong">{t('Society roles')}</legend>
+        <legend className="text-body-strong">{t('Society Roles')}</legend>
         <div className="flex flex-wrap gap-space-3">
           {ROLES.map(([value, label]) => (
             <label
@@ -127,7 +127,7 @@ export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
             name="isPrimary"
             type="checkbox"
           />
-          {t('Primary resident')}
+          {t('Primary Resident')}
         </label>
         <label className="inline-flex min-h-10 items-center gap-space-2">
           <input
@@ -136,11 +136,11 @@ export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
             onChange={(event) => setIsApprover(event.currentTarget.checked)}
             type="checkbox"
           />
-          {t('Can approve visitors')}
+          {t('Can Approve Visitors')}
         </label>
       </div>
       <Button disabled={pending} loading={pending} type="submit">
-        {t('Send invitation')}
+        {t('Send Invitation')}
       </Button>
       {result ? (
         <p

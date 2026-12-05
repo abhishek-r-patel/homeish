@@ -40,10 +40,10 @@ const TABS = [
   { id: 'fines', label: 'Fines' },
   { id: 'reports', label: 'Reports' },
   { id: 'estimate', label: 'Estimate' },
-  { id: 'payment-plans', label: 'Payment plans' },
-  { id: 'recovery', label: 'Recovery follow-ups' },
-  { id: 'collection-efficiency', label: 'Collection efficiency' },
-  { id: 'dues-follow-up', label: 'Dues follow-up', adminOnly: true },
+  { id: 'payment-plans', label: 'Payment Plans' },
+  { id: 'recovery', label: 'Recovery Follow-ups' },
+  { id: 'collection-efficiency', label: 'Collection Efficiency' },
+  { id: 'dues-follow-up', label: 'Dues Follow-up', adminOnly: true },
   { id: 'charge-types', label: 'Charge Types' },
   { id: 'payment-settings', label: 'Payment Settings' },
 ] as const;
@@ -122,7 +122,7 @@ export async function BillingAdminWorkspace({
     content = admin.canFollowUpDues ? (
       <DuesFollowUpPanel report={await getBillingDuesFollowUp()} />
     ) : (
-      <Banner tone="warning" title={t('You do not have access to this page')}>
+      <Banner tone="warning" title={t('You Do Not Have Access to This Page')}>
         {t('Only administrators can see the dues follow-up list.')}
       </Banner>
     );
@@ -187,7 +187,7 @@ export async function BillingAdminWorkspace({
       ) : null}
       {admin.canManage ? (
         <Card
-          title={t('Import opening dues from CSV')}
+          title={t('Import Opening Dues from CSV')}
           description={t(
             'Opening dues can be imported once. Preview every row before saving all bills together.',
           )}

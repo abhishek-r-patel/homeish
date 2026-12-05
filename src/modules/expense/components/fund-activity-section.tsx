@@ -66,7 +66,7 @@ export function FundActivitySection({
       {opening ? (
         <>
           <Card
-            title={t('Fund balances')}
+            title={t('Fund Balances')}
             description={t(
               'Balances are derived from the opening and confirmed Accounts entries.',
             )}
@@ -108,14 +108,14 @@ export function FundActivitySection({
           </Card>
 
           <Card
-            title={t('Suggested fund mappings')}
+            title={t('Suggested Fund Mappings')}
             description={t(
               'A mapping suggests a full entry split. It is not applied until an admin confirms the entry.',
             )}
           >
             <div className="grid gap-space-4 medium:grid-cols-3">
               <div className="grid gap-space-3">
-                <h3 className="font-semibold">{t('Expense categories')}</h3>
+                <h3 className="font-semibold">{t('Expense Categories')}</h3>
                 {activity.mappings.expense_categories.length ? (
                   activity.mappings.expense_categories.map((mapping) =>
                     workspace.can_manage ? (
@@ -146,7 +146,7 @@ export function FundActivitySection({
                 )}
               </div>
               <div className="grid gap-space-3">
-                <h3 className="font-semibold">{t('Income types')}</h3>
+                <h3 className="font-semibold">{t('Income Types')}</h3>
                 {activity.mappings.income_kinds.map((mapping) => {
                   const label = t(
                     mapping.income_kind === 'donation'
@@ -180,7 +180,7 @@ export function FundActivitySection({
                 })}
               </div>
               <div className="grid gap-space-3">
-                <h3 className="font-semibold">{t('Billing charges')}</h3>
+                <h3 className="font-semibold">{t('Billing Charges')}</h3>
                 {billingMappings.length ? (
                   billingMappings.map((mapping) =>
                     workspace.can_manage ? (
@@ -215,7 +215,7 @@ export function FundActivitySection({
 
           {workspace.can_manage && bulkSuggestableEntries.length ? (
             <Card
-              title={t('Confirm suggested splits')}
+              title={t('Confirm Suggested Splits')}
               description={t(
                 'Selected entries are confirmed together. Closed-month entries are never confirmed.',
               )}
@@ -275,7 +275,7 @@ export function FundAllocationListSection({
     <>
       <span id="fund-activity" />
       <Card
-        title={t('Accounts entries and fund allocations')}
+        title={t('Accounts Entries and Fund Allocations')}
         description={t(
           'Each confirmed split equals the original Accounts entry, including Unallocated.',
         )}
@@ -342,7 +342,7 @@ export function FundAllocationListSection({
                     ) : workspace.can_manage && !entry.month_closed ? (
                       <details>
                         <summary className="cursor-pointer">
-                          {t('Correct allocation')}
+                          {t('Correct Allocation')}
                         </summary>
                         <div className="mt-space-3">
                           <ExpenseFundAllocationCorrectionForm
@@ -363,8 +363,8 @@ export function FundAllocationListSection({
                   <details>
                     <summary className="cursor-pointer">
                       {entry.suggested_fund_id
-                        ? t('Review suggested allocation')
-                        : t('Set fund allocation')}
+                        ? t('Review Suggested Allocation')
+                        : t('Set Fund Allocation')}
                     </summary>
                     <div className="mt-space-3">
                       <ExpenseFundAllocationForm
@@ -394,7 +394,7 @@ export function FundAllocationListSection({
           total={activity.entries_total}
           pageSize={EXPENSE_PAGE_SIZE}
           href={fundAllocationHref}
-          label={t('Fund allocation pages')}
+          label={t('Fund Allocation Pages')}
           locale={locale}
         />
       </Card>

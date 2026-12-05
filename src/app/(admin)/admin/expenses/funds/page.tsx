@@ -2,7 +2,7 @@
 import { ExpenseFundsWorkspace } from '@/modules/expense/components/funds-workspace';
 
 export const metadata = {
-  title: 'Society funds | Homeish',
+  title: 'Society Funds | Homeish',
   robots: { index: false, follow: false },
 };
 

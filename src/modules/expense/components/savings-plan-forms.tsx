@@ -52,7 +52,7 @@ export function ExpenseSavingsForm({
       action={action}
       idempotent
       submitLabel={
-        initiative ? t('Save initiative') : t('Add savings initiative')
+        initiative ? t('Save Initiative') : t('Add Savings Initiative')
       }
       input={(data) => ({
         initiativeId: initiative?.id ?? null,
@@ -70,7 +70,7 @@ export function ExpenseSavingsForm({
       <TextInput
         id={`${id}-title`}
         name="title"
-        label={t('Initiative title')}
+        label={t('Initiative Title')}
         maxLength={120}
         required
         defaultValue={initiative?.title}
@@ -86,7 +86,7 @@ export function ExpenseSavingsForm({
       <SelectInput
         id={`${id}-kind`}
         name="kind"
-        label={t('Saving type')}
+        label={t('Saving Type')}
         required
         defaultValue={initiative?.kind ?? 'renegotiation'}
         options={KINDS.map(([value, label]) => ({
@@ -100,7 +100,7 @@ export function ExpenseSavingsForm({
         label={t('Owner')}
         defaultValue={initiative?.owner_user_id ?? ''}
         options={[
-          { value: '', label: t('Not set') },
+          { value: '', label: t('Not Set') },
           ...workspace.staff.map((member) => ({
             value: member.user_id,
             label: member.full_name,
@@ -110,10 +110,10 @@ export function ExpenseSavingsForm({
       <SelectInput
         id={`${id}-category`}
         name="categoryId"
-        label={t('Expense category')}
+        label={t('Expense Category')}
         defaultValue={initiative?.category_id ?? ''}
         options={[
-          { value: '', label: t('Not set') },
+          { value: '', label: t('Not Set') },
           ...workspace.categories.map((category) => ({
             value: category.id,
             label: category.name,
@@ -127,7 +127,7 @@ export function ExpenseSavingsForm({
           label={t('Vendor')}
           defaultValue={initiative?.vendor_id ?? ''}
           options={[
-            { value: '', label: t('Not set') },
+            { value: '', label: t('Not Set') },
             ...workspace.vendors.map((vendor) => ({
               value: vendor.id,
               label: vendor.name,
@@ -138,14 +138,14 @@ export function ExpenseSavingsForm({
       <AmountInput
         id={`${id}-baseline`}
         name="baselineAnnualRupees"
-        label={t('Baseline annual cost')}
+        label={t('Baseline Annual Cost')}
         required
         defaultValue={rupeesFromPaise(initiative?.baseline_annual_paise ?? 0)}
       />
       <AmountInput
         id={`${id}-expected`}
         name="expectedAnnualRupees"
-        label={t('Expected annual saving')}
+        label={t('Expected Annual Saving')}
         required
         defaultValue={rupeesFromPaise(initiative?.expected_annual_paise ?? 0)}
       />
@@ -171,7 +171,7 @@ export function ExpenseSavingsStatusForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Change status')}
+      submitLabel={t('Change Status')}
       input={(data) => ({
         initiativeId: initiative.id,
         status: data.get('status'),
@@ -192,7 +192,7 @@ export function ExpenseSavingsStatusForm({
       <TextAreaInput
         id={`${id}-reason`}
         name="reason"
-        label={t('Reason (required when dropping or restoring)')}
+        label={t('Reason (Required When Dropping or Restoring)')}
         maxLength={500}
       />
     </ModuleActionForm>

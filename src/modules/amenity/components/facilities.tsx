@@ -20,10 +20,10 @@ import {
 import { useId } from 'react';
 
 const sourceLabels = {
-  amenity_booking: 'Amenity booking',
+  amenity_booking: 'Amenity Booking',
   asset: 'Asset',
-  amc_visit: 'AMC visit',
-  service_request: 'Service request',
+  amc_visit: 'AMC Visit',
+  service_request: 'Service Request',
 } as const;
 
 export function AmenityFacilitiesView({
@@ -52,7 +52,7 @@ export function AmenityFacilitiesView({
     >
       <div className="grid gap-space-4">
         {!report.can_record ? (
-          <Banner tone="neutral" title={t('View only')}>
+          <Banner tone="neutral" title={t('View Only')}>
             {t('Only administrators can record facility activity.')}
           </Banner>
         ) : null}
@@ -60,7 +60,7 @@ export function AmenityFacilitiesView({
           <ModuleActionForm
             action={action}
             idempotent
-            submitLabel={t('Record facility activity')}
+            submitLabel={t('Record Facility Activity')}
             input={(form, clientRequestId) => {
               const source = report.source_choices.find(
                 (candidate) =>
@@ -80,7 +80,7 @@ export function AmenityFacilitiesView({
             <SelectInput
               id={`${id}-source`}
               name="source"
-              label={t('Existing source')}
+              label={t('Existing Source')}
               options={report.source_choices.map((source) => ({
                 value: `${source.source_kind}:${source.source_id}`,
                 label: `${t(sourceLabels[source.source_kind])}: ${source.label}`,
@@ -99,7 +99,7 @@ export function AmenityFacilitiesView({
               id={`${id}-occurred-at`}
               name="occurredAtLocal"
               type="datetime-local"
-              label={t('Event time')}
+              label={t('Event Time')}
               helpText={t('Use society-local time ({timezone}).', {
                 timezone: report.timezone,
               })}
@@ -108,7 +108,7 @@ export function AmenityFacilitiesView({
             <TextAreaInput
               id={`${id}-note`}
               name="note"
-              label={t('Factual note (optional)')}
+              label={t('Factual Note (Optional)')}
               maxLength={500}
             />
             <p className="text-caption text-ink-muted">

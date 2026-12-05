@@ -28,7 +28,7 @@ export function PatrolPrintSheetView({
     <section className="grid min-w-0 gap-space-5">
       <style>{PRINT_CSS}</style>
       <div className="grid gap-space-3 print:hidden">
-        <h1 className="text-title font-semibold">{t('Patrol QR sheet')}</h1>
+        <h1 className="text-title font-semibold">{t('Patrol QR Sheet')}</h1>
         <p className="text-body">
           {t(
             'Print on A4, cut along the borders and fix each sticker at its checkpoint. Guards can also type the code under the QR.',
@@ -43,7 +43,7 @@ export function PatrolPrintSheetView({
             href="/admin/patrol"
             className="inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
           >
-            {t('Back to patrol')}
+            {t('Back to Patrol')}
           </a>
         </div>
       </div>

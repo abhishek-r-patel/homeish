@@ -181,7 +181,7 @@ export function ParkingReportForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Send report')}
+      submitLabel={t('Send Report')}
       submitDisabled={uploading}
       onSaved={() => {
         setFiles([]);
@@ -206,7 +206,7 @@ export function ParkingReportForm({
         options={[
           {
             value: '',
-            label: t('No slot, I will enter the vehicle number'),
+            label: t('No Slot, I Will Enter the Vehicle Number'),
           },
           ...slots.map((slot) => ({
             value: slot.id,
@@ -217,7 +217,7 @@ export function ParkingReportForm({
       <TextInput
         id={`${id}-vehicle`}
         name="vehicleNumber"
-        label={t('Vehicle number')}
+        label={t('Vehicle Number')}
         helpText={t(
           'Choose a slot, enter the vehicle number, or both. For example MH01AB1234.',
         )}
@@ -227,12 +227,12 @@ export function ParkingReportForm({
       <TextAreaInput
         id={`${id}-note`}
         name="note"
-        label={t('What is wrong? (optional)')}
+        label={t('What Is Wrong? (Optional)')}
         maxLength={500}
       />
       <FileUpload
         id={`${id}-photo`}
-        label={t('Photo (optional)')}
+        label={t('Photo (Optional)')}
         acceptedTypes={PARKING_PHOTO_CONTENT_TYPES}
         maxFileBytes={MAX_FILE_BYTES}
         maxFiles={1}
@@ -335,7 +335,7 @@ export function ParkingPhotoLink({
         variant="secondary"
         onClick={() => void prepare()}
       >
-        {link ? t('Refresh photo link') : t('View photo')}
+        {link ? t('Refresh Photo Link') : t('View Photo')}
       </Button>
       {link ? (
         <a
@@ -344,7 +344,7 @@ export function ParkingPhotoLink({
           rel="noopener noreferrer"
           className="inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
         >
-          {t('Open photo (private link, up to five minutes)')}
+          {t('Open Photo (Private Link, up to Five Minutes)')}
         </a>
       ) : null}
       {error ? (

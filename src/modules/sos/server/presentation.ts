@@ -14,7 +14,7 @@ export const SOS_CATEGORY_LABELS: Record<SosCategory, string> = {
   medical: 'Medical',
   fire: 'Fire',
   security: 'Security',
-  other: 'Other emergency',
+  other: 'Other Emergency',
 };
 
 export const SOS_CLOSE_REASON_LABELS: Record<
@@ -22,29 +22,29 @@ export const SOS_CLOSE_REASON_LABELS: Record<
   string
 > = {
   resolved: 'Resolved',
-  false_alarm: 'False alarm',
+  false_alarm: 'False Alarm',
   duplicate: 'Duplicate',
   test: 'Test',
   other: 'Other',
-  raised_by_mistake: 'Raised by mistake',
+  raised_by_mistake: 'Raised by Mistake',
 };
 
 export const SOS_EVENT_LABELS: Record<
   SosAlert['events'][number]['action'],
   string
 > = {
-  raised: 'SOS raised',
-  acknowledged: 'Acknowledged by a responder',
-  updated: 'Responder update',
+  raised: 'SOS Raised',
+  acknowledged: 'Acknowledged by a Responder',
+  updated: 'Responder Update',
   closed: 'Closed',
-  cancelled: 'Cancelled by the raiser',
+  cancelled: 'Cancelled by the Raiser',
 };
 
 export const SOS_SCOPE_LABELS: Record<SosResidentScope, string> = {
-  off: 'No residents',
-  floor: 'Residents on the same floor and block',
-  block: 'Residents in the same block',
-  society: 'All residents in the society',
+  off: 'No Residents',
+  floor: 'Residents on the Same Floor and Block',
+  block: 'Residents In the Same Block',
+  society: 'All Residents In the Society',
 };
 
 export const SOS_EMERGENCY_NOTICE =

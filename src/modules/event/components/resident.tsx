@@ -88,7 +88,7 @@ export function ResidentEventListView({
       </nav>
       {list.items.length === 0 ? (
         <EmptyState
-          title={t(filter === 'past' ? 'No past events' : 'No upcoming events')}
+          title={t(filter === 'past' ? 'No Past Events' : 'No Upcoming Events')}
           description={t(
             filter === 'past'
               ? 'Events that have ended or were cancelled will appear here.'
@@ -148,11 +148,11 @@ export function ResidentEventDetailView({
         <EventStatusChip status={event.status} past={event.past} />
       </div>
       {event.status === 'cancelled' ? (
-        <Banner title={t('This event was cancelled')} tone="warning">
+        <Banner title={t('This Event Was Cancelled')} tone="warning">
           {event.cancellationReason ?? t('No reason was given.')}
         </Banner>
       ) : null}
-      <Card title={t('When and where')}>
+      <Card title={t('When and Where')}>
         <dl className="grid gap-space-2 text-body">
           <div>
             <dt className="text-caption text-ink-muted">{t('Starts (IST)')}</dt>
@@ -168,7 +168,7 @@ export function ResidentEventDetailView({
           </div>
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('RSVPs close (IST)')}
+              {t('RSVPs Close (IST)')}
             </dt>
             <dd>{formatEventDateTime(event.rsvpClosesAt, locale)}</dd>
           </div>
@@ -179,10 +179,10 @@ export function ResidentEventDetailView({
           </p>
         ) : null}
       </Card>
-      <Card title={t('Places and contribution')}>
+      <Card title={t('Places and Contribution')}>
         <dl className="grid gap-space-2 text-body">
           <div>
-            <dt className="text-caption text-ink-muted">{t('Places left')}</dt>
+            <dt className="text-caption text-ink-muted">{t('Places Left')}</dt>
             <dd>
               {detail.spotsLeft === null
                 ? t('No limit')
@@ -195,13 +195,13 @@ export function ResidentEventDetailView({
             </dd>
           </div>
           <div>
-            <dt className="text-caption text-ink-muted">{t('People going')}</dt>
+            <dt className="text-caption text-ink-muted">{t('People Going')}</dt>
             <dd>{number(detail.goingHeadcount)}</dd>
           </div>
           {event.maxPerUnit ? (
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Limit per flat')}
+                {t('Limit per Flat')}
               </dt>
               <dd>
                 {t(
@@ -233,14 +233,14 @@ export function ResidentEventDetailView({
       {event.status === 'published' &&
       event.rsvpOpen &&
       detail.spotsLeft === 0 ? (
-        <Banner title={t('This event is full')} tone="warning">
+        <Banner title={t('This Event Is Full')} tone="warning">
           {t(
             'New RSVPs or larger groups cannot be accepted. You can still say you are not going.',
           )}
         </Banner>
       ) : null}
       {hasContribution && !detail.billingEnabled && event.rsvpOpen ? (
-        <Banner title={t('RSVPs are paused')} tone="warning">
+        <Banner title={t('RSVPs Are Paused')} tone="warning">
           {t(
             'This event has a contribution, but billing is turned off for your society. Ask the committee to turn it on before you RSVP going.',
           )}

@@ -56,7 +56,7 @@ export default async function UnitWorkspacePage({
       ) {
         return (
           <ErrorPanel
-            title={t('Structure access is restricted')}
+            title={t('Structure Access Is Restricted')}
             message={t(
               'Sign in with an administrator account for this society.',
             )}
@@ -99,7 +99,7 @@ export default async function UnitWorkspacePage({
       {!canWrite ? (
         <Banner tone="warning">{t('This society is read-only.')}</Banner>
       ) : null}
-      <Card title={t('Current occupancy')}>
+      <Card title={t('Current Occupancy')}>
         <dl className="grid gap-space-2">
           <div>
             <dt>{t('Owners')}</dt>
@@ -110,7 +110,7 @@ export default async function UnitWorkspacePage({
             <dd>{formatLocalizedNumber(occupancy.tenant, locale)}</dd>
           </div>
           <div>
-            <dt>{t('Family members')}</dt>
+            <dt>{t('Family Members')}</dt>
             <dd>{formatLocalizedNumber(occupancy.family, locale)}</dd>
           </div>
         </dl>

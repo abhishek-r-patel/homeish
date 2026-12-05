@@ -150,7 +150,7 @@ export default function ServiceRequestsAdminFixturePage() {
 
   return (
     <main className="mx-auto grid min-h-dvh w-full min-w-0 max-w-content-default gap-space-5 px-space-4 py-space-6 text-ink">
-      <h1 className="text-title font-semibold">Service requests</h1>
+      <h1 className="text-title font-semibold">Service Requests</h1>
       <Card
         className="min-w-0"
         description="Synthetic in-memory data. Reload to reset."

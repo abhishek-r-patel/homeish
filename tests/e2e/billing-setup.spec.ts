@@ -7,7 +7,7 @@ test('billing setup fits phones and remains accessible through charge editing', 
 }) => {
   await page.goto('/fixtures/billing');
   await expect(
-    page.getByRole('heading', { name: 'Billing setup', exact: true }),
+    page.getByRole('heading', { name: 'Billing Setup', exact: true }),
   ).toBeVisible();
   for (const width of [320, 390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -20,12 +20,12 @@ test('billing setup fits phones and remains accessible through charge editing', 
     .getByRole('button', { name: 'Add Charge Type', exact: true })
     .click();
   const dialog = page.getByRole('dialog', {
-    name: 'Add charge type',
+    name: 'Add Charge Type',
     exact: true,
   });
-  await page.getByLabel('Charge name').fill('Area maintenance');
-  await page.getByLabel('Calculation method').selectOption('per_sqft');
-  await page.getByLabel('Rate per square foot (INR)').fill('1.25');
+  await page.getByLabel('Charge Name').fill('Area maintenance');
+  await page.getByLabel('Calculation Method').selectOption('per_sqft');
+  await page.getByLabel('Rate per Square Foot (INR)').fill('1.25');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await dialog
     .getByRole('button', { name: 'Create Charge Type', exact: true })
@@ -37,7 +37,7 @@ test('billing setup fits phones and remains accessible through charge editing', 
   await page
     .getByRole('button', { name: 'Edit Area maintenance', exact: true })
     .click();
-  await page.getByLabel('Active for future bill generation').uncheck();
+  await page.getByLabel('Active for Future Bill Generation').uncheck();
   await page
     .getByRole('button', { name: 'Save Charge Type', exact: true })
     .click();
@@ -58,16 +58,16 @@ test('configure a tenant-only percentage charge from an active base', async ({
     exact: true,
   });
   await add.click();
-  await page.getByLabel('Charge name').fill('Maintenance');
-  await page.getByLabel('Amount per unit (INR)').fill('2500');
+  await page.getByLabel('Charge Name').fill('Maintenance');
+  await page.getByLabel('Amount per Unit (INR)').fill('2500');
   await save.click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await add.click();
-  await page.getByLabel('Charge name').fill('Tenant surcharge');
-  await page.getByLabel('Calculation method').selectOption('percent_of_charge');
-  await page.getByLabel('Apply to').selectOption('tenant');
-  await page.getByLabel('Base charge').selectOption({ label: 'Maintenance' });
-  await page.getByLabel('Percentage rate (%)').fill('12.5');
+  await page.getByLabel('Charge Name').fill('Tenant surcharge');
+  await page.getByLabel('Calculation Method').selectOption('percent_of_charge');
+  await page.getByLabel('Apply To').selectOption('tenant');
+  await page.getByLabel('Base Charge').selectOption({ label: 'Maintenance' });
+  await page.getByLabel('Percentage Rate (%)').fill('12.5');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await save.click();
   const charge = page
@@ -84,7 +84,7 @@ test('interest starts behind an explicit non-advice acknowledgement', async ({
 }) => {
   await page.goto('/fixtures/billing');
   await expect(
-    page.getByRole('heading', { name: 'Interest on overdue bills' }),
+    page.getByRole('heading', { name: 'Interest on Overdue Bills' }),
   ).toBeVisible();
   await expect(
     page.getByText(
@@ -92,9 +92,9 @@ test('interest starts behind an explicit non-advice acknowledgement', async ({
     ),
   ).toBeVisible();
   await expect(
-    page.getByRole('button', { name: 'Acknowledge interest warning' }),
+    page.getByRole('button', { name: 'Acknowledge Interest Warning' }),
   ).toBeVisible();
-  await expect(page.getByLabel('Yearly interest rate (%)')).toHaveCount(0);
+  await expect(page.getByLabel('Yearly Interest Rate (%)')).toHaveCount(0);
 });
 
 test('bill details offer accessible native and fallback sharing', async ({
@@ -121,12 +121,12 @@ test('payment changes require confirmation and retain a visible success outcome'
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('/fixtures/billing?tab=payment-settings');
   await page.getByLabel('Society UPI ID').fill('homeish-updated@example');
-  await page.getByLabel('Payee name').fill('Updated Synthetic Society');
+  await page.getByLabel('Payee Name').fill('Updated Synthetic Society');
   await page
     .getByRole('button', { name: 'Review Payment Details', exact: true })
     .click();
   const confirmation = page.getByRole('dialog', {
-    name: 'Change society payment details?',
+    name: 'Change Society Payment Details?',
   });
   await expect(confirmation).toBeVisible();
   await expect(
@@ -158,8 +158,8 @@ test('society admins can set per-society due day and rounding preferences', asyn
   page,
 }) => {
   await page.goto('/fixtures/billing');
-  await page.getByLabel('Monthly due date').selectOption('last_day');
-  await page.getByLabel('Per-square-foot rounding').selectOption('paise');
+  await page.getByLabel('Monthly Due Date').selectOption('last_day');
+  await page.getByLabel('Per-square-foot Rounding').selectOption('paise');
   await page.getByLabel('Email bill PDF when published').uncheck();
   await page
     .getByRole('button', { name: 'Save Society Preferences', exact: true })
@@ -169,8 +169,8 @@ test('society admins can set per-society due day and rounding preferences', asyn
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.getByLabel('Monthly due date')).toHaveValue('last_day');
-  await expect(page.getByLabel('Per-square-foot rounding')).toHaveValue(
+  await expect(page.getByLabel('Monthly Due Date')).toHaveValue('last_day');
+  await expect(page.getByLabel('Per-square-foot Rounding')).toHaveValue(
     'paise',
   );
   await expect(
@@ -197,7 +197,7 @@ test('failed saves preserve input and unsaved tab changes require explicit disca
     'homeish-retry@example',
   );
   await page.getByRole('tab', { name: 'Charge Types', exact: true }).click();
-  const leave = page.getByRole('dialog', { name: 'Leave without saving?' });
+  const leave = page.getByRole('dialog', { name: 'Leave Without Saving?' });
   await expect(leave).toBeVisible();
   await leave.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(page.getByLabel('Society UPI ID')).toHaveValue(
@@ -232,8 +232,8 @@ test('committee setup stays read-only across both tabs', async ({ page }) => {
   await expect(
     page.getByText('homeish-fixture@example', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByLabel('Monthly due date')).toHaveCount(0);
-  await expect(page.getByLabel('Per-square-foot rounding')).toHaveCount(0);
+  await expect(page.getByLabel('Monthly Due Date')).toHaveCount(0);
+  await expect(page.getByLabel('Per-square-foot Rounding')).toHaveCount(0);
   await expect(
     page.getByText('Day 10 of each month', { exact: true }),
   ).toBeVisible();

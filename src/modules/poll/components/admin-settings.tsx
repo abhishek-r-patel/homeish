@@ -28,16 +28,16 @@ export function PollSettingsView({
       >
         {t('Back to Polls')}
       </Link>
-      <h1 className="text-title font-semibold">{t('Poll settings')}</h1>
+      <h1 className="text-title font-semibold">{t('Poll Settings')}</h1>
       <Card
-        title={t('Tenant voting')}
+        title={t('Tenant Voting')}
         description={t(
           'This default applies when a vote is scheduled or opened. Each draft can override it until that point.',
         )}
       >
         <ModuleActionForm
           action={action}
-          submitLabel={t('Save settings')}
+          submitLabel={t('Save Settings')}
           successFeedback="toast"
           input={(form) =>
             pollSettingsInputSchema.parse({
@@ -49,12 +49,12 @@ export function PollSettingsView({
             id={`${id}-tenant-voting`}
             name="tenantVotingDefault"
             label={t(
-              'Allow eligible tenants to represent their unit by default',
+              'Allow Eligible Tenants to Represent Their Unit by Default',
             )}
             value={String(settings.tenant_voting_default)}
             options={[
-              { value: 'false', label: t('No — owners only') },
-              { value: 'true', label: t('Yes — owners and tenants') },
+              { value: 'false', label: t('No — Owners Only') },
+              { value: 'true', label: t('Yes — Owners and Tenants') },
             ]}
           />
         </ModuleActionForm>

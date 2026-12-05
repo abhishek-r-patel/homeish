@@ -85,7 +85,7 @@ export function AmenityDepositEvidenceUpload({
   return (
     <div className="grid gap-space-2">
       <label className="grid gap-space-1 font-semibold">
-        {t('Private deduction evidence')}
+        {t('Private Deduction Evidence')}
         <input
           accept={AMENITY_DEPOSIT_EVIDENCE_TYPES.join(',')}
           className="min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3 py-space-2"
@@ -154,7 +154,7 @@ export function AmenityDepositEvidenceLink({ path }: { path: string }) {
           })
         }
       >
-        {t('View deposit evidence')}
+        {t('View Deposit Evidence')}
       </Button>
       {error ? (
         <p className="text-caption text-danger" role="alert">

@@ -9,10 +9,10 @@ test('parking summaries remain aggregate-only and conditions are versioned', asy
   await page.getByLabel('Fixture role').selectOption('admin');
 
   await expect(
-    page.getByRole('heading', { name: 'Parking summary' }),
+    page.getByRole('heading', { name: 'Parking Summary' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('term').filter({ hasText: 'Needs attention' }),
+    page.getByRole('term').filter({ hasText: 'Needs Attention' }),
   ).toBeVisible();
   await expect(
     page.getByText(
@@ -25,7 +25,7 @@ test('parking summaries remain aggregate-only and conditions are versioned', asy
     .filter({ hasText: 'Set condition for slot B1-14' })
     .first();
   await conditionDetails.getByText('Set condition for slot B1-14').click();
-  const condition = conditionDetails.getByLabel('Slot condition');
+  const condition = conditionDetails.getByLabel('Slot Condition');
   await condition.selectOption('out_of_service');
   await page
     .getByRole('button', { name: 'Save condition for slot B1-14' })

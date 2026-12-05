@@ -117,7 +117,7 @@ function Fixture() {
       <LanguageProvider initialLocale="en" mode="device">
         <GuardShell enabledModules={modules}>
           <section className="grid min-w-0 gap-space-4">
-            <h1 className="text-heading font-semibold">Gate home</h1>
+            <h1 className="text-heading font-semibold">Gate Home</h1>
             <Card title="Visitors">Synthetic gate action.</Card>
           </section>
         </GuardShell>
@@ -129,7 +129,7 @@ function Fixture() {
       <LanguageProvider initialLocale="en" mode="device">
         <HousekeepingShell enabledModules={modules} societyContact={contact}>
           <section className="grid min-w-0 gap-space-4">
-            <h1 className="text-heading font-semibold">Today’s work</h1>
+            <h1 className="text-heading font-semibold">Today’s Work</h1>
             <CallGate
               contacts={[
                 { label: 'Main gate', phone: '+91 98765 43210', sort_order: 0 },

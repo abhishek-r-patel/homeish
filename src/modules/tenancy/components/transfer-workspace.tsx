@@ -77,7 +77,7 @@ export function TransferCreateForm({
   });
   return (
     <Card
-      title={t('New transfer case')}
+      title={t('New Transfer Case')}
       description={t(
         'This records an application only. Completing the tracker does not change Core ownership.',
       )}
@@ -153,14 +153,14 @@ export function TransferCreateForm({
         </div>
         <TextInput
           id={`${id}-buyer-name`}
-          label={t('Buyer name')}
+          label={t('Buyer Name')}
           onChange={(event) => setBuyerName(event.currentTarget.value)}
           required
           value={buyerName}
         />
         <Combobox
           id={`${id}-buyer-member`}
-          label={t('Buyer member (optional)')}
+          label={t('Buyer Member (Optional)')}
           onChange={setBuyerMembershipId}
           options={workspace.tenants
             .filter((tenant) => !sellerIds.includes(tenant.id))
@@ -169,21 +169,21 @@ export function TransferCreateForm({
         />
         <TextInput
           id={`${id}-phone`}
-          label={t('Buyer phone (optional)')}
+          label={t('Buyer Phone (Optional)')}
           onChange={(event) => setPhone(event.currentTarget.value)}
           type="tel"
           value={phone}
         />
         <TextInput
           id={`${id}-email`}
-          label={t('Buyer email (optional)')}
+          label={t('Buyer Email (Optional)')}
           onChange={(event) => setEmail(event.currentTarget.value)}
           type="email"
           value={email}
         />
         <DatePicker
           id={`${id}-received`}
-          label={t('Received date')}
+          label={t('Received Date')}
           max={workspace.today}
           onChange={setReceivedOn}
           value={receivedOn}
@@ -255,7 +255,7 @@ export function TransferWorkspaceView({
       {mode !== 'own' ? <TenancyAdminTabs selected="transfers" /> : null}
       <header className="grid gap-space-2">
         <h1 className="text-title font-semibold">
-          {t(mode === 'own' ? 'My transfer cases' : 'Transfer cases')}
+          {t(mode === 'own' ? 'My Transfer Cases' : 'Transfer Cases')}
         </h1>
         <p className="text-body text-ink-muted">
           {t(
@@ -265,12 +265,12 @@ export function TransferWorkspaceView({
       </header>
       {mode === 'admin' && workspace.can_write ? (
         acknowledged ? (
-          <Banner title={t('Warning acknowledged')} tone="success">
+          <Banner title={t('Warning Acknowledged')} tone="success">
             {t('The warning is acknowledged for this society.')}
           </Banner>
         ) : (
           <Card
-            title={t('Clearance warning')}
+            title={t('Clearance Warning')}
             description={t(CLEARANCE_WARNING)}
           >
             <ModuleActionForm
@@ -298,13 +298,13 @@ export function TransferWorkspaceView({
         <TransferCreateForm workspace={workspace} />
       ) : null}
       {mode === 'committee' ? (
-        <Banner title={t('Read only')} tone="neutral">
+        <Banner title={t('Read Only')} tone="neutral">
           {t(
             'Buyer contact details, agreement files and certificate files are hidden.',
           )}
         </Banner>
       ) : null}
-      <Card title={t('Tenancy certificates')}>
+      <Card title={t('Tenancy Certificates')}>
         {certificates.length ? (
           <ul className="grid gap-space-3">
             {certificates.map((certificate) => (
@@ -361,7 +361,7 @@ export function TransferWorkspaceView({
               }}
               value={stage}
             >
-              <option value="">{t('All stages')}</option>
+              <option value="">{t('All Stages')}</option>
               {transferStageSchema.options.map((value) => (
                 <option key={value} value={value}>
                   {t(TRANSFER_STAGE_LABELS[value])}
@@ -422,7 +422,7 @@ export function TransferWorkspaceView({
                   ? 'There is no transfer case for your active linked party record.'
                   : 'No transfer cases match this stage.',
               )}
-              title={t('No transfer cases')}
+              title={t('No Transfer Cases')}
             />
           )}
           <Pagination

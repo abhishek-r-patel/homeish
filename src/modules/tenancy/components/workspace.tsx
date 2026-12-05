@@ -44,7 +44,7 @@ function TenancyDues({
   if (!dues) return null;
   if (dues.status === 'not_checked')
     return (
-      <Banner tone="warning" title={t('Dues: Not checked')}>
+      <Banner tone="warning" title={t('Dues: Not Checked')}>
         {t(
           'Billing is disabled. This is not a zero balance or a clearance certificate. The NOC will explicitly record that dues were not checked.',
         )}
@@ -55,8 +55,8 @@ function TenancyDues({
       tone={dues.status === 'pending' ? 'danger' : 'success'}
       title={t(
         dues.status === 'pending'
-          ? 'Dues outstanding'
-          : 'Dues cleared at last check',
+          ? 'Dues Outstanding'
+          : 'Dues Cleared at Last Check',
       )}
     >
       <p>
@@ -125,7 +125,7 @@ export function TenancyMoveView({
         className="inline-flex min-h-12 w-fit items-center text-brand underline"
         href={backHref ?? baseHref}
       >
-        {t('Back to moving schedule')}
+        {t('Back to Moving Schedule')}
       </a>
       <header className="grid gap-space-2">
         <h1 className="text-title font-semibold">
@@ -149,13 +149,13 @@ export function TenancyMoveView({
         workspace={workspace}
       />
       {move.status === 'approved' ? (
-        <Banner tone="info" title={t('Scheduled, not completed')}>
+        <Banner tone="info" title={t('Scheduled, Not Completed')}>
           {t(
             'Approval has not changed tenant access. An administrator must confirm the actual move during the approved window.',
           )}
         </Banner>
       ) : move.status === 'completed' ? (
-        <Banner tone="success" title={t('Actual move completed')}>
+        <Banner tone="success" title={t('Actual Move Completed')}>
           {t(
             move.kind === 'move_in'
               ? 'Core tenant occupancy was activated when this move was completed.'
@@ -164,7 +164,7 @@ export function TenancyMoveView({
         </Banner>
       ) : null}
       {move.kind === 'move_in' ? (
-        <Card title={t('Owner consent')}>
+        <Card title={t('Owner Consent')}>
           <p className="text-body">
             {t(
               detail.owner_consent_valid
@@ -216,11 +216,11 @@ export function TenancyMoveView({
       ) : null}
       {move.kind === 'move_in' &&
       (progress.agreement.type || progress.verification_tracking_enabled) ? (
-        <Card title={t('Verification and agreement metadata')}>
+        <Card title={t('Verification and Agreement Metadata')}>
           <dl className="grid gap-space-3 text-body">
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Agreement type')}
+                {t('Agreement Type')}
               </dt>
               <dd>
                 {progress.agreement.type
@@ -230,7 +230,7 @@ export function TenancyMoveView({
             </div>
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Agreement start')}
+                {t('Agreement Start')}
               </dt>
               <dd>
                 {progress.agreement.starts_on
@@ -242,7 +242,7 @@ export function TenancyMoveView({
               <>
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Verification status')}
+                    {t('Verification Status')}
                   </dt>
                   <dd>
                     {progress.verification.status
@@ -252,7 +252,7 @@ export function TenancyMoveView({
                 </div>
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Verification date')}
+                    {t('Verification Date')}
                   </dt>
                   <dd>
                     {progress.verification.checked_on
@@ -262,7 +262,7 @@ export function TenancyMoveView({
                 </div>
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Verification reference')}
+                    {t('Verification Reference')}
                   </dt>
                   <dd>
                     {progress.verification.reference ?? t('Not recorded')}
@@ -284,7 +284,7 @@ export function TenancyMoveView({
         </Card>
       ) : null}
       <Card
-        title={t('Private documents')}
+        title={t('Private Documents')}
         description={t(
           'Only the tenant, active household owners and administrators can access these files. Never upload Aadhaar or other government ID copies.',
         )}
@@ -374,7 +374,7 @@ export function TenancyMoveView({
         </div>
       </Card>
       {canWrite && open ? (
-        <Card title={t('Next actions')}>
+        <Card title={t('Next Actions')}>
           <div className="grid gap-space-3">
             {canManage &&
             ['awaiting_consent', 'pending_review'].includes(move.status) &&
@@ -446,7 +446,7 @@ export function TenancyMoveView({
         </Card>
       ) : null}
       <Card
-        title={t('Request timeline')}
+        title={t('Request Timeline')}
         description={t(
           'History is preserved. Approval and actual completion are separate events.',
         )}

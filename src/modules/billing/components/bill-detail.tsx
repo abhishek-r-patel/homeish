@@ -44,7 +44,7 @@ export function BillDetail({
         </div>
         <StatusChip status={billDisplayStatus(bill, today)} />
       </header>
-      <Card title={t('Bill details')}>
+      <Card title={t('Bill Details')}>
         <dl className="grid gap-space-3 text-body">
           {bill.lines.map((line) => (
             <div className="flex justify-between gap-space-4" key={line.id}>
@@ -83,12 +83,12 @@ export function BillDetail({
             </dd>
           </div>
           <div className="flex justify-between gap-space-4">
-            <dt>{t('Due date')}</dt>
+            <dt>{t('Due Date')}</dt>
             <dd>{billingDate(bill.due_date, locale)}</dd>
           </div>
           {bill.cancel_reason ? (
             <div className="flex justify-between gap-space-4">
-              <dt>{t('Cancellation reason')}</dt>
+              <dt>{t('Cancellation Reason')}</dt>
               <dd>{bill.cancel_reason}</dd>
             </div>
           ) : null}

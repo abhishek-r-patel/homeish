@@ -19,7 +19,7 @@ export function PollElectionOutsideForm({
     <ModuleActionForm
       action={savePollElectionOutsideAction}
       idempotent
-      submitLabel={t('Record outside-app election')}
+      submitLabel={t('Record Outside-app Election')}
       input={(data) => ({
         title: data.get('title'),
         heldOn: data.get('heldOn'),
@@ -39,21 +39,21 @@ export function PollElectionOutsideForm({
       <TextInput
         id={`${id}-title`}
         name="title"
-        label={t('Election title')}
+        label={t('Election Title')}
         required
         maxLength={150}
       />
       <TextInput
         id={`${id}-held`}
         name="heldOn"
-        label={t('Held on')}
+        label={t('Held On')}
         type="date"
         required
       />
       <TextInput
         id={`${id}-post`}
         name="postName"
-        label={t('Post name')}
+        label={t('Post Name')}
         required
         maxLength={120}
       />
@@ -67,14 +67,14 @@ export function PollElectionOutsideForm({
       <TextInput
         id={`${id}-votes`}
         name="votesCount"
-        label={t('Votes (optional)')}
+        label={t('Votes (Optional)')}
         type="number"
         min={0}
       />
       <SelectInput
         id={`${id}-document`}
         name="documentId"
-        label={t('Evidence document')}
+        label={t('Evidence Document')}
         required
         options={documents.map((document) => ({
           value: document.id,

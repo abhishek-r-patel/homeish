@@ -61,9 +61,9 @@ export async function AdminDeliveriesScreen({
   });
   const deliveryStatusLabels: Readonly<Record<string, string>> = {
     pending_response: 'Waiting',
-    allowed: 'Allowed inside',
-    left_at_gate: 'Left at gate',
-    denied: 'Denied / returned',
+    allowed: 'Allowed Inside',
+    left_at_gate: 'Left at Gate',
+    denied: 'Denied / Returned',
     collected: 'Collected',
     closed: 'Closed',
   };
@@ -73,7 +73,7 @@ export async function AdminDeliveriesScreen({
     <section className="grid gap-space-5">
       <FeatureTabs items={featureTabs} />
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Delivery management')}</h1>
+        <h1 className="text-title font-semibold">{t('Delivery Management')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Review delivery activity and configure response and collection rules.',
@@ -85,7 +85,7 @@ export async function AdminDeliveriesScreen({
       {access.canManage && settings ? (
         <Card
           description={t('Updates apply immediately to new delivery requests.')}
-          title={t('Delivery settings')}
+          title={t('Delivery Settings')}
         >
           <DeliveryActionForm
             action={updateDeliverySettingsAction}
@@ -95,7 +95,7 @@ export async function AdminDeliveriesScreen({
               className="grid gap-space-1 text-body-strong"
               htmlFor="delivery-response-timeout"
             >
-              {t('Resident response timeout (minutes)')}
+              {t('Resident Response Timeout (Minutes)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 defaultValue={settings.response_timeout_minutes}
@@ -111,7 +111,7 @@ export async function AdminDeliveriesScreen({
               className="grid gap-space-1 text-body-strong"
               htmlFor="delivery-uncollected-days"
             >
-              {t('Mark uncollected after (days)')}
+              {t('Mark Uncollected After (Days)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 defaultValue={settings.uncollected_days}
@@ -129,25 +129,25 @@ export async function AdminDeliveriesScreen({
                 name="leaveAtGateEnabled"
                 type="checkbox"
               />
-              {t('Allow residents to request leaving deliveries at the gate')}
+              {t('Allow Residents to Request Leaving Deliveries at the Gate')}
             </label>
             <button
               className="min-h-12 w-fit rounded-md bg-brand px-space-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-focus"
               type="submit"
             >
-              {t('Save settings')}
+              {t('Save Settings')}
             </button>
           </DeliveryActionForm>
         </Card>
       ) : null}
 
-      <Card title={t('Delivery log')}>
+      <Card title={t('Delivery Log')}>
         <form className="mb-space-4 flex flex-wrap gap-space-2" method="get">
           <label
             className="grid gap-space-1 text-caption"
             htmlFor="delivery-search"
           >
-            {t('Search company, person or unit')}
+            {t('Search Company, Person or Unit')}
             <input
               className="min-h-11 rounded-md border border-rule px-space-3"
               defaultValue={q ?? ''}
@@ -168,9 +168,9 @@ export async function AdminDeliveriesScreen({
             >
               <option value="all">{t('All')}</option>
               <option value="pending_response">{t('Waiting')}</option>
-              <option value="allowed">{t('Allowed inside')}</option>
-              <option value="left_at_gate">{t('Left at gate')}</option>
-              <option value="denied">{t('Denied / returned')}</option>
+              <option value="allowed">{t('Allowed Inside')}</option>
+              <option value="left_at_gate">{t('Left at Gate')}</option>
+              <option value="denied">{t('Denied / Returned')}</option>
               <option value="collected">{t('Collected')}</option>
               <option value="closed">{t('Closed')}</option>
             </select>
@@ -209,7 +209,7 @@ export async function AdminDeliveriesScreen({
                     rel="noreferrer"
                     target="_blank"
                   >
-                    {t('View delivery photo')}
+                    {t('View Delivery Photo')}
                   </a>
                 ) : null}
                 {entry.is_uncollected_overdue ? (

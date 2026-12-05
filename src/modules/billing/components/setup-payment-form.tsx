@@ -133,7 +133,7 @@ export function PaymentSettingsForm({
                 : undefined
             }
             id="billing-payee-name"
-            label={t('Payee name')}
+            label={t('Payee Name')}
             maxLength={100}
             minLength={2}
             name="payeeName"
@@ -188,7 +188,7 @@ export function PaymentSettingsForm({
           if (!open) setConfirmation(null);
         }}
         open={confirmation !== null}
-        title={t('Change society payment details?')}
+        title={t('Change Society Payment Details?')}
         variant="primary"
       />
     </>

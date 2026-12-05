@@ -137,7 +137,7 @@ export function MeetingEditor({
   if (!editable) {
     return (
       <EmptyState
-        title={t('This meeting can no longer be edited')}
+        title={t('This Meeting Can No Longer Be Edited')}
         description={t(
           'Held and cancelled meetings keep their details as recorded.',
         )}
@@ -147,7 +147,7 @@ export function MeetingEditor({
               className={MEETING_LINK_CLASS}
               href={`/admin/meetings/${meeting.id}`}
             >
-              {t('Back to the meeting')}
+              {t('Back to the Meeting')}
             </Link>
           ) : undefined
         }
@@ -161,10 +161,10 @@ export function MeetingEditor({
         className={MEETING_LINK_CLASS}
         href={meeting ? `/admin/meetings/${meeting.id}` : '/admin/meetings'}
       >
-        {t(meeting ? 'Back to the meeting' : 'Back to Meetings')}
+        {t(meeting ? 'Back to the Meeting' : 'Back to Meetings')}
       </Link>
       <h1 className="text-title font-semibold">
-        {t(meeting ? 'Edit meeting' : 'New meeting')}
+        {t(meeting ? 'Edit Meeting' : 'New Meeting')}
       </h1>
       {meeting?.status === 'scheduled' ? (
         <p className="text-body text-ink-muted">
@@ -181,7 +181,7 @@ export function MeetingEditor({
       )}
       <ModuleActionForm
         action={action}
-        submitLabel={t(meeting ? 'Save changes' : 'Save draft')}
+        submitLabel={t(meeting ? 'Save Changes' : 'Save Draft')}
         idempotent={!meeting}
         input={(_form, clientRequestId) =>
           meeting
@@ -205,7 +205,7 @@ export function MeetingEditor({
           <div className="grid min-w-0 gap-space-4">
             <SelectInput
               id={`${id}-type`}
-              label={t('Meeting type')}
+              label={t('Meeting Type')}
               value={meetingType}
               disabled={typeLocked}
               helpText={
@@ -226,7 +226,7 @@ export function MeetingEditor({
             />
             <TextInput
               id={`${id}-title`}
-              label={t('Meeting title')}
+              label={t('Meeting Title')}
               value={title}
               maxLength={MEETING_TITLE_MAX}
               required
@@ -234,7 +234,7 @@ export function MeetingEditor({
             />
             <TextAreaInput
               id={`${id}-description`}
-              label={t('Description (optional)')}
+              label={t('Description (Optional)')}
               value={description}
               maxLength={MEETING_DESCRIPTION_MAX}
               rows={4}
@@ -243,7 +243,7 @@ export function MeetingEditor({
           </div>
         </Card>
         <Card
-          title={t('When and where')}
+          title={t('When and Where')}
           description={t('All times are India time (IST).')}
         >
           <div className="grid min-w-0 gap-space-4">
@@ -267,14 +267,14 @@ export function MeetingEditor({
             ) : null}
             <TextInput
               id={`${id}-venue`}
-              label={t('Venue (optional)')}
+              label={t('Venue (Optional)')}
               value={venue}
               maxLength={MEETING_VENUE_MAX}
               onChange={(event) => setVenue(event.currentTarget.value)}
             />
             <TextInput
               id={`${id}-online`}
-              label={t('Online meeting link (optional)')}
+              label={t('Online Meeting Link (Optional)')}
               type="url"
               inputMode="url"
               value={onlineUrl}
@@ -315,7 +315,7 @@ export function MeetingEditor({
           <div className="grid min-w-0 gap-space-4">
             <RadioGroup
               id={`${id}-scope`}
-              label={t('Who is invited')}
+              label={t('Who Is Invited')}
               name={`${id}-scope`}
               value={scope}
               onChange={(value) =>
@@ -326,14 +326,14 @@ export function MeetingEditor({
                   value: 'default',
                   label: t(
                     unitMeeting
-                      ? 'Every active unit'
-                      : 'Every committee member',
+                      ? 'Every Active Unit'
+                      : 'Every Committee Member',
                   ),
                 },
                 {
                   value: 'custom',
                   label: t(
-                    unitMeeting ? 'Chosen units' : 'Chosen committee members',
+                    unitMeeting ? 'Chosen Units' : 'Chosen Committee Members',
                   ),
                 },
               ]}

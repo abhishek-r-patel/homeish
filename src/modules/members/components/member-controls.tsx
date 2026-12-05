@@ -74,7 +74,7 @@ function RoleOptions({ selected = ['resident'] }: { selected?: string[] }) {
   const { translate: t } = useUiTranslator();
   return (
     <fieldset className="grid gap-space-2">
-      <legend className="text-body-strong">{t('Society roles')}</legend>
+      <legend className="text-body-strong">{t('Society Roles')}</legend>
       <div className="flex flex-wrap gap-space-3">
         {ROLES.map(([value, label]) => (
           <label
@@ -108,7 +108,7 @@ function MemberRolesForm({ member }: { member: Member }) {
         type="submit"
         variant="secondary"
       >
-        {t('Save roles')}
+        {t('Save Roles')}
       </Button>
       <ActionMessage result={result} />
     </form>
@@ -135,7 +135,7 @@ function AssignOccupancyForm({
         className="grid gap-space-1 text-caption"
         htmlFor={`assign-${member.membership_id}`}
       >
-        {t('Assign unit')}
+        {t('Assign Unit')}
         <select
           className="min-h-10 rounded-md border border-rule-strong bg-surface px-space-2"
           id={`assign-${member.membership_id}`}
@@ -210,7 +210,7 @@ function OccupancyControls({
       <form className="grid gap-space-2" onSubmit={move.submit}>
         <input name="occupantId" type="hidden" value={member.occupant_id} />
         <label className="grid gap-space-1 text-caption">
-          {t('Move to')}
+          {t('Move To')}
           <select
             className="min-h-10 rounded-md border border-rule-strong bg-surface px-space-2"
             name="unitId"
@@ -242,7 +242,7 @@ function OccupancyControls({
           type="submit"
           variant="secondary"
         >
-          {t('End occupancy')}
+          {t('End Occupancy')}
         </Button>
         <ActionMessage result={end.result} />
       </form>
@@ -269,7 +269,7 @@ function DeactivateMemberForm({ member }: { member: Member }) {
         {t('Deactivate')}
       </Button>
       <ConfirmDialog
-        actionLabel={t('Deactivate member')}
+        actionLabel={t('Deactivate Member')}
         description={t(
           "This immediately revokes the member's access to this society and ends any active unit occupancy. History is kept.",
         )}
@@ -287,7 +287,7 @@ function DeactivateMemberForm({ member }: { member: Member }) {
         }}
         onOpenChange={setConfirming}
         open={confirming}
-        title={t('Deactivate member?')}
+        title={t('Deactivate Member?')}
         variant="destructive"
       />
       <ActionMessage result={result} />

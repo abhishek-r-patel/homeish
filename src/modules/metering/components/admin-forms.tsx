@@ -53,7 +53,7 @@ export function MeterForm({
       action={actions.saveMeter}
       idempotent
       submitLabel={
-        meter ? t('Save meter {label}', { label: meter.label }) : t('Add meter')
+        meter ? t('Save Meter {label}', { label: meter.label }) : t('Add Meter')
       }
       input={(form, clientRequestId) =>
         meteringMeterInputSchema.parse({
@@ -89,7 +89,7 @@ export function MeterForm({
           <SelectInput
             id={`${id}-type`}
             name="meterType"
-            label={t('Meter type')}
+            label={t('Meter Type')}
             required
             options={METERING_TYPES.map((value) => ({
               value,
@@ -99,7 +99,7 @@ export function MeterForm({
           <SelectInput
             id={`${id}-scope`}
             name="scope"
-            label={t('Belongs to')}
+            label={t('Belongs To')}
             required
             value={scope}
             onChange={(event) =>
@@ -129,7 +129,7 @@ export function MeterForm({
       <TextInput
         id={`${id}-label`}
         name="label"
-        label={t('Meter label')}
+        label={t('Meter Label')}
         helpText={t('For example A-101 water or Clubhouse DG.')}
         required
         maxLength={60}
@@ -139,7 +139,7 @@ export function MeterForm({
       <TextInput
         id={`${id}-serial`}
         name="serialNumber"
-        label={t('Serial number (optional)')}
+        label={t('Serial Number (Optional)')}
         maxLength={60}
         defaultValue={meter?.serial_number ?? ''}
         autoComplete="off"
@@ -157,7 +157,7 @@ export function MeterForm({
         <TextInput
           id={`${id}-initial`}
           name="initialReading"
-          label={t('Starting reading')}
+          label={t('Starting Reading')}
           helpText={t(
             'The meter value when Homeish starts tracking it. Up to 3 decimals.',
           )}
@@ -171,7 +171,7 @@ export function MeterForm({
       <CheckboxInput
         id={`${id}-active`}
         name="active"
-        label={t('In use')}
+        label={t('In Use')}
         description={t('Readings can only be added to meters in use.')}
         defaultChecked={meter?.active ?? true}
       />
@@ -186,7 +186,7 @@ export function RateForm({ actions }: { actions: MeteringActions }) {
     <ModuleActionForm
       action={actions.setRate}
       idempotent
-      submitLabel={t('Save rate')}
+      submitLabel={t('Save Rate')}
       input={(form, clientRequestId) => {
         const ratePaise = meteringRatePaiseFromRupees(
           String(form.get('rate') ?? ''),
@@ -206,7 +206,7 @@ export function RateForm({ actions }: { actions: MeteringActions }) {
       <SelectInput
         id={`${id}-type`}
         name="meterType"
-        label={t('Meter type')}
+        label={t('Meter Type')}
         required
         options={METERING_TYPES.map((value) => ({
           value,
@@ -216,7 +216,7 @@ export function RateForm({ actions }: { actions: MeteringActions }) {
       <TextInput
         id={`${id}-rate`}
         name="rate"
-        label={t('Rate in rupees per unit of usage')}
+        label={t('Rate in Rupees per Unit of Usage')}
         helpText={t(
           'Per kL of water, kWh of electricity or DG, or SCM of gas. Applies to readings not yet billed.',
         )}
@@ -302,7 +302,7 @@ export function QueueItem({
               <TextAreaInput
                 id={`${id}-approve`}
                 name="reason"
-                label={t('Why is the reading lower?')}
+                label={t('Why Is the Reading Lower?')}
                 required
                 maxLength={METERING_REASON_MAX}
               />
@@ -322,7 +322,7 @@ export function QueueItem({
             <TextAreaInput
               id={`${id}-reject`}
               name="reason"
-              label={t('Reason for rejecting')}
+              label={t('Reason for Rejecting')}
               helpText={t(
                 'The resident sees this, for example the photo is unclear.',
               )}

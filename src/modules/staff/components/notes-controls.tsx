@@ -55,14 +55,14 @@ function StaffNoteForm({
           expectedUpdatedAt: note?.updated_at ?? null,
         };
       }}
-      submitLabel={note ? t('Save note') : t('Add note')}
+      submitLabel={note ? t('Save Note') : t('Add Note')}
       submitVariant="secondary"
     >
       <label
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-date`}
       >
-        {t('Note date')}
+        {t('Note Date')}
         <input
           className={dateClass}
           defaultValue={note?.note_date ?? today}
@@ -95,17 +95,17 @@ function StaffNoteForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-rating`}
       >
-        {t('Rating (optional)')}
+        {t('Rating (Optional)')}
         <select
           className={selectClass}
           defaultValue={note?.rating ? String(note.rating) : ''}
           id={`${prefix}-rating`}
           name="rating"
         >
-          <option value="">{t('No rating')}</option>
+          <option value="">{t('No Rating')}</option>
           {[1, 2, 3, 4, 5].map((value) => (
             <option key={value} value={value}>
-              {t('{rating} out of 5', { rating: value })}
+              {t('{rating} Out Of 5', { rating: value })}
             </option>
           ))}
         </select>
@@ -127,7 +127,7 @@ function StaffNoteForm({
       <TextInput
         defaultValue={note?.action ?? ''}
         id={`${prefix}-action`}
-        label={t('Action (optional)')}
+        label={t('Action (Optional)')}
         maxLength={500}
         name="action"
       />
@@ -135,7 +135,7 @@ function StaffNoteForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-follow-up`}
       >
-        {t('Follow-up date (optional)')}
+        {t('Follow-up Date (Optional)')}
         <input
           className={dateClass}
           defaultValue={note?.follow_up_date ?? ''}
@@ -148,7 +148,7 @@ function StaffNoteForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-status`}
       >
-        {t('Note status')}
+        {t('Note Status')}
         <select
           className={selectClass}
           defaultValue={note?.status ?? 'open'}
@@ -184,7 +184,7 @@ export function StaffNotesPanel({
   const categoryLabel = (value: StaffNote['category']) =>
     t(NOTE_CATEGORIES.find(([key]) => key === value)?.[1] ?? 'Other');
   return (
-    <Card title={t('Performance notes for {name}', { name: staffName })}>
+    <Card title={t('Performance Notes for {name}', { name: staffName })}>
       <div className="grid gap-space-4">
         {notes.length ? (
           <ul className="grid gap-space-3">
@@ -199,7 +199,7 @@ export function StaffNotesPanel({
                 </p>
                 {note.rating ? (
                   <p className="text-caption">
-                    {t('{rating} out of 5', { rating: note.rating })}
+                    {t('{rating} Out of 5', { rating: note.rating })}
                   </p>
                 ) : null}
                 <p className="text-body whitespace-pre-line">{note.note}</p>
@@ -217,7 +217,7 @@ export function StaffNotesPanel({
                 {canManage && note.can_edit ? (
                   <details>
                     <summary className="cursor-pointer rounded-sm text-caption focus-visible:outline-2 focus-visible:outline-focus">
-                      {t('Edit note')}
+                      {t('Edit Note')}
                     </summary>
                     <div className="mt-space-3">
                       <StaffNoteForm
@@ -236,10 +236,10 @@ export function StaffNotesPanel({
                       'Delete this note? This cannot be undone.',
                     )}
                     input={() => ({ noteId: note.id })}
-                    submitLabel={t('Delete note')}
+                    submitLabel={t('Delete Note')}
                     submitVariant="destructive"
                   >
-                    <span className="sr-only">{t('Delete note')}</span>
+                    <span className="sr-only">{t('Delete Note')}</span>
                   </StaffActionForm>
                 ) : null}
               </li>
@@ -253,7 +253,7 @@ export function StaffNotesPanel({
         {canManage ? (
           <details>
             <summary className="cursor-pointer rounded-sm text-body-strong focus-visible:outline-2 focus-visible:outline-focus">
-              {t('Add a note')}
+              {t('Add a Note')}
             </summary>
             <div className="mt-space-3">
               <StaffNoteForm

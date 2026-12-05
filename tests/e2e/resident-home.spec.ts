@@ -12,12 +12,12 @@ test('shows household actions, exact dues and the five latest updates', async ({
   await expect(page.getByText('Updated 1:30 pm')).toBeVisible();
   await expect(page.getByText('₹12,500.00')).toBeVisible();
   await expect(
-    page.getByRole('link', { name: /1 visitor needs your response/ }),
+    page.getByRole('link', { name: /1 Visitor Needs Your Response/ }),
   ).toHaveAttribute('href', '/visitors');
   await expect(
-    page.getByRole('link', { name: /2 deliveries need your response/ }),
+    page.getByRole('link', { name: /2 Deliveries Need Your Response/ }),
   ).toHaveAttribute('href', '/deliveries');
-  const activity = page.getByRole('region', { name: 'Recent activity' });
+  const activity = page.getByRole('region', { name: 'Recent Activity' });
   await expect(activity.getByRole('listitem')).toHaveCount(5);
   await expect(
     activity.getByRole('link', { name: /Plumbing/ }),
@@ -29,28 +29,28 @@ test('does not advertise disabled modules or invent a balance', async ({
 }) => {
   await page.goto('/fixtures/home?state=disabled');
   await expect(
-    page.getByRole('heading', { name: 'Needs attention' }),
+    page.getByRole('heading', { name: 'Needs Attention' }),
   ).toHaveCount(0);
-  await expect(page.getByText('Amount due')).toHaveCount(0);
-  const shortcuts = page.getByRole('region', { name: 'Quick actions' });
+  await expect(page.getByText('Amount Due')).toHaveCount(0);
+  const shortcuts = page.getByRole('region', { name: 'Quick Actions' });
   await expect(shortcuts.getByRole('link', { name: 'Requests' })).toBeVisible();
   await expect(shortcuts.getByRole('link', { name: 'Bills' })).toHaveCount(0);
   await expect(shortcuts.getByRole('link', { name: 'Visitors' })).toHaveCount(
     0,
   );
   await expect(
-    page.getByRole('region', { name: 'Recent activity' }),
+    page.getByRole('region', { name: 'Recent Activity' }),
   ).not.toContainText('Synthetic parcel');
 });
 
 test('explains empty, unlinked and suspended states', async ({ page }) => {
   await page.goto('/fixtures/home?state=empty');
   await expect(
-    page.getByRole('heading', { name: 'Needs attention' }),
+    page.getByRole('heading', { name: 'Needs Attention' }),
   ).toHaveCount(0);
-  await expect(page.getByText('No activity yet')).toBeVisible();
+  await expect(page.getByText('No Activity Yet')).toBeVisible();
   await page.goto('/fixtures/home?state=no-unit');
-  await expect(page.getByText('No active unit linked')).toBeVisible();
+  await expect(page.getByText('No Active Unit Linked')).toBeVisible();
   await expect(page.getByText('You are all paid up.')).toHaveCount(0);
   await page.goto('/fixtures/home?state=suspended');
   await expect(

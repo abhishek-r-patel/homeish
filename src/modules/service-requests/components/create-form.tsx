@@ -78,7 +78,7 @@ export function ServiceRequestCreateForm({
         onCreated?.();
       }}
       refresh={refresh}
-      submitLabel={t('Submit request')}
+      submitLabel={t('Submit Request')}
     >
       <label
         className="grid min-w-0 gap-space-1 text-body-strong"
@@ -91,7 +91,7 @@ export function ServiceRequestCreateForm({
           name="categoryId"
           required
         >
-          <option value="">{t('Choose a category')}</option>
+          <option value="">{t('Choose a Category')}</option>
           {categories.map((category) => (
             <option key={category.id} value={category.id}>
               {category.name}
@@ -100,7 +100,7 @@ export function ServiceRequestCreateForm({
         </select>
       </label>
       <fieldset className="grid min-w-0 gap-space-2 border-0 p-0">
-        <legend className="text-body-strong">{t('Where is the issue?')}</legend>
+        <legend className="text-body-strong">{t('Where Is the Issue?')}</legend>
         <label className="flex min-h-10 items-center gap-space-2">
           <input
             checked={locationType === 'unit'}
@@ -109,7 +109,7 @@ export function ServiceRequestCreateForm({
             type="radio"
             value="unit"
           />
-          {t('My unit')}
+          {t('My Unit')}
         </label>
         <label className="flex min-h-10 items-center gap-space-2">
           <input
@@ -119,7 +119,7 @@ export function ServiceRequestCreateForm({
             type="radio"
             value="common_area"
           />
-          {t('Common area')}
+          {t('Common Area')}
         </label>
       </fieldset>
       {locationType === 'unit' ? (
@@ -134,7 +134,7 @@ export function ServiceRequestCreateForm({
             name="unitId"
             required
           >
-            <option value="">{t('Choose a unit')}</option>
+            <option value="">{t('Choose a Unit')}</option>
             {units.map((unit) => (
               <option key={unit.id} value={unit.id}>
                 {unit.block ? `${unit.block} · ` : ''}
@@ -155,7 +155,7 @@ export function ServiceRequestCreateForm({
         className="grid min-w-0 gap-space-1 text-body-strong"
         htmlFor="request-description"
       >
-        {t('Describe the issue')}
+        {t('Describe the Issue')}
         <textarea
           className="min-h-32 rounded-md border border-rule-strong bg-surface p-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus"
           id="request-description"

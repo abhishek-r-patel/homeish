@@ -89,7 +89,7 @@ export function AgendaTemplateManager({
 
   return (
     <Card
-      title={t('Agenda templates')}
+      title={t('Agenda Templates')}
       description={t(
         'Shared with this society. Changes affect future uses only; copied meeting agendas stay unchanged.',
       )}
@@ -97,10 +97,10 @@ export function AgendaTemplateManager({
       <div className="grid min-w-0 gap-space-4">
         <SelectInput
           id={`${id}-selected`}
-          label={t('Template to manage')}
+          label={t('Template to Manage')}
           value={selectedId}
           options={[
-            { value: '', label: t('New template') },
+            { value: '', label: t('New Template') },
             ...templates.map((template) => ({
               value: template.id,
               label: `${template.name}${template.archivedAt ? ` ${t('(archived)')}` : ''}`,
@@ -111,7 +111,7 @@ export function AgendaTemplateManager({
         <ModuleActionForm
           action={saveAction}
           idempotent={!selected}
-          submitLabel={t(selected ? 'Save template' : 'Create template')}
+          submitLabel={t(selected ? 'Save Template' : 'Create Template')}
           input={(_form, clientRequestId) => {
             if (!clientRequestId && !selected) {
               throw new Error('The request identifier is unavailable.');
@@ -137,14 +137,14 @@ export function AgendaTemplateManager({
         >
           <TextInput
             id={`${id}-name`}
-            label={t('Template name')}
+            label={t('Template Name')}
             maxLength={MEETING_TEMPLATE_NAME_MAX}
             required
             value={name}
             onChange={(event) => setName(event.currentTarget.value)}
           />
           <fieldset className="grid gap-space-2">
-            <legend className="text-body-strong">{t('Meeting types')}</legend>
+            <legend className="text-body-strong">{t('Meeting Types')}</legend>
             {MEETING_TYPES.map((type) => (
               <CheckboxInput
                 key={type}
@@ -172,7 +172,7 @@ export function AgendaTemplateManager({
           <ModuleActionForm
             action={archiveAction}
             submitLabel={t(
-              selected.archivedAt ? 'Restore template' : 'Archive template',
+              selected.archivedAt ? 'Restore Template' : 'Archive Template',
             )}
             input={() =>
               meetingAgendaTemplateArchiveInputSchema.parse({

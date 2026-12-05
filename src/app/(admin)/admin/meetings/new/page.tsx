@@ -14,7 +14,7 @@ import { getMeetingSettings } from '@/modules/meeting/server/settings-operations
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
-  title: 'New meeting | Homeish',
+  title: 'New Meeting | Homeish',
   robots: { index: false, follow: false },
 };
 

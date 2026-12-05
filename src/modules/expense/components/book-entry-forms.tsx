@@ -47,7 +47,7 @@ export function ExpenseRecordForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Record expense')}
+      submitLabel={t('Record Expense')}
       input={(data) => ({
         accountId: data.get('accountId'),
         categoryId: data.get('categoryId'),
@@ -62,7 +62,7 @@ export function ExpenseRecordForm({
     >
       <TextInput
         id={`${id}-date`}
-        label={t('Expense date')}
+        label={t('Expense Date')}
         name="spentOn"
         type="date"
         required
@@ -71,7 +71,7 @@ export function ExpenseRecordForm({
       />
       <TextInput
         id={`${id}-payee`}
-        label={t('Paid to')}
+        label={t('Paid To')}
         name="payee"
         required
         maxLength={120}
@@ -97,7 +97,7 @@ export function ExpenseRecordForm({
       />
       <SelectInput
         id={`${id}-account`}
-        label={t('Paid from')}
+        label={t('Paid From')}
         name="accountId"
         required
         options={expenseAccountOptions(accounts, t, false)}
@@ -105,7 +105,7 @@ export function ExpenseRecordForm({
       />
       <SelectInput
         id={`${id}-mode`}
-        label={t('Payment mode')}
+        label={t('Payment Mode')}
         name="paymentMode"
         required
         options={EXPENSE_PAYMENT_MODES.map((option) => ({
@@ -115,7 +115,7 @@ export function ExpenseRecordForm({
       />
       <TextInput
         id={`${id}-reference`}
-        label={t('Bill, cheque or UTR reference')}
+        label={t('Bill, Cheque or UTR Reference')}
         name="reference"
         maxLength={120}
       />
@@ -149,7 +149,7 @@ export function ExpenseIncomeForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Record income')}
+      submitLabel={t('Record Income')}
       input={(data) => ({
         accountId: data.get('accountId'),
         receivedOn: data.get('receivedOn'),
@@ -162,7 +162,7 @@ export function ExpenseIncomeForm({
     >
       <TextInput
         id={`${id}-date`}
-        label={t('Received on')}
+        label={t('Received On')}
         name="receivedOn"
         type="date"
         required
@@ -171,7 +171,7 @@ export function ExpenseIncomeForm({
       />
       <SelectInput
         id={`${id}-kind`}
-        label={t('Income type')}
+        label={t('Income Type')}
         name="incomeKind"
         required
         options={EXPENSE_INCOME_KINDS.map((option) => ({
@@ -181,7 +181,7 @@ export function ExpenseIncomeForm({
       />
       <TextInput
         id={`${id}-payer`}
-        label={t('Received from')}
+        label={t('Received From')}
         name="payer"
         required
         maxLength={120}
@@ -194,7 +194,7 @@ export function ExpenseIncomeForm({
       />
       <SelectInput
         id={`${id}-account`}
-        label={t('Deposited to')}
+        label={t('Deposited To')}
         name="accountId"
         required
         options={expenseAccountOptions(accounts, t)}
@@ -230,7 +230,7 @@ export function ExpenseDecisionForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={approve ? t('Approve and post') : t('Reject expense')}
+      submitLabel={approve ? t('Approve and Post') : t('Reject Expense')}
       confirmMessage={
         approve
           ? t('Approve this expense and post it to the books?')
@@ -241,7 +241,7 @@ export function ExpenseDecisionForm({
           ? undefined
           : {
               field: 'note',
-              label: t('Reason for rejecting'),
+              label: t('Reason for Rejecting'),
               maxLength: 1000,
             }
       }
@@ -255,7 +255,7 @@ export function ExpenseDecisionForm({
       {approve ? (
         <TextAreaInput
           id={`${id}-note`}
-          label={t('Approval note')}
+          label={t('Approval Note')}
           name="note"
           maxLength={1000}
         />
@@ -279,7 +279,7 @@ export function ExpenseReverseForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Record reversal')}
+      submitLabel={t('Record Reversal')}
       confirmMessage={t(
         'Record a reversing entry? The original entry stays in the books.',
       )}
@@ -296,7 +296,7 @@ export function ExpenseReverseForm({
     >
       <TextInput
         id={`${id}-date`}
-        label={t('Reversal date')}
+        label={t('Reversal Date')}
         name="reverseOn"
         type="date"
         required

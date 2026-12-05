@@ -52,7 +52,7 @@ export function ExpenseBookEntries({
   return (
     <>
       <Card
-        title={t('Cash and bank book')}
+        title={t('Cash and Bank Book')}
         description={t(
           'Entries are permanent. Correct mistakes by recording a reversal.',
         )}
@@ -87,7 +87,7 @@ export function ExpenseBookEntries({
               defaultValue={account ?? ''}
               className={fieldClass}
             >
-              <option value="">{t('All accounts')}</option>
+              <option value="">{t('All Accounts')}</option>
               {w.accounts.map((a) => (
                 <option key={a.id} value={a.id}>
                   {a.name}
@@ -99,7 +99,7 @@ export function ExpenseBookEntries({
             type="submit"
             className="min-h-12 self-end rounded-md border border-rule"
           >
-            {t('Show entries')}
+            {t('Show Entries')}
           </button>
         </form>
         <p className="mt-space-3 text-caption text-ink-muted">
@@ -159,7 +159,7 @@ export function ExpenseBookEntries({
                   rel="noreferrer"
                   className="text-brand underline"
                 >
-                  {t('View private receipt')}
+                  {t('View Private Receipt')}
                 </a>
               ) : null}
               {w.can_manage &&
@@ -167,7 +167,7 @@ export function ExpenseBookEntries({
               !e.reversed_by_entry_id ? (
                 <details>
                   <summary className="cursor-pointer">
-                    {t('Reverse entry')}
+                    {t('Reverse Entry')}
                   </summary>
                   <ExpenseReverseForm entryId={e.id} today={w.today} />
                 </details>
@@ -179,7 +179,7 @@ export function ExpenseBookEntries({
               !e.reversed_by_entry_id ? (
                 <details>
                   <summary className="cursor-pointer">
-                    {t('Reverse both transfer entries')}
+                    {t('Reverse Both Transfer Entries')}
                   </summary>
                   <ExpenseTransferReverseForm
                     transferPairId={e.transfer_pair_id}
@@ -196,7 +196,7 @@ export function ExpenseBookEntries({
           total={entries.total}
           pageSize={EXPENSE_PAGE_SIZE}
           href={(page) => query({ page })}
-          label={t('Cash and bank book pages')}
+          label={t('Cash and Bank Book Pages')}
         />
       </Card>
     </>

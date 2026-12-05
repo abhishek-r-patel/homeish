@@ -43,9 +43,9 @@ export function MeteringAdminView({
 
   return (
     <section className="grid min-w-0 gap-space-5">
-      <h1 className="text-title font-semibold">{t('Utility meters')}</h1>
+      <h1 className="text-title font-semibold">{t('Utility Meters')}</h1>
       {workspace.can_manage ? null : (
-        <Banner tone="neutral" title={t('View only')}>
+        <Banner tone="neutral" title={t('View Only')}>
           {t(
             'Only administrators can change meters and rates, review readings and bill usage.',
           )}
@@ -53,7 +53,7 @@ export function MeteringAdminView({
       )}
 
       <Card
-        title={t('Readings to review ({count})', {
+        title={t('Readings to Review ({count})', {
           count: formatLocalizedNumber(workspace.queue.length, locale),
         })}
         description={t(
@@ -79,7 +79,7 @@ export function MeteringAdminView({
 
       {workspace.can_manage && activeMeters.length > 0 ? (
         <Card
-          title={t('Record a reading')}
+          title={t('Record a Reading')}
           description={t('Readings you record are approved straight away.')}
         >
           <MeteringReadingForm
@@ -147,7 +147,7 @@ export function MeteringAdminView({
           {workspace.can_manage ? (
             <details className="grid gap-space-2">
               <summary className="min-h-12 cursor-pointer content-center text-brand underline">
-                {t('Add a meter')}
+                {t('Add a Meter')}
               </summary>
               <MeterForm meter={null} workspace={workspace} actions={actions} />
             </details>
@@ -185,7 +185,7 @@ export function MeteringAdminView({
           {workspace.rate_history.length > workspace.rates.length ? (
             <details className="grid gap-space-2">
               <summary className="min-h-12 cursor-pointer content-center text-brand underline">
-                {t('Rate history')}
+                {t('Rate History')}
               </summary>
               <ul className="grid gap-space-2">
                 {workspace.rate_history.map((rate) => (
@@ -209,7 +209,7 @@ export function MeteringAdminView({
 
       <ReportCard workspace={workspace} />
 
-      <Card title={t('Recent readings')}>
+      <Card title={t('Recent Readings')}>
         {workspace.recent.length === 0 ? (
           <p className="text-body text-ink-muted">{t('No readings yet.')}</p>
         ) : (

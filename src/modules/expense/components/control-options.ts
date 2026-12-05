@@ -5,14 +5,14 @@ import type { MessageValues } from '@/core/i18n/messages';
 
 export const EXPENSE_PAYMENT_MODES = [
   { value: 'cash', label: 'Cash' },
-  { value: 'bank', label: 'Bank transfer' },
+  { value: 'bank', label: 'Bank Transfer' },
   { value: 'upi', label: 'UPI' },
   { value: 'cheque', label: 'Cheque' },
 ];
 export const EXPENSE_INCOME_KINDS = [
   { value: 'donation', label: 'Donation' },
   { value: 'interest', label: 'Interest' },
-  { value: 'other', label: 'Other income' },
+  { value: 'other', label: 'Other Income' },
 ];
 export function expenseAccountOptions(
   accounts: readonly ExpenseAccount[],

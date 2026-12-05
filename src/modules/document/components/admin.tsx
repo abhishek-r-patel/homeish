@@ -75,7 +75,7 @@ export function DocumentFolderForm({
       onPendingChange={onPendingChange}
       onSaved={(_data, message) => onSaved?.(message)}
       submitLabel={
-        folder ? t('Save {name}', { name: folder.name }) : t('Add folder')
+        folder ? t('Save {name}', { name: folder.name }) : t('Add Folder')
       }
       input={(form) =>
         documentFolderInputSchema.parse({
@@ -89,7 +89,7 @@ export function DocumentFolderForm({
       <TextInput
         id={`${id}-name`}
         name="name"
-        label={t('Folder name')}
+        label={t('Folder Name')}
         required
         maxLength={80}
         defaultValue={folder?.name ?? ''}
@@ -97,7 +97,7 @@ export function DocumentFolderForm({
       <SelectInput
         id={`${id}-audience`}
         name="audience"
-        label={t('Who can view')}
+        label={t('Who Can View')}
         options={folderAudienceOptions.map((option) => ({
           ...option,
           label: t(option.label),
@@ -175,7 +175,7 @@ export function DocumentPublishForm({
     <ModuleActionForm
       action={actions.create}
       idempotent
-      submitLabel={t('Publish document')}
+      submitLabel={t('Publish Document')}
       submitDisabled={!file}
       onDirtyChange={onDirtyChange}
       onPendingChange={onPendingChange}
@@ -202,14 +202,14 @@ export function DocumentPublishForm({
       <SelectInput
         id={`${id}-target`}
         name="target"
-        label={t('Publish to')}
+        label={t('Publish To')}
         value={target}
         onChange={(event) =>
           setTarget(event.target.value === 'unit' ? 'unit' : 'folder')
         }
         options={[
-          { value: 'folder', label: t('A society folder') },
-          { value: 'unit', label: t('A specific unit') },
+          { value: 'folder', label: t('A Society Folder') },
+          { value: 'unit', label: t('A Specific Unit') },
         ]}
       />
       {target === 'folder' ? (
@@ -243,7 +243,7 @@ export function DocumentPublishForm({
           <SelectInput
             id={`${id}-unit-audience`}
             name="unitAudience"
-            label={t('Who in the unit can view')}
+            label={t('Who in the Unit Can View')}
             defaultValue="all_occupants"
             options={unitAudienceOptions.map((option) => ({
               ...option,
@@ -262,11 +262,11 @@ export function DocumentPublishForm({
       <TextAreaInput
         id={`${id}-description`}
         name="description"
-        label={t('Description (optional)')}
+        label={t('Description (Optional)')}
         maxLength={500}
       />
       <DocumentFilePicker
-        label={t('Document file')}
+        label={t('Document File')}
         prepareUpload={actions.prepareUpload}
         request={request}
         onChange={setFile}
@@ -293,7 +293,7 @@ export function DocumentVersionForm({
   return (
     <ModuleActionForm
       action={actions.addVersion}
-      submitLabel={t('Publish new version')}
+      submitLabel={t('Publish New Version')}
       submitDisabled={!file}
       onDirtyChange={onDirtyChange}
       onPendingChange={onPendingChange}
@@ -312,7 +312,7 @@ export function DocumentVersionForm({
       }
     >
       <DocumentFilePicker
-        label={t('New version file')}
+        label={t('New Version File')}
         prepareUpload={actions.prepareUpload}
         request={request}
         onChange={setFile}
@@ -320,7 +320,7 @@ export function DocumentVersionForm({
       <TextAreaInput
         id={`${id}-note`}
         name="note"
-        label={t('What changed (optional)')}
+        label={t('What Changed (Optional)')}
         maxLength={500}
       />
     </ModuleActionForm>
@@ -345,7 +345,7 @@ export function DocumentDetailsForm({
       onDirtyChange={onDirtyChange}
       onPendingChange={onPendingChange}
       onSaved={(_data, message) => onSaved?.(message)}
-      submitLabel={t('Save details')}
+      submitLabel={t('Save Details')}
       input={(form) =>
         documentUpdateInputSchema.parse({
           documentId: document.id,
@@ -369,7 +369,7 @@ export function DocumentDetailsForm({
       <TextAreaInput
         id={`${id}-description`}
         name="description"
-        label={t('Description (optional)')}
+        label={t('Description (Optional)')}
         maxLength={500}
         defaultValue={document.description ?? ''}
       />
@@ -377,7 +377,7 @@ export function DocumentDetailsForm({
         <SelectInput
           id={`${id}-unit-audience`}
           name="unitAudience"
-          label={t('Who in the unit can view')}
+          label={t('Who in the Unit Can View')}
           defaultValue={document.unit_audience ?? 'all_occupants'}
           options={unitAudienceOptions.map((option) => ({
             ...option,
@@ -401,7 +401,7 @@ export function DocumentArchiveForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t(archived ? 'Restore document' : 'Archive document')}
+      submitLabel={t(archived ? 'Restore Document' : 'Archive Document')}
       confirmMessage={
         archived
           ? undefined
@@ -437,7 +437,7 @@ export function DocumentVersionArchiveForm({
     <ModuleActionForm
       action={action}
       submitLabel={t(
-        archived ? 'Restore version {number}' : 'Archive version {number}',
+        archived ? 'Restore Version {number}' : 'Archive Version {number}',
         { number: version.version_number },
       )}
       input={() =>

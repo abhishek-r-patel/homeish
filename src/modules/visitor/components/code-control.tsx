@@ -110,7 +110,7 @@ export function VisitorCodeControl({
       <form className="grid gap-space-3" onSubmit={validate}>
         <CodeInput
           id="visitor-code"
-          label={t('Visitor code')}
+          label={t('Visitor Code')}
           name="code"
           onChange={(event) => {
             setCode(event.currentTarget.value);
@@ -124,7 +124,7 @@ export function VisitorCodeControl({
           disabled={pending}
           type="submit"
         >
-          {t('Check code')}
+          {t('Check Code')}
         </button>
       </form>
       <button
@@ -132,7 +132,7 @@ export function VisitorCodeControl({
         onClick={() => setScanning((value) => !value)}
         type="button"
       >
-        {scanning ? t('Stop camera') : t('Scan QR code')}
+        {scanning ? t('Stop Camera') : t('Scan QR Code')}
       </button>
       <QrScanner active={scanning} onCode={acceptScannedCode} />
       {validation ? (
@@ -173,7 +173,7 @@ export function VisitorCodeControl({
             onClick={checkIn}
             type="button"
           >
-            {t('Check in visitor')}
+            {t('Check In Visitor')}
           </button>
         </>
       ) : null}

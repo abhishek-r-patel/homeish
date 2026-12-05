@@ -204,7 +204,7 @@ export function BillingGenerator({
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Generate bills')}</h1>
+        <h1 className="text-title font-semibold">{t('Generate Bills')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Review every amount before publishing. Published bills are immutable; corrections use ledger entries.',
@@ -274,7 +274,7 @@ export function BillingGenerator({
         onConfirm={generate}
         onOpenChange={setConfirming}
         open={confirming}
-        title={t('Publish these bills?')}
+        title={t('Publish These Bills?')}
         variant="primary"
       />
     </section>

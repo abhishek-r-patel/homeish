@@ -9,11 +9,11 @@ import { useUiTranslator } from '@/components/ui/language';
 const kinds = [
   {
     id: 'compliance_entry',
-    label: 'Completed compliance entries',
+    label: 'Completed Compliance Entries',
   },
   {
     id: 'official_case',
-    label: 'Closed official cases',
+    label: 'Closed Official Cases',
   },
 ] as const;
 
@@ -45,7 +45,7 @@ export function DataCleanupControls({
             })}
             key={`${kind.id}:${rule?.version ?? 0}`}
             submitDisabled={!canManage}
-            submitLabel={t('Save {kind} cleanup rule', { kind: t(kind.label) })}
+            submitLabel={t('Save {kind} Cleanup Rule', { kind: t(kind.label) })}
           >
             <label className="flex items-start gap-space-3">
               <input
@@ -57,7 +57,7 @@ export function DataCleanupControls({
               <span>{t(kind.label)}</span>
             </label>
             <label className="grid gap-space-1">
-              {t('Delete after years')}
+              {t('Delete After Years')}
               <input
                 className="min-h-12 w-full rounded-md border border-rule px-space-3"
                 defaultValue={rule?.older_than_years ?? 10}

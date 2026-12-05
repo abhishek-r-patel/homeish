@@ -45,7 +45,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       <form className="grid gap-space-4" onSubmit={submit}>
         <TextInput
           id="profile-email"
-          label={translate('Email address')}
+          label={translate('Email Address')}
           readOnly
           value={profile.email}
         />
@@ -53,7 +53,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           autoComplete="name"
           defaultValue={profile.full_name}
           id="profile-name"
-          label={translate('Full name')}
+          label={translate('Full Name')}
           maxLength={120}
           name="fullName"
           required
@@ -62,7 +62,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           autoComplete="tel"
           defaultValue={profile.phone ?? ''}
           id="profile-phone"
-          label={translate('Phone number')}
+          label={translate('Phone Number')}
           maxLength={16}
           name="phone"
           type="tel"
@@ -71,7 +71,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           className="grid gap-space-1 text-body-strong"
           htmlFor="font-preference"
         >
-          {translate('Font preference')}
+          {translate('Font Preference')}
           <select
             className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-focus"
             defaultValue={profile.font_preference}
@@ -79,15 +79,15 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             name="fontPreference"
           >
             <option value="manrope_sora">
-              {translate('Homeish typography')}
+              {translate('Homeish Typography')}
             </option>
             <option value="device_default">
-              {translate('Use device default')}
+              {translate('Use Device Default')}
             </option>
           </select>
         </label>
         <Button disabled={pending} loading={pending} type="submit">
-          {translate('Save profile')}
+          {translate('Save Profile')}
         </Button>
         {result?.message ? (
           <p
@@ -128,19 +128,19 @@ export function ProfileContent({ profile }: { profile: Profile }) {
           )}
         </p>
       </header>
-      <Card title={translate('Account details')}>
+      <Card title={translate('Account Details')}>
         <ProfileForm profile={profile} />
       </Card>
       <Card title={translate('Appearance')}>
         <ThemePreferenceControl />
       </Card>
       {profile.hasMultiplePlaces ? (
-        <Card title={translate('Starting place')}>
+        <Card title={translate('Starting Place')}>
           <StartingPlaceForm profile={profile} />
         </Card>
       ) : null}
       {profile.residentFlats.length > 1 ? (
-        <Card title={translate('Default flat view')}>
+        <Card title={translate('Default Flat View')}>
           <FlatPreferenceForm profile={profile} />
         </Card>
       ) : null}
@@ -169,7 +169,7 @@ function FlatPreferenceForm({ profile }: { profile: Profile }) {
   return (
     <form className="grid gap-space-4" onSubmit={submit}>
       <label className="grid gap-space-1 text-body-strong" htmlFor="flat-scope">
-        {translate('Show on resident pages')}
+        {translate('Show on Resident Pages')}
         <select
           className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-focus"
           defaultValue={
@@ -187,7 +187,7 @@ function FlatPreferenceForm({ profile }: { profile: Profile }) {
               {flat.label}
             </option>
           ))}
-          <option value="all">{translate('All my flats together')}</option>
+          <option value="all">{translate('All My Flats Together')}</option>
         </select>
       </label>
       <p className="text-caption text-ink-muted">
@@ -196,7 +196,7 @@ function FlatPreferenceForm({ profile }: { profile: Profile }) {
         )}
       </p>
       <Button disabled={pending} loading={pending} type="submit">
-        {translate('Save flat view')}
+        {translate('Save Flat View')}
       </Button>
       {result?.message ? (
         <p
@@ -234,7 +234,7 @@ function StartingPlaceForm({ profile }: { profile: Profile }) {
         className="grid gap-space-1 text-body-strong"
         htmlFor="starting-place"
       >
-        {translate('When I sign in, open')}
+        {translate('When I Sign In, Open')}
         <select
           className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-focus"
           defaultValue={profile.startingPlace}
@@ -242,7 +242,7 @@ function StartingPlaceForm({ profile }: { profile: Profile }) {
           name="startingPlace"
         >
           <option value="last_used">
-            {translate('Last place used on this device')}
+            {translate('Last Place Used on This Device')}
           </option>
           {profile.placeOptions.map((place) => (
             <option key={place.value} value={place.value}>
@@ -257,7 +257,7 @@ function StartingPlaceForm({ profile }: { profile: Profile }) {
         )}
       </p>
       <Button disabled={pending} loading={pending} type="submit">
-        {translate('Save starting place')}
+        {translate('Save Starting Place')}
       </Button>
       {result?.message ? (
         <p

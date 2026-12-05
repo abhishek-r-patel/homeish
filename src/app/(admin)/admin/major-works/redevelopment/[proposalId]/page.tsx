@@ -17,7 +17,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 export const metadata = {
-  title: 'Consent and milestones | Major works | Homeish',
+  title: 'Consent and Milestones | Major Works | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -65,20 +65,20 @@ export default async function MajorWorksProposalPage({
           className="text-brand underline"
           href="/admin/major-works/redevelopment"
         >
-          {t('Back to redevelopment')}
+          {t('Back to Redevelopment')}
         </Link>
         <h1 className="text-title font-semibold">{proposal.developer_name}</h1>
         <p className="text-ink-muted">
           {t('Owner-unit consent and the proposal milestone checklist.')}
         </p>
       </header>
-      <Banner title={t('No statutory threshold claim')} tone="warning">
+      <Banner title={t('No Statutory Threshold Claim')} tone="warning">
         {t(
           'The counts are eligible-unit records only. Homeish does not state whether any legal or statutory threshold is met.',
         )}
       </Banner>
       <Card
-        title={t('Consent method')}
+        title={t('Consent Method')}
         description={t('Current method: {method}', {
           method:
             consent.method === 'poll'
@@ -103,7 +103,7 @@ export default async function MajorWorksProposalPage({
             {percent(counts.consents)}%
           </p>
         </Card>
-        <Card title={t('Does not consent')}>
+        <Card title={t('Does Not Consent')}>
           <p>{counts.does_not_consent}</p>
           <p className="text-caption text-ink-muted">
             {percent(counts.does_not_consent)}%
@@ -111,29 +111,29 @@ export default async function MajorWorksProposalPage({
         </Card>
       </div>
       {consent.poll_id ? (
-        <Banner title={t('Consent poll exists')} tone="info">
+        <Banner title={t('Consent Poll Exists')} tone="info">
           <Link
             className="text-brand underline"
             href={`/admin/polls/${consent.poll_id}/edit`}
           >
             {consent.poll_applied_at
-              ? t('Open completed consent poll')
-              : t('Schedule the draft consent poll')}
+              ? t('Open Completed Consent Poll')
+              : t('Schedule the Draft Consent Poll')}
           </Link>
         </Banner>
       ) : proposals.can_manage && consent.method === 'poll' ? (
-        <Card title={t('Create consent poll')}>
+        <Card title={t('Create Consent Poll')}>
           <MajorWorksConsentPollForm data={consent} proposalId={proposalId} />
         </Card>
       ) : null}
       {consent.indicative_poll_answers.length ? (
-        <Banner title={t('Indicative only')} tone="info">
+        <Banner title={t('Indicative Only')} tone="info">
           {t(
             'The poll answers below did not change admin-recorded consent records.',
           )}
         </Banner>
       ) : null}
-      <Card title={t('Owner-unit consent records')}>
+      <Card title={t('Owner-unit Consent Records')}>
         {consent.records.length ? (
           <div className="grid gap-space-3">
             {consent.records.map((record) => {
@@ -151,7 +151,7 @@ export default async function MajorWorksProposalPage({
                       {record.status === 'consents'
                         ? t('Consents')
                         : record.status === 'does_not_consent'
-                          ? t('Does not consent')
+                          ? t('Does Not Consent')
                           : t('Pending')}
                     </span>
                   </div>
@@ -178,13 +178,13 @@ export default async function MajorWorksProposalPage({
                       className="text-brand underline"
                       href={record.signed_form_url}
                     >
-                      {t('Open private signed form')}
+                      {t('Open Private Signed Form')}
                     </a>
                   ) : null}
                   {proposals.can_manage ? (
                     <details>
                       <summary className="cursor-pointer">
-                        {t('Record admin consent')}
+                        {t('Record Admin Consent')}
                       </summary>
                       <div className="mt-space-3">
                         <MajorWorksConsentRecordForm
@@ -223,7 +223,7 @@ export default async function MajorWorksProposalPage({
                 {milestones.can_manage ? (
                   <details className="mt-space-2">
                     <summary className="cursor-pointer">
-                      {t('Edit milestone')}
+                      {t('Edit Milestone')}
                     </summary>
                     <div className="mt-space-3">
                       <MajorWorksMilestoneForm
@@ -241,7 +241,7 @@ export default async function MajorWorksProposalPage({
         )}
         {milestones.can_manage ? (
           <details className="mt-space-4 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add milestone')}</summary>
+            <summary className="cursor-pointer">{t('Add Milestone')}</summary>
             <div className="mt-space-3">
               <MajorWorksMilestoneForm proposalId={proposalId} />
             </div>

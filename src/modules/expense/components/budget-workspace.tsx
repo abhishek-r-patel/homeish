@@ -118,7 +118,7 @@ export async function ExpenseBudgetWorkspace({
         method="get"
       >
         <label className="grid gap-space-1">
-          {t('Financial year')}
+          {t('Financial Year')}
           <select
             className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
             name="year"
@@ -135,7 +135,7 @@ export async function ExpenseBudgetWorkspace({
           className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold"
           type="submit"
         >
-          {t('View year')}
+          {t('View Year')}
         </button>
       </form>
       <BudgetDraftSection
@@ -183,7 +183,7 @@ export function BudgetApprovedSection({
   return (
     <>
       <Card
-        title={t('Approved budget')}
+        title={t('Approved Budget')}
         action={<StatusChip status="expense_budget.approved" />}
         description={
           approvedOn
@@ -205,7 +205,7 @@ export function BudgetApprovedSection({
         </p>
       </Card>
       {workspace.can_manage ? (
-        <Card title={t('Record a change')}>
+        <Card title={t('Record a Change')}>
           <ExpenseBudgetChangeForm workspace={workspace} />
         </Card>
       ) : null}
@@ -235,7 +235,7 @@ export function BudgetChangeHistory({
   return (
     <>
       {canEditSettings ? (
-        <Card title={t('Budget settings')}>
+        <Card title={t('Budget Settings')}>
           <ExpenseBudgetSettingsForm workspace={workspace} />
         </Card>
       ) : null}
@@ -278,7 +278,7 @@ export function BudgetChangeHistory({
                   {!change.voided_at && workspace.can_manage ? (
                     <details className="min-w-0">
                       <summary className="cursor-pointer">
-                        {t('Cancel change')}
+                        {t('Cancel Change')}
                       </summary>
                       <ExpenseBudgetChangeVoidForm
                         workspace={workspace}

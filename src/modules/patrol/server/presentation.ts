@@ -2,12 +2,12 @@
 import type { PatrolCategory, PatrolSeverity } from '../schemas/validation';
 
 export const PATROL_CATEGORY_LABELS: Record<PatrolCategory, string> = {
-  suspicious_activity: 'Suspicious activity',
-  unauthorised_entry: 'Unauthorised entry',
+  suspicious_activity: 'Suspicious Activity',
+  unauthorised_entry: 'Unauthorised Entry',
   theft: 'Theft',
-  fire_safety: 'Fire or safety hazard',
+  fire_safety: 'Fire or Safety Hazard',
   medical: 'Medical',
-  property_damage: 'Property damage',
+  property_damage: 'Property Damage',
   dispute: 'Dispute',
   other: 'Other',
 };

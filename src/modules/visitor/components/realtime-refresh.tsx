@@ -84,7 +84,7 @@ export function VisitorRealtimeRefresh({
         onClick={() => router.refresh()}
         type="button"
       >
-        {t('Retry refresh')}
+        {t('Retry Refresh')}
       </button>
     </aside>
   );

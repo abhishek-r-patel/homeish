@@ -90,7 +90,7 @@ export function SosRaiseForm({
 
   return (
     <Card
-      title={isGuard ? t('Raise an SOS from the gate') : t('Raise an SOS')}
+      title={isGuard ? t('Raise an SOS from the Gate') : t('Raise an SOS')}
       description={sosRecipientSummary(workspace.settings, locale ?? 'en')}
     >
       <form
@@ -104,7 +104,7 @@ export function SosRaiseForm({
         <RadioGroup
           id={`${id}-category`}
           name={`${id}-category`}
-          label={t('What is the emergency?')}
+          label={t('What Is the Emergency?')}
           required
           variant="cards"
           value={category ?? ''}
@@ -117,7 +117,7 @@ export function SosRaiseForm({
         {isGuard ? (
           <Combobox
             id={`${id}-unit`}
-            label={t('{unit} (optional)', { unit: workspace.unit_label })}
+            label={t('{unit} (Optional)', { unit: workspace.unit_label })}
             value={unitId}
             onChange={setUnitId}
             options={workspace.units.map((unit) => ({
@@ -151,7 +151,7 @@ export function SosRaiseForm({
         ) : null}
         <TextAreaInput
           id={`${id}-note`}
-          label={t('Short note (optional)')}
+          label={t('Short Note (Optional)')}
           helpText={t('For example: who needs help or where exactly.')}
           maxLength={SOS_NOTE_MAX}
           rows={2}
@@ -178,7 +178,7 @@ export function SosRaiseForm({
         id={`${id}-confirm`}
         open={confirming}
         onOpenChange={setConfirming}
-        title={t('Send this SOS now?')}
+        title={t('Send This SOS Now?')}
         description={
           <>
             {t('{category} alert{location}.', {

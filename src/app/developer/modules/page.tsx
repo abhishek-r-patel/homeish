@@ -54,7 +54,7 @@ export default async function DeveloperModulesPage({
                 </Link>
               }
               description="Create a society before managing its modules."
-              title="No societies yet"
+              title="No Societies Yet"
             />
           </Card>
         ) : (
@@ -100,7 +100,7 @@ export default async function DeveloperModulesPage({
     return (
       <ErrorPanel
         message="Choose a valid society and try again."
-        title="Module settings could not be opened"
+        title="Module Settings Could Not Be Opened"
       />
     );
   }
@@ -110,7 +110,7 @@ export default async function DeveloperModulesPage({
     return (
       <ErrorPanel
         message="This society is not available in the developer console."
-        title="Society not found"
+        title="Society Not Found"
       />
     );
   }
@@ -154,7 +154,7 @@ export default async function DeveloperModulesPage({
         {modules.filter(({ key }) => key !== 'core').length === 0 ? (
           <EmptyState
             description="There are no optional modules in the registry."
-            title="No modules available"
+            title="No Modules Available"
           />
         ) : (
           <ul className="divide-y divide-rule">
@@ -199,7 +199,7 @@ export default async function DeveloperModulesPage({
                   />
                   <details className="w-full">
                     <summary className="min-h-10 cursor-pointer text-body text-brand underline">
-                      Edit settings
+                      Edit Settings
                     </summary>
                     <div className="mt-space-3 max-w-content-narrow">
                       <ModuleSettingsControl
@@ -221,7 +221,7 @@ export default async function DeveloperModulesPage({
       </Card>
       <Card
         description="Society overrides win over the all-society list. Missing permissions and switched-off modules are filtered at runtime."
-        title="Dashboard quick actions"
+        title="Dashboard Quick Actions"
       >
         <QuickActionDefaultsControls
           defaults={workspaceControls.quickActionDefaults}

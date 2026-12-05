@@ -31,7 +31,7 @@ import { getMeetingDocumentFolders } from '@/modules/meeting/server/minutes-oper
 import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
-  title: 'Meeting details | Homeish',
+  title: 'Meeting Details | Homeish',
   robots: { index: false, follow: false },
 };
 

@@ -9,7 +9,7 @@ import {
 } from '@/components/auth/session-flow';
 
 export const metadata = {
-  title: 'Your session | Homeish',
+  title: 'Your Session | Homeish',
   robots: { index: false, follow: false },
 };
 

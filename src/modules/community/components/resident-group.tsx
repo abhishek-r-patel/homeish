@@ -65,7 +65,7 @@ function PostForm({
     <ModuleActionForm
       action={actions.createPost}
       idempotent
-      submitLabel={t('Send for review')}
+      submitLabel={t('Send for Review')}
       submitDisabled={photos.uploading}
       onSaved={() => {
         setBody('');
@@ -82,7 +82,7 @@ function PostForm({
     >
       <TextAreaInput
         id={`${id}-body`}
-        label={t('Your post')}
+        label={t('Your Post')}
         required
         rows={4}
         maxLength={COMMUNITY_POST_BODY_MAX}
@@ -118,7 +118,7 @@ export function CommunityGroupView({
       />
       {!feed ? (
         <EmptyState
-          title={t('Join this group to see its posts')}
+          title={t('Join This Group to See Its Posts')}
           description={t(
             'Only members can read and post in a group. You can leave at any time.',
           )}
@@ -128,7 +128,7 @@ export function CommunityGroupView({
         <>
           <MuteBanner mute={page.myMute} />
           <Card
-            title={t('Write a post')}
+            title={t('Write a Post')}
             description={t(
               'An administrator checks each post before the group sees it.',
             )}
@@ -141,7 +141,7 @@ export function CommunityGroupView({
             </h2>
             {feed.items.length === 0 ? (
               <EmptyState
-                title={t('No posts yet')}
+                title={t('No Posts Yet')}
                 description={t(
                   'Be the first to share something with the group.',
                 )}
@@ -179,7 +179,7 @@ export function CommunityGroupView({
                         className={COMMUNITY_LINK_CLASS}
                         href={`/community/posts/${item.id}`}
                       >
-                        {t('Open post')}
+                        {t('Open Post')}
                         {item.replyCount > 0
                           ? ` (${t(item.replyCount === 1 ? '{count} reply' : '{count} replies', { count: formatLocalizedNumber(item.replyCount, locale ?? 'en') })})`
                           : ''}

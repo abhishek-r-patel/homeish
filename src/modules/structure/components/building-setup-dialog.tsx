@@ -40,7 +40,7 @@ export function BuildingSetupDialog({
       id="designer-add-building"
       open={open}
       onOpenChange={setOpen}
-      title={t('Add building')}
+      title={t('Add Building')}
       description={t(
         'Start with a regular shape, then adjust single floors and spots on the drawing.',
       )}
@@ -48,7 +48,7 @@ export function BuildingSetupDialog({
       <div className="grid gap-space-4">
         <TextInput
           id="setup-name"
-          label={t('Building name')}
+          label={t('Building Name')}
           maxLength={60}
           value={setup.name}
           onChange={(event) =>
@@ -57,11 +57,11 @@ export function BuildingSetupDialog({
         />
         <SelectInput
           id="setup-ground"
-          label={t('Ground floor')}
+          label={t('Ground Floor')}
           value={setup.ground}
           options={[
-            { value: 'parking', label: t('Parking (whole floor)') },
-            { value: 'units', label: t('Unit spots') },
+            { value: 'parking', label: t('Parking (Whole Floor)') },
+            { value: 'units', label: t('Unit Spots') },
             { value: 'shop', label: t('Shops') },
           ]}
           onChange={(event) =>
@@ -86,7 +86,7 @@ export function BuildingSetupDialog({
           />
           <TextInput
             id="setup-spaces"
-            label={t('Spots per floor')}
+            label={t('Spots per Floor')}
             inputMode="numeric"
             type="number"
             min={1}
@@ -113,7 +113,7 @@ export function BuildingSetupDialog({
           <Button variant="secondary" onClick={() => setOpen(false)}>
             {t('Cancel')}
           </Button>
-          <Button onClick={onCreate}>{t('Create draft layout')}</Button>
+          <Button onClick={onCreate}>{t('Create Draft Layout')}</Button>
         </div>
       </div>
     </Dialog>

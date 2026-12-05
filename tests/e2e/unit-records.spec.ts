@@ -24,11 +24,11 @@ test('measured-area fields share a row on desktop and stack on a narrow screen',
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/fixtures/unit-records');
   await page.evaluate(() => document.fonts.ready);
-  const area = page.getByRole('region', { name: 'Measured area' });
-  const carpet = area.getByRole('textbox', { name: 'Carpet area (sq ft)' });
-  const builtUp = area.getByRole('textbox', { name: 'Built-up area (sq ft)' });
+  const area = page.getByRole('region', { name: 'Measured Area' });
+  const carpet = area.getByRole('textbox', { name: 'Carpet Area (Sq Ft)' });
+  const builtUp = area.getByRole('textbox', { name: 'Built-up Area (Sq Ft)' });
   const outdoor = area.getByRole('textbox', {
-    name: 'Balcony or terrace (sq ft)',
+    name: 'Balcony or Terrace (Sq Ft)',
   });
   const fieldPositions = () =>
     Promise.all(
@@ -63,7 +63,7 @@ test('an admin places the unit on a free spot and only free spots can be chosen'
 }) => {
   await blockServerActions(page);
   await page.goto('/fixtures/unit-records');
-  const card = page.getByRole('region', { name: 'Place in building layout' });
+  const card = page.getByRole('region', { name: 'Place in Building Layout' });
   await expect(
     card.getByText('Current spot: Tower A, Floor 1, spot 1'),
   ).toBeVisible();
@@ -91,12 +91,12 @@ test('an admin places the unit on a free spot and only free spots can be chosen'
       name: 'Place here: Floor 3, spot 1: Free unit spot',
     })
     .click();
-  const confirm = page.getByRole('dialog', { name: 'Place unit here?' });
+  const confirm = page.getByRole('dialog', { name: 'Place Unit Here?' });
   await expect(confirm).toContainText('Tower A, Floor 3: Free unit spot');
   const submitted = page.waitForRequest((request) =>
     Boolean(request.headers()['next-action']),
   );
-  await confirm.getByRole('button', { name: 'Place unit' }).click();
+  await confirm.getByRole('button', { name: 'Place Unit' }).click();
   expect((await submitted).postDataJSON()).toEqual([
     unitId,
     expect.any(String),
@@ -118,11 +118,11 @@ test('unit handover checklist stays usable and accessible on phones', async ({
   page,
 }) => {
   await page.goto('/fixtures/unit-records');
-  const handovers = page.getByRole('region', { name: 'Unit handovers' });
-  await handovers.getByRole('button', { name: 'Start handover' }).click();
+  const handovers = page.getByRole('region', { name: 'Unit Handovers' });
+  await handovers.getByRole('button', { name: 'Start Handover' }).click();
   await handovers.getByRole('checkbox', { name: /Synthetic Resident/ }).check();
   await handovers
-    .getByRole('button', { name: 'Start handover', exact: true })
+    .getByRole('button', { name: 'Start Handover', exact: true })
     .last()
     .click();
   await expect(
@@ -131,10 +131,10 @@ test('unit handover checklist stays usable and accessible on phones', async ({
 
   const answers = handovers
     .locator('details')
-    .filter({ hasText: 'Checklist answers' });
-  await answers.getByText('Checklist answers').click();
+    .filter({ hasText: 'Checklist Answers' });
+  await answers.getByText('Checklist Answers').click();
   await answers.getByLabel('Keys').selectOption('yes');
-  await answers.getByRole('button', { name: 'Save answers' }).click();
+  await answers.getByRole('button', { name: 'Save Answers' }).click();
   await expect(answers.getByRole('status')).toContainText(
     'Handover checklist saved',
   );

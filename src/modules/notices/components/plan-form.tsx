@@ -63,7 +63,7 @@ export function NoticePlanForm({
         retryId.current = null;
       }}
       submitLabel={
-        proposal ? t('Propose planning details') : t('Save planning details')
+        proposal ? t('Propose Planning Details') : t('Save Planning Details')
       }
       submitVariant="secondary"
     >
@@ -78,7 +78,7 @@ export function NoticePlanForm({
         className="grid min-w-0 gap-space-1 text-body-strong"
         htmlFor="notice-prepared-by"
       >
-        {t('Prepared by (optional)')}
+        {t('Prepared by (Optional)')}
         <input
           className={fieldClass}
           defaultValue={plan?.prepared_by ?? ''}
@@ -91,7 +91,7 @@ export function NoticePlanForm({
         className="grid min-w-0 gap-space-1 text-body-strong"
         htmlFor="notice-display-location"
       >
-        {t('Notice board location (optional)')}
+        {t('Notice Board Location (Optional)')}
         <input
           className={fieldClass}
           defaultValue={plan?.display_location ?? ''}
@@ -105,14 +105,14 @@ export function NoticePlanForm({
         className="grid min-w-0 gap-space-1 text-body-strong"
         htmlFor="notice-priority"
       >
-        {t('Priority (optional)')}
+        {t('Priority (Optional)')}
         <select
           className={fieldClass}
           defaultValue={plan?.priority ?? ''}
           id="notice-priority"
           name="priority"
         >
-          <option value="">{t('Not set')}</option>
+          <option value="">{t('Not Set')}</option>
           <option value="high">{t('High')}</option>
           <option value="medium">{t('Medium')}</option>
           <option value="low">{t('Low')}</option>
@@ -122,7 +122,7 @@ export function NoticePlanForm({
         className="grid min-w-0 gap-space-1 text-body-strong"
         htmlFor="notice-next-action"
       >
-        {t('Next action (optional)')}
+        {t('Next Action (Optional)')}
         <input
           className={fieldClass}
           defaultValue={plan?.next_action ?? ''}
@@ -136,7 +136,7 @@ export function NoticePlanForm({
         className="grid min-w-0 gap-space-1 text-body-strong"
         htmlFor="notice-next-action-on"
       >
-        {t('Next action date (optional)')}
+        {t('Next Action Date (Optional)')}
         <input
           className={fieldClass}
           defaultValue={plan?.next_action_on ?? ''}
@@ -161,8 +161,8 @@ export function NoticePlanProposals({
   const { translate: t } = useUiTranslator();
   const [savedMessage, setSavedMessage] = useState<string | null>(null);
   return (
-    <section className="grid gap-space-3" aria-label={t('Planning proposals')}>
-      <h2 className="text-heading font-semibold">{t('Planning proposals')}</h2>
+    <section className="grid gap-space-3" aria-label={t('Planning Proposals')}>
+      <h2 className="text-heading font-semibold">{t('Planning Proposals')}</h2>
       {savedMessage ? <Banner tone="success">{t(savedMessage)}</Banner> : null}
       {proposals.length === 0 ? (
         <p>{t('No planning proposals yet.')}</p>
@@ -204,7 +204,7 @@ export function NoticePlanProposals({
                 ].map(([label, value]) => (
                   <div key={label}>
                     <dt className="text-body-strong">{label}</dt>
-                    <dd>{value ?? t('Not set')}</dd>
+                    <dd>{value ?? t('Not Set')}</dd>
                   </div>
                 ))}
               </dl>
@@ -227,7 +227,7 @@ export function NoticePlanProposals({
                         )
                       }
                       submitLabel={
-                        accept ? t('Accept proposal') : t('Reject proposal')
+                        accept ? t('Accept Proposal') : t('Reject Proposal')
                       }
                       confirmMessage={
                         accept

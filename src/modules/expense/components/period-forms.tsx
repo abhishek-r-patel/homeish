@@ -39,7 +39,7 @@ export function ExpenseSettingsForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save account settings')}
+      submitLabel={t('Save Account Settings')}
       input={(data) => ({
         thresholdRupees: data.get('thresholdRupees'),
         billingIncomeAccountId: data.get('billingIncomeAccountId') || null,
@@ -49,7 +49,7 @@ export function ExpenseSettingsForm({
       {settingsAccess.approval_threshold_paise ? (
         <AmountInput
           id={`${id}-threshold`}
-          label={t('Approval threshold')}
+          label={t('Approval Threshold')}
           name="thresholdRupees"
           required
           defaultValue={rupeesFromPaise(settings.approval_threshold_paise)}
@@ -67,11 +67,11 @@ export function ExpenseSettingsForm({
       {settingsAccess.billing_income_account_id ? (
         <SelectInput
           id={`${id}-billing`}
-          label={t('Account for billing collections')}
+          label={t('Account for Billing Collections')}
           name="billingIncomeAccountId"
           defaultValue={settings.billing_income_account_id ?? ''}
           options={[
-            { value: '', label: t('Do not post billing collections') },
+            { value: '', label: t('Do Not Post Billing Collections') },
             ...workspace.accounts
               .filter((account) => account.active)
               .map((account) => ({ value: account.id, label: account.name })),
@@ -104,7 +104,7 @@ export function ExpenseMonthCloseForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Close month')}
+      submitLabel={t('Close Month')}
       confirmMessage={t(
         'Close this month? No entries can be added or reversed in it until an administrator reopens it.',
       )}
@@ -128,12 +128,12 @@ export function ExpenseMonthReopenForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Reopen month')}
+      submitLabel={t('Reopen Month')}
       input={(data) => ({ month, reason: data.get('reason') })}
     >
       <TextAreaInput
         id={`${id}-reason`}
-        label={t('Reason for reopening')}
+        label={t('Reason for Reopening')}
         name="reason"
         required
         maxLength={1000}

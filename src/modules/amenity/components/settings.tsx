@@ -19,9 +19,9 @@ import {
 import { createComponentTranslator } from '@/core/i18n/catalogs/hi-components';
 
 const labels: Record<AmenityCalendarIdentity, string> = {
-  availability_only: 'Availability only',
-  booker_name: 'Booker name',
-  booker_name_and_unit: 'Booker name and unit',
+  availability_only: 'Availability Only',
+  booker_name: 'Booker Name',
+  booker_name_and_unit: 'Booker Name and Unit',
 };
 
 export function AmenityCalendarSettings({
@@ -72,7 +72,7 @@ export function AmenityCalendarSettings({
           {settingsAccess.resident_calendar_identity !== false ? (
             <ModuleActionForm
               action={action}
-              submitLabel={t('Save amenity calendar visibility')}
+              submitLabel={t('Save Amenity Calendar Visibility')}
               successFeedback="toast"
               input={(form) =>
                 amenityCalendarVisibilityInputSchema.parse({
@@ -83,7 +83,7 @@ export function AmenityCalendarSettings({
               <SelectInput
                 id={id}
                 name="identity"
-                label={t('Resident calendar identity')}
+                label={t('Resident Calendar Identity')}
                 defaultValue={identity}
                 options={AMENITY_CALENDAR_IDENTITIES.map((value) => ({
                   value,
@@ -103,23 +103,23 @@ export function AmenityCalendarSettings({
               input={(form) => ({
                 policy: form.get('depositPolicy'),
               })}
-              submitLabel={t('Save deposit confirmation policy')}
+              submitLabel={t('Save Deposit Confirmation Policy')}
               successFeedback="toast"
             >
               <SelectInput
                 id={`${id}-deposit-policy`}
                 name="depositPolicy"
-                label={t('Booking confirmation when a deposit is configured')}
+                label={t('Booking Confirmation When a Deposit Is Configured')}
                 defaultValue={depositPolicy}
                 options={[
                   {
                     value: 'per_amenity',
-                    label: t('Use each amenity prepayment setting'),
+                    label: t('Use Each Amenity Prepayment Setting'),
                   },
                   {
                     value: 'immediate',
                     label: t(
-                      'Confirm immediately and keep the deposit outstanding',
+                      'Confirm Immediately and Keep the Deposit Outstanding',
                     ),
                   },
                 ]}

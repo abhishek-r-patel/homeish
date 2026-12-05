@@ -306,7 +306,7 @@ export function DocumentDownloadButton({
         loading={pending}
         onClick={() => void prepare()}
       >
-        {t(link ? 'Refresh link: {label}' : 'Get {label}', { label })}
+        {t(link ? 'Refresh Link: {label}' : 'Get {label}', { label })}
       </Button>
       {link ? (
         <a
@@ -315,7 +315,7 @@ export function DocumentDownloadButton({
           rel="noopener noreferrer"
           className="inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
         >
-          {t('Download {label} (private link, valid for five minutes)', {
+          {t('Download {label} (Private Link, Valid for Five Minutes)', {
             label,
           })}
         </a>

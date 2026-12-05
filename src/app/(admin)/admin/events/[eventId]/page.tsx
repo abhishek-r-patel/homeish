@@ -16,7 +16,7 @@ import {
 import { loadEventPage } from '@/modules/event/server/page-access';
 
 export const metadata = {
-  title: 'Event details | Homeish',
+  title: 'Event Details | Homeish',
   robots: { index: false, follow: false },
 };
 

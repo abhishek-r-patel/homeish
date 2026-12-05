@@ -30,7 +30,7 @@ export function GateUnitSelector({
         className="grid gap-space-1 text-body-strong"
         htmlFor="staff-gate-unit"
       >
-        {t('Destination unit')}
+        {t('Destination Unit')}
         <select
           className="min-h-12 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           defaultValue={selectedUnitId ?? ''}
@@ -49,7 +49,7 @@ export function GateUnitSelector({
         className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
         type="submit"
       >
-        {t('Show unit staff')}
+        {t('Show Unit Staff')}
       </button>
     </form>
   );
@@ -72,10 +72,10 @@ export function GateStaffCodeForm({
         unitId,
         staffCode: formData.get('staffCode'),
       })}
-      submitLabel={t('Check in by staff code')}
+      submitLabel={t('Check In by Staff Code')}
     >
       <label className="grid gap-space-1 text-body-strong" htmlFor="staff-code">
-        {t('Staff code')}
+        {t('Staff Code')}
         <input
           autoComplete="off"
           className="min-h-14 rounded-md border border-rule px-space-3 font-mono uppercase tracking-widest focus-visible:outline-2 focus-visible:outline-focus"
@@ -132,7 +132,7 @@ function GateStaffCard({
               input={() => ({
                 attendanceId: staff.open_attendance_id,
               })}
-              submitLabel={t('Record exit for {name}', {
+              submitLabel={t('Record Exit for {name}', {
                 name: staff.full_name,
               })}
               submitVariant="secondary"
@@ -151,7 +151,7 @@ function GateStaffCard({
               unitId: staff.unitId,
               staffCode: staff.staff_code,
             })}
-            submitLabel={t('Check in {name}', { name: staff.full_name })}
+            submitLabel={t('Check In {name}', { name: staff.full_name })}
           >
             <span className="sr-only">
               {t('Check in staff member {name}', { name: staff.full_name })}

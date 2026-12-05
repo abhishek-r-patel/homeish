@@ -37,12 +37,12 @@ export function ExpenseBudgetReportTable({
             <th className="p-space-2 text-right">{t('Original')}</th>
             <th className="p-space-2 text-right">{t('Changes')}</th>
             <th className="p-space-2 text-right">{t('Current')}</th>
-            <th className="p-space-2 text-right">{t('Plan to date')}</th>
-            <th className="p-space-2 text-right">{t('Actual to date')}</th>
+            <th className="p-space-2 text-right">{t('Plan to Date')}</th>
+            <th className="p-space-2 text-right">{t('Actual to Date')}</th>
             <th className="p-space-2 text-right">{t('Difference')}</th>
-            <th className="p-space-2 text-right">{t('Burn rate / % used')}</th>
+            <th className="p-space-2 text-right">{t('Burn Rate / % Used')}</th>
             <th className="p-space-2 text-right">{t('Status')}</th>
-            <th className="p-space-2 text-right">{t('Projected year-end')}</th>
+            <th className="p-space-2 text-right">{t('Projected Year-end')}</th>
           </tr>
         </thead>
         <tbody>

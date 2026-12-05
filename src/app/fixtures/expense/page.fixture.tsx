@@ -552,8 +552,8 @@ export default function ExpenseFixturePage() {
         Development-only simulated actions. No database writes. Reload to reset.
       </Banner>
       <h1 className="text-title font-semibold">Accounts workflows</h1>
-      <section aria-label="Add account" className="grid min-w-0 gap-space-3">
-        <h2 className="text-heading font-semibold">Add account</h2>
+      <section aria-label="Add Account" className="grid min-w-0 gap-space-3">
+        <h2 className="text-heading font-semibold">Add Account</h2>
         <ExpenseAccountForm today={today} action={saveAccount} />
       </section>
       <section aria-label="Balances" className="grid min-w-0 gap-space-2">
@@ -567,7 +567,7 @@ export default function ExpenseFixturePage() {
       {accounts.length >= 2 ? (
         <section aria-label="Transfer" className="grid min-w-0 gap-space-3">
           <h2 className="text-heading font-semibold">
-            Transfer between accounts
+            Transfer Between Accounts
           </h2>
           <ExpenseTransferForm
             accounts={accounts}
@@ -588,10 +588,10 @@ export default function ExpenseFixturePage() {
       ) : null}
       {accounts.length ? (
         <section
-          aria-label="Record expense"
+          aria-label="Record Expense"
           className="grid min-w-0 gap-space-3"
         >
-          <h2 className="text-heading font-semibold">Record expense</h2>
+          <h2 className="text-heading font-semibold">Record Expense</h2>
           <ExpenseRecordForm
             accounts={accounts}
             categories={categories}
@@ -602,10 +602,10 @@ export default function ExpenseFixturePage() {
         </section>
       ) : null}
       <section
-        aria-label="Pending approval"
+        aria-label="Pending Approval"
         className="grid min-w-0 gap-space-3"
       >
-        <h2 className="text-heading font-semibold">Pending approval</h2>
+        <h2 className="text-heading font-semibold">Pending Approval</h2>
         {pending.map((p) => (
           <div key={p.id} className="grid min-w-0 gap-space-3">
             <p>Pending: {p.payee}</p>
@@ -677,8 +677,8 @@ export default function ExpenseFixturePage() {
           </ul>
         </section>
       ) : null}
-      <section aria-label="Petty cash" className="grid min-w-0 gap-space-3">
-        <h2 className="text-heading font-semibold">Petty cash</h2>
+      <section aria-label="Petty Cash" className="grid min-w-0 gap-space-3">
+        <h2 className="text-heading font-semibold">Petty Cash</h2>
         <p>Book: {formatSignedRupees(pettyBookPaise)}</p>
         <p>
           Custodian:{' '}
@@ -726,7 +726,7 @@ export default function ExpenseFixturePage() {
                 fundEntries.map((entry) => (
                   <section
                     key={entry.entry_id}
-                    aria-label="Allocation correction"
+                    aria-label="Allocation Correction"
                     className="grid gap-space-3"
                   >
                     <p>
@@ -745,14 +745,14 @@ export default function ExpenseFixturePage() {
                 className="min-h-12 rounded-md border border-rule-strong"
                 onClick={() => setFundReviewRequired(true)}
               >
-                Simulate opening review
+                Simulate Opening Review
               </button>
               {fundReviewRequired ? (
                 <section
-                  aria-label="Opening review"
+                  aria-label="Opening Review"
                   className="grid gap-space-3"
                 >
-                  <Banner title="Opening needs review" tone="danger">
+                  <Banner title="Opening Needs Review" tone="danger">
                     A synthetic backdated change changed the Accounts total.
                   </Banner>
                   <ExpenseFundOpeningCorrectionForm
@@ -764,7 +764,7 @@ export default function ExpenseFixturePage() {
                 </section>
               ) : null}
               <section
-                aria-label="Fund reconciliation controls"
+                aria-label="Fund Reconciliation Controls"
                 className="grid gap-space-3"
               >
                 <ExpenseFundTargetForm
@@ -813,10 +813,10 @@ export default function ExpenseFixturePage() {
         ) : null}
       </section>
       <section
-        aria-label="P41 audit and AGM"
+        aria-label="P41 Audit and AGM"
         className="grid min-w-0 gap-space-5"
       >
-        <h2 className="text-heading font-semibold">P41 audit and AGM</h2>
+        <h2 className="text-heading font-semibold">P41 Audit and AGM</h2>
         <ExpenseAuditWarningForm
           action={acceptP41(
             expenseAuditAcknowledgeInputSchema,
@@ -824,7 +824,7 @@ export default function ExpenseFixturePage() {
           )}
         />
         <details>
-          <summary className="cursor-pointer">Audit year</summary>
+          <summary className="cursor-pointer">Audit Year</summary>
           <ExpenseAuditYearForm
             financialYearStart={`${financialYear}-04-01`}
             year={null}
@@ -833,7 +833,7 @@ export default function ExpenseFixturePage() {
           />
         </details>
         <details>
-          <summary className="cursor-pointer">Audit query</summary>
+          <summary className="cursor-pointer">Audit Query</summary>
           <ExpenseAuditQueryForm
             auditYearId={auditYearId}
             query={null}

@@ -38,7 +38,7 @@ function AlertsForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save alert setting')}
+      submitLabel={t('Save Alert Setting')}
       successFeedback="toast"
       input={() =>
         communityPreferencesInputSchema.parse({ newListingAlerts: checked })
@@ -46,7 +46,7 @@ function AlertsForm({
     >
       <CheckboxInput
         id={`${id}-alerts`}
-        label={t('Tell me when a new marketplace listing is approved')}
+        label={t('Tell Me When a New Marketplace Listing Is Approved')}
         checked={checked}
         onChange={(event) => setChecked(event.currentTarget.checked)}
       />
@@ -82,7 +82,7 @@ export function CommunityHomeView({
           {t('Marketplace')}
         </Link>
         <Link className={COMMUNITY_LINK_CLASS} href="/community/mine">
-          {t('My posts and listings')}
+          {t('My Posts and Listings')}
         </Link>
       </nav>
       <section aria-labelledby="community-groups" className="grid gap-space-3">
@@ -91,7 +91,7 @@ export function CommunityHomeView({
         </h2>
         {home.groups.length === 0 ? (
           <EmptyState
-            title={t('No groups yet')}
+            title={t('No Groups Yet')}
             description={t(
               'An administrator has not created any groups. Check back later.',
             )}
@@ -139,7 +139,7 @@ export function CommunityHomeView({
         )}
       </section>
       <Card
-        title={t('Marketplace alerts')}
+        title={t('Marketplace Alerts')}
         description={t(
           "We send a notification when a neighbour's new listing is approved.",
         )}

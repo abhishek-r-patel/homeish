@@ -178,7 +178,7 @@ function Fixture() {
       </Banner>
       <section aria-labelledby="fixture-resident" className="grid gap-space-4">
         <h1 className="text-title font-semibold" id="fixture-resident">
-          Pay maintenance
+          Pay Maintenance
         </h1>
         <BillingPayForm
           details={{

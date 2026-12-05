@@ -38,7 +38,7 @@ export function NoticeManageControls({
         className="inline-flex min-h-12 items-center rounded-md border border-rule-strong px-space-4 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
         href={`/admin/notices/${noticeId}/edit`}
       >
-        {t('Edit notice')}
+        {t('Edit Notice')}
       </Link>
       {planned ? (
         <NoticeActionForm
@@ -49,14 +49,14 @@ export function NoticeManageControls({
           )}
           input={() => ({ noticeId, expectedUpdatedAt: updatedAt })}
           onSuccess={() => router.push(`/admin/notices/${noticeId}/done`)}
-          submitLabel={t('Publish now')}
+          submitLabel={t('Publish Now')}
         />
       ) : (
         <NoticeActionForm
           action={setNoticePinnedAction}
           className="grid gap-space-2"
           input={() => ({ noticeId, pinned: !pinned })}
-          submitLabel={pinned ? t('Unpin notice') : t('Pin notice')}
+          submitLabel={pinned ? t('Unpin Notice') : t('Pin Notice')}
           submitVariant="secondary"
         />
       )}
@@ -69,7 +69,7 @@ export function NoticeManageControls({
             : t('Withdraw this notice? Residents will no longer see it.')
         }
         input={() => ({ noticeId })}
-        submitLabel={t('Withdraw notice')}
+        submitLabel={t('Withdraw Notice')}
         submitVariant="destructive"
       />
     </div>

@@ -14,7 +14,7 @@ import { listMajorWorksAudits } from '@/modules/major-works/server/audit-operati
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Structural audits | Major works | Homeish',
+  title: 'Structural Audits | Major Works | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -37,9 +37,9 @@ export default async function MajorWorksAuditsPage() {
           className="text-caption text-brand underline"
           href="/admin/major-works"
         >
-          {t('Back to major works')}
+          {t('Back to Major Works')}
         </Link>
-        <h1 className="text-title font-semibold">{t('Structural audits')}</h1>
+        <h1 className="text-title font-semibold">{t('Structural Audits')}</h1>
         <p className="text-ink-muted">
           {t(
             'Keep reports private and follow repair status without treating the app as a structural or legal certificate.',
@@ -47,13 +47,13 @@ export default async function MajorWorksAuditsPage() {
         </p>
       </header>
       {!data.can_manage ? (
-        <Banner title={t('View only')} tone="info">
+        <Banner title={t('View Only')} tone="info">
           {t(
             'Committee members can read audits and private reports but cannot change them.',
           )}
         </Banner>
       ) : null}
-      <Banner title={t('Audit record only')} tone="warning">
+      <Banner title={t('Audit Record Only')} tone="warning">
         {t(
           'Homeish stores what the society records. It does not verify the auditor, rating or next due date.',
         )}
@@ -74,13 +74,13 @@ export default async function MajorWorksAuditsPage() {
               <dl className="grid gap-space-3 medium:grid-cols-3">
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Repair status')}
+                    {t('Repair Status')}
                   </dt>
                   <dd>{t(REPAIR_LABELS[audit.repair_status])}</dd>
                 </div>
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Next due')}
+                    {t('Next Due')}
                   </dt>
                   <dd>{date(audit.next_due_on)}</dd>
                 </div>
@@ -109,13 +109,13 @@ export default async function MajorWorksAuditsPage() {
               ) : null}
               {audit.report_url ? (
                 <a className="text-brand underline" href={audit.report_url}>
-                  {t('Open private report')}
+                  {t('Open Private Report')}
                 </a>
               ) : null}
               {data.can_manage ? (
                 <details className="rounded-md border border-rule p-space-3">
                   <summary className="cursor-pointer">
-                    {t('Manage audit')}
+                    {t('Manage Audit')}
                   </summary>
                   <div className="mt-space-3 grid gap-space-4">
                     {!audit.voided_at ? (
@@ -132,12 +132,12 @@ export default async function MajorWorksAuditsPage() {
           </Card>
         ))
       ) : (
-        <Card title={t('Structural audits')}>
+        <Card title={t('Structural Audits')}>
           <p>{t('No structural audits have been recorded.')}</p>
         </Card>
       )}
       {data.can_manage ? (
-        <Card title={t('Add structural audit')}>
+        <Card title={t('Add Structural Audit')}>
           <MajorWorksAuditForm projects={data.projects} />
         </Card>
       ) : null}

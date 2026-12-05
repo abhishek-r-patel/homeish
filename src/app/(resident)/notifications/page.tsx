@@ -63,19 +63,19 @@ export default async function NotificationsPage() {
               className="min-h-11 rounded-md border border-rule-strong px-space-4 text-body-strong text-brand focus-visible:outline-2 focus-visible:outline-focus"
               type="submit"
             >
-              {t('Mark all as read')}
+              {t('Mark All as Read')}
             </button>
           </form>
         ) : null}
       </header>
 
       <section
-        aria-label={t('Device alerts')}
+        aria-label={t('Device Alerts')}
         className="grid gap-space-3 rounded-lg border border-rule bg-surface p-space-4"
       >
         <div>
           <h2 className="text-body-strong font-semibold text-ink">
-            {t('Device alerts')}
+            {t('Device Alerts')}
           </h2>
           <p className="mt-space-1 text-caption text-ink-muted">
             {t('Choose whether this device can receive short push alerts.')}
@@ -87,7 +87,7 @@ export default async function NotificationsPage() {
       {notifications.length === 0 ? (
         <div className="py-space-8 text-center">
           <h2 className="text-title font-semibold text-ink">
-            {t("You're all caught up")}
+            {t("You're All Caught Up")}
           </h2>
           <p className="mt-space-2 text-body text-ink-muted">
             {t('New updates will appear here.')}
@@ -173,7 +173,7 @@ export default async function NotificationsPage() {
                                 className="min-h-12 rounded-md px-space-2 text-caption font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus"
                                 type="submit"
                               >
-                                {t('Mark as read')}
+                                {t('Mark as Read')}
                               </button>
                             </form>
                           ) : null}

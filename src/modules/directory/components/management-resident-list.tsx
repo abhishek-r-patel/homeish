@@ -56,7 +56,7 @@ export function ManagementResidentList({
       >
         <TextInput
           id="admin-directory-search"
-          label={t('Search residents by name or unit')}
+          label={t('Search Residents by Name or Unit')}
           onChange={(event) => setSearchInput(event.currentTarget.value)}
           value={searchInput}
         />
@@ -84,7 +84,7 @@ export function ManagementResidentList({
       ) : hasLoadError ? null : (
         <EmptyState
           description={t('Try another name or unit number.')}
-          title={t('No residents found')}
+          title={t('No Residents Found')}
         />
       )}
       {page.total > 10 ? (

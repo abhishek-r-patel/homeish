@@ -67,7 +67,7 @@ export async function AmenityWorkspace({
     amenityDateTime(value, w.timezone, locale);
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
-      <h1 className="text-title font-semibold">{t('Amenity booking')}</h1>
+      <h1 className="text-title font-semibold">{t('Amenity Booking')}</h1>
       <p>
         {t(
           'One exclusive reservation per slot. Book at least 24 hours ahead; no maximum booking horizon or daily unit limit. All times use {timezone}.',
@@ -75,7 +75,7 @@ export async function AmenityWorkspace({
         )}
       </p>
       <form method="get" className="grid min-w-0 gap-space-2">
-        <label htmlFor="amenity-date">{t('Booking date')}</label>
+        <label htmlFor="amenity-date">{t('Booking Date')}</label>
         <input
           className="min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3"
           id="amenity-date"
@@ -88,7 +88,7 @@ export async function AmenityWorkspace({
           type="submit"
           className="min-h-12 rounded-md border border-rule"
         >
-          {t('Show availability and bookings')}
+          {t('Show Availability and Bookings')}
         </button>
       </form>
       <AmenityCalendarView
@@ -96,7 +96,7 @@ export async function AmenityWorkspace({
         baseHref={audience === 'management' ? '/admin/amenities' : '/amenities'}
       />
       {w.can_manage ? (
-        <Card title={t('Add amenity')}>
+        <Card title={t('Add Amenity')}>
           <AmenityForm />
         </Card>
       ) : null}
@@ -130,7 +130,7 @@ export async function AmenityWorkspace({
             {w.can_manage ? (
               <details>
                 <summary className="cursor-pointer">
-                  {t('Edit amenity and recurring slots')}
+                  {t('Edit Amenity and Recurring Slots')}
                 </summary>
                 <AmenityForm
                   key={a.updated_at}
@@ -180,7 +180,7 @@ export async function AmenityWorkspace({
           </div>
         </Card>
       ))}
-      <Card title={t('Bookings for this date')}>
+      <Card title={t('Bookings for This Date')}>
         {w.bookings.length ? (
           <ul className="grid min-w-0 gap-space-3">
             {w.bookings.map((b) => (
@@ -201,7 +201,7 @@ export async function AmenityWorkspace({
                 </p>
                 {b.rules_snapshot ? (
                   <details>
-                    <summary>{t('Accepted booking rules')}</summary>
+                    <summary>{t('Accepted Booking Rules')}</summary>
                     <p className="whitespace-pre-wrap break-words">
                       {b.rules_snapshot}
                     </p>

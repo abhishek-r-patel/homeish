@@ -153,7 +153,7 @@ export function BuildingDrawing({
           {editing && onAddFloor ? (
             <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
               <PlusButton
-                label={t('Add new floor on top')}
+                label={t('Add New Floor on Top')}
                 disabled={aboveGround >= MAX_FLOORS}
                 onClick={onAddFloor}
               />
@@ -249,9 +249,9 @@ export function BuildingDrawing({
                       mode === 'edit'
                         ? t('Edit {label}', { label: description })
                         : mode === 'pick' && current
-                          ? t('Current spot: {label}', { label: description })
+                          ? t('Current Spot: {label}', { label: description })
                           : mode === 'pick' && pickable
-                            ? t('Place here: {label}', { label: description })
+                            ? t('Place Here: {label}', { label: description })
                             : description;
                     const selectedCell =
                       cell.key === selectedSpace ||
@@ -305,7 +305,7 @@ export function BuildingDrawing({
                       className="relative z-10 flex items-center justify-center"
                     >
                       <PlusButton
-                        label={t('Add new unit spot to {floor}', {
+                        label={t('Add New Unit Spot to {floor}', {
                           floor: rowName,
                         })}
                         tooltipAbove
@@ -326,7 +326,7 @@ export function BuildingDrawing({
             {editing && onAddBasement ? (
               <span className="absolute left-space-3 top-1/2 -translate-y-1/2">
                 <PlusButton
-                  label={t('Add basement below')}
+                  label={t('Add Basement Below')}
                   tooltipAbove
                   disabled={basements >= MAX_BASEMENTS}
                   onClick={onAddBasement}
