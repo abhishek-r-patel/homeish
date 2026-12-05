@@ -304,9 +304,12 @@ The seed records a placeholder PDF and a Storage entry, but does not upload a
 PDF. Its `demo-private.pdf` path also fails the normal private-file naming
 rule. The integrity checker sees the Storage entry; it does not prove that
 the file can be downloaded. The private PDF repair passes local PDF and
-access tests but is not deployed. After the repaired seed or reset reaches
-beta, repeat DOC1 by opening the actual PDF, then repeat DOC2 against that
-same document.
+access tests but is not deployed. Its approved migration was applied to
+TestDB after the PR's required checks passed; the generated types match and
+the post-migration integrity check passed all 13 checks with zero violations.
+The application still awaits PR merge and beta deployment. After the repaired
+seed or reset reaches beta, repeat DOC1 by opening the actual PDF, then repeat
+DOC2 against that same document.
 
 All other steps were **Not run** in this pass. The reset still needs a window
 where no one needs the current demo data. No signed-in developer session was
