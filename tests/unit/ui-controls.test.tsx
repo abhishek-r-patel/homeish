@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Button } from '../../src/components/ui/button';
+import { ActionMenu } from '../../src/components/ui/action-menu';
 import {
   CheckboxInput,
   OptionCard,
@@ -22,6 +23,7 @@ import {
   EmptyState,
   ErrorPanel,
   ErrorSummary,
+  RouteLoading,
   Skeleton,
   Spinner,
   Toast,
@@ -248,6 +250,20 @@ describe('shared UI controls', () => {
         title="Waive fine?"
       />,
     );
+    const reasonConfirmation = render(
+      <ConfirmDialog
+        actionLabel="Override quote rule"
+        description="Record why this quote rule is being overridden."
+        id="override"
+        onConfirm={vi.fn()}
+        onOpenChange={vi.fn()}
+        open
+        reasonLabel="Override reason"
+        reasonMinLength={5}
+        requiresReason
+        title="Override quote rule?"
+      />,
+    );
 
     expect(dialog).toContain('<dialog');
     expect(dialog).toContain('aria-modal="true"');
@@ -256,6 +272,8 @@ describe('shared UI controls', () => {
     expect(confirmation).toContain('maxLength="500"');
     expect(confirmation).toContain('Cancel');
     expect(confirmation).toContain('Waive Fine');
+    expect(reasonConfirmation).toContain('Override reason (required)');
+    expect(reasonConfirmation).toContain('minLength="5"');
   });
 
   it('renders persistent feedback, copyable references and loading states', () => {
@@ -285,6 +303,7 @@ describe('shared UI controls', () => {
       <EmptyState description="Try another search." title="No results" />,
     );
     const skeleton = render(<Skeleton rows={2} />);
+    const routeLoading = render(<RouteLoading />);
     const spinner = render(<Spinner />);
 
     expect(banner).toContain('role="status"');
@@ -296,6 +315,7 @@ describe('shared UI controls', () => {
     expect(panel).toContain('ERR-0123456789');
     expect(empty).toContain('No results');
     expect(skeleton).toContain('aria-busy="true"');
+    expect(routeLoading).toContain('Loading content');
     expect(spinner).toContain('aria-label="Loading"');
   });
 
@@ -557,6 +577,20 @@ describe('shared UI controls', () => {
     expect(time).toContain('AM/PM');
     expect(time).toContain('Asia/Kolkata');
     expect(time).toContain('required=""');
+  });
+
+  it('names the shared secondary-action menu from the row', () => {
+    const markup = render(
+      <ActionMenu
+        items={[
+          { formId: 'archive-row', label: 'Archive row', destructive: true },
+        ]}
+        name="Vendor A"
+      />,
+    );
+
+    expect(markup).toContain('aria-label="Actions for Vendor A"');
+    expect(markup).toContain('aria-haspopup="true"');
   });
 
   it('shows upload constraints, previews, progress and per-file recovery', () => {
