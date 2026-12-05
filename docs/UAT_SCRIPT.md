@@ -283,33 +283,60 @@ entry smoke pass; the full owner UAT remains open.
 | N4  | Developer | Health after the 18:30 UTC daily run                                        | Daily job fresh; no new critical errors            |
 | N5  | Any       | Open a broken link such as `/requests/00000000-0000-0000-0000-000000000000` | Friendly page with a reference ID                  |
 
+## Assistant beta retest — 2026-12-05
+
+PR #11 was deployed to beta. The retest used the existing synthetic data; no
+manual reset was run. The Documents loading error (`ERR-0631F1F0B6`) no longer
+appears on the landing page or a selected folder for Admin, Committee or
+Resident. This is a partial retest, not full module acceptance.
+
+| Check                                      | Result  | Evidence                                                                                                                                                |
+| ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documents pages and folder selection       | Pass    | [Admin version history](./uat-screenshots/p61-beta-documents-admin.png) and [Resident Bylaws folder](./uat-screenshots/p61-beta-documents-resident.png) |
+| DOC1: open and download the committee file | Fail    | The Committee member could open the record, but [requesting the link](./uat-screenshots/p61-beta-documents-download.png) failed with `ERR-EE51B3D125`   |
+| DOC2: deny the same document to Resident   | Pass    | [Document unavailable](./uat-screenshots/p61-beta-documents-resident-denied.png); no private title, file path or download link was shown                |
+| DOC3: archive and view an earlier version  | Not run | Admin could view version 1, but the archive and earlier-version steps were not run                                                                      |
+| LANG1: Hindi on Gulmohar Resident Home     | Pass    | [Bill due shown in Hindi](./uat-screenshots/p61-beta-gulmohar-bill-due.png)                                                                             |
+| Admin Requests, Meters and Major works     | Pass    | The pages loaded on beta; the full workflow for each module was not run                                                                                 |
+| TestDB integrity                           | Pass    | `npm run integrity:check:testdb` loaded the TestDB CA and passed all 13 checks with zero violations                                                     |
+
+The seed records a placeholder PDF and a Storage entry, but does not upload a
+PDF. Its `demo-private.pdf` path also fails the normal private-file naming
+rule. The integrity checker sees the Storage entry; it does not prove that
+the file can be downloaded. The private PDF repair passes local PDF and
+access tests but is not deployed. After the repaired seed or reset reaches
+beta, repeat DOC1 by opening the actual PDF, then repeat DOC2 against that
+same document.
+
+All other steps were **Not run** in this pass. The reset still needs a window
+where no one needs the current demo data. No signed-in developer session was
+available for the developer-only steps; owner acceptance remains open.
+
 ## Sign-off
 
-| Module                | Result | Date | Notes |
-| --------------------- | ------ | ---- | ----- |
-| Core platform         |        |      |       |
-| Visitors              |        |      |       |
-| Deliveries            |        |      |       |
-| Billing               |        |      |       |
-| Service requests      |        |      |       |
-| Staff                 |        |      |       |
-| Housekeeping          |        |      |       |
-| AMC and assets        |        |      |       |
-| Notices               |        |      |       |
-| Amenities             |        |      |       |
-| Directory             |        |      |       |
-| Expenses              |        |      |       |
-| Tenancy/documents     | Fail   |      |       |
-| Parking               |        |      |       |
-| SOS                   |        |      |       |
-| Vendors               |        |      |       |
-| Patrol/metering       |        |      |       |
-| Home services         |        |      |       |
-| Polls/meetings/events |        |      |       |
-| Community/language    |        |      |       |
-| Major works           |        |      |       |
-
-Assistant check (2026-12-05): Admin and Committee Documents showed “Could not load documents” / “Check the highlighted fields” (`ERR-0631F1F0B6`); the initial Resident Documents view loaded. Locally, the server rejected the page size before it reached the database because it was imported from a browser-only component. The shared page-size fix passed all 14 focused Documents unit tests; the beta result stays **Fail** until retested. Retest the initial page and a selected folder for all three roles, then complete the document access and version-history steps. Full module UAT and owner sign-off remain open.
+| Module                | Result | Date       | Notes                                                                  |
+| --------------------- | ------ | ---------- | ---------------------------------------------------------------------- |
+| Core platform         |        |            |                                                                        |
+| Visitors              |        |            |                                                                        |
+| Deliveries            |        |            |                                                                        |
+| Billing               |        |            |                                                                        |
+| Service requests      |        |            |                                                                        |
+| Staff                 |        |            |                                                                        |
+| Housekeeping          |        |            |                                                                        |
+| AMC and assets        |        |            |                                                                        |
+| Notices               |        |            |                                                                        |
+| Amenities             |        |            |                                                                        |
+| Directory             |        |            |                                                                        |
+| Expenses              |        |            |                                                                        |
+| Tenancy/documents     | Fail   | 2026-12-05 | Assistant DOC1 download failed; full Tenancy and owner checks are open |
+| Parking               |        |            |                                                                        |
+| SOS                   |        |            |                                                                        |
+| Vendors               |        |            |                                                                        |
+| Patrol/metering       |        |            |                                                                        |
+| Home services         |        |            |                                                                        |
+| Polls/meetings/events |        |            |                                                                        |
+| Community/language    |        |            |                                                                        |
+| Major works           |        |            |                                                                        |
 
 After sign-off, record the result in IMPLEMENTATION_PLAN.md (P10.7) and tick
 the UAT line in DEPLOYMENT.md's go-live checklist.
