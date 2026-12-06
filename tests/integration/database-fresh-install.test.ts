@@ -125,6 +125,24 @@ describe.skipIf(!hasDatabase)('database fresh install', () => {
     expect(result.stdout).not.toContain('Usage: vitest');
   });
 
+  it('checks and installs a database that has never had migration history', async () => {
+    const migrations = readMigrations(MIGRATIONS);
+    const database = await createTestDatabase();
+    try {
+      await expect(
+        database.asDeployment((client) =>
+          installFresh(client, migrations, { wipe: false }),
+        ),
+      ).rejects.toThrow(/not empty \(public_objects/);
+      await database.asDeployment((client) =>
+        installFresh(client, migrations, { wipe: true }),
+      );
+      expect((await counts(database)).history).toBe(String(migrations.length));
+    } finally {
+      await database.drop();
+    }
+  });
+
   it('wipes existing state and reproduces the migrated schema', async () => {
     const migrations = readMigrations(MIGRATIONS);
     const database = await createTestDatabase();
