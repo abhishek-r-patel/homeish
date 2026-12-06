@@ -106,7 +106,7 @@ export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
         <div className="flex flex-wrap gap-space-3">
           {ROLES.map(([value, label]) => (
             <label
-              className="inline-flex min-h-10 items-center gap-space-2"
+              className="inline-flex min-h-12 items-center gap-space-2"
               key={value}
             >
               <input
@@ -121,7 +121,7 @@ export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
         </div>
       </fieldset>
       <div className="flex flex-wrap gap-space-4">
-        <label className="inline-flex min-h-10 items-center gap-space-2">
+        <label className="inline-flex min-h-12 items-center gap-space-2">
           <input
             disabled={relationship === 'family'}
             name="isPrimary"
@@ -129,7 +129,7 @@ export function InviteResidentForm({ units }: { units: readonly Unit[] }) {
           />
           {t('Primary Resident')}
         </label>
-        <label className="inline-flex min-h-10 items-center gap-space-2">
+        <label className="inline-flex min-h-12 items-center gap-space-2">
           <input
             checked={isApprover}
             name="isApprover"

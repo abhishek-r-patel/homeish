@@ -70,7 +70,7 @@ export function ResidentVisitorHistory({
                       value={approval.id}
                     />
                     <button
-                      className="min-h-11 rounded-md border border-rule-strong px-space-3 font-semibold"
+                      className="min-h-12 rounded-md border border-rule-strong px-space-3 font-semibold"
                       type="submit"
                     >
                       {t('Cancel')}

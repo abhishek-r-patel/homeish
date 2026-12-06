@@ -1,7 +1,7 @@
 // Resident service request list and status filters.
 import Link from 'next/link';
 import { EmptyState } from '@/components/ui/feedback';
-import { StatusChip } from '@/components/ui/data-display';
+import { StatusChip, StatusOption } from '@/components/ui/data-display';
 import { ServiceRequestUpvote } from '@/modules/service-requests/components/upvote';
 import { getServiceRequestWorkspace } from '@/modules/service-requests/server/operations';
 import { serviceRequestStatusSchema } from '@/modules/service-requests/schemas/validation';
@@ -55,9 +55,11 @@ export async function ServiceRequestResidentScreen({
           >
             <option value="">{t('All Statuses')}</option>
             {serviceRequestStatusSchema.options.map((value) => (
-              <option key={value} value={value}>
-                {value.replaceAll('_', ' ')}
-              </option>
+              <StatusOption
+                key={value}
+                status={`request.${value}`}
+                value={value}
+              />
             ))}
           </select>
         </label>

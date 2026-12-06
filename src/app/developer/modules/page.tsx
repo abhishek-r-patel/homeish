@@ -198,7 +198,7 @@ export default async function DeveloperModulesPage({
                     societyId={societyId}
                   />
                   <details className="w-full">
-                    <summary className="min-h-10 cursor-pointer text-body text-brand underline">
+                    <summary className="min-h-12 cursor-pointer text-body text-brand underline">
                       Edit Settings
                     </summary>
                     <div className="mt-space-3 max-w-content-narrow">

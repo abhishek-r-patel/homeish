@@ -166,7 +166,7 @@ export function ExpenseBookEntries({
               (e.source === 'expense' || e.source === 'income') &&
               !e.reversed_by_entry_id ? (
                 <details>
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {t('Reverse Entry')}
                   </summary>
                   <ExpenseReverseForm entryId={e.id} today={w.today} />
@@ -178,7 +178,7 @@ export function ExpenseBookEntries({
               e.transfer_pair_id &&
               !e.reversed_by_entry_id ? (
                 <details>
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {t('Reverse Both Transfer Entries')}
                   </summary>
                   <ExpenseTransferReverseForm

@@ -102,6 +102,7 @@ Key boundaries still apply:
 
 - **Naming**
   - Files and folders: `kebab-case`. Components and types: `PascalCase`. Functions and variables: `camelCase`. Constants: `UPPER_SNAKE_CASE`. Database objects: `snake_case`, tables plural, module-prefixed (DATABASE 1).
+  - `npm run check:naming` enforces source file/folder, JSX component and type naming; it is included in `npm run check` and recognizes Next.js route syntax and existing test/fixture suffixes.
   - Server operations are named `area.verbNoun` (API 3.1). Error codes, enumeration values and statuses use the exact spelling in API and DATABASE.
   - Names describe the domain in the product's vocabulary (DESIGN Section 16): _visitor_, _delivery_, _dues_, _bill_, _unit_, _society_, _service request_ — not synonyms. Never hard-code a society's custom wording; use the configured label.
   - No abbreviations that are not already in the documents. Booleans read as questions (`isActive`, `hasHistory`).

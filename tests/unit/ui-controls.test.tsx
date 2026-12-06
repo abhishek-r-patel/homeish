@@ -11,7 +11,11 @@ import {
   SwitchInput,
 } from '../../src/components/ui/choice-controls';
 import { Combobox } from '../../src/components/ui/combobox';
-import { StatusChip, statusMap } from '../../src/components/ui/data-display';
+import {
+  StatusChip,
+  StatusOption,
+  statusMap,
+} from '../../src/components/ui/data-display';
 import { DataTable, SortHeader } from '../../src/components/ui/data-table';
 import {
   DatePicker,
@@ -334,6 +338,18 @@ describe('shared UI controls', () => {
     expect(inProgress).toContain('bg-info-tint');
   });
 
+  it('renders a readable status option without changing the selected value', () => {
+    const filter = render(
+      <select defaultValue="in_progress">
+        <StatusOption status="request.in_progress" value="in_progress" />
+      </select>,
+    );
+
+    expect(filter).toContain(
+      '<option value="in_progress" selected="">In Progress</option>',
+    );
+  });
+
   it('renders reusable cards, tappable list rows, stat tiles and identities', () => {
     const card = render(
       <Card description="Recent Activity" title="Visitors">
@@ -351,6 +367,12 @@ describe('shared UI controls', () => {
     const statTile = render(
       <StatTile context="Today" href="/visitors" label="Visitors" value={12} />,
     );
+    const groupedStatTile = render(
+      <StatTile label="Net Billed" value="Rs. 98,76,54,32,10,987.00" />,
+    );
+    const largeStatTile = render(
+      <StatTile label="Net Billed" value="Rs. 9876543210987.00" />,
+    );
     const avatar = render(
       <Avatar name="Aarav Patel" size="guard" unit="Unit 101" />,
     );
@@ -363,6 +385,13 @@ describe('shared UI controls', () => {
     expect(listItem).toContain('Pending');
     expect(statTile).toContain('tabular-nums');
     expect(statTile).toContain('>12</span>');
+    expect(groupedStatTile.match(/<wbr\/>/g)).toHaveLength(5);
+    expect(largeStatTile).toContain('break-normal');
+    expect(largeStatTile.match(/<wbr\/>/g)).toHaveLength(5);
+    expect(largeStatTile).toContain(
+      '<span>Rs. 98<wbr/></span><span>76<wbr/></span><span>54<wbr/></span>' +
+        '<span>32<wbr/></span><span>10<wbr/></span><span>987.00</span>',
+    );
     expect(avatar).toContain('size-24');
     expect(avatar).toContain('AP');
     expect(avatar).toContain('Unit 101');
@@ -569,6 +598,7 @@ describe('shared UI controls', () => {
     expect(prompt).toContain('Leave Without Saving?');
     expect(prompt).toContain('Your changes will be lost.');
     expect(prompt).toContain('>Leave</span>');
+    expect(date).toContain('Visit date (required)');
     expect(date).toContain('type="date"');
     expect(date).toContain('role="spinbutton"');
     expect(date).toContain('aria-label="Choose a date"');

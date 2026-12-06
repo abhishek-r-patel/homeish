@@ -796,6 +796,10 @@ export const HI_COMPONENTS: Readonly<Record<string, string>> = {
   'Type, scope and unit cannot change; add a new meter instead.':
     'प्रकार, दायरा और यूनिट नहीं बदले जा सकते; इसके बजाय नया मीटर जोड़ें।',
   'Meter type': 'मीटर का प्रकार',
+  Water: 'पानी',
+  Electricity: 'बिजली',
+  'DG (Generator) Power': 'DG (जनरेटर) की बिजली',
+  'Piped Gas': 'पाइप से आने वाली गैस',
   'Belongs to': 'किसका है',
   'Common-area meters are never billed to a unit.':
     'साझा क्षेत्र के मीटर का बिल किसी यूनिट को नहीं दिया जाता।',

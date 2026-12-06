@@ -103,7 +103,7 @@ export function AgendaTemplateManager({
             { value: '', label: t('New Template') },
             ...templates.map((template) => ({
               value: template.id,
-              label: `${template.name}${template.archivedAt ? ` ${t('(archived)')}` : ''}`,
+              label: `${template.name}${template.archivedAt ? ` ${t('(Archived)')}` : ''}`,
             })),
           ]}
           onChange={(event) => choose(event.currentTarget.value)}

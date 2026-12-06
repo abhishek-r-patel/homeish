@@ -13,6 +13,17 @@ export const metadata = {
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
+const CATEGORY_LABELS = new Map([
+  ['People and roles', 'People and Roles'],
+  ['Accounts and expenses', 'Accounts and Expenses'],
+  ['Society settings', 'Society Settings'],
+  ['Polls and elections', 'Polls and Elections'],
+  ['Staff and guards', 'Staff and Guards'],
+  ['Vehicles and parking', 'Vehicles and Parking'],
+  ['Major works', 'Major Works'],
+  ['Other operations', 'Other Operations'],
+]);
+
 function dateBoundary(value: string | string[] | undefined, end = false) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return null;
@@ -82,7 +93,7 @@ export default async function ChangeHistoryPage({
               <option value="">{t('All Categories')}</option>
               {categories.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {CATEGORY_LABELS.get(item) ?? item}
                 </option>
               ))}
             </select>

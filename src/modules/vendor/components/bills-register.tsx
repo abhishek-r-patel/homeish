@@ -142,7 +142,7 @@ function BillLinkForm({
         required
         options={entries.map((entry) => ({
           value: entry.id,
-          label: `${date(entry.entry_date)} · ${entry.payee ?? t('No payee')} · ${t('{amount} not yet linked', { amount: money(entry.unlinked_paise) })}`,
+          label: `${date(entry.entry_date)} · ${entry.payee ?? t('No Payee')} · ${t('{amount} Not Yet Linked', { amount: money(entry.unlinked_paise) })}`,
         }))}
       />
       <AmountInput

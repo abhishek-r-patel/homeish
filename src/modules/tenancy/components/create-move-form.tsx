@@ -171,7 +171,7 @@ export function TenancyCreateForm({
           disabled={!unitId}
           options={tenants.map((tenant) => ({
             value: tenant.id,
-            label: `${tenant.name}${tenant.status === 'active' ? '' : t(' (invitation)')}`,
+            label: `${tenant.name}${tenant.status === 'active' ? '' : t(' (Invitation)')}`,
           }))}
           onChange={setTenantId}
           helpText={t(
@@ -226,11 +226,12 @@ export function TenancyCreateForm({
         {kind === 'move_in' ? (
           <DatePicker
             id={`${id}-expiry`}
-            label={t('Rental Agreement Expiry (Required)')}
+            label={t('Rental Agreement Expiry')}
             min={startDate}
             helpText={t(
               'Use the actual expiry date in the mandatory rental agreement.',
             )}
+            required
             value={expiry}
             onChange={setExpiry}
           />

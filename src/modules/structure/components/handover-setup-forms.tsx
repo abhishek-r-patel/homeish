@@ -12,6 +12,7 @@ import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
 import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
+import { TENANCY_KIND_LABELS } from '@/modules/tenancy/server/moves/presentation';
 
 export function UnitHandoverTemplateForm({
   template,
@@ -70,7 +71,7 @@ export function UnitHandoverTemplateForm({
           />
           <button
             type="button"
-            className="justify-self-start text-brand underline"
+            className="min-h-12 justify-self-start text-brand underline"
             disabled={items.length === 1}
             onClick={() =>
               setItems((current) =>
@@ -168,7 +169,13 @@ export function UnitHandoverCreateForm({
                 ? move.kind === 'move_in'
                 : move.kind === 'move_out',
             )
-            .map((move) => ({ value: move.id, label: move.label }))}
+            .map((move) => ({
+              value: move.id,
+              label: move.label.replace(
+                /^move_(?:in|out) · /,
+                `${t(TENANCY_KIND_LABELS[move.kind])} · `,
+              ),
+            }))}
         />
       ) : null}
       {eventType === 'owner_transfer' ? (
@@ -180,7 +187,10 @@ export function UnitHandoverCreateForm({
           defaultValue={linkedCaseId ?? ''}
           options={workspace.transfer_cases.map((transfer) => ({
             value: transfer.id,
-            label: transfer.label,
+            label: transfer.label.replace(
+              /^Owner transfer · /,
+              `${t('Owner Transfer')} · `,
+            ),
           }))}
         />
       ) : null}

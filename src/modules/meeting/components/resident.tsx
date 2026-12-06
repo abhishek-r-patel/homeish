@@ -181,7 +181,10 @@ export function ResidentMeetingListView({
           <h2 id="meetings-actions" className="text-subheading">
             {t('My Action Items')}
           </h2>
-          <Link className={MEETING_LINK_CLASS} href="/meetings/actions">
+          <Link
+            className={`inline-flex min-h-12 items-center ${MEETING_LINK_CLASS}`}
+            href="/meetings/actions"
+          >
             {t('View All')}
           </Link>
         </div>

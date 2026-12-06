@@ -124,6 +124,38 @@ export function ListItem({
 }
 
 export function StatTile({ context, href, icon, label, value }: StatTileProps) {
+  const valueText = String(value);
+  const commaParts = valueText.split(',');
+  let valueParts = commaParts.map((part, index) =>
+    index < commaParts.length - 1 ? `${part},` : part,
+  );
+  if (commaParts.length === 1) {
+    const currencyAmount = /^(.*?(?:Rs\.|₹)\s*-?)(\d+)(\.\d+)?$/.exec(
+      valueText,
+    );
+    if (currencyAmount) {
+      const [, prefix, integer, fraction = ''] = currencyAmount;
+      const boundaries: number[] = [];
+      for (let boundary = integer.length - 3; boundary > 0; boundary -= 2) {
+        boundaries.push(boundary);
+      }
+      if (boundaries.length) {
+        const groups = [...boundaries]
+          .reverse()
+          .map((boundary, index, ordered) =>
+            integer.slice(index === 0 ? 0 : ordered[index - 1], boundary),
+          );
+        groups.push(integer.slice(boundaries[0]));
+        valueParts = groups.map((group, index) =>
+          index === 0
+            ? `${prefix}${group}`
+            : index === groups.length - 1
+              ? `${group}${fraction}`
+              : group,
+        );
+      }
+    }
+  }
   const content = (
     <>
       <span className="block pr-space-10 text-caption text-ink-muted">
@@ -134,8 +166,15 @@ export function StatTile({ context, href, icon, label, value }: StatTileProps) {
           {icon}
         </span>
       ) : null}
-      <span className="mt-space-1 block break-all text-display font-semibold tabular-nums">
-        {value}
+      <span
+        className={`mt-space-1 block ${valueParts.length > 1 ? 'break-normal' : 'break-all'} text-display font-semibold tabular-nums`}
+      >
+        {valueParts.map((part, index) => (
+          <span key={index}>
+            {part}
+            {index < valueParts.length - 1 ? <wbr /> : null}
+          </span>
+        ))}
       </span>
       {context ? (
         <span className="mt-space-1 block text-caption text-ink-muted">
@@ -145,7 +184,7 @@ export function StatTile({ context, href, icon, label, value }: StatTileProps) {
     </>
   );
   const className =
-    'relative block overflow-hidden rounded-lg border border-rule bg-surface p-space-4 shadow-card before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-brand/20 medium:p-space-5';
+    'relative block overflow-hidden rounded-lg border border-rule bg-surface p-space-4 shadow-card before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-brand/20';
 
   return href ? (
     <a

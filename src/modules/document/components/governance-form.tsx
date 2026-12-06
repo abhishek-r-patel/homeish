@@ -37,6 +37,7 @@ function nullableText(form: FormData, name: string) {
 
 function sourceOptions(
   sources: readonly DocumentGovernanceSource[],
+  t: ReturnType<typeof useDocumentPresentation>['t'],
   existing?: {
     id?: string | null;
     kind?: (typeof DOCUMENT_GOVERNANCE_SOURCE_KINDS)[number];
@@ -46,13 +47,15 @@ function sourceOptions(
   const options = sources.map((source) => ({
     value: source.id,
     label: `${source.title}${source.fileName ? ` · ${source.fileName}` : ''}${
-      source.versionNumber ? ` · version ${source.versionNumber}` : ''
-    }${source.historical ? ' · historical' : ''}`,
+      source.versionNumber
+        ? ` · ${t('Version {number}', { number: source.versionNumber })}`
+        : ''
+    }${source.historical ? ` · ${t('Historical')}` : ''}`,
   }));
   if (existing?.id && !options.some((option) => option.value === existing.id)) {
     options.unshift({
       value: existing.id,
-      label: `${existing.label} (currently linked)`,
+      label: `${existing.label} ${t('(Currently Linked)')}`,
     });
   }
   return options;
@@ -183,7 +186,7 @@ export function GovernanceRecordForm({
         label={t(`${SOURCE_LABELS[sourceKind]} evidence (optional for drafts)`)}
         defaultValue={record?.source.id ?? ''}
         placeholder={t('No linked evidence')}
-        options={sourceOptions(sources, record?.source)}
+        options={sourceOptions(sources, t, record?.source)}
       />
       {kind === 'house_rule' ? (
         <SelectInput
@@ -192,7 +195,7 @@ export function GovernanceRecordForm({
           label={t('Approving Meeting Decision')}
           defaultValue={record?.houseRule?.approvingResolutionId ?? ''}
           placeholder={t('Choose a decision')}
-          options={sourceOptions(decisionSources, {
+          options={sourceOptions(decisionSources, t, {
             id: record?.houseRule?.approvingResolutionId,
             label:
               record?.houseRule?.approvingResolutionLabel ??

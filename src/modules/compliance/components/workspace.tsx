@@ -196,7 +196,9 @@ export function ComplianceWorkspaceView({
                     )}
                     {workspace.can_manage ? (
                       <details>
-                        <summary>{t('Edit Factual Record')}</summary>
+                        <summary className="min-h-12 cursor-pointer content-center">
+                          {t('Edit Factual Record')}
+                        </summary>
                         <ComplianceEntryForm
                           entry={entry}
                           workspace={workspace}
@@ -211,7 +213,7 @@ export function ComplianceWorkspaceView({
         </>
       )}
       <Link
-        className="text-brand underline"
+        className="inline-flex min-h-12 items-center text-brand underline"
         href="/admin/settings#data-cleanup"
       >
         {t('Open Data Cleanup Settings')}

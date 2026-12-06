@@ -88,7 +88,7 @@ export function SocietyBillingPreferencesForm({
                   <option key={day} value={day}>
                     {locale === 'hi'
                       ? t('Day {day} of Each Month', { day })
-                      : `${ordinal(day)} of each month`}
+                      : `${ordinal(day)} of Each Month`}
                   </option>
                 );
               })}

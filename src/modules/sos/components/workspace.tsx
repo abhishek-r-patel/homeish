@@ -122,7 +122,7 @@ export function SosRouteState({
             <div className="flex flex-wrap gap-space-3">
               <a
                 href="tel:112"
-                className="inline-flex min-h-12 items-center font-semibold text-danger underline"
+                className="inline-flex min-h-14 items-center font-semibold text-danger underline"
               >
                 {t('Call 112')}
               </a>
@@ -269,13 +269,18 @@ export function SosWorkspaceView({
           {audience === 'management' ? t('SOS Alerts') : t('Emergency SOS')}
         </h1>
         <Banner
+          action={
+            <a
+              className="inline-flex min-h-14 items-center rounded-md px-space-2 font-semibold underline focus-visible:outline-2 focus-visible:outline-focus"
+              href="tel:112"
+            >
+              {t('Call 112')}
+            </a>
+          }
           tone="warning"
           title={t('Not a Replacement for Emergency Services')}
         >
-          {t(SOS_EMERGENCY_NOTICE)}{' '}
-          <a className="font-semibold underline" href="tel:112">
-            {t('Call 112')}
-          </a>
+          {t(SOS_EMERGENCY_NOTICE)}
         </Banner>
         {!workspace.can_write ? (
           <Banner tone="neutral">

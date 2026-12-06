@@ -168,7 +168,7 @@ export function WorkspaceTools({
       <button
         aria-keyshortcuts={quickJumpEnabled ? 'Control+K Meta+K' : undefined}
         aria-label={t('Search Homeish')}
-        className="flex min-h-12 min-w-10 items-center justify-center gap-space-2 rounded-md border border-rule-strong bg-surface px-space-2 text-body text-ink-muted focus-visible:outline-2 focus-visible:outline-focus expanded:min-w-12 expanded:px-space-3"
+        className="flex min-h-12 min-w-12 items-center justify-center gap-space-2 rounded-md border border-rule-strong bg-surface px-space-2 text-body text-ink-muted focus-visible:outline-2 focus-visible:outline-focus expanded:px-space-3"
         onClick={openSearch}
         type="button"
       >

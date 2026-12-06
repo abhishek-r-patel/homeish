@@ -129,7 +129,7 @@ export function ResidentFrequentVisitors({
                         >
                           {t('Valid from (Society Time)')}
                           <input
-                            className="min-h-11 rounded-md border border-rule px-space-3"
+                            className="min-h-12 rounded-md border border-rule px-space-3"
                             id={`frequent-from-${visitor.id}`}
                             name="validFrom"
                             required
@@ -142,7 +142,7 @@ export function ResidentFrequentVisitors({
                         >
                           {t('Valid Until (Society Time)')}
                           <input
-                            className="min-h-11 rounded-md border border-rule px-space-3"
+                            className="min-h-12 rounded-md border border-rule px-space-3"
                             id={`frequent-to-${visitor.id}`}
                             name="validTo"
                             required
@@ -170,7 +170,7 @@ export function ResidentFrequentVisitors({
                             'Remove {name} from frequent visitors',
                             { name: visitor.visitor_name },
                           )}
-                          className="min-h-11 rounded-md border border-rule-strong px-space-3 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
+                          className="min-h-12 rounded-md border border-rule-strong px-space-3 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
                           type="submit"
                         >
                           {t('Remove')}

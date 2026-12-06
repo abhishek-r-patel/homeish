@@ -22,7 +22,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 const linkClass =
-  'text-brand underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+  'inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 function Bar({ value, max }: { value: number | null; max: number }) {
   const ratio =

@@ -148,8 +148,11 @@ export function CalendarDateRangePicker({
           className="z-50 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-rule bg-surface p-space-3 shadow-overlay"
           offset={8}
         >
-          <Dialog aria-label={label} className="outline-none">
-            <div className="grid gap-space-3">
+          <Dialog
+            aria-label={label}
+            className="min-w-0 max-w-full outline-none"
+          >
+            <div className="grid min-w-0 gap-space-3">
               <div className="flex flex-wrap gap-space-2">
                 {quickPicks.map((quickPick) => (
                   <Button
@@ -161,7 +164,11 @@ export function CalendarDateRangePicker({
                   </Button>
                 ))}
               </div>
-              <RangeCalendar onChange={setPending} value={pending}>
+              <RangeCalendar
+                className="w-full min-w-0"
+                onChange={setPending}
+                value={pending}
+              >
                 <header className="flex items-center justify-between gap-space-2 px-space-2 pb-space-2">
                   <Button
                     className="flex size-12 items-center justify-center rounded-md outline-none hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-focus"
@@ -177,23 +184,30 @@ export function CalendarDateRangePicker({
                     <RiArrowRightSLine aria-hidden="true" className="size-5" />
                   </Button>
                 </header>
-                <CalendarGrid className="w-full border-separate border-spacing-0">
-                  <CalendarGridHeader>
-                    {(day) => (
-                      <CalendarHeaderCell className="h-10 text-center text-caption text-ink-muted">
-                        {day}
-                      </CalendarHeaderCell>
-                    )}
-                  </CalendarGridHeader>
-                  <CalendarGridBody>
-                    {(date) => (
-                      <CalendarCell
-                        className="size-10 cursor-pointer rounded-md text-center text-body outline-none hover:bg-brand-tint data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-disabled data-[selected]:bg-brand data-[selected]:text-on-brand data-[focused]:outline-2 data-[focused]:outline-focus"
-                        date={date}
-                      />
-                    )}
-                  </CalendarGridBody>
-                </CalendarGrid>
+                <div
+                  aria-label={translate('Calendar dates')}
+                  className="w-full min-w-0 max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  role="region"
+                  tabIndex={0}
+                >
+                  <CalendarGrid className="w-max border-separate border-spacing-0">
+                    <CalendarGridHeader>
+                      {(day) => (
+                        <CalendarHeaderCell className="h-12 text-center text-caption text-ink-muted">
+                          {day}
+                        </CalendarHeaderCell>
+                      )}
+                    </CalendarGridHeader>
+                    <CalendarGridBody>
+                      {(date) => (
+                        <CalendarCell
+                          className="size-12 cursor-pointer rounded-md text-center text-body outline-none hover:bg-brand-tint data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-disabled data-[selected]:bg-brand data-[selected]:text-on-brand data-[focused]:outline-2 data-[focused]:outline-focus"
+                          date={date}
+                        />
+                      )}
+                    </CalendarGridBody>
+                  </CalendarGrid>
+                </div>
               </RangeCalendar>
               <div className="flex flex-col-reverse gap-space-2 medium:flex-row medium:justify-end">
                 <Button

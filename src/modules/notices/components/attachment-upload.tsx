@@ -128,7 +128,7 @@ export function NoticeAttachmentUpload({
             {label ?? t('Current attachment')}
           </span>
           <button
-            className="min-h-10 rounded-md px-space-2 text-danger underline focus-visible:outline-2 focus-visible:outline-focus"
+            className="min-h-12 rounded-md px-space-2 text-danger underline focus-visible:outline-2 focus-visible:outline-focus"
             onClick={() => {
               setPath(null);
               setLabel(null);

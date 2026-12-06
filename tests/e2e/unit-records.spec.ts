@@ -120,6 +120,12 @@ test('unit handover checklist stays usable and accessible on phones', async ({
   await page.goto('/fixtures/unit-records');
   const handovers = page.getByRole('region', { name: 'Unit Handovers' });
   await handovers.getByRole('button', { name: 'Start Handover' }).click();
+  const handoverType = handovers.getByLabel('Handover Type');
+  await handoverType.selectOption('tenant_move_in');
+  const move = handovers.getByLabel('Linked Tenancy Move');
+  await move.selectOption({ label: 'Move-in · 2026-11-23' });
+  await expect(move).toHaveValue('00000000-0000-4000-8000-000000000205');
+  await handoverType.selectOption('standalone');
   await handovers.getByRole('checkbox', { name: /Synthetic Resident/ }).check();
   await handovers
     .getByRole('button', { name: 'Start Handover', exact: true })
@@ -138,6 +144,21 @@ test('unit handover checklist stays usable and accessible on phones', async ({
   await expect(answers.getByRole('status')).toContainText(
     'Handover checklist saved',
   );
+
+  const meterForm = handovers.locator('details').filter({
+    has: page.locator('summary', { hasText: 'Link Meter Reading' }),
+  });
+  await meterForm.locator('summary').click();
+  const reading = handovers.getByLabel('Approved Meter Reading');
+  await reading.selectOption({ label: 'Water · 2026-11-20 · 1500' });
+  await expect(reading).toHaveValue('00000000-0000-4000-8000-000000000204');
+  await meterForm
+    .locator('form')
+    .getByRole('button', { name: 'Link Meter Reading' })
+    .click();
+  await expect(
+    handovers.getByRole('status').filter({ hasText: 'Meter reading linked' }),
+  ).toContainText('Meter reading linked');
 
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });

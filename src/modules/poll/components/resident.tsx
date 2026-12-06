@@ -33,7 +33,7 @@ export function ResidentPollListView({ polls }: { polls: PollMemberList }) {
           )}
         </p>
         <Link
-          className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
+          className="inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
           href="/polls/representatives"
         >
           {t('Choose Your Unit’s Voting Representative')}
@@ -198,12 +198,11 @@ export function PollRepresentativesView({
   representatives: PollRepresentatives & { canSetRepresentative: boolean };
   action: ModuleFormAction;
 }) {
-  const { locale, translate: t } = useUiTranslator();
+  const { translate: t } = useUiTranslator();
   const relationship = (value: string) => {
-    if (locale !== 'hi') return value;
     if (value === 'owner') return t('Owner');
     if (value === 'tenant') return t('Tenant');
-    if (value === 'family') return t('Family member');
+    if (value === 'family') return t('Family Member');
     throw new Error(`Unknown voting relationship: ${value}`);
   };
   const id = useId();

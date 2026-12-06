@@ -66,7 +66,7 @@ export function HelpBrowser({ view }: { view: HelpView }) {
                   <p className="flex flex-wrap gap-space-3">
                     {step.links.map((link) => (
                       <Link
-                        className="text-brand underline"
+                        className="inline-flex min-h-12 items-center text-brand underline"
                         href={link.href}
                         key={link.href}
                       >
@@ -158,7 +158,7 @@ export function HelpBrowser({ view }: { view: HelpView }) {
                       <p className="flex flex-wrap gap-space-3">
                         {article.links.map((link) => (
                           <Link
-                            className="text-brand underline"
+                            className="inline-flex min-h-12 items-center text-brand underline"
                             href={link.href}
                             key={link.href}
                           >

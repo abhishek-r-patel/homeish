@@ -118,9 +118,9 @@ export function CalendarDatePicker({
         >
           <Dialog
             aria-label={translate('Choose a date')}
-            className="outline-none"
+            className="min-w-0 max-w-full outline-none"
           >
-            <Calendar>
+            <Calendar className="min-w-0">
               <header className="flex items-center justify-between gap-space-2 px-space-2 pb-space-2">
                 <Button
                   className="flex size-12 items-center justify-center rounded-md outline-none hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-focus"
@@ -136,23 +136,30 @@ export function CalendarDatePicker({
                   <RiArrowRightSLine aria-hidden="true" className="size-5" />
                 </Button>
               </header>
-              <CalendarGrid className="w-full border-separate border-spacing-0">
-                <CalendarGridHeader>
-                  {(day) => (
-                    <CalendarHeaderCell className="h-10 text-center text-caption text-ink-muted">
-                      {day}
-                    </CalendarHeaderCell>
-                  )}
-                </CalendarGridHeader>
-                <CalendarGridBody>
-                  {(date) => (
-                    <CalendarCell
-                      className="size-10 cursor-pointer rounded-md text-center text-body outline-none hover:bg-brand-tint data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-disabled data-[outside-month]:text-ink-disabled data-[selected]:bg-brand data-[selected]:text-on-brand data-[focused]:outline-2 data-[focused]:outline-focus"
-                      date={date}
-                    />
-                  )}
-                </CalendarGridBody>
-              </CalendarGrid>
+              <div
+                aria-label={translate('Calendar dates')}
+                className="w-full min-w-0 max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                role="region"
+                tabIndex={0}
+              >
+                <CalendarGrid className="w-max border-separate border-spacing-0">
+                  <CalendarGridHeader>
+                    {(day) => (
+                      <CalendarHeaderCell className="h-12 text-center text-caption text-ink-muted">
+                        {day}
+                      </CalendarHeaderCell>
+                    )}
+                  </CalendarGridHeader>
+                  <CalendarGridBody>
+                    {(date) => (
+                      <CalendarCell
+                        className="size-12 cursor-pointer rounded-md text-center text-body outline-none hover:bg-brand-tint data-[disabled]:cursor-not-allowed data-[disabled]:text-ink-disabled data-[outside-month]:text-ink-disabled data-[selected]:bg-brand data-[selected]:text-on-brand data-[focused]:outline-2 data-[focused]:outline-focus"
+                        date={date}
+                      />
+                    )}
+                  </CalendarGridBody>
+                </CalendarGrid>
+              </div>
             </Calendar>
           </Dialog>
         </Popover>

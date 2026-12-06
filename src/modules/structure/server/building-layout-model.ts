@@ -17,12 +17,12 @@ type Kind = SpaceKind | 'upper';
 export const WHOLE_USES = ['parking', 'amenity', 'shop', 'service'] as const;
 export type WholeUse = (typeof WHOLE_USES)[number];
 export const KIND_NAMES: Record<SpaceKind, string> = {
-  unit: 'Unit spot',
+  unit: 'Unit Spot',
   parking: 'Parking',
   amenity: 'Amenity',
-  shop: 'Shop / commercial',
-  service: 'Service room',
-  gap: 'Blank gap',
+  shop: 'Shop / Commercial',
+  service: 'Service Room',
+  gap: 'Blank Gap',
 };
 
 export const BUILDING_LAYOUT_TEXT = {

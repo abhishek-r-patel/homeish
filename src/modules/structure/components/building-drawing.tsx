@@ -83,7 +83,7 @@ function PlusButton({
         aria-label={label}
         disabled={disabled}
         onClick={onClick}
-        className="flex size-11 items-center justify-center rounded-full border-2 border-dashed border-brand bg-surface text-brand outline-none hover:bg-brand-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex size-12 items-center justify-center rounded-full border-2 border-dashed border-brand bg-surface text-brand outline-none hover:bg-brand-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50"
       >
         <svg
           aria-hidden="true"

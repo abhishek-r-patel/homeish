@@ -101,7 +101,7 @@ export function ServiceRequestCreateForm({
       </label>
       <fieldset className="grid min-w-0 gap-space-2 border-0 p-0">
         <legend className="text-body-strong">{t('Where Is the Issue?')}</legend>
-        <label className="flex min-h-10 items-center gap-space-2">
+        <label className="flex min-h-12 items-center gap-space-2">
           <input
             checked={locationType === 'unit'}
             name="locationType"
@@ -111,7 +111,7 @@ export function ServiceRequestCreateForm({
           />
           {t('My Unit')}
         </label>
-        <label className="flex min-h-10 items-center gap-space-2">
+        <label className="flex min-h-12 items-center gap-space-2">
           <input
             checked={locationType === 'common_area'}
             name="locationType"

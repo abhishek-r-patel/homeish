@@ -36,30 +36,23 @@ export function WebsiteContactActions({
     };
   }, [settingsAction]);
 
+  // Sits in the hero's button row; with no public email the enquiry button alone is enough, so no notice is shown.
   return (
-    <div className="flex flex-wrap items-start gap-space-3">
-      {state.status === 'loading' ? (
-        <p className="text-caption text-ink-muted">Loading contact options…</p>
-      ) : state.status === 'ready' && state.email ? (
-        <a
-          className="inline-flex min-h-12 items-center rounded-md border border-rule-strong px-space-4 font-semibold text-brand underline underline-offset-4"
-          href={`mailto:${state.email}`}
-        >
-          Talk to Us
-        </a>
-      ) : (
-        <p className="text-caption text-ink-muted">
-          {state.status === 'error'
-            ? 'Contact email is temporarily unavailable; use the enquiry form below.'
-            : 'No public email is set; use the enquiry form below.'}
-        </p>
-      )}
+    <>
       <a
-        className="inline-flex min-h-12 items-center rounded-md bg-brand px-space-4 font-semibold text-on-brand"
+        className="inline-flex min-h-12 items-center rounded-md border border-rule-strong bg-surface px-space-4 text-body-strong text-brand"
         href="#enquiry"
       >
         Send an Enquiry
       </a>
-    </div>
+      {state.status === 'ready' && state.email ? (
+        <a
+          className="inline-flex min-h-12 items-center rounded-md px-space-4 text-body-strong text-brand underline underline-offset-4"
+          href={`mailto:${state.email}`}
+        >
+          Talk to Us
+        </a>
+      ) : null}
+    </>
   );
 }

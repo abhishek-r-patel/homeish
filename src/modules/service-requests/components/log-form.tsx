@@ -112,7 +112,7 @@ export function ServiceRequestLogForm({
           <legend className="text-body-strong">
             {t('Where Is the Issue?')}
           </legend>
-          <label className="flex min-h-10 items-center gap-space-2">
+          <label className="flex min-h-12 items-center gap-space-2">
             <input
               checked={locationType === 'unit'}
               name="locationType"
@@ -122,7 +122,7 @@ export function ServiceRequestLogForm({
             />
             {t('A Unit')}
           </label>
-          <label className="flex min-h-10 items-center gap-space-2">
+          <label className="flex min-h-12 items-center gap-space-2">
             <input
               checked={locationType === 'common_area'}
               name="locationType"

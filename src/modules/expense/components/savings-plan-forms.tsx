@@ -19,15 +19,8 @@ import {
   ExpenseSavings,
   ExpenseSavingsDetail,
 } from '@/modules/expense/schemas/vendor-savings-validation';
+import { KIND_LABELS } from './savings-labels';
 
-const KINDS = [
-  ['renegotiation', 'Renegotiation'],
-  ['energy_saving', 'Energy saving'],
-  ['reduced_consumption', 'Reduced consumption'],
-  ['vendor_change', 'Vendor change'],
-  ['process_change', 'Process change'],
-  ['other', 'Other'],
-] as const;
 const STATUSES = [
   ['idea', 'Idea'],
   ['approved', 'Approved'],
@@ -89,7 +82,7 @@ export function ExpenseSavingsForm({
         label={t('Saving Type')}
         required
         defaultValue={initiative?.kind ?? 'renegotiation'}
-        options={KINDS.map(([value, label]) => ({
+        options={Object.entries(KIND_LABELS).map(([value, label]) => ({
           value,
           label: t(label),
         }))}

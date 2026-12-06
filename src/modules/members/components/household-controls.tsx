@@ -39,7 +39,7 @@ function ApproverControl({ member }: { member: HouseholdMember }) {
   }
   return (
     <div className="grid gap-space-2">
-      <label className="inline-flex min-h-10 items-center gap-space-2">
+      <label className="inline-flex min-h-12 items-center gap-space-2">
         <input
           checked={member.is_approver}
           disabled={pending}

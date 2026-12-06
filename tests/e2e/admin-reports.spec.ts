@@ -32,6 +32,53 @@ test('shows monthly collection with totals, a blank percent for unbilled months 
   ).toHaveCount(0);
 });
 
+test('large collection figures wrap at digit-group boundaries without page overflow', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/fixtures/admin-reports?view=collection&state=large');
+  const amount = page
+    .getByRole('region', { name: 'Monthly Collection' })
+    .locator('.text-display')
+    .first();
+  await expect(amount).toBeVisible();
+  await expect(amount).toHaveText('Rs. 9876543210987.00');
+  await expect(amount).toHaveClass(/break-normal/);
+  await expect(amount.locator('wbr')).toHaveCount(5);
+
+  for (const width of [320, 360, 600, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    if (width === 320) {
+      const lines = await amount.evaluate((element) => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const lineText = new Map<number, string>();
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.nodeType !== Node.TEXT_NODE) continue;
+          const text = node as Text;
+          for (let index = 0; index < text.length; index += 1) {
+            const range = document.createRange();
+            range.setStart(text, index);
+            range.setEnd(text, index + 1);
+            const top = Math.round(range.getBoundingClientRect().top);
+            lineText.set(top, `${lineText.get(top) ?? ''}${text.data[index]}`);
+          }
+        }
+        return [...lineText.values()].map((line) => line.trim());
+      });
+      expect(lines.length).toBeGreaterThan(1);
+      expect(
+        lines
+          .slice(0, -1)
+          .every((line) => line.replace(/\D/g, '').length % 2 === 0),
+      ).toBe(true);
+    }
+  }
+});
+
 test('lists units with unpaid dues and asks before downloading contact details', async ({
   page,
 }) => {

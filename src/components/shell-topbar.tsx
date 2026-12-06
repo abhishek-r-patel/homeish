@@ -18,6 +18,7 @@ import {
   type WorkspaceQuickAction,
 } from './home/workspace-tools';
 import { NotificationBell } from './notifications/notification-bell';
+import { Brand } from './ui/brand';
 
 import {
   Breadcrumbs,
@@ -198,10 +199,18 @@ export function TopBar({
         ) : (
           <Link
             aria-label={translate('Homeish home')}
-            className={`text-heading font-semibold ${dark ? 'text-dev-label' : 'text-brand'}`}
+            className={`text-heading font-semibold ${dark ? 'text-dev-label' : 'text-brand'} ${role === 'developer' ? '' : 'expanded:hidden'}`}
             href={homeHref}
           >
             Homeish
+          </Link>
+        )}
+        {role === 'developer' ? null : (
+          <Link
+            className="hidden shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-focus expanded:inline-flex"
+            href={homeHref}
+          >
+            <Brand size="compact" subtitle={activeSociety?.name} />
           </Link>
         )}
 
@@ -210,15 +219,15 @@ export function TopBar({
             <p className="truncate text-body-strong expanded:hidden">
               {pageTitle}
             </p>
-            <p className="hidden truncate text-body-strong expanded:block">
-              {role === 'developer'
-                ? 'Platform'
-                : (activeSociety?.name ?? 'Homeish')}
-            </p>
             {role === 'developer' ? (
-              <span className="rounded-full bg-accent-teal-tint px-space-2 py-space-1 text-micro font-semibold text-accent-teal">
-                Developer Console
-              </span>
+              <>
+                <p className="hidden truncate text-body-strong expanded:block">
+                  Platform
+                </p>
+                <span className="rounded-full bg-accent-teal-tint px-space-2 py-space-1 text-micro font-semibold text-accent-teal">
+                  Developer Console
+                </span>
+              </>
             ) : null}
           </div>
           {role === 'admin' ||
@@ -256,7 +265,7 @@ export function TopBar({
                     </p>
                     {societyPlaces.map((place) => (
                       <button
-                        className="min-h-11 rounded-sm px-space-3 py-space-2 text-left text-body hover:bg-brand-tint"
+                        className="min-h-12 rounded-sm px-space-3 py-space-2 text-left text-body hover:bg-brand-tint"
                         disabled={switchingSociety}
                         key={`${place.societyId}-${place.unitId ?? (place.allFlats ? 'all' : place.href)}`}
                         onClick={() => switchPlace(place)}
@@ -312,21 +321,21 @@ export function TopBar({
             className={`absolute right-0 top-full z-30 mt-space-2 grid min-w-48 gap-space-1 rounded-md border p-space-2 shadow-overlay ${dark ? 'border-dev-label/30 bg-dev-bar text-surface' : 'border-rule bg-surface text-ink'}`}
           >
             <Link
-              className={`rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
+              className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
               href="/profile"
             >
               {translate('Profile')}
             </Link>
             {role === 'admin' || role === 'committee' ? (
               <Link
-                className={`rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
+                className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
                 href="/admin/whats-new"
               >
                 {translate("What's New")}
               </Link>
             ) : null}
             <Link
-              className={`rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
+              className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
               href="/login"
             >
               {translate('Sign Out')}

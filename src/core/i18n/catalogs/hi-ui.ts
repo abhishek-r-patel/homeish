@@ -1,5 +1,6 @@
 // Hindi labels for fixed copy in generic shared UI controls.
 export const HI_UI: Readonly<Record<string, string>> = {
+  '(optional)': '(वैकल्पिक)',
   '(required)': '(ज़रूरी)',
   ' or {type}': ' या {type}',
   '7 days': '7 दिन',
@@ -28,6 +29,7 @@ export const HI_UI: Readonly<Record<string, string>> = {
   'Checked in': 'प्रवेश दर्ज',
   'Checked out': 'निकास दर्ज',
   'Choose a date': 'तारीख चुनें',
+  'Calendar dates': 'कैलेंडर की तारीखें',
   '{change} percentage points from last month':
     'पिछले महीने से {change} प्रतिशत अंक',
   'Choose File': 'फ़ाइल चुनें',

@@ -149,7 +149,7 @@ export async function AdminDeliveriesScreen({
           >
             {t('Search Company, Person or Unit')}
             <input
-              className="min-h-11 rounded-md border border-rule px-space-3"
+              className="min-h-12 rounded-md border border-rule px-space-3"
               defaultValue={q ?? ''}
               id="delivery-search"
               name="q"
@@ -161,7 +161,7 @@ export async function AdminDeliveriesScreen({
           >
             {t('Status')}
             <select
-              className="min-h-11 rounded-md border border-rule bg-surface px-space-3"
+              className="min-h-12 rounded-md border border-rule bg-surface px-space-3"
               defaultValue={status ?? 'all'}
               id="delivery-status"
               name="status"
@@ -176,7 +176,7 @@ export async function AdminDeliveriesScreen({
             </select>
           </label>
           <button
-            className="min-h-11 self-end rounded-md bg-brand px-space-4 font-semibold text-white"
+            className="min-h-12 self-end rounded-md bg-brand px-space-4 font-semibold text-white"
             type="submit"
           >
             {t('Filter')}

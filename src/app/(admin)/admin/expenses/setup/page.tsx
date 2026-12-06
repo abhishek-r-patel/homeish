@@ -80,7 +80,7 @@ export default async function ExpenseSetupPage() {
               key={a.id}
               className="rounded-md border border-rule p-space-3"
             >
-              <summary className="cursor-pointer">
+              <summary className="min-h-12 cursor-pointer content-center">
                 {a.name}
                 {a.active ? '' : ` ${t('(inactive)')}`} ·{' '}
                 {`${a.balance_paise < 0 ? '-' : ''}${formatLocalizedCurrency(Math.abs(a.balance_paise), locale)}`}{' '}
@@ -94,7 +94,9 @@ export default async function ExpenseSetupPage() {
             </details>
           ))}
           <details className="rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add Account')}</summary>
+            <summary className="min-h-12 cursor-pointer content-center">
+              {t('Add Account')}
+            </summary>
             <ExpenseAccountForm today={w.today} />
           </details>
         </div>
@@ -129,7 +131,7 @@ export default async function ExpenseSetupPage() {
               key={c.id}
               className="rounded-md border border-rule p-space-3"
             >
-              <summary className="cursor-pointer">
+              <summary className="min-h-12 cursor-pointer content-center">
                 {c.name}
                 {c.active ? '' : ` ${t('(inactive)')}`}
               </summary>
@@ -143,7 +145,9 @@ export default async function ExpenseSetupPage() {
             </details>
           ))}
           <details className="rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add Category')}</summary>
+            <summary className="min-h-12 cursor-pointer content-center">
+              {t('Add Category')}
+            </summary>
             <ExpenseCategoryForm />
           </details>
         </div>

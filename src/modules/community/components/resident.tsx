@@ -124,7 +124,7 @@ export function CommunityHomeView({
                     </p>
                     {group.joined ? (
                       <Link
-                        className={COMMUNITY_LINK_CLASS}
+                        className={`inline-flex min-h-12 items-center ${COMMUNITY_LINK_CLASS}`}
                         href={`/community/groups/${group.id}`}
                       >
                         {t('Open {name}', { name: group.name })}

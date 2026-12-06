@@ -41,7 +41,7 @@ function AuditDiff({ row }: { row: AuditRow }) {
   const afterValues = new Map(after);
   return (
     <details className="min-w-52">
-      <summary className="min-h-10 cursor-pointer text-brand underline">
+      <summary className="min-h-12 cursor-pointer text-brand underline">
         View Changes
       </summary>
       <dl className="grid gap-space-2 p-space-2">

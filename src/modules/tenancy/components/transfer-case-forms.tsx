@@ -178,7 +178,7 @@ export function HandoverDraftForm({
         onChange={(event) => setPartyId(event.currentTarget.value)}
         options={parties.map((item) => ({
           value: item.id,
-          label: `${item.name} (${item.role})`,
+          label: `${item.name} (${item.role === 'seller' ? t('Seller') : t('Buyer')})`,
         }))}
         value={partyId}
       />

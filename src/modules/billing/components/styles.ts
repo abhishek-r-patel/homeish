@@ -6,4 +6,4 @@ export const primaryLinkClass =
   'inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-brand px-space-4 text-body-strong text-on-brand hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 export const textLinkClass =
-  'inline-flex min-h-11 items-center text-body text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus';
+  'inline-flex min-h-12 items-center text-body text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus';

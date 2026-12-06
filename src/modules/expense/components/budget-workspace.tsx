@@ -277,7 +277,7 @@ export function BudgetChangeHistory({
                   </div>
                   {!change.voided_at && workspace.can_manage ? (
                     <details className="min-w-0">
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Cancel Change')}
                       </summary>
                       <ExpenseBudgetChangeVoidForm

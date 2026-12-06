@@ -305,24 +305,39 @@ export function Chip({ children, tone = 'neutral' }: ChipProps) {
   );
 }
 
-export function StatusChip({ status, detail }: StatusChipProps) {
+function useStatusLabel(status: ProductStatus) {
   const { translate } = useUiTranslator();
-  const { icon, label, tone } = statusMap[status];
+  const { label } = statusMap[status];
   const statusArea = status.slice(0, status.indexOf('.'));
-  const translatedLabel =
-    statusArea === 'society' ||
+  return statusArea === 'society' ||
     statusArea === 'error_log' ||
     statusArea === 'job' ||
     statusArea === 'severity'
-      ? label
-      : translate(label);
+    ? label
+    : translate(label);
+}
+
+export function StatusOption({
+  status,
+  value,
+}: {
+  status: ProductStatus;
+  value: string;
+}) {
+  const label = useStatusLabel(status);
+  return <option value={value}>{label}</option>;
+}
+
+export function StatusChip({ status, detail }: StatusChipProps) {
+  const { icon, tone } = statusMap[status];
+  const label = useStatusLabel(status);
 
   return (
     <span
       className={`inline-flex min-h-6 items-center gap-space-1 rounded-sm px-space-2 text-micro ${toneClasses[tone]}`}
     >
       <span aria-hidden="true">{icon}</span>
-      {translatedLabel}
+      {label}
       {detail ? ` · ${detail}` : null}
     </span>
   );

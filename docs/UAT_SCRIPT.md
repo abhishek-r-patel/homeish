@@ -56,29 +56,35 @@ entry smoke pass; the full owner UAT remains open.
 
 ## Core platform
 
-| #   | Role      | Step                                                                                                                                               | Expected                                                        |
-| --- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| C1  | Developer | Sign in with password and authenticator code; open Health                                                                                          | Health shows all checks green                                   |
-| C2  | Resident  | Register with a wrong society code                                                                                                                 | Clear error; no account linked to the society                   |
-| C3  | Admin     | Review the seeded pending `pending.green-meadows@demo.homeish.invalid` registration, approve it, then reject a newly raised synthetic registration | Status, audit and resident feedback match                       |
-| C4  | Resident  | Household: view members of the unit                                                                                                                | Only own unit shown                                             |
-| C5  | Resident  | Open an admin URL (`/admin/billing`) directly                                                                                                      | No-access page, not data                                        |
-| C6  | Any       | Profile: change font preference, copy session ID, sign out                                                                                         | Preference persists after sign-in; sign-out ends the session    |
-| C7  | Admin     | Settings: disable Deliveries, then re-enable                                                                                                       | Nav item and Home card disappear and return without layout gaps |
+| #   | Role      | Step                                                                                                                                               | Expected                                                                                          |
+| --- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| C1  | Developer | Sign in with password and authenticator code; open Health                                                                                          | Health shows all checks green                                                                     |
+| C2  | Resident  | Register with a wrong society code                                                                                                                 | Clear error; no account linked to the society                                                     |
+| C3  | Admin     | Review the seeded pending `pending.green-meadows@demo.homeish.invalid` registration, approve it, then reject a newly raised synthetic registration | Status, audit and resident feedback match                                                         |
+| C4  | Resident  | Household: view members of the unit                                                                                                                | Only own unit shown                                                                               |
+| C5  | Resident  | Open an admin URL (`/admin/billing`) directly                                                                                                      | No-access page, not data                                                                          |
+| C6  | Any       | Profile: change font preference, copy session ID, sign out                                                                                         | Preference persists after sign-in; sign-out ends the session                                      |
+| C7  | Admin     | Settings: disable Deliveries, then re-enable                                                                                                       | Nav item and Home card disappear and return without layout gaps                                   |
+| C8  | Any       | Public homepage: switch from Light to Dark, reload, then switch back                                                                               | Theme and matching screenshot previews persist; only Light and Dark are offered                   |
+| C9  | Any       | Profile: choose Light, Dark and Same as my phone in turn; reload after each; when available, change the device theme while following it            | Explicit choices persist; Same as my phone follows the device; no database preference is created  |
+| C10 | Resident  | On Home or Visitors, select Call gate for a saved gate number                                                                                      | Device dialler opens with the selected number; do not place a call                                |
+| C11 | Any       | Public homepage: watch the role gallery, switch to Admins then Guards, use Next, enlarge a screenshot and close it; enlarge each hero image too    | Gallery advances only while visible and stops after interaction; enlarged image matches the slide |
+| C12 | Any       | Public homepage: in Problems Homeish Solves, drag one card's divider, then use the arrow keys on another                                           | All five problems show; each divider moves on its own and starts in the middle                    |
+| C13 | Any       | Public homepage on a laptop, Light then Dark: look at the header logo, the hero actions and the screenshot card; then open the enquiry form        | Mark spans name and tagline; one action row; card as tall as the text; "(required)" shown once    |
 
 ## Visitors
 
-| #   | Role     | Step                                                                   | Expected                                                          |
-| --- | -------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| V1  | Resident | Pre-approve a visitor for today                                        | A six-digit gate code is shown and shareable                      |
-| V2  | Guard    | Check in with that gate code                                           | Visitor checked in; resident is notified                          |
-| V3  | Guard    | Log a walk-in for `A-01A` with a photo                                 | Resident 1 sees an approval request live, without refreshing      |
-| V4  | Resident | Approve the walk-in; repeat with a second walk-in and deny it          | Guard sees Approved / Denied with the time                        |
-| V5  | Resident | Save a frequent visitor; pre-approve from the frequent card; remove it | Gate code issued; removed visitor no longer listed                |
-| V6  | Guard    | Check the visitor out                                                  | Status Checked out; history shows entry and exit times            |
-| V7  | Resident | Try to see visitors of `A-01B`                                         | Not visible                                                       |
-| V8  | Admin    | Visitors dashboard and export                                          | Counts match steps above; CSV opens cleanly in a spreadsheet      |
-| V9  | Guard    | Turn on airplane mode and try an action                                | Offline banner tells the guard to call the resident; no data lost |
+| #   | Role     | Step                                                                    | Expected                                                                                                                                                                              |
+| --- | -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| V1  | Resident | Pre-approve a visitor for today; test Share and Copy on the active pass | A six-digit code is shown; Share opens the device share sheet where supported; Copy confirms; the message has the visitor, society, validity window and code, with QR where supported |
+| V2  | Guard    | Check in with that gate code                                            | Visitor checked in; resident is notified                                                                                                                                              |
+| V3  | Guard    | Log a walk-in for `A-01A` with a photo                                  | Resident 1 sees an approval request live, without refreshing                                                                                                                          |
+| V4  | Resident | Approve the walk-in; repeat with a second walk-in and deny it           | Guard sees Approved / Denied with the time                                                                                                                                            |
+| V5  | Resident | Save a frequent visitor; pre-approve from the frequent card; remove it  | Gate code issued; removed visitor no longer listed                                                                                                                                    |
+| V6  | Guard    | Check the visitor out                                                   | Status Checked out; history shows entry and exit times                                                                                                                                |
+| V7  | Resident | Try to see visitors of `A-01B`                                          | Not visible                                                                                                                                                                           |
+| V8  | Admin    | Visitors dashboard and export                                           | Counts match steps above; CSV opens cleanly in a spreadsheet                                                                                                                          |
+| V9  | Guard    | Turn on airplane mode and try an action                                 | Offline banner tells the guard to call the resident; no data lost                                                                                                                     |
 
 ## Deliveries
 

@@ -32,28 +32,32 @@ test('explains homepage availability and links only the demo CTA to the demo hos
   await expect(
     testing.getByText('Maintenance, Fines & Payments', { exact: true }),
   ).toBeVisible();
-  const next = page.getByRole('region', { name: 'What Comes Next' });
-  await expect(next).toContainText('It is not available yet.');
-  await expect(next).toContainText('Try Homeish by Person');
+  await expect(testing).not.toContainText('Core Platform');
+  await expect(testing).not.toContainText('Released for Testing');
+  await expect(
+    testing.getByRole('heading', { name: 'Today', exact: true }),
+  ).toHaveCount(0);
+  await expect(page.getByText('What Comes Next')).toHaveCount(0);
   await expect(page.getByRole('main')).not.toContainText('Homeish developer');
 
   const accessibility = await new AxeBuilder({ page }).analyze();
   expect(accessibility.violations).toEqual([]);
 });
 
-test('loads synthetic screenshots and resolves every homepage section link', async ({
+test('loads fictional-data screenshots and resolves every homepage section link', async ({
   page,
 }) => {
   await page.goto('/');
   const gallery = page.getByRole('region', {
-    name: 'A Look at the New Homeish Design.',
+    name: 'One App. The Right View for Every Person.',
   });
   await expect(gallery).toContainText('not a connected demo');
   const previews = page.getByRole('main').getByRole('img');
-  await expect(previews).toHaveCount(14);
+  await expect(previews).toHaveCount(6);
   for (const preview of await previews.all()) {
     await preview.scrollIntoViewIfNeeded();
-    await expect(preview).toHaveAttribute('alt', /^Synthetic /);
+    await expect(preview).not.toHaveAttribute('alt', /synthetic/i);
+    await expect(preview).toHaveAttribute('alt', /\S/);
     await expect(preview).toHaveJSProperty('complete', true);
     expect(
       await preview.evaluate((image: HTMLImageElement) => image.naturalWidth),
@@ -135,7 +139,11 @@ test('shares the public footer without leaking sign-in onto unavailable hosts', 
 }) => {
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
-  await expect(footer).toContainText('Homeish. A little more like home.');
+  await expect(page.getByRole('banner')).toContainText(
+    'A little more like home.',
+  );
+  await expect(footer).not.toContainText('A little more like home.');
+  await expect(footer.getByRole('img')).toHaveCount(0);
   await expect(footer).toContainText('Homeish by Abhishek Patel');
   await expect(
     footer.getByRole('link', { name: 'Privacy Policy' }),

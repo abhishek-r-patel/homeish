@@ -129,7 +129,7 @@ export async function AmenityWorkspace({
             ) : null}
             {w.can_manage ? (
               <details>
-                <summary className="cursor-pointer">
+                <summary className="min-h-12 cursor-pointer content-center">
                   {t('Edit Amenity and Recurring Slots')}
                 </summary>
                 <AmenityForm
@@ -201,7 +201,9 @@ export async function AmenityWorkspace({
                 </p>
                 {b.rules_snapshot ? (
                   <details>
-                    <summary>{t('Accepted Booking Rules')}</summary>
+                    <summary className="min-h-12 cursor-pointer content-center">
+                      {t('Accepted Booking Rules')}
+                    </summary>
                     <p className="whitespace-pre-wrap break-words">
                       {b.rules_snapshot}
                     </p>

@@ -46,32 +46,32 @@ function Preview() {
         : role === 'housekeeping'
           ? 'Today’s Work'
           : role === 'committee'
-            ? 'Committee workspace'
+            ? 'Committee Workspace'
             : 'Dashboard';
   const actions =
     role === 'resident'
       ? [
           { label: 'Pre-approve a Guest', moduleKey: 'visitor' as const },
-          { label: 'View my bill', moduleKey: 'billing' as const },
+          { label: 'View My Bill', moduleKey: 'billing' as const },
           { label: 'Raise a Request', moduleKey: 'service_request' as const },
           { label: 'My Household', moduleKey: 'core' as const },
         ]
       : role === 'guard'
         ? [
-            { label: 'Log visitor', moduleKey: 'visitor' as const },
-            { label: 'Log delivery', moduleKey: 'delivery' as const },
-            { label: 'Gate rounds', moduleKey: 'patrol' as const },
-            { label: 'Vehicle check', moduleKey: 'parking' as const },
+            { label: 'Log Visitor', moduleKey: 'visitor' as const },
+            { label: 'Log Delivery', moduleKey: 'delivery' as const },
+            { label: 'Gate Rounds', moduleKey: 'patrol' as const },
+            { label: 'Vehicle Check', moduleKey: 'parking' as const },
           ]
         : role === 'housekeeping'
           ? [
-              { label: 'Record stock', moduleKey: 'housekeeping' as const },
+              { label: 'Record Stock', moduleKey: 'housekeeping' as const },
               {
-                label: 'Log issue',
+                label: 'Log Issue',
                 moduleKey: 'service_request' as const,
               },
               {
-                label: 'View inventory',
+                label: 'View Inventory',
                 moduleKey: 'housekeeping' as const,
               },
               {
@@ -81,9 +81,9 @@ function Preview() {
             ]
           : [
               { label: 'Post a Notice', moduleKey: 'notice' as const },
-              { label: 'Review payments', moduleKey: 'billing' as const },
+              { label: 'Review Payments', moduleKey: 'billing' as const },
               { label: 'Generate Bills', moduleKey: 'billing' as const },
-              { label: 'Add expense', moduleKey: 'expense' as const },
+              { label: 'Add Expense', moduleKey: 'expense' as const },
             ];
 
   return (
@@ -94,11 +94,11 @@ function Preview() {
       <section className="grid gap-space-5">
         <header className="grid gap-space-2">
           <p className="text-caption font-semibold uppercase text-brand">
-            Synthetic Homeish preview
+            Green Meadows Residency
           </p>
           <h1 className="text-display font-bold">{title}</h1>
           <p className="text-body text-ink-muted">
-            Invented society data for public product screenshots.
+            Today at a glance for Tower A and Tower B.
           </p>
         </header>
         {role === 'admin' || role === 'committee' ? (

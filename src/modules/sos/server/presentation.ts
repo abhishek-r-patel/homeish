@@ -43,8 +43,8 @@ export const SOS_EVENT_LABELS: Record<
 export const SOS_SCOPE_LABELS: Record<SosResidentScope, string> = {
   off: 'No Residents',
   floor: 'Residents on the Same Floor and Block',
-  block: 'Residents In the Same Block',
-  society: 'All Residents In the Society',
+  block: 'Residents in the Same Block',
+  society: 'All Residents in the Society',
 };
 
 export const SOS_EMERGENCY_NOTICE =

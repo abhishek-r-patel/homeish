@@ -184,7 +184,7 @@ export async function ExpenseAuditWorkspace({
                         </p>
                         {audit.can_manage ? (
                           <details className="mt-space-3">
-                            <summary className="cursor-pointer">
+                            <summary className="min-h-12 cursor-pointer content-center">
                               {t('Edit Query')}
                             </summary>
                             <ExpenseAuditQueryForm
@@ -203,7 +203,7 @@ export async function ExpenseAuditWorkspace({
                 )}
                 {audit.can_manage ? (
                   <details>
-                    <summary className="cursor-pointer">
+                    <summary className="min-h-12 cursor-pointer content-center">
                       {t('Add Query')}
                     </summary>
                     <ExpenseAuditQueryForm
@@ -237,7 +237,7 @@ export async function ExpenseAuditWorkspace({
                         </p>
                         {audit.can_manage ? (
                           <details className="mt-space-3">
-                            <summary className="cursor-pointer">
+                            <summary className="min-h-12 cursor-pointer content-center">
                               {t('Edit Objection')}
                             </summary>
                             <ExpenseAuditObjectionForm
@@ -259,7 +259,7 @@ export async function ExpenseAuditWorkspace({
                 )}
                 {audit.can_manage ? (
                   <details>
-                    <summary className="cursor-pointer">
+                    <summary className="min-h-12 cursor-pointer content-center">
                       {t('Add Objection')}
                     </summary>
                     <ExpenseAuditObjectionForm

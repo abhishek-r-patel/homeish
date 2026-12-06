@@ -188,7 +188,7 @@ export default async function ExpenseReconciliationPage({
                             </p>
                           )}
                           <details>
-                            <summary className="cursor-pointer">
+                            <summary className="min-h-12 cursor-pointer content-center">
                               {t('Cancel Item')}
                             </summary>
                             <StatementCancelForm itemId={item.id} />

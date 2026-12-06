@@ -267,7 +267,7 @@ export function VendorSpendRowsSection({
                 ) : null}
                 <div className="grid gap-space-2 medium:grid-cols-2">
                   <details>
-                    <summary className="cursor-pointer">
+                    <summary className="min-h-12 cursor-pointer content-center">
                       {t('Month by Month')}
                     </summary>
                     <ul className="mt-space-2 grid gap-space-1">
@@ -288,7 +288,7 @@ export function VendorSpendRowsSection({
                     </ul>
                   </details>
                   <details>
-                    <summary className="cursor-pointer">
+                    <summary className="min-h-12 cursor-pointer content-center">
                       {t('Category Breakdown')}
                     </summary>
                     <ul className="mt-space-2 grid gap-space-1">

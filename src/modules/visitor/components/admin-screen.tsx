@@ -90,7 +90,7 @@ export async function AdminVisitorsScreen({
           >
             {t('Search Name or Purpose')}
             <input
-              className="min-h-11 rounded-md border border-rule px-space-3"
+              className="min-h-12 rounded-md border border-rule px-space-3"
               defaultValue={q ?? ''}
               id="visitor-search"
               name="q"
@@ -102,7 +102,7 @@ export async function AdminVisitorsScreen({
           >
             {t('Status')}
             <select
-              className="min-h-11 rounded-md border border-rule bg-surface px-space-3"
+              className="min-h-12 rounded-md border border-rule bg-surface px-space-3"
               defaultValue={status ?? 'all'}
               id="visitor-status"
               name="status"
@@ -117,7 +117,7 @@ export async function AdminVisitorsScreen({
             </select>
           </label>
           <button
-            className="min-h-11 self-end rounded-md bg-brand px-space-4 font-semibold text-white"
+            className="min-h-12 self-end rounded-md bg-brand px-space-4 font-semibold text-white"
             type="submit"
           >
             {t('Filter')}
@@ -232,7 +232,7 @@ export async function AdminVisitorsScreen({
                   <VisitorActionForm action={removeVisitorBlacklistAction}>
                     <input name="blacklistId" type="hidden" value={item.id} />
                     <button
-                      className="min-h-11 rounded-md border border-rule-strong px-space-3 font-semibold"
+                      className="min-h-12 rounded-md border border-rule-strong px-space-3 font-semibold"
                       type="submit"
                     >
                       {t('Remove')}
@@ -304,7 +304,7 @@ export async function AdminVisitorsScreen({
                     : settings.guard_override_allowed;
               return (
                 <label
-                  className="flex min-h-11 items-center gap-space-2"
+                  className="flex min-h-12 items-center gap-space-2"
                   key={name}
                 >
                   <input defaultChecked={value} name={name} type="checkbox" />

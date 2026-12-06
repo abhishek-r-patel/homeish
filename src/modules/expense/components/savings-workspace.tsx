@@ -118,7 +118,7 @@ export async function ExpenseSavingsWorkspace({
           )}
           {list.can_manage ? (
             <details className="mt-space-4 rounded-md border border-rule p-space-3">
-              <summary className="cursor-pointer">
+              <summary className="min-h-12 cursor-pointer content-center">
                 {t('Add Initiative')}
               </summary>
               <ExpenseSavingsForm workspace={list} />
@@ -229,7 +229,7 @@ export function SavingsDetailSection({
             </p>
             {list.can_manage ? (
               <details className="mt-space-4 rounded-md border border-rule p-space-3">
-                <summary className="cursor-pointer">
+                <summary className="min-h-12 cursor-pointer content-center">
                   {t('Edit Initiative')}
                 </summary>
                 <ExpenseSavingsForm workspace={list} initiative={selected} />
@@ -287,7 +287,7 @@ export function SavingsDetailSection({
                       </p>
                     ) : list.can_manage ? (
                       <details className="mt-space-2">
-                        <summary className="cursor-pointer">
+                        <summary className="min-h-12 cursor-pointer content-center">
                           {t('Void Evidence')}
                         </summary>
                         <ExpenseSavingsEvidenceVoidForm
@@ -303,7 +303,7 @@ export function SavingsDetailSection({
             )}
             {list.can_manage ? (
               <details className="mt-space-4 rounded-md border border-rule p-space-3">
-                <summary className="cursor-pointer">
+                <summary className="min-h-12 cursor-pointer content-center">
                   {t('Add Evidence')}
                 </summary>
                 <ExpenseSavingsEvidenceForm

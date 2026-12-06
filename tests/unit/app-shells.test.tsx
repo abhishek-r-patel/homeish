@@ -42,6 +42,7 @@ import {
   normalizeRoleNavigation,
 } from '../../src/components/app-shells';
 import { SideNavigation } from '../../src/components/shell-navigation';
+import { TopBar } from '../../src/components/shell-topbar';
 import { getRoleNavigation, MODULE_KEYS } from '../../src/core/modules';
 
 describe('sidebar group headers', () => {
@@ -248,5 +249,23 @@ describe('application shells', () => {
     expect(markup).toContain('Sign In');
     expect(markup).toContain('Homeish');
     expect(markup).toContain('max-w-content-narrow');
+  });
+
+  it('puts the top bar back button before the Homeish lockup', () => {
+    const markup = renderToStaticMarkup(
+      <TopBar
+        homeHref="/admin"
+        pathname="/admin/billing/bills"
+        role="admin"
+        translate={(source, values) =>
+          source.replace('{label}', String(values?.label))
+        }
+      />,
+    );
+
+    const back = markup.indexOf('aria-label="Back to Billing"');
+    const brand = markup.indexOf('href="/admin"');
+    expect(back).toBeGreaterThan(-1);
+    expect(brand).toBeGreaterThan(back);
   });
 });

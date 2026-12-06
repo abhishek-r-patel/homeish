@@ -1,53 +1,75 @@
-// Public P57 website copy, topic-grouped registry evidence and synthetic preview assets.
-import billingPreview from '../../../public/homeish-billing-preview.jpg';
-import billingPreviewDark from '../../../public/homeish-billing-preview-dark.png';
-import adminPreview from '../../../public/homeish-admin-preview.png';
-import adminPreviewDark from '../../../public/homeish-admin-preview-dark.png';
+// Public P57 website copy, topic-grouped registry evidence and fictional-data preview assets.
 import committeePreview from '../../../public/homeish-committee-preview.png';
 import committeePreviewDark from '../../../public/homeish-committee-preview-dark.png';
 import guardPreview from '../../../public/homeish-guard-preview.png';
 import guardPreviewDark from '../../../public/homeish-guard-preview-dark.png';
 import housekeepingPreview from '../../../public/homeish-housekeeping-preview.png';
 import housekeepingPreviewDark from '../../../public/homeish-housekeeping-preview-dark.png';
-import residentPreview from '../../../public/homeish-resident-preview.png';
-import residentPreviewDark from '../../../public/homeish-resident-preview-dark.png';
-import dayVisitorPreview from '../../../public/homeish-day-visitor-approved.png';
-import dayVisitorPreviewDark from '../../../public/homeish-day-visitor-approved-dark.png';
-import dayDeliveryPreview from '../../../public/homeish-day-delivery-recorded.png';
-import dayDeliveryPreviewDark from '../../../public/homeish-day-delivery-recorded-dark.png';
-import dayBillPreview from '../../../public/homeish-day-bill-available.png';
-import dayBillPreviewDark from '../../../public/homeish-day-bill-available-dark.png';
-import dayRequestPreview from '../../../public/homeish-day-request-resolved.png';
-import dayRequestPreviewDark from '../../../public/homeish-day-request-resolved-dark.png';
-import dayNoticePreview from '../../../public/homeish-day-notice-read.png';
-import dayNoticePreviewDark from '../../../public/homeish-day-notice-read-dark.png';
+import galleryResidentHome from '../../../public/homeish-gallery-resident-home.png';
+import galleryResidentHomeDark from '../../../public/homeish-gallery-resident-home-dark.png';
+import galleryResidentPayment from '../../../public/homeish-gallery-resident-payment.png';
+import galleryResidentPaymentDark from '../../../public/homeish-gallery-resident-payment-dark.png';
+import galleryResidentGuest from '../../../public/homeish-gallery-resident-guest.png';
+import galleryResidentGuestDark from '../../../public/homeish-gallery-resident-guest-dark.png';
+import galleryResidentRequest from '../../../public/homeish-gallery-resident-request.png';
+import galleryResidentRequestDark from '../../../public/homeish-gallery-resident-request-dark.png';
+import galleryAdminHome from '../../../public/homeish-gallery-admin-home.png';
+import galleryAdminHomeDark from '../../../public/homeish-gallery-admin-home-dark.png';
+import galleryAdminPayment from '../../../public/homeish-gallery-admin-payment.png';
+import galleryAdminPaymentDark from '../../../public/homeish-gallery-admin-payment-dark.png';
+import galleryAdminReports from '../../../public/homeish-gallery-admin-reports.png';
+import galleryAdminReportsDark from '../../../public/homeish-gallery-admin-reports-dark.png';
+import galleryAdminNotices from '../../../public/homeish-gallery-admin-notices.png';
+import galleryAdminNoticesDark from '../../../public/homeish-gallery-admin-notices-dark.png';
 import {
   getRoleNavigationGroups,
   MODULE_KEYS,
   MODULE_REGISTRY,
 } from '../modules';
 
-const moduleGroups = getRoleNavigationGroups(['admin'], MODULE_KEYS).map(
-  (group) => ({
+const moduleGroups = getRoleNavigationGroups(['admin'], MODULE_KEYS)
+  .map((group) => ({
     name: group.topic,
     modules: [
       ...new Map(
-        group.items.map((item) => {
-          const moduleKey = item.moduleKey;
-          return [
-            moduleKey,
-            {
-              key: moduleKey,
-              name: MODULE_REGISTRY[moduleKey].name,
-            },
-          ];
-        }),
+        group.items
+          // Core Platform is always on, so it is not listed as a feature.
+          .filter((item) => item.moduleKey !== 'core')
+          .map((item) => {
+            const moduleKey = item.moduleKey;
+            return [
+              moduleKey,
+              {
+                key: moduleKey,
+                name: MODULE_REGISTRY[moduleKey].name,
+              },
+            ];
+          }),
       ).values(),
     ],
-  }),
-);
+  }))
+  .filter((group) => group.modules.length > 0);
 
 const moduleCount = MODULE_KEYS.length - 1;
+
+// Shared by the hero pair and the gallery so both always show the same capture and wording.
+const residentHomeSlide = {
+  title: 'Resident Home',
+  description:
+    'Dues, visitors and deliveries that need a response, with quick actions close by.',
+  frame: 'phone',
+  image: { dark: galleryResidentHomeDark, light: galleryResidentHome },
+  alt: 'Resident Home screen on a phone showing ₹12,500 due, one visitor and two deliveries waiting for a response.',
+} as const;
+
+const adminDashboardSlide = {
+  title: 'Admin Dashboard',
+  description:
+    'Today’s visitors, open requests and collections, with grouped navigation for every feature.',
+  frame: 'desktop',
+  image: { dark: galleryAdminHomeDark, light: galleryAdminHome },
+  alt: 'Administrator dashboard on a laptop with visitor, request and collection figures beside the grouped sidebar.',
+} as const;
 
 export const websiteContent = {
   metadataDescription:
@@ -55,13 +77,11 @@ export const websiteContent = {
   navigation: [
     { href: '#features', label: 'Features' },
     { href: '#roles', label: 'For Every Person' },
-    { href: '#product-preview', label: 'Product Preview' },
     { href: '#how-it-works', label: 'Setup' },
     { href: '#enquiry', label: 'Talk to Us' },
   ],
   labels: {
     skip: 'Skip to Content',
-    home: 'Homeish Home',
     navigation: 'Main Navigation',
     societyNavigation: 'Society Access',
     society: 'Your Society',
@@ -73,8 +93,6 @@ export const websiteContent = {
   headline: 'A clearer day for your committee. A calmer day for everyone.',
   introduction:
     'Keep society records, daily work and resident communication in one simple place, with the features your society chooses.',
-  availability:
-    'Homeish is currently in beta. New societies join through guided setup while testing and go-live checks continue.',
   facts: [
     `${moduleCount} society features to choose from`,
     'The right view for every person',
@@ -92,11 +110,8 @@ export const websiteContent = {
     enquiryAction: 'Send an Enquiry',
   },
   heroCaption:
-    'Sharing payment details is not a payment confirmation. Your society administrator checks the payment first.',
-  heroPreview: {
-    image: { dark: billingPreviewDark, light: billingPreview },
-    alt: 'Synthetic payment-details form showing Rs. 2,500 and fields for a UPI reference and payment date.',
-  },
+    'What the committee sees on a laptop, and what a resident sees on a phone.',
+  heroPreview: { admin: adminDashboardSlide, resident: residentHomeSlide },
   boundariesTitle: 'Clear Boundaries from the Start.',
   boundaries: [
     {
@@ -118,76 +133,46 @@ export const websiteContent = {
   problemsTitle: 'Problems Homeish Solves.',
   problemsDescription:
     'Everyday society work becomes easier to find, follow and close.',
+  problemLabels: {
+    before: 'Before',
+    after: 'With Homeish',
+    compare: 'Compare Before and With Homeish: {current} of {total}',
+    hint: 'Drag a handle, or use the arrow keys, to compare.',
+  },
   problems: [
     {
       before: 'Paper visitor registers',
       after: 'Visitor records stay linked to the right home.',
+      moduleKey: 'visitor',
     },
     {
       before: 'Chasing dues on WhatsApp',
       after: 'Bills and payment checks stay together in Billing.',
+      moduleKey: 'billing',
     },
     {
       before: 'Lost complaints',
       after: 'Service requests stay visible from report to resolution.',
+      moduleKey: 'service_request',
     },
     {
       before: 'Missed delivery handovers',
       after: 'Gate staff record parcels and residents can respond.',
+      moduleKey: 'delivery',
     },
     {
       before: 'Scattered notices',
       after: 'Residents find selected society notices in one notice board.',
+      moduleKey: 'notice',
     },
   ],
   featuresTitle: 'Features Grouped Around Everyday Society Work.',
   featuresDescription:
     'These features are available for beta testing. Go-live checks are separate, and each society uses only the features selected for it.',
-  testingLabel: 'Released for Testing',
   moduleGroups,
   peopleTitle: 'One App. The Right View for Every Person.',
   peopleDescription:
-    'Each person gets a focused workspace with the information and actions they need.',
-  people: [
-    {
-      name: 'Residents',
-      description:
-        'See your own bills, notices, bookings, visitors and requests with flat-aware navigation.',
-      image: { dark: residentPreviewDark, light: residentPreview },
-      alt: 'Synthetic resident Homeish dashboard with quick actions, visitor requests and upcoming dates.',
-    },
-    {
-      name: 'Guards',
-      description:
-        'Keep gate actions first, with big visitor and delivery controls and no unrelated society data.',
-      image: { dark: guardPreviewDark, light: guardPreview },
-      alt: 'Synthetic guard dashboard with visitor, delivery, round and vehicle actions.',
-    },
-    {
-      name: 'Committee Members',
-      description:
-        'Review society work, meetings and reports with clear read-only limits where required.',
-      image: { dark: committeePreviewDark, light: committeePreview },
-      alt: 'Synthetic committee dashboard with society figures, quick actions and upcoming work.',
-    },
-    {
-      name: 'Society Administrators',
-      description:
-        'Manage bills, requests, people and everyday follow-through from one organized workspace.',
-      image: { dark: adminPreviewDark, light: adminPreview },
-      alt: 'Synthetic administrator dashboard with four figures and grouped society actions.',
-    },
-    {
-      name: 'Housekeeping Supervisors',
-      description:
-        'Record stock, log issues and follow daily work without seeing unrelated society areas.',
-      image: {
-        dark: housekeepingPreviewDark,
-        light: housekeepingPreview,
-      },
-      alt: 'Synthetic housekeeping dashboard with inventory, request and daily-check actions.',
-    },
-  ],
+    'Choose a person to see the screens they use. Names and figures are fictional, and this is not a connected demo.',
   dayTitle: 'One Day In Your Society.',
   dayDescription:
     'Five small moments, from the morning gate to the evening notice board.',
@@ -197,84 +182,175 @@ export const websiteContent = {
       title: 'A Guest Is Expected',
       description:
         'The resident approves the visitor, and the guard sees the right arrival at the gate.',
-      image: { dark: dayVisitorPreviewDark, light: dayVisitorPreview },
-      alt: 'Synthetic close-up showing an approved visitor expected at one flat.',
+      moduleKey: 'visitor',
     },
     {
       time: '11:30 AM',
       title: 'A Parcel Is Recorded',
       description:
         'The delivery stays traceable until the resident responds and the gate closes the handover.',
-      image: { dark: dayDeliveryPreviewDark, light: dayDeliveryPreview },
-      alt: 'Synthetic close-up showing a courier delivery recorded for one resident.',
+      moduleKey: 'delivery',
     },
     {
       time: '2:00 PM',
       title: 'A Bill Is Ready',
       description:
         'The resident sees the society bill and submits payment details for the society administrator to check.',
-      image: { dark: dayBillPreviewDark, light: dayBillPreview },
-      alt: 'Synthetic close-up showing a monthly society bill available to view.',
+      moduleKey: 'billing',
     },
     {
       time: '5:00 PM',
       title: 'A Request Is Resolved',
       description:
         'The repair moves from reported work to a clear resolved state without a separate chase thread.',
-      image: { dark: dayRequestPreviewDark, light: dayRequestPreview },
-      alt: 'Synthetic close-up showing a resolved society maintenance request.',
+      moduleKey: 'service_request',
     },
     {
       time: '7:00 PM',
       title: 'A Notice Is Read',
       description:
         'The chosen audience can open the notice and managers can see the aggregate read count.',
-      image: { dark: dayNoticePreviewDark, light: dayNoticePreview },
-      alt: 'Synthetic close-up showing a society notice opened by its intended audience.',
+      moduleKey: 'notice',
     },
   ],
-  previewsTitle: 'A Look at the New Homeish Design.',
-  previewsDescription:
-    'Sample previews use fictional data. They are not a connected demo.',
-  previews: [
+  gallery: {
+    label: 'Homeish Screens',
+    roleLabel: 'Choose a Person',
+    previous: 'Previous Screen',
+    next: 'Next Screen',
+    pause: 'Pause Slideshow',
+    play: 'Play Slideshow',
+    enlarge: 'Enlarge',
+    close: 'Close',
+    position: '{current} of {total}',
+    goTo: 'Show Screen {current} of {total}',
+  },
+  previewGroups: [
     {
-      title: 'Calm Administrator Overview',
+      key: 'resident',
+      label: 'Residents',
       description:
-        'A grouped workspace with four figures, quick actions and the next society dates.',
-      image: { dark: adminPreviewDark, light: adminPreview },
-      alt: 'Synthetic administrator overview using the new Homeish grouped navigation and dashboard.',
+        'See your own bills, notices, bookings, visitors and requests with flat-aware navigation.',
+      slides: [
+        residentHomeSlide,
+        {
+          title: 'Pay Maintenance',
+          description:
+            'Pay the society directly with any UPI app, then share the reference for the society to check.',
+          frame: 'phone',
+          image: {
+            dark: galleryResidentPaymentDark,
+            light: galleryResidentPayment,
+          },
+          alt: 'Pay Maintenance screen on a phone with the society UPI details and a ₹2,500 payment reference ready to submit.',
+        },
+        {
+          title: 'Guest Pass',
+          description:
+            'Share a single-use entry code so the gate can let a guest in without a phone call.',
+          frame: 'phone',
+          image: {
+            dark: galleryResidentGuestDark,
+            light: galleryResidentGuest,
+          },
+          alt: 'Guest Pass screen on a phone with a QR code, a six-digit entry code and Copy and Share buttons.',
+        },
+        {
+          title: 'Service Request',
+          description:
+            'Report a repair with its place and priority, and follow it until it is resolved.',
+          frame: 'phone',
+          image: {
+            dark: galleryResidentRequestDark,
+            light: galleryResidentRequest,
+          },
+          alt: 'New Service Request form on a phone for a leaking kitchen tap, marked High priority.',
+        },
+      ],
     },
     {
-      title: 'Resident-first Home',
+      key: 'admin',
+      label: 'Admins',
       description:
-        'Quick actions and coming work stay focused on the person’s selected flat.',
-      image: { dark: residentPreviewDark, light: residentPreview },
-      alt: 'Synthetic resident Home screen using the new quick-action layout.',
+        'Manage bills, requests, people and everyday follow-through from one organized workspace.',
+      slides: [
+        adminDashboardSlide,
+        {
+          title: 'Payment Review',
+          description:
+            'Match each UPI reference with the society account before confirming or rejecting it.',
+          frame: 'desktop',
+          image: { dark: galleryAdminPaymentDark, light: galleryAdminPayment },
+          alt: 'Payment review screen on a laptop with three UPI payments awaiting confirmation.',
+        },
+        {
+          title: 'Analytics',
+          description:
+            'Society-wide collection trends and dues ageing, ready to export as CSV or PDF.',
+          frame: 'desktop',
+          image: { dark: galleryAdminReportsDark, light: galleryAdminReports },
+          alt: 'Analytics screen on a laptop with a monthly collection trend and dues grouped by age.',
+        },
+        {
+          title: 'Notice Board',
+          description:
+            'Write a notice, choose who should see it and know how many people it will reach.',
+          frame: 'desktop',
+          image: { dark: galleryAdminNoticesDark, light: galleryAdminNotices },
+          alt: 'New notice form on a laptop announcing lift maintenance in Tower B for all residents.',
+        },
+      ],
     },
     {
-      title: 'Focused Housekeeping Work',
+      key: 'guard',
+      label: 'Guards',
       description:
-        'Supervisors see stock and daily tasks without unrelated society controls.',
-      image: {
-        dark: housekeepingPreviewDark,
-        light: housekeepingPreview,
-      },
-      alt: 'Synthetic housekeeping supervisor dashboard with stock and request actions.',
-    },
-  ],
-  nextTitle: 'What Comes Next',
-  nextDescription:
-    'A short list of work being considered or prepared. It is not available yet.',
-  next: [
-    {
-      name: 'Try Homeish by Person',
-      description:
-        'Available only after a separately approved demo is set up, checked and reset safely.',
+        'Keep gate actions first, with big visitor and delivery controls and no unrelated society data.',
+      slides: [
+        {
+          title: 'Gate Desk',
+          description:
+            'Log visitors and deliveries, start rounds and check vehicles from large buttons.',
+          frame: 'phone',
+          image: { dark: guardPreviewDark, light: guardPreview },
+          alt: 'Guard dashboard with visitor, delivery, round and vehicle actions.',
+        },
+      ],
     },
     {
-      name: 'More Regional Languages',
+      key: 'committee',
+      label: 'Committee',
       description:
-        'Possible future Pro languages, only if demand and willingness to pay are clear.',
+        'Review society work, meetings and reports with clear read-only limits where required.',
+      slides: [
+        {
+          title: 'Committee Workspace',
+          description:
+            'Society figures, quick actions and upcoming meetings and dues in one view.',
+          frame: 'desktop',
+          image: { dark: committeePreviewDark, light: committeePreview },
+          alt: 'Committee dashboard with society figures, quick actions and upcoming work.',
+        },
+      ],
+    },
+    {
+      key: 'housekeeping',
+      label: 'Housekeeping',
+      description:
+        'Record stock, log issues and follow daily work without seeing unrelated society areas.',
+      slides: [
+        {
+          title: 'Today’s Work',
+          description:
+            'Record stock, log issues and open the requests that need attention today.',
+          frame: 'desktop',
+          image: {
+            dark: housekeepingPreviewDark,
+            light: housekeepingPreview,
+          },
+          alt: 'Housekeeping dashboard with inventory, request and daily-check actions.',
+        },
+      ],
     },
   ],
   stepsTitle: 'How Setup Works.',
@@ -352,5 +428,5 @@ export const websiteContent = {
   closingTitle: 'Less Chasing. More Clarity.',
   closingDescription:
     'Built to help every part of a society keep work moving, with clear limits and no claims about work that is not available yet.',
-  tagline: 'Homeish. A little more like home.',
+  tagline: 'A little more like home.',
 } as const;

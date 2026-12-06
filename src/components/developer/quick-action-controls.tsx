@@ -127,7 +127,7 @@ export function QuickActionRoleEditor({
       <div className="grid gap-space-2 medium:grid-cols-2">
         {roleActions.map((action) => (
           <label
-            className="flex min-h-11 items-center gap-space-2 rounded-md border border-rule px-space-3 text-body"
+            className="flex min-h-12 items-center gap-space-2 rounded-md border border-rule px-space-3 text-body"
             key={action.key}
           >
             <input

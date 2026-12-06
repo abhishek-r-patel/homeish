@@ -12,14 +12,26 @@ import {
   MarketingPreviewImage,
   MarketingThemeSwitch,
 } from '@/components/website/marketing-interactions';
+import {
+  MarketingEnlargeView,
+  MarketingScreenGallery,
+} from '@/components/website/marketing-gallery';
+import { MarketingProblemSlider } from '@/components/website/marketing-problems';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import type { ResolvedTheme } from '@/core/theme';
 import { websiteContent as copy } from './content';
 import { SocietyEntry } from './society-entry';
 
-function DemoAction({ demoOrigin }: { demoOrigin: string }) {
+function DemoAction({
+  demoOrigin,
+  describedBy,
+}: {
+  demoOrigin: string;
+  describedBy?: string;
+}) {
   return (
     <a
+      aria-describedby={describedBy}
       className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-brand px-space-4 text-body-strong text-on-brand transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-brand-hover"
       href={demoOrigin}
     >
@@ -48,7 +60,7 @@ export function MarketingPage({
   >;
   initialTheme?: ResolvedTheme;
 }) {
-  const paymentPreview = copy.heroPreview;
+  const heroPreview = copy.heroPreview;
   return (
     <>
       <a
@@ -60,12 +72,8 @@ export function MarketingPage({
       <header className="sticky top-0 z-20 border-b border-rule bg-surface/90 shadow-card backdrop-blur-xl">
         <div className="mx-auto flex max-w-content-marketing flex-wrap items-center justify-between gap-space-5 px-space-5 py-space-5">
           <div className="flex items-center gap-space-3">
-            <Link
-              aria-label={copy.labels.home}
-              className="inline-flex min-h-12 items-center"
-              href="/"
-            >
-              <Brand />
+            <Link className="inline-flex min-h-12 items-center" href="/">
+              <Brand subtitle={copy.tagline} />
             </Link>
             {isBeta ? <Chip tone="warning">Beta</Chip> : null}
           </div>
@@ -103,7 +111,7 @@ export function MarketingPage({
       <main className="marketing-page-main" id="main" tabIndex={-1}>
         <section
           aria-labelledby="intro-title"
-          className="mx-auto grid max-w-content-marketing items-center gap-space-7 px-space-5 py-space-8 expanded:grid-cols-2"
+          className="mx-auto grid max-w-content-marketing gap-space-7 px-space-5 py-space-8 expanded:grid-cols-2"
         >
           <div className="min-w-0">
             <p className="mb-space-5 text-caption font-semibold uppercase tracking-widest text-ink-muted">
@@ -129,32 +137,70 @@ export function MarketingPage({
                 </li>
               ))}
             </ul>
-            <div className="mt-space-6 flex flex-wrap items-start gap-space-5">
-              <DemoAction demoOrigin={demoOrigin} />
+            <div className="mt-space-6 flex flex-wrap items-center gap-space-3">
+              <DemoAction
+                demoOrigin={demoOrigin}
+                describedBy="demo-description"
+              />
               <WebsiteContactActions settingsAction={contactSettingsAction} />
             </div>
-            <p className="mt-space-4 text-caption text-ink-muted">
+            <p
+              className="mt-space-3 text-caption text-ink-muted"
+              id="demo-description"
+            >
               {copy.demo.description}
             </p>
-            <p className="mt-space-5 border-t border-rule pt-space-4 text-caption text-ink-muted">
-              {copy.availability}
-            </p>
           </div>
-          <figure className="min-w-0 overflow-hidden rounded-lg border border-rule bg-surface shadow-float">
-            <figcaption className="border-b border-rule p-space-5">
+          {/* Laptop view across the top; the phone view overlaps its lower right and the caption fills the space beside it, so the card stays full at the text column's height. */}
+          <figure className="grid min-w-0 grid-cols-2 content-center gap-x-space-5 rounded-lg border border-rule bg-surface p-space-5 shadow-float">
+            <div className="col-span-2 overflow-hidden rounded-md border border-rule">
+              <MarketingEnlargeView
+                alt={heroPreview.admin.alt}
+                closeLabel={copy.gallery.close}
+                description={heroPreview.admin.description}
+                enlargeLabel={copy.gallery.enlarge}
+                iconAtStart
+                image={heroPreview.admin.image}
+                initialTheme={initialTheme}
+                title={heroPreview.admin.title}
+              >
+                <MarketingPreviewImage
+                  alt={heroPreview.admin.alt}
+                  dark={heroPreview.admin.image.dark}
+                  eager
+                  initialTheme={initialTheme}
+                  light={heroPreview.admin.image.light}
+                  sizes="(min-width: 1200px) 510px, (min-width: 1024px) 45vw, 90vw"
+                />
+              </MarketingEnlargeView>
+            </div>
+            <div className="col-start-2 row-start-2 -mt-space-8 overflow-hidden rounded-lg border border-rule shadow-float">
+              <MarketingEnlargeView
+                alt={heroPreview.resident.alt}
+                closeLabel={copy.gallery.close}
+                description={heroPreview.resident.description}
+                enlargeLabel={copy.gallery.enlarge}
+                image={heroPreview.resident.image}
+                initialTheme={initialTheme}
+                narrow
+                title={heroPreview.resident.title}
+              >
+                <MarketingPreviewImage
+                  alt={heroPreview.resident.alt}
+                  dark={heroPreview.resident.image.dark}
+                  eager
+                  initialTheme={initialTheme}
+                  light={heroPreview.resident.image.light}
+                  sizes="(min-width: 1200px) 250px, (min-width: 1024px) 22vw, 45vw"
+                />
+              </MarketingEnlargeView>
+            </div>
+            <figcaption className="col-start-1 row-start-2 pt-space-5">
               <p className="text-caption font-semibold text-ink-muted">
                 {copy.labels.screenshot}
               </p>
               <p className="mt-space-3 text-body-strong">{copy.heroCaption}</p>
             </figcaption>
-            <MarketingPreviewImage
-              alt={paymentPreview.alt}
-              dark={paymentPreview.image.dark}
-              eager
-              initialTheme={initialTheme}
-              light={paymentPreview.image.light}
-              sizes="(min-width: 1200px) 552px, (min-width: 1024px) 50vw, 100vw"
-            />
           </figure>
         </section>
         <section
@@ -190,39 +236,17 @@ export function MarketingPage({
           <p className="mt-space-4 text-ink-muted">
             {copy.problemsDescription}
           </p>
-          <ul className="mt-space-6 grid gap-space-4">
-            {copy.problems.map((item) => (
-              <li
-                className="grid gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card medium:grid-cols-2"
-                key={item.before}
-              >
-                <div>
-                  <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-                    Before
-                  </p>
-                  <p className="mt-space-2 text-ink-muted line-through">
-                    {item.before}
-                  </p>
-                </div>
-                <div className="border-t border-rule pt-space-4 medium:border-l medium:border-t-0 medium:pl-space-5 medium:pt-0">
-                  <p className="text-caption font-semibold uppercase tracking-wide text-brand">
-                    With Homeish
-                  </p>
-                  <p className="mt-space-2">{item.after}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <MarketingProblemSlider
+            items={copy.problems}
+            labels={copy.problemLabels}
+          />
         </section>
         <section
           aria-labelledby="features-title"
           className="mx-auto max-w-content-marketing scroll-mt-space-5 px-space-5 py-space-8"
           id="features"
         >
-          <p className="text-caption font-semibold text-ink-muted">
-            {copy.testingLabel}
-          </p>
-          <h2 className="mt-space-3 text-display font-bold" id="features-title">
+          <h2 className="text-display font-bold" id="features-title">
             {copy.featuresTitle}
           </h2>
           <p className="mt-space-4 max-w-content-default text-ink-muted">
@@ -249,28 +273,6 @@ export function MarketingPage({
               </article>
             ))}
           </div>
-          <section
-            aria-labelledby="next-title"
-            className="mt-space-8 rounded-lg border border-rule bg-surface-sunken p-space-5 shadow-card"
-          >
-            <h3 className="text-heading font-semibold" id="next-title">
-              {copy.nextTitle}
-            </h3>
-            <p className="mt-space-2 text-ink-muted">{copy.nextDescription}</p>
-            <div className="mt-space-4 grid gap-space-4 medium:grid-cols-2">
-              {copy.next.map((item) => (
-                <div
-                  className="border-t border-rule pt-space-3"
-                  key={item.name}
-                >
-                  <p className="font-semibold">{item.name}</p>
-                  <p className="mt-space-1 text-caption text-ink-muted">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
         </section>
         <section
           aria-labelledby="people-title"
@@ -281,37 +283,14 @@ export function MarketingPage({
             <h2 className="text-display font-bold" id="people-title">
               {copy.peopleTitle}
             </h2>
-            <p className="mt-space-4 text-ink-muted">
+            <p className="mt-space-4 max-w-content-default text-ink-muted">
               {copy.peopleDescription}
             </p>
-            <div className="mt-space-7 grid gap-space-6 medium:grid-cols-2 expanded:grid-cols-3">
-              {copy.people.map((person) => (
-                <article
-                  className="overflow-hidden rounded-lg border border-rule bg-paper shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
-                  key={person.name}
-                >
-                  <MarketingPreviewImage
-                    alt={person.alt}
-                    className="border-b border-rule"
-                    dark={person.image.dark}
-                    initialTheme={initialTheme}
-                    light={person.image.light}
-                    sizes="(min-width: 1200px) 368px, (min-width: 600px) 50vw, 100vw"
-                  />
-                  <div className="p-space-5">
-                    <p className="text-caption font-semibold text-ink-muted">
-                      {copy.labels.screenshot}
-                    </p>
-                    <h3 className="mt-space-2 text-heading font-semibold">
-                      {person.name}
-                    </h3>
-                    <p className="mt-space-3 text-ink-muted">
-                      {person.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <MarketingScreenGallery
+              groups={copy.previewGroups}
+              initialTheme={initialTheme}
+              labels={copy.gallery}
+            />
           </div>
         </section>
         <section
@@ -325,18 +304,11 @@ export function MarketingPage({
           <ol className="mt-space-7 grid gap-space-6 expanded:grid-cols-2">
             {copy.day.map((moment) => (
               <li
-                className="overflow-hidden rounded-lg border border-rule bg-surface shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
+                className="flex gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card"
                 key={moment.time}
               >
-                <MarketingPreviewImage
-                  alt={moment.alt}
-                  className="border-b border-rule"
-                  dark={moment.image.dark}
-                  initialTheme={initialTheme}
-                  light={moment.image.light}
-                  sizes="(min-width: 1200px) 552px, (min-width: 1024px) 50vw, 100vw"
-                />
-                <div className="p-space-5">
+                <ModuleIconTile moduleKey={moment.moduleKey} />
+                <div>
                   <p className="text-caption font-semibold text-brand">
                     {moment.time}
                   </p>
@@ -350,51 +322,6 @@ export function MarketingPage({
               </li>
             ))}
           </ol>
-        </section>
-        <section
-          aria-labelledby="previews-title"
-          className="scroll-mt-space-5"
-          id="product-preview"
-        >
-          <div className="mx-auto max-w-content-marketing px-space-5 py-space-8">
-            <p className="text-caption font-semibold text-ink-muted">
-              {copy.labels.screenshot}
-            </p>
-            <h2
-              className="mt-space-3 text-display font-bold"
-              id="previews-title"
-            >
-              {copy.previewsTitle}
-            </h2>
-            <p className="mt-space-4 max-w-content-default text-ink-muted">
-              {copy.previewsDescription}
-            </p>
-            <div className="mt-space-7 grid items-start gap-space-6 expanded:grid-cols-3">
-              {copy.previews.map((preview) => (
-                <figure
-                  className="min-w-0 overflow-hidden rounded-lg border border-rule bg-paper shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5"
-                  key={preview.title}
-                >
-                  <MarketingPreviewImage
-                    alt={preview.alt}
-                    className="border-b border-rule"
-                    dark={preview.image.dark}
-                    initialTheme={initialTheme}
-                    light={preview.image.light}
-                    sizes="(min-width: 1200px) 368px, (min-width: 768px) 50vw, 100vw"
-                  />
-                  <figcaption className="p-space-5">
-                    <h3 className="text-heading font-semibold">
-                      {preview.title}
-                    </h3>
-                    <p className="mt-space-3 text-ink-muted">
-                      {preview.description}
-                    </p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
         </section>
         <section
           aria-labelledby="steps-title"

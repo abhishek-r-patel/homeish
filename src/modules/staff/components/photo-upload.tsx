@@ -150,7 +150,7 @@ export function StaffPhotoUpload({
             {initialPath === path ? t('Current photo') : t('Photo uploaded')}
           </span>
           <button
-            className="min-h-10 rounded-md px-space-2 text-danger underline focus-visible:outline-2 focus-visible:outline-focus"
+            className="min-h-12 rounded-md px-space-2 text-danger underline focus-visible:outline-2 focus-visible:outline-focus"
             disabled={uploading || removing}
             onClick={() => void removePhoto()}
             type="button"

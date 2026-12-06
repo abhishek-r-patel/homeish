@@ -12,6 +12,8 @@ import { SelectInput } from '@/components/ui/select-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import { useUiTranslator } from '@/components/ui/language';
 import { translateMessage } from '@/core/i18n/messages';
+import { meteringTypeSchema } from '@/modules/metering/schemas/validation';
+import { METERING_TYPE_LABELS } from '@/modules/metering/server/presentation';
 import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import { HandoverFileUpload } from './handover-file-upload';
 import type { ServerActionResult } from '@/core/actions/server-action';
@@ -113,10 +115,16 @@ export function UnitHandoverReadingForm({
         label={t('Approved Meter Reading')}
         required
         placeholder={t('Choose a reading')}
-        options={readings.map((reading) => ({
-          value: reading.id,
-          label: `${reading.meter_type} · ${reading.reading_date} · ${reading.reading_value}`,
-        }))}
+        options={readings.map((reading) => {
+          const type = meteringTypeSchema.safeParse(reading.meter_type);
+          const label = type.success
+            ? t(METERING_TYPE_LABELS[type.data])
+            : reading.meter_type;
+          return {
+            value: reading.id,
+            label: `${label} · ${reading.reading_date} · ${reading.reading_value}`,
+          };
+        })}
       />
     </ModuleActionForm>
   );

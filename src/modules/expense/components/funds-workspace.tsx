@@ -248,7 +248,7 @@ export function FundWorkSection({
                 {works.can_manage ? (
                   <>
                     <details>
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Edit Sanctioned Work')}
                       </summary>
                       <div className="mt-space-3">
@@ -262,7 +262,7 @@ export function FundWorkSection({
                       </div>
                     </details>
                     <details>
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Link Accounts Expense')}
                       </summary>
                       <div className="mt-space-3">
@@ -282,7 +282,7 @@ export function FundWorkSection({
         )}
         {works.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">
+            <summary className="min-h-12 cursor-pointer content-center">
               {t('Add Sanctioned Work')}
             </summary>
             <div className="mt-space-3">

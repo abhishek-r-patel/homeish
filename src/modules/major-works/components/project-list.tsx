@@ -182,7 +182,7 @@ export function MajorWorksProjectList({
               ) : null}
               {data.can_manage ? (
                 <details className="rounded-md border border-rule p-space-3">
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {t('Manage Project')}
                   </summary>
                   <div className="mt-space-4 grid gap-space-5">

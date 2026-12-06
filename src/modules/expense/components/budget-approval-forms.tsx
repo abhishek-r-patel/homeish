@@ -17,6 +17,7 @@ import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { EXPENSE_BUDGET_MONTHS } from '@/modules/expense/schemas/budget-common-validation';
 import { ExpenseBudget } from '@/modules/expense/schemas/budget-read-validation';
+import { incomeSourceLabel } from '@/modules/expense/server/export-format';
 
 function approvalLink(value: string) {
   const [kind, id] = value.split(':');
@@ -192,7 +193,9 @@ export function ExpenseBudgetChangeForm({
   if (!budget || budget.status !== 'approved') return null;
   const heads = workspace.current_plan.map((head) => ({
     value: headKey(head),
-    label: head.name,
+    label: head.income_type
+      ? t(incomeSourceLabel(head.income_type))
+      : head.name,
   }));
   return (
     <ModuleActionForm

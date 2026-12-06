@@ -69,7 +69,7 @@ export function GettingStartedCard({
           </h2>
         </div>
         <button
-          className="min-h-10 text-caption text-brand underline"
+          className="min-h-12 text-caption text-brand underline"
           disabled={pending}
           onClick={dismiss}
           type="button"
@@ -177,7 +177,7 @@ export function QuickActionTiles({
           {t('Quick Actions')}
         </h2>
         <button
-          className="min-h-10 text-body-strong text-brand underline"
+          className="min-h-12 text-body-strong text-brand underline"
           onClick={() => setEditing(true)}
           type="button"
         >
@@ -237,7 +237,7 @@ export function QuickActionTiles({
                     aria-label={t('Move {action} up', {
                       action: t(action.label),
                     })}
-                    className="min-h-10 min-w-10 rounded-sm hover:bg-surface-sunken"
+                    className="min-h-12 min-w-12 rounded-sm hover:bg-surface-sunken"
                     disabled={pending || index === 0}
                     onClick={() => move(key, -1)}
                     type="button"
@@ -248,7 +248,7 @@ export function QuickActionTiles({
                     aria-label={t('Move {action} down', {
                       action: t(action.label),
                     })}
-                    className="min-h-10 min-w-10 rounded-sm hover:bg-surface-sunken"
+                    className="min-h-12 min-w-12 rounded-sm hover:bg-surface-sunken"
                     disabled={pending || index === selected.length - 1}
                     onClick={() => move(key, 1)}
                     type="button"
@@ -259,7 +259,7 @@ export function QuickActionTiles({
                     aria-label={t('Remove {action}', {
                       action: t(action.label),
                     })}
-                    className="min-h-10 min-w-10 rounded-sm text-danger hover:bg-danger-tint"
+                    className="min-h-12 min-w-12 rounded-sm text-danger hover:bg-danger-tint"
                     disabled={pending}
                     onClick={() => toggle(key)}
                     type="button"

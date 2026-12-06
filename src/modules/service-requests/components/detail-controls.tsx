@@ -13,6 +13,7 @@ import {
 import { Banner } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { Card } from '@/components/ui/record-display';
+import { MEMBER_LABELS } from '@/modules/members/components/presentation';
 import type { ServiceRequestStatus } from '@/modules/service-requests/schemas/validation';
 import { useState } from 'react';
 import { ServiceRequestActionForm } from './action-form';
@@ -59,7 +60,7 @@ export function ServiceRequestDetailControls({
   rated: boolean;
   vendors?: ListedVendor[] | null;
 }) {
-  const { translate: t } = useUiTranslator();
+  const { locale, translate: t } = useUiTranslator();
   const [commentId, setCommentId] = useState('');
   const [selectedVendorId, setSelectedVendorId] = useState('');
   const selectedVendor = vendors?.find(
@@ -119,8 +120,15 @@ export function ServiceRequestDetailControls({
                     key={assignee.membership_id}
                     value={assignee.membership_id}
                   >
-                    {assignee.name ?? t('Unnamed member')} (
-                    {assignee.roles.map((role) => t(role)).join(', ')})
+                    {`${assignee.name ?? t('Unnamed Member')} (${assignee.roles
+                      .map((role) =>
+                        t(
+                          locale === 'hi'
+                            ? role
+                            : (MEMBER_LABELS[role] ?? role),
+                        ),
+                      )
+                      .join(', ')})`}
                   </option>
                 ))}
               </select>

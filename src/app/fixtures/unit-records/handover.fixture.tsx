@@ -42,12 +42,19 @@ const workspace: UnitHandoverWorkspace = {
       role: 'owner',
     },
   ],
-  moves: [],
+  moves: [
+    {
+      id: '00000000-0000-4000-8000-000000000205',
+      kind: 'move_in',
+      status: 'approved',
+      label: 'move_in · 2026-11-23',
+    },
+  ],
   transfer_cases: [],
   readings: [
     {
       id: '00000000-0000-4000-8000-000000000204',
-      meter_type: 'Water',
+      meter_type: 'water',
       reading_value: 1500,
       reading_date: '2026-11-20',
     },

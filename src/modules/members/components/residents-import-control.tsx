@@ -84,7 +84,7 @@ export function ResidentsImportControl() {
   return (
     <div className="grid gap-space-3">
       <a
-        className="w-fit text-body text-brand underline"
+        className="inline-flex min-h-12 items-center w-fit text-body text-brand underline"
         download="homeish-residents-template.csv"
         href="/admin/members/template.csv"
       >

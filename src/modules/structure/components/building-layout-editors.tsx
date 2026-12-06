@@ -283,7 +283,7 @@ export function BuildingSpaceEditor({
               </p>
               {canOpenUnits && !draft ? (
                 <Link
-                  className="inline-flex min-h-11 items-center justify-self-start text-brand underline"
+                  className="inline-flex min-h-12 items-center justify-self-start text-brand underline"
                   href={`/admin/structure/units/${space.unit.id}`}
                 >
                   {t('Open Unit 360')}

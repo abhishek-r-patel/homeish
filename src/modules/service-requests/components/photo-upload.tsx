@@ -127,7 +127,7 @@ export function ServiceRequestPhotoUpload({
         className="grid min-w-0 gap-space-1 text-body-strong"
         htmlFor="request-photos"
       >
-        {t('Photos (Optional, up To 3)')}
+        {t('Photos (Optional, Up to 3)')}
         <input
           accept="image/jpeg,image/png"
           className="min-h-12 w-full min-w-0 max-w-full rounded-md border border-rule px-space-3 py-space-2"
@@ -146,7 +146,7 @@ export function ServiceRequestPhotoUpload({
         >
           <span>{t('Photo attached')}</span>
           <button
-            className="min-h-10 rounded-md px-space-2 text-danger underline"
+            className="min-h-12 rounded-md px-space-2 text-danger underline"
             onClick={() =>
               setPaths((current) => current.filter((item) => item !== path))
             }

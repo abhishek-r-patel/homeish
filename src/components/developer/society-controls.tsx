@@ -9,6 +9,7 @@ import {
   updateSocietyAction,
 } from '@/app/developer/society-actions';
 import { Button } from '@/components/ui/button';
+import { StatusOption } from '@/components/ui/data-display';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { TextInput } from '@/components/ui/text-input';
 import type { Database } from '@/core/db/database.types';
@@ -271,9 +272,11 @@ export function SocietyStatusControl({
           >
             {(['trial', 'active', 'suspended', 'archived'] as const).map(
               (status) => (
-                <option key={status} value={status}>
-                  {status}
-                </option>
+                <StatusOption
+                  key={status}
+                  status={`society.${status}`}
+                  value={status}
+                />
               ),
             )}
           </select>

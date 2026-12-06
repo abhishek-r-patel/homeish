@@ -29,9 +29,9 @@ export const MEETING_PRIMARY_LINK_CLASS =
   'inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-space-4 text-body-strong text-on-brand outline-none hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 export const MEETING_TYPE_NAMES: Readonly<Record<MeetingType, string>> = {
-  agm: 'Annual general meeting (AGM)',
-  sgm: 'Special general meeting (SGM)',
-  committee: 'Committee meeting',
+  agm: 'Annual General Meeting (AGM)',
+  sgm: 'Special General Meeting (SGM)',
+  committee: 'Committee Meeting',
 };
 
 export const MEETING_STATUS_LABELS: Readonly<Record<MeetingStatus, string>> = {

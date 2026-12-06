@@ -270,9 +270,13 @@ describe('engagement interface language', () => {
       />
     );
     const translated = render(screen, hindi);
-    expect(translated).toContain('Owner (परिवार के सदस्य)');
+    expect(translated).toContain(
+      `<option value="${id}">Owner (परिवार के सदस्य)</option>`,
+    );
     expect(translated).toContain('फ़्लैट');
-    expect(render(screen)).toContain('Owner (family)');
+    expect(render(screen)).toContain(
+      `<option value="${id}">Owner (Family Member)</option>`,
+    );
   });
 
   it('translates meeting notices and quorum while preserving their warning-only rule', () => {

@@ -80,7 +80,7 @@ test('an admin edits floors and spots on the drawing and saves the layout', asyn
   const gym = page.getByRole('dialog', { name: 'Floor 2 · spot 3' });
   await gym
     .getByRole('combobox', { name: 'Space Type' })
-    .selectOption({ label: 'Shop / commercial' });
+    .selectOption({ label: 'Shop / Commercial' });
   await expect(
     gym.getByRole('textbox', { name: 'Name Shown on the Layout' }),
   ).toHaveValue('Gym');
