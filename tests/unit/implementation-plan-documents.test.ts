@@ -89,11 +89,16 @@ function documentAnchors(markdown: string): Set<string> {
     if (inFence) continue;
     const heading = /^#{1,6}\s+(.+?)\s*#*\s*$/.exec(line);
     if (!heading) continue;
-    let plainHeading = heading[1].toLowerCase().trim();
-    let withoutTags = plainHeading.replace(/<[^>]*>/g, '');
-    while (withoutTags !== plainHeading) {
-      plainHeading = withoutTags;
-      withoutTags = plainHeading.replace(/<[^>]*>/g, '');
+    let plainHeading = '';
+    let insideTag = false;
+    for (const character of heading[1].toLowerCase().trim()) {
+      if (character === '<') {
+        insideTag = true;
+      } else if (character === '>') {
+        insideTag = false;
+      } else if (!insideTag) {
+        plainHeading += character;
+      }
     }
     const base = plainHeading
       .replace(/!?(?:\[([^\]]*)\])\([^)]+\)/g, '$1')
