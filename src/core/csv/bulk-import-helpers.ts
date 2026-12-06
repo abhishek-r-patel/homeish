@@ -58,7 +58,8 @@ export function readRows(
   const indexes = new Map(headers.map((header, index) => [header, index]));
   const records = parsed.slice(1).map((values, index) => {
     const record: Record<string, string> = {};
-    for (const header of headers) {
+    // Keys come from the fixed template; the file's header order only picks columns.
+    for (const header of requiredHeaders) {
       record[header] = values[indexes.get(header) ?? -1]?.trim() ?? '';
     }
     if (values.length !== headers.length) {

@@ -1,16 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import { vi } from 'vitest';
 
+const mocks = vi.hoisted(() => ({
+  buildRequestContext: vi.fn(),
+  callModuleRpc: vi.fn(),
+}));
+
 vi.mock('server-only', () => ({}));
 vi.mock('../../src/core/tenancy/request-context', () => ({
-  buildRequestContext: vi.fn(),
+  buildRequestContext: mocks.buildRequestContext,
 }));
+vi.mock('../../src/core/db/validated-rpc', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../src/core/db/validated-rpc')>()),
+  callModuleRpc: mocks.callModuleRpc,
+}));
+vi.mock('../../src/core/rate-limit', () => ({ enforceRateLimit: vi.fn() }));
 
 import {
   MAX_BULK_IMPORT_ROWS,
   parseBulkImport,
   type BulkImportContext,
 } from '../../src/core/csv/bulk-import';
+import {
+  previewBulkImport,
+  saveBulkImport,
+} from '../../src/core/csv/bulk-import-operations';
 
 const context: BulkImportContext = {
   blocks: [{ id: '10000000-0000-4000-8000-000000000001', name: 'A' }],
@@ -130,6 +144,68 @@ describe('P56 bulk CSV validation', () => {
         rowNumber: 2,
         field: 'due_date',
       }),
+    );
+  });
+});
+
+describe('P56 bulk import access', () => {
+  const OTHER_SOCIETY = '50000000-0000-4000-8000-000000000001';
+  const OWN_SOCIETY = '60000000-0000-4000-8000-000000000001';
+  const units = 'block,number,floor,unit_type,area_sqft\nA,102,1,flat,900\n';
+
+  function signIn(overrides: Record<string, unknown>) {
+    mocks.callModuleRpc.mockReset();
+    mocks.callModuleRpc.mockImplementation(async (_context, name: string) =>
+      name === 'bulk_import_context_get'
+        ? { ...context, openingDuesImported: false }
+        : '70000000-0000-4000-8000-000000000001',
+    );
+    mocks.buildRequestContext.mockResolvedValue({
+      requestId: 'request',
+      userId: 'user',
+      societyId: OWN_SOCIETY,
+      societyStatus: 'active',
+      roles: ['admin'],
+      enabledModules: new Set(['core']),
+      isDeveloper: false,
+      mfaVerified: true,
+      ...overrides,
+    });
+  }
+
+  it('keeps another society developer-only, even for administrators', async () => {
+    signIn({});
+    await expect(
+      previewBulkImport({
+        kind: 'units',
+        csv: units,
+        societyId: OTHER_SOCIETY,
+      }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    expect(mocks.callModuleRpc).not.toHaveBeenCalled();
+  });
+
+  it('requires the module permission in the caller’s own society', async () => {
+    signIn({ roles: ['resident'] });
+    await expect(
+      saveBulkImport({ kind: 'units', csv: units }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    expect(mocks.callModuleRpc).not.toHaveBeenCalled();
+  });
+
+  it('lets developers save into the society they choose', async () => {
+    signIn({ isDeveloper: true, societyId: null, roles: [] });
+    await saveBulkImport({
+      kind: 'units',
+      csv: units,
+      societyId: OTHER_SOCIETY,
+    });
+    expect(mocks.callModuleRpc).toHaveBeenLastCalledWith(
+      expect.anything(),
+      'bulk_import_save',
+      expect.objectContaining({ p_society_id: OTHER_SOCIETY, p_kind: 'units' }),
+      expect.anything(),
+      expect.any(String),
     );
   });
 });
