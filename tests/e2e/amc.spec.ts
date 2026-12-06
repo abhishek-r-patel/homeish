@@ -93,6 +93,8 @@ test('administrators renew AMC contracts without losing original visits', async 
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+    // Next.js streams the title after the body, so a dev-server refresh can briefly leave none.
+    await expect(page).toHaveTitle(/\S/);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });
