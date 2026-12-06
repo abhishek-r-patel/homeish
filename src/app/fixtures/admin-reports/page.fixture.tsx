@@ -49,6 +49,21 @@ const collection: BillingMonthlyCollection = {
     },
   ],
 };
+const largeCollection: BillingMonthlyCollection = {
+  ...collection,
+  rows: collection.rows.map((row, index) =>
+    index === 0
+      ? {
+          ...row,
+          billed_paise: '987654321098700',
+          waived_paise: '0',
+          net_billed_paise: '987654321098700',
+          collected_paise: '987654321098700',
+          collection_percent: 100,
+        }
+      : row,
+  ),
+};
 
 const followUp: BillingDuesFollowUp = {
   today: '2026-11-20',
@@ -131,7 +146,10 @@ function Fixture() {
       <MonthlyCollectionPanel
         canExport={params.get('state') !== 'committee'}
         periodHrefs={periodHrefs}
-        report={{ ...collection, period: '12m' }}
+        report={{
+          ...(params.get('state') === 'large' ? largeCollection : collection),
+          period: '12m',
+        }}
       />
     );
   }

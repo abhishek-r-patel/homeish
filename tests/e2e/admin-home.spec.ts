@@ -45,6 +45,34 @@ test('shows four figures, quick actions, Coming up and both activity lists', asy
   await expect(page.getByRole('img', { name: /Collected %: / })).toBeVisible();
 });
 
+test('keeps dashboard currency amounts on one line across screen widths', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/admin-home');
+  const today = page.getByRole('region', { name: 'Today' });
+  const amounts = [
+    today.locator('a.holo-surface .text-display'),
+    today.getByRole('link', { name: /Outstanding/ }).locator('.text-display'),
+  ];
+
+  for (const width of [320, 360, 600, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const amount of amounts) {
+      await expect
+        .poll(() =>
+          amount.evaluate((element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            return new Set(
+              [...range.getClientRects()].map((rect) => Math.round(rect.top)),
+            ).size;
+          }),
+        )
+        .toBe(1);
+    }
+  }
+});
+
 test('shows the collections holo card and module icons in the admin frame', async ({
   page,
 }) => {

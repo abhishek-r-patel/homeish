@@ -351,6 +351,12 @@ describe('shared UI controls', () => {
     const statTile = render(
       <StatTile context="Today" href="/visitors" label="Visitors" value={12} />,
     );
+    const groupedStatTile = render(
+      <StatTile label="Net Billed" value="Rs. 98,76,54,32,10,987.00" />,
+    );
+    const largeStatTile = render(
+      <StatTile label="Net Billed" value="Rs. 9876543210987.00" />,
+    );
     const avatar = render(
       <Avatar name="Aarav Patel" size="guard" unit="Unit 101" />,
     );
@@ -363,6 +369,12 @@ describe('shared UI controls', () => {
     expect(listItem).toContain('Pending');
     expect(statTile).toContain('tabular-nums');
     expect(statTile).toContain('>12</span>');
+    expect(groupedStatTile.match(/<wbr\/>/g)).toHaveLength(5);
+    expect(largeStatTile).toContain('break-normal');
+    expect(largeStatTile.match(/<wbr\/>/g)).toHaveLength(5);
+    expect(largeStatTile.replace(/<[^>]*>/g, '')).toContain(
+      'Rs. 9876543210987.00',
+    );
     expect(avatar).toContain('size-24');
     expect(avatar).toContain('AP');
     expect(avatar).toContain('Unit 101');

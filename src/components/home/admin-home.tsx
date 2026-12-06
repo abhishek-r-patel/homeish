@@ -138,12 +138,12 @@ export function AdminHome({
 
       {tiles.length ? (
         <Section id="admin-home-today" title={t('Today')}>
-          <ul className="grid grid-cols-2 gap-space-3 expanded:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-space-3 medium:grid-cols-2 expanded:grid-cols-3 xl:grid-cols-4">
             {tiles.map((tile) => (
               <li key={tile.key}>
                 {tile.key === 'billing-collected' ? (
                   <Link
-                    className="holo-surface block min-h-28 rounded-lg p-space-4 shadow-card outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus medium:p-space-5"
+                    className="holo-surface block min-h-28 rounded-lg p-space-4 shadow-card outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                     href={tile.value === null ? RETRY_HREF : tile.href}
                   >
                     <span className="relative z-10 grid gap-space-3">
@@ -244,7 +244,7 @@ export function AdminHome({
                       moduleKey={activityModule(item.kind)}
                       size="sm"
                     />
-                    <span className="grid min-w-0 gap-space-1">
+                    <span className="grid min-w-0 flex-1 gap-space-1">
                       <span className="text-caption text-ink-muted">
                         {t(ADMIN_ACTIVITY_LABELS[item.kind])}
                         {item.unit_number ? ` · ${item.unit_number}` : ''}
