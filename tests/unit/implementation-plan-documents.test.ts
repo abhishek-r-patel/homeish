@@ -89,10 +89,13 @@ function documentAnchors(markdown: string): Set<string> {
     if (inFence) continue;
     const heading = /^#{1,6}\s+(.+?)\s*#*\s*$/.exec(line);
     if (!heading) continue;
-    const base = heading[1]
-      .toLowerCase()
-      .trim()
-      .replace(/<[^>]*>/g, '')
+    let plainHeading = heading[1].toLowerCase().trim();
+    let withoutTags = plainHeading.replace(/<[^>]*>/g, '');
+    while (withoutTags !== plainHeading) {
+      plainHeading = withoutTags;
+      withoutTags = plainHeading.replace(/<[^>]*>/g, '');
+    }
+    const base = plainHeading
       .replace(/!?(?:\[([^\]]*)\])\([^)]+\)/g, '$1')
       .replace(/[`*_~"'“”‘’]/g, '')
       .replace(/[^\p{L}\p{N}\- ]/gu, '')
@@ -106,6 +109,12 @@ function documentAnchors(markdown: string): Set<string> {
 }
 
 describe('implementation plan documentation', () => {
+  it('fully removes nested tag-like text from heading anchors', () => {
+    expect(documentAnchors('# <scr<script>ipt>Unsafe').has('iptunsafe')).toBe(
+      true,
+    );
+  });
+
   it('keeps every local file and fragment link in the plan resolvable', () => {
     const docsDirectory = fileURLToPath(new URL('../../docs', import.meta.url));
     const failures: string[] = [];
