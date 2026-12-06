@@ -77,6 +77,7 @@ test('shows the refreshed homepage and saves a public enquiry accessibly', async
 
 test('uses one Holo facts card, the shared Beta chip and matching themed previews', async ({
   page,
+  request,
 }) => {
   await page.goto('/fixtures/public-homepage?surface=beta');
   await expect(page.locator('.holo-surface')).toHaveCount(1);
@@ -86,11 +87,25 @@ test('uses one Holo facts card, the shared Beta chip and matching themed preview
   ).toBeVisible();
   await expect(page.locator('img[data-preview-theme="light"]')).toHaveCount(6);
   await expect(page.locator('img[data-preview-theme="dark"]')).toHaveCount(0);
+  const residentPreview = page
+    .getByRole('region', {
+      name: 'A clearer day for your committee. A calmer day for everyone.',
+    })
+    .getByRole('img', { name: /Resident Home screen/ });
+  const lightImage = await request.get(
+    await residentPreview.evaluate((image: HTMLImageElement) => image.src),
+  );
+  expect(lightImage.ok()).toBe(true);
 
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByText('Dark theme selected.')).toBeVisible();
   await expect(page.locator('img[data-preview-theme="dark"]')).toHaveCount(6);
+  const darkImage = await request.get(
+    await residentPreview.evaluate((image: HTMLImageElement) => image.src),
+  );
+  expect(darkImage.ok()).toBe(true);
+  expect((await darkImage.body()).equals(await lightImage.body())).toBe(false);
   await expect(
     page.getByRole('button', { name: 'Switch to light theme' }),
   ).toBeVisible();
