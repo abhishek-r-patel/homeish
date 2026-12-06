@@ -23,6 +23,7 @@ type DialogProps = {
   initialFocusRef?: RefObject<HTMLElement | null>;
   onOpenChange: (open: boolean) => void;
   open: boolean;
+  size?: 'narrow' | 'wide';
   title: string;
 };
 
@@ -50,9 +51,12 @@ export function Dialog({
   initialFocusRef,
   onOpenChange,
   open,
+  size = 'narrow',
   title,
 }: DialogProps) {
   const { translate } = useUiTranslator();
+  const widthClass =
+    size === 'wide' ? 'max-w-content-default' : 'max-w-content-narrow';
   const ariaDialogRef = useRef<HTMLDivElement>(null);
   const isHydrated = useSyncExternalStore(
     subscribeToHydration,
@@ -105,7 +109,7 @@ export function Dialog({
         aria-describedby={description ? `${id}-description` : undefined}
         aria-labelledby={`${id}-title`}
         aria-modal="true"
-        className={`fixed inset-x-0 bottom-0 m-0 max-h-overlay-max w-full max-w-none overflow-y-auto rounded-t-lg rounded-b-none border border-rule bg-surface p-space-5 text-ink shadow-overlay medium:inset-x-auto medium:bottom-auto medium:left-1/2 medium:top-1/2 medium:max-w-content-narrow medium:-translate-x-1/2 medium:-translate-y-1/2 medium:rounded-lg ${className}`}
+        className={`fixed inset-x-0 bottom-0 m-0 max-h-overlay-max w-full max-w-none overflow-y-auto rounded-t-lg rounded-b-none border border-rule bg-surface p-space-5 text-ink shadow-overlay medium:inset-x-auto medium:bottom-auto medium:left-1/2 medium:top-1/2 medium:-translate-y-1/2 medium:rounded-lg ${size === 'wide' ? 'medium:max-w-content-default' : 'medium:max-w-content-narrow'} ${className}`}
         onCancel={(event) => {
           event.preventDefault();
           if (!closeDisabled) {
@@ -127,7 +131,7 @@ export function Dialog({
       isOpen={open}
       onOpenChange={onOpenChange}
     >
-      <Modal className="w-full max-w-content-narrow outline-none">
+      <Modal className={`w-full ${widthClass} outline-none`}>
         <AriaDialog
           aria-describedby={description ? `${id}-description` : undefined}
           aria-labelledby={`${id}-title`}

@@ -18,6 +18,7 @@ import {
   type WorkspaceQuickAction,
 } from './home/workspace-tools';
 import { NotificationBell } from './notifications/notification-bell';
+import { Brand } from './ui/brand';
 
 import {
   Breadcrumbs,
@@ -198,10 +199,18 @@ export function TopBar({
         ) : (
           <Link
             aria-label={translate('Homeish home')}
-            className={`text-heading font-semibold ${dark ? 'text-dev-label' : 'text-brand'}`}
+            className={`text-heading font-semibold ${dark ? 'text-dev-label' : 'text-brand'} ${role === 'developer' ? '' : 'expanded:hidden'}`}
             href={homeHref}
           >
             Homeish
+          </Link>
+        )}
+        {role === 'developer' ? null : (
+          <Link
+            className="hidden shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-focus expanded:inline-flex"
+            href={homeHref}
+          >
+            <Brand size="compact" subtitle={activeSociety?.name} />
           </Link>
         )}
 
@@ -210,15 +219,15 @@ export function TopBar({
             <p className="truncate text-body-strong expanded:hidden">
               {pageTitle}
             </p>
-            <p className="hidden truncate text-body-strong expanded:block">
-              {role === 'developer'
-                ? 'Platform'
-                : (activeSociety?.name ?? 'Homeish')}
-            </p>
             {role === 'developer' ? (
-              <span className="rounded-full bg-accent-teal-tint px-space-2 py-space-1 text-micro font-semibold text-accent-teal">
-                Developer Console
-              </span>
+              <>
+                <p className="hidden truncate text-body-strong expanded:block">
+                  Platform
+                </p>
+                <span className="rounded-full bg-accent-teal-tint px-space-2 py-space-1 text-micro font-semibold text-accent-teal">
+                  Developer Console
+                </span>
+              </>
             ) : null}
           </div>
           {role === 'admin' ||

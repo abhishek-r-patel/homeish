@@ -190,6 +190,12 @@ test('shows society contact and support links in the wide app footer', async ({
     footer.getByRole('link', { name: 'Privacy Policy' }),
   ).toHaveAttribute('href', '/privacy');
   await expect(footer).toContainText('Homeish by Abhishek Patel');
+  await expect(
+    page.getByRole('banner').getByRole('link', {
+      name: 'Homeish Green Meadows',
+      exact: true,
+    }),
+  ).toBeVisible();
 });
 
 test('puts the society contact block at the end of More without repeating Help', async ({

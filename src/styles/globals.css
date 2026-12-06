@@ -175,8 +175,9 @@
   --shadow-float: 0 0 40px rgb(196 181 253 / 22%);
 }
 
-[data-theme='dark'] .homeish-brand {
-  filter: brightness(0) invert(1);
+/* Trims the brand text column to cap height and baseline so the logo mark lines up with the letters, not the line box. */
+@utility text-trim-cap {
+  text-box: trim-both cap alphabetic;
 }
 
 @utility button-press-motion {
@@ -196,6 +197,15 @@
     &:active:not(:disabled) {
       transform: none;
     }
+  }
+}
+
+/* Swipeable strips whose position is shown another way (homepage gallery dots). */
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 

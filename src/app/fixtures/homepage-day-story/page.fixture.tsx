@@ -5,21 +5,21 @@ import { RiCheckLine } from '@remixicon/react';
 const moments = [
   {
     time: '8:00 AM',
-    title: 'Guest approved',
+    title: 'Guest Approved',
     detail: 'Asha is expected at B-304 today.',
     tone: 'bg-success-tint text-success',
     label: 'Visitor approved',
   },
   {
     time: '11:30 AM',
-    title: 'Parcel at the gate',
+    title: 'Parcel at the Gate',
     detail: 'Courier delivery recorded for Arjun, C-112.',
     tone: 'bg-info-tint text-info',
     label: 'Delivery recorded',
   },
   {
     time: '2:00 PM',
-    title: 'Bill ready to view',
+    title: 'Bill Ready to View',
     detail: 'December society charges: Rs. 2,500.',
     tone: 'bg-brand-tint text-brand',
     label: 'Bill available',
@@ -33,7 +33,7 @@ const moments = [
   },
   {
     time: '7:00 PM',
-    title: 'Notice read',
+    title: 'Notice Read',
     detail: 'The monthly meeting note reached every selected flat.',
     tone: 'bg-neutral-tint text-neutral',
     label: 'Notice opened',
@@ -71,7 +71,7 @@ export default function P58Fixture() {
             </div>
           </div>
           <p className="border-t border-rule pt-space-3 text-caption text-ink-muted">
-            Synthetic Homeish preview
+            Green Meadows Residency
           </p>
         </article>
       ))}

@@ -36,7 +36,7 @@ export function WebsiteEnquiryForm({
         <TextInput
           autoComplete="name"
           id="enquiry-full-name"
-          label="Your Name (Required)"
+          label="Your Name"
           maxLength={120}
           name="fullName"
           required
