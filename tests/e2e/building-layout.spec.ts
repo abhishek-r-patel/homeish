@@ -22,11 +22,11 @@ test('committee members can open spots but cannot edit the layout', async ({
   page,
 }) => {
   await page.goto(`${path}?role=committee`);
-  const card = page.getByRole('region', { name: 'Building layout' });
+  const card = page.getByRole('region', { name: 'Building Layout' });
   await expect(
     card.getByText('4 floors · 1 basements · 2 units placed · 9 free spots'),
   ).toBeVisible();
-  await expect(card.getByRole('button', { name: 'Edit layout' })).toHaveCount(
+  await expect(card.getByRole('button', { name: 'Edit Layout' })).toHaveCount(
     0,
   );
   await card.getByRole('button', { name: 'Floor 1, spot 1: Unit 101' }).click();
@@ -45,7 +45,7 @@ test('an admin edits floors and spots on the drawing and saves the layout', asyn
 }) => {
   await blockServerActions(page);
   await page.goto(path);
-  const card = page.getByRole('region', { name: 'Building layout' });
+  const card = page.getByRole('region', { name: 'Building Layout' });
   await card.getByRole('button', { name: 'Floor 1, spot 1: Unit 101' }).click();
   const placed = page.getByRole('dialog', { name: 'Floor 1 · spot 1' });
   await expect(
@@ -56,8 +56,8 @@ test('an admin edits floors and spots on the drawing and saves the layout', asyn
   );
   await placed.getByRole('button', { name: 'Done' }).click();
 
-  await card.getByRole('button', { name: 'Edit layout' }).click();
-  await card.getByRole('button', { name: 'Add new floor on top' }).click();
+  await card.getByRole('button', { name: 'Edit Layout' }).click();
+  await card.getByRole('button', { name: 'Add New Floor on Top' }).click();
   await expect(card.getByRole('status')).toHaveText('Floor added.');
   await card
     .getByRole('button', { name: 'Add new unit spot to Floor 5' })
@@ -70,7 +70,7 @@ test('an admin edits floors and spots on the drawing and saves the layout', asyn
     .getByRole('button', { name: 'Edit Floor 1, spot 1: Unit 101' })
     .click();
   const spot = page.getByRole('dialog', { name: 'Floor 1 · spot 1' });
-  await spot.getByRole('button', { name: 'Remove spot' }).click();
+  await spot.getByRole('button', { name: 'Remove Spot' }).click();
   await expect(spot.getByRole('alert')).toHaveText(
     'Unit 101 is placed here. Move it in Unit 360 first.',
   );
@@ -79,10 +79,10 @@ test('an admin edits floors and spots on the drawing and saves the layout', asyn
   await card.getByRole('button', { name: 'Edit Floor 2, spot 3: Gym' }).click();
   const gym = page.getByRole('dialog', { name: 'Floor 2 · spot 3' });
   await gym
-    .getByRole('combobox', { name: 'Space type' })
+    .getByRole('combobox', { name: 'Space Type' })
     .selectOption({ label: 'Shop / commercial' });
   await expect(
-    gym.getByRole('textbox', { name: 'Name shown on the layout' }),
+    gym.getByRole('textbox', { name: 'Name Shown on the Layout' }),
   ).toHaveValue('Gym');
   for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -96,7 +96,7 @@ test('an admin edits floors and spots on the drawing and saves the layout', asyn
   const submitted = page.waitForRequest((request) =>
     Boolean(request.headers()['next-action']),
   );
-  await card.getByRole('button', { name: 'Save building' }).click();
+  await card.getByRole('button', { name: 'Save Building' }).click();
   const [blockId, requestKey, payload] = (await submitted).postDataJSON();
   expect(blockId).toBe('a1000000-0000-4000-8000-000000000001');
   expect(requestKey).toEqual(expect.any(String));
@@ -117,16 +117,16 @@ test('an admin drafts a new building from the empty state', async ({
 }) => {
   await blockServerActions(page);
   await page.goto(`${path}?empty=1`);
-  const card = page.getByRole('region', { name: 'Building layout' });
+  const card = page.getByRole('region', { name: 'Building Layout' });
   await expect(
     card.getByText('No buildings yet. Add one to start.'),
   ).toBeVisible();
-  await card.getByRole('button', { name: 'Add building' }).click();
-  const setup = page.getByRole('dialog', { name: 'Add building' });
+  await card.getByRole('button', { name: 'Add Building' }).click();
+  const setup = page.getByRole('dialog', { name: 'Add Building' });
   await setup.getByRole('spinbutton', { name: 'Floors (0–99)' }).fill('2');
-  await setup.getByRole('button', { name: 'Create draft layout' }).click();
+  await setup.getByRole('button', { name: 'Create Draft Layout' }).click();
   await expect(
-    card.getByRole('textbox', { name: 'Building name' }),
+    card.getByRole('textbox', { name: 'Building Name' }),
   ).toHaveValue('Building 1');
   await expect(
     card.getByRole('button', {
@@ -137,10 +137,10 @@ test('an admin drafts a new building from the empty state', async ({
   await card.getByRole('button', { name: 'Edit Ground', exact: true }).click();
   const ground = page.getByRole('dialog', { name: 'Ground' });
   await expect(
-    ground.getByRole('textbox', { name: 'Name shown on the layout' }),
+    ground.getByRole('textbox', { name: 'Name Shown on the Layout' }),
   ).toHaveAttribute('placeholder', 'Parking');
   await ground
-    .getByRole('textbox', { name: 'Name shown on the layout' })
+    .getByRole('textbox', { name: 'Name Shown on the Layout' })
     .fill('parking');
   await ground.getByRole('button', { name: 'Done' }).click();
   await expect(
@@ -152,7 +152,7 @@ test('an admin drafts a new building from the empty state', async ({
   const submitted = page.waitForRequest((request) =>
     Boolean(request.headers()['next-action']),
   );
-  await card.getByRole('button', { name: 'Save building' }).click();
+  await card.getByRole('button', { name: 'Save Building' }).click();
   const [blockId, , payload] = (await submitted).postDataJSON();
   expect(blockId).toBeNull();
   expect(payload.version).toBeNull();

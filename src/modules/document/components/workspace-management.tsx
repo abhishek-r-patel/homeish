@@ -28,17 +28,17 @@ export function DocumentWorkspaceManagement({
   return (
     <>
       <Card
-        title={t('Publish a document')}
+        title={t('Publish a Document')}
         description={t(
           'Residents in the audience are notified when you publish.',
         )}
       >
         <DocumentFormDialog
-          actionLabel={t('Publish document')}
+          actionLabel={t('Publish Document')}
           description={t(
             'Residents in the audience are notified when you publish.',
           )}
-          title={t('Publish document')}
+          title={t('Publish Document')}
           triggerVariant="primary"
         >
           {({ onSaved, onDirtyChange, onPendingChange }) => (
@@ -57,15 +57,15 @@ export function DocumentWorkspaceManagement({
         </DocumentFormDialog>
       </Card>
       <Card
-        title={t('Manage folders')}
+        title={t('Manage Folders')}
         description={t(
           "Folders are archived, never deleted. Documents follow their folder's audience.",
         )}
       >
         <div className="grid gap-space-5">
           <DocumentFormDialog
-            actionLabel={t('Add folder')}
-            title={t('Add folder')}
+            actionLabel={t('Add Folder')}
+            title={t('Add Folder')}
           >
             {({ onSaved, onDirtyChange, onPendingChange }) => (
               <DocumentFolderForm
@@ -90,7 +90,7 @@ export function DocumentWorkspaceManagement({
               {folder.archived_at ? null : (
                 <DocumentFormDialog
                   actionLabel={t('Edit {name}', { name: folder.name })}
-                  title={t('Edit folder {name}', { name: folder.name })}
+                  title={t('Edit Folder {name}', { name: folder.name })}
                 >
                   {({ onSaved, onDirtyChange, onPendingChange }) => (
                     <DocumentFolderForm

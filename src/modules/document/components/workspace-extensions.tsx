@@ -78,7 +78,7 @@ export function DocumentWorkspaceExtensions({
           aria-labelledby="published-house-rules-title"
         >
           <h2 id="published-house-rules-title" className="text-heading">
-            {t('Published house rules')}
+            {t('Published House Rules')}
           </h2>
           <ul className="grid gap-space-3">
             {publishedRules.map((rule) => (

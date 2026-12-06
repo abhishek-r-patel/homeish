@@ -45,7 +45,7 @@ function BlockEditForm({ block }: { block: Block }) {
       <TextInput
         defaultValue={block.name}
         id={`block-name-${block.id}`}
-        label={t('Block name')}
+        label={t('Block Name')}
         maxLength={60}
         minLength={1}
         name="name"
@@ -96,7 +96,7 @@ function UnitEditForm({
           id={`unit-block-${unit.id}`}
           name="blockId"
         >
-          <option value="">{t('No block')}</option>
+          <option value="">{t('No Block')}</option>
           {blocks.map((block) => (
             <option key={block.id} value={block.id}>
               {block.name}
@@ -108,7 +108,7 @@ function UnitEditForm({
       <TextInput
         defaultValue={unit.number}
         id={`unit-number-${unit.id}`}
-        label={t('Unit number')}
+        label={t('Unit Number')}
         maxLength={20}
         minLength={1}
         name="number"
@@ -124,14 +124,14 @@ function UnitEditForm({
       <TextInput
         defaultValue={unit.unit_type ?? ''}
         id={`unit-type-${unit.id}`}
-        label={t('Unit type')}
+        label={t('Unit Type')}
         maxLength={30}
         name="unitType"
       />
       <TextInput
         defaultValue={unit.area_sqft?.toString() ?? ''}
         id={`unit-area-${unit.id}`}
-        label={t('Area (sq ft)')}
+        label={t('Area (Sq Ft)')}
         min="0.01"
         name="areaSqft"
         step="0.01"
@@ -204,7 +204,7 @@ export function StructureRows({
             description={t(
               'Add blocks if this society groups homes by building.',
             )}
-            title={t('No blocks')}
+            title={t('No Blocks')}
           />
         ) : (
           <ul className="divide-y divide-rule">
@@ -228,7 +228,7 @@ export function StructureRows({
                 </Button>
                 <details className="w-full">
                   <summary className="min-h-10 cursor-pointer text-body text-brand underline">
-                    {t('Edit block')}
+                    {t('Edit Block')}
                   </summary>
                   <div className="mt-space-2 max-w-content-narrow">
                     <BlockEditForm block={block} />
@@ -244,7 +244,7 @@ export function StructureRows({
         {units.length === 0 ? (
           <EmptyState
             description={t('Add units here or import them from a CSV file.')}
-            title={t('No units')}
+            title={t('No Units')}
           />
         ) : (
           <ul className="divide-y divide-rule">
@@ -255,7 +255,7 @@ export function StructureRows({
               >
                 <span className="grid">
                   <span className="text-body-strong">
-                    {blockNames.get(unit.block_id ?? '') ?? t('No block')} ·{' '}
+                    {blockNames.get(unit.block_id ?? '') ?? t('No Block')} ·{' '}
                     <Link
                       className="text-brand underline"
                       href={`/admin/structure/units/${unit.id}`}
@@ -287,7 +287,7 @@ export function StructureRows({
                 </Button>
                 <details className="w-full">
                   <summary className="min-h-10 cursor-pointer text-body text-brand underline">
-                    {t('Edit unit')}
+                    {t('Edit Unit')}
                   </summary>
                   <div className="mt-space-2">
                     <UnitEditForm blocks={blocks} unit={unit} />
@@ -312,7 +312,7 @@ export function StructureRows({
           if (!open) setBlockToChange(null);
         }}
         open={blockToChange !== null}
-        title={t('Change block status?')}
+        title={t('Change Block Status?')}
         variant={blockToChange?.active ? 'destructive' : 'primary'}
       />
       <ConfirmDialog
@@ -329,7 +329,7 @@ export function StructureRows({
           if (!open) setUnitToChange(null);
         }}
         open={unitToChange !== null}
-        title={t('Change unit status?')}
+        title={t('Change Unit Status?')}
         variant={unitToChange?.active ? 'destructive' : 'primary'}
       />
     </div>

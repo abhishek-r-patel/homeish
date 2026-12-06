@@ -57,7 +57,7 @@ export default async function AdminNoticeDetailPage({
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
         <Link className="text-body text-brand underline" href="/admin/notices">
-          {t('Back to notices')}
+          {t('Back to Notices')}
         </Link>
         <h1 className="break-words text-title font-semibold">{notice.title}</h1>
         <NoticeStatusChips notice={notice} />
@@ -78,7 +78,7 @@ export default async function AdminNoticeDetailPage({
       <Card className="min-w-0" title={t('Reach')}>
         <dl className="grid gap-space-2 text-body">
           <div className="flex flex-wrap gap-space-2">
-            <dt className="text-body-strong">{t('Planning status:')}</dt>
+            <dt className="text-body-strong">{t('Planning Status:')}</dt>
             <dd>{t(PLANNING_STATUS_LABELS[notice.planning_status])}</dd>
           </div>
           <div className="flex flex-wrap gap-space-2">
@@ -86,7 +86,7 @@ export default async function AdminNoticeDetailPage({
             <dd>{noticeAudienceLabel(notice, locale)}</dd>
           </div>
           <div className="flex flex-wrap gap-space-2">
-            <dt className="text-body-strong">{t('Read by:')}</dt>
+            <dt className="text-body-strong">{t('Read By:')}</dt>
             <dd>
               {notice.audience_count !== undefined
                 ? t('{read} of {total} residents', {
@@ -118,7 +118,7 @@ export default async function AdminNoticeDetailPage({
               rel="noreferrer"
               target="_blank"
             >
-              {t('View attachment')}
+              {t('View Attachment')}
             </a>
           ) : null}
         </div>
@@ -171,7 +171,7 @@ export default async function AdminNoticeDetailPage({
         </>
       )}
       {canProposePlan ? (
-        <Card className="min-w-0" title={t('Propose planning details')}>
+        <Card className="min-w-0" title={t('Propose Planning Details')}>
           <NoticePlanForm noticeId={notice.id} plan={notice.plan} proposal />
         </Card>
       ) : null}

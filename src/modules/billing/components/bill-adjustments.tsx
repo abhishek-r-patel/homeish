@@ -29,7 +29,7 @@ export function BillAdminActions({ bill }: { bill: BillingBillDetails }) {
   const canCancel = bill.status === 'due' && bill.paid_paise === 0;
 
   return (
-    <Card title={t('Adjust bill')}>
+    <Card title={t('Adjust Bill')}>
       <div className="grid gap-space-4">
         <p className="text-body text-ink-muted">
           {t(
@@ -65,7 +65,7 @@ export function BillAdminActions({ bill }: { bill: BillingBillDetails }) {
         id="billing-waive"
         onOpenChange={setWaiveOpen}
         open={waiveOpen}
-        title={t('Waive bill amount')}
+        title={t('Waive Bill Amount')}
       >
         <form
           className="grid gap-space-4"
@@ -95,7 +95,7 @@ export function BillAdminActions({ bill }: { bill: BillingBillDetails }) {
             error={fieldError(waive.result, 'amountRupees', 'amount_paise')}
             helpText={t('Leave blank to waive the full outstanding amount.')}
             id="billing-waive-amount"
-            label={t('Amount to waive')}
+            label={t('Amount to Waive')}
             onChange={(event) => setAmount(event.currentTarget.value)}
             value={amount}
           />
@@ -156,7 +156,7 @@ export function BillAdminActions({ bill }: { bill: BillingBillDetails }) {
         onOpenChange={setCancelOpen}
         open={cancelOpen}
         requiresReason
-        title={t('Cancel bill')}
+        title={t('Cancel Bill')}
       />
     </Card>
   );

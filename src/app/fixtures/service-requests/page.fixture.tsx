@@ -111,8 +111,8 @@ export default function ServiceRequestsFixturePage() {
         Development-only in-memory data. No request or comment is written to a
         database. Reload to reset.
       </Banner>
-      <h1 className="text-title font-semibold">Service requests</h1>
-      <Card className="min-w-0" title="New service request">
+      <h1 className="text-title font-semibold">Service Requests</h1>
+      <Card className="min-w-0" title="New Service Request">
         <ServiceRequestCreateForm
           action={createAction}
           categories={[category]}
@@ -133,7 +133,7 @@ export default function ServiceRequestsFixturePage() {
               action={statusAction}
               input={() => ({ status: 'resolved' })}
               refresh={false}
-              submitLabel="Mark resolved"
+              submitLabel="Mark Resolved"
             >
               {null}
             </ServiceRequestActionForm>
@@ -143,7 +143,7 @@ export default function ServiceRequestsFixturePage() {
               action={statusAction}
               input={() => ({ status: 'closed' })}
               refresh={false}
-              submitLabel="Close request"
+              submitLabel="Close Request"
             >
               {null}
             </ServiceRequestActionForm>
@@ -155,7 +155,7 @@ export default function ServiceRequestsFixturePage() {
                 rating: Number(formData.get('rating')),
               })}
               refresh={false}
-              submitLabel="Submit rating"
+              submitLabel="Submit Rating"
             >
               <label className="grid gap-space-1" htmlFor="fixture-rating">
                 Rating
@@ -189,7 +189,7 @@ export default function ServiceRequestsFixturePage() {
                 body: String(formData.get('body') ?? ''),
               })}
               refresh={false}
-              submitLabel="Add comment"
+              submitLabel="Add Comment"
             >
               <label className="grid gap-space-1" htmlFor="fixture-comment">
                 Comment

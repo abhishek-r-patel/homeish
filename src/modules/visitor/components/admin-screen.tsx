@@ -65,7 +65,7 @@ export async function AdminVisitorsScreen({
     denied: 'Denied',
     expired: 'Expired',
     checked_in: 'Inside',
-    checked_out: 'Checked out',
+    checked_out: 'Checked Out',
   };
 
   const featureTabs = await getFeatureTabs('gate');
@@ -73,7 +73,7 @@ export async function AdminVisitorsScreen({
     <section className="grid gap-space-5">
       <FeatureTabs items={featureTabs} />
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Visitor management')}</h1>
+        <h1 className="text-title font-semibold">{t('Visitor Management')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Review visitor activity, configure gate rules and manage the blacklist.',
@@ -82,13 +82,13 @@ export async function AdminVisitorsScreen({
       </header>
       <VisitorRealtimeRefresh societyId={societyId} />
 
-      <Card title={t('Visitor log')}>
+      <Card title={t('Visitor Log')}>
         <form className="mb-space-4 flex flex-wrap gap-space-2" method="get">
           <label
             className="grid gap-space-1 text-caption"
             htmlFor="visitor-search"
           >
-            {t('Search name or purpose')}
+            {t('Search Name or Purpose')}
             <input
               className="min-h-11 rounded-md border border-rule px-space-3"
               defaultValue={q ?? ''}
@@ -112,7 +112,7 @@ export async function AdminVisitorsScreen({
               <option value="approved">{t('Approved')}</option>
               <option value="denied">{t('Denied')}</option>
               <option value="checked_in">{t('Inside')}</option>
-              <option value="checked_out">{t('Checked out')}</option>
+              <option value="checked_out">{t('Checked Out')}</option>
               <option value="expired">{t('Expired')}</option>
             </select>
           </label>
@@ -160,7 +160,7 @@ export async function AdminVisitorsScreen({
         )}
       </Card>
 
-      <Card title={t('Visitor blacklist')}>
+      <Card title={t('Visitor Blacklist')}>
         {access.canManage ? (
           <VisitorActionForm
             action={addVisitorBlacklistAction}
@@ -170,7 +170,7 @@ export async function AdminVisitorsScreen({
               className="grid gap-space-1 text-body-strong"
               htmlFor="blacklist-phone"
             >
-              {t('Phone number')}
+              {t('Phone Number')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="blacklist-phone"
@@ -184,7 +184,7 @@ export async function AdminVisitorsScreen({
               className="grid gap-space-1 text-body-strong"
               htmlFor="blacklist-name"
             >
-              {t('Name (optional)')}
+              {t('Name (Optional)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="blacklist-name"
@@ -196,7 +196,7 @@ export async function AdminVisitorsScreen({
               className="grid gap-space-1 text-body-strong"
               htmlFor="blacklist-reason"
             >
-              {t('Reason (optional)')}
+              {t('Reason (Optional)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="blacklist-reason"
@@ -208,7 +208,7 @@ export async function AdminVisitorsScreen({
               className="min-h-12 w-fit rounded-md bg-brand px-space-4 font-semibold text-white"
               type="submit"
             >
-              {t('Add number')}
+              {t('Add Number')}
             </button>
           </VisitorActionForm>
         ) : null}
@@ -254,7 +254,7 @@ export async function AdminVisitorsScreen({
       </Card>
 
       {access.canManage ? (
-        <Card title={t('Visitor settings')}>
+        <Card title={t('Visitor Settings')}>
           <VisitorActionForm
             action={updateVisitorSettingsAction}
             className="grid gap-space-3"
@@ -263,7 +263,7 @@ export async function AdminVisitorsScreen({
               className="grid gap-space-1 text-body-strong"
               htmlFor="approval-timeout"
             >
-              {t('Resident response timeout (minutes)')}
+              {t('Resident Response Timeout (Minutes)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 defaultValue={settings.approval_timeout_minutes}
@@ -279,7 +279,7 @@ export async function AdminVisitorsScreen({
               className="grid gap-space-1 text-body-strong"
               htmlFor="overstay-hours"
             >
-              {t('Overstay threshold (hours)')}
+              {t('Overstay Threshold (Hours)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 defaultValue={settings.overstay_hours}
@@ -316,7 +316,7 @@ export async function AdminVisitorsScreen({
               className="min-h-12 w-fit rounded-md bg-brand px-space-4 font-semibold text-white"
               type="submit"
             >
-              {t('Save settings')}
+              {t('Save Settings')}
             </button>
           </VisitorActionForm>
         </Card>

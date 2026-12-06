@@ -99,17 +99,17 @@ export function PollDraftEditor({
         className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
         href={`/admin/polls/${vote.id}`}
       >
-        {t('Back to poll details')}
+        {t('Back to Poll Details')}
       </Link>
       <Card
-        title={t('Edit poll draft')}
+        title={t('Edit Poll Draft')}
         description={t(
           'A draft can be changed until it is scheduled or opened. The voter list is frozen when voting is scheduled or opened.',
         )}
       >
         <ModuleActionForm
           action={action}
-          submitLabel={t('Save draft')}
+          submitLabel={t('Save Draft')}
           input={(form) =>
             pollDraftSaveInputSchema.parse({
               voteId: vote.id,
@@ -121,7 +121,7 @@ export function PollDraftEditor({
           <TextInput
             id={`${id}-title`}
             name="title"
-            label={t('Poll title')}
+            label={t('Poll Title')}
             defaultValue={vote.title}
             maxLength={150}
           />
@@ -130,8 +130,8 @@ export function PollDraftEditor({
             name="instructions"
             label={t(
               vote.votingType === 'private'
-                ? 'Instructions (required before opening)'
-                : 'Instructions (optional)',
+                ? 'Instructions (Required Before Opening)'
+                : 'Instructions (Optional)',
             )}
             defaultValue={vote.instructions ?? ''}
             maxLength={2000}
@@ -139,7 +139,7 @@ export function PollDraftEditor({
           <PollDateTimePicker
             key={`open-${vote.opensAt ?? ''}`}
             id={`${id}-opens`}
-            label={t('Planned opening')}
+            label={t('Planned Opening')}
             value={vote.opensAt}
             fieldName="opensAt"
           />
@@ -153,13 +153,13 @@ export function PollDraftEditor({
           <SelectInput
             id={`${id}-tenant`}
             name="tenantVotingOverride"
-            label={t('Tenant voting for this poll')}
+            label={t('Tenant Voting for This Poll')}
             value={tenantOverride}
             onChange={(event) => setTenantOverride(event.currentTarget.value)}
             options={[
-              { value: 'default', label: t('Use society default') },
-              { value: 'false', label: t('Owners only') },
-              { value: 'true', label: t('Owners and tenants') },
+              { value: 'default', label: t('Use Society Default') },
+              { value: 'false', label: t('Owners Only') },
+              { value: 'true', label: t('Owners and Tenants') },
             ]}
           />
           {vote.votingType === 'public' ? (
@@ -180,7 +180,7 @@ export function PollDraftEditor({
           )}
           {blocks.length ? (
             <fieldset className="grid gap-space-2 border-0 p-0">
-              <legend className="text-body-strong">{t('Voting area')}</legend>
+              <legend className="text-body-strong">{t('Voting Area')}</legend>
               <p className="text-caption text-ink-muted">
                 {t('Leave all blocks unchecked to include the whole society.')}
               </p>

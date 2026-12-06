@@ -112,7 +112,7 @@ export function ParkingResidentView({
       <section className="grid min-w-0 gap-space-5">
         <h1 className="text-title font-semibold">{t('Parking')}</h1>
         <EmptyState
-          title={t('No unit linked to you yet')}
+          title={t('No Unit Linked to You Yet')}
           description={t(
             'Parking is managed per unit. Ask your society administrator to add you to your unit.',
           )}
@@ -126,7 +126,7 @@ export function ParkingResidentView({
       <h1 className="text-title font-semibold">{t('Parking')}</h1>
 
       <Card
-        title={t('My slots')}
+        title={t('My Slots')}
         description={t('Slots your society has allocated to your units.')}
       >
         {workspace.allocations.length === 0 ? (
@@ -179,7 +179,7 @@ export function ParkingResidentView({
                   {request.note ? <p>{request.note}</p> : null}
                   <ParkingQuickAction
                     action={actions.cancelRequest}
-                    label={t('Cancel request')}
+                    label={t('Cancel Request')}
                     confirmMessage={t(
                       'Leave the waitlist? You would need to join again at the back of the queue.',
                     )}
@@ -192,7 +192,7 @@ export function ParkingResidentView({
           <ModuleActionForm
             action={actions.createRequest}
             idempotent
-            submitLabel={t('Join waitlist')}
+            submitLabel={t('Join Waitlist')}
             input={(form, clientRequestId) =>
               parkingRequestInputSchema.parse({
                 unitId: form.get('unitId'),
@@ -212,7 +212,7 @@ export function ParkingResidentView({
             <SelectInput
               id={`${id}-request-type`}
               name="slotType"
-              label={t('Slot type')}
+              label={t('Slot Type')}
               required
               options={PARKING_REQUEST_SLOT_TYPES.map((value) => ({
                 value,
@@ -222,14 +222,14 @@ export function ParkingResidentView({
             <TextAreaInput
               id={`${id}-request-note`}
               name="note"
-              label={t('Note for the administrator (optional)')}
+              label={t('Note for the Administrator (Optional)')}
               maxLength={300}
             />
           </ModuleActionForm>
           {pastRequests.length > 0 ? (
             <details className="grid gap-space-2">
               <summary className="min-h-12 cursor-pointer content-center text-brand underline">
-                {t('Past requests ({count})', {
+                {t('Past Requests ({count})', {
                   count: formatLocalizedNumber(pastRequests.length, locale),
                 })}
               </summary>
@@ -251,13 +251,13 @@ export function ParkingResidentView({
       </Card>
 
       <Card
-        title={t('Visitor parking passes')}
+        title={t('Visitor Parking Passes')}
         description={t(
           'Reserve a visitor slot for up to 24 hours. Guards see the pass at the gate.',
         )}
       >
         {!workspace.visitor_enabled ? (
-          <Banner tone="neutral" title={t('Visitor passes are not available')}>
+          <Banner tone="neutral" title={t('Visitor Passes Are Not Available')}>
             {t('Your society has not turned on the Visitors module.')}
           </Banner>
         ) : workspace.visitor_slots.length === 0 ? (
@@ -285,7 +285,7 @@ export function ParkingResidentView({
             <ModuleActionForm
               action={actions.createPass}
               idempotent
-              submitLabel={t('Create visitor pass')}
+              submitLabel={t('Create Visitor Pass')}
               submitDisabled={!passDate}
               input={(form, clientRequestId) => {
                 const startsAt = parkingLocalInstant(passDate, passTime);
@@ -317,7 +317,7 @@ export function ParkingResidentView({
               <TextInput
                 id={`${id}-pass-name`}
                 name="visitorName"
-                label={t('Visitor name')}
+                label={t('Visitor Name')}
                 required
                 maxLength={120}
                 autoComplete="off"
@@ -325,17 +325,17 @@ export function ParkingResidentView({
               <TextInput
                 id={`${id}-pass-vehicle`}
                 name="vehicleNumber"
-                label={t('Vehicle number (optional)')}
+                label={t('Vehicle Number (Optional)')}
                 maxLength={40}
                 autoComplete="off"
               />
               <SelectInput
                 id={`${id}-pass-slot`}
                 name="slotId"
-                label={t('Visitor slot')}
+                label={t('Visitor Slot')}
                 defaultValue=""
                 options={[
-                  { value: '', label: t('Any free visitor slot') },
+                  { value: '', label: t('Any Free Visitor Slot') },
                   ...workspace.visitor_slots.map((slot) => ({
                     value: slot.id,
                     label: slot.location_note
@@ -346,7 +346,7 @@ export function ParkingResidentView({
               />
               <DatePicker
                 id={`${id}-pass-start-date`}
-                label={t('Start date')}
+                label={t('Start Date')}
                 helpText={t(
                   'India time. A pass can start up to 30 days ahead.',
                 )}
@@ -358,7 +358,7 @@ export function ParkingResidentView({
               />
               <TimePicker
                 id={`${id}-pass-start-time`}
-                label={t('Start time')}
+                label={t('Start Time')}
                 required
                 timeZone={PARKING_TIME_ZONE}
                 value={passTime}
@@ -371,7 +371,7 @@ export function ParkingResidentView({
                 defaultValue="4"
                 options={PARKING_PASS_DURATIONS.map((hours) => ({
                   value: String(hours),
-                  label: t('{count} hours', {
+                  label: t('{count} Hours', {
                     count: formatLocalizedNumber(hours, locale),
                   }),
                 }))}
@@ -380,10 +380,10 @@ export function ParkingResidentView({
                 <SelectInput
                   id={`${id}-pass-entry`}
                   name="visitorEntryId"
-                  label={t('Link to a visitor entry (optional)')}
+                  label={t('Link to a Visitor Entry (Optional)')}
                   defaultValue=""
                   options={[
-                    { value: '', label: t('No visitor entry') },
+                    { value: '', label: t('No Visitor Entry') },
                     ...entryOptions.map((entry) => ({
                       value: entry.id,
                       label: `${entry.visitor_name} · ${parkingDisplayTime(entry.created_at, locale)}`,
@@ -397,7 +397,7 @@ export function ParkingResidentView({
       </Card>
 
       <Card
-        title={t('Report wrong parking')}
+        title={t('Report Wrong Parking')}
         description={t(
           'Choose the slot or enter the vehicle number. The unit and administrators are told.',
         )}
@@ -409,7 +409,7 @@ export function ParkingResidentView({
         />
       </Card>
 
-      <Card title={t('Wrong-parking reports')}>
+      <Card title={t('Wrong-parking Reports')}>
         {workspace.reports.length === 0 ? (
           <p className="text-body text-ink-muted">
             {t('No reports about your units or made by you.')}

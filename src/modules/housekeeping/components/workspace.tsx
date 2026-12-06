@@ -24,15 +24,15 @@ const CATEGORY_LABELS = {
   other: 'Other',
 } as const;
 const TRANSACTION_LABELS = {
-  in: 'Stock in',
-  out: 'Stock out',
+  in: 'Stock In',
+  out: 'Stock Out',
   adjustment: 'Adjustment',
 } as const;
 const EXPORTS = [
-  { type: 'stock', label: 'Download stock CSV' },
-  { type: 'usage', label: 'Download usage CSV' },
-  { type: 'low_stock', label: 'Download low stock CSV' },
-  { type: 'transactions', label: 'Download transactions CSV' },
+  { type: 'stock', label: 'Download Stock CSV' },
+  { type: 'usage', label: 'Download Usage CSV' },
+  { type: 'low_stock', label: 'Download Low Stock CSV' },
+  { type: 'transactions', label: 'Download Transactions CSV' },
 ] as const;
 
 export type InventorySearch = { from?: string; to?: string; itemId?: string };
@@ -65,7 +65,7 @@ export async function InventoryWorkspace({
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header>
         <h1 className="text-title font-semibold">
-          {t('Housekeeping inventory')}
+          {t('Housekeeping Inventory')}
         </h1>
         <p className="text-body text-ink-muted">
           {t(
@@ -74,7 +74,7 @@ export async function InventoryWorkspace({
         </p>
       </header>
       {workspace.canManage ? (
-        <Card title={t('Add inventory item')}>
+        <Card title={t('Add Inventory Item')}>
           <InventoryItemForm />
         </Card>
       ) : (
@@ -84,7 +84,7 @@ export async function InventoryWorkspace({
           )}
         </p>
       )}
-      <Card title={t('Current stock')}>
+      <Card title={t('Current Stock')}>
         {workspace.items.length ? (
           <ul className="grid gap-space-3">
             {workspace.items.map((item) => (
@@ -130,10 +130,10 @@ export async function InventoryWorkspace({
           <p>{t('No inventory items have been added.')}</p>
         )}
       </Card>
-      <Card title={t('Reports and transaction history')}>
+      <Card title={t('Reports and Transaction History')}>
         <form method="get" className="grid gap-space-3 sm:grid-cols-2">
           <label className="grid gap-space-1" htmlFor="inventory-from">
-            {t('From date')}
+            {t('From Date')}
             <input
               className="min-h-12 min-w-0 rounded-md border border-rule px-space-3"
               id="inventory-from"
@@ -144,7 +144,7 @@ export async function InventoryWorkspace({
             />
           </label>
           <label className="grid gap-space-1" htmlFor="inventory-to">
-            {t('To date')}
+            {t('To Date')}
             <input
               className="min-h-12 min-w-0 rounded-md border border-rule px-space-3"
               id="inventory-to"
@@ -162,7 +162,7 @@ export async function InventoryWorkspace({
               name="itemId"
               defaultValue={search.itemId ?? ''}
             >
-              <option value="">{t('All items')}</option>
+              <option value="">{t('All Items')}</option>
               {workspace.items.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.name}
@@ -174,7 +174,7 @@ export async function InventoryWorkspace({
             className="min-h-12 rounded-md border border-rule px-space-3 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
             type="submit"
           >
-            {t('Show report')}
+            {t('Show Report')}
           </button>
         </form>
         <div className="mt-space-3 flex flex-wrap gap-space-3">

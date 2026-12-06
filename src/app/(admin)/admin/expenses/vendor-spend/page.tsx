@@ -2,7 +2,7 @@
 import { ExpenseVendorSpendWorkspace } from '@/modules/expense/components/vendor-spend-workspace';
 
 export const metadata = {
-  title: 'Vendor spend | Homeish',
+  title: 'Vendor Spend | Homeish',
   robots: { index: false, follow: false },
 };
 

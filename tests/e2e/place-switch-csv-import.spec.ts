@@ -16,11 +16,11 @@ test('switches flats and completes the atomic import stepper accessibly', async 
       'block,unit,email,vehicle_type,registration_number,tag_number\n',
     ),
   });
-  await page.getByRole('button', { name: 'Check rows' }).click();
+  await page.getByRole('button', { name: 'Check Rows' }).click();
   await expect(page.getByText('1 rows checked · 0 issues')).toBeVisible();
-  await page.getByRole('button', { name: 'Save all' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Confirm CSV import' });
-  await dialog.getByRole('button', { name: 'Save all rows' }).click();
+  await page.getByRole('button', { name: 'Save All' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Confirm CSV Import' });
+  await dialog.getByRole('button', { name: 'Save All Rows' }).click();
   await expect(page.getByText('1 rows were saved together.')).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

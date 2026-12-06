@@ -32,7 +32,7 @@ export default async function DeveloperAuditPage({
     return (
       <ErrorPanel
         message="Check the filters and dates, then try again."
-        title="Audit log filters could not be applied"
+        title="Audit Log Filters Could Not Be Applied"
       />
     );
   }
@@ -62,7 +62,7 @@ export default async function DeveloperAuditPage({
           className="text-caption text-dev-label underline"
           href="/developer"
         >
-          Back to societies
+          Back to Societies
         </Link>
       </header>
       <Card title="Filters">
@@ -82,7 +82,7 @@ export default async function DeveloperAuditPage({
               id="audit-society"
               name="societyId"
             >
-              <option value="">Choose a society</option>
+              <option value="">Choose a Society</option>
               {societyList.societies.map((society) => (
                 <option key={society.id} value={society.id}>
                   {society.name}
@@ -94,7 +94,7 @@ export default async function DeveloperAuditPage({
             className="grid gap-space-1 text-body-strong"
             htmlFor="audit-actor"
           >
-            Actor user ID
+            Actor User ID
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 font-mono text-body text-ink"
               defaultValue={filters.data.actorId ?? ''}
@@ -120,7 +120,7 @@ export default async function DeveloperAuditPage({
             className="grid gap-space-1 text-body-strong"
             htmlFor="audit-entity"
           >
-            Entity type
+            Entity Type
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
               defaultValue={filters.data.entityType ?? ''}
@@ -147,7 +147,7 @@ export default async function DeveloperAuditPage({
             className="grid gap-space-1 text-body-strong"
             htmlFor="audit-before"
           >
-            Before (IST, exclusive)
+            Before (IST, Exclusive)
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
               defaultValue={filters.data.before ?? ''}
@@ -174,7 +174,7 @@ export default async function DeveloperAuditPage({
       </Card>
       {result ? (
         <Card
-          title="Recent changes"
+          title="Recent Changes"
           description={`${result.total} matching audit record${result.total === 1 ? '' : 's'}`}
         >
           <AuditList rows={result.rows} />

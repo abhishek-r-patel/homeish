@@ -8,7 +8,7 @@ import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityResidentActions } from '../../action-set';
 
 export const metadata = {
-  title: 'Community group | Homeish',
+  title: 'Community Group | Homeish',
   robots: { index: false, follow: false },
 };
 

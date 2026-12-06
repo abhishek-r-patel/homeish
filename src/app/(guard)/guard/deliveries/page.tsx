@@ -2,7 +2,7 @@
 import { GuardDeliveriesScreen } from '@/modules/delivery/components/guard-screen';
 
 export const metadata = {
-  title: 'Deliveries at the gate | Homeish',
+  title: 'Deliveries at the Gate | Homeish',
   robots: { index: false, follow: false },
 };
 

@@ -33,6 +33,8 @@ const screens = [
   '/fixtures/visitor-pass',
   '/fixtures/theme',
   '/fixtures/app-shell',
+  '/fixtures/app-shell?view=navigation',
+  '/fixtures/app-shell?view=navigation&locale=hi',
   '/fixtures/app-shell?role=developer',
   '/fixtures/app-shell?role=guard',
   '/fixtures/app-shell?role=housekeeping',

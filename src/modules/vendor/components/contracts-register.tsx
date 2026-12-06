@@ -112,13 +112,13 @@ function ContractItem({
       {contract.document_path ? (
         <VendorFileLink
           path={contract.document_path}
-          label={t('Contract document')}
+          label={t('Contract Document')}
           fileLink={actions.fileLink}
         />
       ) : null}
       {canManage && contract.status !== 'terminated' ? (
         <div className="grid gap-space-2">
-          <MoreForm label={t('Edit contract')}>
+          <MoreForm label={t('Edit Contract')}>
             <ContractForm
               mode="edit"
               contract={contract}
@@ -127,7 +127,7 @@ function ContractItem({
             />
           </MoreForm>
           {contract.successor_id ? null : (
-            <MoreForm label={t('Renew contract')}>
+            <MoreForm label={t('Renew Contract')}>
               <ContractForm
                 mode="renew"
                 contract={contract}
@@ -137,7 +137,7 @@ function ContractItem({
             </MoreForm>
           )}
           {open ? (
-            <MoreForm label={t('End early')}>
+            <MoreForm label={t('End Early')}>
               <TerminateForm
                 contract={contract}
                 today={today}
@@ -182,7 +182,7 @@ export function ContractsView({
           <div className="grid gap-space-4">
             {load.data.contracts.length === 0 ? (
               <EmptyState
-                title={t('No contracts yet')}
+                title={t('No Contracts Yet')}
                 description={t(
                   load.data.can_manage
                     ? 'Add a contract below to track its renewal.'
@@ -205,7 +205,7 @@ export function ContractsView({
             )}
             {load.data.amc_contracts.length > 0 ? (
               <div className="grid gap-space-2">
-                <h3 className="text-body-strong">{t('AMC contracts')}</h3>
+                <h3 className="text-body-strong">{t('AMC Contracts')}</h3>
                 <ul className="grid gap-space-2">
                   {load.data.amc_contracts.map((amc) => (
                     <li
@@ -227,12 +227,12 @@ export function ContractsView({
                   href="/admin/amc"
                   className="inline-flex min-h-12 w-fit items-center text-brand underline"
                 >
-                  {t('Manage AMC contracts')}
+                  {t('Manage AMC Contracts')}
                 </a>
               </div>
             ) : null}
             {load.data.can_manage ? (
-              <MoreForm label={t('Add a contract')}>
+              <MoreForm label={t('Add a Contract')}>
                 <ContractForm
                   mode="new"
                   vendors={vendors}

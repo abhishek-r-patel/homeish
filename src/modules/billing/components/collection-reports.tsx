@@ -55,7 +55,7 @@ export function MonthlyCollectionPanel({
       description={t(
         'Bills are grouped by bill month. Collected counts confirmed payments applied to those bills, so earlier months rise as late payments arrive.',
       )}
-      title={t('Monthly collection')}
+      title={t('Monthly Collection')}
     >
       <div className="grid gap-space-4">
         <ReportPeriodLinks current={report.period} hrefs={periodHrefs} />
@@ -64,7 +64,7 @@ export function MonthlyCollectionPanel({
             context={t('{amount} waived', {
               amount: money(totals.waived_paise),
             })}
-            label={t('Net billed')}
+            label={t('Net Billed')}
             value={money(totals.net_billed_paise)}
           />
           <StatTile
@@ -92,7 +92,7 @@ export function MonthlyCollectionPanel({
               {t('Collected')}
             </h3>
             <p className="text-caption text-ink-muted">
-              {t('Amount billed vs collected each month.')}
+              {t('Amount Billed vs Collected Each Month.')}
             </p>
           </div>
           <div className="flex flex-wrap gap-space-3 text-caption text-ink-muted">
@@ -111,7 +111,7 @@ export function MonthlyCollectionPanel({
           <ComparisonChart
             billedLabel={t('Billed')}
             collectedLabel={t('Collected')}
-            label={t('Amount billed vs collected each month.')}
+            label={t('Amount Billed vs Collected Each Month.')}
             points={comparison}
             value={(amount) =>
               money(BigInt(Math.round(amount * 100)).toString())
@@ -119,11 +119,11 @@ export function MonthlyCollectionPanel({
           />
         </section>
         <DataTable<BillingMonthlyCollectionRow>
-          caption={t('Monthly collection')}
+          caption={t('Monthly Collection')}
           columns={[
             {
               id: 'month',
-              header: t('Bill month'),
+              header: t('Bill Month'),
               render: (row) => billingPeriod(row.month, locale),
             },
             {
@@ -140,7 +140,7 @@ export function MonthlyCollectionPanel({
             },
             {
               id: 'net',
-              header: t('Net billed'),
+              header: t('Net Billed'),
               align: 'right',
               render: (row) => money(row.net_billed_paise),
             },
@@ -176,7 +176,7 @@ export function MonthlyCollectionPanel({
               download
               href={`/api/billing/monthly-collection?period=${report.period}`}
             >
-              {t('Download monthly collection CSV')}
+              {t('Download Monthly Collection CSV')}
             </a>{' '}
             <span className="text-caption text-ink-muted">
               {t('Exports are recorded in the audit log.')}
@@ -200,12 +200,12 @@ export function DuesFollowUpPanel({ report }: { report: BillingDuesFollowUp }) {
         )}
       </Banner>
       {report.rows.length === 0 ? (
-        <Card title={t('Dues follow-up')}>
+        <Card title={t('Dues Follow-up')}>
           <EmptyState
             description={t('Every unit is fully paid as of {date}.', {
               date: billingDate(report.today, locale),
             })}
-            title={t('No unpaid dues')}
+            title={t('No Unpaid Dues')}
           />
         </Card>
       ) : (
@@ -217,11 +217,11 @@ export function DuesFollowUpPanel({ report }: { report: BillingDuesFollowUp }) {
               date: billingDate(report.today, locale),
             },
           )}
-          title={t('Dues follow-up')}
+          title={t('Dues Follow-up')}
         >
           <div className="grid gap-space-4">
             <DataTable<BillingDuesFollowUpRow>
-              caption={t('Dues follow-up')}
+              caption={t('Dues Follow-up')}
               columns={[
                 {
                   id: 'unit',
@@ -241,7 +241,7 @@ export function DuesFollowUpPanel({ report }: { report: BillingDuesFollowUp }) {
                 },
                 {
                   id: 'oldest',
-                  header: t('Oldest due'),
+                  header: t('Oldest Due'),
                   render: (row) => (
                     <>
                       {billingDate(row.oldest_due_date, locale)}
@@ -259,7 +259,7 @@ export function DuesFollowUpPanel({ report }: { report: BillingDuesFollowUp }) {
                 },
                 {
                   id: 'last-payment',
-                  header: t('Last payment'),
+                  header: t('Last Payment'),
                   render: (row) => <LastPayment row={row} />,
                 },
               ]}
@@ -280,7 +280,7 @@ export function DuesFollowUpPanel({ report }: { report: BillingDuesFollowUp }) {
             />
             <div>
               <Button onClick={() => setConfirming(true)} variant="secondary">
-                {t('Download follow-up list CSV')}
+                {t('Download Follow-up List CSV')}
               </Button>
             </div>
           </div>
@@ -300,7 +300,7 @@ export function DuesFollowUpPanel({ report }: { report: BillingDuesFollowUp }) {
         }}
         onOpenChange={setConfirming}
         open={confirming}
-        title={t('Download contact details?')}
+        title={t('Download Contact Details?')}
         variant="primary"
       />
     </div>

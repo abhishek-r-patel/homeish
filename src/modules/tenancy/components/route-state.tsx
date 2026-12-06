@@ -88,8 +88,8 @@ export function TenancyRouteState({
               >
                 {t(
                   kind === 'invalid_filters'
-                    ? 'Clear filters'
-                    : 'Back to workspace',
+                    ? 'Clear Filters'
+                    : 'Back to Workspace',
                 )}
               </a>
             </div>

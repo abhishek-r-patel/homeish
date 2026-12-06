@@ -22,7 +22,7 @@ const options: Omit<ContactLogPage, 'logs'> = {
   can_manage: true,
   handlers: [
     { id: adminId, name: 'Society office' },
-    { id: committeeId, name: 'Committee member' },
+    { id: committeeId, name: 'Committee Member' },
   ],
   units: [
     { id: unitId, label: 'A-101' },
@@ -41,7 +41,7 @@ const overdueEntry: ContactLogEntry = {
   direction: 'incoming',
   summary: 'Lift makes a grinding noise at night.',
   handled_by: committeeId,
-  handled_by_name: 'Committee member',
+  handled_by_name: 'Committee Member',
   follow_up_on: '2026-11-15',
   status: 'follow_up',
   closed_at: null,

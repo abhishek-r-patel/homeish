@@ -36,12 +36,12 @@ export function ResidentPollListView({ polls }: { polls: PollMemberList }) {
           className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
           href="/polls/representatives"
         >
-          {t('Choose your unit’s voting representative')}
+          {t('Choose Your Unit’s Voting Representative')}
         </Link>
       </div>
       {polls.votes.length === 0 ? (
         <EmptyState
-          title={t('No polls yet')}
+          title={t('No Polls Yet')}
           description={t(
             'Polls for your units will appear here when your society schedules or opens them.',
           )}
@@ -165,7 +165,7 @@ export function ResidentPollDetailView({
           privateAction={privateAction}
         />
       ) : vote.status === 'active' && !deadlinePassed ? (
-        <Card title={t('Ballot not available')}>
+        <Card title={t('Ballot Not Available')}>
           <p className="text-body text-ink-muted">
             {t(
               'You can see this poll, but only its unit representative can vote.',
@@ -174,7 +174,7 @@ export function ResidentPollDetailView({
         </Card>
       ) : null}
       {deadlinePassed ? (
-        <Card title={t('Voting has closed')}>
+        <Card title={t('Voting Has Closed')}>
           <p className="text-body text-ink-muted">
             {t(
               'The poll is being updated. Refresh shortly to see its final status.',
@@ -183,7 +183,7 @@ export function ResidentPollDetailView({
         </Card>
       ) : null}
       {results ? (
-        <Card title={t('Poll results')}>
+        <Card title={t('Poll Results')}>
           <PollResultsView results={results} />
         </Card>
       ) : null}
@@ -217,7 +217,7 @@ export function PollRepresentativesView({
       </Link>
       <div className="grid gap-space-1">
         <h1 className="text-title font-semibold">
-          {t('Voting representatives')}
+          {t('Voting Representatives')}
         </h1>
         <p className="text-body text-ink-muted">
           {t(
@@ -227,7 +227,7 @@ export function PollRepresentativesView({
       </div>
       {representatives.units.length === 0 ? (
         <EmptyState
-          title={t('No units to show')}
+          title={t('No Units to Show')}
           description={t('Eligible units and occupants will appear here.')}
         />
       ) : (
@@ -258,7 +258,7 @@ export function PollRepresentativesView({
                   {representatives.canSetRepresentative ? (
                     <ModuleActionForm
                       action={action}
-                      submitLabel={t('Save representative')}
+                      submitLabel={t('Save Representative')}
                       input={(form) =>
                         pollRepresentativeSetInputSchema.parse({
                           unitId: unit.unitId,
@@ -272,15 +272,15 @@ export function PollRepresentativesView({
                       <SelectInput
                         id={`${id}-membership-${index}`}
                         name={`membership-${index}`}
-                        label={t('Choose the voting representative')}
+                        label={t('Choose the Voting Representative')}
                         defaultValue={unit.designated?.membershipId ?? ''}
                         options={[
-                          { value: '', label: t('Use the unit default') },
+                          { value: '', label: t('Use the Unit Default') },
                           ...unit.options.map((option) => ({
                             value: option.membershipId,
                             label: t(
                               option.isPrimary
-                                ? '{name} ({relationship}, primary occupant)'
+                                ? '{name} ({relationship}, Primary Occupant)'
                                 : '{name} ({relationship})',
                               {
                                 name: option.name,

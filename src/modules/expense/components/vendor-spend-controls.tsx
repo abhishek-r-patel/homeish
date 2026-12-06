@@ -29,7 +29,7 @@ export function ExpensePayeeMappingForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Confirm mapping')}
+      submitLabel={t('Confirm Mapping')}
       input={(data) => ({
         payee,
         vendorId: data.get('vendorId'),
@@ -37,7 +37,7 @@ export function ExpensePayeeMappingForm({
     >
       <SelectInput
         id={`${id}-vendor`}
-        label={t('Map "{payee}" to', { payee })}
+        label={t('Map "{payee}" To', { payee })}
         name="vendorId"
         required
         defaultValue={suggestedVendorId ?? ''}
@@ -62,7 +62,7 @@ export function ExpensePayeeMappingRemoveForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Remove mapping')}
+      submitLabel={t('Remove Mapping')}
       confirmMessage={t(
         'Remove this payee mapping? Past report history stays unchanged.',
       )}

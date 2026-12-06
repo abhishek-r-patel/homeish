@@ -16,7 +16,7 @@ test('shows P60 manager work and the same quick-create sheet from the phone bar'
     reports.getByRole('heading', { name: 'Billing reports' }),
   ).toBeVisible();
   await expect(
-    reports.getByRole('heading', { name: 'Dues follow-up' }),
+    reports.getByRole('heading', { name: 'Dues Follow-up' }),
   ).toBeVisible();
 
   const bottom = page.locator('nav.fixed.bottom-0');
@@ -28,18 +28,18 @@ test('shows P60 manager work and the same quick-create sheet from the phone bar'
   await expect(bottom.getByRole('button', { name: 'More' })).toBeVisible();
   await bottom.getByRole('button', { name: 'New' }).click();
   await expect(
-    page.getByRole('dialog', { name: 'Quick create' }),
+    page.getByRole('dialog', { name: 'Quick Create' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Pre-approve a guest' }),
+    page.getByRole('link', { name: 'Pre-approve a Guest' }),
   ).toBeVisible();
   await page.keyboard.press('Escape');
 
   await expect(page.getByText('CSV imports are ready')).toBeVisible();
-  await page.getByRole('button', { name: 'Mark as read' }).click();
+  await page.getByRole('button', { name: 'Mark as Read' }).click();
   await expect(page.getByText('Release note marked read.')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Save resident visibility' }).click();
+  await page.getByRole('button', { name: 'Save Resident Visibility' }).click();
   await expect(page.getByText('Resident visibility saved.')).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
@@ -72,9 +72,9 @@ test('developer writes release notes and sees counts only', async ({
   ).toBeVisible();
   await page.getByLabel('Title').fill('Visitor filters improved');
   await page
-    .getByLabel('Release note (required)', { exact: true })
+    .getByLabel('Release Note (required)', { exact: true })
     .fill('The gate list is quicker to scan.');
-  await page.getByRole('button', { name: 'Save release note' }).click();
+  await page.getByRole('button', { name: 'Save Release Note' }).click();
   await expect(page.getByText('Release note saved.')).toBeVisible();
   await expect(page.getByRole('cell', { name: '42' })).toHaveCount(2);
   await expect(page.getByText('Synthetic Society')).toBeVisible();

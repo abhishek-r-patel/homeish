@@ -31,7 +31,7 @@ export async function ResidentPayScreen({
     return (
       <section className="grid gap-space-5">
         {back}
-        <h1 className="text-title font-semibold">{t('Pay maintenance')}</h1>
+        <h1 className="text-title font-semibold">{t('Pay Maintenance')}</h1>
         <EmptyState
           description={
             billing.suspended
@@ -46,7 +46,7 @@ export async function ResidentPayScreen({
                     'The society has not added UPI payment details yet. Pay at the society office.',
                   )
           }
-          title={t('Online payment unavailable')}
+          title={t('Online Payment Unavailable')}
         />
       </section>
     );
@@ -70,7 +70,7 @@ export async function ResidentPayScreen({
     <section className="grid max-w-content-default gap-space-5">
       {back}
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Pay maintenance')}</h1>
+        <h1 className="text-title font-semibold">{t('Pay Maintenance')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Pay with your UPI app, then submit the reference so the society can confirm it and issue a receipt.',

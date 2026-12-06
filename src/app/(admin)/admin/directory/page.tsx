@@ -17,7 +17,7 @@ import {
 } from '@/modules/directory/server/read-operations';
 
 export const metadata = {
-  title: 'Resident & vehicle directory | Homeish',
+  title: 'Resident & Vehicle Directory | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -61,7 +61,7 @@ export default async function AdminDirectoryPage() {
           message={t(
             'Sign in with an administrator or committee account for this society.',
           )}
-          title={t('Directory management is restricted')}
+          title={t('Directory Management Is Restricted')}
         />
       );
     }
@@ -77,7 +77,7 @@ export default async function AdminDirectoryPage() {
       />
       {workspace.canManage ? (
         <Card
-          title={t('Import vehicles from CSV')}
+          title={t('Import Vehicles from CSV')}
           description={t(
             'Preview every row, then save all vehicles together or save none.',
           )}

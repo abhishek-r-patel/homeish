@@ -35,7 +35,7 @@ export function MajorWorksScenarioForm({
       action={action}
       idempotent
       refresh={refresh}
-      submitLabel={scenario ? t('Save scenario') : t('Add scenario')}
+      submitLabel={scenario ? t('Save Scenario') : t('Add Scenario')}
       input={(form) => ({
         scenarioId: scenario?.id ?? null,
         projectId,
@@ -53,22 +53,22 @@ export function MajorWorksScenarioForm({
       <TextInput
         defaultValue={scenario?.name ?? ''}
         id={`${id}-name`}
-        label={t('Scenario name')}
+        label={t('Scenario Name')}
         maxLength={80}
         name="name"
         required
       />
       <SelectInput
         id={`${id}-basis`}
-        label={t('Amount basis')}
+        label={t('Amount Basis')}
         name="amountBasis"
         onChange={(event) =>
           setBasis(event.currentTarget.value as 'typed' | 'estimate' | 'budget')
         }
         options={[
-          { value: 'estimate', label: t('Project estimate') },
-          { value: 'budget', label: t('Current project budget') },
-          { value: 'typed', label: t('Typed amount') },
+          { value: 'estimate', label: t('Project Estimate') },
+          { value: 'budget', label: t('Current Project Budget') },
+          { value: 'typed', label: t('Typed Amount') },
         ]}
         value={basis}
       />
@@ -81,7 +81,7 @@ export function MajorWorksScenarioForm({
               : ''
           }
           id={`${id}-amount`}
-          label={t('Amount to raise')}
+          label={t('Amount to Raise')}
           name="typedAmount"
           required
         />
@@ -94,11 +94,11 @@ export function MajorWorksScenarioForm({
           setDeduction(event.currentTarget.value as 'none' | 'typed' | 'fund')
         }
         options={[
-          { value: 'none', label: t('No deduction') },
-          { value: 'typed', label: t('Typed deduction') },
+          { value: 'none', label: t('No Deduction') },
+          { value: 'typed', label: t('Typed Deduction') },
           {
             value: 'fund',
-            label: t('Current fund balance'),
+            label: t('Current Fund Balance'),
             disabled: data.funds.length === 0,
           },
         ]}
@@ -113,7 +113,7 @@ export function MajorWorksScenarioForm({
               : '0.00'
           }
           id={`${id}-deduction-amount`}
-          label={t('Deduction amount')}
+          label={t('Deduction Amount')}
           name="deductionAmount"
           required
         />
@@ -122,7 +122,7 @@ export function MajorWorksScenarioForm({
         <SelectInput
           defaultValue={scenario?.fund_id ?? ''}
           id={`${id}-fund`}
-          label={t('Fund balance to use')}
+          label={t('Fund Balance to Use')}
           name="fundId"
           options={data.funds.map((fund) => ({
             value: fund.id,
@@ -135,11 +135,11 @@ export function MajorWorksScenarioForm({
       <SelectInput
         defaultValue={scenario?.split ?? 'area'}
         id={`${id}-split`}
-        label={t('Unit split')}
+        label={t('Unit Split')}
         name="split"
         options={[
-          { value: 'area', label: t('By unit area') },
-          { value: 'equal', label: t('Equal per unit') },
+          { value: 'area', label: t('By Unit Area') },
+          { value: 'equal', label: t('Equal per Unit') },
         ]}
       />
     </ModuleActionForm>

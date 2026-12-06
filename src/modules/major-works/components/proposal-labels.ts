@@ -3,7 +3,7 @@ import type { MajorWorksProposals } from '@/modules/major-works/schemas/proposal
 
 export const STAGE_LABELS = {
   received: 'Received',
-  under_review: 'Under review',
+  under_review: 'Under Review',
   shortlisted: 'Shortlisted',
   selected: 'Selected',
   rejected: 'Rejected',

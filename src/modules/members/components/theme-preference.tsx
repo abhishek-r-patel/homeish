@@ -57,7 +57,7 @@ export function ThemePreferenceControl() {
         className="grid gap-space-1 text-body-strong"
         htmlFor="theme-preference"
       >
-        {translate('Colour theme')}
+        {translate('Colour Theme')}
         <select
           className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           id="theme-preference"
@@ -66,7 +66,7 @@ export function ThemePreferenceControl() {
         >
           <option value="light">{translate('Light')}</option>
           <option value="dark">{translate('Dark')}</option>
-          <option value="system">{translate('Same as my phone')}</option>
+          <option value="system">{translate('Same as My Phone')}</option>
         </select>
       </label>
       <p className="text-caption text-ink-muted">

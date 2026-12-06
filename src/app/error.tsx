@@ -74,7 +74,7 @@ export default function AppErrorBoundary({
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-content-narrow flex-col items-start justify-center gap-space-4 px-space-4 text-ink">
-      <h1 className="text-title font-semibold">{t('Something went wrong')}</h1>
+      <h1 className="text-title font-semibold">{t('Something Went Wrong')}</h1>
       <p className="text-ink-muted">
         {t('We could not complete that request. Please try again.')}
       </p>
@@ -89,7 +89,7 @@ export default function AppErrorBoundary({
         onClick={() => retry()}
         type="button"
       >
-        {t('Try again')}
+        {t('Try Again')}
       </button>
     </main>
   );

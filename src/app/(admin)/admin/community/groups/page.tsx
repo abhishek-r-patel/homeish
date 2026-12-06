@@ -6,7 +6,7 @@ import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityAdminActions } from '../action-set';
 
 export const metadata = {
-  title: 'Community groups | Homeish',
+  title: 'Community Groups | Homeish',
   robots: { index: false, follow: false },
 };
 

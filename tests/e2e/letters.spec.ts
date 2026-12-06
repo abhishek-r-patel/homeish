@@ -5,14 +5,14 @@ test('a dues reminder is prefilled, previewed and downloaded', async ({
   page,
 }) => {
   await page.goto('/fixtures/letters');
-  await page.getByLabel('Letter type').selectOption({ label: 'Dues reminder' });
+  await page.getByLabel('Letter Type').selectOption({ label: 'Dues Reminder' });
   await page.getByLabel('Bill').selectOption({ index: 1 });
 
   await expect(page.getByRole('textbox', { name: 'To' })).toHaveValue(
     /Unit A-101/,
   );
-  await expect(page.getByLabel('Letter text')).toHaveValue(/Rs\. 2500\.00/);
-  await expect(page.getByLabel('Letter text')).not.toHaveValue(
+  await expect(page.getByLabel('Letter Text')).toHaveValue(/Rs\. 2500\.00/);
+  await expect(page.getByLabel('Letter Text')).not.toHaveValue(
     /penalt|interest|legal/i,
   );
 
@@ -37,17 +37,17 @@ test('threatening wording is refused and missing records are explained', async (
   page,
 }) => {
   await page.goto('/fixtures/letters');
-  await page.getByLabel('Letter type').selectOption({ label: 'Dues reminder' });
+  await page.getByLabel('Letter Type').selectOption({ label: 'Dues Reminder' });
   await page.getByLabel('Bill').selectOption({ index: 1 });
   await page
-    .getByLabel('Letter text')
+    .getByLabel('Letter Text')
     .fill('Pay now or we will take legal action against you.');
   await page.getByRole('button', { name: 'Download PDF' }).click();
   await expect(page.getByText(/Keep this letter neutral/)).toBeVisible();
   await expect(page.getByText('Letter downloaded.')).toHaveCount(0);
 
   await page
-    .getByLabel('Letter type')
-    .selectOption({ label: 'Vendor work order' });
-  await expect(page.getByText('Records unavailable')).toBeVisible();
+    .getByLabel('Letter Type')
+    .selectOption({ label: 'Vendor Work Order' });
+  await expect(page.getByText('Records Unavailable')).toBeVisible();
 });

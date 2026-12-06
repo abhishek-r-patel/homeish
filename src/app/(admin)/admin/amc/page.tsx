@@ -66,8 +66,8 @@ export default async function AmcPage({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <FeatureTabs items={featureTabs} />
-      <h1 className="text-title font-semibold">{t('AMC contracts')}</h1>
-      <Card title={t('AMC expiry windows')}>
+      <h1 className="text-title font-semibold">{t('AMC Contracts')}</h1>
+      <Card title={t('AMC Expiry Windows')}>
         {w.can_edit_settings ? (
           <AmcExpirySettingsForm settings={w.settings} />
         ) : (
@@ -88,11 +88,11 @@ export default async function AmcPage({
       {!w.can_manage ? (
         <p>{t('Read-only committee access.')}</p>
       ) : (
-        <Card title={t('Add contract')}>
+        <Card title={t('Add Contract')}>
           <AmcContractForm today={w.today} />
         </Card>
       )}
-      <Card title={t('Filter and export')}>
+      <Card title={t('Filter and Export')}>
         <form method="get" className="grid min-w-0 gap-space-3">
           <label htmlFor="amc-status">{t('Status')}</label>
           <select
@@ -101,7 +101,7 @@ export default async function AmcPage({
             defaultValue={search.status ?? ''}
             className="min-h-12 min-w-0 rounded-md border border-rule px-space-3"
           >
-            <option value="">{t('All statuses')}</option>
+            <option value="">{t('All Statuses')}</option>
             <option value="upcoming">{t('Upcoming')}</option>
             <option value="active">{t('Active')}</option>
             <option value="due_soon">{t('Due Soon')}</option>
@@ -126,7 +126,7 @@ export default async function AmcPage({
             type="submit"
             className="min-h-12 rounded-md border border-rule"
           >
-            {t('Show contracts')}
+            {t('Show Contracts')}
           </button>
         </form>
         <div className="mt-space-3 flex flex-wrap gap-space-3">
@@ -196,13 +196,13 @@ export default async function AmcPage({
                   rel="noreferrer"
                   className="text-brand underline"
                 >
-                  {t('View private contract document')}
+                  {t('View Private Contract Document')}
                 </a>
               ) : null}
               {w.can_manage ? (
                 <details>
                   <summary className="cursor-pointer">
-                    {t('Edit contract')}
+                    {t('Edit Contract')}
                   </summary>
                   <AmcContractForm
                     key={c.updated_at}
@@ -214,7 +214,7 @@ export default async function AmcPage({
               {w.can_manage ? (
                 <details>
                   <summary className="cursor-pointer">
-                    {t('Edit service schedule')}
+                    {t('Edit Service Schedule')}
                   </summary>
                   <AmcScheduleForm
                     key={c.updated_at}
@@ -226,12 +226,12 @@ export default async function AmcPage({
               {w.can_manage && !c.successor_id ? (
                 <details>
                   <summary className="cursor-pointer">
-                    {t('Renew contract')}
+                    {t('Renew Contract')}
                   </summary>
                   <AmcContractForm contract={c} renew today={w.today} />
                 </details>
               ) : null}
-              <h2 className="text-body-strong">{t('Service visits')}</h2>
+              <h2 className="text-body-strong">{t('Service Visits')}</h2>
               {w.visits
                 .filter((v) => v.contract_id === c.id)
                 .map((v) => (
@@ -250,13 +250,13 @@ export default async function AmcPage({
                         rel="noreferrer"
                         className="text-brand underline"
                       >
-                        {t('View private visit report')}
+                        {t('View Private Visit Report')}
                       </a>
                     ) : null}
                     {w.can_manage ? (
                       <details>
                         <summary className="cursor-pointer">
-                          {t('Correct visit')}
+                          {t('Correct Visit')}
                         </summary>
                         <AmcVisitForm
                           key={v.updated_at}
@@ -271,7 +271,7 @@ export default async function AmcPage({
               {w.can_manage ? (
                 <details>
                   <summary className="cursor-pointer">
-                    {t('Record service visit')}
+                    {t('Record Service Visit')}
                   </summary>
                   <AmcVisitForm contractId={c.id} today={w.today} />
                 </details>

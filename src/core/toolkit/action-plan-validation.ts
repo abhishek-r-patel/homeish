@@ -40,10 +40,10 @@ export type ActionTaskStatus = (typeof ACTION_TASK_STATUSES)[number];
 export const ACTION_TASK_STATUS_LABELS: Readonly<
   Record<ActionTaskStatus, string>
 > = {
-  not_started: 'Not started',
-  in_progress: 'In progress',
+  not_started: 'Not Started',
+  in_progress: 'In Progress',
   done: 'Done',
-  blocked: 'Work held up',
+  blocked: 'Work Held Up',
 };
 
 export const ACTION_TIMELINES = [

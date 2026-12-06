@@ -21,7 +21,7 @@ import { getPollElection } from '@/modules/poll/server/election-operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {
-  title: 'Official election | Homeish',
+  title: 'Official Election | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -72,7 +72,7 @@ export default async function PollElectionAdminPage({
           className="text-brand underline"
           href={`/api/polls/elections/${election.id}/summary?format=pdf`}
         >
-          {t('Download election summary PDF')}
+          {t('Download Election Summary PDF')}
         </a>
         <ol className="grid gap-space-1 medium:grid-cols-4">
           {stages.map((stage) => (
@@ -91,7 +91,7 @@ export default async function PollElectionAdminPage({
       </header>
 
       {election.can_manage && election.stage === 'planning' ? (
-        <Card title={t('Election details')}>
+        <Card title={t('Election Details')}>
           <PollElectionEditorForm election={election} />
         </Card>
       ) : null}
@@ -101,16 +101,16 @@ export default async function PollElectionAdminPage({
         election.stage,
       ) ? (
         <div className="grid gap-space-5 medium:grid-cols-2">
-          <Card title={t('Next stage')}>
+          <Card title={t('Next Stage')}>
             <PollElectionStageForm election={election} />
           </Card>
-          <Card title={t('Cancel election')}>
+          <Card title={t('Cancel Election')}>
             <PollElectionCancelForm election={election} />
           </Card>
         </div>
       ) : null}
       <div className="grid gap-space-5 medium:grid-cols-2">
-        <Card title={t('Returning officer')}>
+        <Card title={t('Returning Officer')}>
           {election.can_manage ? (
             <PollElectionOfficerForm election={election} />
           ) : election.officer ? (
@@ -124,7 +124,7 @@ export default async function PollElectionAdminPage({
             <p>{t('No returning officer assigned.')}</p>
           )}
         </Card>
-        <Card title={t('Assistants and observers')}>
+        <Card title={t('Assistants and Observers')}>
           {election.can_manage ? (
             <PollElectionHelpersForm election={election} />
           ) : null}
@@ -137,14 +137,14 @@ export default async function PollElectionAdminPage({
           </ul>
         </Card>
       </div>
-      <Card title={t('Owner voter list')}>
+      <Card title={t('Owner Voter List')}>
         {election.can_manage ? (
           <PollElectionVotersCard election={election} />
         ) : (
           <p>{t('{count} listed voters', { count: election.voter_count })}</p>
         )}
       </Card>
-      <Card title={t('Advisory schedule — not legal deadlines')}>
+      <Card title={t('Advisory Schedule — Not Legal Deadlines')}>
         {election.can_manage ? (
           <PollElectionScheduleForm election={election} />
         ) : (
@@ -159,12 +159,12 @@ export default async function PollElectionAdminPage({
         )}
       </Card>
       <div className="grid gap-space-5 medium:grid-cols-2">
-        <Card title={t('Election sources')}>
+        <Card title={t('Election Sources')}>
           {election.can_manage ? (
             <PollElectionSourceForm election={election} />
           ) : null}
         </Card>
-        <Card title={t('Election cost')}>
+        <Card title={t('Election Cost')}>
           <p className="mb-space-3 font-semibold">
             {formatLocalizedCurrency(election.total_cost_paise, locale)}
           </p>
@@ -185,7 +185,7 @@ export default async function PollElectionAdminPage({
         <p>{t('{count} disputes', { count: election.dispute_count })}</p>
       </Card>
       {election.outside_results.length ? (
-        <Card title={t('Recorded result — held outside the app')}>
+        <Card title={t('Recorded Result — Held Outside the App')}>
           <ul className="grid gap-space-2">
             {election.outside_results.map((result) => (
               <li key={result.id}>

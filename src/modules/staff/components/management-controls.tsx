@@ -52,7 +52,7 @@ export function StaffApprovalSetting({
       input={(formData) => ({
         residentApprovalRequired: formData.get('approvalRequired') === 'on',
       })}
-      submitLabel={t('Save approval setting')}
+      submitLabel={t('Save Approval Setting')}
       submitVariant="secondary"
     >
       <label className="flex min-h-11 items-center gap-space-2 text-body">
@@ -61,7 +61,7 @@ export function StaffApprovalSetting({
           name="approvalRequired"
           type="checkbox"
         />
-        {t('Require administrator approval for resident registrations')}
+        {t('Require Administrator Approval for Resident Registrations')}
       </label>
     </StaffActionForm>
   );
@@ -93,7 +93,7 @@ export function SocietyStaffShiftForm({
         attendanceDate: formData.get('attendanceDate'),
         status: formData.get('status'),
       })}
-      submitLabel={t('Save {name} attendance', { name: staffName })}
+      submitLabel={t('Save {name} Attendance', { name: staffName })}
       submitVariant="secondary"
     >
       <label

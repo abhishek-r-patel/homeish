@@ -74,10 +74,10 @@ export function CommunityMarketplaceView({
           className={COMMUNITY_PRIMARY_LINK_CLASS}
           href="/community/marketplace/new"
         >
-          {t('New listing')}
+          {t('New Listing')}
         </Link>
         <Link className={COMMUNITY_LINK_CLASS} href="/community/mine">
-          {t('My listings')}
+          {t('My Listings')}
         </Link>
       </div>
       <nav
@@ -111,7 +111,7 @@ export function CommunityMarketplaceView({
           id={`${id}-search`}
           name="q"
           type="search"
-          label={t('Search listings')}
+          label={t('Search Listings')}
           defaultValue={filter.search ?? ''}
           maxLength={COMMUNITY_SEARCH_MAX}
           autoComplete="off"
@@ -124,8 +124,8 @@ export function CommunityMarketplaceView({
         <EmptyState
           title={t(
             filter.search || filter.type
-              ? 'No matching listings'
-              : 'No listings yet',
+              ? 'No Matching Listings'
+              : 'No Listings Yet',
           )}
           description={t(
             filter.search || filter.type

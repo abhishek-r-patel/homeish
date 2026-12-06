@@ -48,7 +48,7 @@ export function CheckpointForm({
       submitLabel={
         checkpoint
           ? t('Save {name}', { name: checkpoint.name })
-          : t('Add checkpoint')
+          : t('Add Checkpoint')
       }
       input={(form, clientRequestId) =>
         patrolCheckpointInputSchema.parse({
@@ -63,7 +63,7 @@ export function CheckpointForm({
       <TextInput
         id={`${id}-name`}
         name="name"
-        label={t('Checkpoint name')}
+        label={t('Checkpoint Name')}
         helpText={t('For example Main gate, Tower B terrace or Pump room.')}
         required
         maxLength={80}
@@ -73,7 +73,7 @@ export function CheckpointForm({
       <TextInput
         id={`${id}-location`}
         name="locationNote"
-        label={t('Where the sticker is (optional)')}
+        label={t('Where the Sticker Is (Optional)')}
         maxLength={200}
         defaultValue={checkpoint?.location_note ?? ''}
         autoComplete="off"
@@ -116,7 +116,7 @@ export function ScheduleForm({
       action={actions.saveSchedule}
       idempotent
       submitLabel={
-        schedule ? t('Save {name}', { name: schedule.name }) : t('Add schedule')
+        schedule ? t('Save {name}', { name: schedule.name }) : t('Add Schedule')
       }
       input={(form, clientRequestId) =>
         patrolScheduleInputSchema.parse({
@@ -137,7 +137,7 @@ export function ScheduleForm({
       <TextInput
         id={`${id}-name`}
         name="name"
-        label={t('Schedule name')}
+        label={t('Schedule Name')}
         helpText={t('For example Night shift.')}
         required
         maxLength={80}
@@ -146,14 +146,14 @@ export function ScheduleForm({
       />
       <TimePicker
         id={`${id}-start`}
-        label={t('Shift starts')}
+        label={t('Shift Starts')}
         required
         value={start}
         onChange={setStart}
       />
       <TimePicker
         id={`${id}-end`}
-        label={t('Shift ends')}
+        label={t('Shift Ends')}
         helpText={t('An end time before the start runs past midnight.')}
         required
         value={end}
@@ -165,7 +165,7 @@ export function ScheduleForm({
           name="interval"
           type="number"
           inputMode="numeric"
-          label={t('A round every')}
+          label={t('A Round Every')}
           required
           min={1}
           max={720}
@@ -187,7 +187,7 @@ export function ScheduleForm({
         name="grace"
         type="number"
         inputMode="numeric"
-        label={t('Grace period (minutes)')}
+        label={t('Grace Period (Minutes)')}
         helpText={t(
           'Extra time after a round ends before a checkpoint counts as missed.',
         )}
@@ -198,7 +198,7 @@ export function ScheduleForm({
       />
       <fieldset className="grid gap-space-1 border-0 p-0">
         <legend className="text-body-strong">
-          {t('Checkpoints in each round')}
+          {t('Checkpoints in Each Round')}
         </legend>
         {checkpoints.length === 0 ? (
           <p className="text-caption text-ink-muted">

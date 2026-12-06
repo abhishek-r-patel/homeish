@@ -76,7 +76,7 @@ function ReadingItem({
             <>
               {' · '}
               <Link className="text-brand underline" href="/bills">
-                {t('See your bills')}
+                {t('See Your Bills')}
               </Link>
             </>
           ) : null}
@@ -104,7 +104,7 @@ export function MeteringResidentView({
       <section className="grid min-w-0 gap-space-5">
         <h1 className="text-title font-semibold">{t('Meters')}</h1>
         <EmptyState
-          title={t('No unit linked to you yet')}
+          title={t('No Unit Linked to You Yet')}
           description={t(
             'Meters belong to units. Ask your society administrator to add you to your unit.',
           )}
@@ -121,7 +121,7 @@ export function MeteringResidentView({
     <section className="grid min-w-0 gap-space-5">
       <h1 className="text-title font-semibold">{t('Meters')}</h1>
       {!workspace.billing_enabled ? (
-        <Banner tone="info" title={t('Usage is not billed right now')}>
+        <Banner tone="info" title={t('Usage Is Not Billed Right Now')}>
           {t(
             'Readings are recorded for your information. Your society has not turned on billing for utilities.',
           )}
@@ -129,7 +129,7 @@ export function MeteringResidentView({
       ) : null}
 
       <Card
-        title={t('My meters')}
+        title={t('My Meters')}
         description={t('Water, electricity, DG and gas meters for your units.')}
       >
         {workspace.meters.length === 0 ? (
@@ -176,7 +176,7 @@ export function MeteringResidentView({
 
       {activeMeters.length > 0 ? (
         <Card
-          title={t('Send a reading')}
+          title={t('Send a Reading')}
           description={t(
             'Take a clear photo of the meter display. An administrator checks it before the usage counts.',
           )}
@@ -192,7 +192,7 @@ export function MeteringResidentView({
       ) : null}
 
       {pending.length > 0 ? (
-        <Card title={t('Waiting for review')}>
+        <Card title={t('Waiting for Review')}>
           <ul className="grid gap-space-3">
             {pending.map((reading) => (
               <ReadingItem
@@ -206,7 +206,7 @@ export function MeteringResidentView({
       ) : null}
 
       <Card
-        title={t('Reading history')}
+        title={t('Reading History')}
         description={t(
           'Usage is this reading minus the previous approved reading.',
         )}
@@ -229,7 +229,7 @@ export function MeteringResidentView({
       </Card>
 
       {workspace.rates.length > 0 ? (
-        <Card title={t('Current rates')}>
+        <Card title={t('Current Rates')}>
           <ul className="grid gap-space-2">
             {workspace.rates.map((rate) => (
               <li key={rate.meter_type} className="text-body">

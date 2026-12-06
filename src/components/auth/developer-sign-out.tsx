@@ -37,7 +37,7 @@ export function DeveloperSignOut() {
         </Banner>
       ) : null}
       <Button disabled={isPending} loading={isPending} onClick={signOut}>
-        Sign out
+        Sign Out
       </Button>
     </div>
   );

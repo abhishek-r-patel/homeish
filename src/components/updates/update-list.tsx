@@ -33,7 +33,7 @@ export function PlatformUpdateList({
     return (
       <EmptyState
         description={t('Published developer release notes will appear here.')}
-        title={t('Nothing new yet')}
+        title={t('Nothing New Yet')}
       />
     );
   }
@@ -82,7 +82,7 @@ export function PlatformUpdateList({
                   className="inline-flex min-h-12 items-center text-brand underline"
                   href={update.href}
                 >
-                  {t('Open related page')}
+                  {t('Open Related Page')}
                 </Link>
               ) : null}
               {!update.hasRead ? (
@@ -93,7 +93,7 @@ export function PlatformUpdateList({
                   type="button"
                   variant="secondary"
                 >
-                  {t('Mark as read')}
+                  {t('Mark as Read')}
                 </Button>
               ) : null}
             </div>

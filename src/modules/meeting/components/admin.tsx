@@ -99,7 +99,7 @@ export function MeetingAdminListView({
             className={MEETING_PRIMARY_LINK_CLASS}
             href="/admin/meetings/new"
           >
-            {t('New meeting')}
+            {t('New Meeting')}
           </Link>
         ) : null}
       </div>
@@ -108,13 +108,13 @@ export function MeetingAdminListView({
         className="flex flex-wrap gap-space-4"
       >
         <Link className={MEETING_LINK_CLASS} href="/admin/meetings/actions">
-          {t('My action items')}
+          {t('My Action Items')}
         </Link>
         <Link className={MEETING_LINK_CLASS} href="/admin/meetings/summary">
-          {t('Meeting summary')}
+          {t('Meeting Summary')}
         </Link>
         <Link className={MEETING_LINK_CLASS} href="/admin/meetings/settings">
-          {t('Meeting settings')}
+          {t('Meeting Settings')}
         </Link>
       </nav>
       <nav
@@ -142,7 +142,7 @@ export function MeetingAdminListView({
       {workspace.items.length === 0 ? (
         <EmptyState
           title={t(
-            status ? 'No meetings match this filter' : 'No meetings yet',
+            status ? 'No Meetings Match This Filter' : 'No Meetings Yet',
           )}
           description={t(
             workspace.canManage
@@ -152,7 +152,7 @@ export function MeetingAdminListView({
           action={
             workspace.canManage ? (
               <Link className={MEETING_LINK_CLASS} href="/admin/meetings/new">
-                {t('Create a meeting')}
+                {t('Create a Meeting')}
               </Link>
             ) : undefined
           }
@@ -165,7 +165,7 @@ export function MeetingAdminListView({
                 href={`/admin/meetings/${meeting.id}`}
                 title={
                   <span className="break-words">
-                    {meeting.title || t('Untitled draft')}
+                    {meeting.title || t('Untitled Draft')}
                   </span>
                 }
                 secondary={`${t(meeting.meetingType.toUpperCase())} · ${formatMeetingDateTime(meeting.startsAt, locale)} IST`}
@@ -214,7 +214,7 @@ export function MeetingAdminDetailView({
       <div className="grid gap-space-2">
         <div className="flex flex-wrap items-center gap-space-2">
           <h1 className="text-title font-semibold break-words">
-            {meeting.title || t('Untitled draft')}
+            {meeting.title || t('Untitled Draft')}
           </h1>
           <MeetingStatusChip status={meeting.status} />
         </div>
@@ -223,7 +223,7 @@ export function MeetingAdminDetailView({
         </p>
       </div>
       {!detail.canManage ? (
-        <Card title={t('Committee view')}>
+        <Card title={t('Committee View')}>
           <p className="text-body text-ink-muted">
             {t(
               meeting.status === 'held'
@@ -234,7 +234,7 @@ export function MeetingAdminDetailView({
         </Card>
       ) : null}
       {meeting.status === 'cancelled' ? (
-        <Banner title={t('This meeting was cancelled')} tone="warning">
+        <Banner title={t('This Meeting Was Cancelled')} tone="warning">
           {meeting.cancellationReason ?? t('No reason was recorded.')}
         </Banner>
       ) : null}
@@ -244,7 +244,7 @@ export function MeetingAdminDetailView({
           givenDays={meeting.noticeGivenDays}
         />
       ) : null}
-      <Card title={t('When and where')}>
+      <Card title={t('When and Where')}>
         <dl className="grid gap-space-2 text-body">
           <div>
             <dt className="text-caption text-ink-muted">{t('Starts (IST)')}</dt>
@@ -259,7 +259,7 @@ export function MeetingAdminDetailView({
             <dd className="break-words">{meeting.venue ?? t('Not set')}</dd>
           </div>
           <div>
-            <dt className="text-caption text-ink-muted">{t('Online link')}</dt>
+            <dt className="text-caption text-ink-muted">{t('Online Link')}</dt>
             <dd className="break-all">{meeting.onlineUrl ?? t('Not set')}</dd>
           </div>
           <div>
@@ -392,17 +392,17 @@ export function MeetingSettingsView({
       <SelectInput
         id={`${id}-owner-scope`}
         name="action_owner_scope"
-        label={t('Who can own action items')}
+        label={t('Who Can Own Action Items')}
         defaultValue={settings.action_owner_scope}
         disabled={!canManage}
         options={[
           {
             value: 'any_member',
-            label: t('Any resident, committee member or admin'),
+            label: t('Any Resident, Committee Member or Admin'),
           },
           {
             value: 'management',
-            label: t('Committee members and admins only'),
+            label: t('Committee Members and Admins Only'),
           },
         ]}
       />
@@ -414,7 +414,7 @@ export function MeetingSettingsView({
         {t('Back to Meetings')}
       </Link>
       <div className="grid gap-space-1">
-        <h1 className="text-title font-semibold">{t('Meeting settings')}</h1>
+        <h1 className="text-title font-semibold">{t('Meeting Settings')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Notice and quorum rules are warnings only. They are fixed on each meeting when it is scheduled.',
@@ -425,7 +425,7 @@ export function MeetingSettingsView({
         {canManage && action ? (
           <ModuleActionForm
             action={action}
-            submitLabel={t('Save settings')}
+            submitLabel={t('Save Settings')}
             successFeedback="toast"
             input={(form) => {
               const values = settingsFormSchema.parse(

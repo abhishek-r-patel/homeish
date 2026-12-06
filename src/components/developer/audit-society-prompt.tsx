@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/record-display';
 export function DeveloperAuditSocietyPrompt() {
   return (
     <Card
-      title="Choose one society"
+      title="Choose One Society"
       description="No audit entries are shown until a society is selected."
     >
       <p className="text-body text-ink-muted">

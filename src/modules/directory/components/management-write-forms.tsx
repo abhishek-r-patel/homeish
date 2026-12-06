@@ -121,7 +121,7 @@ export function AdminVehicleForm({
       {vehicle ? null : (
         <SelectInput
           id="admin-vehicle-target"
-          label={t('Resident and unit')}
+          label={t('Resident and Unit')}
           name="target"
           options={targetOptions(members, t)}
           placeholder={t('Choose an active occupant')}
@@ -131,7 +131,7 @@ export function AdminVehicleForm({
       <SelectInput
         defaultValue={vehicle?.vehicle_type ?? 'car'}
         id={`admin-vehicle-type-${vehicle?.id ?? 'new'}`}
-        label={t('Vehicle type')}
+        label={t('Vehicle Type')}
         name="vehicleType"
         options={[
           { label: t('Car'), value: 'car' },
@@ -144,7 +144,7 @@ export function AdminVehicleForm({
         autoComplete="off"
         defaultValue={vehicle?.registration_number}
         id={`admin-vehicle-registration-${vehicle?.id ?? 'new'}`}
-        label={t('Registration number')}
+        label={t('Registration Number')}
         maxLength={32}
         name="registrationNumber"
         required
@@ -152,12 +152,12 @@ export function AdminVehicleForm({
       <TextInput
         defaultValue={vehicle?.tag_number ?? ''}
         id={`admin-vehicle-tag-${vehicle?.id ?? 'new'}`}
-        label={t('Parking tag (optional)')}
+        label={t('Parking Tag (Optional)')}
         maxLength={40}
         name="tagNumber"
       />
       <Button disabled={pending} loading={pending} type="submit">
-        {t(vehicle ? 'Save vehicle' : 'Add vehicle')}
+        {t(vehicle ? 'Save Vehicle' : 'Add Vehicle')}
       </Button>
       <Message result={result} />
     </form>
@@ -193,7 +193,7 @@ export function AdminContactForm({
       {contact ? null : (
         <SelectInput
           id="admin-contact-target"
-          label={t('Resident and unit')}
+          label={t('Resident and Unit')}
           name="target"
           options={targetOptions(members, t)}
           placeholder={t('Choose an active occupant')}
@@ -203,7 +203,7 @@ export function AdminContactForm({
       <TextInput
         defaultValue={contact?.full_name}
         id={`admin-contact-name-${contact?.id ?? 'new'}`}
-        label={t('Contact name')}
+        label={t('Contact Name')}
         maxLength={120}
         name="fullName"
         required
@@ -220,13 +220,13 @@ export function AdminContactForm({
         autoComplete="tel"
         defaultValue={contact?.phone}
         id={`admin-contact-phone-${contact?.id ?? 'new'}`}
-        label={t('Phone number')}
+        label={t('Phone Number')}
         name="phone"
         required
         type="tel"
       />
       <Button disabled={pending} loading={pending} type="submit">
-        {t(contact ? 'Save contact' : 'Add emergency contact')}
+        {t(contact ? 'Save Contact' : 'Add Emergency Contact')}
       </Button>
       <Message result={result} />
     </form>
@@ -251,7 +251,7 @@ export function DeactivateVehicleForm({
         type="submit"
         variant="destructive"
       >
-        {t('Deactivate vehicle')}
+        {t('Deactivate Vehicle')}
       </Button>
       <Message result={result} />
     </form>
@@ -276,7 +276,7 @@ export function DeactivateContactForm({
         type="submit"
         variant="destructive"
       >
-        {t('Deactivate contact')}
+        {t('Deactivate Contact')}
       </Button>
       <Message result={result} />
     </form>

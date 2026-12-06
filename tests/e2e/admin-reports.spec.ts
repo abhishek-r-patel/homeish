@@ -5,30 +5,30 @@ test('shows monthly collection with totals, a blank percent for unbilled months 
   page,
 }) => {
   await page.goto('/fixtures/admin-reports?view=collection');
-  const report = page.getByRole('region', { name: 'Monthly collection' });
+  const report = page.getByRole('region', { name: 'Monthly Collection' });
   await expect(report.getByText('Rs. 95000.00').first()).toBeVisible();
   await expect(report.getByText('94.7%').first()).toBeVisible();
   await expect(
     report.getByRole('img', {
-      name: 'Amount billed vs collected each month.',
+      name: 'Amount Billed vs Collected Each Month.',
     }),
   ).toBeVisible();
-  const table = report.getByRole('table', { name: 'Monthly collection' });
+  const table = report.getByRole('table', { name: 'Monthly Collection' });
   await expect(table.getByRole('row')).toHaveCount(3);
   await expect(table.getByRole('row').last()).toContainText('—');
   await expect(
-    report.getByRole('link', { name: 'This financial year' }),
+    report.getByRole('link', { name: 'This Financial Year' }),
   ).toHaveAttribute('href', /period=fy/);
   await expect(
-    report.getByRole('link', { name: 'Last 12 months' }),
+    report.getByRole('link', { name: 'Last 12 Months' }),
   ).toHaveAttribute('aria-current', 'true');
   await expect(
-    report.getByRole('link', { name: 'Download monthly collection CSV' }),
+    report.getByRole('link', { name: 'Download Monthly Collection CSV' }),
   ).toHaveAttribute('href', '/api/billing/monthly-collection?period=12m');
 
   await page.goto('/fixtures/admin-reports?view=collection&state=committee');
   await expect(
-    page.getByRole('link', { name: 'Download monthly collection CSV' }),
+    page.getByRole('link', { name: 'Download Monthly Collection CSV' }),
   ).toHaveCount(0);
 });
 
@@ -39,7 +39,7 @@ test('lists units with unpaid dues and asks before downloading contact details',
   await expect(
     page.getByText('Purpose: dues follow-up by the admin.', { exact: false }),
   ).toBeVisible();
-  const table = page.getByRole('table', { name: 'Dues follow-up' });
+  const table = page.getByRole('table', { name: 'Dues Follow-up' });
   await expect(table.getByRole('row')).toHaveCount(3);
   await expect(table.getByRole('link', { name: 'A-101' })).toHaveAttribute(
     'href',
@@ -49,10 +49,10 @@ test('lists units with unpaid dues and asks before downloading contact details',
   await expect(table).toContainText('No active owner or tenant');
 
   await page
-    .getByRole('button', { name: 'Download follow-up list CSV' })
+    .getByRole('button', { name: 'Download Follow-up List CSV' })
     .click();
   const dialog = page.getByRole('dialog', {
-    name: 'Download contact details?',
+    name: 'Download Contact Details?',
   });
   await expect(dialog).toContainText('Keep it private');
   await dialog.getByRole('button', { name: 'Cancel' }).click();
@@ -68,16 +68,16 @@ test('lists units with unpaid dues and asks before downloading contact details',
     }),
   );
   await page
-    .getByRole('button', { name: 'Download follow-up list CSV' })
+    .getByRole('button', { name: 'Download Follow-up List CSV' })
     .click();
   const download = page.waitForEvent('download');
   await dialog.getByRole('button', { name: 'Download CSV' }).click();
   expect((await download).suggestedFilename()).toBe('dues-follow-up.csv');
 
   await page.goto('/fixtures/admin-reports?view=follow-up&state=empty');
-  await expect(page.getByText('No unpaid dues')).toBeVisible();
+  await expect(page.getByText('No Unpaid Dues')).toBeVisible();
   await expect(
-    page.getByRole('button', { name: 'Download follow-up list CSV' }),
+    page.getByRole('button', { name: 'Download Follow-up List CSV' }),
   ).toHaveCount(0);
 });
 
@@ -86,17 +86,17 @@ test('summarises meetings and lists open action items by person without ranking'
 }) => {
   await page.goto('/fixtures/admin-reports?view=meeting');
   await expect(
-    page.getByRole('heading', { name: 'Meeting summary' }),
+    page.getByRole('heading', { name: 'Meeting Summary' }),
   ).toBeVisible();
   await expect(page.getByText('62.5%')).toBeVisible();
   const owners = page.getByRole('table', {
-    name: 'Open action items by person',
+    name: 'Open Action Items by Person',
   });
   await expect(owners.getByRole('row')).toHaveCount(3);
   await expect(owners.getByRole('row').nth(1)).toContainText('Ravi Shah');
 
   await page.goto('/fixtures/admin-reports?view=meeting&state=empty');
-  await expect(page.getByText('No open action items')).toBeVisible();
+  await expect(page.getByText('No Open Action Items')).toBeVisible();
   await expect(page.getByText('Not available')).toBeVisible();
 });
 

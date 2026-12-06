@@ -48,7 +48,7 @@ export function AmcExpirySettingsForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save settings')}
+      submitLabel={t('Save Settings')}
       successFeedback="toast"
       input={(data) => ({
         dueSoonDays: Number(data.get('dueSoonDays')),
@@ -57,7 +57,7 @@ export function AmcExpirySettingsForm({
     >
       <TextInput
         id={`${id}-due-soon`}
-        label={t('Due Soon window (days)')}
+        label={t('Due Soon Window (Days)')}
         name="dueSoonDays"
         type="number"
         min={2}
@@ -68,7 +68,7 @@ export function AmcExpirySettingsForm({
       />
       <TextInput
         id={`${id}-urgent`}
-        label={t('Urgent window (days)')}
+        label={t('Urgent Window (Days)')}
         name="urgentDays"
         type="number"
         min={1}
@@ -103,10 +103,10 @@ export function AmcContractForm({
       idempotent
       submitLabel={
         renew
-          ? t('Create successor contract')
+          ? t('Create Successor Contract')
           : contract
-            ? t('Save contract details')
-            : t('Add AMC contract')
+            ? t('Save Contract Details')
+            : t('Add AMC Contract')
       }
       input={(data) => ({
         contractId: renew ? null : (contract?.id ?? null),
@@ -127,7 +127,7 @@ export function AmcContractForm({
     >
       <TextInput
         id={`${id}-asset`}
-        label={t('Asset / service label')}
+        label={t('Asset / Service Label')}
         name="assetLabel"
         required
         maxLength={120}
@@ -135,7 +135,7 @@ export function AmcContractForm({
       />
       <TextInput
         id={`${id}-vendor`}
-        label={t('Vendor name')}
+        label={t('Vendor Name')}
         name="vendorName"
         required
         maxLength={120}
@@ -143,7 +143,7 @@ export function AmcContractForm({
       />
       <TextInput
         id={`${id}-contact`}
-        label={t('Vendor contact')}
+        label={t('Vendor Contact')}
         name="vendorContact"
         required
         maxLength={120}
@@ -151,7 +151,7 @@ export function AmcContractForm({
       />
       <TextInput
         id={`${id}-start`}
-        label={t('Contract start')}
+        label={t('Contract Start')}
         name="startDate"
         type="date"
         required
@@ -159,7 +159,7 @@ export function AmcContractForm({
       />
       <TextInput
         id={`${id}-end`}
-        label={t('Contract end')}
+        label={t('Contract End')}
         name="endDate"
         type="date"
         required
@@ -167,7 +167,7 @@ export function AmcContractForm({
       />
       <TextInput
         id={`${id}-cost`}
-        label={t('Contract cost in rupees')}
+        label={t('Contract Cost in Rupees')}
         name="costRupees"
         inputMode="decimal"
         required
@@ -175,14 +175,14 @@ export function AmcContractForm({
       />
       <TextInput
         id={`${id}-terms`}
-        label={t('Payment terms')}
+        label={t('Payment Terms')}
         name="paymentTerms"
         maxLength={1000}
         defaultValue={contract?.payment_terms ?? ''}
       />
       <TextInput
         id={`${id}-frequency`}
-        label={t('Service visit frequency')}
+        label={t('Service Visit Frequency')}
         name="visitFrequency"
         required
         maxLength={120}
@@ -220,7 +220,7 @@ export function AmcScheduleForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save service schedule')}
+      submitLabel={t('Save Service Schedule')}
       input={(data) => {
         const services = String(data.get('servicesPerYear') ?? '').trim();
         return amcScheduleInputSchema.parse({
@@ -233,27 +233,27 @@ export function AmcScheduleForm({
       }}
     >
       <label htmlFor={`${id}-type`} className="grid min-w-0 gap-space-2">
-        {t('AMC type')}
+        {t('AMC Type')}
         <select
           id={`${id}-type`}
           name="amcType"
           defaultValue={contract.amc_type ?? ''}
           className="min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3"
         >
-          <option value="">{t('Not set')}</option>
+          <option value="">{t('Not Set')}</option>
           <option value="comprehensive">{t('Comprehensive')}</option>
           <option value="non_comprehensive">{t('Non-comprehensive')}</option>
         </select>
       </label>
       <label htmlFor={`${id}-category`} className="grid min-w-0 gap-space-2">
-        {t('Asset type')}
+        {t('Asset Type')}
         <select
           id={`${id}-category`}
           name="assetCategoryId"
           defaultValue={contract.asset_category_id ?? ''}
           className="min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3"
         >
-          <option value="">{t('Not set')}</option>
+          <option value="">{t('Not Set')}</option>
           {choices.map((category) => (
             <option key={category.id} value={category.id}>
               {category.name}
@@ -263,7 +263,7 @@ export function AmcScheduleForm({
       </label>
       <TextInput
         id={`${id}-services`}
-        label={t('Services per year (optional)')}
+        label={t('Services per Year (Optional)')}
         name="servicesPerYear"
         type="number"
         min={1}
@@ -296,7 +296,7 @@ export function AmcVisitForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t(visit ? 'Save visit correction' : 'Add service visit')}
+      submitLabel={t(visit ? 'Save Visit Correction' : 'Add Service Visit')}
       input={(data) => ({
         contractId,
         visitId: visit?.id ?? null,
@@ -310,7 +310,7 @@ export function AmcVisitForm({
       <TextInput
         id={`${id}-date`}
         name="visitDate"
-        label={t('Service visit date')}
+        label={t('Service Visit Date')}
         type="date"
         required
         max={today}
@@ -319,7 +319,7 @@ export function AmcVisitForm({
       <TextInput
         id={`${id}-summary`}
         name="summary"
-        label={t('Visit summary')}
+        label={t('Visit Summary')}
         required
         maxLength={2000}
         defaultValue={visit?.summary ?? ''}
@@ -327,7 +327,7 @@ export function AmcVisitForm({
       <TextInput
         id={`${id}-technician`}
         name="technician"
-        label={t('Technician name')}
+        label={t('Technician Name')}
         required
         maxLength={120}
         defaultValue={visit?.technician ?? ''}
@@ -357,21 +357,21 @@ export function AmcRequestLinkForm({
   return (
     <ModuleActionForm
       action={linkAmcRequestAction}
-      submitLabel={t('Save AMC link')}
+      submitLabel={t('Save AMC Link')}
       input={(data) => ({
         requestId,
         contractId: data.get('contractId') || null,
       })}
     >
       <label htmlFor={id} className="grid min-w-0 gap-space-2">
-        {t('AMC contract')}
+        {t('AMC Contract')}
         <select
           id={id}
           name="contractId"
           defaultValue={contractId ?? ''}
           className="min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3"
         >
-          <option value="">{t('Remove link')}</option>
+          <option value="">{t('Remove Link')}</option>
           {contracts.map((contract) => (
             <option key={contract.id} value={contract.id}>
               {contract.asset_label} ·{' '}

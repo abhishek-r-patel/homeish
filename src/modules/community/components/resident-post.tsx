@@ -53,12 +53,12 @@ function PostEditForm({
   return (
     <details className="min-w-0 rounded-md border border-rule p-space-3">
       <summary className="min-h-12 cursor-pointer content-center text-body-strong focus-visible:outline-2 focus-visible:outline-focus">
-        {t('Edit post')}
+        {t('Edit Post')}
       </summary>
       <div className="mt-space-3">
         <ModuleActionForm
           action={actions.updatePost}
-          submitLabel={t('Save changes')}
+          submitLabel={t('Save Changes')}
           submitDisabled={photos.uploading}
           input={() =>
             communityPostUpdateInputSchema.parse({
@@ -71,7 +71,7 @@ function PostEditForm({
         >
           <TextAreaInput
             id={`${id}-body`}
-            label={t('Your post')}
+            label={t('Your Post')}
             required
             rows={4}
             maxLength={COMMUNITY_POST_BODY_MAX}
@@ -143,7 +143,7 @@ export function CommunityPostView({
         <CommunityPhotoGallery
           paths={paths}
           photoUrls={photoUrls}
-          label={t('Post photos')}
+          label={t('Post Photos')}
         />
       </article>
       {editable && post.version && (!mute || mute.canEditPending) ? (
@@ -162,7 +162,7 @@ export function CommunityPostView({
       {canWithdraw ? (
         <ModuleActionForm
           action={actions.withdrawPost}
-          submitLabel={t('Delete my post')}
+          submitLabel={t('Delete My Post')}
           confirmMessage={t(
             'Delete your post? Its replies and photos are deleted too.',
           )}
@@ -176,7 +176,7 @@ export function CommunityPostView({
           targetType="post"
           targetId={post.id}
           action={actions.report}
-          noun="post"
+          noun="Post"
         />
       ) : null}
       {reportable && mute && !mute.canReport ? (

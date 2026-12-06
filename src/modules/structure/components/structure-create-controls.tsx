@@ -43,7 +43,7 @@ export function CreateBlockForm() {
     >
       <TextInput
         id="block-name"
-        label={t('Block name')}
+        label={t('Block Name')}
         maxLength={60}
         minLength={1}
         name="name"
@@ -89,7 +89,7 @@ export function CreateUnitForm({ blocks }: { blocks: readonly Block[] }) {
           id="unit-block"
           name="blockId"
         >
-          <option value="">{t('No block')}</option>
+          <option value="">{t('No Block')}</option>
           {blocks
             .filter(({ active }) => active)
             .map((block) => (
@@ -101,7 +101,7 @@ export function CreateUnitForm({ blocks }: { blocks: readonly Block[] }) {
       </label>
       <TextInput
         id="unit-number"
-        label={t('Unit number')}
+        label={t('Unit Number')}
         maxLength={20}
         minLength={1}
         name="number"
@@ -115,13 +115,13 @@ export function CreateUnitForm({ blocks }: { blocks: readonly Block[] }) {
       />
       <TextInput
         id="unit-type"
-        label={t('Unit type')}
+        label={t('Unit Type')}
         maxLength={30}
         name="unitType"
       />
       <TextInput
         id="unit-area"
-        label={t('Area (sq ft)')}
+        label={t('Area (Sq Ft)')}
         min="0.01"
         name="areaSqft"
         step="0.01"

@@ -32,7 +32,7 @@ export function MajorWorksSpendTagForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Tag Accounts expense')}
+      submitLabel={t('Tag Accounts Expense')}
       input={(data) => ({
         projectId: project.id,
         entryId: data.get('entryId'),
@@ -41,7 +41,7 @@ export function MajorWorksSpendTagForm({
     >
       <SelectInput
         id={`${id}-entry`}
-        label={t('Accounts expense')}
+        label={t('Accounts Expense')}
         name="entryId"
         options={entries.map((entry) => ({
           value: entry.id,
@@ -52,7 +52,7 @@ export function MajorWorksSpendTagForm({
       />
       <AmountInput
         id={`${id}-amount`}
-        label={t('Amount to tag')}
+        label={t('Amount to Tag')}
         name="amountRupees"
         required
       />
@@ -74,7 +74,7 @@ export function MajorWorksSpendTagRemoveForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Remove tag')}
+      submitLabel={t('Remove Tag')}
       input={(data) => ({
         tagId: tag.id,
         reason: data.get('reason'),
@@ -82,7 +82,7 @@ export function MajorWorksSpendTagRemoveForm({
     >
       <TextAreaInput
         id={`${id}-reason`}
-        label={t('Removal reason')}
+        label={t('Removal Reason')}
         maxLength={500}
         minLength={5}
         name="reason"

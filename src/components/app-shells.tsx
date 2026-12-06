@@ -94,6 +94,7 @@ export type ShellNavigationItem = {
   label: string;
   moduleKey?: ModuleKey;
   section: string;
+  sectionHref?: string;
 };
 
 export const DEVELOPER_NAVIGATION: readonly ShellNavigationItem[] = [
@@ -112,7 +113,7 @@ export const DEVELOPER_NAVIGATION: readonly ShellNavigationItem[] = [
   {
     href: '/developer/whats-new',
     icon: 'N',
-    label: "What's new",
+    label: "What's New",
     section: 'Platform',
   },
   {
@@ -142,7 +143,15 @@ export const DEVELOPER_NAVIGATION: readonly ShellNavigationItem[] = [
 ];
 
 export function isActivePath(pathname: string, href: string) {
-  return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+  const isRoleHome = [
+    '/',
+    '/admin',
+    '/developer',
+    '/guard',
+    '/home',
+    '/housekeeping',
+  ].includes(href);
+  return pathname === href || (!isRoleHome && pathname.startsWith(`${href}/`));
 }
 
 const ROUTE_LABELS: Readonly<Record<string, string>> = {
@@ -170,7 +179,7 @@ const ROUTE_LABELS: Readonly<Record<string, string>> = {
   groups: 'Groups',
   health: 'Health',
   home: 'Home',
-  'home-services': 'Home services',
+  'home-services': 'Home Services',
   household: 'Household',
   housekeeping: 'Housekeeping',
   jobs: 'Jobs',
@@ -179,7 +188,7 @@ const ROUTE_LABELS: Readonly<Record<string, string>> = {
   meetings: 'Meetings',
   members: 'People',
   metering: 'Meters',
-  mine: 'My listings',
+  mine: 'My Listings',
   mutes: 'Mutes',
   new: 'New',
   notices: 'Notices',
@@ -203,7 +212,7 @@ const ROUTE_LABELS: Readonly<Record<string, string>> = {
   units: 'Units',
   tenancy: 'Tenancy',
   vendors: 'Vendors',
-  vehicle: 'Vehicle lookup',
+  vehicle: 'Vehicle Lookup',
   visitors: 'Visitors',
   users: 'Users',
   erase: 'Erase',
@@ -236,7 +245,7 @@ const DEVELOPER_ICONS: Readonly<Record<string, RemixLineIcon>> = {
 
 export function NavigationIcon({ item }: { item: ShellNavigationItem }) {
   if (item.moduleKey) {
-    return <ModuleIcon moduleKey={item.moduleKey} />;
+    return <ModuleIcon moduleKey={item.moduleKey} navigationHref={item.href} />;
   }
   const DeveloperIcon = DEVELOPER_ICONS[item.href];
   if (DeveloperIcon) {
@@ -258,13 +267,21 @@ export function normalizeRoleNavigation(
   role: SocietyRole,
   translate: Translate,
 ): ShellNavigationItem[] {
-  return items.map((item) => ({
-    href: item.href,
-    icon: item.moduleKey,
-    label: translate(item.label),
-    moduleKey: item.moduleKey,
-    section: translate(item.topic ?? item.section ?? 'Other'),
-  }));
+  return items.map((item) => {
+    const section = item.topic ?? item.section ?? 'Other';
+    return {
+      href: item.href,
+      icon: item.moduleKey,
+      label: translate(item.label),
+      moduleKey: item.moduleKey,
+      section: translate(section),
+      ...(role === 'admin' || role === 'committee'
+        ? {
+            sectionHref: `/admin/groups/${encodeURIComponent(section.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'))}`,
+          }
+        : {}),
+    };
+  });
 }
 
 export function Breadcrumbs({

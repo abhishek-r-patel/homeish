@@ -27,7 +27,7 @@ export default async function ProfilePage() {
       return (
         <ErrorPanel
           message="Sign in to view and update your account profile."
-          title="Profile unavailable"
+          title="Profile Unavailable"
         />
       );
     }

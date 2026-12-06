@@ -11,6 +11,7 @@ import {
 import { getAnalyticsMetric } from '@/modules/analytics/server/catalogue';
 import {
   analyticsModuleLabel,
+  formatAnalyticsItemLabel,
   formatAnalyticsValue,
   formatPeriod,
   formatRangeCaption,
@@ -99,7 +100,7 @@ function TrendTable({
     ]),
   );
   return (
-    <ScrollTable label={t('{label} table', { label })}>
+    <ScrollTable label={t('{label} Table', { label })}>
       <table className="w-full min-w-max border-collapse text-caption">
         <caption className="sr-only">
           {t('{label}, by month. {range}', {
@@ -167,6 +168,7 @@ function BreakdownList({ metric }: { metric: AnalyticsBreakdown }) {
     'metering.consumption',
     'home_services.providers',
     'home_services.ratings',
+    'staff.active_by_type',
   ].includes(metric.key);
   const [primary, ...others] = metric.series;
   if (metric.items.length === 0 || !primary) return <NoData />;
@@ -183,7 +185,9 @@ function BreakdownList({ metric }: { metric: AnalyticsBreakdown }) {
           <div className="flex flex-wrap items-baseline justify-between gap-x-space-3">
             <span className="min-w-0 break-words">
               <span className="sr-only">{index + 1}. </span>
-              {localizedItemLabels ? t(item.label) : item.label}
+              {localizedItemLabels
+                ? formatAnalyticsItemLabel(item.label, locale ?? 'en')
+                : item.label}
             </span>
             <span className="text-body-strong tabular-nums">
               <span className="sr-only">{t(primary.label)}: </span>

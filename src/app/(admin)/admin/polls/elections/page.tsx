@@ -18,7 +18,7 @@ import { loadPollPage } from '@/modules/poll/server/page-access';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Official elections | Homeish',
+  title: 'Official Elections | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -48,13 +48,13 @@ export default async function PollElectionsPage() {
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <div className="flex flex-wrap items-baseline justify-between gap-space-3">
-        <h1 className="text-title font-semibold">{t('Official elections')}</h1>
+        <h1 className="text-title font-semibold">{t('Official Elections')}</h1>
         {result.data.can_manage ? (
           <Link
             className="text-brand underline"
             href="/admin/polls/elections/new"
           >
-            {t('Start election')}
+            {t('Start Election')}
           </Link>
         ) : null}
       </div>
@@ -65,14 +65,14 @@ export default async function PollElectionsPage() {
       </p>
       {settings ? (
         <>
-          <Card title={t('Official voting')}>
+          <Card title={t('Official Voting')}>
             <PollOfficialVotingForm settings={settings} />
           </Card>
-          <Card title={t('Election defaults')}>
+          <Card title={t('Election Defaults')}>
             <PollElectionSettingsForm settings={settings} />
           </Card>
           {documents.length ? (
-            <Card title={t('Recorded result — held outside the app')}>
+            <Card title={t('Recorded Result — Held Outside the App')}>
               <PollElectionOutsideForm documents={documents} />
             </Card>
           ) : null}

@@ -73,14 +73,14 @@ function SosCancelControl({
   return (
     <div className="grid gap-space-2">
       <Button variant="secondary" onClick={() => setOpen(true)}>
-        {t('Cancel — raised by mistake')}
+        {t('Cancel — Raised by Mistake')}
       </Button>
       <ActionMessage result={result} />
       <ConfirmDialog
         id={`${id}-cancel`}
         open={open}
         onOpenChange={setOpen}
-        title={t('Cancel this SOS?')}
+        title={t('Cancel This SOS?')}
         description={t(
           'Responders will be told it was raised by mistake. This is recorded.',
         )}
@@ -115,7 +115,7 @@ function SosRespondControls({
           loading={acknowledge.pending}
           onClick={() => acknowledge.run({ alertId: alert.id })}
         >
-          {t('Acknowledge — I am responding')}
+          {t('Acknowledge — I Am Responding')}
         </Button>
         <ActionMessage result={acknowledge.result} />
       </div>
@@ -126,7 +126,7 @@ function SosRespondControls({
     <div className="grid gap-space-4 medium:grid-cols-2">
       <ModuleActionForm
         action={actions.update}
-        submitLabel={t('Post update')}
+        submitLabel={t('Post Update')}
         input={(form) =>
           sosUpdateInputSchema.parse({
             alertId: alert.id,
@@ -137,7 +137,7 @@ function SosRespondControls({
         <TextAreaInput
           id={`${id}-update`}
           name="note"
-          label={t('Update for the raiser')}
+          label={t('Update for the Raiser')}
           maxLength={SOS_UPDATE_MAX}
           rows={2}
           required
@@ -156,7 +156,7 @@ function SosRespondControls({
       >
         <SelectInput
           id={`${id}-reason`}
-          label={t('Close reason')}
+          label={t('Close Reason')}
           value={reason}
           onChange={(event) =>
             setReason(sosCloseReasonSchema.parse(event.currentTarget.value))
@@ -170,7 +170,7 @@ function SosRespondControls({
           id={`${id}-close-note`}
           name="note"
           label={
-            noteRequired ? t('Closing note') : t('Closing note (optional)')
+            noteRequired ? t('Closing Note') : t('Closing Note (Optional)')
           }
           maxLength={SOS_UPDATE_MAX}
           rows={2}

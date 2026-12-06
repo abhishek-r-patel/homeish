@@ -79,7 +79,7 @@ export function ExpenseFundAllocationForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Confirm allocation')}
+      submitLabel={t('Confirm Allocation')}
       submitDisabled={!validAmounts || overTotal}
       input={() => {
         const allocations: {
@@ -155,7 +155,7 @@ export function ExpenseFundBulkSuggestionsForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Confirm selected suggestions')}
+      submitLabel={t('Confirm Selected Suggestions')}
       submitDisabled={selected.size === 0}
       input={() => ({
         items: entries

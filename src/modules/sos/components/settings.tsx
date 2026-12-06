@@ -42,14 +42,14 @@ export function SosSettingsForm({
   );
   return (
     <Card
-      title={t('Who gets SOS alerts')}
+      title={t('Who Gets SOS Alerts')}
       description={t(
         'Recipients see a banner on every screen until they dismiss it. Alerts are in-app only; there are no SMS or calls.',
       )}
     >
       <ModuleActionForm
         action={action}
-        submitLabel={t('Save recipients')}
+        submitLabel={t('Save Recipients')}
         submitDisabled={!guards && !admins && !committee}
         input={() =>
           sosSettingsInputSchema.parse({
@@ -62,7 +62,7 @@ export function SosSettingsForm({
       >
         <SwitchInput
           id={`${id}-guards`}
-          label={t('All guards')}
+          label={t('All Guards')}
           checked={guards}
           onChange={(event) => setGuards(event.currentTarget.checked)}
         />
@@ -74,13 +74,13 @@ export function SosSettingsForm({
         />
         <SwitchInput
           id={`${id}-committee`}
-          label={t('Committee members')}
+          label={t('Committee Members')}
           checked={committee}
           onChange={(event) => setCommittee(event.currentTarget.checked)}
         />
         <SelectInput
           id={`${id}-scope`}
-          label={t('Also alert residents')}
+          label={t('Also Alert Residents')}
           helpText={t('Floor matching skips units without a floor number.')}
           value={scope}
           onChange={(event) =>
@@ -117,7 +117,7 @@ function SosContactForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={contact ? t('Save contact') : t('Add contact')}
+      submitLabel={contact ? t('Save Contact') : t('Add Contact')}
       input={(form) =>
         sosContactInputSchema.parse({
           contactId: contact?.id ?? null,
@@ -138,7 +138,7 @@ function SosContactForm({
       <TextInput
         id={`${id}-phone`}
         name="phone"
-        label={t('Phone number')}
+        label={t('Phone Number')}
         type="tel"
         inputMode="tel"
         required
@@ -148,7 +148,7 @@ function SosContactForm({
       <TextInput
         id={`${id}-order`}
         name="sortOrder"
-        label={t('Display order')}
+        label={t('Display Order')}
         type="number"
         min={0}
         max={999}
@@ -176,7 +176,7 @@ export function SosContactManager({
   );
   return (
     <Card
-      title={t('Manage emergency contacts')}
+      title={t('Manage Emergency Contacts')}
       description={t(
         'Shown to everyone on the SOS screens. Archived contacts are hidden but kept.',
       )}
@@ -242,8 +242,8 @@ export function SosContactManager({
           ))}
         </ul>
         <ActionMessage result={archive.result} />
-        <section aria-label={t('Add a contact')} className="grid gap-space-2">
-          <h3 className="text-body-strong">{t('Add a contact')}</h3>
+        <section aria-label={t('Add a Contact')} className="grid gap-space-2">
+          <h3 className="text-body-strong">{t('Add a Contact')}</h3>
           <SosContactForm action={actions.saveContact} nextOrder={nextOrder} />
         </section>
       </div>

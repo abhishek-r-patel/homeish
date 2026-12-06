@@ -26,6 +26,7 @@ export function CommunityAdminItemPanels({
   const { locale, translate: t } = useUiTranslator();
   const { item, reports } = detail;
   const noun = t(COMMUNITY_TARGET_LABELS[targetType].toLowerCase());
+  const actionNoun = t(COMMUNITY_TARGET_LABELS[targetType]);
   const removable = ['approved', 'hidden', 'visible'].includes(item.status);
   const openReports = reports.filter((report) => report.status === 'open');
   return (
@@ -42,14 +43,14 @@ export function CommunityAdminItemPanels({
                 targetId={item.id}
                 action={actions.moderate}
                 decision="approve"
-                submitLabel={t('Approve {item}', { item: noun })}
+                submitLabel={t('Approve {item}', { item: actionNoun })}
               />
               <ModerateForm
                 targetType={targetType}
                 targetId={item.id}
                 action={actions.moderate}
                 decision="reject"
-                submitLabel={t('Reject {item}', { item: noun })}
+                submitLabel={t('Reject {item}', { item: actionNoun })}
                 reasonLabel={t('Why is it not approved?')}
               />
             </>
@@ -60,7 +61,7 @@ export function CommunityAdminItemPanels({
               targetId={item.id}
               action={actions.moderate}
               decision="restore"
-              submitLabel={t('Restore {item}', { item: noun })}
+              submitLabel={t('Restore {item}', { item: actionNoun })}
               confirmMessage={t(
                 'Restore this {item}? Open reports are dismissed and residents can see it again.',
                 { item: noun },
@@ -74,7 +75,7 @@ export function CommunityAdminItemPanels({
               targetId={item.id}
               action={actions.moderate}
               decision="remove"
-              submitLabel={t('Remove {item}', { item: noun })}
+              submitLabel={t('Remove {item}', { item: actionNoun })}
               confirmMessage={t(
                 'Remove this {item}? Residents will no longer see it, and it is erased after 30 days.',
                 { item: noun },
@@ -94,7 +95,7 @@ export function CommunityAdminItemPanels({
         className="grid min-w-0 gap-space-3"
       >
         <h2 id="item-reports" className="text-heading">
-          {t('Reports ({count} open)', {
+          {t('Reports ({count} Open)', {
             count: formatLocalizedNumber(openReports.length, locale ?? 'en'),
           })}
         </h2>

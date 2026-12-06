@@ -114,20 +114,20 @@ function UnitRsvpForm({
       <RadioGroup
         id={`${id}-status`}
         name={`${id}-status`}
-        label={t('Is {label} coming?', { label: unit.label })}
+        label={t('Is {label} Coming?', { label: unit.label })}
         value={status}
         onChange={(value) =>
           setStatus(value === 'not_going' ? 'not_going' : 'going')
         }
         options={[
           { value: 'going', label: t('Going') },
-          { value: 'not_going', label: t('Not going') },
+          { value: 'not_going', label: t('Not Going') },
         ]}
       />
       {status === 'going' ? (
         <TextInput
           id={`${id}-headcount`}
-          label={t('How many people are coming?')}
+          label={t('How Many People Are Coming?')}
           type="number"
           inputMode="numeric"
           min={1}

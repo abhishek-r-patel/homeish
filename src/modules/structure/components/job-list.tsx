@@ -79,7 +79,7 @@ export function JobList({ rows }: { rows: readonly JobRow[] }) {
 
   return (
     <DataTable
-      caption={t('Society jobs')}
+      caption={t('Society Jobs')}
       columns={columns}
       getRowHref={(job) => `/admin/jobs/${job.id}`}
       getRowId={(job) => job.id}

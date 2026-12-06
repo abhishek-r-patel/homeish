@@ -7,27 +7,27 @@ test('admin logs a contact, sees the overdue follow-up and closes it', async ({
 }) => {
   await page.goto('/fixtures/communication');
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Contact log' }),
+    page.getByRole('heading', { level: 1, name: 'Contact Log' }),
   ).toBeVisible();
 
   const overdue = page.getByRole('listitem', {
     name: 'Contact on 12 Nov 2026',
   });
-  await expect(overdue).toContainText('Follow-up overdue');
+  await expect(overdue).toContainText('Follow-up Overdue');
   await expect(overdue).toContainText('Lift noise (Open)');
 
-  await page.getByRole('button', { name: 'Add contact' }).click();
-  await page.getByLabel('Contact type').selectOption('query');
+  await page.getByRole('button', { name: 'Add Contact' }).click();
+  await page.getByLabel('Contact Type').selectOption('query');
   await page.getByLabel('Unit').selectOption({ label: 'B-204' });
   await page
     .getByLabel('Summary')
     .fill('Asked when the water tank is cleaned.');
   await page.getByLabel('Status').selectOption('follow_up');
-  await page.getByRole('button', { name: 'Add contact' }).last().click();
+  await page.getByRole('button', { name: 'Add Contact' }).last().click();
   await expect(page.getByText('Choose a follow-up date.')).toBeVisible();
 
-  await page.getByLabel('Follow-up date').fill('2026-11-25');
-  await page.getByRole('button', { name: 'Add contact' }).last().click();
+  await page.getByLabel('Follow-up Date').fill('2026-11-25');
+  await page.getByRole('button', { name: 'Add Contact' }).last().click();
 
   await expect(
     page.getByRole('status').filter({ hasText: 'Contact saved.' }),
@@ -35,19 +35,19 @@ test('admin logs a contact, sees the overdue follow-up and closes it', async ({
   const added = page.getByRole('listitem', { name: 'Contact on 20 Nov 2026' });
   await expect(added).toContainText('B-204');
   await expect(added).toContainText('Follow-up');
-  await expect(added).not.toContainText('Follow-up overdue');
+  await expect(added).not.toContainText('Follow-up Overdue');
 
   await overdue.getByRole('button', { name: 'Update' }).click();
   await overdue.getByLabel('Status').selectOption('closed');
-  await overdue.getByRole('button', { name: 'Save contact' }).click();
+  await overdue.getByRole('button', { name: 'Save Contact' }).click();
   await expect(overdue).toContainText('Closed');
-  await expect(overdue).not.toContainText('Follow-up overdue');
+  await expect(overdue).not.toContainText('Follow-up Overdue');
   await expect(overdue.getByLabel('Summary')).toHaveCount(0);
   await expect(
     page.getByRole('status').filter({ hasText: 'Contact saved.' }),
   ).toBeVisible();
   await page.getByLabel('Fixture role').selectOption('committee');
-  await expect(page.getByRole('button', { name: 'Add contact' })).toHaveCount(
+  await expect(page.getByRole('button', { name: 'Add Contact' })).toHaveCount(
     0,
   );
   await expect(
@@ -67,15 +67,15 @@ test('the dashboard shows each figure with its definition and hides switched-off
     'Drafts and scheduled notices waiting to be posted.',
   );
   await expect(
-    page.getByRole('region', { name: 'Service requests' }),
+    page.getByRole('region', { name: 'Service Requests' }),
   ).toContainText('2.5');
   await expect(page.getByRole('region', { name: 'Events' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /Open now/ })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: /Open Now/ })).toHaveAttribute(
     'href',
     '/admin/contact-log?status=open',
   );
-  await expect(page.getByRole('link', { name: 'Next month' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Next Month' })).toHaveCount(0);
   await expect(
-    page.getByRole('link', { name: 'Previous month' }),
+    page.getByRole('link', { name: 'Previous Month' }),
   ).toHaveAttribute('href', '/admin/communication?month=2026-10');
 });

@@ -20,7 +20,7 @@ function VendorList({ workspace }: { workspace: VendorWorkspace }) {
   if (workspace.vendors.length === 0) {
     return (
       <EmptyState
-        title={t('No vendors yet')}
+        title={t('No Vendors Yet')}
         description={t(
           workspace.can_manage
             ? 'Add the first vendor below.'
@@ -67,7 +67,7 @@ function RequestList({ workspace }: { workspace: VendorWorkspace }) {
   if (workspace.requests.length === 0) {
     return (
       <EmptyState
-        title={t('No purchase requests yet')}
+        title={t('No Purchase Requests Yet')}
         description={t(
           'Create a draft request below, add quotes and submit it for approval.',
         )}
@@ -159,12 +159,12 @@ export function VendorWorkspaceView({
       )}
       {registers ? <VendorSummaryStrip load={registers.summary} /> : null}
       <Card
-        title={t('Purchase requests')}
+        title={t('Purchase Requests')}
         description={t('Draft, submitted and decided requests, newest first.')}
       >
         <RequestList workspace={workspace} />
       </Card>
-      <Card title={t('New purchase request')}>
+      <Card title={t('New Purchase Request')}>
         <PurchaseRequestForm
           request={null}
           actions={actions}
@@ -178,7 +178,7 @@ export function VendorWorkspaceView({
       </div>
       {workspace.can_manage ? (
         <>
-          <Card title={t('Add a vendor')}>
+          <Card title={t('Add a Vendor')}>
             <VendorForm
               vendor={null}
               actions={actions}
@@ -187,7 +187,7 @@ export function VendorWorkspaceView({
           </Card>
           {workspace.can_edit_settings !== false ? (
             <Card
-              title={t('Approval settings')}
+              title={t('Approval Settings')}
               description={t(
                 'Changes apply to requests submitted from now on.',
               )}

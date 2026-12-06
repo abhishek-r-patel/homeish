@@ -2,7 +2,7 @@
 import { AdminVisitorsScreen } from '@/modules/visitor/components/admin-screen';
 
 export const metadata = {
-  title: 'Visitor management | Homeish',
+  title: 'Visitor Management | Homeish',
   robots: { index: false, follow: false },
 };
 

@@ -72,7 +72,7 @@ export async function ServiceRequestAdminScreen({
   if (!workspace.canReport) {
     return (
       <section className="grid min-w-0 gap-space-5">
-        <h1 className="text-title font-semibold">{t('Service requests')}</h1>
+        <h1 className="text-title font-semibold">{t('Service Requests')}</h1>
         <p className="text-body text-ink-muted">
           {t('You do not have access to the request administration workspace.')}
         </p>
@@ -85,7 +85,7 @@ export async function ServiceRequestAdminScreen({
     <section className="grid gap-space-5">
       <FeatureTabs items={featureTabs} />
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Service requests')}</h1>
+        <h1 className="text-title font-semibold">{t('Service Requests')}</h1>
         <p className="text-body text-ink-muted">
           {t('Triage requests, track service targets and manage categories.')}
         </p>
@@ -103,7 +103,7 @@ export async function ServiceRequestAdminScreen({
           </li>
           {(
             [
-              ['log', 'Log a request', workspace.canManage],
+              ['log', 'Log a Request', workspace.canManage],
               ['report', 'Report', true],
               ['rounds', 'Daily checks', workspace.canManage],
               ['categories', 'Categories', workspace.canManage],
@@ -134,7 +134,7 @@ export async function ServiceRequestAdminScreen({
           />
         </div>
       ) : tab === 'log' && workspace.canManage ? (
-        <Card className="min-w-0" title={t('Log a request')}>
+        <Card className="min-w-0" title={t('Log a Request')}>
           <ServiceRequestLogForm {...await getServiceRequestLogOptions()} />
         </Card>
       ) : tab === 'report' ? (
@@ -157,7 +157,7 @@ export async function ServiceRequestAdminScreen({
               ) : null}
               <section className="grid min-w-0 gap-space-3">
                 <h2 className="text-heading font-semibold">
-                  {t("Today's checklist")}
+                  {t("Today's Checklist")}
                 </h2>
                 <ServiceRequestRoundsChecklist
                   options={rounds.options}
@@ -166,7 +166,7 @@ export async function ServiceRequestAdminScreen({
               </section>
               <section className="grid min-w-0 gap-space-3">
                 <h2 className="text-heading font-semibold">
-                  {t('Check points')}
+                  {t('Check Points')}
                 </h2>
                 <ServiceRequestInspectionPointManager
                   points={rounds.today.points}
@@ -180,7 +180,7 @@ export async function ServiceRequestAdminScreen({
           {workspace.dashboard ? (
             <div className="grid gap-space-3 small:grid-cols-2 medium:grid-cols-4">
               <StatTile
-                label={t('Open requests')}
+                label={t('Open Requests')}
                 value={formatLocalizedNumber(
                   workspace.dashboard.total_open,
                   locale,
@@ -209,7 +209,7 @@ export async function ServiceRequestAdminScreen({
               />
             </div>
           ) : null}
-          <Card className="min-w-0" title={t('Filter requests')}>
+          <Card className="min-w-0" title={t('Filter Requests')}>
             <form className="flex flex-wrap items-end gap-space-3">
               <label
                 className="grid gap-space-1 text-body-strong"
@@ -222,7 +222,7 @@ export async function ServiceRequestAdminScreen({
                   id="admin-request-status"
                   name="status"
                 >
-                  <option value="">{t('All statuses')}</option>
+                  <option value="">{t('All Statuses')}</option>
                   {serviceRequestStatusSchema.options.map((value) => (
                     <option key={value} value={value}>
                       {value.replaceAll('_', ' ')}
@@ -241,7 +241,7 @@ export async function ServiceRequestAdminScreen({
                   id="admin-request-category"
                   name="categoryId"
                 >
-                  <option value="">{t('All categories')}</option>
+                  <option value="">{t('All Categories')}</option>
                   {workspace.categories.map((category) => (
                     <option key={category.id} value={category.id}>
                       {category.name}
@@ -261,9 +261,9 @@ export async function ServiceRequestAdminScreen({
                   name="sort"
                 >
                   <option value="default">
-                    {t('Overdue first, then newest')}
+                    {t('Overdue First, Then Newest')}
                   </option>
-                  <option value="votes">{t('Most upvoted')}</option>
+                  <option value="votes">{t('Most Upvoted')}</option>
                 </select>
               </label>
               <button
@@ -275,7 +275,7 @@ export async function ServiceRequestAdminScreen({
             </form>
           </Card>
           {workspace.dashboard?.by_category.length ? (
-            <Card className="min-w-0" title={t('Category performance')}>
+            <Card className="min-w-0" title={t('Category Performance')}>
               <ul className="grid gap-space-2">
                 {workspace.dashboard.by_category.map((category) => (
                   <li
@@ -305,7 +305,7 @@ export async function ServiceRequestAdminScreen({
             </Card>
           ) : null}
           {workspace.requests.length === 0 ? (
-            <Card title={t('No requests found')}>
+            <Card title={t('No Requests Found')}>
               <p className="text-body text-ink-muted">
                 {t('No service requests match these filters.')}
               </p>

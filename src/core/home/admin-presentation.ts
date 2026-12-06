@@ -3,27 +3,27 @@ import type { AdminActivityItem } from './admin-validation';
 
 // Keep in step with the allow-list in admin_home_admin_actions (DATABASE §3.13).
 export const ADMIN_ACTION_LABELS = {
-  'billing.payment.confirm': 'Payment confirmed',
-  'billing.payment.reject': 'Payment rejected',
-  'billing.bills.generate': 'Bills generated',
-  'notice.publish': 'Notice published',
-  'members.approve': 'Registration approved',
-  'members.reject': 'Registration rejected',
-  'members.deactivate': 'Member deactivated',
-  'members.changeRoles': 'Member roles changed',
-  'building_layout.save': 'Building layout saved',
-  'society_profile.update': 'Society profile updated',
-  'society.update_gate_settings': 'Gate settings updated',
-  'society.update_language_availability': 'Language settings updated',
-  'settings.update': 'Module settings updated',
-  'amc.settings.update': 'AMC settings updated',
-  'billing.settings.update': 'Billing settings updated',
-  'delivery.settings.update': 'Delivery settings updated',
-  'expense.settings.update': 'Expense settings updated',
-  'sos.settings.update': 'SOS settings updated',
-  'staff.settings.update': 'Staff settings updated',
-  'tenancy.settings.update': 'Tenancy settings updated',
-  'visitor.settings.update': 'Visitor settings updated',
+  'billing.payment.confirm': 'Payment Confirmed',
+  'billing.payment.reject': 'Payment Rejected',
+  'billing.bills.generate': 'Bills Generated',
+  'notice.publish': 'Notice Published',
+  'members.approve': 'Registration Approved',
+  'members.reject': 'Registration Rejected',
+  'members.deactivate': 'Member Deactivated',
+  'members.changeRoles': 'Member Roles Changed',
+  'building_layout.save': 'Building Layout Saved',
+  'society_profile.update': 'Society Profile Updated',
+  'society.update_gate_settings': 'Gate Settings Updated',
+  'society.update_language_availability': 'Language Settings Updated',
+  'settings.update': 'Module Settings Updated',
+  'amc.settings.update': 'AMC Settings Updated',
+  'billing.settings.update': 'Billing Settings Updated',
+  'delivery.settings.update': 'Delivery Settings Updated',
+  'expense.settings.update': 'Expense Settings Updated',
+  'sos.settings.update': 'SOS Settings Updated',
+  'staff.settings.update': 'Staff Settings Updated',
+  'tenancy.settings.update': 'Tenancy Settings Updated',
+  'visitor.settings.update': 'Visitor Settings Updated',
 } as const satisfies Record<string, string>;
 
 export function adminActionLabel(action: string): string {
@@ -33,12 +33,12 @@ export function adminActionLabel(action: string): string {
 }
 
 export const ADMIN_ACTIVITY_LABELS = {
-  request_opened: 'Request raised',
-  request_resolved: 'Request resolved',
-  notice_published: 'Notice published',
-  meeting_scheduled: 'Meeting scheduled',
-  meeting_held: 'Meeting held',
-  registration: 'New registration',
+  request_opened: 'Request Raised',
+  request_resolved: 'Request Resolved',
+  notice_published: 'Notice Published',
+  meeting_scheduled: 'Meeting Scheduled',
+  meeting_held: 'Meeting Held',
+  registration: 'New Registration',
 } as const satisfies Record<AdminActivityItem['kind'], string>;
 
 export function adminActivityLink(item: AdminActivityItem): string {

@@ -5,14 +5,14 @@ test('rejects a number that cannot be dialled and saves a valid list', async ({
   page,
 }) => {
   await page.goto('/fixtures/gate-contacts');
-  await page.getByLabel('Phone number').first().fill('--');
-  await page.getByRole('button', { name: 'Save gate numbers' }).click();
+  await page.getByLabel('Phone Number').first().fill('--');
+  await page.getByRole('button', { name: 'Save Gate Numbers' }).click();
   await expect(
     page.getByText('Enter a phone number with 3 to 15 digits.'),
   ).toBeVisible();
 
-  await page.getByLabel('Phone number').first().fill('+91 98765 43210');
-  await page.getByRole('button', { name: 'Save gate numbers' }).click();
+  await page.getByLabel('Phone Number').first().fill('+91 98765 43210');
+  await page.getByRole('button', { name: 'Save Gate Numbers' }).click();
   await expect(page.getByText('Gate numbers updated.')).toBeVisible();
   await expect(page.getByLabel('Saved gate contacts')).toContainText(
     'Main gate: +91 98765 43210',
@@ -28,7 +28,7 @@ test('dials one gate directly on resident home', async ({ page }) => {
 
 test('shows a named choice list for two gate numbers', async ({ page }) => {
   await page.goto('/fixtures/admin-home?state=gate');
-  await page.locator('summary').filter({ hasText: 'Call gate' }).click();
+  await page.locator('summary').filter({ hasText: 'Call Gate' }).click();
   await expect(page.getByRole('link', { name: /Main gate/ })).toHaveAttribute(
     'href',
     'tel:100',
@@ -41,7 +41,7 @@ test('shows a named choice list for two gate numbers', async ({ page }) => {
 
 test('offers the gate list beside visitor passes', async ({ page }) => {
   await page.goto('/fixtures/visitor-pass');
-  await page.locator('summary').filter({ hasText: 'Call gate' }).click();
+  await page.locator('summary').filter({ hasText: 'Call Gate' }).click();
   await expect(page.getByRole('link', { name: /Main gate/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /Back gate/ })).toBeVisible();
 });

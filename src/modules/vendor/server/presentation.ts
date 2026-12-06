@@ -41,19 +41,19 @@ export function paiseToRupeesInput(paise: number): string {
 
 export const VENDOR_REQUEST_STATUS_LABELS: Record<RequestStatus, string> = {
   draft: 'Draft',
-  submitted: 'Awaiting approval',
+  submitted: 'Awaiting Approval',
   approved: 'Approved',
   rejected: 'Rejected',
   cancelled: 'Cancelled',
 };
 
 export const VENDOR_EXPENSE_DRAFT_LABELS: Record<ExpenseDraftStatus, string> = {
-  created: 'Expense draft created and waiting for committee approval.',
-  skipped_disabled: 'No expense draft: the Expenses module is off.',
+  created: 'Expense Draft Created and Waiting for Committee Approval.',
+  skipped_disabled: 'No Expense Draft: the Expenses Module Is Off.',
   skipped_no_account:
     'No expense draft yet: add an active bank or cash account in Expenses, then retry.',
   skipped_no_category:
-    'No expense draft yet: add an expense category in Expenses, then retry.',
+    'No Expense Draft Yet: Add an Expense Category In Expenses, Then Retry.',
   skipped_month_closed:
     'No expense draft yet: this month is closed in Expenses. Reopen it, then retry.',
 };

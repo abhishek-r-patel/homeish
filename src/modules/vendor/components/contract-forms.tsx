@@ -84,10 +84,10 @@ export function ContractForm({
       idempotent={mode !== 'edit'}
       submitLabel={t(
         mode === 'renew'
-          ? 'Save renewal'
+          ? 'Save Renewal'
           : mode === 'edit'
-            ? 'Save contract'
-            : 'Add contract',
+            ? 'Save Contract'
+            : 'Add Contract',
       )}
       input={(form, clientRequestId) =>
         mode === 'renew'
@@ -117,7 +117,7 @@ export function ContractForm({
           required
           defaultValue=""
           options={[
-            { value: '', label: t('Choose a vendor') },
+            { value: '', label: t('Choose a Vendor') },
             ...(vendors ?? []).map((vendor) => ({
               value: vendor.id,
               label: vendor.name,
@@ -138,7 +138,7 @@ export function ContractForm({
         id={`${id}-start`}
         name="startDate"
         type="date"
-        label={t('Start date')}
+        label={t('Start Date')}
         required
         defaultValue={startDefault}
       />
@@ -146,14 +146,14 @@ export function ContractForm({
         id={`${id}-end`}
         name="endDate"
         type="date"
-        label={t('End date')}
+        label={t('End Date')}
         required
         defaultValue={endDefault}
       />
       <AmountInput
         id={`${id}-value`}
         name="annualValue"
-        label={t('Annual value')}
+        label={t('Annual Value')}
         required
         defaultValue={
           source ? paiseToRupeesInput(source.annual_value_paise) : ''
@@ -162,7 +162,7 @@ export function ContractForm({
       <SelectInput
         id={`${id}-frequency`}
         name="paymentFrequency"
-        label={t('Payment frequency')}
+        label={t('Payment Frequency')}
         required
         defaultValue={source?.payment_frequency ?? 'monthly'}
         options={VENDOR_PAYMENT_FREQUENCIES.map((value) => ({
@@ -182,7 +182,7 @@ export function ContractForm({
         type="number"
         min={0}
         max={365}
-        label={t('Notice period in days (optional)')}
+        label={t('Notice Period in Days (Optional)')}
         defaultValue={source?.notice_days?.toString() ?? ''}
       />
       <TextInput
@@ -191,14 +191,14 @@ export function ContractForm({
         type="number"
         min={1}
         max={31}
-        label={t('Default sanctioned days (optional)')}
+        label={t('Default Sanctioned Days (Optional)')}
         helpText={t('For agency staff checks, for example 26 days a month.')}
         defaultValue={source?.default_sanctioned_days?.toString() ?? ''}
       />
       <AmountInput
         id={`${id}-deduction`}
         name="deductionPerDay"
-        label={t('Deduction per missing day (optional)')}
+        label={t('Deduction per Missing Day (Optional)')}
         defaultValue={
           source?.deduction_per_day_paise
             ? paiseToRupeesInput(source.deduction_per_day_paise)
@@ -208,7 +208,7 @@ export function ContractForm({
       {mode === 'edit' && source?.document_path ? (
         <CheckboxInput
           id={`${id}-remove`}
-          label={t('Remove the current contract document')}
+          label={t('Remove the Current Contract Document')}
           checked={removeCurrent}
           onChange={(event) => setRemoveCurrent(event.currentTarget.checked)}
         />
@@ -216,8 +216,8 @@ export function ContractForm({
       <VendorFilePicker
         label={t(
           mode === 'edit' && source?.document_path
-            ? 'Replace contract document (optional)'
-            : 'Contract document (optional)',
+            ? 'Replace Contract Document (Optional)'
+            : 'Contract Document (Optional)',
         )}
         prepareUpload={actions.prepareDocumentUpload}
         request={actions.uploadRequest}
@@ -247,14 +247,14 @@ export function TerminateForm({
   return (
     <ModuleActionForm
       action={actions.terminateContract}
-      submitLabel={t('End contract early')}
+      submitLabel={t('End Contract Early')}
       confirmMessage={t(
         'End this contract early? It stays in the register with the reason.',
       )}
       confirmReason={{
         field: 'reason',
         helpText: t('This reason is recorded in the audit log.'),
-        label: t('Reason for ending early'),
+        label: t('Reason for Ending Early'),
         maxLength: 500,
       }}
       input={(form) =>
@@ -270,7 +270,7 @@ export function TerminateForm({
         id={`${id}-date`}
         name="terminatedOn"
         type="date"
-        label={t('End date')}
+        label={t('End Date')}
         min={contract.start_date}
         max={contract.end_date}
         required

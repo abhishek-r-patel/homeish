@@ -134,7 +134,7 @@ export function LanguageSettingsControls({
           'Turning this off keeps saved language preferences unchanged.',
         )}
         id="hindi-availability"
-        label={translate('Allow Hindi in this society')}
+        label={translate('Allow Hindi in This Society')}
         onChange={(event) => {
           const nextHindiAvailable = event.currentTarget.checked;
           setDraft((current) => ({
@@ -144,7 +144,7 @@ export function LanguageSettingsControls({
         }}
       />
       <Button disabled={pending || !isDirty} loading={pending} type="submit">
-        {translate('Save language settings')}
+        {translate('Save Language Settings')}
       </Button>
       {result ? (
         <div className="grid justify-items-start gap-space-2">
@@ -167,7 +167,7 @@ export function LanguageSettingsControls({
               type="button"
               variant="secondary"
             >
-              {translate('Reload settings')}
+              {translate('Reload Settings')}
             </Button>
           ) : null}
         </div>

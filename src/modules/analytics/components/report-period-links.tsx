@@ -9,9 +9,9 @@ import {
 } from '@/modules/analytics/server/report-period';
 
 const LABELS: Record<ReportPeriod, string> = {
-  '6m': 'Last 6 months',
-  '12m': 'Last 12 months',
-  fy: 'This financial year',
+  '6m': 'Last 6 Months',
+  '12m': 'Last 12 Months',
+  fy: 'This Financial Year',
 };
 
 export function ReportPeriodLinks({

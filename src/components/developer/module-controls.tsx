@@ -117,7 +117,7 @@ export function ResidentModuleVisibilityControl({
           type="checkbox"
           value="true"
         />
-        <span>Residents can see this module</span>
+        <span>Residents Can See This Module</span>
       </label>
       <p className="text-caption text-ink-muted">
         Current state: {residentsVisible ? 'Visible' : 'Hidden'}. Staff roles
@@ -129,7 +129,7 @@ export function ResidentModuleVisibilityControl({
         type="submit"
         variant="secondary"
       >
-        Save resident visibility
+        Save Resident Visibility
       </Button>
     </form>
   );
@@ -222,7 +222,7 @@ export function ModuleSettingAccessControl({
   return (
     <div className="grid gap-space-3 border-t border-rule pt-space-4">
       <div className="grid gap-space-1">
-        <h3 className="text-body-strong">Admins can edit</h3>
+        <h3 className="text-body-strong">Admins Can Edit</h3>
         <p className="text-caption text-ink-muted">
           Closed settings stay in this developer console and are refused on the
           server.

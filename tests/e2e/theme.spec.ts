@@ -14,7 +14,7 @@ test('applies a saved dark choice before the page is visible', async ({
   await page.goto('/fixtures/theme');
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByLabel('Colour theme')).toHaveValue('dark');
+  await expect(page.getByLabel('Colour Theme')).toHaveValue('dark');
   await expect
     .poll(() =>
       page.evaluate(
@@ -41,7 +41,7 @@ test('follows phone colour changes until the person saves a theme', async ({
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-  await page.getByLabel('Colour theme').selectOption('dark');
+  await page.getByLabel('Colour Theme').selectOption('dark');
   await expect(page.getByText('Theme changed for this device.')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect
@@ -53,7 +53,7 @@ test('follows phone colour changes until the person saves a theme', async ({
     .toBe('dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByLabel('Colour theme')).toHaveValue('dark');
+  await expect(page.getByLabel('Colour Theme')).toHaveValue('dark');
 });
 
 test('reports a storage failure without pretending the choice was saved', async ({
@@ -69,14 +69,14 @@ test('reports a storage failure without pretending the choice was saved', async 
     });
   });
   await page.goto('/fixtures/theme');
-  await page.getByLabel('Colour theme').selectOption('dark');
+  await page.getByLabel('Colour Theme').selectOption('dark');
 
   await expect(
     page.getByText(
       'This browser cannot save the theme choice. Check its storage setting.',
     ),
   ).toBeVisible();
-  await expect(page.getByLabel('Colour theme')).toHaveValue('system');
+  await expect(page.getByLabel('Colour Theme')).toHaveValue('system');
 });
 
 test('translates the device-only explanation in Hindi', async ({ page }) => {

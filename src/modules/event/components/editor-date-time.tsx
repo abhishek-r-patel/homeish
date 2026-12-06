@@ -68,7 +68,7 @@ export function EventDateTimePicker({
     <div className="grid gap-space-2">
       <DatePicker
         id={`${id}-date`}
-        label={t('{label} date', { label })}
+        label={t('{label} Date', { label })}
         value={date}
         onChange={(next) => {
           setDate(next);
@@ -77,7 +77,7 @@ export function EventDateTimePicker({
       />
       <TimePicker
         id={`${id}-time`}
-        label={t('{label} time', { label })}
+        label={t('{label} Time', { label })}
         value={time}
         onChange={(next) => {
           setTime(next);

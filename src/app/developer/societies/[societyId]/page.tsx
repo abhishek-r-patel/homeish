@@ -18,7 +18,7 @@ import {
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Society configuration | Developer Console | Homeish',
+  title: 'Society Configuration | Developer Console | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -38,7 +38,7 @@ export default async function SocietyDetailPage({
     return (
       <ErrorPanel
         message="Check the society address and try again."
-        title="Society not found"
+        title="Society Not Found"
       />
     );
   }
@@ -59,18 +59,18 @@ export default async function SocietyDetailPage({
           className="text-caption text-dev-label underline"
           href="/developer"
         >
-          Back to societies
+          Back to Societies
         </Link>
         <h1 className="text-title font-semibold">{society.name}</h1>
       </header>
       <Card
-        title="Onboarding record"
+        title="Onboarding Record"
         description="Developer-only agreement, contact, stage and read-only admin progress. Contact details are never copied into audit text."
       >
         <DeveloperOnboardingForm record={onboarding} societyId={society.id} />
       </Card>
       <Card
-        title="Bulk import"
+        title="Bulk Import"
         description="Use the same atomic CSV flow as society administrators. These imports are audited as developer actions."
       >
         <div className="grid gap-space-5">
@@ -96,7 +96,7 @@ export default async function SocietyDetailPage({
         </div>
       </Card>
       <Card
-        title="Society status"
+        title="Society Status"
         description="Suspension makes this society read-only. Archiving blocks access but keeps its data."
       >
         <SocietyStatusControl
@@ -105,7 +105,7 @@ export default async function SocietyDetailPage({
         />
       </Card>
       <Card
-        title="Committee change history"
+        title="Committee Change History"
         description="Admins always see their society history. Turn committee access on only when agreed for this society."
       >
         <CommitteeHistoryControl
@@ -114,7 +114,7 @@ export default async function SocietyDetailPage({
         />
       </Card>
       <Card
-        title="Society details"
+        title="Society Details"
         description="Changes are recorded in the platform audit log."
       >
         <SocietyForm initial={society} />
@@ -136,7 +136,7 @@ export default async function SocietyDetailPage({
         </p>
       </Card>
       <Card
-        title="First admin"
+        title="First Admin"
         description="Create the society's first admin invitation. No email is sent until the person requests a sign-in code."
       >
         <FirstAdminForm societyId={society.id} />

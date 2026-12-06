@@ -71,7 +71,7 @@ const moduleLabels = {
   visitor: 'Visitors',
   delivery: 'Deliveries',
   billing: 'Bills',
-  service_request: 'Service requests',
+  service_request: 'Service Requests',
 } as const;
 
 export function ResidentHome({
@@ -127,7 +127,7 @@ export function ResidentHome({
         variants={staggerChildren}
       >
         <HomeGreeting
-          eyebrow={t('My home')}
+          eyebrow={t('My Home')}
           name={snapshot.resident_name}
           title={t('Hello {name}', { name: snapshot.resident_name })}
         >
@@ -159,7 +159,7 @@ export function ResidentHome({
           </Banner>
         ) : null}
         {snapshot.units.length === 0 ? (
-          <Banner title={t('No active unit linked')} tone="neutral">
+          <Banner title={t('No Active Unit Linked')} tone="neutral">
             {t(
               'You are not linked to an active {unit}. Contact the society office if this is wrong.',
               { unit: snapshot.unit_label.toLowerCase() },
@@ -174,7 +174,7 @@ export function ResidentHome({
             variants={staggerChildren}
           >
             <h2 className="text-heading" id="home-action-needed">
-              {t('Needs attention')}
+              {t('Needs Attention')}
             </h2>
             {hasDues ? (
               <DuesCard
@@ -188,7 +188,7 @@ export function ResidentHome({
                     : null
                 }
                 isOverdue={nextDue !== null && nextDue < today}
-                label={t('Amount due')}
+                label={t('Amount Due')}
               />
             ) : null}
             {hasPending ? (
@@ -202,8 +202,8 @@ export function ResidentHome({
                       href="/visitors"
                       label={t(
                         snapshot.pending_visitors === 1
-                          ? '{count} visitor needs your response'
-                          : '{count} visitors need your response',
+                          ? '{count} Visitor Needs Your Response'
+                          : '{count} Visitors Need Your Response',
                         {
                           count: formatLocalizedNumber(
                             snapshot.pending_visitors,
@@ -221,8 +221,8 @@ export function ResidentHome({
                       href="/deliveries"
                       label={t(
                         snapshot.pending_deliveries === 1
-                          ? '{count} delivery needs your response'
-                          : '{count} deliveries need your response',
+                          ? '{count} Delivery Needs Your Response'
+                          : '{count} Deliveries Need Your Response',
                         {
                           count: formatLocalizedNumber(
                             snapshot.pending_deliveries,
@@ -263,7 +263,7 @@ export function ResidentHome({
           variants={riseIn}
         >
           <h2 className="text-heading" id="home-activity">
-            {t('Recent activity')}
+            {t('Recent Activity')}
           </h2>
           {snapshot.activity.length ? (
             <ul className="overflow-hidden rounded-lg border border-rule bg-surface shadow-card">
@@ -308,7 +308,7 @@ export function ResidentHome({
           ) : (
             <EmptyState
               description={t('New updates will appear here.')}
-              title={t('No activity yet')}
+              title={t('No Activity Yet')}
             />
           )}
         </motion.section>

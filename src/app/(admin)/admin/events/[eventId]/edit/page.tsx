@@ -11,7 +11,7 @@ import {
 import { loadEventPage } from '@/modules/event/server/page-access';
 
 export const metadata = {
-  title: 'Edit event | Homeish',
+  title: 'Edit Event | Homeish',
   robots: { index: false, follow: false },
 };
 

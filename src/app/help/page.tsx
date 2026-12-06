@@ -27,7 +27,7 @@ export default async function HelpPage() {
       return (
         <ErrorPanel
           message="Sign in to read help for your society."
-          title="Help unavailable"
+          title="Help Unavailable"
         />
       );
     }

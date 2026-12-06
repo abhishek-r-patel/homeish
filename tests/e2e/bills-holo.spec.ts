@@ -7,7 +7,7 @@ test('shows one Bills holo card with the exact due amount', async ({
   await page.goto('/fixtures/bills');
 
   await expect(page.locator('.holo-surface')).toHaveCount(1);
-  await expect(page.getByRole('region', { name: 'Amount due' })).toContainText(
+  await expect(page.getByRole('region', { name: 'Amount Due' })).toContainText(
     '₹12,500.00',
   );
   await expect(page.getByText('Overdue since 10 Nov 2026')).toBeVisible();

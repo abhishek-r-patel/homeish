@@ -26,7 +26,7 @@ test('keeps the previous language when a dirty form change is cancelled', async 
   page,
 }) => {
   await page.goto('/login');
-  const email = page.getByLabel('Email address');
+  const email = page.getByLabel('Email Address');
   await email.fill('resident@example.test');
 
   await page.getByLabel('Choose a language').selectOption('hi');
@@ -44,7 +44,7 @@ test('keeps form input when the user confirms a language change', async ({
   page,
 }) => {
   await page.goto('/login');
-  const email = page.getByLabel('Email address');
+  const email = page.getByLabel('Email Address');
   await email.fill('resident@example.test');
 
   await page.getByLabel('Choose a language').selectOption('hi');
@@ -176,7 +176,7 @@ test('confirms an SOS draft language change without losing the note or emergency
   await page.goto('/fixtures/sos');
   await page.getByRole('radio', { name: 'Medical', exact: true }).check();
   await page
-    .getByLabel('Short note (optional)')
+    .getByLabel('Short Note (Optional)')
     .fill('Keep this synthetic note.');
   await page.getByLabel('Choose a language').selectOption('hi');
   await page

@@ -166,7 +166,7 @@ export function SocietyPicker({
           {t('Society selection')}
         </p>
         <h1 className="text-heading font-semibold">
-          {t('Choose your society')}
+          {t('Choose Your Society')}
         </h1>
         <p className="text-body text-ink-muted">
           {t('You’re signed in as {name}. Choose where you want to continue.', {
@@ -183,7 +183,7 @@ export function SocietyPicker({
         translateResponse={translateResponse}
       />
       <SignOutButton
-        label={t('Sign out')}
+        label={t('Sign Out')}
         onSignOut={signOut}
         pending={pending}
       />
@@ -254,7 +254,7 @@ export function CurrentSession({
       {pendingSocieties.length > 0 ? (
         <section className="grid gap-space-2" aria-labelledby="pending-heading">
           <h2 id="pending-heading" className="text-body-strong">
-            {t('Waiting for approval')}
+            {t('Waiting for Approval')}
           </h2>
           <p className="text-caption text-ink-muted">
             {pendingSocieties.map(({ name }) => name).join(', ')}
@@ -264,7 +264,7 @@ export function CurrentSession({
       {activeSocieties.length > 1 ? (
         <section className="grid gap-space-3" aria-labelledby="switch-heading">
           <h2 id="switch-heading" className="text-body-strong">
-            {t('Switch society')}
+            {t('Switch Society')}
           </h2>
           {showSocieties ? (
             <SocietyOptions
@@ -280,7 +280,7 @@ export function CurrentSession({
               onClick={() => setShowSocieties(true)}
               variant="secondary"
             >
-              {t('Choose another society')}
+              {t('Choose Another Society')}
             </Button>
           )}
         </section>
@@ -296,7 +296,7 @@ export function CurrentSession({
       {session.officerAssignments.length ? (
         <section className="grid gap-space-2">
           <h2 className="text-body-strong">
-            {t('Returning officer assignments')}
+            {t('Returning Officer Assignments')}
           </h2>
           {session.officerAssignments.map((assignment) => (
             <Link
@@ -310,7 +310,7 @@ export function CurrentSession({
         </section>
       ) : null}
       <SignOutButton
-        label={t('Sign out')}
+        label={t('Sign Out')}
         onSignOut={signOut}
         pending={pending}
       />
@@ -336,12 +336,12 @@ export function MembershipStatus({
     <div className="grid gap-space-5">
       <div className="grid gap-space-2">
         <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-          {waiting ? t('Waiting for approval') : t('No society access')}
+          {waiting ? t('Waiting for Approval') : t('No society access')}
         </p>
         <h1 className="text-heading font-semibold">
           {waiting
-            ? t('Your request is pending')
-            : t('No society is linked yet')}
+            ? t('Your Request Is Pending')
+            : t('No Society Is Linked Yet')}
         </h1>
         <p className="text-body text-ink-muted">
           {waiting
@@ -367,7 +367,7 @@ export function MembershipStatus({
       {session.officerAssignments.length ? (
         <section className="grid gap-space-2">
           <h2 className="text-body-strong">
-            {t('Returning officer assignments')}
+            {t('Returning Officer Assignments')}
           </h2>
           {session.officerAssignments.map((assignment) => (
             <Link
@@ -382,17 +382,17 @@ export function MembershipStatus({
       ) : null}
       <ActionNotice state={notice} translateResponse={translateResponse} />
       <SignOutButton
-        label={t('Sign out')}
+        label={t('Sign Out')}
         onSignOut={signOut}
         pending={pending}
       />
       {!waiting ? (
         <Link className="text-caption text-brand underline" href="/register">
-          {t('Request access with a society code')}
+          {t('Request Access with a Society Code')}
         </Link>
       ) : null}
       <Link className="text-caption text-brand underline" href="/login">
-        {t('Sign in with a different email')}
+        {t('Sign In with a Different Email')}
       </Link>
     </div>
   );

@@ -45,10 +45,10 @@ export function ExpenseFixedDepositForm({
       action={action}
       submitLabel={
         deposit
-          ? t('Save fixed deposit')
+          ? t('Save Fixed Deposit')
           : predecessor
-            ? t('Record renewal')
-            : t('Add fixed deposit')
+            ? t('Record Renewal')
+            : t('Add Fixed Deposit')
       }
       input={(data) => ({
         depositId: deposit?.id ?? null,
@@ -77,11 +77,11 @@ export function ExpenseFixedDepositForm({
       />
       <SelectInput
         id={`${id}-account`}
-        label={t('Deposit account')}
+        label={t('Deposit Account')}
         name="accountId"
         defaultValue={initial?.account_id ?? ''}
         options={[
-          { value: '', label: t('Not reconciled yet') },
+          { value: '', label: t('Not Reconciled Yet') },
           ...accounts
             .filter((account) => account.account_type === 'deposit')
             .map((account) => ({ value: account.id, label: account.name })),
@@ -92,7 +92,7 @@ export function ExpenseFixedDepositForm({
       />
       <TextInput
         id={`${id}-bank`}
-        label={t('Bank name')}
+        label={t('Bank Name')}
         name="bankName"
         required
         maxLength={120}
@@ -100,14 +100,14 @@ export function ExpenseFixedDepositForm({
       />
       <TextInput
         id={`${id}-reference`}
-        label={t('Bank reference (admin only)')}
+        label={t('Bank Reference (Admin Only)')}
         name="reference"
         maxLength={120}
         defaultValue={deposit?.reference ?? ''}
       />
       <AmountInput
         id={`${id}-principal`}
-        label={t('Confirmed principal, if known')}
+        label={t('Confirmed Principal, If Known')}
         name="principalRupees"
         defaultValue={
           initial?.principal_paise == null
@@ -117,7 +117,7 @@ export function ExpenseFixedDepositForm({
       />
       <TextInput
         id={`${id}-rate`}
-        label={t('Quoted annual rate %, if known')}
+        label={t('Quoted Annual Rate %, If Known')}
         name="quotedRate"
         inputMode="decimal"
         defaultValue={
@@ -127,7 +127,7 @@ export function ExpenseFixedDepositForm({
       />
       <TextInput
         id={`${id}-deposit-on`}
-        label={t('Deposit date')}
+        label={t('Deposit Date')}
         name="depositOn"
         type="date"
         required
@@ -136,7 +136,7 @@ export function ExpenseFixedDepositForm({
       />
       <TextInput
         id={`${id}-maturity-on`}
-        label={t('Maturity date')}
+        label={t('Maturity Date')}
         name="maturityOn"
         type="date"
         required
@@ -144,7 +144,7 @@ export function ExpenseFixedDepositForm({
       />
       <AmountInput
         id={`${id}-maturity-value`}
-        label={t('Quoted maturity value, if known')}
+        label={t('Quoted Maturity Value, If Known')}
         name="maturityValueRupees"
         defaultValue={
           initial?.maturity_value_paise == null
@@ -181,7 +181,7 @@ export function ExpenseFundInterestForm({
     <ModuleActionForm
       action={action}
       submitLabel={
-        record ? t('Save interest record') : t('Add interest record')
+        record ? t('Save Interest Record') : t('Add Interest Record')
       }
       input={(data) => ({
         recordId: record?.id ?? null,
@@ -211,11 +211,11 @@ export function ExpenseFundInterestForm({
       />
       <SelectInput
         id={`${id}-deposit`}
-        label={t('Source fixed deposit, if any')}
+        label={t('Source Fixed Deposit, If Any')}
         name="fixedDepositId"
         defaultValue={record?.fixed_deposit_id ?? ''}
         options={[
-          { value: '', label: t('Other interest source') },
+          { value: '', label: t('Other Interest Source') },
           ...deposits.map((deposit) => ({
             value: deposit.id,
             label: `${deposit.bank_name} · ${deposit.fund_name}`,
@@ -224,7 +224,7 @@ export function ExpenseFundInterestForm({
       />
       <TextInput
         id={`${id}-source`}
-        label={t('Interest source')}
+        label={t('Interest Source')}
         name="sourceLabel"
         required
         maxLength={120}
@@ -232,7 +232,7 @@ export function ExpenseFundInterestForm({
       />
       <TextInput
         id={`${id}-from`}
-        label={t('Period start')}
+        label={t('Period Start')}
         name="periodFrom"
         type="date"
         required
@@ -240,7 +240,7 @@ export function ExpenseFundInterestForm({
       />
       <TextInput
         id={`${id}-to`}
-        label={t('Period end')}
+        label={t('Period End')}
         name="periodTo"
         type="date"
         required
@@ -248,7 +248,7 @@ export function ExpenseFundInterestForm({
       />
       <AmountInput
         id={`${id}-gross`}
-        label={t('Bank-reported gross interest')}
+        label={t('Bank-reported Gross Interest')}
         name="grossInterestRupees"
         defaultValue={
           record?.gross_interest_paise === null ||
@@ -259,7 +259,7 @@ export function ExpenseFundInterestForm({
       />
       <AmountInput
         id={`${id}-tds`}
-        label={t('Tax withheld, TDS')}
+        label={t('Tax Withheld, TDS')}
         name="taxWithheldRupees"
         defaultValue={
           record?.tax_withheld_paise === null ||
@@ -270,7 +270,7 @@ export function ExpenseFundInterestForm({
       />
       <AmountInput
         id={`${id}-credit`}
-        label={t('Bank-reported actual credit')}
+        label={t('Bank-reported Actual Credit')}
         name="actualCreditRupees"
         defaultValue={
           record?.actual_credit_paise === null ||
@@ -281,7 +281,7 @@ export function ExpenseFundInterestForm({
       />
       <AmountInput
         id={`${id}-average`}
-        label={t('Bank-provided average balance')}
+        label={t('Bank-provided Average Balance')}
         name="averageBalanceRupees"
         defaultValue={
           record?.average_balance_paise === null ||
@@ -293,11 +293,11 @@ export function ExpenseFundInterestForm({
       />
       <SelectInput
         id={`${id}-income`}
-        label={t('Linked Accounts interest income')}
+        label={t('Linked Accounts Interest Income')}
         name="incomeEntryId"
         defaultValue={record?.income_entry_id ?? ''}
         options={[
-          { value: '', label: t('Not linked yet') },
+          { value: '', label: t('Not Linked Yet') },
           ...interestEntries.map((entry) => ({
             value: entry.entry_id,
             label: `${entry.voucher_no} · ${entry.counterparty}`,

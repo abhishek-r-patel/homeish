@@ -26,7 +26,7 @@ export function BillingInterestSettings({
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<string | null>(null);
   return (
-    <Card title={t('Interest on overdue bills')}>
+    <Card title={t('Interest on Overdue Bills')}>
       <div className="grid gap-space-4">
         <p className="text-body">
           {t(
@@ -59,7 +59,7 @@ export function BillingInterestSettings({
                 }
                 variant="secondary"
               >
-                {t('Acknowledge interest warning')}
+                {t('Acknowledge Interest Warning')}
               </Button>
             ) : null}
             {message ? (
@@ -77,18 +77,18 @@ export function BillingInterestSettings({
               ratePercent: String(form.get('ratePercent') ?? '').trim() || null,
               effectiveDate: form.get('effectiveDate'),
             })}
-            submitLabel={t('Save interest mode and rate')}
+            submitLabel={t('Save Interest Mode and Rate')}
           >
             <label className="grid gap-space-1">
-              {t('Overdue charge mode')}
+              {t('Overdue Charge Mode')}
               <select
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 defaultValue={interest.current?.mode ?? 'late_fee'}
                 name="mode"
               >
-                <option value="late_fee">{t('Late fee only')}</option>
-                <option value="interest">{t('Interest only')}</option>
-                <option value="both">{t('Late fee and interest')}</option>
+                <option value="late_fee">{t('Late Fee Only')}</option>
+                <option value="interest">{t('Interest Only')}</option>
+                <option value="both">{t('Late Fee and Interest')}</option>
               </select>
             </label>
             <TextInput
@@ -99,13 +99,13 @@ export function BillingInterestSettings({
                   : (interest.current.rate_basis_points / 100).toFixed(2)
               }
               id={`${id}-rate`}
-              label={t('Yearly interest rate (%)')}
+              label={t('Yearly Interest Rate (%)')}
               name="ratePercent"
               inputMode="decimal"
             />
             <TextInput
               id={`${id}-effective`}
-              label={t('Effective date')}
+              label={t('Effective Date')}
               name="effectiveDate"
               required
               type="date"
@@ -122,16 +122,16 @@ export function BillingInterestSettings({
               ? t('Current mode: {mode}.', {
                   mode:
                     interest.current.mode === 'late_fee'
-                      ? 'Late fee only'
+                      ? 'Late Fee Only'
                       : interest.current.mode === 'interest'
-                        ? 'Interest only'
-                        : 'Late fee and interest',
+                        ? 'Interest Only'
+                        : 'Late Fee and Interest',
                 })
               : t('Current mode: Late fee only.')}
           </p>
         )}
         <div className="grid gap-space-2">
-          <h3 className="font-semibold">{t('Rate history')}</h3>
+          <h3 className="font-semibold">{t('Rate History')}</h3>
           {interest.history.length === 0 ? (
             <p>{t('No interest settings have been recorded.')}</p>
           ) : (
@@ -143,11 +143,11 @@ export function BillingInterestSettings({
                 >
                   <p>
                     {rate.mode === 'late_fee'
-                      ? t('Late fee only')
+                      ? t('Late Fee Only')
                       : `${(rate.rate_basis_points! / 100).toFixed(2)}% · ${t(
                           rate.mode === 'both'
-                            ? 'Late fee and interest'
-                            : 'Interest only',
+                            ? 'Late Fee and Interest'
+                            : 'Interest Only',
                         )}`}
                   </p>
                   <p className="text-caption text-ink-muted">

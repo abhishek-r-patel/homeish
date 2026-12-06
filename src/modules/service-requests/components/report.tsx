@@ -71,7 +71,7 @@ function BreakdownTable({
               {t('Resolved %')}
             </th>
             <th className={cellClass} scope="col">
-              {t('Avg. days')}
+              {t('Avg. Days')}
             </th>
           </tr>
         </thead>
@@ -131,12 +131,12 @@ export function ServiceRequestReportView({
           )}
         />
         <StatTile
-          label={t('On time %')}
+          label={t('On Time %')}
           value={show(percent(totals.on_time, totals.with_target), '%')}
         />
-        <StatTile label={t('Avg. days')} value={show(totals.avg_days)} />
+        <StatTile label={t('Avg. Days')} value={show(totals.avg_days)} />
       </div>
-      <Card className="min-w-0" title={t('Request stages')}>
+      <Card className="min-w-0" title={t('Request Stages')}>
         <div
           aria-label={stageRows
             .map((stage) => `${stage.label}: ${stage.value}`)
@@ -165,9 +165,9 @@ export function ServiceRequestReportView({
           ))}
         </div>
       </Card>
-      <Card className="min-w-0" title={t('By category')}>
+      <Card className="min-w-0" title={t('By Category')}>
         <BreakdownTable
-          caption={t('Requests by category')}
+          caption={t('Requests by Category')}
           label={t('Category')}
           rows={report.by_category.map((row) => ({
             ...row,
@@ -175,9 +175,9 @@ export function ServiceRequestReportView({
           }))}
         />
       </Card>
-      <Card className="min-w-0" title={t('By priority')}>
+      <Card className="min-w-0" title={t('By Priority')}>
         <BreakdownTable
-          caption={t('Requests by priority')}
+          caption={t('Requests by Priority')}
           label={t('Priority')}
           rows={report.by_priority.map((row) => ({
             ...row,
@@ -185,16 +185,16 @@ export function ServiceRequestReportView({
           }))}
         />
       </Card>
-      <Card className="min-w-0" title={t('By month')}>
+      <Card className="min-w-0" title={t('By Month')}>
         <div
-          aria-label={t('Monthly volume and closing backlog')}
+          aria-label={t('Monthly Volume and Closing Backlog')}
           className="min-w-0 overflow-x-auto"
           role="region"
           tabIndex={0}
         >
           <table className="w-full min-w-max border-collapse text-body">
             <caption className="mb-space-2 text-left text-body-strong">
-              {t('Monthly volume and closing backlog')}
+              {t('Monthly Volume and Closing Backlog')}
             </caption>
             <thead>
               <tr>
@@ -208,10 +208,10 @@ export function ServiceRequestReportView({
                   {t('Resolved')}
                 </th>
                 <th className={cellClass} scope="col">
-                  {t('Avg. days')}
+                  {t('Avg. Days')}
                 </th>
                 <th className={cellClass} scope="col">
-                  {t('Open at month end')}
+                  {t('Open at Month End')}
                 </th>
               </tr>
             </thead>
@@ -231,7 +231,7 @@ export function ServiceRequestReportView({
           </table>
         </div>
       </Card>
-      <Card className="min-w-0" title={t('Open load per assignee')}>
+      <Card className="min-w-0" title={t('Open Load per Assignee')}>
         <ul className="grid gap-space-2">
           {report.open_load.map((row, index) => (
             <li
@@ -283,7 +283,7 @@ export function ServiceRequestReportView({
         ) : null}
       </Card>
       {report.repeats ? (
-        <Card className="min-w-0" title={t('Repeat issues')}>
+        <Card className="min-w-0" title={t('Repeat Issues')}>
           {report.repeats.length ? (
             <ul className="grid gap-space-2">
               {report.repeats.map((row) => (
@@ -323,13 +323,13 @@ export function ServiceRequestRoundsReportView({
         from: rounds.from,
         to: rounds.to,
       })}
-      title={t('Daily checks summary')}
+      title={t('Daily Checks Summary')}
     >
       <div className="grid gap-space-3 small:grid-cols-3">
         <StatTile label={t('Checks')} value={String(rounds.totals.checks)} />
         <StatTile label={t('Issues')} value={String(rounds.totals.issues)} />
         <StatTile
-          label={t('OK rate')}
+          label={t('OK Rate')}
           value={show(rounds.totals.ok_pct, '%')}
         />
       </div>
@@ -337,7 +337,7 @@ export function ServiceRequestRoundsReportView({
         <div className="mt-space-4 min-w-0 overflow-x-auto">
           <table className="w-full min-w-max border-collapse text-body">
             <caption className="mb-space-2 text-left text-body-strong">
-              {t('Points with the most issues')}
+              {t('Points with the Most Issues')}
             </caption>
             <thead>
               <tr>

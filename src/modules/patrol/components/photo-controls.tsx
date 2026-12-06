@@ -206,7 +206,7 @@ export function PatrolIncidentForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Report incident')}
+      submitLabel={t('Report Incident')}
       submitDisabled={uploading}
       onSaved={() => {
         setPhotos([]);
@@ -231,7 +231,7 @@ export function PatrolIncidentForm({
       <SelectInput
         id={`${id}-category`}
         name="category"
-        label={t('What happened?')}
+        label={t('What Happened?')}
         required
         defaultValue="suspicious_activity"
         options={PATROL_INCIDENT_CATEGORIES.map((value) => ({
@@ -263,14 +263,14 @@ export function PatrolIncidentForm({
       <TextInput
         id={`${id}-location`}
         name="location"
-        label={t('Location (optional)')}
+        label={t('Location (Optional)')}
         helpText={t('For example Tower B lobby or the back gate.')}
         maxLength={200}
         autoComplete="off"
       />
       <FileUpload
         id={`${id}-photos`}
-        label={t('Photos (optional)')}
+        label={t('Photos (Optional)')}
         acceptedTypes={PATROL_PHOTO_CONTENT_TYPES}
         maxFileBytes={MAX_FILE_BYTES}
         maxFiles={PATROL_MAX_PHOTOS}
@@ -367,7 +367,7 @@ export function PatrolPhotoLink({
         variant="secondary"
         onClick={() => void prepare()}
       >
-        {t(link ? 'Refresh photo {number} link' : 'View photo {number}', {
+        {t(link ? 'Refresh Photo {number} Link' : 'View Photo {number}', {
           number: formatLocalizedNumber(index, locale ?? 'en'),
         })}
       </Button>
@@ -378,7 +378,7 @@ export function PatrolPhotoLink({
           rel="noopener noreferrer"
           className="inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
         >
-          {t('Open photo {number} (private link, up to five minutes)', {
+          {t('Open Photo {number} (Private Link, up to Five Minutes)', {
             number: formatLocalizedNumber(index, locale ?? 'en'),
           })}
         </a>
@@ -396,7 +396,7 @@ export function PatrolPrintButton() {
   const { translate: t } = useUiTranslator();
   return (
     <Button className="print:hidden" onClick={() => window.print()}>
-      {t('Print checkpoint sheet')}
+      {t('Print Checkpoint Sheet')}
     </Button>
   );
 }

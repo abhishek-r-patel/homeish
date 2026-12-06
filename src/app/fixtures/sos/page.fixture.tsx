@@ -47,7 +47,7 @@ const ROLE_NAMES: Record<FixtureRole, string> = {
   resident: 'Resident',
   guard: 'Guard',
   admin: 'Administrator',
-  committee: 'Committee member',
+  committee: 'Committee Member',
 };
 const ROUTE_STATES = [
   'loading',
@@ -302,7 +302,7 @@ function SosFixtureContent() {
         close_reason: 'raised_by_mistake',
         events: [
           ...alert.events,
-          event('cancelled', actor, 'Raised by mistake'),
+          event('cancelled', actor, 'Raised by Mistake'),
         ],
       }));
       return { ok: true, message: 'SOS cancelled as raised by mistake.' };

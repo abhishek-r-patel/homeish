@@ -42,7 +42,7 @@ function AuditDiff({ row }: { row: AuditRow }) {
   return (
     <details className="min-w-52">
       <summary className="min-h-10 cursor-pointer text-brand underline">
-        View changes
+        View Changes
       </summary>
       <dl className="grid gap-space-2 p-space-2">
         {keys.map((key) => (
@@ -97,7 +97,7 @@ export function AuditList({ rows }: { rows: readonly AuditRow[] }) {
 
   return (
     <DataTable
-      caption="Audit log"
+      caption="Audit Log"
       columns={columns}
       getRowId={(row) => String(row.id)}
       getRowLabel={(row) => row.action}

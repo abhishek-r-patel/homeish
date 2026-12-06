@@ -58,7 +58,7 @@ export function PollRouteState({
   if (kind === 'denied') {
     return (
       <EmptyState
-        title={t('You do not have access to this page')}
+        title={t('You Do Not Have Access to This Page')}
         description={t('Return to your Homeish home page.')}
         action={
           <Link
@@ -74,7 +74,7 @@ export function PollRouteState({
   if (kind === 'not-found') {
     return (
       <EmptyState
-        title={t('We cannot find this poll')}
+        title={t('We Cannot Find This Poll')}
         description={t(
           'It may have been removed or may no longer be visible to you.',
         )}
@@ -91,7 +91,7 @@ export function PollRouteState({
   }
   return (
     <ErrorPanel
-      title={t('Something went wrong')}
+      title={t('Something Went Wrong')}
       message={
         message
           ? translateFeedback(message)
@@ -146,7 +146,7 @@ export function PollResultsView({ results }: { results: PollResults }) {
         aria-labelledby="poll-results-title"
       >
         <h2 className="text-subheading" id="poll-results-title">
-          {t(results.status === 'active' ? 'Live public results' : 'Results')}
+          {t(results.status === 'active' ? 'Live Public Results' : 'Results')}
         </h2>
         <p className="text-body text-ink-muted">
           {turnout(
@@ -211,7 +211,7 @@ export function PollResultsView({ results }: { results: PollResults }) {
         )}
         {results.status === 'completed' && projection.responses ? (
           <div className="grid gap-space-2">
-            <h3 className="text-body-strong">{t('Named responses')}</h3>
+            <h3 className="text-body-strong">{t('Named Responses')}</h3>
             {projection.responses.length === 0 ? (
               <p className="text-body text-ink-muted">
                 {t('No named responses remain.')}
@@ -250,7 +250,7 @@ export function PollResultsView({ results }: { results: PollResults }) {
         aria-labelledby="poll-results-title"
       >
         <h2 className="text-subheading" id="poll-results-title">
-          {t('Private election turnout')}
+          {t('Private Election Turnout')}
         </h2>
         <p className="text-body text-ink-muted">
           {turnout(
@@ -271,7 +271,7 @@ export function PollResultsView({ results }: { results: PollResults }) {
   return (
     <section className="grid gap-space-3" aria-labelledby="poll-results-title">
       <h2 className="text-subheading" id="poll-results-title">
-        {t('Election results')}
+        {t('Election Results')}
       </h2>
       <p className="text-body text-ink-muted">
         {turnout(
@@ -349,7 +349,7 @@ export function PollParticipationView({
         {t(
           committeeView && participation.units === null
             ? 'Turnout'
-            : 'Voting units',
+            : 'Voting Units',
         )}
       </h2>
       <p className="text-body text-ink-muted">

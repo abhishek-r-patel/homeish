@@ -6,12 +6,14 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import {
   HINDI_MESSAGES,
+  hasHindiMessage,
   translateFeedbackMessage,
   translateMessage,
 } from '../../src/core/i18n/messages';
 import { MODULE_REGISTRY } from '../../src/core/modules';
 import { ERROR_MESSAGES } from '../../src/core/errors';
 import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
+import { translateAuthMessage } from '../../src/core/i18n/catalogs/hi-auth';
 import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/request-labels';
 import {
   CATEGORY_LABELS,
@@ -115,11 +117,11 @@ describe('interface translations', () => {
   it('translates every Coming up source label into Hindi', () => {
     const labels = [
       'Meeting',
-      'Society event',
-      'Bill due',
-      'Amenity booking',
-      'AMC renewal',
-      'Poll closes',
+      'Society Event',
+      'Bill Due',
+      'Amenity Booking',
+      'AMC Renewal',
+      'Poll Closes',
     ] as const;
     expect(labels.map((label) => translateMessage('hi', label))).toEqual([
       'बैठक',
@@ -139,9 +141,7 @@ describe('interface translations', () => {
       ...Object.values(STATUS_LABELS),
       ...Object.values(STAGE_LABELS),
     ];
-    expect(
-      labels.filter((label) => !Object.hasOwn(HINDI_MESSAGES, label)),
-    ).toEqual([]);
+    expect(labels.filter((label) => !hasHindiMessage(label))).toEqual([]);
     for (const label of labels) {
       expect(translateMessage('hi', label)).not.toBe('');
     }
@@ -149,6 +149,20 @@ describe('interface translations', () => {
 
   it('keeps English copy unchanged', () => {
     expect(translateMessage('en', 'Language')).toBe('Language');
+  });
+
+  it('looks up Title Case English labels in the sentence-case Hindi catalog', () => {
+    expect(translateMessage('hi', 'Quick Actions')).toBe(
+      translateMessage('hi', 'Quick Actions'),
+    );
+    expect(translateMessage('hi', 'Post a Notice')).toBe(
+      translateMessage('hi', 'Post a Notice'),
+    );
+    expect(
+      translateAuthMessage('hi', 'Email Address', undefined, (source, values) =>
+        translateMessage('hi', source, values),
+      ),
+    ).toBe(translateMessage('hi', 'Email address'));
   });
 
   it('fails explicitly when a Hindi message is missing', () => {
@@ -182,9 +196,7 @@ describe('interface translations', () => {
         description,
       ]),
     ];
-    const missing = sources.filter(
-      (source) => !Object.hasOwn(HINDI_MESSAGES, source),
-    );
+    const missing = sources.filter((source) => !hasHindiMessage(source));
     expect(missing).toEqual([]);
   });
 
@@ -379,7 +391,7 @@ describe('interface translations', () => {
           sourcePath.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
         );
         return literalMessagesIn(source)
-          .filter((message) => !Object.hasOwn(HINDI_MESSAGES, message))
+          .filter((message) => !hasHindiMessage(message))
           .map((message) => `${relative(sourceRoot, sourcePath)}: ${message}`);
       });
 

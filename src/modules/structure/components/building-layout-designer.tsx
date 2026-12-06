@@ -228,14 +228,14 @@ export function BuildingLayoutDesigner({
   );
 
   return (
-    <Card title={t('Building layout')}>
+    <Card title={t('Building Layout')}>
       <div className="grid gap-space-4">
         <div className="flex flex-wrap items-end gap-space-3">
           <div className="w-full max-w-sm">
             {draft ? (
               <TextInput
                 id="designer-building-name"
-                label={t('Building name')}
+                label={t('Building Name')}
                 maxLength={60}
                 value={draft.name}
                 onChange={(event) =>
@@ -264,7 +264,7 @@ export function BuildingLayoutDesigner({
           {canEdit && editing ? (
             <div className="flex flex-wrap gap-space-2">
               <Button onClick={saveEditing} loading={pending}>
-                {t('Save building')}
+                {t('Save Building')}
               </Button>
               <Button
                 variant="secondary"
@@ -278,7 +278,7 @@ export function BuildingLayoutDesigner({
           {canEdit && !editing ? (
             <div className="flex flex-wrap gap-space-2">
               <Button onClick={startEditing} disabled={!saved || pending}>
-                {t('Edit layout')}
+                {t('Edit Layout')}
               </Button>
               <Button
                 variant="secondary"
@@ -288,7 +288,7 @@ export function BuildingLayoutDesigner({
                   notify('');
                 }}
               >
-                {t('Add building')}
+                {t('Add Building')}
               </Button>
               <Button
                 variant="tertiary"
@@ -296,7 +296,7 @@ export function BuildingLayoutDesigner({
                 loading={pending}
                 onClick={archiveBuilding}
               >
-                {t('Archive building')}
+                {t('Archive Building')}
               </Button>
             </div>
           ) : null}

@@ -6,6 +6,6 @@ export const INTAKE_SOURCE_LABELS = {
   phone: 'Phone',
   whatsapp: 'WhatsApp',
   email: 'Email',
-  helpdesk_app: 'Helpdesk app',
-  daily_rounds: 'Daily rounds',
+  helpdesk_app: 'Helpdesk App',
+  daily_rounds: 'Daily Rounds',
 } as const satisfies Record<ServiceRequestIntakeSource, string>;

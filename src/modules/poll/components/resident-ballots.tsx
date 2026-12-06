@@ -34,14 +34,14 @@ function UnitPublicBallot({
   const selectedOptionIds = unit.myOptionIds ?? [];
   return (
     <Card
-      title={t('Vote for unit {unit}', { unit: unit.unitLabel })}
+      title={t('Vote for Unit {unit}', { unit: unit.unitLabel })}
       description={t(
         'Your unit’s ballot can be changed until the poll closes.',
       )}
     >
       <ModuleActionForm
         action={action}
-        submitLabel={t(unit.submitted ? 'Update ballot' : 'Submit ballot')}
+        submitLabel={t(unit.submitted ? 'Update Ballot' : 'Submit Ballot')}
         input={(form) =>
           pollPublicBallotInputSchema.parse({
             voteId: vote.id,
@@ -54,8 +54,8 @@ function UnitPublicBallot({
           <legend className="text-body-strong">
             {t(
               vote.selectionMode === 'single'
-                ? 'Choose one option'
-                : 'Choose one or more options',
+                ? 'Choose One Option'
+                : 'Choose One or More Options',
             )}
           </legend>
           {vote.selectionMode === 'single'
@@ -104,7 +104,7 @@ function PrivateBallot({
   if (review) {
     return (
       <Card
-        title={t('Review private ballot for unit {unit}', {
+        title={t('Review Private Ballot for Unit {unit}', {
           unit: unit.unitLabel,
         })}
       >
@@ -119,13 +119,13 @@ function PrivateBallot({
               {office.name}:{' '}
               {office.candidates.find(
                 (candidate) => candidate.id === choices[office.id],
-              )?.name ?? t('None of the above')}
+              )?.name ?? t('None of the Above')}
             </li>
           ))}
         </ul>
         <ModuleActionForm
           action={action}
-          submitLabel={t('Confirm and submit ballot')}
+          submitLabel={t('Confirm and Submit Ballot')}
           confirmMessage={t(
             'Submit this private ballot? You cannot change it after submission.',
           )}
@@ -167,14 +167,14 @@ function PrivateBallot({
           onClick={() => setReview(false)}
           type="button"
         >
-          {t('Return to ballot')}
+          {t('Return to Ballot')}
         </button>
       </Card>
     );
   }
   return (
     <Card
-      title={t('Private ballot for unit {unit}', { unit: unit.unitLabel })}
+      title={t('Private Ballot for Unit {unit}', { unit: unit.unitLabel })}
       description={t(
         'Your choices are not linked to your unit in the stored results. You can submit once.',
       )}
@@ -215,7 +215,7 @@ function PrivateBallot({
             onChange={() =>
               setChoices((current) => ({ ...current, [office.id]: 'nota' }))
             }
-            label={t('None of the above')}
+            label={t('None of the Above')}
           />
         </fieldset>
       ))}
@@ -228,7 +228,7 @@ function PrivateBallot({
         onClick={() => setReview(true)}
         type="button"
       >
-        {t('Review ballot')}
+        {t('Review Ballot')}
       </button>
     </Card>
   );
@@ -259,7 +259,7 @@ export function ResidentPollBallots({
         unit.submitted ? (
           <Card
             key={unit.unitId}
-            title={t('Ballot received for unit {unit}', {
+            title={t('Ballot Received for Unit {unit}', {
               unit: unit.unitLabel,
             })}
           >

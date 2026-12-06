@@ -56,7 +56,7 @@ export function UnitInviteePicker({
   if (units.length === 0) {
     return (
       <EmptyState
-        title={t('No active units')}
+        title={t('No Active Units')}
         description={t('Add units in Society setup before choosing invitees.')}
       />
     );
@@ -82,7 +82,7 @@ export function UnitInviteePicker({
           variant="tertiary"
           onClick={() => onChange(new Set())}
         >
-          {t('Clear selection')}
+          {t('Clear Selection')}
         </Button>
       </div>
       <div className="flex flex-wrap gap-space-2">
@@ -93,7 +93,7 @@ export function UnitInviteePicker({
             variant="tertiary"
             onClick={() => add(block.unitIds)}
           >
-            {t('Add all in {block}', { block: block.name ?? t('No block') })}
+            {t('Add All in {block}', { block: block.name ?? t('No block') })}
           </Button>
         ))}
       </div>
@@ -122,7 +122,7 @@ export function UnitInviteePicker({
               )
             }
           >
-            {t('Add this floor')}
+            {t('Add This Floor')}
           </Button>
         </div>
       ) : null}
@@ -167,7 +167,7 @@ export function MemberInviteePicker({
   if (members.length === 0) {
     return (
       <EmptyState
-        title={t('No committee members')}
+        title={t('No Committee Members')}
         description={t(
           'Give members the committee role before choosing invitees.',
         )}

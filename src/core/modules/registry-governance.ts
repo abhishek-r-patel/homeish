@@ -94,14 +94,14 @@ export const GovernanceModules: Readonly<
       committee: [
         {
           href: '/admin/tenancy',
-          label: 'Moving schedule',
+          label: 'Moving Schedule',
           permission: 'tenancy:list',
         },
       ],
       guard: [
         {
           href: '/guard/tenancy',
-          label: 'Moving schedule',
+          label: 'Moving Schedule',
           permission: 'tenancy:guard',
         },
       ],

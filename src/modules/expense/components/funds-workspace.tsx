@@ -102,7 +102,7 @@ export async function ExpenseFundsWorkspace({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Society funds')}</h1>
+        <h1 className="text-title font-semibold">{t('Society Funds')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Allocate the existing Accounts total into named funds without moving or creating money.',
@@ -114,7 +114,7 @@ export async function ExpenseFundsWorkspace({
         canManage={workspace.can_manage}
         locale={locale}
       />
-      <Banner title={t('Manual fund tracking')} tone="warning">
+      <Banner title={t('Manual Fund Tracking')} tone="warning">
         <p>{t(EXPENSE_FUND_WARNING)}</p>
         <p className="mt-space-2">
           {t(
@@ -123,7 +123,7 @@ export async function ExpenseFundsWorkspace({
         </p>
       </Banner>
       {!workspace.can_manage ? (
-        <Banner title={t('View only')} tone="info">
+        <Banner title={t('View Only')} tone="info">
           {t(
             'Committee members can review fund records but cannot change them.',
           )}
@@ -183,7 +183,7 @@ export function FundWorkSection({
   return (
     <>
       <Card
-        title={t('Sanctioned work')}
+        title={t('Sanctioned Work')}
         description={t(
           'Actual utilization comes only from linked posted Accounts expenses. This register does not approve or post work.',
         )}
@@ -249,7 +249,7 @@ export function FundWorkSection({
                   <>
                     <details>
                       <summary className="cursor-pointer">
-                        {t('Edit sanctioned work')}
+                        {t('Edit Sanctioned Work')}
                       </summary>
                       <div className="mt-space-3">
                         <ExpenseFundWorkForm
@@ -263,7 +263,7 @@ export function FundWorkSection({
                     </details>
                     <details>
                       <summary className="cursor-pointer">
-                        {t('Link Accounts expense')}
+                        {t('Link Accounts Expense')}
                       </summary>
                       <div className="mt-space-3">
                         <ExpenseFundWorkLinkForm
@@ -283,7 +283,7 @@ export function FundWorkSection({
         {works.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
             <summary className="cursor-pointer">
-              {t('Add sanctioned work')}
+              {t('Add Sanctioned Work')}
             </summary>
             <div className="mt-space-3">
               <ExpenseFundWorkForm

@@ -9,7 +9,7 @@ import { listMajorWorksScenarios } from '@/modules/major-works/server/scenario-o
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Funding scenarios | Major works | Homeish',
+  title: 'Funding Scenarios | Major Works | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -29,15 +29,15 @@ export default async function MajorWorksScenariosPage({
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
         <Link className="text-brand underline" href="/admin/major-works">
-          {t('Back to major works')}
+          {t('Back to Major Works')}
         </Link>
         <h1 className="text-title font-semibold">
           {data.project
-            ? t('{project}: funding scenarios', { project: data.project.title })
-            : t('Funding scenarios')}
+            ? t('{project}: Funding Scenarios', { project: data.project.title })
+            : t('Funding Scenarios')}
         </h1>
       </header>
-      <Banner title={t('What-if only - not a levy')} tone="warning">
+      <Banner title={t('What-if Only - Not a Levy')} tone="warning">
         {t(
           'Scenarios create no bill, charge, receivable, notice, receipt, fund allocation or Accounts entry.',
         )}
@@ -57,13 +57,13 @@ export default async function MajorWorksScenariosPage({
               <dl className="grid gap-space-3 medium:grid-cols-3">
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Amount to raise')}
+                    {t('Amount to Raise')}
                   </dt>
                   <dd>{money(scenario.amount_paise)}</dd>
                 </div>
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Rounding difference')}
+                    {t('Rounding Difference')}
                   </dt>
                   <dd>{money(scenario.rounding_difference_paise)}</dd>
                 </div>
@@ -73,7 +73,7 @@ export default async function MajorWorksScenariosPage({
                 </div>
               </dl>
               {scenario.missing_area_units.length ? (
-                <Banner title={t('Unit area needed')} tone="warning">
+                <Banner title={t('Unit Area Needed')} tone="warning">
                   {t('Units missing area: {units}', {
                     units: scenario.missing_area_units
                       .map((unit) => unit.unit_number)
@@ -98,7 +98,7 @@ export default async function MajorWorksScenariosPage({
                           {t('Area')}
                         </th>
                         <th className="px-space-2 py-space-2 text-right">
-                          {t('What-if amount')}
+                          {t('What-if Amount')}
                         </th>
                       </tr>
                     </thead>
@@ -126,7 +126,7 @@ export default async function MajorWorksScenariosPage({
               {data.can_manage ? (
                 <details className="rounded-md border border-rule p-space-3">
                   <summary className="cursor-pointer">
-                    {t('Edit scenario')}
+                    {t('Edit Scenario')}
                   </summary>
                   <div className="mt-space-3">
                     <MajorWorksScenarioForm
@@ -141,12 +141,12 @@ export default async function MajorWorksScenariosPage({
           </Card>
         ))
       ) : (
-        <Card title={t('Funding scenarios')}>
+        <Card title={t('Funding Scenarios')}>
           <p>{t('No funding scenarios have been added.')}</p>
         </Card>
       )}
       {data.can_manage ? (
-        <Card title={t('Add funding scenario')}>
+        <Card title={t('Add Funding Scenario')}>
           <MajorWorksScenarioForm data={data} projectId={projectId} />
         </Card>
       ) : null}

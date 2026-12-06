@@ -9,7 +9,7 @@ import { buildRequestContext } from '@/core/tenancy/request-context';
 import { notFound } from 'next/navigation';
 
 export const metadata = {
-  title: 'Workspace section | Homeish',
+  title: 'Workspace Section | Homeish',
   robots: { index: false, follow: false },
 };
 

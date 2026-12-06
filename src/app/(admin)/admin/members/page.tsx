@@ -34,7 +34,7 @@ export default async function MembersPage() {
           message={t(
             'Sign in with an administrator or committee account for this society.',
           )}
-          title={t('Member access is restricted')}
+          title={t('Member Access Is Restricted')}
         />
       );
     }
@@ -57,7 +57,7 @@ export default async function MembersPage() {
         <>
           <Card
             description={t('Review requests made with the society join code.')}
-            title={t('Pending registrations')}
+            title={t('Pending Registrations')}
           >
             <PendingRegistrations
               registrations={directory.members.filter(
@@ -69,7 +69,7 @@ export default async function MembersPage() {
             description={t(
               'Invitations are linked when the resident signs in with this email address.',
             )}
-            title={t('Invite a resident')}
+            title={t('Invite a Resident')}
           >
             <InviteResidentForm units={directory.units} />
           </Card>
@@ -77,13 +77,13 @@ export default async function MembersPage() {
             description={t(
               'Preview is read-only. Every valid invitation is saved together; one error cancels the whole import.',
             )}
-            title={t('Import residents from CSV')}
+            title={t('Import Residents from CSV')}
           >
             <BulkImportControl kind="residents" />
           </Card>
         </>
       ) : null}
-      <Card title={t('Society members')}>
+      <Card title={t('Society Members')}>
         <MemberDirectory directory={directory} />
       </Card>
     </section>

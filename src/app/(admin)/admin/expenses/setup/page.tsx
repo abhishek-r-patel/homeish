@@ -24,7 +24,7 @@ import { getPettyCash } from '@/modules/expense/server/reconciliation-operations
 import { notFound } from 'next/navigation';
 
 export const metadata = {
-  title: 'Accounts setup | Homeish',
+  title: 'Accounts Setup | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -46,10 +46,10 @@ export default async function ExpenseSetupPage() {
   const pettyAccount = petty.account ?? petty.cash_account;
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
-      <h1 className="text-title font-semibold">{t('Accounts setup')}</h1>
+      <h1 className="text-title font-semibold">{t('Accounts Setup')}</h1>
       <ExpenseNav current="setup" canManage locale={locale} />
       {Object.values(w.settingsAccess).some(Boolean) ? (
-        <Card title={t('Approval and collections')}>
+        <Card title={t('Approval and Collections')}>
           <ExpenseSettingsForm
             key={w.settings.updated_at ?? 'new'}
             workspace={w}
@@ -57,7 +57,7 @@ export default async function ExpenseSetupPage() {
         </Card>
       ) : null}
       <Card
-        title={t('AGM report sections')}
+        title={t('AGM Report Sections')}
         description={t(
           'All sections are on by default. Disabled sections stay out of the draft and PDF.',
         )}
@@ -69,7 +69,7 @@ export default async function ExpenseSetupPage() {
         />
       </Card>
       <Card
-        title={t('Cash, bank and deposit accounts')}
+        title={t('Cash, Bank and Deposit Accounts')}
         description={t(
           'Opening balances are fixed once an account has entries.',
         )}
@@ -94,13 +94,13 @@ export default async function ExpenseSetupPage() {
             </details>
           ))}
           <details className="rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add account')}</summary>
+            <summary className="cursor-pointer">{t('Add Account')}</summary>
             <ExpenseAccountForm today={w.today} />
           </details>
         </div>
       </Card>
       <Card
-        title={t('Petty cash')}
+        title={t('Petty Cash')}
         description={t(
           'The custodian can open the petty cash page and record counts. Changing the custodian needs a handover count.',
         )}
@@ -122,7 +122,7 @@ export default async function ExpenseSetupPage() {
           <p>{t('Add an active cash account first.')}</p>
         )}
       </Card>
-      <Card title={t('Expense categories')}>
+      <Card title={t('Expense Categories')}>
         <div className="grid min-w-0 gap-space-3">
           {w.categories.map((c) => (
             <details
@@ -143,7 +143,7 @@ export default async function ExpenseSetupPage() {
             </details>
           ))}
           <details className="rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add category')}</summary>
+            <summary className="cursor-pointer">{t('Add Category')}</summary>
             <ExpenseCategoryForm />
           </details>
         </div>

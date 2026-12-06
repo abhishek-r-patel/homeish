@@ -30,7 +30,7 @@ export function ExpenseBudgetChangeVoidForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Cancel change')}
+      submitLabel={t('Cancel Change')}
       confirmMessage={t(
         'Cancel this change? It stays in history. Both halves of a move are cancelled together.',
       )}
@@ -68,7 +68,7 @@ export function ExpenseBudgetSettingsForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save budget settings')}
+      submitLabel={t('Save Budget Settings')}
       input={(data) => ({
         forecastMethod: data.get('forecastMethod'),
         watchPercent: workspace.settings.budget_watch_percent,
@@ -80,12 +80,12 @@ export function ExpenseBudgetSettingsForm({
         <SelectInput
           id={`${id}-forecast`}
           name="forecastMethod"
-          label={t('Cash-flow forecast')}
+          label={t('Cash-flow Forecast')}
           defaultValue={workspace.settings.budget_forecast_method}
           options={[
             { value: 'budget', label: t('Budget') },
-            { value: 'average_3_months', label: t('Average of last 3 months') },
-            { value: 'none', label: t('No forecast') },
+            { value: 'average_3_months', label: t('Average of Last 3 Months') },
+            { value: 'none', label: t('No Forecast') },
           ]}
         />
       ) : (
@@ -102,7 +102,7 @@ export function ExpenseBudgetSettingsForm({
             name="residentSummary"
             defaultChecked={workspace.settings.budget_resident_summary}
           />
-          {t('Share budget summary with residents')}
+          {t('Share Budget Summary with Residents')}
         </label>
       ) : workspace.settings.budget_resident_summary ? (
         <input name="residentSummary" type="hidden" value="on" />

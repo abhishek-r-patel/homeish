@@ -24,7 +24,7 @@ import {
 } from '@/modules/staff/server/management-operations';
 
 export const metadata = {
-  title: 'Staff management | Homeish',
+  title: 'Staff Management | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -68,7 +68,7 @@ export default async function AdminStaffPage() {
     <section className="grid gap-space-5">
       <FeatureTabs items={featureTabs} />
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Staff management')}</h1>
+        <h1 className="text-title font-semibold">{t('Staff Management')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Maintain staff profiles, review resident registrations and record society staff shifts.',
@@ -80,12 +80,12 @@ export default async function AdminStaffPage() {
         description={t(
           'Domestic staff can be linked to one or more units. Society staff are managed at the community level.',
         )}
-        title={t('Add staff')}
+        title={t('Add Staff')}
       >
         <StaffAdminProfileForm units={workspace.units} />
       </Card>
       <Card
-        title={t('Import staff from CSV')}
+        title={t('Import Staff from CSV')}
         description={t(
           'Preview every row, then save all staff records together or save none.',
         )}
@@ -93,7 +93,7 @@ export default async function AdminStaffPage() {
         <BulkImportControl kind="staff" />
       </Card>
 
-      <Card title={t('Resident registration approvals')}>
+      <Card title={t('Resident Registration Approvals')}>
         {pendingLinks.length ? (
           <ul className="grid gap-space-3">
             {pendingLinks.map(({ staff, link }) => (
@@ -119,12 +119,12 @@ export default async function AdminStaffPage() {
                 <div className="flex flex-wrap gap-space-3">
                   <StaffApprovalForm
                     decision="active"
-                    label={t('Approve unit link')}
+                    label={t('Approve Unit Link')}
                     linkId={link.id}
                   />
                   <StaffApprovalForm
                     decision="rejected"
-                    label={t('Reject unit link')}
+                    label={t('Reject Unit Link')}
                     linkId={link.id}
                   />
                 </div>
@@ -138,7 +138,7 @@ export default async function AdminStaffPage() {
         )}
       </Card>
 
-      <Card title={t('Staff directory')}>
+      <Card title={t('Staff Directory')}>
         {workspace.staff.length ? (
           <div className="grid gap-space-4">
             {workspace.staff.map((staff) => (
@@ -154,7 +154,7 @@ export default async function AdminStaffPage() {
                     />
                     <span className="text-caption text-ink-muted">
                       {staff.staff_type === 'society'
-                        ? t('Society staff')
+                        ? t('Society Staff')
                         : t('Domestic staff')}{' '}
                       · {staff.status}
                     </span>
@@ -196,7 +196,7 @@ export default async function AdminStaffPage() {
       </Card>
 
       {settings.canManage ? (
-        <Card title={t('Registration settings')}>
+        <Card title={t('Registration Settings')}>
           <StaffApprovalSetting
             residentApprovalRequired={settings.residentApprovalRequired}
           />
@@ -221,8 +221,8 @@ async function CommitteeStaffView({
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Society staff')}</h1>
-        <Banner title={t('View only')} tone="info">
+        <h1 className="text-title font-semibold">{t('Society Staff')}</h1>
+        <Banner title={t('View Only')} tone="info">
           {t('Committee members can read notes but cannot change them.')}
         </Banner>
       </header>

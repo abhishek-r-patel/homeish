@@ -60,10 +60,10 @@ const scenarioSchema = z.enum([
 type Scenario = z.infer<typeof scenarioSchema>;
 
 const TITLES: Record<FixtureScreen, string> = {
-  profile: 'Society profile',
-  adoption: 'Adoption tracker',
-  plans: 'Action plans',
-  my_tasks: 'My tasks',
+  profile: 'Society Profile',
+  adoption: 'Adoption Tracker',
+  plans: 'Action Plans',
+  my_tasks: 'My Tasks',
 };
 
 function stub(

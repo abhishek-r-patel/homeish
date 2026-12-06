@@ -15,7 +15,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 export const metadata = {
-  title: 'Unit ledger | Homeish',
+  title: 'Unit Ledger | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -57,7 +57,7 @@ export default async function AdminUnitLedgerPage({
       </header>
       {pendingMoves.length ? (
         <Card
-          title={t('Tenant move-in dates')}
+          title={t('Tenant Move-in Dates')}
           description={t(
             'Confirm the day the tenant actually moved in. This changes future bill calculations, not published bills or resident access.',
           )}
@@ -74,7 +74,7 @@ export default async function AdminUnitLedgerPage({
       ) : null}
       <Card title={t('Ledger')}>
         <LedgerTable
-          caption={t('{name} ledger', { name })}
+          caption={t('{name} Ledger', { name })}
           entries={entries}
           timeZone={admin.timezone}
         />

@@ -19,7 +19,7 @@ import {
 import { incomeSourceLabel } from '@/modules/expense/server/export-format';
 
 export const metadata = {
-  title: 'Accounts reports | Homeish',
+  title: 'Accounts Reports | Homeish',
   robots: { index: false, follow: false },
 };
 const fieldClass =
@@ -77,7 +77,7 @@ export default async function ExpenseReportsPage({
 
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
-      <h1 className="text-title font-semibold">{t('Accounts reports')}</h1>
+      <h1 className="text-title font-semibold">{t('Accounts Reports')}</h1>
       <ExpenseNav current="reports" canManage={w.can_manage} locale={locale} />
       <Card title={t('Period')}>
         <form
@@ -106,7 +106,7 @@ export default async function ExpenseReportsPage({
             type="submit"
             className="min-h-12 self-end rounded-md border border-rule"
           >
-            {t('Show report')}
+            {t('Show Report')}
           </button>
         </form>
         <p className="mt-space-3 text-caption text-ink-muted">
@@ -123,13 +123,13 @@ export default async function ExpenseReportsPage({
             className="text-brand underline"
             href={`/api/expense/export?${query}&format=csv`}
           >
-            {t('Download entries CSV')}
+            {t('Download Entries CSV')}
           </a>
           <a
             className="text-brand underline"
             href={`/api/expense/export?${query}&format=pdf`}
           >
-            {t('Download summary PDF')}
+            {t('Download Summary PDF')}
           </a>
         </div>
       </Card>
@@ -155,7 +155,7 @@ export default async function ExpenseReportsPage({
         </p>
       ) : null}
 
-      <Card title={t('Month by month')}>
+      <Card title={t('Month by Month')}>
         <ul className="grid min-w-0 gap-space-3">
           {monthsBetween(report.from, report.to).map((month) => {
             const row = totals.get(month);
@@ -185,7 +185,7 @@ export default async function ExpenseReportsPage({
                   isClosed ? (
                     <details>
                       <summary className="cursor-pointer">
-                        {t('Reopen month')}
+                        {t('Reopen Month')}
                       </summary>
                       <ExpenseMonthReopenForm month={month} />
                     </details>
@@ -200,7 +200,7 @@ export default async function ExpenseReportsPage({
       </Card>
 
       <div className="grid min-w-0 gap-space-5 medium:grid-cols-2">
-        <Card title={t('Expenditure by category')}>
+        <Card title={t('Expenditure by Category')}>
           {report.categories.length ? (
             <ul className="grid gap-space-2">
               {report.categories.map((c) => (
@@ -219,7 +219,7 @@ export default async function ExpenseReportsPage({
             <p>{t('No expenditure in this period.')}</p>
           )}
         </Card>
-        <Card title={t('Income by source')}>
+        <Card title={t('Income by Source')}>
           {report.income_sources.length ? (
             <ul className="grid gap-space-2">
               {report.income_sources.map((s) => (
@@ -237,7 +237,7 @@ export default async function ExpenseReportsPage({
         </Card>
       </div>
 
-      <Card title={t('Closing balances')}>
+      <Card title={t('Closing Balances')}>
         <ul className="grid gap-space-2">
           {report.balances.map((b) => (
             <li key={b.account} className="flex justify-between gap-space-3">

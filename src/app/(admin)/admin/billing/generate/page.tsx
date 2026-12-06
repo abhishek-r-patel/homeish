@@ -3,7 +3,7 @@ import { BillingGenerator } from '@/modules/billing/components/generator';
 import { getBillingGeneratorOptions } from '@/modules/billing/server/operations';
 
 export const metadata = {
-  title: 'Generate bills | Homeish',
+  title: 'Generate Bills | Homeish',
   robots: { index: false, follow: false },
 };
 

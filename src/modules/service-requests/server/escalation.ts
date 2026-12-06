@@ -20,7 +20,7 @@ export type EscalationEmailOutcome = {
 };
 
 const levelLabels = {
-  admin: 'the society admins',
+  admin: 'The Society Admins',
   committee: 'the management committee',
 } as const;
 

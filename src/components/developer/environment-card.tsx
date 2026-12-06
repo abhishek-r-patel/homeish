@@ -11,7 +11,7 @@ const healthPresentation: Record<
   { label: string; tone: 'success' | 'danger' | 'info' }
 > = {
   up: { label: 'Up', tone: 'success' },
-  down: { label: 'Not responding', tone: 'danger' },
+  down: { label: 'Not Responding', tone: 'danger' },
   checking: { label: 'Checking', tone: 'info' },
 };
 

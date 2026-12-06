@@ -22,8 +22,8 @@ export function AnalyticsRouteState({
     <EmptyState
       title={
         kind === 'archived'
-          ? 'This society is no longer available'
-          : 'You do not have access to this page'
+          ? 'This Society Is No Longer Available'
+          : 'You Do Not Have Access to This Page'
       }
       description={
         kind === 'archived'

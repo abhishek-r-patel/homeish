@@ -57,7 +57,7 @@ export default function P55Fixture() {
             },
           ]}
         />
-        <Card title="Onboarding record">
+        <Card title="Onboarding Record">
           <DeveloperOnboardingForm
             societyId="a1d55fc3-0751-4b79-86c1-5b3e25942392"
             record={{
@@ -86,7 +86,7 @@ export default function P55Fixture() {
             }}
           />
         </Card>
-        <Card title="Feature requests">
+        <Card title="Feature Requests">
           <DeveloperFeatureRequests
             requests={[
               {

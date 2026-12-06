@@ -36,7 +36,7 @@ export function ExpenseFundTransferRuleForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={rule ? t('Save transfer pair') : t('Add transfer pair')}
+      submitLabel={rule ? t('Save Transfer Pair') : t('Add Transfer Pair')}
       input={(data) => ({
         ruleId: rule?.id ?? null,
         fromFundId: rule?.from_fund_id ?? data.get('fromFundId'),
@@ -53,7 +53,7 @@ export function ExpenseFundTransferRuleForm({
         <div className="grid gap-space-3 medium:grid-cols-2">
           <SelectInput
             id={`${id}-from`}
-            label={t('Source fund')}
+            label={t('Source Fund')}
             name="fromFundId"
             required
             options={funds
@@ -62,7 +62,7 @@ export function ExpenseFundTransferRuleForm({
           />
           <SelectInput
             id={`${id}-to`}
-            label={t('Target fund')}
+            label={t('Target Fund')}
             name="toFundId"
             required
             options={funds
@@ -73,7 +73,7 @@ export function ExpenseFundTransferRuleForm({
       )}
       <CheckboxInput
         id={`${id}-active`}
-        label={t('Active pair')}
+        label={t('Active Pair')}
         name="active"
         defaultChecked={rule?.active ?? true}
       />
@@ -97,7 +97,7 @@ export function ExpenseFundTransferForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Transfer allocation')}
+      submitLabel={t('Transfer Allocation')}
       input={(data) => {
         const rule = activeRules.find(
           (candidate) => candidate.id === data.get('ruleId'),
@@ -115,7 +115,7 @@ export function ExpenseFundTransferForm({
     >
       <SelectInput
         id={`${id}-rule`}
-        label={t('Fund pair')}
+        label={t('Fund Pair')}
         name="ruleId"
         required
         options={activeRules.map((rule) => ({
@@ -125,7 +125,7 @@ export function ExpenseFundTransferForm({
       />
       <TextInput
         id={`${id}-date`}
-        label={t('Transfer date')}
+        label={t('Transfer Date')}
         name="transferOn"
         type="date"
         required
@@ -147,7 +147,7 @@ export function ExpenseFundTransferForm({
       />
       <TextInput
         id={`${id}-reference`}
-        label={t('Decision reference')}
+        label={t('Decision Reference')}
         name="decisionReference"
         required
         maxLength={120}
@@ -171,7 +171,7 @@ export function ExpenseFundTransferReverseForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Reverse allocation transfer')}
+      submitLabel={t('Reverse Allocation Transfer')}
       input={(data) => ({
         transferId: transfer.id,
         reverseOn: data.get('reverseOn'),
@@ -180,7 +180,7 @@ export function ExpenseFundTransferReverseForm({
     >
       <TextInput
         id={`${id}-date`}
-        label={t('Reversal date')}
+        label={t('Reversal Date')}
         name="reverseOn"
         type="date"
         required

@@ -27,7 +27,7 @@ export default async function DeveloperErrorDetailPage({
     return (
       <ErrorPanel
         message="Check the error address and try again."
-        title="Error record not found"
+        title="Error Record Not Found"
       />
     );
   }
@@ -116,7 +116,7 @@ export default async function DeveloperErrorDetailPage({
             </dd>
           </div>
           <div>
-            <dt className="text-caption text-ink-muted">App version</dt>
+            <dt className="text-caption text-ink-muted">App Version</dt>
             <dd className="text-body">{error.app_version ?? 'Not recorded'}</dd>
           </div>
         </dl>
@@ -136,14 +136,14 @@ export default async function DeveloperErrorDetailPage({
         </div>
       </Card>
       {error.stack ? (
-        <Card title="Stack details">
+        <Card title="Stack Details">
           <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-md bg-surface-sunken p-space-3 font-mono text-caption">
             {error.stack}
           </pre>
         </Card>
       ) : null}
       {error.device ? (
-        <Card title="Device details">
+        <Card title="Device Details">
           <pre className="overflow-auto whitespace-pre-wrap break-words rounded-md bg-surface-sunken p-space-3 font-mono text-caption">
             {JSON.stringify(error.device, null, 2)}
           </pre>

@@ -40,7 +40,7 @@ export function UnitHandoverItemsForm({
   return (
     <ModuleActionForm
       action={action!}
-      submitLabel={t('Save answers')}
+      submitLabel={t('Save Answers')}
       input={(data) => ({
         handoverId: handover.id,
         expectedVersion: handover.version,
@@ -70,7 +70,7 @@ export function UnitHandoverItemsForm({
           <TextAreaInput
             id={`handover-item-note-${item.id}`}
             name={`note-${item.id}`}
-            label={t('Note (optional)')}
+            label={t('Note (Optional)')}
             maxLength={300}
             defaultValue={item.note ?? ''}
           />
@@ -79,7 +79,7 @@ export function UnitHandoverItemsForm({
       <TextAreaInput
         id={`handover-reason-${handover.id}`}
         name="reason"
-        label={t('Change reason (optional)')}
+        label={t('Change Reason (Optional)')}
         maxLength={500}
       />
     </ModuleActionForm>
@@ -100,7 +100,7 @@ export function UnitHandoverReadingForm({
     <ModuleActionForm
       action={action!}
       idempotent
-      submitLabel={t('Link meter reading')}
+      submitLabel={t('Link Meter Reading')}
       input={(data, clientRequestId) => ({
         handoverId: handover.id,
         readingId: data.get('readingId'),
@@ -110,7 +110,7 @@ export function UnitHandoverReadingForm({
       <SelectInput
         id={`handover-reading-${handover.id}`}
         name="readingId"
-        label={t('Approved meter reading')}
+        label={t('Approved Meter Reading')}
         required
         placeholder={t('Choose a reading')}
         options={readings.map((reading) => ({
@@ -139,15 +139,15 @@ export function UnitHandoverCloseControl({
   return (
     <>
       <Button variant="secondary" onClick={() => setOpen(true)}>
-        {t('Close handover')}
+        {t('Close Handover')}
       </Button>
       <ConfirmDialog
         id={`close-handover-${handover.id}`}
         open={open}
         onOpenChange={setOpen}
         loading={pending}
-        title={t('Close handover')}
-        actionLabel={t('Close handover')}
+        title={t('Close Handover')}
+        actionLabel={t('Close Handover')}
         description={t(
           'Close this unit-condition handover? It stays as a permanent record and does not change occupancy, money, ownership or NOCs.',
         )}

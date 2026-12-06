@@ -27,7 +27,7 @@ type UnitOption = { id: string; number: string };
 const MODE_OPTIONS = [
   { label: 'Cash', value: 'cash' },
   { label: 'Cheque', value: 'cheque' },
-  { label: 'Bank transfer', value: 'bank_transfer' },
+  { label: 'Bank Transfer', value: 'bank_transfer' },
   { label: 'UPI', value: 'upi' },
 ];
 
@@ -78,7 +78,7 @@ export function RecordPaymentButton({
         id="billing-record-payment"
         onOpenChange={setOpen}
         open={open}
-        title={t('Record offline payment')}
+        title={t('Record Offline Payment')}
       >
         <form
           className="grid gap-space-4"
@@ -115,14 +115,14 @@ export function RecordPaymentButton({
           <AmountInput
             error={fieldError(record.result, 'amountRupees')}
             id="billing-record-amount"
-            label={t('Amount received')}
+            label={t('Amount Received')}
             onChange={(event) => setAmount(event.currentTarget.value)}
             required
             value={amount}
           />
           <SelectInput
             id="billing-record-mode"
-            label={t('Payment mode')}
+            label={t('Payment Mode')}
             onChange={(event) => setMode(event.currentTarget.value)}
             options={MODE_OPTIONS.map((option) => ({
               ...option,
@@ -149,7 +149,7 @@ export function RecordPaymentButton({
           <DatePicker
             error={fieldError(record.result, 'paidOn')}
             id="billing-record-date"
-            label={t('Paid on')}
+            label={t('Paid On')}
             max={today}
             onChange={setPaidOn}
             required
@@ -217,7 +217,7 @@ export function AddFineForm({
       <AmountInput
         error={fieldError(fine.result, 'amountRupees', 'amount_paise')}
         id="billing-fine-amount"
-        label={t('Fine amount')}
+        label={t('Fine Amount')}
         onChange={(event) => setAmount(event.currentTarget.value)}
         required
         value={amount}
@@ -235,7 +235,7 @@ export function AddFineForm({
       <DatePicker
         error={fieldError(fine.result, 'fineDate', 'fine_date')}
         id="billing-fine-date"
-        label={t('Fine date')}
+        label={t('Fine Date')}
         max={today}
         onChange={setFineDate}
         required
@@ -252,13 +252,13 @@ export function AddFineForm({
 }
 
 const REPORT_LABELS: Record<BillingReport, string> = {
-  dues_by_unit: 'Dues by unit',
+  dues_by_unit: 'Dues by Unit',
   collections: 'Collections',
   defaulters: 'Defaulters',
-  collections_by_mode: 'Collections by payment mode',
-  block_totals: 'Wing totals',
-  bill_status: 'Bill status summary',
-  unapplied_credit: 'Unapplied advance credit',
+  collections_by_mode: 'Collections by Payment Mode',
+  block_totals: 'Wing Totals',
+  bill_status: 'Bill Status Summary',
+  unapplied_credit: 'Unapplied Advance Credit',
 };
 
 export function ReportExportButtons({
@@ -303,8 +303,8 @@ export function ReportExportButtons({
         >
           {t(
             data.row_count === 1
-              ? 'Download {report} CSV ({count} row)'
-              : 'Download {report} CSV ({count} rows)',
+              ? 'Download {report} CSV ({count} Row)'
+              : 'Download {report} CSV ({count} Rows)',
             { report: t(REPORT_LABELS[data.report]), count: data.row_count },
           )}
         </a>

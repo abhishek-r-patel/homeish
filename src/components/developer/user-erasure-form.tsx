@@ -96,7 +96,7 @@ export function UserErasureForm() {
         type="submit"
         variant="destructive"
       >
-        Erase user account
+        Erase User Account
       </Button>
       <span aria-live="polite" className="sr-only" role="status">
         {pending ? 'Erasing user account…' : ''}

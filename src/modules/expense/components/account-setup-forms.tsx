@@ -38,7 +38,7 @@ export function ExpenseAccountForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={account ? t('Save account') : t('Add account')}
+      submitLabel={account ? t('Save Account') : t('Add Account')}
       input={(data) => ({
         accountId: account?.id ?? null,
         expectedUpdatedAt: account?.updated_at ?? null,
@@ -51,7 +51,7 @@ export function ExpenseAccountForm({
     >
       <TextInput
         id={`${id}-name`}
-        label={t('Account name')}
+        label={t('Account Name')}
         name="name"
         required
         maxLength={120}
@@ -64,27 +64,27 @@ export function ExpenseAccountForm({
               account.account_type === 'cash'
                 ? 'Cash'
                 : account.account_type === 'deposit'
-                  ? 'Fixed-deposit account'
-                  : 'Bank account',
+                  ? 'Fixed-deposit Account'
+                  : 'Bank Account',
             ),
           })}
         </p>
       ) : (
         <SelectInput
           id={`${id}-type`}
-          label={t('Account type')}
+          label={t('Account Type')}
           name="accountType"
           required
           options={[
-            { value: 'bank', label: t('Bank account') },
+            { value: 'bank', label: t('Bank Account') },
             { value: 'cash', label: t('Cash') },
-            { value: 'deposit', label: t('Fixed-deposit account') },
+            { value: 'deposit', label: t('Fixed-deposit Account') },
           ]}
         />
       )}
       <AmountInput
         id={`${id}-opening`}
-        label={t('Opening balance')}
+        label={t('Opening Balance')}
         name="openingBalanceRupees"
         required
         readOnly={openingLocked}
@@ -99,7 +99,7 @@ export function ExpenseAccountForm({
       />
       <TextInput
         id={`${id}-opening-on`}
-        label={t('Opening date')}
+        label={t('Opening Date')}
         name="openingOn"
         type="date"
         required
@@ -129,7 +129,7 @@ export function ExpenseCategoryForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={category ? t('Save category') : t('Add category')}
+      submitLabel={category ? t('Save Category') : t('Add Category')}
       input={(data) => ({
         categoryId: category?.id ?? null,
         expectedUpdatedAt: category?.updated_at ?? null,
@@ -139,7 +139,7 @@ export function ExpenseCategoryForm({
     >
       <TextInput
         id={`${id}-name`}
-        label={t('Category name')}
+        label={t('Category Name')}
         name="name"
         required
         maxLength={120}
@@ -178,7 +178,7 @@ export function ExpenseCategoryDetailsForm({
       <ModuleActionForm
         action={action}
         idempotent
-        submitLabel={t('Save reporting details')}
+        submitLabel={t('Save Reporting Details')}
         input={(data) => ({
           categoryId: category.id,
           detailGroup: data.get('detailGroup') ?? '',
@@ -190,7 +190,7 @@ export function ExpenseCategoryDetailsForm({
       >
         <TextInput
           id={`${id}-group`}
-          label={t('Reporting group')}
+          label={t('Reporting Group')}
           name="detailGroup"
           list={`${id}-groups`}
           maxLength={60}
@@ -203,11 +203,11 @@ export function ExpenseCategoryDetailsForm({
         </datalist>
         <SelectInput
           id={`${id}-nature`}
-          label={t('Cost nature')}
+          label={t('Cost Nature')}
           name="costNature"
           defaultValue={category.cost_nature ?? ''}
           options={[
-            { value: '', label: t('Not set') },
+            { value: '', label: t('Not Set') },
             { value: 'fixed', label: t('Fixed') },
             { value: 'variable', label: t('Variable') },
             { value: 'periodic', label: t('Periodic') },
@@ -219,7 +219,7 @@ export function ExpenseCategoryDetailsForm({
           name="ownerUserId"
           defaultValue={category.owner_user_id ?? ''}
           options={[
-            { value: '', label: t('Not set') },
+            { value: '', label: t('Not Set') },
             ...staff.map((member) => ({
               value: member.user_id,
               label:

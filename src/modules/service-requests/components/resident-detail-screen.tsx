@@ -56,7 +56,7 @@ export async function ServiceRequestResidentDetailScreen({
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
         <Link className="text-body text-brand underline" href={backHref}>
-          {t('Back to requests')}
+          {t('Back to Requests')}
         </Link>
         <div className="flex flex-wrap items-center gap-space-3">
           <h1 className="text-title font-semibold">{request.category_name}</h1>
@@ -102,7 +102,7 @@ export async function ServiceRequestResidentDetailScreen({
         ) : null}
       </header>
       {request.on_hold_reason ? (
-        <Card className="min-w-0" title={t('On hold')}>
+        <Card className="min-w-0" title={t('On Hold')}>
           <p className="whitespace-pre-wrap text-body">
             {request.on_hold_reason}
           </p>
@@ -151,7 +151,7 @@ export async function ServiceRequestResidentDetailScreen({
         </Card>
       ) : null}
       {detail.escalations.length ? (
-        <Card className="min-w-0" title={t('Escalation response')}>
+        <Card className="min-w-0" title={t('Escalation Response')}>
           <ul className="grid gap-space-3">
             {detail.escalations.map((step) => (
               <li
@@ -185,7 +185,7 @@ export async function ServiceRequestResidentDetailScreen({
         </Card>
       ) : null}
       {detail.amc.assetLabel || detail.amc.contracts.length ? (
-        <Card className="min-w-0" title={t('AMC asset')}>
+        <Card className="min-w-0" title={t('AMC Asset')}>
           <p>{detail.amc.assetLabel ?? t('No AMC asset linked.')}</p>
           {detail.capabilities.canManage && detail.amc.contracts.length ? (
             <AmcRequestLinkForm
@@ -207,7 +207,7 @@ export async function ServiceRequestResidentDetailScreen({
                   rel="noreferrer"
                   target="_blank"
                 >
-                  {t('View photo {number}', {
+                  {t('View Photo {number}', {
                     number: formatLocalizedNumber(index + 1, locale),
                   })}
                 </a>

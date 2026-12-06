@@ -73,7 +73,7 @@ export function DeveloperPlatformUpdates({
           defaultValue={editing?.body ?? ''}
           id="platform-update-body"
           key={`body-${editing?.id ?? 'new'}`}
-          label="Release note"
+          label="Release Note"
           maxLength={2000}
           name="body"
           required
@@ -83,7 +83,7 @@ export function DeveloperPlatformUpdates({
           defaultValue={editing?.href ?? ''}
           id="platform-update-href"
           key={`href-${editing?.id ?? 'new'}`}
-          label="Related in-app page (optional)"
+          label="Related In-app Page (Optional)"
           maxLength={500}
           name="href"
           pattern="^/(?!/).+"
@@ -95,11 +95,11 @@ export function DeveloperPlatformUpdates({
             type="checkbox"
             value="true"
           />
-          <span>Publish now</span>
+          <span>Publish Now</span>
         </label>
         <div className="flex flex-wrap gap-space-3">
           <Button disabled={pending} loading={pending} type="submit">
-            {editing ? 'Save changes' : 'Save release note'}
+            {editing ? 'Save Changes' : 'Save Release Note'}
           </Button>
           {editing ? (
             <Button
@@ -108,7 +108,7 @@ export function DeveloperPlatformUpdates({
               type="button"
               variant="secondary"
             >
-              Cancel edit
+              Cancel Edit
             </Button>
           ) : null}
         </div>

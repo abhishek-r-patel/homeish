@@ -18,7 +18,7 @@ import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
 import { getReconciliation } from '@/modules/expense/server/reconciliation-operations';
 
 export const metadata = {
-  title: 'Bank reconciliation | Homeish',
+  title: 'Bank Reconciliation | Homeish',
   robots: { index: false, follow: false },
 };
 const fieldClass =
@@ -56,7 +56,7 @@ export default async function ExpenseReconciliationPage({
 
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
-      <h1 className="text-title font-semibold">{t('Bank reconciliation')}</h1>
+      <h1 className="text-title font-semibold">{t('Bank Reconciliation')}</h1>
       <ExpenseNav
         current="reconciliation"
         canManage={w.can_manage}
@@ -73,14 +73,14 @@ export default async function ExpenseReconciliationPage({
         )}
       </p>
       {!account || !data ? (
-        <Card title={t('No bank account')}>
+        <Card title={t('No Bank Account')}>
           <p>{t('Add a bank account in setup to reconcile it.')}</p>
         </Card>
       ) : (
         <>
           <form method="get" className="flex flex-wrap items-end gap-space-3">
             <label className="grid min-w-0 gap-space-1">
-              {t('Bank account')}
+              {t('Bank Account')}
               <select
                 name="account"
                 defaultValue={account.id}
@@ -102,13 +102,13 @@ export default async function ExpenseReconciliationPage({
           </form>
 
           {w.can_manage ? (
-            <Card title={t('Add statement item')}>
+            <Card title={t('Add Statement Item')}>
               <StatementItemForm accountId={account.id} today={w.today} />
             </Card>
           ) : null}
 
           <Card
-            title={t('Statement items')}
+            title={t('Statement Items')}
             description={
               data.old_total
                 ? t('{count} unmatched items are older than 30 days.', {
@@ -189,7 +189,7 @@ export default async function ExpenseReconciliationPage({
                           )}
                           <details>
                             <summary className="cursor-pointer">
-                              {t('Cancel item')}
+                              {t('Cancel Item')}
                             </summary>
                             <StatementCancelForm itemId={item.id} />
                           </details>
@@ -210,11 +210,11 @@ export default async function ExpenseReconciliationPage({
               href={(next) =>
                 `/admin/expenses/reconciliation?${new URLSearchParams({ account: account.id, page: String(next) })}`
               }
-              label={t('Statement item pages')}
+              label={t('Statement Item Pages')}
             />
           </Card>
 
-          <Card title={t('Book entries not yet matched')}>
+          <Card title={t('Book Entries Not yet Matched')}>
             {data.unmatched_entries.length ? (
               <ul className="grid min-w-0 gap-space-2">
                 {data.unmatched_entries.map((entry) => (

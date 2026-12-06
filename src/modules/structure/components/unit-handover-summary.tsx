@@ -23,7 +23,7 @@ export function UnitHandoverSummary({
   if (workspace.handovers.length === 0) return null;
   return (
     <Card
-      title={t('Unit handovers')}
+      title={t('Unit Handovers')}
       description={t(
         'Condition records only. They do not change occupancy, ownership, bills, dues or NOCs.',
       )}
@@ -74,7 +74,7 @@ export function UnitHandoverSummary({
                   <UnitHandoverFileLink
                     key={photo.id}
                     path={photo.path}
-                    label={t('file {number}', { number: index + 1 })}
+                    label={t('File {number}', { number: index + 1 })}
                   />
                 ))}
               </div>
@@ -82,7 +82,7 @@ export function UnitHandoverSummary({
             {handover.can_acknowledge ? (
               <ModuleActionForm
                 action={acknowledgeAction}
-                submitLabel={t('Acknowledge handover')}
+                submitLabel={t('Acknowledge Handover')}
                 input={(data) => ({
                   handoverId: handover.id,
                   note: data.get('note'),
@@ -91,7 +91,7 @@ export function UnitHandoverSummary({
                 <TextAreaInput
                   id={`handover-acknowledge-${handover.id}`}
                   name="note"
-                  label={t('Acknowledgement note (optional)')}
+                  label={t('Acknowledgement Note (Optional)')}
                   maxLength={500}
                 />
               </ModuleActionForm>

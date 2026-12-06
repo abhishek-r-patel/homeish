@@ -25,11 +25,11 @@ import { useState, useTransition } from 'react';
 
 const SOURCE_LABELS: Readonly<Record<ComingUpItem['source'], string>> = {
   meeting: 'Meeting',
-  event: 'Society event',
-  bill: 'Bill due',
-  amenity: 'Amenity booking',
-  amc: 'AMC renewal',
-  poll: 'Poll closes',
+  event: 'Society Event',
+  bill: 'Bill Due',
+  amenity: 'Amenity Booking',
+  amc: 'AMC Renewal',
+  poll: 'Poll Closes',
 };
 const SOURCE_MODULES: Readonly<Record<ComingUpItem['source'], ModuleKey>> = {
   meeting: 'meeting',
@@ -53,7 +53,7 @@ export function ComingUp({
     <section className="grid gap-space-3" aria-labelledby="coming-up-title">
       <div className="flex items-end justify-between gap-space-3">
         <h2 className="text-heading" id="coming-up-title">
-          {t('Coming up')}
+          {t('Coming Up')}
         </h2>
         <span className="text-caption text-ink-muted">{t('Next 7 days')}</span>
       </div>
@@ -101,7 +101,7 @@ export function ComingUp({
       ) : (
         <EmptyState
           description={t('Nothing scheduled in the next seven days.')}
-          title={t('Your week is clear')}
+          title={t('Your Week Is Clear')}
         />
       )}
     </section>
@@ -159,7 +159,7 @@ export function CollectionGraph({
         </div>
         <div className="grid min-w-0 gap-space-3">
           <TrendChart
-            label={t('Collection trend')}
+            label={t('Collection Trend')}
             points={trendPoints}
             value={money}
           />
@@ -237,7 +237,7 @@ export function ResidentGraph({ graph }: { graph: ResidentDashboardGraph }) {
             onClick={() => changeMode('water')}
             type="button"
           >
-            {t('Water use')}
+            {t('Water Use')}
           </button>
           <button
             aria-pressed={mode === 'bills'}
@@ -258,7 +258,7 @@ export function ResidentGraph({ graph }: { graph: ResidentDashboardGraph }) {
         )}
         points={rows}
         summary={summary}
-        title={mode === 'water' ? t('Water use') : t('My bills')}
+        title={mode === 'water' ? t('Water Use') : t('My Bills')}
       />
       {error ? (
         <p className="text-caption text-danger" role="alert">

@@ -251,7 +251,7 @@ function DocumentFixture() {
       state: 'draft',
       source: {
         state: 'unlinked',
-        label: 'No linked evidence',
+        label: 'No Linked Evidence',
       },
       version: 1,
       archivedAt: null,
@@ -612,7 +612,7 @@ function DocumentFixture() {
       const selectedSource = value.source;
       const source =
         selectedSource === null
-          ? { state: 'unlinked' as const, label: 'No linked evidence' }
+          ? { state: 'unlinked' as const, label: 'No Linked Evidence' }
           : {
               state: 'available' as const,
               kind: selectedSource.kind,

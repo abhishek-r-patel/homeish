@@ -21,7 +21,7 @@ import { loadPollPage } from '@/modules/poll/server/page-access';
 import { z } from 'zod';
 
 export const metadata = {
-  title: 'Poll details | Homeish',
+  title: 'Poll Details | Homeish',
   robots: { index: false, follow: false },
 };
 

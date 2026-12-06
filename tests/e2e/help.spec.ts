@@ -13,13 +13,13 @@ test('help search narrows articles and can be cleared', async ({ page }) => {
   await expect(bills).toBeVisible();
   await expect(notices).toBeVisible();
 
-  await page.getByLabel('Search help').fill('maintenance bills');
+  await page.getByLabel('Search Help').fill('maintenance bills');
   await expect(bills).toBeVisible();
   await expect(notices).toHaveCount(0);
 
-  await page.getByLabel('Search help').fill('zzznomatch');
-  await expect(page.getByText('No matching articles')).toBeVisible();
-  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByLabel('Search Help').fill('zzznomatch');
+  await expect(page.getByText('No Matching Articles')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear Filters' }).click();
   await expect(bills).toBeVisible();
   await expect(notices).toBeVisible();
 });

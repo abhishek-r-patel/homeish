@@ -66,7 +66,7 @@ export function ServiceRequestLogForm({
         setClientRequestId('');
         setFormKey((value) => value + 1);
       }}
-      submitLabel={t('Log request')}
+      submitLabel={t('Log Request')}
     >
       {/* Remount only the fields after success so the confirmation stays visible. */}
       <div className="contents" key={formKey}>
@@ -74,7 +74,7 @@ export function ServiceRequestLogForm({
           className="grid min-w-0 gap-space-1 text-body-strong"
           htmlFor="log-request-source"
         >
-          {t('How it arrived')}
+          {t('How It Arrived')}
           <select
             className={fieldClass}
             defaultValue="walk_in"
@@ -100,7 +100,7 @@ export function ServiceRequestLogForm({
             name="categoryId"
             required
           >
-            <option value="">{t('Choose a category')}</option>
+            <option value="">{t('Choose a Category')}</option>
             {categories.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.name}
@@ -110,7 +110,7 @@ export function ServiceRequestLogForm({
         </label>
         <fieldset className="grid min-w-0 gap-space-2 border-0 p-0">
           <legend className="text-body-strong">
-            {t('Where is the issue?')}
+            {t('Where Is the Issue?')}
           </legend>
           <label className="flex min-h-10 items-center gap-space-2">
             <input
@@ -120,7 +120,7 @@ export function ServiceRequestLogForm({
               type="radio"
               value="unit"
             />
-            {t('A unit')}
+            {t('A Unit')}
           </label>
           <label className="flex min-h-10 items-center gap-space-2">
             <input
@@ -130,7 +130,7 @@ export function ServiceRequestLogForm({
               type="radio"
               value="common_area"
             />
-            {t('Common area')}
+            {t('Common Area')}
           </label>
         </fieldset>
         {locationType === 'unit' ? (
@@ -145,7 +145,7 @@ export function ServiceRequestLogForm({
               name="unitId"
               required
             >
-              <option value="">{t('Choose a unit')}</option>
+              <option value="">{t('Choose a Unit')}</option>
               {units.map((unit) => (
                 <option key={unit.id} value={unit.id}>
                   {unit.number}
@@ -158,7 +158,7 @@ export function ServiceRequestLogForm({
           className="grid min-w-0 gap-space-1 text-body-strong"
           htmlFor="log-request-description"
         >
-          {t('Describe the issue')}
+          {t('Describe the Issue')}
           <textarea
             className="min-h-32 rounded-md border border-rule-strong bg-surface p-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus"
             id="log-request-description"

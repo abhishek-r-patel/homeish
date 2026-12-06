@@ -13,7 +13,7 @@ import { z } from 'zod';
 import { getNoticeReachAction } from '../../actions';
 
 export const metadata = {
-  title: 'Edit notice | Homeish',
+  title: 'Edit Notice | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -35,14 +35,14 @@ export default async function EditNoticePage({
       className="text-body text-brand underline"
       href={`/admin/notices/${notice.id}`}
     >
-      {t('Back to notice')}
+      {t('Back to Notice')}
     </Link>
   );
   if (!notice.can_manage || notice.status === 'withdrawn') {
     return (
       <section className="grid min-w-0 gap-space-5">
         {backLink}
-        <h1 className="text-title font-semibold">{t('Edit notice')}</h1>
+        <h1 className="text-title font-semibold">{t('Edit Notice')}</h1>
         <p className="text-body text-ink-muted">
           {notice.status === 'withdrawn'
             ? t('A withdrawn notice can no longer be edited.')
@@ -55,7 +55,7 @@ export default async function EditNoticePage({
     <section className="grid min-w-0 max-w-content-narrow gap-space-5">
       <header className="grid gap-space-2">
         {backLink}
-        <h1 className="text-title font-semibold">{t('Edit notice')}</h1>
+        <h1 className="text-title font-semibold">{t('Edit Notice')}</h1>
       </header>
       <Card className="min-w-0">
         <NoticeForm

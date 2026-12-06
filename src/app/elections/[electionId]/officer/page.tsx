@@ -18,7 +18,7 @@ import {
 import { notFound } from 'next/navigation';
 
 export const metadata = {
-  title: 'Returning officer | Homeish',
+  title: 'Returning Officer | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -55,7 +55,7 @@ export default async function PollOfficerPage({
           className="text-brand underline"
           href={`/api/polls/elections/${election.id}/summary?format=pdf`}
         >
-          {t('Download election summary PDF')}
+          {t('Download Election Summary PDF')}
         </a>
         {assignment.access_ends_at ? (
           <p className="text-caption text-ink-muted">
@@ -64,7 +64,7 @@ export default async function PollOfficerPage({
         ) : null}
       </header>
       {assignment.requires_confirmation ? (
-        <Card title={t('Confirm no conflict')}>
+        <Card title={t('Confirm No Conflict')}>
           <PollOfficerConfirmation
             election={election}
             societyId={assignment.society_id}
@@ -73,21 +73,21 @@ export default async function PollOfficerPage({
       ) : (
         <>
           {election.stage === 'scrutiny' ? (
-            <Card title={t('Nomination scrutiny')}>
+            <Card title={t('Nomination Scrutiny')}>
               <PollOfficerScrutiny
                 election={election}
                 societyId={assignment.society_id}
               />
             </Card>
           ) : null}
-          <Card title={t('Voting and declaration')}>
+          <Card title={t('Voting and Declaration')}>
             <PollOfficerCountControls
               election={election}
               societyId={assignment.society_id}
             />
           </Card>
           {election.stage === 'counted' ? (
-            <Card title={t('Tie and multiple-win decisions')}>
+            <Card title={t('Tie and Multiple-win Decisions')}>
               <PollOfficerResultForms
                 election={election}
                 societyId={assignment.society_id}
@@ -100,7 +100,7 @@ export default async function PollOfficerPage({
               societyId={assignment.society_id}
             />
           </Card>
-          <Card title={t('Election summary')}>
+          <Card title={t('Election Summary')}>
             <p>
               {t('Listed voters')}: {election.voter_count}
             </p>

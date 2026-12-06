@@ -23,7 +23,7 @@ export function PollElectionStageForm({
   return (
     <ModuleActionForm
       action={advancePollElectionAction}
-      submitLabel={t('Advance stage')}
+      submitLabel={t('Advance Stage')}
       confirmMessage={t('Advance the official election to its next stage?')}
       confirmVariant="primary"
       input={() => ({
@@ -48,7 +48,7 @@ export function PollElectionCancelForm({
   return (
     <ModuleActionForm
       action={cancelPollElectionAction}
-      submitLabel={t('Cancel election')}
+      submitLabel={t('Cancel Election')}
       confirmMessage={t('Cancel this official election?')}
       confirmReason={{
         field: 'reason',
@@ -77,7 +77,7 @@ export function PollElectionOfficerForm({
     return (
       <ModuleActionForm
         action={revokePollElectionOfficerAction}
-        submitLabel={t('Revoke returning officer')}
+        submitLabel={t('Revoke Returning Officer')}
         confirmMessage={t('Revoke this returning officer’s access?')}
         confirmReason={{
           field: 'reason',
@@ -98,7 +98,7 @@ export function PollElectionOfficerForm({
     <ModuleActionForm
       action={assignPollElectionOfficerAction}
       idempotent
-      submitLabel={t('Assign returning officer')}
+      submitLabel={t('Assign Returning Officer')}
       input={(data) => ({
         electionId: election.id,
         profileId: data.get('profileId') || null,
@@ -108,9 +108,9 @@ export function PollElectionOfficerForm({
       <SelectInput
         id={`${id}-member`}
         name="profileId"
-        label={t('Society member (or leave blank for outside email)')}
+        label={t('Society Member (or Leave Blank for Outside Email)')}
         options={[
-          { value: '', label: t('Outside person') },
+          { value: '', label: t('Outside Person') },
           ...election.member_options.map((member) => ({
             value: member.user_id,
             label: member.name,
@@ -121,7 +121,7 @@ export function PollElectionOfficerForm({
         id={`${id}-email`}
         name="invitedEmail"
         type="email"
-        label={t('Outside returning officer email')}
+        label={t('Outside Returning Officer Email')}
       />
     </ModuleActionForm>
   );

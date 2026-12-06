@@ -18,7 +18,7 @@ import { listMajorWorksProposals } from '@/modules/major-works/server/proposal-l
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Redevelopment | Major works | Homeish',
+  title: 'Redevelopment | Major Works | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -44,10 +44,10 @@ export default async function MajorWorksRedevelopmentPage() {
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
         <Link className="text-brand underline" href="/admin/major-works">
-          {t('Back to major works')}
+          {t('Back to Major Works')}
         </Link>
         <h1 className="text-title font-semibold">
-          {t('Redevelopment proposals')}
+          {t('Redevelopment Proposals')}
         </h1>
         <p className="text-ink-muted">
           {t(
@@ -56,7 +56,7 @@ export default async function MajorWorksRedevelopmentPage() {
         </p>
       </header>
       <Banner
-        title={t('As stated by the developer - not verified by Homeish')}
+        title={t('As Stated by the Developer - Not Verified by Homeish')}
         tone="warning"
       >
         {t(
@@ -64,7 +64,7 @@ export default async function MajorWorksRedevelopmentPage() {
         )}
       </Banner>
       {data.proposals.length ? (
-        <Card title={t('Offer comparison')}>
+        <Card title={t('Offer Comparison')}>
           <div
             aria-label={t('Redevelopment offer comparison')}
             className="max-w-full overflow-x-auto"
@@ -164,7 +164,7 @@ export default async function MajorWorksRedevelopmentPage() {
           </div>
         </Card>
       ) : (
-        <Card title={t('Redevelopment proposals')}>
+        <Card title={t('Redevelopment Proposals')}>
           <p>{t('No redevelopment proposals have been recorded.')}</p>
         </Card>
       )}
@@ -182,19 +182,19 @@ export default async function MajorWorksRedevelopmentPage() {
             ) : null}
             {proposal.files.map((file) => (
               <a className="text-brand underline" href={file.url} key={file.id}>
-                {t('Open private evidence file')}
+                {t('Open Private Evidence File')}
               </a>
             ))}
             <Link
               className="text-brand underline"
               href={`/admin/major-works/redevelopment/${proposal.id}`}
             >
-              {t('Consent and milestones')}
+              {t('Consent and Milestones')}
             </Link>
             {data.can_manage && !proposal.archived_at ? (
               <details className="rounded-md border border-rule p-space-3">
                 <summary className="cursor-pointer">
-                  {t('Manage proposal')}
+                  {t('Manage Proposal')}
                 </summary>
                 <div className="mt-space-3 grid gap-space-4">
                   <MajorWorksProposalForm proposal={proposal} />
@@ -208,7 +208,7 @@ export default async function MajorWorksRedevelopmentPage() {
         </Card>
       ))}
       {data.can_manage ? (
-        <Card title={t('Add redevelopment proposal')}>
+        <Card title={t('Add Redevelopment Proposal')}>
           <MajorWorksProposalForm />
         </Card>
       ) : null}

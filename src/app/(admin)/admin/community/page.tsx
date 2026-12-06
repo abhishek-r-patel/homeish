@@ -7,7 +7,7 @@ import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityAdminQueueSchema } from '@/modules/community/schemas/validation-common';
 
 export const metadata = {
-  title: 'Community review | Homeish',
+  title: 'Community Review | Homeish',
   robots: { index: false, follow: false },
 };
 

@@ -75,7 +75,7 @@ export function PollElectionDisputeForm({
     <ModuleActionForm
       action={raisePollElectionDisputeAction}
       idempotent
-      submitLabel={t('Raise dispute')}
+      submitLabel={t('Raise Dispute')}
       input={(data) => ({
         electionId: election.id,
         text: data.get('text'),
@@ -95,7 +95,7 @@ export function PollElectionDisputeForm({
         value={uploading ? 'true' : 'false'}
       />
       <label className="grid gap-space-1" htmlFor={`${id}-file`}>
-        {t('Private evidence (optional)')}
+        {t('Private Evidence (Optional)')}
         <input
           ref={fileRef}
           id={`${id}-file`}

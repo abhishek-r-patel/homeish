@@ -35,7 +35,7 @@ export function FundAllocationRecordsSection({
   return (
     <>
       <Card
-        title={t('Transfers between funds')}
+        title={t('Transfers Between Funds')}
         description={t(
           'These transfers move allocation only. They never move bank money, create a bill or establish authority.',
         )}
@@ -54,7 +54,7 @@ export function FundAllocationRecordsSection({
                 {fundTransfers.can_manage ? (
                   <details className="mt-space-2">
                     <summary className="cursor-pointer">
-                      {t('Edit transfer pair')}
+                      {t('Edit Transfer Pair')}
                     </summary>
                     <div className="mt-space-3">
                       <ExpenseFundTransferRuleForm
@@ -75,7 +75,7 @@ export function FundAllocationRecordsSection({
           <>
             <details className="mt-space-3 rounded-md border border-rule p-space-3">
               <summary className="cursor-pointer">
-                {t('Add transfer pair')}
+                {t('Add Transfer Pair')}
               </summary>
               <div className="mt-space-3">
                 <ExpenseFundTransferRuleForm funds={workspace.funds} />
@@ -84,7 +84,7 @@ export function FundAllocationRecordsSection({
             {fundTransfers.rules.some((rule) => rule.active) ? (
               <details className="mt-space-3 rounded-md border border-rule p-space-3">
                 <summary className="cursor-pointer">
-                  {t('Record fund allocation transfer')}
+                  {t('Record Fund Allocation Transfer')}
                 </summary>
                 <div className="mt-space-3">
                   <ExpenseFundTransferForm
@@ -122,7 +122,7 @@ export function FundAllocationRecordsSection({
               ) : fundTransfers.can_manage ? (
                 <details>
                   <summary className="cursor-pointer">
-                    {t('Reverse allocation transfer')}
+                    {t('Reverse Allocation Transfer')}
                   </summary>
                   <div className="mt-space-3">
                     <ExpenseFundTransferReverseForm
@@ -137,7 +137,7 @@ export function FundAllocationRecordsSection({
         </ul>
       </Card>
       <Card
-        title={t('Corpus tracker')}
+        title={t('Corpus Tracker')}
         description={t(
           'A manual tracker only. It does not create a bill, establish legal debt, give unit credit or block an NOC.',
         )}
@@ -171,7 +171,7 @@ export function FundAllocationRecordsSection({
                   </div>
                   <div>
                     <dt className="text-caption text-ink-muted">
-                      {t('Linked receipts')}
+                      {t('Linked Receipts')}
                     </dt>
                     <dd>
                       {formatLocalizedCurrency(
@@ -182,7 +182,7 @@ export function FundAllocationRecordsSection({
                   </div>
                   <div>
                     <dt className="text-caption text-ink-muted">
-                      {t('Remaining tracker')}
+                      {t('Remaining Tracker')}
                     </dt>
                     <dd>
                       {formatLocalizedCurrency(record.remaining_paise, locale)}
@@ -204,7 +204,7 @@ export function FundAllocationRecordsSection({
                   <>
                     <details>
                       <summary className="cursor-pointer">
-                        {t('Edit corpus record')}
+                        {t('Edit Corpus Record')}
                       </summary>
                       <div className="mt-space-3">
                         <ExpenseFundCorpusForm
@@ -218,7 +218,7 @@ export function FundAllocationRecordsSection({
                     </details>
                     <details>
                       <summary className="cursor-pointer">
-                        {t('Link Accounts receipt')}
+                        {t('Link Accounts Receipt')}
                       </summary>
                       <div className="mt-space-3">
                         <ExpenseFundReceiptLinkForm
@@ -238,7 +238,7 @@ export function FundAllocationRecordsSection({
         {corpus.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
             <summary className="cursor-pointer">
-              {t('Add corpus record')}
+              {t('Add Corpus Record')}
             </summary>
             <div className="mt-space-3">
               <ExpenseFundCorpusForm

@@ -323,7 +323,7 @@ export function TenancyDocumentLink({
         variant="secondary"
         onClick={() => void prepare()}
       >
-        {t(link ? 'Refresh {label} link' : 'View {label}', { label })}
+        {t(link ? 'Refresh {label} Link' : 'View {label}', { label })}
       </Button>
       {link ? (
         <a
@@ -332,7 +332,7 @@ export function TenancyDocumentLink({
           rel="noopener noreferrer"
           className="inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
         >
-          {t('Open {label} (private link, up to five minutes)', { label })}
+          {t('Open {label} (Private Link, up to Five Minutes)', { label })}
         </a>
       ) : null}
       {error ? (

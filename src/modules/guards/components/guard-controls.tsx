@@ -79,30 +79,30 @@ function GateSettings({
   const { pending, state, submit } = useAction(updateGateSettingsAction);
   return (
     <section className="grid gap-space-3 rounded-lg border border-rule bg-surface p-space-4">
-      <h2 className="text-title font-semibold">{t('Gate sign-in')}</h2>
+      <h2 className="text-title font-semibold">{t('Gate Sign-in')}</h2>
       <ActionMessage state={state} />
       <form className="grid gap-space-3" onSubmit={submit}>
         <label className="grid gap-space-1 text-body-strong">
-          {t('Gate account mode')}
+          {t('Gate Account Mode')}
           <select
             className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body"
             defaultValue={mode}
             disabled={!canManage || mode === 'individual' || pending}
             name="gateLoginMode"
           >
-            <option value="individual">{t('Each guard has an account')}</option>
-            <option value="shared">{t('Guards share a gate account')}</option>
+            <option value="individual">{t('Each Guard Has an Account')}</option>
+            <option value="shared">{t('Guards Share a Gate Account')}</option>
           </select>
         </label>
         <label className="grid gap-space-1 text-body-strong">
-          {t('Identify the guard by')}
+          {t('Identify the Guard By')}
           <select
             className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body"
             defaultValue={identification}
             disabled={!canManage || pending}
             name="guardIdentification"
           >
-            <option value="pick_name">{t('Picking a name')}</option>
+            <option value="pick_name">{t('Picking a Name')}</option>
             <option value="pin">{t('Personal PIN')}</option>
           </select>
         </label>
@@ -115,7 +115,7 @@ function GateSettings({
         ) : null}
         {canManage ? (
           <Button disabled={pending} type="submit">
-            {t('Save gate settings')}
+            {t('Save Gate Settings')}
           </Button>
         ) : null}
       </form>
@@ -137,25 +137,25 @@ function AddGuard({
   if (!canManage) return null;
   return (
     <section className="grid gap-space-3 rounded-lg border border-rule bg-surface p-space-4">
-      <h2 className="text-title font-semibold">{t('Add a guard')}</h2>
+      <h2 className="text-title font-semibold">{t('Add a Guard')}</h2>
       <ActionMessage state={state} />
       <form className="grid gap-space-3" onSubmit={submit}>
         <TextInput
           autoComplete="off"
           id="new-guard-name"
-          label={t('Guard name')}
+          label={t('Guard Name')}
           name="name"
           required
         />
         {mode === 'individual' ? (
           <label className="grid gap-space-1 text-body-strong">
-            {t('Guard account')}
+            {t('Guard Account')}
             <select
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body"
               name="membershipId"
               required
             >
-              <option value="">{t('Choose an active guard account')}</option>
+              <option value="">{t('Choose an Active Guard Account')}</option>
               {memberships.map((membership) => (
                 <option key={membership.id} value={membership.id}>
                   {membership.label}
@@ -165,7 +165,7 @@ function AddGuard({
           </label>
         ) : null}
         <Button disabled={pending} type="submit">
-          {t('Add guard')}
+          {t('Add Guard')}
         </Button>
       </form>
     </section>
@@ -186,7 +186,7 @@ export function GateContactsSettings({
   return (
     <section className="grid gap-space-3 rounded-lg border border-rule bg-surface p-space-4 shadow-card">
       <div className="grid gap-space-1">
-        <h2 className="text-title font-semibold">{t('Gate phone numbers')}</h2>
+        <h2 className="text-title font-semibold">{t('Gate Phone Numbers')}</h2>
         <p className="text-caption text-ink-muted">
           {t(
             'Up to three named numbers. Residents, committee members and housekeeping supervisors can use them to call the gate.',
@@ -219,7 +219,7 @@ export function GateContactsSettings({
                 autoComplete="tel"
                 defaultValue={contact?.phone ?? ''}
                 id={`gate-phone-${index}`}
-                label={t('Phone number')}
+                label={t('Phone Number')}
                 maxLength={20}
                 name={`phone-${index}`}
                 readOnly={!canManage}
@@ -230,7 +230,7 @@ export function GateContactsSettings({
         })}
         {canManage ? (
           <Button disabled={pending} loading={pending} type="submit">
-            {t('Save gate numbers')}
+            {t('Save Gate Numbers')}
           </Button>
         ) : null}
       </form>
@@ -282,7 +282,7 @@ function GuardRow({
         <TextInput
           defaultValue={guard.name}
           id={`guard-name-${guard.id}`}
-          label={t('Guard name')}
+          label={t('Guard Name')}
           name="name"
           readOnly={!canManage}
           required
@@ -298,7 +298,7 @@ function GuardRow({
         </label>
         {canManage ? (
           <Button disabled={pending} type="submit" variant="secondary">
-            {t('Save guard')}
+            {t('Save Guard')}
           </Button>
         ) : null}
       </form>
@@ -313,7 +313,7 @@ function GuardRow({
             autoComplete="new-password"
             id={`guard-pin-${guard.id}`}
             inputMode="numeric"
-            label={t('Set or reset PIN (4–6 digits)')}
+            label={t('Set or Reset PIN (4–6 Digits)')}
             maxLength={6}
             name="pin"
             pattern="[0-9]{4,6}"
@@ -349,7 +349,7 @@ export function GuardSettingsControls(props: Props) {
       />
       <section className="grid gap-space-3" aria-labelledby="roster-heading">
         <h2 id="roster-heading" className="text-title font-semibold">
-          {t('Guard roster')}
+          {t('Guard Roster')}
         </h2>
         {props.guards.length > 0 ? (
           <ul className="grid gap-space-3">

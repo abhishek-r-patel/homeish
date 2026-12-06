@@ -1,4 +1,7 @@
 import { readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const PLAN = readFileSync(
@@ -70,7 +73,85 @@ function cellsForPhase(plan: string, phaseId: string): string[] {
     .map((cell) => cell.trim());
 }
 
+function documentAnchors(markdown: string): Set<string> {
+  const anchors = new Set(
+    [...markdown.matchAll(/<a\s+id="([^"]+)"\s*><\/a>/g)].map(
+      (match) => match[1],
+    ),
+  );
+  const counts = new Map<string, number>();
+  let inFence = false;
+  for (const line of markdown.split(/\r?\n/)) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    const heading = /^#{1,6}\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!heading) continue;
+    let plainHeading = '';
+    let insideTag = false;
+    for (const character of heading[1].toLowerCase().trim()) {
+      if (character === '<') {
+        insideTag = true;
+      } else if (character === '>') {
+        insideTag = false;
+      } else if (!insideTag) {
+        plainHeading += character;
+      }
+    }
+    const base = plainHeading
+      .replace(/!?(?:\[([^\]]*)\])\([^)]+\)/g, '$1')
+      .replace(/[`*_~"'“”‘’]/g, '')
+      .replace(/[^\p{L}\p{N}\- ]/gu, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-');
+    const duplicate = counts.get(base) ?? 0;
+    anchors.add(duplicate === 0 ? base : `${base}-${duplicate}`);
+    counts.set(base, duplicate + 1);
+  }
+  return anchors;
+}
+
 describe('implementation plan documentation', () => {
+  it('fully removes nested tag-like text from heading anchors', () => {
+    expect(documentAnchors('# <scr<script>ipt>Unsafe').has('iptunsafe')).toBe(
+      true,
+    );
+  });
+
+  it('keeps every local file and fragment link in the plan resolvable', () => {
+    const docsDirectory = fileURLToPath(new URL('../../docs', import.meta.url));
+    const failures: string[] = [];
+
+    for (const match of PLAN.matchAll(/(?<!!)\[([^\]]+)\]\(([^)]+)\)/g)) {
+      const [, label, rawTarget] = match;
+      const target =
+        rawTarget.startsWith('<') && rawTarget.endsWith('>')
+          ? rawTarget.slice(1, -1)
+          : rawTarget;
+      if (/^(?:https?:|mailto:)/.test(target)) continue;
+      const hashAt = target.indexOf('#');
+      const relativePath = (
+        hashAt >= 0 ? target.slice(0, hashAt) : target
+      ).replace(/^\.\//, '');
+      const anchor = hashAt >= 0 ? target.slice(hashAt + 1) : '';
+      const file = resolve(
+        docsDirectory,
+        relativePath || 'IMPLEMENTATION_PLAN.md',
+      );
+      if (!existsSync(file)) {
+        failures.push(`${label}: missing ${target}`);
+        continue;
+      }
+      if (anchor && !documentAnchors(readFileSync(file, 'utf8')).has(anchor)) {
+        failures.push(`${label}: missing #${anchor} in ${relativePath}`);
+      }
+    }
+
+    expect(failures).toEqual([]);
+  }, 30_000);
+
   it('references decision IDs that exist in the PRD decision register', () => {
     const knownIds = decisionIds(PRD);
     const referencedIds = new Set(

@@ -48,17 +48,63 @@ const MODULE_LABELS: Readonly<Record<ModuleKey, string>> = {
   patrol: 'Patrol',
   metering: 'Metering',
   asset: 'Assets',
-  home_services: 'Home services',
+  home_services: 'Home Services',
   poll: 'Polls',
   meeting: 'Meetings',
   event: 'Events',
   community: 'Community',
   language: 'Language',
-  major_works: 'Major works',
+  major_works: 'Major Works',
 };
 
 export function analyticsModuleLabel(moduleKey: string): string {
   return MODULE_LABELS[moduleKey as ModuleKey] ?? moduleKey;
+}
+
+const TITLE_CASE_MINOR_WORDS = new Set([
+  'a',
+  'an',
+  'and',
+  'as',
+  'at',
+  'but',
+  'by',
+  'for',
+  'from',
+  'in',
+  'into',
+  'nor',
+  'of',
+  'on',
+  'or',
+  'per',
+  'the',
+  'to',
+  'via',
+  'with',
+]);
+
+export function formatAnalyticsItemLabel(
+  label: string,
+  locale: Locale = 'en',
+): string {
+  const localized = translateMessage(locale, label);
+  if (locale !== 'en') return localized;
+  const words = localized.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? [];
+  const replaceable = new Map(
+    words.map((word, index) => [
+      word,
+      word === word.toUpperCase()
+        ? word
+        : index === 0 || !TITLE_CASE_MINOR_WORDS.has(word.toLowerCase())
+          ? word[0]!.toUpperCase() + word.slice(1)
+          : word.toLowerCase(),
+    ]),
+  );
+  return localized.replace(
+    /[A-Za-z]+(?:['’-][A-Za-z]+)*/g,
+    (word) => replaceable.get(word) ?? word,
+  );
 }
 
 function decimal(value: number, maximumFractionDigits: number) {

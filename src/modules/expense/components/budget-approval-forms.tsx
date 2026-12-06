@@ -58,18 +58,18 @@ function ApprovalFields({
       <SelectInput
         id={`${id}-body`}
         name="approvedBody"
-        label={t('Approved by')}
+        label={t('Approved By')}
         required
         defaultValue="committee"
         options={[
           { value: 'committee', label: t('Committee') },
-          { value: 'general_body', label: t('General body') },
+          { value: 'general_body', label: t('General Body') },
         ]}
       />
       <TextInput
         id={`${id}-date`}
         name="approvedOn"
-        label={t('Approval date')}
+        label={t('Approval Date')}
         type="date"
         max={today}
         required
@@ -78,9 +78,9 @@ function ApprovalFields({
       <SelectInput
         id={`${id}-source`}
         name="approvalSource"
-        label={t('Meeting or document (optional)')}
+        label={t('Meeting or Document (Optional)')}
         options={[
-          { value: '', label: t('No linked approval record') },
+          { value: '', label: t('No Linked Approval Record') },
           ...choices.meetings.map((meeting) => ({
             value: `meeting:${meeting.id}`,
             label: `${t('Meeting')}: ${meeting.label}`,
@@ -94,7 +94,7 @@ function ApprovalFields({
       <TextAreaInput
         id={`${id}-note`}
         name="approvalNote"
-        label={t('Approval note (optional)')}
+        label={t('Approval Note (Optional)')}
         maxLength={500}
       />
     </>
@@ -119,7 +119,7 @@ export function ExpenseBudgetApprovalForm({
       confirmMessage={t(
         'Approve this budget? The original figures will be locked and later corrections must be recorded as changes.',
       )}
-      submitLabel={t('Approve budget')}
+      submitLabel={t('Approve Budget')}
       confirmVariant="primary"
       input={(data) => ({
         budgetId: budget.id,
@@ -158,7 +158,7 @@ export function ExpenseBudgetDiscardForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Discard draft')}
+      submitLabel={t('Discard Draft')}
       confirmMessage={t(
         'Discard this draft? The record and reason stay in history.',
       )}
@@ -198,7 +198,7 @@ export function ExpenseBudgetChangeForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Record change')}
+      submitLabel={t('Record Change')}
       input={(data) => {
         const source = headIds(String(data.get('head')));
         const destination = headIds(String(data.get('toHead') ?? ''));
@@ -228,13 +228,13 @@ export function ExpenseBudgetChangeForm({
         options={[
           { value: 'increase', label: t('Increase') },
           { value: 'decrease', label: t('Decrease') },
-          { value: 'move', label: t('Move between heads') },
+          { value: 'move', label: t('Move Between Heads') },
         ]}
       />
       <SelectInput
         id={`${id}-head`}
         name="head"
-        label={t('Budget head')}
+        label={t('Budget Head')}
         required
         options={heads}
       />
@@ -242,7 +242,7 @@ export function ExpenseBudgetChangeForm({
         <SelectInput
           id={`${id}-to-head`}
           name="toHead"
-          label={t('Move to')}
+          label={t('Move To')}
           required
           options={heads}
         />
@@ -256,7 +256,7 @@ export function ExpenseBudgetChangeForm({
       <SelectInput
         id={`${id}-month`}
         name="effectiveMonth"
-        label={t('Starts in')}
+        label={t('Starts In')}
         required
         defaultValue="1"
         options={EXPENSE_BUDGET_MONTHS.map((month, index) => ({

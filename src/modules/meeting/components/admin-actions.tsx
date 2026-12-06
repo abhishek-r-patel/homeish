@@ -45,7 +45,7 @@ function OwnerPicker({
   return (
     <ModuleActionForm
       action={searchAction}
-      submitLabel={t('Find people')}
+      submitLabel={t('Find People')}
       refresh={false}
       input={(form) =>
         meetingOwnerSearchInputSchema.parse({
@@ -69,7 +69,7 @@ function OwnerPicker({
       <TextInput
         id={`${id}-search`}
         name="search"
-        label={t('Search for an owner by name')}
+        label={t('Search for an Owner by Name')}
         type="search"
       />
     </ModuleActionForm>
@@ -110,7 +110,7 @@ function ActionItemForm({
       />
       <ModuleActionForm
         action={actions.saveAction}
-        submitLabel={t(item ? 'Save action item' : 'Add action item')}
+        submitLabel={t(item ? 'Save Action Item' : 'Add Action Item')}
         input={(form) =>
           meetingActionSaveInputSchema.parse({
             meetingId: detail.meeting.id,
@@ -128,7 +128,7 @@ function ActionItemForm({
         <TextInput
           id={`${id}-title`}
           name="title"
-          label={t('Action item')}
+          label={t('Action Item')}
           maxLength={MEETING_ACTION_TITLE_MAX}
           defaultValue={item?.title ?? ''}
           required
@@ -152,7 +152,7 @@ function ActionItemForm({
         />
         <DatePicker
           id={`${id}-due`}
-          label={t('Due date')}
+          label={t('Due Date')}
           value={dueOn}
           onChange={setDueOn}
           required
@@ -161,10 +161,10 @@ function ActionItemForm({
           <SelectInput
             id={`${id}-resolution`}
             name="resolutionId"
-            label={t('Related resolution (optional)')}
+            label={t('Related Resolution (Optional)')}
             defaultValue={item?.resolutionId ?? ''}
             options={[
-              { value: '', label: t('Not linked to a resolution') },
+              { value: '', label: t('Not Linked to a Resolution') },
               ...detail.resolutions.map((resolution, index) => ({
                 value: resolution.id,
                 label: `${index + 1}. ${resolution.title}`,
@@ -191,7 +191,7 @@ export function ActionItems({
   if (meeting.status === 'cancelled' && detail.actions.length === 0)
     return null;
   return (
-    <Card title={t('Action items')}>
+    <Card title={t('Action Items')}>
       <div className="grid min-w-0 gap-space-4">
         {detail.actions.length === 0 ? (
           <p className="text-body text-ink-muted">
@@ -226,8 +226,8 @@ export function ActionItems({
                       action={actions.setActionStatus}
                       submitLabel={t(
                         item.status === 'done'
-                          ? 'Reopen action {number}'
-                          : 'Mark action {number} done',
+                          ? 'Reopen Action {number}'
+                          : 'Mark Action {number} Done',
                         {
                           number: formatLocalizedNumber(
                             index + 1,
@@ -247,7 +247,7 @@ export function ActionItems({
                       <TextInput
                         id={`${id}-${item.id}-note`}
                         name="note"
-                        label={t('Note for action {number} (optional)', {
+                        label={t('Note for Action {number} (Optional)', {
                           number: formatLocalizedNumber(
                             index + 1,
                             locale ?? 'en',
@@ -258,7 +258,7 @@ export function ActionItems({
                     </ModuleActionForm>
                     <details className="grid gap-space-3">
                       <summary className="min-h-12 cursor-pointer py-space-2 text-body-strong text-brand">
-                        {t('Edit action {number}', {
+                        {t('Edit Action {number}', {
                           number: formatLocalizedNumber(
                             index + 1,
                             locale ?? 'en',
@@ -279,10 +279,10 @@ export function ActionItems({
         )}
         {canEdit ? (
           <section
-            aria-label={t('Add an action item')}
+            aria-label={t('Add an Action Item')}
             className="grid gap-space-3"
           >
-            <h3 className="text-body-strong">{t('Add an action item')}</h3>
+            <h3 className="text-body-strong">{t('Add an Action Item')}</h3>
             <ActionItemForm detail={detail} item={null} actions={actions} />
           </section>
         ) : null}

@@ -7,7 +7,7 @@ import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
-  title: 'Major works | Homeish',
+  title: 'Major Works | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -18,14 +18,14 @@ export default async function MajorWorksPage() {
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Major works')}</h1>
+        <h1 className="text-title font-semibold">{t('Major Works')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Track repair projects, recorded approvals, budgets and Accounts-linked spend without approving work in Homeish.',
           )}
         </p>
         <Link className="text-brand underline" href="/admin/major-works/audits">
-          {t('Structural audits')}
+          {t('Structural Audits')}
         </Link>
         <Link
           className="text-brand underline"
@@ -40,7 +40,7 @@ export default async function MajorWorksPage() {
           {t('Redevelopment')}
         </Link>
       </header>
-      <Banner title={t('Record only')} tone="warning">
+      <Banner title={t('Record Only')} tone="warning">
         {t(
           'Homeish does not approve work, create bills or change Accounts. Approval links record the society’s decision from elsewhere.',
         )}

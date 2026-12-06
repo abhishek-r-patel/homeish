@@ -118,7 +118,7 @@ export function DeliveryPhotoUpload({
         className="grid gap-space-1 text-body-strong"
         htmlFor="delivery-photo"
       >
-        {t('Delivery photo (optional)')}
+        {t('Delivery Photo (Optional)')}
         <input
           accept="image/jpeg,image/png"
           className="min-h-12 rounded-md border border-rule px-space-3 py-space-2"

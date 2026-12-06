@@ -29,7 +29,7 @@ export async function ServiceRequestResidentScreen({
     <section className="grid min-w-0 gap-space-5">
       <header className="flex flex-wrap items-end justify-between gap-space-3">
         <div className="grid gap-space-2">
-          <h1 className="text-title font-semibold">{t('Service requests')}</h1>
+          <h1 className="text-title font-semibold">{t('Service Requests')}</h1>
           <p className="text-body text-ink-muted">
             {t('Report an issue and follow updates from your society.')}
           </p>
@@ -38,7 +38,7 @@ export async function ServiceRequestResidentScreen({
           className="inline-flex min-h-12 items-center rounded-md bg-brand px-space-4 font-semibold text-on-brand focus-visible:outline-2 focus-visible:outline-focus"
           href="/requests/new"
         >
-          {t('New request')}
+          {t('New Request')}
         </Link>
       </header>
       <form className="flex flex-wrap items-end gap-space-3">
@@ -53,7 +53,7 @@ export async function ServiceRequestResidentScreen({
             id="request-filter-status"
             name="status"
           >
-            <option value="">{t('All statuses')}</option>
+            <option value="">{t('All Statuses')}</option>
             {serviceRequestStatusSchema.options.map((value) => (
               <option key={value} value={value}>
                 {value.replaceAll('_', ' ')}
@@ -73,7 +73,7 @@ export async function ServiceRequestResidentScreen({
           description={t(
             'Requests you submit will appear here with their latest status.',
           )}
-          title={t('No service requests')}
+          title={t('No Service Requests')}
         />
       ) : (
         <ul className="grid gap-space-3">

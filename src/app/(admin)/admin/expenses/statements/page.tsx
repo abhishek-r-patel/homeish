@@ -2,7 +2,7 @@
 import { ExpenseStatementsWorkspace } from '@/modules/expense/components/statements-workspace';
 
 export const metadata = {
-  title: 'Accounts statements | Homeish',
+  title: 'Accounts Statements | Homeish',
   robots: { index: false, follow: false },
 };
 

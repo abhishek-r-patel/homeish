@@ -44,7 +44,7 @@ export async function ExpenseStatementsWorkspace({
   ]);
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
-      <h1 className="text-title font-semibold">{t('Accounts statements')}</h1>
+      <h1 className="text-title font-semibold">{t('Accounts Statements')}</h1>
       <ExpenseNav
         current="statements"
         canManage={workspace.can_manage}
@@ -102,7 +102,7 @@ export function StatementPeriodSection({
     'min-h-12 min-w-0 rounded-md border border-rule-strong bg-surface px-space-3';
   return (
     <>
-      <Card title={t('Statement period')}>
+      <Card title={t('Statement Period')}>
         <form
           method="get"
           className="grid min-w-0 gap-space-3 medium:grid-cols-3"
@@ -129,7 +129,7 @@ export function StatementPeriodSection({
             type="submit"
             className="min-h-12 self-end rounded-md border border-rule"
           >
-            {t('Show statements')}
+            {t('Show Statements')}
           </button>
         </form>
         <p className="mt-space-3 text-caption text-ink-muted">
@@ -143,19 +143,19 @@ export function StatementPeriodSection({
             className="text-brand underline"
             href={`/api/expense/export?${rangeQuery}&report=statements&format=csv`}
           >
-            {t('Download statements CSV')}
+            {t('Download Statements CSV')}
           </a>
           <a
             className="text-brand underline"
             href={`/api/expense/export?${statementPdf}`}
           >
-            {t('Download statements PDF')}
+            {t('Download Statements PDF')}
           </a>
         </div>
       </Card>
 
       {!statements.identity_matches ? (
-        <Banner tone="danger" title={t('The statement does not reconcile')}>
+        <Banner tone="danger" title={t('The Statement Does Not Reconcile')}>
           {t(
             'Refresh the report and contact an administrator before using it.',
           )}
@@ -164,11 +164,11 @@ export function StatementPeriodSection({
 
       <div className="grid min-w-0 gap-space-3 medium:grid-cols-2 wide:grid-cols-4">
         <StatTile
-          label={t('Average monthly expenditure')}
+          label={t('Average Monthly Expenditure')}
           value={`${money(statements.figures.average_monthly_expense_paise)} · ${statements.figures.average_months} ${t('months')}`}
         />
         <StatTile
-          label={t('Months of cash cover')}
+          label={t('Months of Cash Cover')}
           value={
             statements.figures.cash_cover_months === null
               ? t('Not available')
@@ -176,11 +176,11 @@ export function StatementPeriodSection({
           }
         />
         <StatTile
-          label={t('Income change from last year')}
+          label={t('Income Change from Last Year')}
           value={percent(statements.figures.income_change_percent)}
         />
         <StatTile
-          label={t('Expenditure change from last year')}
+          label={t('Expenditure Change from Last Year')}
           value={percent(statements.figures.expenditure_change_percent)}
         />
       </div>
@@ -215,7 +215,7 @@ export function StatementPositionSection({
   return (
     <>
       <Card
-        title={t('Financial position summary — not a balance sheet')}
+        title={t('Financial Position Summary — Not a Balance Sheet')}
         description={t(
           'Every line names its Accounts, Billing, Vendors or fund source.',
         )}
@@ -227,7 +227,7 @@ export function StatementPositionSection({
           <input type="hidden" name="from" value={range.from} />
           <input type="hidden" name="to" value={range.to} />
           <label className="grid min-w-0 gap-space-1">
-            {t('As at')}
+            {t('As At')}
             <input
               type="date"
               name="asOf"
@@ -237,13 +237,13 @@ export function StatementPositionSection({
             />
           </label>
           <button className="min-h-12 rounded-md border border-rule px-space-4">
-            {t('Show position')}
+            {t('Show Position')}
           </button>
           <a
             className="min-h-12 content-center text-brand underline"
             href={`/api/expense/export?${positionPdf}`}
           >
-            {t('Download position PDF')}
+            {t('Download Position PDF')}
           </a>
         </form>
         <dl className="grid gap-space-2">
@@ -256,7 +256,7 @@ export function StatementPositionSection({
             </div>
           ))}
           <div className="flex justify-between gap-space-3 border-b border-rule pb-space-2">
-            <dt>{t('Cash and bank accounts')}</dt>
+            <dt>{t('Cash and Bank Accounts')}</dt>
             <dd>{money(position.accounts_total_paise)}</dd>
           </div>
           {position.funds_enabled ? (
@@ -279,17 +279,17 @@ export function StatementPositionSection({
             </>
           ) : null}
           <div className="flex justify-between gap-space-3">
-            <dt>{t('Member dues still owed (Billing)')}</dt>
+            <dt>{t('Member Dues Still Owed (Billing)')}</dt>
             <dd>{optionalMoney(position.member_dues_paise)}</dd>
           </div>
           <div className="flex justify-between gap-space-3">
-            <dt>{t('Unpaid vendor bills (Vendors)')}</dt>
+            <dt>{t('Unpaid Vendor Bills (Vendors)')}</dt>
             <dd>{optionalMoney(position.vendor_bills_paise)}</dd>
           </div>
         </dl>
         <div className="mt-space-4">
           <h3 className="font-semibold">
-            {t('Fixed deposits — not added to totals')}
+            {t('Fixed Deposits — Not Added to Totals')}
           </h3>
           {position.fixed_deposits.length === 0 ? (
             <p className="mt-space-2 text-ink-muted">
@@ -340,13 +340,13 @@ export function StatementComparisonSection({
   };
   return (
     <>
-      <Card title={t('Five financial years')}>
+      <Card title={t('Five Financial Years')}>
         <div className="max-w-full overflow-x-auto">
           <table className="w-full min-w-max border-collapse">
             <thead>
               <tr>
                 <th className="sticky left-0 border border-rule bg-surface p-space-3 text-left">
-                  {t('Financial year')}
+                  {t('Financial Year')}
                 </th>
                 <th className="border border-rule p-space-3 text-left">
                   {t('Income')}

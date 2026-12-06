@@ -38,8 +38,8 @@ export function MajorWorksProposalForm({
       refresh={refresh}
       submitLabel={
         proposal
-          ? t('Save redevelopment proposal')
-          : t('Add redevelopment proposal')
+          ? t('Save Redevelopment Proposal')
+          : t('Add Redevelopment Proposal')
       }
       input={(form) => ({
         proposalId: proposal?.id ?? null,
@@ -59,7 +59,7 @@ export function MajorWorksProposalForm({
         <TextInput
           defaultValue={proposal?.developer_name ?? ''}
           id={`${id}-developer`}
-          label={t('Developer name')}
+          label={t('Developer Name')}
           maxLength={120}
           name="developerName"
           required
@@ -67,7 +67,7 @@ export function MajorWorksProposalForm({
         <TextInput
           defaultValue={proposal?.received_on ?? ''}
           id={`${id}-received`}
-          label={t('Received date')}
+          label={t('Received Date')}
           name="receivedOn"
           required
           type="date"
@@ -75,7 +75,7 @@ export function MajorWorksProposalForm({
         <TextInput
           defaultValue={proposal?.decision_due_on ?? ''}
           id={`${id}-due`}
-          label={t('Decision due date')}
+          label={t('Decision Due Date')}
           name="decisionDueOn"
           type="date"
         />
@@ -88,7 +88,7 @@ export function MajorWorksProposalForm({
           }
           id={`${id}-area`}
           inputMode="decimal"
-          label={t('Extra area %')}
+          label={t('Extra Area %')}
           maxLength={6}
           name="extraAreaPercent"
         />
@@ -100,7 +100,7 @@ export function MajorWorksProposalForm({
               : ''
           }
           id={`${id}-rent`}
-          label={t('Monthly rent per unit')}
+          label={t('Monthly Rent per Unit')}
           name="monthlyRentRupees"
         />
         <AmountInput
@@ -111,14 +111,14 @@ export function MajorWorksProposalForm({
               : ''
           }
           id={`${id}-corpus`}
-          label={t('Corpus per unit')}
+          label={t('Corpus per Unit')}
           name="corpusRupees"
         />
         <TextInput
           defaultValue={proposal?.timeline_months?.toString() ?? ''}
           id={`${id}-timeline`}
           inputMode="numeric"
-          label={t('Timeline (months)')}
+          label={t('Timeline (Months)')}
           maxLength={3}
           name="timelineMonths"
         />
@@ -130,14 +130,14 @@ export function MajorWorksProposalForm({
               : ''
           }
           id={`${id}-guarantee`}
-          label={t('Bank guarantee')}
+          label={t('Bank Guarantee')}
           name="bankGuaranteeRupees"
         />
       </div>
       <TextAreaInput
         defaultValue={proposal?.other_terms ?? ''}
         id={`${id}-terms`}
-        label={t('Other terms')}
+        label={t('Other Terms')}
         maxLength={1000}
         name="otherTerms"
         rows={4}
@@ -172,7 +172,7 @@ export function MajorWorksProposalStageForm({
       action={action}
       idempotent
       refresh={refresh}
-      submitLabel={t('Change proposal stage')}
+      submitLabel={t('Change Proposal Stage')}
       input={(form) => ({
         proposalId: proposal.id,
         stage: form.get('stage'),
@@ -182,7 +182,7 @@ export function MajorWorksProposalStageForm({
     >
       <SelectInput
         id={`${id}-stage`}
-        label={t('Next stage')}
+        label={t('Next Stage')}
         name="stage"
         onChange={(event) =>
           setStage(event.currentTarget.value as MajorWorksProposal['stage'])
@@ -224,7 +224,7 @@ export function MajorWorksProposalFileForm({
       action={action}
       idempotent
       refresh={refresh}
-      submitLabel={t('Add proposal evidence')}
+      submitLabel={t('Add Proposal Evidence')}
       input={(form) => ({
         proposalId: proposal.id,
         path: form.get('proposalPath'),
@@ -233,7 +233,7 @@ export function MajorWorksProposalFileForm({
       <MajorWorksAuditFileUpload
         fieldName="proposalPath"
         kind="proposal"
-        label="Private proposal evidence (optional: JPEG, PNG or PDF up to 10 MB)"
+        label="Private Proposal Evidence (Optional: JPEG, PNG or PDF up to 10 MB)"
       />
     </ModuleActionForm>
   );
@@ -261,7 +261,7 @@ export function MajorWorksProposalArchiveForm({
       confirmMessage="Archive this proposal? Its consent records and private evidence are retained for eight years."
       idempotent
       refresh={refresh}
-      submitLabel={t('Archive proposal')}
+      submitLabel={t('Archive Proposal')}
       input={() => ({
         proposalId: proposal.id,
         expectedUpdatedAt: proposal.updated_at,

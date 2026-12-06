@@ -28,7 +28,7 @@ export function InventoryItemForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={item ? t('Save inventory item') : t('Add inventory item')}
+      submitLabel={item ? t('Save Inventory Item') : t('Add Inventory Item')}
       input={(data) => ({
         itemId: item?.id ?? null,
         expectedUpdatedAt: item?.updated_at ?? null,
@@ -41,7 +41,7 @@ export function InventoryItemForm({
     >
       <TextInput
         id={`${prefix}-name`}
-        label={t('Item name')}
+        label={t('Item Name')}
         name="name"
         required
         maxLength={120}
@@ -49,7 +49,7 @@ export function InventoryItemForm({
       />
       <TextInput
         id={`${prefix}-unit`}
-        label={t('Unit of measure (for example, litres)')}
+        label={t('Unit of Measure (for Example, Litres)')}
         name="unitOfMeasure"
         required
         maxLength={30}
@@ -74,7 +74,7 @@ export function InventoryItemForm({
       </label>
       <TextInput
         id={`${prefix}-minimum`}
-        label={t('Minimum stock level')}
+        label={t('Minimum Stock Level')}
         name="minimumStock"
         inputMode="decimal"
         required
@@ -86,7 +86,7 @@ export function InventoryItemForm({
           type="checkbox"
           defaultChecked={item?.active ?? true}
         />
-        {t('Active inventory item')}
+        {t('Active Inventory Item')}
       </label>
     </ModuleActionForm>
   );
@@ -108,7 +108,7 @@ export function StockTransactionForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Record stock transaction')}
+      submitLabel={t('Record Stock Transaction')}
       input={(data) => ({
         itemId: item.id,
         kind: data.get('kind'),
@@ -123,7 +123,7 @@ export function StockTransactionForm({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-kind`}
       >
-        {t('Transaction type')}
+        {t('Transaction Type')}
         <select
           className={controlClass}
           id={`${prefix}-kind`}
@@ -131,16 +131,16 @@ export function StockTransactionForm({
           value={kind}
           onChange={(event) => setKind(event.target.value)}
         >
-          <option value="in">{t('Stock in / opening stock')}</option>
-          <option value="out">{t('Stock out / usage')}</option>
-          <option value="adjustment">{t('Adjustment with reason')}</option>
+          <option value="in">{t('Stock in / Opening Stock')}</option>
+          <option value="out">{t('Stock Out / Usage')}</option>
+          <option value="adjustment">{t('Adjustment with Reason')}</option>
         </select>
       </label>
       <TextInput
         id={`${prefix}-quantity`}
         label={
           kind === 'adjustment'
-            ? t('Signed adjustment quantity')
+            ? t('Signed Adjustment Quantity')
             : t('Quantity')
         }
         name="quantity"
@@ -149,7 +149,7 @@ export function StockTransactionForm({
       />
       <TextInput
         id={`${prefix}-date`}
-        label={t('Transaction date')}
+        label={t('Transaction Date')}
         name="effectiveDate"
         type="date"
         required
@@ -160,13 +160,13 @@ export function StockTransactionForm({
         <>
           <TextInput
             id={`${prefix}-vendor`}
-            label={t('Vendor (optional)')}
+            label={t('Vendor (Optional)')}
             name="vendor"
             maxLength={120}
           />
           <TextInput
             id={`${prefix}-cost`}
-            label={t('Purchase cost in rupees (optional)')}
+            label={t('Purchase Cost in Rupees (Optional)')}
             name="costRupees"
             inputMode="decimal"
           />
@@ -176,8 +176,8 @@ export function StockTransactionForm({
         id={`${prefix}-purpose`}
         label={
           kind === 'adjustment'
-            ? t('Adjustment reason')
-            : t('Issued to / purpose')
+            ? t('Adjustment Reason')
+            : t('Issued to / Purpose')
         }
         name="purpose"
         required={kind !== 'in'}

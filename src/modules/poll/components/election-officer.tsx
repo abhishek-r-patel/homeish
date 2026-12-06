@@ -36,7 +36,7 @@ export function PollOfficerConfirmation({
   return (
     <ModuleActionForm
       action={confirmPollOfficerAction}
-      submitLabel={t('Confirm no conflict')}
+      submitLabel={t('Confirm No Conflict')}
       input={() => ({
         ...hiddenAssignment(election, societyId),
         confirmation: 'I am not a candidate and have no conflict of interest',
@@ -76,7 +76,7 @@ export function PollOfficerScrutiny({
                 accept: true,
                 reason: '',
               }}
-              label={t('Accept nomination')}
+              label={t('Accept Nomination')}
             />
             <OfficerDecisionForm
               action={decidePollOfficerNominationAction}
@@ -84,7 +84,7 @@ export function PollOfficerScrutiny({
               electionId={election.id}
               payload={{ nominationId: nomination.id, accept: false }}
               reasonRequired
-              label={t('Reject nomination')}
+              label={t('Reject Nomination')}
             />
           </li>
         ))}
@@ -147,7 +147,7 @@ export function PollOfficerCountControls({
       ].includes(election.stage) ? (
         <ModuleActionForm
           action={advancePollOfficerElectionAction}
-          submitLabel={t('Advance election stage')}
+          submitLabel={t('Advance Election Stage')}
           input={() => ({
             electionId: election.id,
             expectedRevision: election.revision,
@@ -160,7 +160,7 @@ export function PollOfficerCountControls({
       {election.stage === 'voting' ? (
         <ModuleActionForm
           action={extendPollOfficerVotingAction}
-          submitLabel={t('Extend voting')}
+          submitLabel={t('Extend Voting')}
           input={(data) => ({
             electionId: election.id,
             closesAt: new Date(String(data.get('closesAt'))).toISOString(),
@@ -172,7 +172,7 @@ export function PollOfficerCountControls({
           <TextInput
             id={`${id}-closes`}
             name="closesAt"
-            label={t('New closing time')}
+            label={t('New Closing Time')}
             type="datetime-local"
             required
           />
@@ -188,7 +188,7 @@ export function PollOfficerCountControls({
       {election.stage === 'voting' ? (
         <ModuleActionForm
           action={cancelPollOfficerElectionAction}
-          submitLabel={t('Cancel voting')}
+          submitLabel={t('Cancel Voting')}
           input={(data) => ({
             electionId: election.id,
             expectedRevision: election.revision,
@@ -211,7 +211,7 @@ export function PollOfficerCountControls({
           action={countPollOfficerElectionAction}
           societyId={societyId}
           electionId={election.id}
-          label={t('Count election')}
+          label={t('Count Election')}
         />
       ) : null}
       {election.stage === 'counted' ? (
@@ -219,7 +219,7 @@ export function PollOfficerCountControls({
           action={declarePollOfficerElectionAction}
           societyId={societyId}
           electionId={election.id}
-          label={t('Declare final result')}
+          label={t('Declare Final Result')}
           confirm={t('Declare this result? The declaration cannot be edited.')}
         />
       ) : null}

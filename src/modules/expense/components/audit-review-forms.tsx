@@ -38,7 +38,7 @@ export function ExpenseAuditQueryForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t(query ? 'Save query' : 'Add query')}
+      submitLabel={t(query ? 'Save Query' : 'Add Query')}
       input={(data) => ({
         queryId: query?.id ?? null,
         auditYearId,
@@ -56,7 +56,7 @@ export function ExpenseAuditQueryForm({
       <div className="grid min-w-0 gap-space-3 medium:grid-cols-2">
         <TextInput
           id={`${id}-number`}
-          label={t('Query number')}
+          label={t('Query Number')}
           name="queryNumber"
           type="number"
           required
@@ -65,7 +65,7 @@ export function ExpenseAuditQueryForm({
         />
         <TextInput
           id={`${id}-date`}
-          label={t('Query date')}
+          label={t('Query Date')}
           name="queryDate"
           type="date"
           required
@@ -94,7 +94,7 @@ export function ExpenseAuditQueryForm({
         />
         <TextInput
           id={`${id}-due`}
-          label={t('Due date')}
+          label={t('Due Date')}
           name="dueDate"
           type="date"
           required
@@ -102,7 +102,7 @@ export function ExpenseAuditQueryForm({
         />
         <TextInput
           id={`${id}-response-date`}
-          label={t('Response date')}
+          label={t('Response Date')}
           name="responseDate"
           type="date"
           defaultValue={query?.response_date ?? ''}
@@ -148,7 +148,7 @@ export function ExpenseAuditObjectionForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t(objection ? 'Save objection' : 'Add objection')}
+      submitLabel={t(objection ? 'Save Objection' : 'Add Objection')}
       input={(data) => ({
         objectionId: objection?.id ?? null,
         auditYearId,
@@ -184,7 +184,7 @@ export function ExpenseAuditObjectionForm({
         />
         <TextInput
           id={`${id}-due`}
-          label={t('Due date')}
+          label={t('Due Date')}
           name="dueDate"
           type="date"
           required
@@ -192,7 +192,7 @@ export function ExpenseAuditObjectionForm({
         />
         <TextInput
           id={`${id}-corrected`}
-          label={t('Corrected on')}
+          label={t('Corrected On')}
           name="correctedOn"
           type="date"
           defaultValue={objection?.corrected_on ?? ''}
@@ -200,18 +200,18 @@ export function ExpenseAuditObjectionForm({
       </div>
       <TextAreaInput
         id={`${id}-correction`}
-        label={t('Correction note and evidence reference')}
+        label={t('Correction Note and Evidence Reference')}
         name="correctionNote"
         maxLength={4000}
         defaultValue={objection?.correction_note ?? ''}
       />
       <SelectInput
         id={`${id}-document`}
-        label={t('P19 evidence document')}
+        label={t('P19 Evidence Document')}
         name="evidenceDocumentId"
         defaultValue={objection?.evidence_document_id ?? ''}
         options={[
-          { value: '', label: t('No linked evidence') },
+          { value: '', label: t('No Linked Evidence') },
           ...documents.map((document) => ({
             value: document.id,
             label: document.title,

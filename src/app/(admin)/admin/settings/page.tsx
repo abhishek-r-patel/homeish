@@ -20,7 +20,7 @@ import { getManagingBodyName } from '@/modules/tenancy/server/workspace-settings
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Society settings | Homeish',
+  title: 'Society Settings | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -57,7 +57,7 @@ export default async function SocietySettingsPage() {
         message={t(
           'Ask your platform developer to enable Language Support for this society.',
         )}
-        title={t('Language settings are not enabled')}
+        title={t('Language Settings Are Not Enabled')}
       />
     );
   }
@@ -68,10 +68,10 @@ export default async function SocietySettingsPage() {
         <h1 className="text-title font-semibold">
           {t(
             canManage
-              ? 'Society settings'
+              ? 'Society Settings'
               : languageSettings
-                ? 'Language settings'
-                : 'Society settings',
+                ? 'Language Settings'
+                : 'Society Settings',
           )}
         </h1>
         <p className="text-body text-ink-muted">
@@ -89,7 +89,7 @@ export default async function SocietySettingsPage() {
           description={t(
             'Requests remain pending until an administrator approves them.',
           )}
-          title={t('Society join code')}
+          title={t('Society Join Code')}
         >
           <JoinCodeControls initialJoinCode={registrationSettings.joinCode} />
         </Card>
@@ -98,7 +98,7 @@ export default async function SocietySettingsPage() {
         description={t(
           'This name appears in the place picker and society work headings.',
         )}
-        title={t('Managing body')}
+        title={t('Managing Body')}
       >
         <ManagingBodyName canManage={canManage} name={managingBodyName} />
       </Card>
@@ -107,7 +107,7 @@ export default async function SocietySettingsPage() {
           description={t(
             'Return the setup checklist to the dashboard after hiding it.',
           )}
-          title={t('Getting started')}
+          title={t('Getting Started')}
         >
           <GettingStartedControl />
         </Card>
@@ -117,7 +117,7 @@ export default async function SocietySettingsPage() {
           description={t(
             'Ask your platform developer to enable Language Support for this society.',
           )}
-          title={t('Language settings are not enabled')}
+          title={t('Language Settings Are Not Enabled')}
         >
           <p className="text-body text-ink-muted">
             {t(
@@ -131,7 +131,7 @@ export default async function SocietySettingsPage() {
           description={t(
             'English is always available. Hindi is optional for this society.',
           )}
-          title={t('Language availability')}
+          title={t('Language Availability')}
         >
           <div id="language">
             <LanguageSettingsControls
@@ -165,10 +165,10 @@ export default async function SocietySettingsPage() {
               ? 'Name society funds and set the Accounts opening allocations.'
               : 'Review society funds and their Accounts opening allocations.',
           )}
-          title={t('Society funds')}
+          title={t('Society Funds')}
         >
           <Link className="text-brand underline" href="/admin/expenses/funds">
-            {t('Open fund management')}
+            {t('Open Fund Management')}
           </Link>
         </Card>
       ) : null}
@@ -176,7 +176,7 @@ export default async function SocietySettingsPage() {
         description={t(
           'Keep records permanently by default, or opt in to audited age-based deletion.',
         )}
-        title={t('Data cleanup')}
+        title={t('Data Cleanup')}
       >
         <DataCleanupControls canManage={canManage} rules={cleanupRules} />
       </Card>

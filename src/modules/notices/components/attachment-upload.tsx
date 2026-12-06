@@ -111,7 +111,7 @@ export function NoticeAttachmentUpload({
         value={uploading ? 'true' : 'false'}
       />
       <label className="grid min-w-0 gap-space-1 text-body-strong" htmlFor={id}>
-        {t('Attachment (optional: JPEG, PNG or PDF up to 5 MB)')}
+        {t('Attachment (Optional: JPEG, PNG or PDF up to 5 MB)')}
         <input
           accept={ACCEPTED_TYPES.join(',')}
           className="min-h-12 w-full min-w-0 max-w-full rounded-md border border-rule px-space-3 py-space-2"
@@ -136,7 +136,7 @@ export function NoticeAttachmentUpload({
             }}
             type="button"
           >
-            {t('Remove attachment')}
+            {t('Remove Attachment')}
           </button>
         </div>
       ) : null}

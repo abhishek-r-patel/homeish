@@ -68,14 +68,14 @@ export function CalendarDateRangePicker({
       range: { start: todayInSociety, end: todayInSociety },
     },
     {
-      label: translate('7 days'),
+      label: translate('7 Days'),
       range: {
         start: todayInSociety.subtract({ days: 6 }),
         end: todayInSociety,
       },
     },
     {
-      label: translate('This month'),
+      label: translate('This Month'),
       range: {
         start: todayInSociety.set({ day: 1 }),
         end: todayInSociety

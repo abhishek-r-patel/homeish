@@ -18,7 +18,7 @@ function BudgetPlanGroup({
     <>
       <tr>
         <th className="bg-surface-sunken p-space-3 font-semibold" colSpan={4}>
-          {t(kind === 'income' ? 'Money in' : 'Spending')}
+          {t(kind === 'income' ? 'Money In' : 'Spending')}
         </th>
       </tr>
       {rows.map((row) => (

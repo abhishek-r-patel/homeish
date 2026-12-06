@@ -11,8 +11,8 @@ export const METERING_TIME_ZONE = 'Asia/Kolkata';
 export const METERING_TYPE_LABELS: Record<MeteringType, string> = {
   water: 'Water',
   electricity: 'Electricity',
-  dg: 'DG (generator) power',
-  gas: 'Piped gas',
+  dg: 'DG (Generator) Power',
+  gas: 'Piped Gas',
 };
 
 /** Unit of consumption per meter type: water in kilolitres, power in kWh, gas in standard cubic metres. */
@@ -24,12 +24,12 @@ export const METERING_UNIT_LABELS: Record<MeteringType, string> = {
 };
 
 export const METERING_SCOPE_LABELS: Record<MeteringScope, string> = {
-  unit: 'Unit meter',
-  common: 'Common area',
+  unit: 'Unit Meter',
+  common: 'Common Area',
 };
 
 export const METERING_STATUS_LABELS = {
-  pending: 'Waiting for review',
+  pending: 'Waiting for Review',
   approved: 'Approved',
   rejected: 'Rejected',
 } as const;
@@ -41,9 +41,9 @@ export const METERING_SOURCE_LABELS = {
 } as const;
 
 export const METERING_CHARGE_LABELS = {
-  pending: 'To be billed',
+  pending: 'To Be Billed',
   billed: 'Billed',
-  no_charge: 'No charge',
+  no_charge: 'No Charge',
 } as const;
 
 const SCALE = BigInt(1000);
@@ -107,8 +107,8 @@ export function formatMeteringPaise(paise: number) {
 export type MeteringUsageFlag = 'high' | 'zero';
 
 export const METERING_USAGE_FLAG_LABELS: Record<MeteringUsageFlag, string> = {
-  high: 'Unusually high',
-  zero: 'No usage',
+  high: 'Unusually High',
+  zero: 'No Usage',
 };
 
 /** A month is flagged high when its consumption is more than this multiple of the previous 3-month average. */

@@ -14,7 +14,7 @@ test('explains homepage availability and links only the demo CTA to the demo hos
     }),
   ).toBeVisible();
   const demoActions = page.getByRole('link', {
-    name: 'Try demo',
+    name: 'Try Demo',
     exact: true,
   });
   await expect(demoActions).toHaveCount(2);
@@ -26,15 +26,15 @@ test('explains homepage availability and links only the demo CTA to the demo hos
   }
 
   const testing = page.getByRole('region', {
-    name: 'Features grouped around everyday society work.',
+    name: 'Features Grouped Around Everyday Society Work.',
   });
   await expect(testing).toContainText('Go-live checks are separate');
   await expect(
     testing.getByText('Maintenance, Fines & Payments', { exact: true }),
   ).toBeVisible();
-  const next = page.getByRole('region', { name: 'What comes next' });
+  const next = page.getByRole('region', { name: 'What Comes Next' });
   await expect(next).toContainText('It is not available yet.');
-  await expect(next).toContainText('Try Homeish by person');
+  await expect(next).toContainText('Try Homeish by Person');
   await expect(page.getByRole('main')).not.toContainText('Homeish developer');
 
   const accessibility = await new AxeBuilder({ page }).analyze();
@@ -46,7 +46,7 @@ test('loads synthetic screenshots and resolves every homepage section link', asy
 }) => {
   await page.goto('/');
   const gallery = page.getByRole('region', {
-    name: 'A look at the new Homeish design.',
+    name: 'A Look at the New Homeish Design.',
   });
   await expect(gallery).toContainText('not a connected demo');
   const previews = page.getByRole('main').getByRole('img');
@@ -70,8 +70,8 @@ test('loads synthetic screenshots and resolves every homepage section link', asy
     await expect(page.locator(target)).toBeInViewport();
   }
   await expect(
-    page.getByRole('navigation', { name: 'Society access' }).getByRole('link', {
-      name: 'Sign in',
+    page.getByRole('navigation', { name: 'Society Access' }).getByRole('link', {
+      name: 'Sign In',
       exact: true,
     }),
   ).toHaveAttribute('href', '/login');
@@ -117,12 +117,12 @@ test('links the marketing footer to an accessible privacy policy', async ({
   await page.goto('/');
   await page
     .getByRole('contentinfo')
-    .getByRole('link', { name: 'Privacy policy' })
+    .getByRole('link', { name: 'Privacy Policy' })
     .click();
   // The dev server compiles /privacy on first visit, which can exceed 5s under parallel load.
   await expect(page).toHaveURL('/privacy', { timeout: 20_000 });
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Privacy policy' }),
+    page.getByRole('heading', { level: 1, name: 'Privacy Policy' }),
   ).toBeVisible();
   const googleSection = page.getByRole('region', { name: 'Google user data' });
   await expect(googleSection).toContainText('drive.file');
@@ -138,13 +138,13 @@ test('shares the public footer without leaking sign-in onto unavailable hosts', 
   await expect(footer).toContainText('Homeish. A little more like home.');
   await expect(footer).toContainText('Homeish by Abhishek Patel');
   await expect(
-    footer.getByRole('link', { name: 'Privacy policy' }),
+    footer.getByRole('link', { name: 'Privacy Policy' }),
   ).toHaveAttribute('href', '/privacy');
   await expect(footer.getByRole('link', { name: 'Contact' })).toHaveAttribute(
     'href',
     '/#your-society',
   );
-  await expect(footer.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
+  await expect(footer.getByRole('link', { name: 'Sign In' })).toHaveAttribute(
     'href',
     '/login',
   );
@@ -156,16 +156,16 @@ test('shares the public footer without leaking sign-in onto unavailable hosts', 
 
   await page.goto('/privacy');
   await expect(
-    page.getByRole('contentinfo').getByRole('link', { name: 'Sign in' }),
+    page.getByRole('contentinfo').getByRole('link', { name: 'Sign In' }),
   ).toBeVisible();
 
   await page.goto('http://maplewood.localhost:3000/');
   const unavailableFooter = page.getByRole('contentinfo');
   await expect(
-    unavailableFooter.getByRole('link', { name: 'Sign in' }),
+    unavailableFooter.getByRole('link', { name: 'Sign In' }),
   ).toHaveCount(0);
   await expect(
-    unavailableFooter.getByRole('link', { name: 'Privacy policy' }),
+    unavailableFooter.getByRole('link', { name: 'Privacy Policy' }),
   ).toHaveAttribute('href', 'http://localhost:3000/privacy');
 
   await page.goto('http://demo.localhost:3000/');
@@ -173,7 +173,7 @@ test('shares the public footer without leaking sign-in onto unavailable hosts', 
   await expect(
     demoFooter.getByRole('link', { name: 'Contact' }),
   ).toHaveAttribute('href', 'http://localhost:3000/#your-society');
-  await expect(demoFooter.getByRole('link', { name: 'Sign in' })).toHaveCount(
+  await expect(demoFooter.getByRole('link', { name: 'Sign In' })).toHaveCount(
     0,
   );
 });
@@ -183,8 +183,8 @@ test('renders the email-code sign-in screen accessibly', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Welcome to Homeish' }),
   ).toBeVisible();
-  await expect(page.getByLabel('Email address')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Send code' })).toBeVisible();
+  await expect(page.getByLabel('Email Address')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Send Code' })).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
@@ -193,9 +193,9 @@ test('renders the isolated developer password and MFA screen accessibly', async 
 }) => {
   await page.goto('/developer/login');
   await expect(
-    page.getByRole('heading', { name: 'Developer sign in' }),
+    page.getByRole('heading', { name: 'Developer Sign In' }),
   ).toBeVisible();
-  await expect(page.getByLabel('Developer email')).toBeVisible();
+  await expect(page.getByLabel('Developer Email')).toBeVisible();
   await expect(page.getByLabel('Password')).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
@@ -206,11 +206,11 @@ test('returns an unauthenticated session to sign-in without an open redirect', a
   await page.goto('/session');
   await expect(page).toHaveURL(/\/session-expired\?returnTo=%2Fsession$/);
   await expect(
-    page.getByRole('heading', { name: 'Your session has ended' }),
+    page.getByRole('heading', { name: 'Your Session Has Ended' }),
   ).toBeVisible();
 
   await page.goto('/session-expired?returnTo=https%3A%2F%2Fattacker.test');
-  await expect(page.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Sign In' })).toHaveAttribute(
     'href',
     '/login?returnTo=%2Fsession',
   );
@@ -240,14 +240,14 @@ test('marketing reflows from phone to desktop and society-address errors stay ex
   }
   await page.setViewportSize({ width: 390, height: 900 });
   await page
-    .getByLabel('Society address name', { exact: true })
+    .getByLabel('Society Address Name', { exact: true })
     .fill('https://bad.test');
   await page.getByRole('button', { name: 'Open Society' }).click();
   await expect(page.locator('#society-error')).toContainText(
     'not a full website URL',
   );
   await page
-    .getByLabel('Society address name', { exact: true })
+    .getByLabel('Society Address Name', { exact: true })
     .fill('maplewood');
   await page.getByRole('button', { name: 'Open Society' }).click();
   await expect(page).toHaveURL('http://maplewood.localhost:3000/');
@@ -266,7 +266,7 @@ test('demo picker lists both societies and all six Try as roles', async ({
   expect(response?.headers()['x-robots-tag']).toBe('noindex, nofollow');
   await expect(
     page.getByRole('heading', {
-      name: 'Explore Homeish with made-up data',
+      name: 'Explore Homeish with Made-up Data',
     }),
   ).toBeVisible();
   await expect(page.getByRole('tab')).toHaveCount(2);
@@ -304,7 +304,7 @@ test('rejects unconfigured hosts and beta on the shared deployment', async ({
       'x-homeish-surface': 'maplewood',
     },
   });
-  expect(await demo.text()).toContain('Explore Homeish with made-up data');
+  expect(await demo.text()).toContain('Explore Homeish with Made-up Data');
   expect(await demo.text()).not.toContain('Maplewood is not open yet');
   const blockedLogin = await request.get('/login', {
     headers: { Host: 'maplewood-homeish.vercel.app' },

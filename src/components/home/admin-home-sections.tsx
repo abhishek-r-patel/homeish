@@ -89,7 +89,7 @@ export function todayTiles(
     const value = ok(visitors);
     tiles.push({
       key: 'visitors-today',
-      label: 'Visitors today',
+      label: 'Visitors Today',
       href: '/admin/visitors',
       value: value ? count(value.today) : null,
       moduleKey: 'visitor',
@@ -99,7 +99,7 @@ export function todayTiles(
     const value = ok(requests);
     tiles.push({
       key: 'requests-open',
-      label: 'Open requests',
+      label: 'Open Requests',
       href: '/admin/requests',
       value: value ? count(value.open) : null,
       moduleKey: 'service_request',
@@ -110,7 +110,7 @@ export function todayTiles(
     tiles.push(
       {
         key: 'billing-collected',
-        label: 'Collected this month',
+        label: 'Collected This Month',
         href: '/admin/billing?tab=reports',
         value: value ? money(value.collected_month_paise) : null,
         moduleKey: 'billing',
@@ -133,7 +133,7 @@ export function attentionRows(snapshot: Snapshot): AttentionRow[] {
   if (requests) {
     rows.push({
       key: 'requests-overdue',
-      label: 'Overdue requests',
+      label: 'Overdue Requests',
       href: '/admin/requests?status=overdue',
       count: ok(requests)?.overdue ?? null,
       moduleKey: 'service_request',
@@ -144,14 +144,14 @@ export function attentionRows(snapshot: Snapshot): AttentionRow[] {
     rows.push(
       {
         key: 'overdue-units',
-        label: 'Units with overdue bills',
+        label: 'Units with Overdue Bills',
         href: '/admin/billing?tab=reports',
         count: value?.overdue_units ?? null,
         moduleKey: 'billing',
       },
       {
         key: 'pending-payments',
-        label: 'Payments to confirm',
+        label: 'Payments to Confirm',
         href: '/admin/billing?tab=payments',
         count: value?.pending_payments ?? null,
         moduleKey: 'billing',
@@ -161,7 +161,7 @@ export function attentionRows(snapshot: Snapshot): AttentionRow[] {
   if (amc) {
     rows.push({
       key: 'amc-urgent',
-      label: 'AMC contracts ending soon',
+      label: 'AMC Contracts Ending Soon',
       href: '/admin/amc?status=urgent',
       count: ok(amc)?.urgent ?? null,
       moduleKey: 'amc',
@@ -171,7 +171,7 @@ export function attentionRows(snapshot: Snapshot): AttentionRow[] {
     const value = ok(stock);
     rows.push({
       key: 'stock-low',
-      label: 'Items low on stock',
+      label: 'Items Low on Stock',
       href: '/admin/housekeeping',
       count: value?.low ?? null,
       context: value ? 'out' : undefined,
@@ -181,7 +181,7 @@ export function attentionRows(snapshot: Snapshot): AttentionRow[] {
   if (tenancy) {
     rows.push({
       key: 'tenancy-pending',
-      label: 'Tenancy requests to review',
+      label: 'Tenancy Requests to Review',
       href: '/admin/tenancy',
       count: ok(tenancy)?.pending ?? null,
       moduleKey: 'tenancy',
@@ -190,7 +190,7 @@ export function attentionRows(snapshot: Snapshot): AttentionRow[] {
   if (registrations) {
     rows.push({
       key: 'registrations-pending',
-      label: 'Registrations to approve',
+      label: 'Registrations to Approve',
       href: '/admin/members',
       count: ok(registrations)?.pending ?? null,
       moduleKey: 'core',
@@ -209,13 +209,13 @@ export function AdminActions({
   const { locale, translate: t } = useUiTranslator();
   const displayLocale = locale ?? 'en';
   return (
-    <Section id="admin-home-actions" title={t('Admin actions')}>
+    <Section id="admin-home-actions" title={t('Admin Actions')}>
       <p className="text-caption text-ink-muted">
         {t('Changes made by admins and committee members in the last 7 days.')}
       </p>
       {feed.status === 'unavailable' ? (
         <div className="rounded-md border border-rule bg-surface">
-          <UnavailableRow label={t('Admin actions')} />
+          <UnavailableRow label={t('Admin Actions')} />
         </div>
       ) : feed.items.length ? (
         <ul className="grid gap-space-3">
@@ -258,7 +258,7 @@ export function AdminActions({
           description={t(
             'Changes to payments, members, notices and settings will appear here.',
           )}
-          title={t('No admin actions this week')}
+          title={t('No Admin Actions This Week')}
         />
       )}
     </Section>

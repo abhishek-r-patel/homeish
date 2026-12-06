@@ -114,10 +114,10 @@ const savings: ExpenseSavings = {
   },
 };
 const incomeHeads = [
-  ['billing', 'Maintenance collections'],
+  ['billing', 'Maintenance Collections'],
   ['donation', 'Donations'],
   ['interest', 'Interest'],
-  ['other', 'Other income'],
+  ['other', 'Other Income'],
 ] as const;
 const draftBudget: ExpenseBudget = {
   financial_year: 2026,

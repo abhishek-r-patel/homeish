@@ -41,7 +41,7 @@ export function ExpenseFundWorkForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={work ? t('Save sanctioned work') : t('Add sanctioned work')}
+      submitLabel={work ? t('Save Sanctioned Work') : t('Add Sanctioned Work')}
       input={(data) => ({
         workId: work?.id ?? null,
         fundId: data.get('fundId'),
@@ -72,7 +72,7 @@ export function ExpenseFundWorkForm({
       />
       <TextInput
         id={`${id}-title`}
-        label={t('Sanctioned work')}
+        label={t('Sanctioned Work')}
         name="title"
         required
         maxLength={200}
@@ -80,14 +80,14 @@ export function ExpenseFundWorkForm({
       />
       <AmountInput
         id={`${id}-amount`}
-        label={t('Sanctioned amount')}
+        label={t('Sanctioned Amount')}
         name="sanctionedAmountRupees"
         required
         defaultValue={work ? rupeesFromPaise(work.sanctioned_amount_paise) : ''}
       />
       <TextInput
         id={`${id}-sanctioned-on`}
-        label={t('Sanctioned on')}
+        label={t('Sanctioned On')}
         name="sanctionedOn"
         type="date"
         required
@@ -96,14 +96,14 @@ export function ExpenseFundWorkForm({
       />
       <TextInput
         id={`${id}-valid-until`}
-        label={t('Valid until, optional')}
+        label={t('Valid Until, Optional')}
         name="validUntil"
         type="date"
         defaultValue={work?.valid_until ?? ''}
       />
       <SelectInput
         id={`${id}-authority`}
-        label={t('Authority source')}
+        label={t('Authority Source')}
         name="authority"
         required
         defaultValue={
@@ -116,17 +116,17 @@ export function ExpenseFundWorkForm({
                 : 'external'
         }
         options={[
-          { value: 'resolution', label: t('Passed Homeish resolution') },
-          { value: 'external', label: t('External decision reference') },
+          { value: 'resolution', label: t('Passed Homeish Resolution') },
+          { value: 'external', label: t('External Decision Reference') },
         ]}
       />
       <SelectInput
         id={`${id}-resolution`}
-        label={t('Homeish resolution')}
+        label={t('Homeish Resolution')}
         name="meetingResolutionId"
         defaultValue={work?.meeting_resolution_id ?? ''}
         options={[
-          { value: '', label: t('No resolution') },
+          { value: '', label: t('No Resolution') },
           ...resolutions.map((resolution) => ({
             value: resolution.id,
             label: resolution.title,
@@ -135,7 +135,7 @@ export function ExpenseFundWorkForm({
       />
       <TextInput
         id={`${id}-external`}
-        label={t('External decision reference')}
+        label={t('External Decision Reference')}
         name="externalReference"
         maxLength={120}
         defaultValue={work?.external_reference ?? ''}
@@ -172,7 +172,7 @@ export function ExpenseFundWorkLinkForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Link Accounts expense')}
+      submitLabel={t('Link Accounts Expense')}
       submitDisabled={!matching.length}
       input={(data) => ({
         workId: work.id,
@@ -182,7 +182,7 @@ export function ExpenseFundWorkLinkForm({
     >
       <SelectInput
         id={`${id}-expense`}
-        label={t('Accounts expense')}
+        label={t('Accounts Expense')}
         name="entryId"
         required
         options={matching.map((expense) => ({
@@ -192,7 +192,7 @@ export function ExpenseFundWorkLinkForm({
       />
       <AmountInput
         id={`${id}-amount`}
-        label={t('Amount to link')}
+        label={t('Amount to Link')}
         name="amountRupees"
         required
       />

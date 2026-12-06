@@ -43,7 +43,7 @@ function MaintenanceForm({
     <ModuleActionForm
       action={actions.addMaintenance}
       idempotent
-      submitLabel={t('Add maintenance entry')}
+      submitLabel={t('Add Maintenance Entry')}
       onSaved={() => setPerformedOn(detail.today)}
       input={(form, clientRequestId) => {
         const rawCost = String(form.get('cost') ?? '').trim();
@@ -67,7 +67,7 @@ function MaintenanceForm({
     >
       <DatePicker
         id={`${id}-date`}
-        label={t('Date of work')}
+        label={t('Date of Work')}
         required
         value={performedOn}
         onChange={setPerformedOn}
@@ -76,20 +76,20 @@ function MaintenanceForm({
       <TextAreaInput
         id={`${id}-description`}
         name="description"
-        label={t('Work done')}
+        label={t('Work Done')}
         required
         maxLength={1000}
       />
       <TextInput
         id={`${id}-done-by`}
         name="doneBy"
-        label={t('Done by')}
+        label={t('Done By')}
         helpText={t('A technician, company or staff member.')}
         required
         maxLength={120}
         autoComplete="off"
       />
-      <AmountInput id={`${id}-cost`} name="cost" label={t('Cost (optional)')} />
+      <AmountInput id={`${id}-cost`} name="cost" label={t('Cost (Optional)')} />
     </ModuleActionForm>
   );
 }
@@ -118,7 +118,7 @@ export function AssetDetailView({
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
         <a href={ASSET_BASE_HREF} className={ASSET_LINK_CLASS}>
-          {t('Back to the register')}
+          {t('Back to the Register')}
         </a>
         <h1 className="text-title font-semibold break-words">{asset.name}</h1>
         <p className="text-body break-words text-ink-muted">
@@ -130,7 +130,7 @@ export function AssetDetailView({
             href={`${ASSET_BASE_HREF}/${asset.id}/edit`}
             className={ASSET_LINK_CLASS}
           >
-            {t('Edit asset details')}
+            {t('Edit Asset Details')}
           </a>
         ) : null}
       </header>
@@ -153,11 +153,11 @@ export function AssetDetailView({
           <Fact label={t('Make')} value={asset.make ?? t('Not recorded')} />
           <Fact label={t('Model')} value={asset.model ?? t('Not recorded')} />
           <Fact
-            label={t('Serial number')}
+            label={t('Serial Number')}
             value={asset.serial_number ?? t('Not recorded')}
           />
           <Fact
-            label={t('Purchase date')}
+            label={t('Purchase Date')}
             value={
               asset.purchase_date
                 ? assetDisplayDate(asset.purchase_date, locale)
@@ -165,7 +165,7 @@ export function AssetDetailView({
             }
           />
           <Fact
-            label={t('Purchase cost')}
+            label={t('Purchase Cost')}
             value={
               asset.purchase_cost_paise != null
                 ? assetDisplayMoney(asset.purchase_cost_paise, locale)
@@ -181,7 +181,7 @@ export function AssetDetailView({
       </Card>
       {detail.amc_enabled ? (
         <Card
-          title={t('Annual maintenance contract')}
+          title={t('Annual Maintenance Contract')}
           description={t('Read-only. Contracts and visits are managed in AMC.')}
         >
           {contract ? (
@@ -205,7 +205,7 @@ export function AssetDetailView({
         </Card>
       ) : null}
       <Card
-        title={t('Maintenance history')}
+        title={t('Maintenance History')}
         description={
           detail.amc_enabled
             ? t('Manual entries and AMC service visits, newest first.')
@@ -214,7 +214,7 @@ export function AssetDetailView({
       >
         {history.length === 0 ? (
           <EmptyState
-            title={t('No maintenance recorded')}
+            title={t('No Maintenance Recorded')}
             description={
               detail.can_manage
                 ? t('Add the first entry below.')
@@ -238,7 +238,7 @@ export function AssetDetailView({
                 <p className="text-caption break-words text-ink-muted">
                   {item.kind === 'amc_visit'
                     ? `${t('Technician:')} ${item.technician}`
-                    : `${t('Done by')} ${item.doneBy}${
+                    : `${t('Done By')} ${item.doneBy}${
                         item.costPaise != null
                           ? ` · ${assetDisplayMoney(item.costPaise, locale)}`
                           : ''
@@ -248,7 +248,7 @@ export function AssetDetailView({
                   <AssetQuickAction
                     action={actions.removeMaintenance}
                     input={{ entryId: item.id }}
-                    label={t('Remove entry')}
+                    label={t('Remove Entry')}
                     confirmMessage={t(
                       'Remove this maintenance entry? It stays in the audit log.',
                     )}
@@ -260,7 +260,7 @@ export function AssetDetailView({
         )}
       </Card>
       {detail.can_manage ? (
-        <Card title={t('Record maintenance')}>
+        <Card title={t('Record Maintenance')}>
           <MaintenanceForm detail={detail} actions={actions} />
         </Card>
       ) : null}

@@ -87,7 +87,7 @@ export default function P60Fixture() {
             {
               key: 'visitor.preapprove',
               href: '/visitors',
-              label: 'Pre-approve a guest',
+              label: 'Pre-approve a Guest',
               moduleKey: 'visitor',
             },
           ]}
@@ -101,7 +101,7 @@ export default function P60Fixture() {
             {
               key: 'notice.create',
               href: '/admin/notices/new',
-              label: 'Post a notice',
+              label: 'Post a Notice',
               moduleKey: 'notice',
             },
           ]}

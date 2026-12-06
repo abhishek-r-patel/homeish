@@ -110,7 +110,7 @@ export function VisitorPhotoUpload({
         className="grid gap-space-1 text-body-strong"
         htmlFor="visitor-photo"
       >
-        {t(required ? 'Visitor photo (required)' : 'Visitor photo (optional)')}
+        {t(required ? 'Visitor Photo (Required)' : 'Visitor Photo (Optional)')}
         <input
           accept="image/jpeg,image/png"
           className="min-h-12 rounded-md border border-rule px-space-3 py-space-2"

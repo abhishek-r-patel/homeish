@@ -8,7 +8,7 @@ import { listResidentMajorWorksProjects } from '@/modules/major-works/server/pro
 import { listMyMajorWorksConsents } from '@/modules/major-works/server/proposal-consent-operations';
 
 export const metadata = {
-  title: 'Major works | Homeish',
+  title: 'Major Works | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -31,7 +31,7 @@ export default async function ResidentMajorWorksPage() {
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Major works')}</h1>
+        <h1 className="text-title font-semibold">{t('Major Works')}</h1>
         <p className="text-ink-muted">
           {t('Project status, progress and planned dates.')}
         </p>
@@ -59,7 +59,7 @@ export default async function ResidentMajorWorksPage() {
                 </div>
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Planned dates')}
+                    {t('Planned Dates')}
                   </dt>
                   <dd>
                     {date(project.planned_start_on)} –{' '}
@@ -71,13 +71,13 @@ export default async function ResidentMajorWorksPage() {
           ))}
         </div>
       ) : (
-        <Card title={t('Repair projects')}>
+        <Card title={t('Repair Projects')}>
           <p>{t('No repair projects have been added.')}</p>
         </Card>
       )}
       {consentData.consents.length ? (
         <Card
-          title={t('My unit consent status')}
+          title={t('My Unit Consent Status')}
           description={t(
             'Only consent records for your own owner unit are shown.',
           )}

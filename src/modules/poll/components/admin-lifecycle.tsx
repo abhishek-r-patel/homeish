@@ -78,17 +78,17 @@ export function PollLifecycle({
   if (!detail.canManage) return null;
   if (vote.status === 'draft') {
     return (
-      <Card title={t('Draft actions')}>
+      <Card title={t('Draft Actions')}>
         <div className="grid gap-space-3">
           <Link
             className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
             href={`/admin/polls/${vote.id}/edit`}
           >
-            {t('Edit draft')}
+            {t('Edit Draft')}
           </Link>
           <ModuleActionForm
             action={actions.activate}
-            submitLabel={t('Open voting now')}
+            submitLabel={t('Open Voting Now')}
             submitDisabled={!detail.readiness.ready}
             confirmMessage={t(
               'Open this poll now? Its voter list will be frozen.',
@@ -113,7 +113,7 @@ export function PollLifecycle({
           </ModuleActionForm>
           <ModuleActionForm
             action={actions.schedule}
-            submitLabel={t('Schedule opening')}
+            submitLabel={t('Schedule Opening')}
             submitDisabled={!detail.readiness.ready}
             input={(form) => ({
               ...pollScheduleInputSchema.parse({
@@ -125,7 +125,7 @@ export function PollLifecycle({
           >
             <PollDateTimePicker
               id={`schedule-${vote.id}`}
-              label={t('Open voting')}
+              label={t('Open Voting')}
               value={vote.opensAt}
               fieldName="opensAt"
               required
@@ -133,7 +133,7 @@ export function PollLifecycle({
           </ModuleActionForm>
           <ModuleActionForm
             action={actions.deleteDraft}
-            submitLabel={t('Delete draft')}
+            submitLabel={t('Delete Draft')}
             confirmMessage={t(
               'Delete this draft and its setup? This cannot be undone.',
             )}
@@ -158,12 +158,12 @@ export function PollLifecycle({
   }
   if (vote.status === 'scheduled') {
     return (
-      <Card title={t('Scheduled poll actions')}>
+      <Card title={t('Scheduled Poll Actions')}>
         <div className="grid gap-space-3">
           <ReasonAction
             action={actions.withdraw}
             voteId={vote.id}
-            label={t('Withdraw schedule')}
+            label={t('Withdraw Schedule')}
             confirmMessage={t(
               'Return this poll to draft? The frozen voter list will be cleared.',
             )}
@@ -171,7 +171,7 @@ export function PollLifecycle({
           <ReasonAction
             action={actions.cancel}
             voteId={vote.id}
-            label={t('Cancel poll')}
+            label={t('Cancel Poll')}
             confirmMessage={t(
               'Cancel this scheduled poll? Frozen representatives will be notified.',
             )}
@@ -182,11 +182,11 @@ export function PollLifecycle({
   }
   if (vote.status === 'active') {
     return (
-      <Card title={t('Open poll actions')}>
+      <Card title={t('Open Poll Actions')}>
         <div className="grid gap-space-3">
           <ModuleActionForm
             action={actions.extendDeadline}
-            submitLabel={t('Extend deadline')}
+            submitLabel={t('Extend Deadline')}
             input={(form) =>
               pollDeadlineExtendInputSchema.parse({
                 voteId: vote.id,
@@ -197,7 +197,7 @@ export function PollLifecycle({
           >
             <PollDateTimePicker
               id={`deadline-${vote.id}`}
-              label={t('New closing time')}
+              label={t('New Closing Time')}
               value={vote.closesAt}
               fieldName="closesAt"
               required
@@ -205,7 +205,7 @@ export function PollLifecycle({
             <TextAreaInput
               id={`deadline-reason-${vote.id}`}
               name="reason"
-              label={t('Reason for extension')}
+              label={t('Reason for Extension')}
               maxLength={500}
               required
             />
@@ -213,7 +213,7 @@ export function PollLifecycle({
           <ReasonAction
             action={actions.completeEarly}
             voteId={vote.id}
-            label={t('Complete voting early')}
+            label={t('Complete Voting Early')}
             confirmMessage={t(
               'Complete voting now? No more ballots can be submitted.',
             )}
@@ -221,7 +221,7 @@ export function PollLifecycle({
           <ReasonAction
             action={actions.cancel}
             voteId={vote.id}
-            label={t('Cancel poll')}
+            label={t('Cancel Poll')}
             confirmMessage={t(
               'Cancel this poll? Frozen representatives will be notified.',
             )}

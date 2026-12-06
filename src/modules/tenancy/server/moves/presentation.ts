@@ -13,20 +13,20 @@ export const TENANCY_KIND_LABELS = {
 } as const;
 
 export const TENANCY_DOCUMENT_LABELS = {
-  rental_agreement: 'Rental agreement',
-  police_verification: 'Police-verification proof',
+  rental_agreement: 'Rental Agreement',
+  police_verification: 'Police-verification Proof',
   noc: 'Move-out NOC',
 } as const;
 
 export const TENANCY_EVENT_LABELS = {
-  created: 'Request created',
-  document_attached: 'Private proof attached',
-  consented: 'Owner consent recorded',
-  approved: 'Schedule approved',
-  rejected: 'Request rejected',
-  cancelled: 'Request cancelled',
-  completed: 'Actual move completed',
-  noc_issued: 'Move-out NOC issued',
+  created: 'Request Created',
+  document_attached: 'Private Proof Attached',
+  consented: 'Owner Consent Recorded',
+  approved: 'Schedule Approved',
+  rejected: 'Request Rejected',
+  cancelled: 'Request Cancelled',
+  completed: 'Actual Move Completed',
+  noc_issued: 'Move-out NOC Issued',
 } as const;
 
 export function isTenancyOpen(status: TenancyStatus) {

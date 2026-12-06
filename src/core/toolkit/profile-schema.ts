@@ -19,7 +19,7 @@ export const PROFILE_FIELD_STATE_LABELS: Readonly<
   filled: 'Filled',
   missing: 'Missing',
   optional: 'Optional',
-  not_applicable: 'Not applicable',
+  not_applicable: 'Not Applicable',
 };
 
 export type ProfileValue = string | number | null;

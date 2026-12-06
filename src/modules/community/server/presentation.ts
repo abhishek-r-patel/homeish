@@ -12,8 +12,8 @@ import type {
 export const COMMUNITY_LISTING_TYPE_LABELS: Readonly<
   Record<CommunityListingType, string>
 > = {
-  sale: 'For sale',
-  give_away: 'Free to a good home',
+  sale: 'For Sale',
+  give_away: 'Free to a Good Home',
   wanted: 'Wanted',
   lost: 'Lost',
   found: 'Found',
@@ -22,18 +22,18 @@ export const COMMUNITY_LISTING_TYPE_LABELS: Readonly<
 export const COMMUNITY_REPORT_REASON_LABELS: Readonly<
   Record<CommunityReportReason, string>
 > = {
-  spam: 'Spam or advertising',
-  offensive: 'Offensive or abusive',
-  scam: 'Looks like a scam',
-  other: 'Something else',
+  spam: 'Spam or Advertising',
+  offensive: 'Offensive or Abusive',
+  scam: 'Looks Like a Scam',
+  other: 'Something Else',
 };
 
 export const COMMUNITY_MUTE_DURATION_LABELS: Readonly<
   Record<CommunityMuteDuration, string>
 > = {
-  '7d': '7 days',
-  '30d': '30 days',
-  until_lifted: 'Until I lift it',
+  '7d': '7 Days',
+  '30d': '30 Days',
+  until_lifted: 'Until I Lift It',
 };
 
 export const COMMUNITY_TARGET_LABELS: Readonly<

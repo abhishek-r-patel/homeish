@@ -66,7 +66,7 @@ export function MuteBanner({ mute }: { mute: CommunityMute | null }) {
   const { locale, translate: t } = useUiTranslator();
   if (!mute) return null;
   return (
-    <Banner title={t('Your posting is paused')} tone="warning">
+    <Banner title={t('Your Posting Is Paused')} tone="warning">
       {t(
         mute.reason
           ? 'An administrator has paused your posts, listings and replies {until}. Reason: {reason} You can still read everything.'
@@ -106,7 +106,7 @@ export function ModerationNote({
   const { translate: t } = useUiTranslator();
   if (status === 'pending') {
     return (
-      <Banner title={t('Waiting for an administrator')} tone="info">
+      <Banner title={t('Waiting for an Administrator')} tone="info">
         {t(
           'Only you and the administrators can see this until it is approved.',
         )}
@@ -196,12 +196,12 @@ export function ReportForm({
   return (
     <details className="min-w-0 rounded-md border border-rule p-space-3">
       <summary className="min-h-12 cursor-pointer content-center text-body-strong focus-visible:outline-2 focus-visible:outline-focus">
-        {t('Report this {item}', { item: t(noun) })}
+        {t('Report This {item}', { item: t(noun) })}
       </summary>
       <div className="mt-space-3">
         <ModuleActionForm
           action={action}
-          submitLabel={t('Send report')}
+          submitLabel={t('Send Report')}
           input={(form) =>
             communityReportInputSchema.parse({
               targetType,
@@ -219,7 +219,7 @@ export function ReportForm({
           <RadioGroup
             id={`${id}-reason`}
             name={`${id}-reason`}
-            label={t('Why are you reporting it?')}
+            label={t('Why Are You Reporting It?')}
             value={reason}
             onChange={setReason}
             options={COMMUNITY_REPORT_REASONS.map((value) => ({
@@ -231,7 +231,7 @@ export function ReportForm({
             id={`${id}-note`}
             name="note"
             label={t(
-              'Anything else the administrators should know? (optional)',
+              'Anything Else the Administrators Should Know? (Optional)',
             )}
             maxLength={COMMUNITY_REPORT_NOTE_MAX}
           />
@@ -257,7 +257,7 @@ function ReplyForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Send reply')}
+      submitLabel={t('Send Reply')}
       onSaved={() => setBody('')}
       input={(_form, clientRequestId) =>
         communityReplyCreateInputSchema.parse({
@@ -270,7 +270,7 @@ function ReplyForm({
     >
       <TextAreaInput
         id={`${id}-reply`}
-        label={t('Your reply')}
+        label={t('Your Reply')}
         required
         maxLength={COMMUNITY_REPLY_BODY_MAX}
         value={body}
@@ -309,7 +309,7 @@ function ReplyItem({
       {reply.mine && reply.status === 'visible' ? (
         <ModuleActionForm
           action={actions.deleteReply}
-          submitLabel={t('Delete my reply')}
+          submitLabel={t('Delete My Reply')}
           confirmMessage={t('Delete your reply? This cannot be undone.')}
           input={() => communityReplyIdInputSchema.parse({ replyId: reply.id })}
         >
@@ -321,7 +321,7 @@ function ReplyItem({
           targetType="reply"
           targetId={reply.id}
           action={actions.report}
-          noun="reply"
+          noun="Reply"
         />
       ) : null}
     </li>

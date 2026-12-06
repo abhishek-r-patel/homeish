@@ -11,20 +11,20 @@ export const PARKING_TIME_ZONE = 'Asia/Kolkata';
 export const PARKING_SLOT_TYPE_LABELS: Record<ParkingSlotType, string> = {
   car: 'Car',
   two_wheeler: 'Two-wheeler',
-  ev: 'EV (electric car)',
+  ev: 'EV (Electric Car)',
   visitor: 'Visitor',
 };
 
 export const PARKING_CONDITION_LABELS: Record<ParkingConditionStatus, string> =
   {
     available: 'Available',
-    needs_attention: 'Needs attention',
-    out_of_service: 'Out of service',
+    needs_attention: 'Needs Attention',
+    out_of_service: 'Out of Service',
   };
 
 export const PARKING_REQUEST_STATUS_LABELS = {
   waiting: 'Waiting',
-  fulfilled: 'Slot allocated',
+  fulfilled: 'Slot Allocated',
   cancelled: 'Cancelled',
 } as const;
 
@@ -36,7 +36,7 @@ export const PARKING_REPORT_STATUS_LABELS = {
 const VEHICLE_TYPE_LABELS: Record<string, string> = {
   car: 'Car',
   two_wheeler: 'Two-wheeler',
-  other: 'Other four-wheeler',
+  other: 'Other Four-wheeler',
 };
 
 export function parkingVehicleTypeLabel(value: string) {
@@ -81,7 +81,7 @@ export function parkingPassState(
 export const PARKING_PASS_STATE_LABELS = {
   cancelled: 'Cancelled',
   upcoming: 'Upcoming',
-  current: 'Active now',
+  current: 'Active Now',
   ended: 'Ended',
 } as const;
 

@@ -36,7 +36,7 @@ export function FundReportSection({
     <>
       {fundReport ? (
         <Card
-          title={t('Fund report')}
+          title={t('Fund Report')}
           description={t(
             'Review monthly movements, source reconciliation and optional fund targets.',
           )}
@@ -67,7 +67,7 @@ export function FundReportSection({
               type="submit"
               className="min-h-12 self-end rounded-md border border-rule-strong"
             >
-              {t('Show fund report')}
+              {t('Show Fund Report')}
             </button>
           </form>
           <div className="mt-space-4 grid gap-space-3 medium:grid-cols-3">
@@ -101,7 +101,7 @@ export function FundReportSection({
           {fundReport.missing_data ? (
             <div className="mt-space-3">
               <Banner
-                title={t('Some fixed-deposit data is unknown')}
+                title={t('Some Fixed-deposit Data Is Unknown')}
                 tone="warning"
               >
                 {t(
@@ -116,10 +116,10 @@ export function FundReportSection({
                 <tr className="border-b border-rule">
                   <th className="p-space-2">{t('Fund')}</th>
                   <th className="p-space-2">{t('Month')}</th>
-                  <th className="p-space-2">{t('Entry in')}</th>
-                  <th className="p-space-2">{t('Entry out')}</th>
-                  <th className="p-space-2">{t('Transfer net')}</th>
-                  <th className="p-space-2">{t('Balance at report end')}</th>
+                  <th className="p-space-2">{t('Entry In')}</th>
+                  <th className="p-space-2">{t('Entry Out')}</th>
+                  <th className="p-space-2">{t('Transfer Net')}</th>
+                  <th className="p-space-2">{t('Balance at Report End')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -156,7 +156,7 @@ export function FundReportSection({
           </div>
           {fundReport.unreconciled_deposits.length ? (
             <div className="mt-space-4">
-              <h3 className="font-semibold">{t('Unreconciled deposits')}</h3>
+              <h3 className="font-semibold">{t('Unreconciled Deposits')}</h3>
               <ul className="mt-space-2 grid gap-space-2">
                 {fundReport.unreconciled_deposits.map((deposit) => (
                   <li
@@ -195,7 +195,7 @@ export function FundReportSection({
                 />
                 <input type="hidden" name="reportTo" value={reportRange.to} />
                 <label className="grid gap-space-1">
-                  {t('Reconciliation month')}
+                  {t('Reconciliation Month')}
                   <input
                     type="month"
                     name="reconciliationMonth"
@@ -208,7 +208,7 @@ export function FundReportSection({
                   type="submit"
                   className="min-h-12 rounded-md border border-rule-strong px-space-4"
                 >
-                  {t('Show reconciliation')}
+                  {t('Show Reconciliation')}
                 </button>
               </form>
               <ExpenseFundReconciliation
@@ -221,7 +221,7 @@ export function FundReportSection({
                   className="mt-space-4 inline-block text-brand underline"
                   href={`/api/expense/export?report=fund_reconciliation&month=${reconciliation.month}&format=csv`}
                 >
-                  {t('Download reconciliation CSV')}
+                  {t('Download Reconciliation CSV')}
                 </a>
               ) : null}
             </div>

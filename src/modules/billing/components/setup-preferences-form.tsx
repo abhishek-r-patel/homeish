@@ -75,7 +75,7 @@ export function SocietyBillingPreferencesForm({
             className="grid gap-space-1 text-body-strong"
             htmlFor="billing-due-day"
           >
-            {t('Monthly due date')}
+            {t('Monthly Due Date')}
             <select
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
               defaultValue={String(settings.due_day_of_month)}
@@ -87,12 +87,12 @@ export function SocietyBillingPreferencesForm({
                 return (
                   <option key={day} value={day}>
                     {locale === 'hi'
-                      ? t('Day {day} of each month', { day })
+                      ? t('Day {day} of Each Month', { day })
                       : `${ordinal(day)} of each month`}
                   </option>
                 );
               })}
-              <option value="last_day">{t('Last day of each month')}</option>
+              <option value="last_day">{t('Last Day of Each Month')}</option>
             </select>
           </label>
         ) : (
@@ -107,15 +107,15 @@ export function SocietyBillingPreferencesForm({
             className="grid gap-space-1 text-body-strong"
             htmlFor="billing-rounding"
           >
-            {t('Per-square-foot rounding')}
+            {t('Per-square-foot Rounding')}
             <select
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
               defaultValue={settings.rounding}
               id="billing-rounding"
               name="rounding"
             >
-              <option value="rupee">{t('Nearest rupee, half up')}</option>
-              <option value="paise">{t('Nearest paise, half up')}</option>
+              <option value="rupee">{t('Nearest Rupee, Half Up')}</option>
+              <option value="paise">{t('Nearest Paise, Half Up')}</option>
             </select>
           </label>
         ) : (

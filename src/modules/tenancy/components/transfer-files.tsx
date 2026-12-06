@@ -174,7 +174,7 @@ export function ClearanceAgreementUpload({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Attach signed agreement')}
+      submitLabel={t('Attach Signed Agreement')}
       submitDisabled={!path || uploading}
       input={() =>
         clearanceFileInputSchema.parse({
@@ -190,7 +190,7 @@ export function ClearanceAgreementUpload({
         id={id}
         acceptedTypes={FILE_CONTENT_TYPES}
         files={files}
-        label={t('Signed agreement')}
+        label={t('Signed Agreement')}
         maxFileBytes={MAX_FILE_BYTES}
         maxFiles={1}
         onRetry={(file) => void upload(file)}
@@ -284,7 +284,7 @@ export function TransferDocumentLink({
           rel="noopener noreferrer"
           target="_blank"
         >
-          {t('Open {label} (private link, up to five minutes)', { label })}
+          {t('Open {label} (Private Link, up to Five Minutes)', { label })}
         </a>
       ) : null}
       {error ? (

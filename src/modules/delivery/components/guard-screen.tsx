@@ -74,7 +74,7 @@ export async function GuardDeliveriesScreen() {
         description={t(
           "The unit's standing preference is applied automatically; otherwise residents are asked.",
         )}
-        title={t('Log a delivery')}
+        title={t('Log a Delivery')}
       >
         {units.length ? (
           <DeliveryActionForm
@@ -106,7 +106,7 @@ export async function GuardDeliveriesScreen() {
               className="grid gap-space-1 text-body-strong"
               htmlFor="delivery-company"
             >
-              {t('Company or platform')}
+              {t('Company or Platform')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 list="delivery-company-options"
@@ -130,7 +130,7 @@ export async function GuardDeliveriesScreen() {
               className="grid gap-space-1 text-body-strong"
               htmlFor="delivery-person"
             >
-              {t('Delivery person (optional)')}
+              {t('Delivery Person (Optional)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="delivery-person"
@@ -160,7 +160,7 @@ export async function GuardDeliveriesScreen() {
               className="min-h-14 rounded-md bg-brand px-space-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-focus"
               type="submit"
             >
-              {t('Notify resident')}
+              {t('Notify Resident')}
             </button>
           </DeliveryActionForm>
         ) : (
@@ -172,7 +172,7 @@ export async function GuardDeliveriesScreen() {
 
       <Card
         description={t('Residents told the gate about these deliveries.')}
-        title={t('Expected deliveries')}
+        title={t('Expected Deliveries')}
       >
         {expected.length ? (
           <ul className="grid gap-space-3">
@@ -202,7 +202,7 @@ export async function GuardDeliveriesScreen() {
         description={t('Residents have {minutes} minutes to respond.', {
           minutes: settings.response_timeout_minutes,
         })}
-        title={t('Waiting for response')}
+        title={t('Waiting for Response')}
       >
         {waiting.length ? (
           <ul className="grid gap-space-3">
@@ -235,20 +235,20 @@ export async function GuardDeliveriesScreen() {
                       className="grid gap-space-1 text-caption"
                       htmlFor={`delivery-override-${entry.id}`}
                     >
-                      {t('Decision and reason for handling the timeout')}
+                      {t('Decision and Reason for Handling the Timeout')}
                       <select
                         className="min-h-11 rounded-md border border-rule bg-surface px-space-3"
                         defaultValue="allowed"
                         name="decision"
                       >
-                        <option value="allowed">{t('Send inside')}</option>
+                        <option value="allowed">{t('Send Inside')}</option>
                         {settings.leave_at_gate_enabled ? (
                           <option value="left_at_gate">
-                            {t('Leave at gate')}
+                            {t('Leave at Gate')}
                           </option>
                         ) : null}
-                        <option value="denied">{t('Deny / return')}</option>
-                        <option value="closed">{t('Close request')}</option>
+                        <option value="denied">{t('Deny / Return')}</option>
+                        <option value="closed">{t('Close Request')}</option>
                       </select>
                       <textarea
                         className="min-h-20 rounded-md border border-rule px-space-3 py-space-2"
@@ -262,7 +262,7 @@ export async function GuardDeliveriesScreen() {
                       className="min-h-11 w-fit rounded-md border border-rule-strong px-space-3 font-semibold"
                       type="submit"
                     >
-                      {t('Record guard decision')}
+                      {t('Record Guard Decision')}
                     </button>
                   </DeliveryActionForm>
                 ) : null}
@@ -280,7 +280,7 @@ export async function GuardDeliveriesScreen() {
         description={t('Parcels are overdue after {days} days.', {
           days: settings.uncollected_days,
         })}
-        title={t('Uncollected at the gate')}
+        title={t('Uncollected at the Gate')}
       >
         {uncollected.length ? (
           <ul className="grid gap-space-3">
@@ -308,7 +308,7 @@ export async function GuardDeliveriesScreen() {
                     rel="noreferrer"
                     target="_blank"
                   >
-                    {t('View delivery photo')}
+                    {t('View Delivery Photo')}
                   </a>
                 ) : null}
                 {entry.received_at ? (
@@ -331,7 +331,7 @@ export async function GuardDeliveriesScreen() {
                     className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
                     type="submit"
                   >
-                    {t('Mark collected')}
+                    {t('Mark Collected')}
                   </button>
                 </DeliveryActionForm>
               </li>
@@ -344,7 +344,7 @@ export async function GuardDeliveriesScreen() {
         )}
       </Card>
 
-      <Card title={t('Today at the gate')}>
+      <Card title={t('Today at the Gate')}>
         {today.length ? (
           <ol className="grid gap-space-2">
             {today.map((entry) => (

@@ -16,13 +16,13 @@ export const HELP_LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
 export type HelpLevel = (typeof HELP_LEVELS)[number];
 
 export const HELP_CATEGORY_LABELS: Readonly<Record<HelpCategory, string>> = {
-  getting_started: 'Getting started',
-  account: 'Your account',
-  money: 'Bills and money',
-  gate: 'Gate and security',
-  requests: 'Requests and complaints',
-  community: 'Notices and community',
-  operations: 'Society operations',
+  getting_started: 'Getting Started',
+  account: 'Your Account',
+  money: 'Bills and Money',
+  gate: 'Gate and Security',
+  requests: 'Requests and Complaints',
+  community: 'Notices and Community',
+  operations: 'Society Operations',
 };
 
 export const HELP_LEVEL_LABELS: Readonly<Record<HelpLevel, string>> = {
@@ -33,10 +33,10 @@ export const HELP_LEVEL_LABELS: Readonly<Record<HelpLevel, string>> = {
 
 export const HELP_ROLE_LABELS: Readonly<Record<SocietyRole, string>> = {
   admin: 'Administrator',
-  committee: 'Committee member',
+  committee: 'Committee Member',
   resident: 'Resident',
   guard: 'Guard',
-  hk_supervisor: 'Housekeeping supervisor',
+  hk_supervisor: 'Housekeeping Supervisor',
 };
 
 export interface HelpLink {
@@ -143,7 +143,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       'Open Billing and choose Generate bills. Pick the period, check the preview and confirm. Residents then see their bills on the Bills screen.',
     links: [
       { href: '/admin/billing', label: 'Billing' },
-      { href: '/admin/billing/generate', label: 'Generate bills' },
+      { href: '/admin/billing/generate', label: 'Generate Bills' },
     ],
   },
   {
@@ -254,7 +254,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     answer:
       'Open Requests and choose New request. Pick a category, describe the problem and submit. You can follow its status on the same screen.',
     links: [
-      { href: '/requests/new', label: 'New request' },
+      { href: '/requests/new', label: 'New Request' },
       { href: '/requests', label: 'Requests' },
     ],
   },
@@ -279,8 +279,8 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     answer:
       'Open Daily checks to record each round. If you find a problem, log a request so the office can follow it up.',
     links: [
-      { href: '/housekeeping/rounds', label: 'Daily checks' },
-      { href: '/housekeeping/requests/new', label: 'Log a request' },
+      { href: '/housekeeping/rounds', label: 'Daily Checks' },
+      { href: '/housekeeping/requests/new', label: 'Log a Request' },
     ],
   },
   {

@@ -97,7 +97,7 @@ describe('module registry', () => {
     expect(getModuleNavigation('staff', 'guard')).toEqual([
       {
         href: '/guard/staff',
-        label: 'Staff entry',
+        label: 'Staff Entry',
         permission: 'staff:gate',
       },
     ]);

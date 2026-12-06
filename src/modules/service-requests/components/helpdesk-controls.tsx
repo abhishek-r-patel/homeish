@@ -29,10 +29,10 @@ const ACTIVE_STATUSES: readonly ServiceRequestStatus[] = [
 ];
 
 export const ESCALATION_RESPONSE_LABELS = {
-  pending_response: 'Pending response',
-  action_taken: 'Action taken',
+  pending_response: 'Pending Response',
+  action_taken: 'Action Taken',
   resolved: 'Resolved',
-  further_escalated: 'Further escalated',
+  further_escalated: 'Further Escalated',
 } as const;
 
 export function ServiceRequestHelpdeskControls({
@@ -65,7 +65,7 @@ export function ServiceRequestHelpdeskControls({
   return (
     <div className="grid gap-space-4">
       {canManage && active ? (
-        <Card className="min-w-0" title={t('Change priority')}>
+        <Card className="min-w-0" title={t('Change Priority')}>
           <ServiceRequestActionForm
             action={changeServiceRequestPriorityAction}
             input={(formData) => ({
@@ -73,13 +73,13 @@ export function ServiceRequestHelpdeskControls({
               priority: String(formData.get('priority') ?? ''),
               reason: String(formData.get('reason') ?? ''),
             })}
-            submitLabel={t('Change priority')}
+            submitLabel={t('Change Priority')}
           >
             <label
               className="grid gap-space-1 text-body-strong"
               htmlFor="request-priority-change"
             >
-              {t('New priority')}
+              {t('New Priority')}
               <select
                 className={fieldClass}
                 defaultValue={priority}
@@ -116,7 +116,7 @@ export function ServiceRequestHelpdeskControls({
           description={t(
             'The requester sees this reason. While on hold, the request is not marked overdue or escalated.',
           )}
-          title={t('Put on hold')}
+          title={t('Put on Hold')}
         >
           <ServiceRequestActionForm
             action={holdServiceRequestAction}
@@ -124,7 +124,7 @@ export function ServiceRequestHelpdeskControls({
               requestId,
               reason: String(formData.get('reason') ?? ''),
             })}
-            submitLabel={t('Put on hold')}
+            submitLabel={t('Put on Hold')}
           >
             <label className="grid gap-space-1" htmlFor="request-hold-reason">
               {t('Reason')}
@@ -146,27 +146,27 @@ export function ServiceRequestHelpdeskControls({
           description={t(
             'The target date moves later by the time the request was on hold.',
           )}
-          title={t('Release hold')}
+          title={t('Release Hold')}
         >
           <ServiceRequestActionForm
             action={releaseServiceRequestAction}
             className="inline-grid"
             input={() => ({ requestId })}
-            submitLabel={t('Release hold')}
+            submitLabel={t('Release Hold')}
           >
             {null}
           </ServiceRequestActionForm>
         </Card>
       ) : null}
       {canManage && rated ? (
-        <Card className="min-w-0" title={t('Feedback follow-up')}>
+        <Card className="min-w-0" title={t('Feedback Follow-up')}>
           <ServiceRequestActionForm
             action={setServiceRequestFollowUpAction}
             input={(formData) => ({
               requestId,
               followUp: String(formData.get('followUp') ?? '') || null,
             })}
-            submitLabel={t('Save follow-up')}
+            submitLabel={t('Save Follow-up')}
           >
             <label
               className="grid gap-space-1 text-body-strong"
@@ -179,7 +179,7 @@ export function ServiceRequestHelpdeskControls({
                 id="request-follow-up"
                 name="followUp"
               >
-                <option value="">{t('Not needed')}</option>
+                <option value="">{t('Not Needed')}</option>
                 <option value="needed">{t('Needed')}</option>
                 <option value="done">{t('Done')}</option>
               </select>
@@ -193,8 +193,8 @@ export function ServiceRequestHelpdeskControls({
           key={step.level}
           title={
             step.level === 'committee'
-              ? t('Respond to the committee escalation')
-              : t('Respond to the admin escalation')
+              ? t('Respond to the Committee Escalation')
+              : t('Respond to the Admin Escalation')
           }
         >
           <ServiceRequestActionForm
@@ -205,7 +205,7 @@ export function ServiceRequestHelpdeskControls({
               responseStatus: String(formData.get('responseStatus') ?? ''),
               note: String(formData.get('note') ?? '').trim() || null,
             })}
-            submitLabel={t('Save response')}
+            submitLabel={t('Save Response')}
           >
             <label
               className="grid gap-space-1 text-body-strong"
@@ -222,10 +222,10 @@ export function ServiceRequestHelpdeskControls({
                 id={`escalation-status-${step.level}`}
                 name="responseStatus"
               >
-                <option value="action_taken">{t('Action taken')}</option>
+                <option value="action_taken">{t('Action Taken')}</option>
                 <option value="resolved">{t('Resolved')}</option>
                 <option value="further_escalated">
-                  {t('Further escalated')}
+                  {t('Further Escalated')}
                 </option>
               </select>
             </label>
@@ -233,7 +233,7 @@ export function ServiceRequestHelpdeskControls({
               className="grid gap-space-1"
               htmlFor={`escalation-note-${step.level}`}
             >
-              {t('Outcome note (optional)')}
+              {t('Outcome Note (Optional)')}
               <textarea
                 className={fieldClass}
                 defaultValue={step.response_note ?? ''}

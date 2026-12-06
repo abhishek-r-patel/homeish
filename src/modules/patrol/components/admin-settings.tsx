@@ -30,7 +30,7 @@ export function PatrolPhotoRetention({
     formatLocalizedNumber(value, locale ?? 'en');
   return (
     <Card
-      title={t('Photo retention')}
+      title={t('Photo Retention')}
       description={t(
         'Incident photos are deleted automatically after this many days.',
       )}
@@ -38,7 +38,7 @@ export function PatrolPhotoRetention({
       {canManage && workspace.can_edit_settings !== false ? (
         <ModuleActionForm
           action={actions.saveSettings}
-          submitLabel={t('Save retention')}
+          submitLabel={t('Save Retention')}
           successFeedback="toast"
           input={(form) =>
             patrolSettingsInputSchema.parse({
@@ -51,7 +51,7 @@ export function PatrolPhotoRetention({
             name="photoRetentionDays"
             type="number"
             inputMode="numeric"
-            label={t('Keep photos for (days)')}
+            label={t('Keep Photos for (Days)')}
             helpText={t('{min} to {max} days.', {
               min: number(PATROL_PHOTO_RETENTION_MIN_DAYS),
               max: number(PATROL_PHOTO_RETENTION_MAX_DAYS),

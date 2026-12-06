@@ -94,7 +94,7 @@ export function PendingRegistrations({
             className="grid gap-space-1 text-caption"
             htmlFor={`reject-reason-${registration.membership_id}`}
           >
-            {t('Rejection note (optional)')}
+            {t('Rejection Note (Optional)')}
             <input
               className="min-h-10 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
               id={`reject-reason-${registration.membership_id}`}

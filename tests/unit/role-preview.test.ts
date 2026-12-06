@@ -13,8 +13,8 @@ describe('role preview', () => {
     const guard = buildRolePreview('guard', ['core', 'visitor', 'delivery']);
     expect(resident.tabs).toContain('Visitors');
     expect(resident.tabs).toContain('Bills');
-    expect(resident.actions).toContain('Pre-approve a guest');
-    expect(guard.actions).toContain('Manage visitors');
+    expect(resident.actions).toContain('Pre-approve a Guest');
+    expect(guard.actions).toContain('Manage Visitors');
     expect(guard.groups.flatMap((group) => group.items)).not.toContain(
       'Billing',
     );

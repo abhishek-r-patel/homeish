@@ -72,12 +72,12 @@ test('administrator sees exports and the empty state links to settings', async (
 
   await page.getByLabel('Fixture screen').selectOption('empty');
   await expect(
-    page.getByRole('heading', { name: 'No analytics selected' }),
+    page.getByRole('heading', { name: 'No Analytics Selected' }),
   ).toBeVisible();
   await expectNoViolations(page);
-  await page.getByRole('link', { name: 'Choose analytics' }).click();
+  await page.getByRole('link', { name: 'Choose Analytics' }).click();
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Analytics settings' }),
+    page.getByRole('heading', { level: 1, name: 'Analytics Settings' }),
   ).toBeVisible();
 });
 
@@ -86,14 +86,14 @@ test('administrator selects, deselects and restores default analytics', async ({
 }) => {
   await page.goto('/fixtures/analytics?screen=settings');
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Analytics settings' }),
+    page.getByRole('heading', { level: 1, name: 'Analytics Settings' }),
   ).toBeVisible();
   await expect(page.getByText('6 figures selected')).toBeVisible();
   await expectNoViolations(page);
 
-  const members = page.getByRole('checkbox', { name: /^Member sign-ups/ });
-  const collection = page.getByRole('checkbox', { name: /^Collection trend/ });
-  const parking = page.getByRole('checkbox', { name: /^Parking occupancy/ });
+  const members = page.getByRole('checkbox', { name: /^Member Sign-ups/ });
+  const collection = page.getByRole('checkbox', { name: /^Collection Trend/ });
+  const parking = page.getByRole('checkbox', { name: /^Parking Occupancy/ });
   await expect(parking).toBeDisabled();
   await expect(parking).toBeChecked();
   // The styled box covers the native input, so click the visible label like a person would.
@@ -104,19 +104,19 @@ test('administrator selects, deselects and restores default analytics', async ({
       })
       .click();
 
-  await toggle('Member sign-ups');
-  await toggle('Collection trend');
+  await toggle('Member Sign-ups');
+  await toggle('Collection Trend');
   await expect(page.getByText('6 figures selected')).toBeVisible();
   await expect(members).toBeChecked();
   await expect(collection).not.toBeChecked();
 
-  await page.getByRole('button', { name: 'Restore defaults' }).click();
+  await page.getByRole('button', { name: 'Restore Defaults' }).click();
   await expect(members).not.toBeChecked();
   await expect(collection).toBeChecked();
   await expect(parking).toBeChecked();
 
-  await toggle('Member sign-ups');
-  await page.getByRole('button', { name: 'Save settings' }).click();
+  await toggle('Member Sign-ups');
+  await page.getByRole('button', { name: 'Save Settings' }).click();
   await expect(
     page.getByRole('status').filter({ hasText: 'Analytics settings saved.' }),
   ).toBeVisible();
@@ -127,7 +127,7 @@ test('a stale settings save asks the administrator to reload', async ({
   page,
 }) => {
   await page.goto('/fixtures/analytics?screen=settings-conflict');
-  await page.getByRole('button', { name: 'Save settings' }).click();
+  await page.getByRole('button', { name: 'Save Settings' }).click();
   await expect(
     page
       .getByRole('alert')
@@ -139,7 +139,7 @@ test('committee members cannot open analytics settings', async ({ page }) => {
   await page.goto('/fixtures/analytics?screen=settings');
   await page.getByLabel('Fixture role').selectOption('committee');
   await expect(
-    page.getByRole('heading', { name: 'You do not have access to this page' }),
+    page.getByRole('heading', { name: 'You Do Not Have Access to This Page' }),
   ).toBeVisible();
   await expect(
     page.getByText(

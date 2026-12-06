@@ -2,7 +2,7 @@
 import { GuardVisitorsScreen } from '@/modules/visitor/components/guard-screen';
 
 export const metadata = {
-  title: 'Visitors at the gate | Homeish',
+  title: 'Visitors at the Gate | Homeish',
   robots: { index: false, follow: false },
 };
 

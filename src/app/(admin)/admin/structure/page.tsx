@@ -37,7 +37,7 @@ export default async function StructurePage({
       return (
         <ErrorPanel
           message={t('Sign in with an administrator account for this society.')}
-          title={t('Structure access is restricted')}
+          title={t('Structure Access Is Restricted')}
         />
       );
     }
@@ -65,21 +65,21 @@ export default async function StructurePage({
       />
       {structure ? (
         <>
-          <Card title={t('Add a block')}>
+          <Card title={t('Add a Block')}>
             <CreateBlockForm />
           </Card>
-          <Card title={t('Add a unit')}>
+          <Card title={t('Add a Unit')}>
             <CreateUnitForm blocks={structure.blocks} />
           </Card>
           <Card
-            title={t('Import units from CSV')}
+            title={t('Import Units from CSV')}
             description={t(
               'Preview every row before importing. Maximum file size is 512 KB and 2,000 rows.',
             )}
           >
             <BulkImportControl kind="units" />
           </Card>
-          <Card title={t('Current structure')}>
+          <Card title={t('Current Structure')}>
             <StructureRows blocks={structure.blocks} units={structure.units} />
           </Card>
         </>

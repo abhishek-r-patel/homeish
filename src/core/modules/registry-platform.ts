@@ -68,13 +68,13 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/admin/society-profile',
-          label: 'Society profile',
+          label: 'Society Profile',
           permission: 'society_profile:read',
           section: 'Society',
         },
         {
           href: '/admin/adoption',
-          label: 'Adoption tracker',
+          label: 'Adoption Tracker',
           permission: 'adoption:read',
           section: 'Society',
         },
@@ -98,7 +98,7 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/admin/action-plans',
-          label: 'Action plans',
+          label: 'Action Plans',
           permission: 'action_plan:manage',
           section: 'Operations',
         },
@@ -110,31 +110,31 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/admin/contact-log',
-          label: 'Contact log',
+          label: 'Contact Log',
           permission: 'contact_log:read',
           section: 'Operations',
         },
         {
           href: '/admin/compliance',
-          label: 'Compliance register',
+          label: 'Compliance Register',
           permission: 'compliance:read',
           section: 'Operations',
         },
         {
           href: '/admin/history',
-          label: 'Change history',
+          label: 'Change History',
           permission: 'audit:read',
           section: 'Settings',
         },
         {
           href: '/admin/whats-new',
-          label: "What's new",
+          label: "What's New",
           permission: 'updates:read',
           section: 'Settings',
         },
         {
           href: '/admin/role-preview',
-          label: 'Role preview',
+          label: 'Role Preview',
           permission: 'role_preview:read',
           section: 'Settings',
         },
@@ -172,7 +172,7 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/admin/structure',
-          label: 'Building layout',
+          label: 'Building Layout',
           permission: 'structure:layout:read',
           section: 'Society',
         },
@@ -184,13 +184,13 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/admin/society-profile',
-          label: 'Society profile',
+          label: 'Society Profile',
           permission: 'society_profile:read',
           section: 'Society',
         },
         {
           href: '/admin/adoption',
-          label: 'Adoption tracker',
+          label: 'Adoption Tracker',
           permission: 'adoption:read',
           section: 'Society',
         },
@@ -208,7 +208,7 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/admin/action-plans',
-          label: 'Action plans',
+          label: 'Action Plans',
           permission: 'action_plan:manage',
           section: 'Operations',
         },
@@ -220,25 +220,25 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/admin/contact-log',
-          label: 'Contact log',
+          label: 'Contact Log',
           permission: 'contact_log:read',
           section: 'Operations',
         },
         {
           href: '/admin/compliance',
-          label: 'Compliance register',
+          label: 'Compliance Register',
           permission: 'compliance:read',
           section: 'Operations',
         },
         {
           href: '/admin/history',
-          label: 'Change history',
+          label: 'Change History',
           permission: 'audit:read',
           section: 'Settings',
         },
         {
           href: '/admin/whats-new',
-          label: "What's new",
+          label: "What's New",
           permission: 'updates:read',
           section: 'Settings',
         },
@@ -258,7 +258,7 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/action-plans',
-          label: 'My tasks',
+          label: 'My Tasks',
           permission: 'action_plan:own',
           section: 'Overview',
         },
@@ -272,7 +272,7 @@ export const PlatformModules: Readonly<
       hk_supervisor: [
         {
           href: '/action-plans',
-          label: 'My tasks',
+          label: 'My Tasks',
           permission: 'action_plan:own',
           section: 'Overview',
         },
@@ -298,7 +298,7 @@ export const PlatformModules: Readonly<
         },
         {
           href: '/action-plans',
-          label: 'My tasks',
+          label: 'My Tasks',
           permission: 'action_plan:own',
           section: 'Home',
         },

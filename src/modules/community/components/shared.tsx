@@ -182,7 +182,7 @@ export function CommunityRouteState({
   if (kind === 'denied') {
     return (
       <EmptyState
-        title={t('You do not have access to this page')}
+        title={t('You Do Not Have Access to This Page')}
         description={t('Return to your Homeish home page.')}
         action={
           <Link className={COMMUNITY_LINK_CLASS} href={returnHref}>
@@ -195,7 +195,7 @@ export function CommunityRouteState({
   if (kind === 'not-found') {
     return (
       <EmptyState
-        title={t('We cannot find this')}
+        title={t('We Cannot Find This')}
         description={t(
           'It may have been deleted or removed by an administrator, or it may not be open to you.',
         )}
@@ -209,7 +209,7 @@ export function CommunityRouteState({
   }
   return (
     <ErrorPanel
-      title={t('Something went wrong')}
+      title={t('Something Went Wrong')}
       message={
         message
           ? translateFeedback(message)

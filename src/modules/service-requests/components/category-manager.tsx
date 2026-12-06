@@ -51,7 +51,7 @@ function CategoryForm({
           expectedUpdatedAt: category?.updated_at ?? null,
         };
       }}
-      submitLabel={category ? t('Save category') : t('Add category')}
+      submitLabel={category ? t('Save Category') : t('Add Category')}
     >
       <label className="grid min-w-0 gap-space-1 text-body-strong">
         {t('Name')}
@@ -65,7 +65,7 @@ function CategoryForm({
         />
       </label>
       <label className="grid min-w-0 gap-space-1 text-body-strong">
-        {t('Escalate to committee after (days, per-category wait)')}
+        {t('Escalate to Committee After (Days, Per-category Wait)')}
         <input
           className={fieldClass}
           defaultValue={
@@ -80,7 +80,7 @@ function CategoryForm({
         />
       </label>
       <label className="grid min-w-0 gap-space-1 text-body-strong">
-        {t('Display order')}
+        {t('Display Order')}
         <input
           className={fieldClass}
           defaultValue={category?.sort_order ?? 0}
@@ -131,11 +131,11 @@ function TargetsForm({
         const [critical, high, medium, low] = values.map(Number);
         return { categoryId, targets: { critical, high, medium, low } };
       }}
-      submitLabel={t('Save target days')}
+      submitLabel={t('Save Target Days')}
     >
       <fieldset className="grid min-w-0 gap-space-3 border-0 p-0 small:grid-cols-4">
         <legend className="mb-space-2 text-body-strong">
-          {t('Target days by priority (leave all empty for no target)')}
+          {t('Target Days by Priority (Leave All Empty for No Target)')}
         </legend>
         {PRIORITY_OPTIONS.map((option) => (
           <label
@@ -179,7 +179,7 @@ export function ServiceRequestCategoryManager({
         description={t(
           'After adding a category, set its target days per priority. Categories with no target are not marked overdue.',
         )}
-        title={t('Add category')}
+        title={t('Add Category')}
       >
         <CategoryForm action={saveAction} />
       </Card>
@@ -201,7 +201,7 @@ export function ServiceRequestCategoryManager({
 
 const deliveryOptions = [
   { value: 'in_app', label: 'In-app' },
-  { value: 'in_app_email', label: 'In-app + email' },
+  { value: 'in_app_email', label: 'In-app + Email' },
 ] as const satisfies readonly {
   value: ServiceRequestEscalationDelivery;
   label: string;
@@ -222,7 +222,7 @@ export function ServiceRequestEscalationSettingsForm({
       description={t(
         'Requests that miss their target go to admins. If still open after the committee wait, they go to the committee. Recipients always get an in-app notification. Residents see only that the request was escalated.',
       )}
-      title={t('SLA escalation')}
+      title={t('SLA Escalation')}
     >
       <ServiceRequestActionForm
         action={saveAction}
@@ -240,11 +240,11 @@ export function ServiceRequestEscalationSettingsForm({
               : null,
           expectedUpdatedAt: settings.updated_at,
         })}
-        submitLabel={t('Save escalation settings')}
+        submitLabel={t('Save Escalation Settings')}
       >
         <fieldset className="grid min-w-0 gap-space-2">
           <legend className="text-body-strong">
-            {t('Send escalations by')}
+            {t('Send Escalations By')}
           </legend>
           {deliveryOptions.map((option) => (
             <label
@@ -263,7 +263,7 @@ export function ServiceRequestEscalationSettingsForm({
         </fieldset>
         <fieldset className="grid min-w-0 gap-space-2">
           <legend className="text-body-strong">
-            {t('Committee wait is set')}
+            {t('Committee Wait Is Set')}
           </legend>
           <label className="flex min-h-10 items-center gap-space-2">
             <input
@@ -273,7 +273,7 @@ export function ServiceRequestEscalationSettingsForm({
               type="radio"
               value="per_category"
             />
-            {t('Per category')}
+            {t('Per Category')}
           </label>
           <label className="flex min-h-10 items-center gap-space-2">
             <input
@@ -283,13 +283,13 @@ export function ServiceRequestEscalationSettingsForm({
               type="radio"
               value="per_priority"
             />
-            {t('Per priority')}
+            {t('Per Priority')}
           </label>
         </fieldset>
         {waitMode === 'per_priority' ? (
           <fieldset className="grid min-w-0 gap-space-3 border-0 p-0 small:grid-cols-4">
             <legend className="mb-space-2 text-body-strong">
-              {t('Committee wait (days) by priority')}
+              {t('Committee Wait (Days) by Priority')}
             </legend>
             {PRIORITY_OPTIONS.map((option) => {
               const name = `wait${option.label}`;

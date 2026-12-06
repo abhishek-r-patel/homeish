@@ -57,13 +57,13 @@ export function PollAdminListView({ workspace }: { workspace: PollAdminList }) {
             className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-space-4 text-body-strong text-on-brand outline-none hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             href="/admin/polls/new"
           >
-            {t('New poll or election')}
+            {t('New Poll or Election')}
           </Link>
         ) : null}
       </div>
       {workspace.votes.length === 0 ? (
         <EmptyState
-          title={t('No polls yet')}
+          title={t('No Polls Yet')}
           description={t(
             workspace.canManage
               ? 'Create a public poll or private election for your society.'
@@ -75,7 +75,7 @@ export function PollAdminListView({ workspace }: { workspace: PollAdminList }) {
                 className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
                 href="/admin/polls/new"
               >
-                {t('Create a poll')}
+                {t('Create a Poll')}
               </Link>
             ) : undefined
           }
@@ -88,7 +88,7 @@ export function PollAdminListView({ workspace }: { workspace: PollAdminList }) {
                 href={`/admin/polls/${vote.id}`}
                 title={
                   <span className="break-words">
-                    {vote.title || t('Untitled draft')}
+                    {vote.title || t('Untitled Draft')}
                   </span>
                 }
                 secondary={t('{type} · closes {date} (IST)', {
@@ -150,7 +150,7 @@ export function PollAdminDetailView({
       <div className="grid gap-space-2">
         <div className="flex flex-wrap items-center gap-space-2">
           <h1 className="text-title font-semibold break-words">
-            {vote.title || t('Untitled draft')}
+            {vote.title || t('Untitled Draft')}
           </h1>
           <PollStatus status={vote.status} />
         </div>
@@ -185,7 +185,7 @@ export function PollAdminDetailView({
       </div>
 
       {committeeView ? (
-        <Card title={t('Committee view')}>
+        <Card title={t('Committee View')}>
           <p className="text-body text-ink-muted">
             {t(
               'You can review this poll and its permitted results. Only administrators can change it.',
@@ -236,7 +236,7 @@ export function PollAdminDetailView({
       ) : null}
 
       {vote.status !== 'draft' && vote.status !== 'cancelled' ? (
-        <Card title={t('Frozen voting details')}>
+        <Card title={t('Frozen Voting Details')}>
           <p className="text-body">
             {t('Tenant representatives: {status}', {
               status: t(vote.tenantVoting ? 'Allowed' : 'Not allowed'),
@@ -265,7 +265,7 @@ export function PollAdminDetailView({
         </Card>
       ) : null}
       {vote.status === 'completed' ? (
-        <Card title={t('Export results')}>
+        <Card title={t('Export Results')}>
           <p className="mb-space-3 text-body text-ink-muted">
             {t(
               'Completed poll reports do not include email addresses. Private election exports keep the voter roster separate from choices.',
@@ -306,7 +306,7 @@ export function NewPollView({ action }: { action: ModuleFormAction }) {
         {t('Back to Polls')}
       </Link>
       <h1 className="text-title font-semibold">
-        {t('Create a poll or election')}
+        {t('Create a Poll or Election')}
       </h1>
       <CreatePollDraftForm action={action} votingType="public" />
       <CreatePollDraftForm action={action} votingType="private" />

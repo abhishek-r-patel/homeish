@@ -4,9 +4,9 @@ import { formatTenancyBalance } from '../moves/presentation';
 
 export const TRANSFER_STAGE_LABELS = {
   received: 'Received',
-  documents_checked: 'Documents checked',
-  committee_decision: 'Committee decision',
-  dues_settled: 'Dues cleared / handover agreed',
+  documents_checked: 'Documents Checked',
+  committee_decision: 'Committee Decision',
+  dues_settled: 'Dues Cleared / Handover Agreed',
   completed: 'Completed',
   rejected: 'Rejected',
   withdrawn: 'Withdrawn',
@@ -14,7 +14,7 @@ export const TRANSFER_STAGE_LABELS = {
 
 export const TRANSFER_DECISION_LABELS = {
   approved: 'Approved',
-  approved_with_conditions: 'Approved with conditions',
+  approved_with_conditions: 'Approved with Conditions',
   rejected: 'Rejected',
   deferred: 'Deferred',
 } as const;

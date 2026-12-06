@@ -34,7 +34,7 @@ export function FundInvestmentSection({
   return (
     <>
       <Card
-        title={t('Fixed deposits')}
+        title={t('Fixed Deposits')}
         description={t(
           'Store bank-confirmed terms. These register figures never add to Accounts totals.',
         )}
@@ -42,7 +42,7 @@ export function FundInvestmentSection({
         {fixedDeposits.deposits.some(
           (deposit) => deposit.maturity_follow_up,
         ) ? (
-          <Banner title={t('Maturity follow-up')} tone="warning">
+          <Banner title={t('Maturity Follow-up')} tone="warning">
             <ul className="list-disc pl-space-5">
               {fixedDeposits.deposits
                 .filter((deposit) => deposit.maturity_follow_up)
@@ -125,7 +125,7 @@ export function FundInvestmentSection({
                   <>
                     <details>
                       <summary className="cursor-pointer">
-                        {t('Edit fixed deposit')}
+                        {t('Edit Fixed Deposit')}
                       </summary>
                       <div className="mt-space-3">
                         <ExpenseFixedDepositForm
@@ -139,7 +139,7 @@ export function FundInvestmentSection({
                     </details>
                     <details>
                       <summary className="cursor-pointer">
-                        {t('Record renewal')}
+                        {t('Record Renewal')}
                       </summary>
                       <div className="mt-space-3">
                         <ExpenseFixedDepositForm
@@ -162,7 +162,7 @@ export function FundInvestmentSection({
         {fixedDeposits.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
             <summary className="cursor-pointer">
-              {t('Add fixed deposit')}
+              {t('Add Fixed Deposit')}
             </summary>
             <div className="mt-space-3">
               <ExpenseFixedDepositForm
@@ -248,7 +248,7 @@ export function FundInvestmentSection({
                 {interestRecords.can_manage ? (
                   <details>
                     <summary className="cursor-pointer">
-                      {t('Edit interest record')}
+                      {t('Edit Interest Record')}
                     </summary>
                     <div className="mt-space-3">
                       <ExpenseFundInterestForm
@@ -270,7 +270,7 @@ export function FundInvestmentSection({
         {interestRecords.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
             <summary className="cursor-pointer">
-              {t('Add interest record')}
+              {t('Add Interest Record')}
             </summary>
             <div className="mt-space-3">
               <ExpenseFundInterestForm

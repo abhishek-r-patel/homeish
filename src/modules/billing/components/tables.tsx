@@ -17,9 +17,9 @@ import { textLinkClass } from './styles';
 const KIND_LABELS = {
   regular: 'Maintenance',
   fine: 'Fine',
-  late_fee: 'Late fee',
+  late_fee: 'Late Fee',
   interest: 'Interest',
-  opening_dues: 'Opening dues',
+  opening_dues: 'Opening Dues',
 } as const;
 
 function billingDate(value: string, locale: 'en' | 'hi') {
@@ -86,7 +86,7 @@ export function BillsTable({
         },
         {
           id: 'due',
-          header: t('Due date'),
+          header: t('Due Date'),
           render: (bill: BillingBill) => billingDate(bill.due_date, locale),
         },
         {
@@ -131,7 +131,7 @@ const MODE_LABELS = {
   upi: 'UPI',
   cash: 'Cash',
   cheque: 'Cheque',
-  bank_transfer: 'Bank transfer',
+  bank_transfer: 'Bank Transfer',
 } as const;
 
 export function PaymentsTable({
@@ -160,7 +160,7 @@ export function PaymentsTable({
           : []),
         {
           id: 'paid',
-          header: t('Paid on'),
+          header: t('Paid On'),
           render: (payment: BillingPayment) =>
             billingDate(payment.paid_on, locale),
         },

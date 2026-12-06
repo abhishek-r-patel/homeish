@@ -118,9 +118,9 @@ export function TaskItem({
         </div>
         <div>
           <dt className="text-caption text-ink-muted">
-            {t('Responsible person')}
+            {t('Responsible Person')}
           </dt>
-          <dd>{task.owner_name ?? t('Not assigned')}</dd>
+          <dd>{task.owner_name ?? t('Not Assigned')}</dd>
         </div>
         <div>
           <dt className="text-caption text-ink-muted">{t('Dates')}</dt>
@@ -149,7 +149,7 @@ export function TaskItem({
           </div>
         ) : null}
         <div className="medium:col-span-2">
-          <dt className="text-caption text-ink-muted">{t('Evidence link')}</dt>
+          <dt className="text-caption text-ink-muted">{t('Evidence Link')}</dt>
           <dd>
             {task.evidence_url ? (
               <a
@@ -168,7 +168,7 @@ export function TaskItem({
         {task.meeting_action ? (
           <div className="medium:col-span-2">
             <dt className="text-caption text-ink-muted">
-              {t('Linked meeting action')}
+              {t('Linked Meeting Action')}
             </dt>
             <dd>
               {task.meeting_action.title}
@@ -188,26 +188,26 @@ export function TaskItem({
             items={[
               {
                 id: `edit-${task.id}`,
-                label: t('Edit task'),
+                label: t('Edit Task'),
                 onSelect: () => setEditing(true),
               },
               {
                 destructive: true,
                 formId: `remove-${task.id}`,
-                label: t('Remove task'),
+                label: t('Remove Task'),
               },
             ]}
             name={task.title}
           />
           <ModuleActionForm
             action={deleteAction!}
-            submitLabel={t('Remove task')}
+            submitLabel={t('Remove Task')}
             confirmMessage={t(
               'Remove this task? Its history is retained and any linked meeting action stays unchanged.',
             )}
             confirmReason={{
               field: 'reason',
-              label: t('Reason for removal'),
+              label: t('Reason for Removal'),
               maxLength: 300,
             }}
             formId={`remove-${task.id}`}
@@ -249,7 +249,7 @@ export function TaskItem({
         ) : (
           <div>
             <Button variant="secondary" onClick={() => setEditing(true)}>
-              {t('Edit task')}
+              {t('Edit Task')}
             </Button>
           </div>
         )
@@ -258,13 +258,13 @@ export function TaskItem({
         removing ? (
           <ModuleActionForm
             action={deleteAction}
-            submitLabel={t('Remove task')}
+            submitLabel={t('Remove Task')}
             confirmMessage={t(
               'Remove this task? Its history is retained and any linked meeting action stays unchanged.',
             )}
             confirmReason={{
               field: 'reason',
-              label: t('Reason for removal'),
+              label: t('Reason for Removal'),
               maxLength: 300,
             }}
             onSaved={(_data, message) => {
@@ -286,7 +286,7 @@ export function TaskItem({
         ) : (
           <div>
             <Button variant="secondary" onClick={() => setRemoving(true)}>
-              {t('Remove task')}
+              {t('Remove Task')}
             </Button>
           </div>
         )
@@ -323,7 +323,7 @@ export function TaskForm({
           ...members,
           {
             membershipId: task.owner_membership_id,
-            label: task.owner_name ?? t('Former member'),
+            label: task.owner_name ?? t('Former Member'),
             manager: false,
           },
         ]
@@ -340,7 +340,7 @@ export function TaskForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={task ? t('Save task') : t('Add task')}
+      submitLabel={task ? t('Save Task') : t('Add Task')}
       idempotent={task === null}
       onSaved={onSaved}
       input={(form, clientRequestId) =>
@@ -394,11 +394,11 @@ export function TaskForm({
       <SelectInput
         id={`${id}-owner`}
         name="owner"
-        label={t('Responsible person')}
+        label={t('Responsible Person')}
         helpText={t('Any active member. They are notified when assigned.')}
         defaultValue={task?.owner_membership_id ?? ''}
         options={[
-          { value: '', label: t('Not assigned') },
+          { value: '', label: t('Not Assigned') },
           ...ownerOptions.map((member) => ({
             value: member.membershipId,
             label: member.label,
@@ -413,7 +413,7 @@ export function TaskForm({
           inputMode="numeric"
           min={1}
           max={ACTION_TASK_DAY_MAX}
-          label={t('Start day')}
+          label={t('Start Day')}
           helpText={t('Day 1 is the plan start date.')}
           defaultValue={task?.start_day ?? 1}
           required
@@ -425,14 +425,14 @@ export function TaskForm({
           inputMode="numeric"
           min={1}
           max={ACTION_TASK_DAY_MAX}
-          label={t('End day')}
+          label={t('End Day')}
           defaultValue={task?.end_day ?? 7}
           required
         />
       </div>
       <SelectInput
         id={`${id}-meeting-action`}
-        label={t('Linked meeting action')}
+        label={t('Linked Meeting Action')}
         helpText={t('Optional. Linked tasks are completed from the meeting.')}
         value={linkedActionId}
         onChange={(event) => {
@@ -483,7 +483,7 @@ export function TaskForm({
         id={`${id}-evidence`}
         name="evidenceUrl"
         type="url"
-        label={t('Evidence link')}
+        label={t('Evidence Link')}
         helpText={t('Optional link to a document or photo album.')}
         maxLength={ACTION_TASK_LINK_MAX}
         defaultValue={task?.evidence_url ?? ''}

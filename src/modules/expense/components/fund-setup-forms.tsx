@@ -39,7 +39,7 @@ export function ExpenseFundForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={fund ? t('Save fund') : t('Add fund')}
+      submitLabel={fund ? t('Save Fund') : t('Add Fund')}
       input={(data) => ({
         fundId: fund?.id ?? null,
         expectedUpdatedAt: fund?.updated_at ?? null,
@@ -49,7 +49,7 @@ export function ExpenseFundForm({
     >
       <TextInput
         id={`${id}-name`}
-        label={t('Fund name')}
+        label={t('Fund Name')}
         name="name"
         required
         maxLength={120}
@@ -78,7 +78,7 @@ export function ExpenseFundTargetForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Save target')}
+      submitLabel={t('Save Target')}
       input={(data) => ({
         fundId: fund.fund_id,
         targetRupees: data.get('targetRupees') || null,
@@ -88,7 +88,7 @@ export function ExpenseFundTargetForm({
     >
       <AmountInput
         id={`${id}-target`}
-        label={t('Target amount (optional)')}
+        label={t('Target Amount (Optional)')}
         name="targetRupees"
         defaultValue={
           fund.target_paise === null ? '' : rupeesFromPaise(fund.target_paise)
@@ -96,7 +96,7 @@ export function ExpenseFundTargetForm({
       />
       <TextInput
         id={`${id}-date`}
-        label={t('Target date (optional)')}
+        label={t('Target Date (Optional)')}
         name="targetDate"
         type="date"
         defaultValue={fund.target_date ?? ''}
@@ -122,7 +122,7 @@ export function ExpenseStatementBalanceForm({
       action={action}
       idempotent
       submitLabel={t(
-        editing ? 'Update statement balance' : 'Save statement balance',
+        editing ? 'Update Statement Balance' : 'Save Statement Balance',
       )}
       input={(data) => ({
         accountId: account.account_id,
@@ -135,7 +135,7 @@ export function ExpenseStatementBalanceForm({
     >
       <AmountInput
         id={`${id}-closing`}
-        label={t('Statement closing balance')}
+        label={t('Statement Closing Balance')}
         name="closingRupees"
         required
         defaultValue={
@@ -146,7 +146,7 @@ export function ExpenseStatementBalanceForm({
       />
       <TextAreaInput
         id={`${id}-note`}
-        label={t('Note (optional)')}
+        label={t('Note (Optional)')}
         name="note"
         maxLength={500}
         defaultValue={account.note ?? ''}
@@ -154,7 +154,7 @@ export function ExpenseStatementBalanceForm({
       {editing ? (
         <TextAreaInput
           id={`${id}-reason`}
-          label={t('Reason for change')}
+          label={t('Reason for Change')}
           name="reason"
           required
           minLength={5}
@@ -202,7 +202,7 @@ export function ExpenseFundActivationForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Activate fund tracking')}
+      submitLabel={t('Activate Fund Tracking')}
       submitDisabled={!acknowledged || !validAmounts || overTotal}
       input={(data) => ({
         cutoverOn,
@@ -286,7 +286,7 @@ export function ExpenseFundMappingForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Save suggestion')}
+      submitLabel={t('Save Suggestion')}
       input={(data) => ({
         sourceKind,
         sourceId,
@@ -301,7 +301,7 @@ export function ExpenseFundMappingForm({
         name="fundId"
         defaultValue={fundId ?? ''}
         options={[
-          { value: '', label: t('No suggested fund') },
+          { value: '', label: t('No Suggested Fund') },
           ...funds
             .filter((fund) => fund.active)
             .map((fund) => ({ value: fund.id, label: fund.name })),

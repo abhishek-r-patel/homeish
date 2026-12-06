@@ -55,7 +55,7 @@ export function SocietyShell({
         ? [
             {
               href: '/petty-cash',
-              label: 'Petty cash',
+              label: 'Petty Cash',
               moduleKey: 'expense' as const,
             },
           ]
@@ -122,12 +122,6 @@ export function SocietyShell({
               : () => setRailExpanded((expanded) => !expanded)
           }
           pathname={pathname}
-          topicHref={
-            role === 'admin' || role === 'committee'
-              ? (topic) =>
-                  `/admin/groups/${encodeURIComponent(topic.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'))}`
-              : undefined
-          }
           desktopOnly={isResident}
           translate={translate}
         />
@@ -163,7 +157,7 @@ export function SocietyShell({
                 className="min-h-11 content-center font-semibold underline underline-offset-2"
                 href="/"
               >
-                {translate('Switch role')}
+                {translate('Switch Role')}
               </Link>
             </div>
           ) : null}
@@ -300,7 +294,7 @@ export function DeveloperShell({
                 className="min-h-11 content-center font-semibold underline underline-offset-2"
                 href="/"
               >
-                Switch role
+                Switch Role
               </Link>
             </div>
           ) : null}

@@ -32,7 +32,7 @@ export function StatementItemForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Add statement item')}
+      submitLabel={t('Add Statement Item')}
       input={(data) => ({
         accountId,
         statementDate: data.get('statementDate'),
@@ -44,7 +44,7 @@ export function StatementItemForm({
     >
       <TextInput
         id={`${id}-date`}
-        label={t('Statement date')}
+        label={t('Statement Date')}
         name="statementDate"
         type="date"
         required
@@ -57,8 +57,8 @@ export function StatementItemForm({
         name="direction"
         required
         options={[
-          { value: 'in', label: t('In (credit)') },
-          { value: 'out', label: t('Out (debit)') },
+          { value: 'in', label: t('In (Credit)') },
+          { value: 'out', label: t('Out (Debit)') },
         ]}
       />
       <AmountInput
@@ -102,7 +102,7 @@ export function StatementMatchForm({
     >
       <SelectInput
         id={`${id}-entry`}
-        label={t('Book entry with the same amount and direction')}
+        label={t('Book Entry with the Same Amount and Direction')}
         name="entryId"
         required
         options={candidates.map((entry) => ({
@@ -125,13 +125,13 @@ export function StatementCancelForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Cancel item')}
+      submitLabel={t('Cancel Item')}
       confirmMessage={t(
         'Cancel this statement item? It stays on record with your reason.',
       )}
       confirmReason={{
         field: 'reason',
-        label: t('Reason for cancelling'),
+        label: t('Reason for Cancelling'),
         maxLength: 1000,
       }}
       input={(data) => ({ itemId, reason: data.get('reason') })}
@@ -159,7 +159,7 @@ export function PettyCashAssignForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={changing ? t('Change custodian') : t('Set custodian')}
+      submitLabel={changing ? t('Change Custodian') : t('Set Custodian')}
       input={(data) => ({
         accountId,
         custodianUserId: data.get('custodianUserId'),
@@ -182,7 +182,7 @@ export function PettyCashAssignForm({
         <>
           <AmountInput
             id={`${id}-handover`}
-            label={t('Handover count')}
+            label={t('Handover Count')}
             name="handoverCountRupees"
             required
             helpText={t(
@@ -191,7 +191,7 @@ export function PettyCashAssignForm({
           />
           <TextAreaInput
             id={`${id}-note`}
-            label={t('Handover note')}
+            label={t('Handover Note')}
             name="handoverNote"
             maxLength={500}
           />
@@ -216,7 +216,7 @@ export function CashCountForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Record count')}
+      submitLabel={t('Record Count')}
       input={(data) => ({
         countDate: data.get('countDate'),
         countedRupees: data.get('countedRupees'),
@@ -225,7 +225,7 @@ export function CashCountForm({
     >
       <TextInput
         id={`${id}-date`}
-        label={t('Count date')}
+        label={t('Count Date')}
         name="countDate"
         type="date"
         required
@@ -235,7 +235,7 @@ export function CashCountForm({
       />
       <AmountInput
         id={`${id}-counted`}
-        label={t('Cash counted')}
+        label={t('Cash Counted')}
         name="countedRupees"
         required
       />

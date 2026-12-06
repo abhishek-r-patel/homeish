@@ -139,8 +139,8 @@ export function SosRouteState({
                 className="inline-flex min-h-12 items-center text-brand underline"
               >
                 {kind === 'invalid_filters'
-                  ? t('Clear filters')
-                  : t('Back to workspace')}
+                  ? t('Clear Filters')
+                  : t('Back to Workspace')}
               </a>
             </div>
           }
@@ -161,7 +161,7 @@ export function SosContactsCard({
   const active = contacts.filter((contact) => !contact.archived);
   return (
     <Card
-      title={t('Emergency contacts')}
+      title={t('Emergency Contacts')}
       description={t('Tap a number to call from this device.')}
     >
       <div className="grid gap-space-3">
@@ -266,11 +266,11 @@ export function SosWorkspaceView({
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
         <h1 className="text-title font-semibold">
-          {audience === 'management' ? t('SOS alerts') : t('Emergency SOS')}
+          {audience === 'management' ? t('SOS Alerts') : t('Emergency SOS')}
         </h1>
         <Banner
           tone="warning"
-          title={t('Not a replacement for emergency services')}
+          title={t('Not a Replacement for Emergency Services')}
         >
           {t(SOS_EMERGENCY_NOTICE)}{' '}
           <a className="font-semibold underline" href="tel:112">
@@ -311,7 +311,7 @@ export function SosWorkspaceView({
       >
         {open.length === 0 ? (
           <EmptyState
-            title={t('No open SOS')}
+            title={t('No Open SOS')}
             description={
               responder
                 ? t('New alerts appear here and in a banner on every screen.')
@@ -347,7 +347,7 @@ export function SosWorkspaceView({
       >
         {workspace.history.items.length === 0 ? (
           <EmptyState
-            title={t('No past alerts')}
+            title={t('No Past Alerts')}
             description={t('Closed and cancelled alerts will be listed here.')}
           />
         ) : (

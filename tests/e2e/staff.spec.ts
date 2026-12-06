@@ -54,14 +54,14 @@ test('resident, administrator and guard complete staff workflows accessibly', as
   await page.setViewportSize({ width: 390, height: 900 });
 
   const resident = page.getByRole('region', { name: 'Resident registration' });
-  await resident.getByLabel('Full name').fill('Fixture Domestic Staff');
-  await resident.getByLabel('Phone number').fill('+911234567890');
+  await resident.getByLabel('Full Name').fill('Fixture Domestic Staff');
+  await resident.getByLabel('Phone Number').fill('+911234567890');
   await resident
-    .getByLabel('Role (for example, cook or electrician)')
+    .getByLabel('Role (for Example, Cook or Electrician)')
     .fill('Cook');
   await mockStaffPhotoUpload(page);
   await resident
-    .getByLabel('Staff photo (JPEG or PNG, up to 5 MB)')
+    .getByLabel('Staff Photo (JPEG or PNG, up to 5 MB)')
     .setInputFiles({
       name: 'staff-photo.jpg',
       mimeType: 'image/jpeg',
@@ -69,7 +69,7 @@ test('resident, administrator and guard complete staff workflows accessibly', as
     });
   await expect(resident.getByText('Photo uploaded.')).toBeVisible();
   await resident
-    .getByRole('button', { name: 'Submit staff registration' })
+    .getByRole('button', { name: 'Submit Staff Registration' })
     .click();
   await expect(
     resident.getByText(
@@ -79,7 +79,7 @@ test('resident, administrator and guard complete staff workflows accessibly', as
   ).toBeVisible();
 
   const review = page.getByRole('region', { name: 'Administrator review' });
-  await review.getByRole('button', { name: 'Approve unit link' }).click();
+  await review.getByRole('button', { name: 'Approve Unit Link' }).click();
   await expect(
     review.getByText('Resident registration approved.', { exact: true }),
   ).toBeVisible();
@@ -87,10 +87,10 @@ test('resident, administrator and guard complete staff workflows accessibly', as
   const admin = page.getByRole('region', {
     name: 'Administrator management',
   });
-  await admin.getByLabel('Full name').fill('Fixture Society Staff Updated');
-  await admin.getByRole('button', { name: 'Save staff details' }).click();
+  await admin.getByLabel('Full Name').fill('Fixture Society Staff Updated');
+  await admin.getByRole('button', { name: 'Save Staff Details' }).click();
   await expect(admin.getByText('Staff profile saved.')).toBeVisible();
-  await admin.getByRole('button', { name: 'Save approval setting' }).click();
+  await admin.getByRole('button', { name: 'Save Approval Setting' }).click();
   await expect(admin.getByText('Approval setting saved.')).toBeVisible();
   await admin.getByLabel('Attendance').selectOption('leave');
   await admin
@@ -99,24 +99,24 @@ test('resident, administrator and guard complete staff workflows accessibly', as
   await expect(admin.getByText('Shift status: leave')).toBeVisible();
 
   await expect(
-    admin.locator('span').filter({ hasText: /^On notice$/ }),
+    admin.locator('span').filter({ hasText: /^On Notice$/ }),
   ).toBeVisible();
-  await admin.getByLabel('Employment status').selectOption('left');
-  await admin.getByLabel('Exit date').fill('2026-10-31');
-  await admin.getByRole('button', { name: 'Save staff details' }).click();
+  await admin.getByLabel('Employment Status').selectOption('left');
+  await admin.getByLabel('Exit Date').fill('2026-10-31');
+  await admin.getByRole('button', { name: 'Save Staff Details' }).click();
   await expect(
     admin.getByText('Employment saved: left 2026-10-31'),
   ).toBeVisible();
 
   await expect(
-    admin.locator('p').filter({ hasText: /^4 out of 5$/ }),
+    admin.locator('p').filter({ hasText: /^4 Out of 5$/ }),
   ).toBeVisible();
-  await admin.getByText('Add a note', { exact: true }).click();
+  await admin.getByText('Add a Note', { exact: true }).click();
   await admin
     .getByLabel('Note', { exact: true })
     .last()
     .fill('Needs ladder safety training.');
-  await admin.getByRole('button', { name: 'Add note' }).click();
+  await admin.getByRole('button', { name: 'Add Note' }).click();
   await expect(
     admin
       .getByRole('listitem')
@@ -125,18 +125,18 @@ test('resident, administrator and guard complete staff workflows accessibly', as
   const deleteNote = admin
     .getByRole('listitem')
     .filter({ hasText: 'Fixed the lobby lights quickly.' })
-    .getByRole('button', { name: 'Delete note' });
+    .getByRole('button', { name: 'Delete Note' });
   await deleteNote.click();
   const deleteDialog = page.getByRole('dialog');
   await expect(
     deleteDialog.getByRole('button', { name: 'Cancel' }),
   ).toBeFocused();
-  await deleteDialog.getByRole('button', { name: 'Delete note' }).click();
+  await deleteDialog.getByRole('button', { name: 'Delete Note' }).click();
   await expect(admin.getByText('Fixed the lobby lights quickly.')).toHaveCount(
     0,
   );
 
-  const committee = page.getByRole('region', { name: 'Committee view' });
+  const committee = page.getByRole('region', { name: 'Committee View' });
   await expect(
     committee.getByText('Fixed the lobby lights quickly.'),
   ).toBeVisible();

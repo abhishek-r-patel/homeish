@@ -11,8 +11,8 @@ export const SOCIETY_TYPES = [
 ] as const;
 export type SocietyType = (typeof SOCIETY_TYPES)[number];
 export const SOCIETY_TYPE_LABELS: Readonly<Record<SocietyType, string>> = {
-  cooperative_housing_society: 'Co-operative housing society',
-  apartment_association: 'Apartment association',
+  cooperative_housing_society: 'Co-operative Housing Society',
+  apartment_association: 'Apartment Association',
   other: 'Other',
 };
 
@@ -32,11 +32,11 @@ export const MONTH_LABELS = [
 ] as const;
 
 export const PROFILE_SECTIONS = [
-  { key: 'identity', label: 'Identity and registration' },
+  { key: 'identity', label: 'Identity and Registration' },
   { key: 'governance', label: 'Governance' },
   { key: 'property', label: 'Property' },
-  { key: 'finance', label: 'Finance references' },
-  { key: 'office_bearers', label: 'Office bearers' },
+  { key: 'finance', label: 'Finance References' },
+  { key: 'office_bearers', label: 'Office Bearers' },
 ] as const;
 export type ProfileSectionKey = (typeof PROFILE_SECTIONS)[number]['key'];
 
@@ -76,33 +76,33 @@ const mobile = {
 export const PROFILE_FIELDS: readonly ProfileField[] = [
   {
     key: 'name',
-    label: 'Society name',
+    label: 'Society Name',
     section: 'identity',
     kind: 'text',
     fromSociety: true,
   },
   {
     key: 'society_type',
-    label: 'Society type',
+    label: 'Society Type',
     section: 'identity',
     kind: 'society_type',
   },
   {
     key: 'registration_number',
-    label: 'Registration number',
+    label: 'Registration Number',
     section: 'identity',
     kind: 'text',
     max: 80,
   },
   {
     key: 'registration_date',
-    label: 'Registration date',
+    label: 'Registration Date',
     section: 'identity',
     kind: 'date',
   },
   {
     key: 'registration_authority',
-    label: 'Registration authority',
+    label: 'Registration Authority',
     section: 'identity',
     kind: 'text',
     max: 200,
@@ -135,7 +135,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   { key: 'state', label: 'State', section: 'identity', kind: 'text', max: 80 },
   {
     key: 'pin_code',
-    label: 'PIN code',
+    label: 'PIN Code',
     section: 'identity',
     kind: 'text',
     max: 6,
@@ -144,27 +144,27 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'contact_email',
-    label: 'Official email',
+    label: 'Official Email',
     section: 'identity',
     kind: 'text',
     fromSociety: true,
   },
   {
     key: 'contact_phone',
-    label: 'Official phone',
+    label: 'Official Phone',
     section: 'identity',
     kind: 'text',
     fromSociety: true,
   },
   {
     key: 'bye_laws_adopted_on',
-    label: 'Bye-laws adopted on',
+    label: 'Bye-laws Adopted On',
     section: 'governance',
     kind: 'date',
   },
   {
     key: 'committee_size',
-    label: 'Committee size',
+    label: 'Committee Size',
     section: 'governance',
     kind: 'integer',
     min: 1,
@@ -172,7 +172,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'committee_term_months',
-    label: 'Committee term (months)',
+    label: 'Committee Term (Months)',
     section: 'governance',
     kind: 'integer',
     min: 1,
@@ -186,7 +186,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'last_election_on',
-    label: 'Last election',
+    label: 'Last Election',
     section: 'governance',
     kind: 'date',
   },
@@ -199,14 +199,14 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'auditor_category',
-    label: 'Auditor category',
+    label: 'Auditor Category',
     section: 'governance',
     kind: 'text',
     max: 120,
   },
   {
     key: 'financial_year_start_month',
-    label: 'Financial year starts in',
+    label: 'Financial Year Starts In',
     section: 'governance',
     kind: 'month',
     min: 1,
@@ -215,7 +215,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'wings_count',
-    label: 'Number of wings',
+    label: 'Number of Wings',
     section: 'property',
     kind: 'integer',
     min: 0,
@@ -223,7 +223,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'statutory_members_count',
-    label: 'Statutory members',
+    label: 'Statutory Members',
     section: 'property',
     kind: 'integer',
     min: 0,
@@ -232,7 +232,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'parking_count',
-    label: 'Parking spaces',
+    label: 'Parking Spaces',
     section: 'property',
     kind: 'integer',
     min: 0,
@@ -240,7 +240,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'construction_year',
-    label: 'Construction year',
+    label: 'Construction Year',
     section: 'property',
     kind: 'integer',
     min: 1800,
@@ -248,7 +248,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'built_up_area_sq_ft',
-    label: 'Built-up area (sq ft)',
+    label: 'Built-up Area (Sq Ft)',
     section: 'property',
     kind: 'decimal',
     min: 0.01,
@@ -256,7 +256,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'maintenance_rate_reference',
-    label: 'Maintenance rate reference',
+    label: 'Maintenance Rate Reference',
     section: 'finance',
     kind: 'text',
     max: 200,
@@ -264,14 +264,14 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'sinking_fund_rate_reference',
-    label: 'Sinking fund rate reference',
+    label: 'Sinking Fund Rate Reference',
     section: 'finance',
     kind: 'text',
     max: 200,
   },
   {
     key: 'arrears_interest_reference',
-    label: 'Arrears interest reference',
+    label: 'Arrears Interest Reference',
     section: 'finance',
     kind: 'text',
     max: 200,
@@ -279,14 +279,14 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'grace_period_reference',
-    label: 'Grace period reference',
+    label: 'Grace Period Reference',
     section: 'finance',
     kind: 'text',
     max: 200,
   },
   {
     key: 'bank_name',
-    label: 'Bank name',
+    label: 'Bank Name',
     section: 'finance',
     kind: 'text',
     restricted: true,
@@ -294,7 +294,7 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'bank_account_last4',
-    label: 'Last four account digits',
+    label: 'Last Four Account Digits',
     section: 'finance',
     kind: 'text',
     restricted: true,
@@ -315,40 +315,40 @@ export const PROFILE_FIELDS: readonly ProfileField[] = [
   },
   {
     key: 'chairman_name',
-    label: 'Chairman name',
+    label: 'Chairman Name',
     section: 'office_bearers',
     kind: 'text',
     max: 120,
   },
   {
     key: 'chairman_mobile',
-    label: 'Chairman mobile',
+    label: 'Chairman Mobile',
     section: 'office_bearers',
     ...mobile,
   },
   {
     key: 'secretary_name',
-    label: 'Secretary name',
+    label: 'Secretary Name',
     section: 'office_bearers',
     kind: 'text',
     max: 120,
   },
   {
     key: 'secretary_mobile',
-    label: 'Secretary mobile',
+    label: 'Secretary Mobile',
     section: 'office_bearers',
     ...mobile,
   },
   {
     key: 'treasurer_name',
-    label: 'Treasurer name',
+    label: 'Treasurer Name',
     section: 'office_bearers',
     kind: 'text',
     max: 120,
   },
   {
     key: 'treasurer_mobile',
-    label: 'Treasurer mobile',
+    label: 'Treasurer Mobile',
     section: 'office_bearers',
     ...mobile,
   },

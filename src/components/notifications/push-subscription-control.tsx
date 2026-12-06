@@ -164,8 +164,8 @@ export function PushSubscriptionControl() {
         {busy
           ? t('Updating…')
           : state === 'subscribed'
-            ? t('Turn off device alerts')
-            : t('Turn on device alerts')}
+            ? t('Turn Off Device Alerts')
+            : t('Turn on Device Alerts')}
       </button>
       {message ? (
         <p

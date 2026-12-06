@@ -8,7 +8,7 @@ import { loadPollPage } from '@/modules/poll/server/page-access';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Official elections | Homeish',
+  title: 'Official Elections | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ export default async function ResidentPollElectionsPage() {
   const t = (source: string) => translateMessage(locale, source);
   return (
     <section className="grid gap-space-5">
-      <h1 className="text-title font-semibold">{t('Official elections')}</h1>
+      <h1 className="text-title font-semibold">{t('Official Elections')}</h1>
       <Card title={t('Elections')}>
         {result.data.elections.length ? (
           <ul className="grid gap-space-3">

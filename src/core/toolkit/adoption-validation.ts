@@ -16,9 +16,9 @@ export const ADOPTION_STATUSES = [
 export type AdoptionStatus = (typeof ADOPTION_STATUSES)[number];
 export const ADOPTION_STATUS_LABELS: Readonly<Record<AdoptionStatus, string>> =
   {
-    not_started: 'Not started',
+    not_started: 'Not Started',
     exploring: 'Exploring',
-    in_use: 'In use',
+    in_use: 'In Use',
     mastered: 'Mastered',
   };
 

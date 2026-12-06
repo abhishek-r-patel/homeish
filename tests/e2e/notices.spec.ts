@@ -47,7 +47,7 @@ test('manager publishes a pinned block notice that tops the board', async ({
 }) => {
   await page.goto('/fixtures/notices');
   await expect(
-    page.getByRole('heading', { name: 'Notice board', exact: true }),
+    page.getByRole('heading', { name: 'Notice Board', exact: true }),
   ).toBeVisible();
 
   for (const width of [320, 390, 768, 1280]) {
@@ -72,16 +72,16 @@ test('manager publishes a pinned block notice that tops the board', async ({
   // Choosing blocks is required for a block notice.
   await page.getByRole('button', { name: 'Publish notice' }).click();
   await expect(
-    page.getByRole('region', { name: 'New notice' }).getByRole('alert'),
+    page.getByRole('region', { name: 'New Notice' }).getByRole('alert'),
   ).toContainText('Choose at least one block.');
 
   await page.getByLabel('A', { exact: true }).check();
   await expect(page.getByText('Will reach 2 people in 1 flats')).toBeVisible();
-  await page.getByLabel('Pin to the top as important').check();
+  await page.getByLabel('Pin to the Top as Important').check();
 
   await mockUpload(page);
   await page
-    .getByLabel('Attachment (optional: JPEG, PNG or PDF up to 5 MB)')
+    .getByLabel('Attachment (Optional: JPEG, PNG or PDF up to 5 MB)')
     .setInputFiles(attachment);
   await expect(page.getByText('Attachment uploaded.')).toBeVisible();
   await expect(page.getByText('tank-schedule.pdf')).toBeVisible();
@@ -120,7 +120,7 @@ test('manager saves a draft, schedules a notice and keeps planning details priva
   await expect(
     page.getByText('Residents do not see the notice until it is posted.'),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Save draft' }).click();
+  await page.getByRole('button', { name: 'Save Draft' }).click();
   await expect(
     page.getByText('The draft was saved.', { exact: true }),
   ).toBeVisible();
@@ -154,19 +154,19 @@ test('manager saves a draft, schedules a notice and keeps planning details priva
   await expect(items.last()).toContainText(/Posts on .*2030/);
   await expect(items.last()).toContainText('10:30');
 
-  const planning = page.getByRole('region', { name: 'Planning details' });
-  await planning.getByLabel('Next action date (optional)').fill('2026-12-01');
-  await planning.getByRole('button', { name: 'Save planning details' }).click();
+  const planning = page.getByRole('region', { name: 'Planning Details' });
+  await planning.getByLabel('Next Action Date (Optional)').fill('2026-12-01');
+  await planning.getByRole('button', { name: 'Save Planning Details' }).click();
   await expect(
     planning.getByText('Describe the next action for this date.'),
   ).toBeVisible();
   await planning
-    .getByLabel('Notice board location (optional)')
+    .getByLabel('Notice Board Location (Optional)')
     .fill('Lift lobby of Block A');
   await planning
-    .getByLabel('Next action (optional)')
+    .getByLabel('Next Action (Optional)')
     .fill('Take down the paper copy');
-  await planning.getByRole('button', { name: 'Save planning details' }).click();
+  await planning.getByRole('button', { name: 'Save Planning Details' }).click();
   await expect(
     planning.getByText('The planning details were saved.', { exact: true }),
   ).toBeVisible();
@@ -181,41 +181,41 @@ test('committee proposes planning details and an admin accepts them', async ({
   await page.goto('/fixtures/notices');
   await page.getByLabel('Fixture role').selectOption('committee');
   await expect(
-    page.getByRole('button', { name: 'Save planning details' }),
+    page.getByRole('button', { name: 'Save Planning Details' }),
   ).toHaveCount(0);
   const form = page.getByRole('region', {
-    name: 'Propose planning details',
+    name: 'Propose Planning Details',
     exact: true,
   });
   await form
-    .getByLabel('Notice board location (optional)')
+    .getByLabel('Notice Board Location (Optional)')
     .fill('Garden board');
-  await form.getByRole('button', { name: 'Propose planning details' }).click();
+  await form.getByRole('button', { name: 'Propose Planning Details' }).click();
   await expect(
     page
       .getByRole('status')
       .filter({ hasText: 'Planning proposal submitted.' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('region', { name: 'Official planning details' }),
-  ).toContainText('Not set');
+    page.getByRole('region', { name: 'Official Planning Details' }),
+  ).toContainText('Not Set');
   await expect(
-    page.getByRole('button', { name: 'Accept proposal' }),
+    page.getByRole('button', { name: 'Accept Proposal' }),
   ).toHaveCount(0);
   await page.getByLabel('Fixture role').selectOption('admin');
-  await page.getByRole('button', { name: 'Accept proposal' }).click();
+  await page.getByRole('button', { name: 'Accept Proposal' }).click();
   const confirmDialog = page.getByRole('dialog');
   await expect(
     confirmDialog.getByRole('button', { name: 'Cancel' }),
   ).toBeFocused();
-  await confirmDialog.getByRole('button', { name: 'Accept proposal' }).click();
+  await confirmDialog.getByRole('button', { name: 'Accept Proposal' }).click();
   await expect(
-    page.getByRole('region', { name: 'Official planning details' }),
+    page.getByRole('region', { name: 'Official Planning Details' }),
   ).toContainText('Garden board');
   await expect(
     page
-      .getByRole('region', { name: 'Planning details', exact: true })
-      .getByLabel('Notice board location (optional)'),
+      .getByRole('region', { name: 'Planning Details', exact: true })
+      .getByLabel('Notice Board Location (Optional)'),
   ).toHaveValue('Garden board');
   await expect(
     page.getByRole('status').filter({
@@ -223,9 +223,9 @@ test('committee proposes planning details and an admin accepts them', async ({
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole('region', { name: 'Planning proposals' }),
+    page.getByRole('region', { name: 'Planning Proposals' }),
   ).toContainText('Accepted');
   await expect(
-    page.getByRole('button', { name: 'Accept proposal' }),
+    page.getByRole('button', { name: 'Accept Proposal' }),
   ).toHaveCount(0);
 });

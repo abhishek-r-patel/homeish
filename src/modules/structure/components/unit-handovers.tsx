@@ -29,10 +29,10 @@ function asFormAction(
 }
 
 const eventLabels = {
-  tenant_move_in: 'Tenant move-in',
-  tenant_move_out: 'Tenant move-out',
-  owner_transfer: 'Owner transfer',
-  standalone: 'Standalone check',
+  tenant_move_in: 'Tenant Move-in',
+  tenant_move_out: 'Tenant Move-out',
+  owner_transfer: 'Owner Transfer',
+  standalone: 'Standalone Check',
 } as const;
 
 export function UnitHandoversPanel({
@@ -59,7 +59,7 @@ export function UnitHandoversPanel({
   return (
     <Card
       className="min-w-0"
-      title={t('Unit handovers')}
+      title={t('Unit Handovers')}
       description={t(
         'Condition records only. A handover never changes occupancy, ownership, dues, bills or NOCs.',
       )}
@@ -68,7 +68,7 @@ export function UnitHandoversPanel({
         {workspace.can_manage && createAction ? (
           <div className="grid gap-space-3">
             <Button onClick={() => setStarted((value) => !value)}>
-              {started ? t('Hide start form') : t('Start handover')}
+              {started ? t('Hide Start Form') : t('Start Handover')}
             </Button>
             {started ? (
               <UnitHandoverCreateForm
@@ -85,7 +85,7 @@ export function UnitHandoversPanel({
         {workspace.can_manage && templateAction ? (
           <details className="rounded-md border border-rule p-space-3">
             <summary className="cursor-pointer font-semibold">
-              {t('Handover checklist')}
+              {t('Handover Checklist')}
             </summary>
             <div className="mt-space-3">
               <UnitHandoverTemplateForm
@@ -141,7 +141,7 @@ export function UnitHandoversPanel({
                     {itemsAction ? (
                       <details className="mt-space-3 min-w-0">
                         <summary className="cursor-pointer font-semibold">
-                          {t('Checklist answers')}
+                          {t('Checklist Answers')}
                         </summary>
                         <div className="mt-space-3">
                           <UnitHandoverItemsForm
@@ -154,7 +154,7 @@ export function UnitHandoversPanel({
                     {readingAction && workspace.readings.length ? (
                       <details className="mt-space-3 min-w-0">
                         <summary className="cursor-pointer font-semibold">
-                          {t('Link meter reading')}
+                          {t('Link Meter Reading')}
                         </summary>
                         <div className="mt-space-3">
                           <UnitHandoverReadingForm
@@ -207,7 +207,7 @@ export function UnitHandoversPanel({
                     {handover.photos.map((photo, index) => (
                       <UnitHandoverFileLink
                         key={photo.id}
-                        label={t('file {number}', { number: index + 1 })}
+                        label={t('File {number}', { number: index + 1 })}
                         path={photo.path}
                       />
                     ))}

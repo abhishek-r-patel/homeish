@@ -6,7 +6,7 @@ import { getPollRepresentatives } from '@/modules/poll/server/poll-read-operatio
 import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {
-  title: 'Voting representatives | Homeish',
+  title: 'Voting Representatives | Homeish',
   robots: { index: false, follow: false },
 };
 

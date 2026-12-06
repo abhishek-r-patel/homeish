@@ -37,7 +37,7 @@ export function PollOfficialVotingForm({
       action={action}
       refresh={refresh}
       idempotent
-      submitLabel={t('Save official voting setting')}
+      submitLabel={t('Save Official Voting Setting')}
       input={(data) => ({
         enabled,
         legalType: enabled ? data.get('legalType') : null,
@@ -46,7 +46,7 @@ export function PollOfficialVotingForm({
     >
       <CheckboxInput
         id={`${id}-enabled`}
-        label={t('Enable official committee elections')}
+        label={t('Enable Official Committee Elections')}
         checked={enabled}
         onChange={(event) => setEnabled(event.currentTarget.checked)}
       />
@@ -55,15 +55,15 @@ export function PollOfficialVotingForm({
           <SelectInput
             id={`${id}-legal`}
             name="legalType"
-            label={t('Society legal type')}
+            label={t('Society Legal Type')}
             required
             defaultValue={settings.official_legal_type ?? ''}
             options={[
               {
                 value: 'apartment_association',
-                label: t('Apartment association'),
+                label: t('Apartment Association'),
               },
-              { value: 'cooperative', label: t('Housing co-operative') },
+              { value: 'cooperative', label: t('Housing Co-operative') },
             ]}
           />
           <CheckboxInput
@@ -99,7 +99,7 @@ export function PollElectionSettingsForm({
   return (
     <ModuleActionForm
       action={updatePollElectionSettingsAction}
-      submitLabel={t('Save election defaults')}
+      submitLabel={t('Save Election Defaults')}
       input={(data) => ({
         disputeWindowDays: Number(data.get('disputeWindowDays')),
         nominationSupportersEnabled:
@@ -111,7 +111,7 @@ export function PollElectionSettingsForm({
       <TextInput
         id={`${id}-window`}
         name="disputeWindowDays"
-        label={t('Dispute window (days)')}
+        label={t('Dispute Window (Days)')}
         type="number"
         min={1}
         max={30}
@@ -120,20 +120,20 @@ export function PollElectionSettingsForm({
       <CheckboxInput
         id={`${id}-supporters`}
         name="nominationSupportersEnabled"
-        label={t('Allow proposer and seconder confirmations')}
+        label={t('Allow Proposer and Seconder Confirmations')}
         defaultChecked={settings.nomination_supporters_enabled}
       />
       <SelectInput
         id={`${id}-wins`}
         name="multiPostWinRule"
-        label={t('When one candidate wins several posts')}
+        label={t('When One Candidate Wins Several Posts')}
         defaultValue={settings.multi_post_win_rule}
         options={[
           {
             value: 'candidate_choice',
-            label: t('Candidate chooses within 3 days'),
+            label: t('Candidate Chooses Within 3 Days'),
           },
-          { value: 'returning_officer', label: t('Returning officer decides') },
+          { value: 'returning_officer', label: t('Returning Officer Decides') },
         ]}
       />
     </ModuleActionForm>
@@ -163,7 +163,7 @@ export function PollElectionEditorForm({
       refresh={refresh}
       idempotent
       submitLabel={
-        election ? t('Save election') : t('Create official election')
+        election ? t('Save Election') : t('Create Official Election')
       }
       input={(data) => ({
         electionId: election?.id ?? null,
@@ -187,7 +187,7 @@ export function PollElectionEditorForm({
       <TextInput
         id={`${id}-title`}
         name="title"
-        label={t('Election title')}
+        label={t('Election Title')}
         maxLength={150}
         required
         defaultValue={election?.title}
@@ -195,33 +195,33 @@ export function PollElectionEditorForm({
       <TextInput
         id={`${id}-nom-open`}
         name="nominationsOpenAt"
-        label={t('Nominations open')}
+        label={t('Nominations Open')}
         type="datetime-local"
         defaultValue={election?.nominations_open_at?.slice(0, 16) ?? ''}
       />
       <TextInput
         id={`${id}-nom-close`}
         name="nominationsCloseAt"
-        label={t('Nominations close')}
+        label={t('Nominations Close')}
         type="datetime-local"
         defaultValue={election?.nominations_close_at?.slice(0, 16) ?? ''}
       />
       <TextInput
         id={`${id}-vote-open`}
         name="votingOpensAt"
-        label={t('Voting opens')}
+        label={t('Voting Opens')}
         type="datetime-local"
         defaultValue={election?.voting_opens_at?.slice(0, 16) ?? ''}
       />
       <TextInput
         id={`${id}-vote-close`}
         name="votingClosesAt"
-        label={t('Voting closes')}
+        label={t('Voting Closes')}
         type="datetime-local"
         defaultValue={election?.voting_closes_at?.slice(0, 16) ?? ''}
       />
       <div className="grid gap-space-3">
-        <h3 className="font-semibold">{t('Posts and seats')}</h3>
+        <h3 className="font-semibold">{t('Posts and Seats')}</h3>
         {posts.map((post, index) => (
           <div
             className="grid gap-space-3 rounded-md border border-rule p-space-3 medium:grid-cols-[1fr_8rem_auto]"
@@ -230,7 +230,7 @@ export function PollElectionEditorForm({
             <TextInput
               id={`${id}-post-${index}`}
               name={`post-${index}`}
-              label={t('Post name')}
+              label={t('Post Name')}
               required
               value={post.name}
               onChange={(event) => {
@@ -269,7 +269,7 @@ export function PollElectionEditorForm({
               }
               disabled={posts.length === 1}
             >
-              {t('Remove post')}
+              {t('Remove Post')}
             </Button>
           </div>
         ))}
@@ -280,7 +280,7 @@ export function PollElectionEditorForm({
             setPosts((current) => [...current, { name: '', seats: 1 }])
           }
         >
-          {t('Add post')}
+          {t('Add Post')}
         </Button>
       </div>
     </ModuleActionForm>

@@ -31,7 +31,7 @@ export function PollPublicOptionsEditor({
       <SelectInput
         id={`${id}-selection-mode`}
         name="selectionMode"
-        label={t('How residents can vote')}
+        label={t('How Residents Can Vote')}
         value={selectionMode}
         onChange={(event) => {
           const value = event.currentTarget.value;
@@ -39,15 +39,15 @@ export function PollPublicOptionsEditor({
             setSelectionMode(value);
         }}
         options={[
-          { value: 'single', label: t('Choose one option') },
-          { value: 'multiple', label: t('Choose multiple options') },
+          { value: 'single', label: t('Choose One Option') },
+          { value: 'multiple', label: t('Choose Multiple Options') },
         ]}
       />
       {selectionMode === 'multiple' ? (
         <TextInput
           id={`${id}-selection-limit`}
           name="selectionLimit"
-          label={t('Maximum selections (optional)')}
+          label={t('Maximum Selections (Optional)')}
           inputMode="numeric"
           type="number"
           min={2}
@@ -60,7 +60,7 @@ export function PollPublicOptionsEditor({
         <input type="hidden" name="selectionLimit" value="1" />
       )}
       <fieldset className="grid gap-space-2 border-0 p-0">
-        <legend className="text-body-strong">{t('Poll options')}</legend>
+        <legend className="text-body-strong">{t('Poll Options')}</legend>
         {optionRows.map((label, index) => (
           <div
             className="flex min-w-0 items-end gap-space-2"
@@ -106,7 +106,7 @@ export function PollPublicOptionsEditor({
             type="button"
             variant="secondary"
           >
-            {t('Add option')}
+            {t('Add Option')}
           </Button>
         ) : null}
       </fieldset>

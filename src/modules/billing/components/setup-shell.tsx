@@ -75,7 +75,7 @@ export function BillingSetupShell({
       {embedded ? null : (
         <>
           <header className="grid gap-space-2">
-            <h1 className="text-title font-semibold">{t('Billing setup')}</h1>
+            <h1 className="text-title font-semibold">{t('Billing Setup')}</h1>
             <p className="text-body text-ink-muted">
               {t("Manage charge types and the society's payment details.")}
             </p>
@@ -116,7 +116,7 @@ export function BillingSetupShell({
                 panel: paymentPanel,
               },
             ]}
-            label={t('Billing setup')}
+            label={t('Billing Setup')}
             onChange={changeTab}
             value={tab}
           />
@@ -133,7 +133,7 @@ export function BillingSetupShell({
           }
         }}
         open={editing !== undefined}
-        title={t(editing ? 'Edit charge type' : 'Add charge type')}
+        title={t(editing ? 'Edit Charge Type' : 'Add Charge Type')}
       >
         {editing !== undefined ? (
           <ChargeForm
@@ -156,7 +156,7 @@ export function BillingSetupShell({
           if (!open) setNavigation(null);
         }}
         open={navigation !== null}
-        title={t('Leave without saving?')}
+        title={t('Leave Without Saving?')}
       />
       <ConfirmDialog
         actionLabel={t('Discard Changes')}
@@ -169,7 +169,7 @@ export function BillingSetupShell({
         }}
         onOpenChange={setDiscardCharge}
         open={discardCharge}
-        title={t('Discard charge changes?')}
+        title={t('Discard Charge Changes?')}
       />
       <ConfirmDialog
         actionLabel={t('Remove Unused Image')}
@@ -184,7 +184,7 @@ export function BillingSetupShell({
           if (!open) setCleanupPath(null);
         }}
         open={cleanupPath !== null}
-        title={t('Remove unused QR image?')}
+        title={t('Remove Unused QR Image?')}
       />
     </section>
   );

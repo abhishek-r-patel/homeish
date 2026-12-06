@@ -7,7 +7,7 @@ import { getPollElectionSettings } from '@/modules/poll/server/election-setup-op
 import { notFound } from 'next/navigation';
 
 export const metadata = {
-  title: 'New official election | Homeish',
+  title: 'New Official Election | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -19,7 +19,7 @@ export default async function NewPollElectionPage() {
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <h1 className="text-title font-semibold">
-        {t('Start official election')}
+        {t('Start Official Election')}
       </h1>
       <Card title={t('Planning')}>
         <PollElectionEditorForm />

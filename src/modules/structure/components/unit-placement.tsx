@@ -92,7 +92,7 @@ export function UnitPlacement({
   }
 
   return (
-    <Card title={t('Place in building layout')}>
+    <Card title={t('Place in Building Layout')}>
       <div className="grid gap-space-4">
         <p className="text-body">
           {current
@@ -114,7 +114,7 @@ export function UnitPlacement({
               loading={pending}
               onClick={() => send(null, placement.block_id, null)}
             >
-              {t('Remove from spot')}
+              {t('Remove from Spot')}
             </Button>
           </div>
         ) : null}
@@ -178,7 +178,7 @@ export function UnitPlacement({
         id="placement-confirm"
         open={Boolean(floor && space)}
         onOpenChange={(open) => (open ? null : setChoice(null))}
-        title={t('Place unit here?')}
+        title={t('Place Unit Here?')}
         description={
           floor && space && building
             ? t('{building}, {floor}: {space}', {
@@ -217,7 +217,7 @@ export function UnitPlacement({
                   : undefined
               }
             >
-              {t('Place unit')}
+              {t('Place Unit')}
             </Button>
           </div>
         </div>

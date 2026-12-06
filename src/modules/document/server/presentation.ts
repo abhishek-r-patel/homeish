@@ -9,10 +9,10 @@ export const DOCUMENT_FOLDER_AUDIENCE_LABELS: Record<
   DocumentFolderAudience,
   string
 > = {
-  all_residents: 'All residents',
-  owners_only: 'Owners only',
-  committee_admins: 'Committee and admins',
-  admin_only: 'Administrators only',
+  all_residents: 'All Residents',
+  owners_only: 'Owners Only',
+  committee_admins: 'Committee and Admins',
+  admin_only: 'Administrators Only',
 };
 
 export const DOCUMENT_FOLDER_AUDIENCE_HELP: Record<
@@ -30,8 +30,8 @@ export const DOCUMENT_UNIT_AUDIENCE_LABELS: Record<
   DocumentUnitAudience,
   string
 > = {
-  all_occupants: 'Everyone in the unit',
-  owners_only: 'Unit owners only',
+  all_occupants: 'Everyone In the Unit',
+  owners_only: 'Unit Owners Only',
 };
 
 const FILE_KINDS: Record<string, string> = {

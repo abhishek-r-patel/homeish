@@ -22,7 +22,7 @@ import {
 import { z } from 'zod';
 
 export const metadata = {
-  title: 'Accounts AGM draft | Homeish',
+  title: 'Accounts AGM Draft | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -78,19 +78,19 @@ export default async function ExpenseAgmReportPage({
 
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
-      <h1 className="text-title font-semibold">{t('Accounts AGM draft')}</h1>
+      <h1 className="text-title font-semibold">{t('Accounts AGM Draft')}</h1>
       <ExpenseNav
         current="agm-report"
         canManage={workspace.can_manage}
         locale={locale}
       />
-      <Banner tone="warning" title={t('Draft — not a statutory report')}>
+      <Banner tone="warning" title={t('Draft — Not a Statutory Report')}>
         {t(
           'Every included figure is source-linked. This is not published in the app and does not replace professional review.',
         )}
       </Banner>
 
-      <Card title={t('Financial year')}>
+      <Card title={t('Financial Year')}>
         <form method="get" className="flex flex-wrap items-end gap-space-3">
           <label className="grid min-w-0 gap-space-1">
             {t('Year')}
@@ -107,14 +107,14 @@ export default async function ExpenseAgmReportPage({
             </select>
           </label>
           <button className="min-h-12 rounded-md border border-rule px-space-4">
-            {t('Show draft')}
+            {t('Show Draft')}
           </button>
           {draft.warning_acknowledged_at ? (
             <a
               className="min-h-12 content-center text-brand underline"
               href={`/api/expense/export?${pdfQuery}`}
             >
-              {t('Download draft PDF')}
+              {t('Download Draft PDF')}
             </a>
           ) : null}
         </form>
@@ -122,11 +122,11 @@ export default async function ExpenseAgmReportPage({
 
       {!draft.warning_acknowledged_at ? (
         draft.can_manage ? (
-          <Card title={t('Acknowledge the warning')}>
+          <Card title={t('Acknowledge the Warning')}>
             <ExpenseAuditWarningForm />
           </Card>
         ) : (
-          <Card title={t('Waiting for an administrator')}>
+          <Card title={t('Waiting for an Administrator')}>
             <p>
               {t(
                 'An administrator must acknowledge the shared audit and AGM warning before a draft can be used.',
@@ -136,7 +136,7 @@ export default async function ExpenseAgmReportPage({
         )
       ) : (
         <>
-          <Card title={t('Included sections')}>
+          <Card title={t('Included Sections')}>
             <ul className="grid gap-space-2">
               {Object.entries(draft.sections).map(([key, enabled]) => (
                 <li className="flex justify-between gap-space-3" key={key}>
@@ -155,17 +155,17 @@ export default async function ExpenseAgmReportPage({
                   className="text-brand underline"
                   href="/admin/expenses/setup"
                 >
-                  {t('Change sections in Accounts setup')}
+                  {t('Change Sections in Accounts Setup')}
                 </a>
               </p>
             ) : null}
           </Card>
 
           {draft.sections.finances ? (
-            <Card title={t("Year's finances")}>
+            <Card title={t("Year's Finances")}>
               <dl className="grid gap-space-2">
                 <div className="flex justify-between gap-space-3">
-                  <dt>{t('Opening money held')}</dt>
+                  <dt>{t('Opening Money Held')}</dt>
                   <dd>{money(statements.opening_money_paise)}</dd>
                 </div>
                 <div className="flex justify-between gap-space-3">
@@ -177,7 +177,7 @@ export default async function ExpenseAgmReportPage({
                   <dd>{money(statements.payments_paise)}</dd>
                 </div>
                 <div className="flex justify-between gap-space-3">
-                  <dt>{t('Closing money held')}</dt>
+                  <dt>{t('Closing Money Held')}</dt>
                   <dd>{money(statements.closing_money_paise)}</dd>
                 </div>
               </dl>
@@ -189,7 +189,7 @@ export default async function ExpenseAgmReportPage({
           ) : null}
 
           {draft.sections.comparison ? (
-            <Card title={t('Multi-year comparison')}>
+            <Card title={t('Multi-year Comparison')}>
               <ul className="grid gap-space-2">
                 {comparison.years.map((year) => (
                   <li
@@ -229,7 +229,7 @@ export default async function ExpenseAgmReportPage({
           ) : null}
 
           {draft.sections.audit ? (
-            <Card title={t('Audit status and opinion')}>
+            <Card title={t('Audit Status and Opinion')}>
               <p>
                 {audit.year?.opinion_text ?? t('No audit opinion recorded.')}
               </p>
@@ -256,7 +256,7 @@ export default async function ExpenseAgmReportPage({
           ) : null}
 
           {draft.sections.position ? (
-            <Card title={t('Financial position summary at year end')}>
+            <Card title={t('Financial Position Summary at Year End')}>
               <p>
                 {t('Accounts total')} · {money(position.accounts_total_paise)}
               </p>
@@ -267,7 +267,7 @@ export default async function ExpenseAgmReportPage({
           ) : null}
 
           {draft.sections.written ? (
-            <Card title={t('Admin-written sections')}>
+            <Card title={t('Admin-written Sections')}>
               {draft.can_manage ? (
                 <ExpenseAgmDraftForm
                   key={`${financialYearStart}-${draft.draft?.version ?? 0}`}

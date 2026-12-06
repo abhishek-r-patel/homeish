@@ -74,14 +74,14 @@ export function PollDateTimePicker({
     <div className="grid gap-space-2">
       <DatePicker
         id={`${id}-date`}
-        label={t('{label} date', { label })}
+        label={t('{label} Date', { label })}
         value={date}
         onChange={setDate}
         required={required}
       />
       <TimePicker
         id={`${id}-time`}
-        label={t('{label} time', { label })}
+        label={t('{label} Time', { label })}
         value={time}
         onChange={setTime}
         required={required}

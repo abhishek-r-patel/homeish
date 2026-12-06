@@ -176,7 +176,7 @@ export function WorkspaceTools({
         <span className="hidden expanded:inline">{t('Search')}</span>
       </button>
       <button
-        aria-label={t('Quick create')}
+        aria-label={t('Quick Create')}
         aria-haspopup="dialog"
         className="hidden min-h-12 min-w-10 items-center justify-center rounded-md bg-brand px-space-2 text-title text-on-brand focus-visible:outline-2 focus-visible:outline-focus expanded:flex expanded:min-w-12 expanded:px-space-3"
         onClick={() => onCreateOpenChange(true)}
@@ -196,7 +196,7 @@ export function WorkspaceTools({
         id={`${id}-search-dialog`}
         onOpenChange={setSearchOpen}
         open={searchOpen}
-        title={quickJumpEnabled ? t('Quick jump') : t('Search Homeish')}
+        title={quickJumpEnabled ? t('Quick Jump') : t('Search Homeish')}
       >
         <form className="grid gap-space-4" onSubmit={submit}>
           <SearchInput
@@ -207,7 +207,7 @@ export function WorkspaceTools({
                 : undefined
             }
             id={`${id}-search`}
-            label={t('Pages, actions or records')}
+            label={t('Pages, Actions or Records')}
             onChange={(event) => setQuery(event.currentTarget.value)}
             onKeyDown={chooseFromKeyboard}
             onClear={() => {
@@ -284,7 +284,7 @@ export function WorkspaceTools({
               ) : (
                 <EmptyState
                   description={t('Try a shorter page, action or record name.')}
-                  title={t('No results')}
+                  title={t('No Results')}
                 />
               )}
             </div>
@@ -298,7 +298,7 @@ export function WorkspaceTools({
         id={`${id}-create-dialog`}
         onOpenChange={onCreateOpenChange}
         open={createOpen}
-        title={t('Quick create')}
+        title={t('Quick Create')}
       >
         {quickActions.length ? (
           <ul className="grid gap-space-2">
@@ -320,7 +320,7 @@ export function WorkspaceTools({
             description={t(
               'No create actions are available for your current role and modules.',
             )}
-            title={t('No quick-create actions')}
+            title={t('No Quick-create Actions')}
           />
         )}
       </Dialog>

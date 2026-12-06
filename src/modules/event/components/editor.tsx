@@ -38,12 +38,12 @@ const CONTRIBUTION_OPTIONS = [
   { value: 'none', label: 'Free', description: 'No charge on any bill.' },
   {
     value: 'per_unit',
-    label: 'Per flat',
+    label: 'Per Flat',
     description: 'A fixed amount on the bill of each flat that is going.',
   },
   {
     value: 'per_head',
-    label: 'Per person',
+    label: 'Per Person',
     description: 'The amount times the number of people going from the flat.',
   },
 ] as const;
@@ -155,7 +155,7 @@ export function EventEditor({
   if (!editable) {
     return (
       <EmptyState
-        title={t('This event can no longer be edited')}
+        title={t('This Event Can No Longer Be Edited')}
         description={t(
           'Cancelled and finished events keep their details as recorded.',
         )}
@@ -165,7 +165,7 @@ export function EventEditor({
               className={EVENT_LINK_CLASS}
               href={`/admin/events/${event.id}`}
             >
-              {t('Back to the event')}
+              {t('Back to the Event')}
             </Link>
           ) : undefined
         }
@@ -184,10 +184,10 @@ export function EventEditor({
         className={EVENT_LINK_CLASS}
         href={event ? `/admin/events/${event.id}` : '/admin/events'}
       >
-        {t(event ? 'Back to the event' : 'Back to Events')}
+        {t(event ? 'Back to the Event' : 'Back to Events')}
       </Link>
       <h1 className="text-title font-semibold">
-        {t(event ? 'Edit event' : 'New event')}
+        {t(event ? 'Edit Event' : 'New Event')}
       </h1>
       {event?.status === 'published' ? (
         <p className="text-body text-ink-muted">
@@ -203,7 +203,7 @@ export function EventEditor({
         </p>
       )}
       {chargesSomething && !billingEnabled ? (
-        <Banner title={t('Billing is turned off')} tone="warning">
+        <Banner title={t('Billing Is Turned Off')} tone="warning">
           {t(
             'You can save this draft, but an event with a contribution cannot be published until Billing is turned on.',
           )}
@@ -235,7 +235,7 @@ export function EventEditor({
           <div className="grid min-w-0 gap-space-4">
             <TextInput
               id={`${id}-title`}
-              label={t('Event title')}
+              label={t('Event Title')}
               value={title}
               maxLength={EVENT_TITLE_MAX}
               required
@@ -243,7 +243,7 @@ export function EventEditor({
             />
             <TextAreaInput
               id={`${id}-description`}
-              label={t('Description (optional)')}
+              label={t('Description (Optional)')}
               value={description}
               maxLength={EVENT_DESCRIPTION_MAX}
               rows={4}
@@ -252,7 +252,7 @@ export function EventEditor({
           </div>
         </Card>
         <Card
-          title={t('When and where')}
+          title={t('When and Where')}
           description={t('All times are India time (IST).')}
         >
           <div className="grid min-w-0 gap-space-4">
@@ -270,7 +270,7 @@ export function EventEditor({
             />
             <TextInput
               id={`${id}-venue`}
-              label={t('Venue (optional)')}
+              label={t('Venue (Optional)')}
               value={venue}
               maxLength={EVENT_VENUE_MAX}
               onChange={(change) => setVenue(change.currentTarget.value)}
@@ -278,13 +278,13 @@ export function EventEditor({
           </div>
         </Card>
         <Card
-          title={t('RSVPs and limits')}
+          title={t('RSVPs and Limits')}
           description={t('Leave a limit blank for no limit.')}
         >
           <div className="grid min-w-0 gap-space-4">
             <CheckboxInput
               id={`${id}-has-deadline`}
-              label={t('Close RSVPs before the event starts')}
+              label={t('Close RSVPs Before the Event Starts')}
               description={t(
                 'Without a deadline, RSVPs close when the event starts.',
               )}
@@ -296,14 +296,14 @@ export function EventEditor({
             {hasDeadline ? (
               <EventDateTimePicker
                 id={`${id}-deadline`}
-                label={t('RSVP deadline')}
+                label={t('RSVP Deadline')}
                 value={rsvpDeadline}
                 onChange={setRsvpDeadline}
               />
             ) : null}
             <TextInput
               id={`${id}-capacity`}
-              label={t('Capacity in people (optional)')}
+              label={t('Capacity in People (Optional)')}
               inputMode="numeric"
               value={capacity}
               maxLength={String(EVENT_CAPACITY_MAX).length}
@@ -312,7 +312,7 @@ export function EventEditor({
             />
             <TextInput
               id={`${id}-max-per-unit`}
-              label={t('Most people per flat (optional)')}
+              label={t('Most People per Flat (Optional)')}
               inputMode="numeric"
               value={maxPerUnit}
               maxLength={String(EVENT_HEADCOUNT_MAX).length}
@@ -346,7 +346,7 @@ export function EventEditor({
               <RadioGroup
                 id={`${id}-contribution-type`}
                 name="contributionType"
-                label={t('How is the contribution charged?')}
+                label={t('How Is the Contribution Charged?')}
                 value={contributionType}
                 options={CONTRIBUTION_OPTIONS.map((option) => ({
                   ...option,
@@ -365,8 +365,8 @@ export function EventEditor({
                   id={`${id}-amount`}
                   label={t(
                     contributionType === 'per_unit'
-                      ? 'Amount per flat'
-                      : 'Amount per person',
+                      ? 'Amount per Flat'
+                      : 'Amount per Person',
                   )}
                   value={amount}
                   required
@@ -379,7 +379,7 @@ export function EventEditor({
             </div>
           )}
         </Card>
-        <Card title={t('Who is invited')}>
+        <Card title={t('Who Is Invited')}>
           <div className="grid min-w-0 gap-space-4">
             <RadioGroup
               id={`${id}-audience`}
@@ -387,10 +387,10 @@ export function EventEditor({
               label={t('Invite')}
               value={scope}
               options={[
-                { value: 'all', label: t('Every flat in the society') },
+                { value: 'all', label: t('Every Flat In the Society') },
                 {
                   value: 'blocks',
-                  label: t('Only flats in chosen blocks'),
+                  label: t('Only Flats In Chosen Blocks'),
                 },
               ]}
               onChange={(value) =>
@@ -400,7 +400,7 @@ export function EventEditor({
             {scope === 'blocks' ? (
               blocks.length === 0 ? (
                 <EmptyState
-                  title={t('No active blocks')}
+                  title={t('No Active Blocks')}
                   description={t(
                     'Add blocks in Society setup, or invite every flat.',
                   )}

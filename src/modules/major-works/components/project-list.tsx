@@ -46,14 +46,14 @@ export function MajorWorksProjectList({
   return (
     <div className="grid gap-space-5">
       {!data.expense_enabled ? (
-        <Banner title={t('Accounts is off')} tone="info">
+        <Banner title={t('Accounts Is Off')} tone="info">
           {t(
             'Project budgets still show. Forecast links, sanctioned work and spend are unavailable.',
           )}
         </Banner>
       ) : null}
       {!data.can_manage ? (
-        <Banner title={t('View only')} tone="info">
+        <Banner title={t('View Only')} tone="info">
           {t(
             'Committee members can review project, budget and spend records but cannot change them.',
           )}
@@ -108,7 +108,7 @@ export function MajorWorksProjectList({
                 </div>
                 <div>
                   <dt className="text-caption text-ink-muted">
-                    {t('Budget / spend')}
+                    {t('Budget / Spend')}
                   </dt>
                   <dd>
                     {money(project.budget_paise)} /{' '}
@@ -120,7 +120,7 @@ export function MajorWorksProjectList({
               </dl>
               {project.spend_paise !== null &&
               project.spend_paise > project.budget_paise ? (
-                <Banner title={t('Spend is above budget')} tone="warning">
+                <Banner title={t('Spend Is Above Budget')} tone="warning">
                   {t('This warning does not block work or create an approval.')}
                 </Banner>
               ) : null}
@@ -145,18 +145,18 @@ export function MajorWorksProjectList({
                 className="justify-self-start text-brand underline"
                 href={`/admin/major-works/projects/${project.id}/scoring`}
               >
-                {t('Quotes and scoring')}
+                {t('Quotes and Scoring')}
               </Link>
               <Link
                 className="justify-self-start text-brand underline"
                 href={`/admin/major-works/projects/${project.id}/scenarios`}
               >
-                {t('Funding scenarios')}
+                {t('Funding Scenarios')}
               </Link>
               {project.spend_tags.length ? (
                 <div className="grid gap-space-2">
                   <h3 className="text-body-strong">
-                    {t('Tagged Accounts expenses')}
+                    {t('Tagged Accounts Expenses')}
                   </h3>
                   {project.spend_tags.map((tag) => (
                     <div
@@ -183,7 +183,7 @@ export function MajorWorksProjectList({
               {data.can_manage ? (
                 <details className="rounded-md border border-rule p-space-3">
                   <summary className="cursor-pointer">
-                    {t('Manage project')}
+                    {t('Manage Project')}
                   </summary>
                   <div className="mt-space-4 grid gap-space-5">
                     <MajorWorksProjectForm
@@ -211,12 +211,12 @@ export function MajorWorksProjectList({
           </Card>
         ))
       ) : (
-        <Card title={t('Repair projects')}>
+        <Card title={t('Repair Projects')}>
           <p>{t('No repair projects have been added.')}</p>
         </Card>
       )}
       {data.can_manage ? (
-        <Card title={t('Add repair project')}>
+        <Card title={t('Add Repair Project')}>
           <MajorWorksProjectForm forecastItems={data.forecast_items} />
         </Card>
       ) : null}

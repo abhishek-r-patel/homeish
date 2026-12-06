@@ -38,49 +38,49 @@ export const LETTER_TYPE_CONFIG: Readonly<
   Record<LetterType, LetterTypeConfig>
 > = {
   dues_reminder: {
-    label: 'Dues reminder',
+    label: 'Dues Reminder',
     module: 'billing',
     sourceType: 'billing_bill',
     neutralWording: true,
   },
   dues_final_notice: {
-    label: 'Dues final notice',
+    label: 'Dues Final Notice',
     module: 'billing',
     sourceType: 'billing_bill',
     neutralWording: true,
   },
   member_welcome: {
-    label: 'Member welcome',
+    label: 'Member Welcome',
     module: 'core',
     sourceType: 'membership',
     neutralWording: false,
   },
   complaint_acknowledgement: {
-    label: 'Complaint acknowledgement',
+    label: 'Complaint Acknowledgement',
     module: 'service_request',
     sourceType: 'service_request',
     neutralWording: false,
   },
   rule_violation_warning: {
-    label: 'Rule reminder',
+    label: 'Rule Reminder',
     module: 'core',
     sourceType: null,
     neutralWording: true,
   },
   hall_booking_confirmation: {
-    label: 'Hall booking confirmation',
+    label: 'Hall Booking Confirmation',
     module: 'amenity',
     sourceType: 'amenity_booking',
     neutralWording: false,
   },
   vendor_work_order: {
-    label: 'Vendor work order',
+    label: 'Vendor Work Order',
     module: 'vendor',
     sourceType: 'vendor_work_order',
     neutralWording: false,
   },
   utility_shutdown: {
-    label: 'Utility shutdown notice',
+    label: 'Utility Shutdown Notice',
     module: 'core',
     sourceType: null,
     neutralWording: false,
@@ -92,13 +92,13 @@ export const LETTER_TYPE_CONFIG: Readonly<
     neutralWording: false,
   },
   event_announcement: {
-    label: 'Event announcement',
+    label: 'Event Announcement',
     module: 'core',
     sourceType: null,
     neutralWording: false,
   },
   annual_newsletter: {
-    label: 'Annual newsletter',
+    label: 'Annual Newsletter',
     module: 'core',
     sourceType: null,
     neutralWording: false,
@@ -109,9 +109,9 @@ export const LETTER_SOURCE_LABELS: Readonly<Record<LetterSourceType, string>> =
   {
     billing_bill: 'Bill',
     membership: 'Member',
-    service_request: 'Service request',
-    amenity_booking: 'Amenity booking',
-    vendor_work_order: 'Work order',
+    service_request: 'Service Request',
+    amenity_booking: 'Amenity Booking',
+    vendor_work_order: 'Work Order',
   };
 
 export const LETTER_FOOTER =

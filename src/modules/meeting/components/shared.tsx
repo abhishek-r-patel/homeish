@@ -44,10 +44,10 @@ export const MEETING_STATUS_LABELS: Readonly<Record<MeetingStatus, string>> = {
 export const MEETING_MODE_LABELS: Readonly<
   Record<MeetingAttendanceMode, string>
 > = {
-  in_person: 'In person',
+  in_person: 'In Person',
   online: 'Online',
   proxy: 'Proxy',
-  self: 'Self check-in',
+  self: 'Self Check-in',
 };
 
 export const MEETING_OUTCOME_LABELS: Readonly<Record<MeetingOutcome, string>> =
@@ -141,7 +141,7 @@ export function QuorumIndicator({
   }
   return (
     <Banner
-      title={t(quorum.met ? 'Quorum met' : 'Quorum not met')}
+      title={t(quorum.met ? 'Quorum Met' : 'Quorum Not Met')}
       tone={quorum.met ? 'success' : 'warning'}
     >
       {t(
@@ -178,7 +178,7 @@ export function NoticeWarning({
     return null;
   const given = Math.max(givenDays, 0);
   return (
-    <Banner title={t('Short notice')} tone="warning">
+    <Banner title={t('Short Notice')} tone="warning">
       {t(
         given === 1
           ? 'Members get {given} day of notice. The society rule is {required} days. This is a warning only.'
@@ -218,7 +218,7 @@ export function MeetingRouteState({
   if (kind === 'denied') {
     return (
       <EmptyState
-        title={t('You do not have access to this page')}
+        title={t('You Do Not Have Access to This Page')}
         description={t('Return to your Homeish home page.')}
         action={
           <Link className={MEETING_LINK_CLASS} href={returnHref}>
@@ -231,7 +231,7 @@ export function MeetingRouteState({
   if (kind === 'not-found') {
     return (
       <EmptyState
-        title={t('We cannot find this meeting')}
+        title={t('We Cannot Find This Meeting')}
         description={t('It may have been removed, or you may not be invited.')}
         action={
           <Link className={MEETING_LINK_CLASS} href={returnHref}>
@@ -243,7 +243,7 @@ export function MeetingRouteState({
   }
   return (
     <ErrorPanel
-      title={t('Something went wrong')}
+      title={t('Something Went Wrong')}
       message={
         message
           ? translateFeedback(message)

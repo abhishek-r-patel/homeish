@@ -53,8 +53,8 @@ export type CommunityAdminActions = {
 };
 
 const QUEUE_LABELS: Readonly<Record<CommunityAdminQueue, string>> = {
-  pending: 'Waiting for review',
-  hidden: 'Hidden by reports',
+  pending: 'Waiting for Review',
+  hidden: 'Hidden by Reports',
   reported: 'Reported',
   removed: 'Removed',
 };
@@ -74,13 +74,13 @@ function AdminNav({ basePath }: { basePath: string }) {
       className="flex flex-wrap gap-space-4"
     >
       <Link className={COMMUNITY_LINK_CLASS} href={basePath}>
-        {t('Review queue')}
+        {t('Review Queue')}
       </Link>
       <Link className={COMMUNITY_LINK_CLASS} href={`${basePath}/groups`}>
         {t('Groups')}
       </Link>
       <Link className={COMMUNITY_LINK_CLASS} href={`${basePath}/mutes`}>
-        {t('Muted residents')}
+        {t('Muted Residents')}
       </Link>
     </nav>
   );
@@ -134,7 +134,7 @@ export function CommunityAdminQueueView({
       <h2 className="text-heading">{t(QUEUE_LABELS[queue])}</h2>
       {result.items.length === 0 ? (
         <EmptyState
-          title={t('Nothing here')}
+          title={t('Nothing Here')}
           description={t(QUEUE_EMPTY[queue])}
         />
       ) : (
@@ -197,7 +197,7 @@ export function CommunityAdminItemView({
   return (
     <section className="grid min-w-0 gap-space-5">
       <Link className={COMMUNITY_LINK_CLASS} href="/admin/community">
-        {t('Back to the review queue')}
+        {t('Back to the Review Queue')}
       </Link>
       <article className="grid min-w-0 gap-space-3">
         <div className="flex flex-wrap items-center gap-space-2">
@@ -220,7 +220,7 @@ export function CommunityAdminItemView({
           </p>
         ) : null}
         {item.moderationReason ? (
-          <Banner title={t('Recorded reason')} tone="info">
+          <Banner title={t('Recorded Reason')} tone="info">
             {item.moderationReason}
           </Banner>
         ) : null}
@@ -253,7 +253,7 @@ export function CommunityAdminItemView({
         <CommunityPhotoGallery
           paths={paths}
           photoUrls={photoUrls}
-          label={t('{item} photos', { item: target })}
+          label={t('{item} Photos', { item: target })}
         />
       </article>
       <CommunityAdminItemPanels
@@ -277,18 +277,18 @@ export function CommunityAdminGroupsView({
   return (
     <section className="grid min-w-0 gap-space-5">
       <CommunityPageHeader
-        title={t('Community groups')}
+        title={t('Community Groups')}
         description={t(
           'Residents join the groups they like. Archived groups are hidden from residents and nothing new can be added.',
         )}
       />
       <AdminNav basePath="/admin/community" />
-      <Card title={t('New group')}>
+      <Card title={t('New Group')}>
         <GroupForm group={null} action={actions.saveGroup} />
       </Card>
       {groups.items.length === 0 ? (
         <EmptyState
-          title={t('No groups yet')}
+          title={t('No Groups Yet')}
           description={t(
             'Create the first group, for example Gardening or Parents.',
           )}
@@ -321,7 +321,7 @@ export function CommunityAdminMutesView({
   return (
     <section className="grid min-w-0 gap-space-5">
       <CommunityPageHeader
-        title={t('Muted residents')}
+        title={t('Muted Residents')}
         description={t(
           'Muted residents can read but cannot post, list or reply until the mute ends or you lift it.',
         )}
@@ -335,14 +335,14 @@ export function CommunityAdminMutesView({
       ) : null}
       {mutes.items.length === 0 ? (
         <EmptyState
-          title={t('No one is muted')}
+          title={t('No One Is Muted')}
           description={t('Residents you mute appear here.')}
         />
       ) : (
         <CommunityMutedResidentList mutes={mutes} actions={actions} />
       )}
       <Card
-        title={t('Mute a resident')}
+        title={t('Mute a Resident')}
         description={t(
           'Search by name or flat. Muting replaces any earlier mute.',
         )}

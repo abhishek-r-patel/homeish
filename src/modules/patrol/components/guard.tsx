@@ -79,7 +79,7 @@ export function PatrolGuardView({
       <h1 className="text-title font-semibold">{t('Patrol')}</h1>
 
       <Card
-        title={t('Current round')}
+        title={t('Current Round')}
         description={t('Scan every checkpoint listed before the finish time.')}
       >
         {workspace.schedules.length === 0 ? (
@@ -110,14 +110,14 @@ export function PatrolGuardView({
       </Card>
 
       <Card
-        title={t('Scan a checkpoint')}
+        title={t('Scan a Checkpoint')}
         description={t('The camera starts only when you tap Scan.')}
       >
         <PatrolScanPanel action={actions.scan} />
       </Card>
 
       <Card
-        title={t('Recent scans')}
+        title={t('Recent Scans')}
         description={t('All guards, last 24 hours.')}
       >
         {recentScans.length === 0 ? (
@@ -139,7 +139,7 @@ export function PatrolGuardView({
       </Card>
 
       <Card
-        title={t('Report an incident')}
+        title={t('Report an Incident')}
         description={t(
           'Administrators see every report. High and critical alert them straight away.',
         )}
@@ -151,7 +151,7 @@ export function PatrolGuardView({
       </Card>
 
       {workspace.incidents.length > 0 ? (
-        <Card title={t('Your recent incidents')}>
+        <Card title={t('Your Recent Incidents')}>
           <ul className="grid gap-space-3">
             {workspace.incidents.map((incident) => (
               <PatrolIncidentItem
@@ -166,7 +166,7 @@ export function PatrolGuardView({
       ) : null}
 
       <Card
-        title={t('Shift handover')}
+        title={t('Shift Handover')}
         description={t(
           'Notes from the last 7 days. Acknowledge a note when you take over.',
         )}
@@ -175,7 +175,7 @@ export function PatrolGuardView({
           <ModuleActionForm
             action={actions.createHandover}
             idempotent
-            submitLabel={t('Save handover note')}
+            submitLabel={t('Save Handover Note')}
             input={(form, clientRequestId) =>
               patrolHandoverInputSchema.parse({
                 body: String(form.get('body') ?? ''),
@@ -186,7 +186,7 @@ export function PatrolGuardView({
             <TextAreaInput
               id={`${id}-handover`}
               name="body"
-              label={t('Handover note')}
+              label={t('Handover Note')}
               helpText={t(
                 'What the next guard should know, for example a broken light or an expected delivery.',
               )}

@@ -6,7 +6,7 @@ import {
 import { FeatureTabs } from '@/components/home/feature-tabs';
 import { getFeatureTabs } from '@/core/home/feature-tabs';
 export const metadata = {
-  title: 'Housekeeping inventory | Homeish',
+  title: 'Housekeeping Inventory | Homeish',
   robots: { index: false, follow: false },
 };
 export default async function AdminHousekeepingPage({

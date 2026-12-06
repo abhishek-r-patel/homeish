@@ -32,27 +32,27 @@ export function BillingGeneratorPreview({
           description={t(
             'Review the due date and exact calculated amounts. Already-generated charges are excluded from the new total.',
           )}
-          title={t('3. Review bill preview')}
+          title={t('3. Review Bill Preview')}
         >
           <dl className="mb-space-4 grid gap-space-2 text-body">
             <div>
-              <dt className="inline font-semibold">{t('Billing period')}: </dt>
+              <dt className="inline font-semibold">{t('Billing Period')}: </dt>
               <dd className="inline">
                 {billingPeriod(preview.period_start, locale)}
               </dd>
             </div>
             <div>
-              <dt className="inline font-semibold">{t('Due date')}: </dt>
+              <dt className="inline font-semibold">{t('Due Date')}: </dt>
               <dd className="inline">
                 {billingDate(preview.due_date, locale)}
               </dd>
             </div>
             <div>
-              <dt className="inline font-semibold">{t('Selected units')}: </dt>
+              <dt className="inline font-semibold">{t('Selected Units')}: </dt>
               <dd className="inline">{preview.unit_count}</dd>
             </div>
             <div>
-              <dt className="inline font-semibold">{t('New charges')}: </dt>
+              <dt className="inline font-semibold">{t('New Charges')}: </dt>
               <dd className="inline">
                 {t(
                   preview.new_line_count === 1
@@ -66,7 +66,7 @@ export function BillingGeneratorPreview({
               </dd>
             </div>
             <div>
-              <dt className="inline font-semibold">{t('Area rounding')}: </dt>
+              <dt className="inline font-semibold">{t('Area Rounding')}: </dt>
               <dd className="inline">
                 {t(
                   rounding === 'rupee'
@@ -92,7 +92,7 @@ export function BillingGeneratorPreview({
           </ul>
           {preview.skipped.length ? (
             <div className="mt-space-4">
-              <h3 className="text-body-strong">{t('Omitted charges')}</h3>
+              <h3 className="text-body-strong">{t('Omitted Charges')}</h3>
               <ul className="grid gap-space-2">
                 {preview.skipped.map((line) => (
                   <li key={`${line.unit_id}:${line.charge_type_id}`}>

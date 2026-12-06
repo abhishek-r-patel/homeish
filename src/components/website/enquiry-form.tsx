@@ -36,7 +36,7 @@ export function WebsiteEnquiryForm({
         <TextInput
           autoComplete="name"
           id="enquiry-full-name"
-          label="Your name (required)"
+          label="Your Name (Required)"
           maxLength={120}
           name="fullName"
           required
@@ -44,7 +44,7 @@ export function WebsiteEnquiryForm({
         <TextInput
           autoComplete="organization"
           id="enquiry-society"
-          label="Society name"
+          label="Society Name"
           maxLength={160}
           name="societyName"
         />
@@ -58,7 +58,7 @@ export function WebsiteEnquiryForm({
         <TextInput
           id="enquiry-flat-count"
           inputMode="numeric"
-          label="Number of flats"
+          label="Number of Flats"
           max={100000}
           min={1}
           name="flatCount"
@@ -84,7 +84,7 @@ export function WebsiteEnquiryForm({
       </div>
       <TextAreaInput
         id="enquiry-message"
-        label="What would you like to discuss?"
+        label="What Would You Like to Discuss?"
         maxLength={2000}
         name="message"
         rows={5}
@@ -93,7 +93,7 @@ export function WebsiteEnquiryForm({
         aria-hidden="true"
         className="absolute left-[-10000px] h-px w-px overflow-hidden"
       >
-        <label htmlFor="enquiry-company">Company website</label>
+        <label htmlFor="enquiry-company">Company Website</label>
         <input
           autoComplete="off"
           id="enquiry-company"
@@ -105,12 +105,12 @@ export function WebsiteEnquiryForm({
         We collect these details only to reply to your enquiry. An authorized
         Homeish team member can view them until the enquiry is deleted.{' '}
         <Link className="underline" href="/privacy">
-          Read the privacy policy
+          Read the Privacy Policy
         </Link>
         .
       </p>
       <Button disabled={pending} loading={pending} type="submit">
-        Send enquiry
+        Send Enquiry
       </Button>
       {result ? (
         <div

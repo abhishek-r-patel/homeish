@@ -50,7 +50,7 @@ export function HelpBrowser({ view }: { view: HelpView }) {
       {view.gettingStarted.map((path) => (
         <Card
           key={path.role}
-          title={t('Getting started: {role}', { role: path.roleLabel })}
+          title={t('Getting Started: {role}', { role: path.roleLabel })}
         >
           <ol className="grid min-w-0 gap-space-3">
             {path.steps.map((step, index) => (
@@ -87,7 +87,7 @@ export function HelpBrowser({ view }: { view: HelpView }) {
       >
         <SearchInput
           id="help-search"
-          label={t('Search help')}
+          label={t('Search Help')}
           onChange={(event) =>
             setFilters((current) => ({
               ...current,
@@ -180,7 +180,7 @@ export function HelpBrowser({ view }: { view: HelpView }) {
                   onClick={() => setFilters(EMPTY_FILTERS)}
                   variant="secondary"
                 >
-                  {t('Clear filters')}
+                  {t('Clear Filters')}
                 </Button>
               ) : undefined
             }
@@ -190,7 +190,7 @@ export function HelpBrowser({ view }: { view: HelpView }) {
                 : t('Help for the screens your society uses appears here.')
             }
             title={
-              filtered ? t('No matching articles') : t('No help articles yet')
+              filtered ? t('No Matching Articles') : t('No Help Articles Yet')
             }
           />
         )}

@@ -5,7 +5,7 @@ import { getCommunityMyItems } from '@/modules/community/server/reads';
 import { loadCommunityPage } from '@/modules/community/server/page-access';
 
 export const metadata = {
-  title: 'My posts and listings | Homeish',
+  title: 'My Posts and Listings | Homeish',
   robots: { index: false, follow: false },
 };
 

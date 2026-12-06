@@ -104,13 +104,13 @@ export async function getProfile() {
       : [];
   const placeOptions = [
     ...(context.roles.includes('resident')
-      ? [{ value: 'home' as const, label: 'My home' }]
+      ? [{ value: 'home' as const, label: 'My Home' }]
       : []),
     ...(context.roles.some((role) => role === 'admin' || role === 'committee')
-      ? [{ value: 'work' as const, label: 'Managing body' }]
+      ? [{ value: 'work' as const, label: 'Managing Body' }]
       : []),
     ...(context.roles.includes('guard')
-      ? [{ value: 'gate' as const, label: 'Gate desk' }]
+      ? [{ value: 'gate' as const, label: 'Gate Desk' }]
       : []),
     ...(context.roles.includes('hk_supervisor')
       ? [{ value: 'housekeeping' as const, label: 'Housekeeping' }]

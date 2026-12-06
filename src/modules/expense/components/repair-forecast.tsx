@@ -26,7 +26,7 @@ export const EXPENSE_REPAIR_FORECAST_CATEGORY_LABELS = {
   lifts: 'Lifts',
   plumbing: 'Plumbing',
   electrical: 'Electrical',
-  fire_safety: 'Fire safety',
+  fire_safety: 'Fire Safety',
   other: 'Other',
 } as const;
 
@@ -43,7 +43,7 @@ export function RepairForecastItemForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={item ? t('Save forecast item') : t('Add forecast item')}
+      submitLabel={item ? t('Save Forecast Item') : t('Add Forecast Item')}
       input={(data) => ({
         itemId: item?.id ?? null,
         name: data.get('name'),
@@ -60,7 +60,7 @@ export function RepairForecastItemForm({
       <TextInput
         defaultValue={item?.name ?? ''}
         id={`${id}-name`}
-        label={t('Repair item')}
+        label={t('Repair Item')}
         maxLength={120}
         name="name"
         required
@@ -84,7 +84,7 @@ export function RepairForecastItemForm({
           )}
           id={`${id}-last-done`}
           inputMode="numeric"
-          label={t('Last done year')}
+          label={t('Last Done Year')}
           maxLength={4}
           name="lastDoneYear"
         />
@@ -93,7 +93,7 @@ export function RepairForecastItemForm({
           helpText={t('Use this only when the last completed year is unknown.')}
           id={`${id}-next-due`}
           inputMode="numeric"
-          label={t('Next due year')}
+          label={t('Next Due Year')}
           maxLength={4}
           name="manualNextDueYear"
         />
@@ -103,7 +103,7 @@ export function RepairForecastItemForm({
           defaultValue={item?.cycle_years?.toString() ?? '5'}
           id={`${id}-cycle`}
           inputMode="numeric"
-          label={t('Repeat every (years)')}
+          label={t('Repeat Every (Years)')}
           maxLength={2}
           name="cycleYears"
           required
@@ -113,7 +113,7 @@ export function RepairForecastItemForm({
             item ? rupeesFromPaise(item.current_cost_paise) : '0.00'
           }
           id={`${id}-cost`}
-          label={t("Today's cost")}
+          label={t("Today's Cost")}
           name="currentCostRupees"
           required
         />
@@ -123,7 +123,7 @@ export function RepairForecastItemForm({
         helpText={t('This item uses its own rate from 0 to 20%.')}
         id={`${id}-inflation`}
         inputMode="decimal"
-        label={t('Annual inflation %')}
+        label={t('Annual Inflation %')}
         maxLength={5}
         name="inflationPercent"
         required
@@ -162,13 +162,13 @@ export function RepairForecastArchiveForm({
           ? undefined
           : {
               field: 'reason',
-              label: t('Archive reason'),
+              label: t('Archive Reason'),
               maxLength: 500,
               minLength: 5,
             }
       }
       idempotent
-      submitLabel={restoring ? t('Restore item') : t('Archive item')}
+      submitLabel={restoring ? t('Restore Item') : t('Archive Item')}
       input={(data) => ({
         itemId: item.id,
         archive: !restoring,
@@ -194,7 +194,7 @@ export function RepairForecastFundForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Use fund for gap')}
+      submitLabel={t('Use Fund for Gap')}
       input={(data) => ({
         gapFundId: data.get('gapFundId') || null,
         expectedUpdatedAt: forecast.settings_updated_at,
@@ -203,10 +203,10 @@ export function RepairForecastFundForm({
       <SelectInput
         defaultValue={forecast.gap_fund_id ?? ''}
         id={`${id}-fund`}
-        label={t('Fund for the gap')}
+        label={t('Fund for the Gap')}
         name="gapFundId"
         options={[
-          { value: '', label: t('No fund selected') },
+          { value: '', label: t('No Fund Selected') },
           ...forecast.funds.map((fund) => ({
             value: fund.id,
             label: fund.name,

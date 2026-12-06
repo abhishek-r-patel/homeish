@@ -848,12 +848,12 @@ describe.skipIf(!hasDatabase)('vendor database contracts', () => {
     await call('committee', 'vendor_request_cancel', [
       society,
       cancelled,
-      'Not needed',
+      'Not Needed',
       crypto.randomUUID(),
     ]);
     expect((await detail(cancelled)).request).toMatchObject({
       status: 'cancelled',
-      cancel_reason: 'Not needed',
+      cancel_reason: 'Not Needed',
     });
     expect(await code(approve('admin', cancelled))).toBe('23505');
   });

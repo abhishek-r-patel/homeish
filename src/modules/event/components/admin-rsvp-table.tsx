@@ -22,7 +22,7 @@ export function AdminRsvpTable({ detail }: { detail: EventAdminDetail }) {
   return (
     <Card title={t('RSVPs')} description={t('One response per flat.')}>
       <DataTable<RsvpRow>
-        caption={t('RSVPs by flat')}
+        caption={t('RSVPs by Flat')}
         rows={detail.rsvps}
         getRowId={(row) => row.rsvpId}
         getRowLabel={(row) => row.unitLabel}
@@ -72,7 +72,7 @@ export function AdminRsvpTable({ detail }: { detail: EventAdminDetail }) {
             : []),
           {
             id: 'responded',
-            header: t('Answered by'),
+            header: t('Answered By'),
             render: (row) =>
               `${row.respondedByName ?? t('A resident')} · ${formatEventDateTime(row.respondedAt, locale)} IST`,
           },

@@ -21,14 +21,14 @@ import { MajorWorksAuditFileUpload } from './audit-file-upload';
 
 const RATING_LABELS = {
   fine: 'Fine',
-  minor_repairs: 'Minor repairs',
-  major_repairs: 'Major repairs',
+  minor_repairs: 'Minor Repairs',
+  major_repairs: 'Major Repairs',
   unsafe: 'Unsafe',
 } as const;
 const REPAIR_LABELS = {
-  not_needed: 'Not needed',
+  not_needed: 'Not Needed',
   pending: 'Pending',
-  in_progress: 'In progress',
+  in_progress: 'In Progress',
   done: 'Done',
 } as const;
 
@@ -50,7 +50,7 @@ export function MajorWorksAuditForm({
       action={action}
       idempotent
       submitLabel={
-        audit ? t('Save structural audit') : t('Add structural audit')
+        audit ? t('Save Structural Audit') : t('Add Structural Audit')
       }
       input={(data) => ({
         auditId: audit?.id ?? null,
@@ -69,7 +69,7 @@ export function MajorWorksAuditForm({
         <TextInput
           defaultValue={audit?.audit_on ?? ''}
           id={`${id}-date`}
-          label={t('Audit date')}
+          label={t('Audit Date')}
           name="auditOn"
           required
           type="date"
@@ -77,7 +77,7 @@ export function MajorWorksAuditForm({
         <TextInput
           defaultValue={audit?.auditor_name ?? ''}
           id={`${id}-auditor`}
-          label={t('Auditor name')}
+          label={t('Auditor Name')}
           maxLength={120}
           name="auditorName"
           required
@@ -96,7 +96,7 @@ export function MajorWorksAuditForm({
         <SelectInput
           defaultValue={audit?.repair_status ?? 'not_needed'}
           id={`${id}-repair`}
-          label={t('Repair status')}
+          label={t('Repair Status')}
           name="repairStatus"
           options={MAJOR_WORKS_AUDIT_REPAIR_STATUSES.map((status) => ({
             value: status,
@@ -107,7 +107,7 @@ export function MajorWorksAuditForm({
         <TextInput
           defaultValue={audit?.next_due_on ?? ''}
           id={`${id}-next`}
-          label={t('Next due date')}
+          label={t('Next Due Date')}
           name="nextDueOn"
           required
           type="date"
@@ -116,7 +116,7 @@ export function MajorWorksAuditForm({
       <TextAreaInput
         defaultValue={audit?.findings ?? ''}
         id={`${id}-findings`}
-        label={t('Findings summary')}
+        label={t('Findings Summary')}
         maxLength={2000}
         name="findings"
         required
@@ -125,7 +125,7 @@ export function MajorWorksAuditForm({
       {projects.length ? (
         <fieldset className="grid gap-space-2">
           <legend className="text-body-strong">
-            {t('Linked repair projects')}
+            {t('Linked Repair Projects')}
           </legend>
           {projects.map((project) => (
             <CheckboxInput
@@ -161,12 +161,12 @@ export function MajorWorksAuditVoidForm({
       confirmMessage="Void this structural audit? The report and history stay saved."
       confirmReason={{
         field: 'reason',
-        label: t('Void reason'),
+        label: t('Void Reason'),
         maxLength: 500,
         minLength: 5,
       }}
       idempotent
-      submitLabel={t('Void structural audit')}
+      submitLabel={t('Void Structural Audit')}
       input={(data) => ({
         auditId: audit.id,
         reason: data.get('reason'),

@@ -54,7 +54,7 @@ export async function GuardVisitorsScreen() {
 
       <Card
         description={t("Send a request to the unit's active approvers.")}
-        title={t('New visitor')}
+        title={t('New Visitor')}
       >
         {units.length === 0 ? (
           <p className="text-body text-ink-muted">
@@ -90,7 +90,7 @@ export async function GuardVisitorsScreen() {
               className="grid gap-space-1 text-body-strong"
               htmlFor="visitor-name"
             >
-              {t('Visitor name')}
+              {t('Visitor Name')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="visitor-name"
@@ -103,7 +103,7 @@ export async function GuardVisitorsScreen() {
               className="grid gap-space-1 text-body-strong"
               htmlFor="visitor-phone"
             >
-              {t('Mobile number (optional)')}
+              {t('Mobile Number (Optional)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="visitor-phone"
@@ -134,7 +134,7 @@ export async function GuardVisitorsScreen() {
               className="grid gap-space-1 text-body-strong"
               htmlFor="visitor-people-count"
             >
-              {t('Number of people')}
+              {t('Number of People')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 defaultValue={1}
@@ -149,7 +149,7 @@ export async function GuardVisitorsScreen() {
               className="grid gap-space-1 text-body-strong"
               htmlFor="visitor-vehicle"
             >
-              {t('Vehicle number (optional)')}
+              {t('Vehicle Number (Optional)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="visitor-vehicle"
@@ -165,7 +165,7 @@ export async function GuardVisitorsScreen() {
               className="min-h-14 rounded-md bg-brand px-space-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-focus"
               type="submit"
             >
-              {t('Notify resident')}
+              {t('Notify Resident')}
             </button>
           </VisitorActionForm>
         )}
@@ -173,7 +173,7 @@ export async function GuardVisitorsScreen() {
 
       <Card
         description={t('Waiting requests update on refresh.')}
-        title={t('Waiting for response')}
+        title={t('Waiting for Response')}
       >
         {waiting.length ? (
           <ul className="grid gap-space-3">
@@ -212,7 +212,7 @@ export async function GuardVisitorsScreen() {
                       className="grid gap-space-1 text-caption"
                       htmlFor={`override-${entry.id}`}
                     >
-                      {t('Allow by guard (reason required)')}
+                      {t('Allow by Guard (Reason Required)')}
                       <input
                         className="min-h-11 rounded-md border border-rule px-space-3"
                         id={`override-${entry.id}`}
@@ -225,7 +225,7 @@ export async function GuardVisitorsScreen() {
                       className="min-h-12 rounded-md border border-rule-strong px-space-3 font-semibold text-ink"
                       type="submit"
                     >
-                      {t('Allow by guard')}
+                      {t('Allow by Guard')}
                     </button>
                   </VisitorActionForm>
                 ) : (
@@ -245,7 +245,7 @@ export async function GuardVisitorsScreen() {
 
       <Card
         description={t('Check out visitors as they leave.')}
-        title={t('Inside now')}
+        title={t('Inside Now')}
       >
         {inside.length ? (
           <ul className="grid gap-space-3">
@@ -271,7 +271,7 @@ export async function GuardVisitorsScreen() {
                     className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold"
                     type="submit"
                   >
-                    {t('Check out')}
+                    {t('Check Out')}
                   </button>
                 </VisitorActionForm>
               </li>
@@ -313,7 +313,7 @@ export async function GuardVisitorsScreen() {
         description={t(
           "Enter a 6-digit code from the resident's QR or message.",
         )}
-        title={t('Validate pre-approved code')}
+        title={t('Validate Pre-approved Code')}
       >
         <VisitorCodeControl
           checkInAction={checkInPreApprovedVisitorAction}

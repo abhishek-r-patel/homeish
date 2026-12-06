@@ -42,7 +42,7 @@ test('administrator records a proxy, sees quorum and publishes minutes', async (
       name: 'Annual general meeting 2026',
     }),
   ).toBeVisible();
-  await expect(page.getByText('Quorum met', { exact: true })).toBeVisible();
+  await expect(page.getByText('Quorum Met', { exact: true })).toBeVisible();
   await expectNoViolations(page);
 
   await page.getByLabel('Attendance for B-202').selectOption('proxy');
@@ -52,25 +52,25 @@ test('administrator records a proxy, sees quorum and publishes minutes', async (
     page.getByText(SYNTHETIC_SUCCESS, { exact: true }).first(),
   ).toBeVisible();
 
-  await page.getByRole('button', { name: 'Publish minutes' }).click();
+  await page.getByRole('button', { name: 'Publish Minutes' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText(
     'Publish these minutes? They cannot be changed afterwards and invitees will be notified.',
   );
-  await dialog.getByRole('button', { name: 'Publish minutes' }).click();
+  await dialog.getByRole('button', { name: 'Publish Minutes' }).click();
   await expect(
     page
       .locator('form')
-      .filter({ has: page.getByRole('button', { name: 'Publish minutes' }) })
+      .filter({ has: page.getByRole('button', { name: 'Publish Minutes' }) })
       .getByText(SYNTHETIC_SUCCESS, { exact: true }),
   ).toBeVisible();
 
   await page.getByLabel('Fixture role').selectOption('committee');
   await expect(
-    page.getByRole('button', { name: 'Publish minutes' }),
+    page.getByRole('button', { name: 'Publish Minutes' }),
   ).toHaveCount(0);
   await expect(
-    page.getByRole('button', { name: 'Save minutes draft' }),
+    page.getByRole('button', { name: 'Save Minutes Draft' }),
   ).toBeVisible();
 });
 
@@ -81,40 +81,40 @@ test('administrator uses duration estimates and meeting agenda templates', async
   await page.getByLabel('Fixture role').selectOption('admin');
   await page.getByLabel('Fixture screen').selectOption('admin-editor');
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Edit meeting' }),
+    page.getByRole('heading', { level: 1, name: 'Edit Meeting' }),
   ).toBeVisible();
   await expectNoViolations(page);
 
   const firstDuration = page
-    .getByLabel('Duration in minutes (optional)')
+    .getByLabel('Duration in Minutes (Optional)')
     .first();
   await expect(firstDuration).toHaveValue('15');
   await firstDuration.fill('20');
   await expect(page.getByText(/^Estimated time:/).first()).toBeVisible();
 
   await page
-    .getByLabel('Use an agenda template (optional)')
+    .getByLabel('Use an Agenda Template (Optional)')
     .selectOption({ label: 'Annual meeting standard' });
-  await page.getByRole('button', { name: 'Apply template' }).click();
+  await page.getByRole('button', { name: 'Apply Template' }).click();
   const replaceDialog = page.getByRole('dialog');
-  await expect(replaceDialog).toContainText('Replace the current agenda?');
-  await replaceDialog.getByRole('button', { name: 'Apply template' }).click();
+  await expect(replaceDialog).toContainText('Replace the Current Agenda?');
+  await replaceDialog.getByRole('button', { name: 'Apply Template' }).click();
   const meetingForm = page
     .locator('form')
-    .filter({ has: page.getByRole('button', { name: 'Save changes' }) });
+    .filter({ has: page.getByRole('button', { name: 'Save Changes' }) });
   await expect(meetingForm.getByLabel('Agenda item 1 title')).toHaveValue(
     'Confirm the chair',
   );
   await expect(
-    meetingForm.getByLabel('Duration in minutes (optional)').first(),
+    meetingForm.getByLabel('Duration in Minutes (Optional)').first(),
   ).toHaveValue('5');
 
   const templateForm = page
     .locator('form')
-    .filter({ has: page.getByRole('button', { name: 'Create template' }) });
-  await templateForm.getByLabel('Template name').fill('Board standard');
+    .filter({ has: page.getByRole('button', { name: 'Create Template' }) });
+  await templateForm.getByLabel('Template Name').fill('Board standard');
   await templateForm.getByLabel('Agenda item 1 title').fill('Open meeting');
-  await templateForm.getByRole('button', { name: 'Create template' }).click();
+  await templateForm.getByRole('button', { name: 'Create Template' }).click();
   await expect(
     templateForm.getByText(SYNTHETIC_SUCCESS, { exact: true }),
   ).toBeVisible();

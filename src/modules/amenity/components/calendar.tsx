@@ -58,7 +58,7 @@ export function AmenityCalendarView({
   );
   return (
     <Card
-      title={t('Month calendar')}
+      title={t('Month Calendar')}
       description={t(
         'Confirmed bookings only. The booking picker on the date above keeps other units anonymous.',
       )}
@@ -72,13 +72,13 @@ export function AmenityCalendarView({
             className="min-h-12 content-center text-brand underline"
             href={`${baseHref}?month=${moveMonth(calendar.month, -1)}`}
           >
-            {t('Previous month')}
+            {t('Previous Month')}
           </a>
           <a
             className="min-h-12 content-center text-brand underline"
             href={`${baseHref}?month=${moveMonth(calendar.month, 1)}`}
           >
-            {t('Next month')}
+            {t('Next Month')}
           </a>
         </nav>
         <form
@@ -86,7 +86,7 @@ export function AmenityCalendarView({
           className="flex min-w-0 flex-wrap items-end gap-space-3"
         >
           <label className="grid min-w-0 gap-space-1">
-            {t('Calendar month')}
+            {t('Calendar Month')}
             <input
               className="min-h-12 rounded-md border border-rule px-space-3"
               name="month"
@@ -99,11 +99,11 @@ export function AmenityCalendarView({
             className="min-h-12 rounded-md border border-rule px-space-3"
             type="submit"
           >
-            {t('Show month')}
+            {t('Show Month')}
           </button>
         </form>
         <div
-          aria-label={t('Month calendar')}
+          aria-label={t('Month Calendar')}
           className="grid grid-cols-7 gap-space-1"
         >
           {weekdays.map((weekday) => (

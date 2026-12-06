@@ -64,7 +64,7 @@ export function CommunityAdminGroupList({
                 submitLabel={t(
                   group.status === 'active'
                     ? 'Archive {name}'
-                    : 'Bring back {name}',
+                    : 'Bring Back {name}',
                   { name: group.name },
                 )}
                 confirmMessage={
@@ -162,7 +162,7 @@ export function CommunityMemberMuteSearch({
           id={`${id}-search`}
           name="q"
           type="search"
-          label={t('Resident name or flat')}
+          label={t('Resident Name or Flat')}
           defaultValue={search ?? ''}
           maxLength={COMMUNITY_SEARCH_MAX}
           autoComplete="off"

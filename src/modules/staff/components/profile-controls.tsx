@@ -47,14 +47,14 @@ function StaffEmploymentFields({ staff }: { staff?: StaffWorkspaceMember }) {
       <TextInput
         defaultValue={staff?.department ?? ''}
         id={`${prefix}-department`}
-        label={t('Department (optional)')}
+        label={t('Department (Optional)')}
         maxLength={80}
         name="department"
       />
       <TextInput
         defaultValue={staff?.designation ?? ''}
         id={`${prefix}-designation`}
-        label={t('Designation (optional)')}
+        label={t('Designation (Optional)')}
         maxLength={80}
         name="designation"
       />
@@ -62,14 +62,14 @@ function StaffEmploymentFields({ staff }: { staff?: StaffWorkspaceMember }) {
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-employment-type`}
       >
-        {t('Employment type')}
+        {t('Employment Type')}
         <select
           className={selectClass}
           defaultValue={staff?.employment_type ?? ''}
           id={`${prefix}-employment-type`}
           name="employmentType"
         >
-          <option value="">{t('Not set')}</option>
+          <option value="">{t('Not Set')}</option>
           {EMPLOYMENT_TYPES.map(([value, label]) => (
             <option key={value} value={value}>
               {t(label)}
@@ -81,7 +81,7 @@ function StaffEmploymentFields({ staff }: { staff?: StaffWorkspaceMember }) {
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-joining-date`}
       >
-        {t('Joining date (optional)')}
+        {t('Joining Date (Optional)')}
         <input
           className={dateClass}
           defaultValue={staff?.joining_date ?? ''}
@@ -94,14 +94,14 @@ function StaffEmploymentFields({ staff }: { staff?: StaffWorkspaceMember }) {
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-weekly-off`}
       >
-        {t('Weekly off')}
+        {t('Weekly Off')}
         <select
           className={selectClass}
           defaultValue={staff?.weekly_off ?? ''}
           id={`${prefix}-weekly-off`}
           name="weeklyOff"
         >
-          <option value="">{t('Not set')}</option>
+          <option value="">{t('Not Set')}</option>
           {WEEKDAYS.map(([value, label]) => (
             <option key={value} value={value}>
               {t(label)}
@@ -113,7 +113,7 @@ function StaffEmploymentFields({ staff }: { staff?: StaffWorkspaceMember }) {
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-employment-status`}
       >
-        {t('Employment status')}
+        {t('Employment Status')}
         <select
           className={selectClass}
           id={`${prefix}-employment-status`}
@@ -127,7 +127,7 @@ function StaffEmploymentFields({ staff }: { staff?: StaffWorkspaceMember }) {
           value={employmentStatus}
         >
           <option value="active">{t('Active')}</option>
-          <option value="on_notice">{t('On notice')}</option>
+          <option value="on_notice">{t('On Notice')}</option>
           <option value="left">{t('Left')}</option>
         </select>
       </label>
@@ -136,7 +136,7 @@ function StaffEmploymentFields({ staff }: { staff?: StaffWorkspaceMember }) {
           className="grid gap-space-1 text-body-strong"
           htmlFor={`${prefix}-exit-date`}
         >
-          {t('Exit date')}
+          {t('Exit Date')}
           <input
             className={dateClass}
             defaultValue={staff?.exit_date ?? ''}
@@ -164,7 +164,7 @@ export function StaffEmploymentChips({
     'inline-flex min-h-6 items-center rounded-sm px-space-2 text-micro';
   return staff.employment_status === 'on_notice' ? (
     <span className={`${chipClass} bg-warning-tint text-warning`}>
-      {t('On notice')}
+      {t('On Notice')}
     </span>
   ) : (
     <>
@@ -202,7 +202,7 @@ function StaffProfileFields({
           className="grid gap-space-1 text-body-strong"
           htmlFor={`${prefix}-type`}
         >
-          {t('Staff type')}
+          {t('Staff Type')}
           <select
             className="min-h-12 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
             id={`${prefix}-type`}
@@ -214,15 +214,15 @@ function StaffProfileFields({
             }
             value={staffType}
           >
-            <option value="domestic">{t('Domestic staff')}</option>
-            <option value="society">{t('Society staff')}</option>
+            <option value="domestic">{t('Domestic Staff')}</option>
+            <option value="society">{t('Society Staff')}</option>
           </select>
         </label>
       )}
       <TextInput
         defaultValue={staff?.full_name ?? ''}
         id={`${prefix}-name`}
-        label={t('Full name')}
+        label={t('Full Name')}
         maxLength={120}
         name="fullName"
         required
@@ -231,7 +231,7 @@ function StaffProfileFields({
         defaultValue={staff?.phone ?? ''}
         id={`${prefix}-phone`}
         inputMode="tel"
-        label={t('Phone number')}
+        label={t('Phone Number')}
         name="phone"
         required
         type="tel"
@@ -239,7 +239,7 @@ function StaffProfileFields({
       <TextInput
         defaultValue={staff?.job_role ?? ''}
         id={`${prefix}-role`}
-        label={t('Role (for example, cook or electrician)')}
+        label={t('Role (for Example, Cook or Electrician)')}
         maxLength={80}
         name="jobRole"
         required
@@ -248,14 +248,14 @@ function StaffProfileFields({
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-id-type`}
       >
-        {t('ID proof type (optional; do not enter a document number)')}
+        {t('ID Proof Type (Optional; Do Not Enter a Document Number)')}
         <select
           className="min-h-12 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           defaultValue={staff?.id_type ?? ''}
           id={`${prefix}-id-type`}
           name="idType"
         >
-          <option value="">{t('Not provided')}</option>
+          <option value="">{t('Not Provided')}</option>
           <option value="aadhaar">{t('Aadhaar')}</option>
           <option value="pan">{t('PAN')}</option>
           <option value="voter_id">{t('Voter ID')}</option>
@@ -266,7 +266,7 @@ function StaffProfileFields({
       <TextInput
         defaultValue={staff?.id_last_four ?? ''}
         id={`${prefix}-id-last-four`}
-        label={t('Last four characters only')}
+        label={t('Last Four Characters Only')}
         maxLength={4}
         name="idLastFour"
       />
@@ -276,13 +276,13 @@ function StaffProfileFields({
           name="policeVerified"
           type="checkbox"
         />
-        {t('Police verification checked')}
+        {t('Police Verification Checked')}
       </label>
       <label
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-status`}
       >
-        {t('Society status')}
+        {t('Society Status')}
         <select
           className="min-h-12 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           defaultValue={staff?.status ?? 'active'}
@@ -290,7 +290,7 @@ function StaffProfileFields({
           name="status"
         >
           <option value="active">{t('Active')}</option>
-          <option value="blocked">{t('Blocked society-wide')}</option>
+          <option value="blocked">{t('Blocked Society-wide')}</option>
         </select>
       </label>
       {staffType === 'society' ? <StaffEmploymentFields staff={staff} /> : null}
@@ -300,7 +300,7 @@ function StaffProfileFields({
       />
       <fieldset className="grid gap-space-2">
         <legend className="text-body-strong">
-          {t('Linked units (domestic staff)')}
+          {t('Linked Units (Domestic Staff)')}
         </legend>
         {units.length ? (
           <div className="grid gap-space-2 sm:grid-cols-2">
@@ -370,7 +370,7 @@ export function StaffAdminProfileForm({
             : {}),
         };
       }}
-      submitLabel={staff ? t('Save staff details') : t('Add staff')}
+      submitLabel={staff ? t('Save Staff Details') : t('Add Staff')}
       submitVariant={staff?.status === 'blocked' ? 'destructive' : 'primary'}
     >
       <StaffProfileFields staff={staff} units={units} />

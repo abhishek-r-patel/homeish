@@ -142,30 +142,30 @@ export function VendorSummaryStrip({
 }) {
   const { t, money, number } = useVendorPresentation();
   if (!load.ok)
-    return <RegisterError title={t('Vendor summary')} load={load} />;
+    return <RegisterError title={t('Vendor Summary')} load={load} />;
   const summary = load.data;
   const anchor = (key: keyof typeof VENDOR_REGISTER_ANCHORS) =>
     `#${VENDOR_REGISTER_ANCHORS[key]}`;
   return (
     <section
-      aria-label={t('Vendor summary')}
+      aria-label={t('Vendor Summary')}
       className="grid grid-cols-1 gap-space-3 medium:grid-cols-3"
     >
       {summary.active_vendors !== null ? (
         <StatTile
-          label={t('Active vendors')}
+          label={t('Active Vendors')}
           value={number(summary.active_vendors)}
           href={anchor('vendors')}
         />
       ) : null}
       <StatTile
-        label={t('Active contract value')}
+        label={t('Active Contract Value')}
         value={money(summary.active_contract_value_paise)}
         context={t('Per year')}
         href={anchor('contracts')}
       />
       <StatTile
-        label={t('Renewals due')}
+        label={t('Renewals Due')}
         value={number(summary.renewals_due)}
         context={t('{general} contracts · {amc} AMC', {
           general: number(summary.renewals_due_general),
@@ -174,7 +174,7 @@ export function VendorSummaryStrip({
         href={anchor('contracts')}
       />
       <StatTile
-        label={t('Average rating')}
+        label={t('Average Rating')}
         value={
           summary.rating_average === null
             ? '—'
@@ -184,17 +184,17 @@ export function VendorSummaryStrip({
         href={anchor(scoped ? 'ratings' : 'vendors')}
       />
       <StatTile
-        label={t('Open work orders')}
+        label={t('Open Work Orders')}
         value={number(summary.open_work_orders)}
         href={anchor('workOrders')}
       />
       <StatTile
-        label={t('Overdue AMC services')}
+        label={t('Overdue AMC Services')}
         value={number(summary.overdue_amc_services)}
         href="/admin/amc"
       />
       <StatTile
-        label={t('Bills owed')}
+        label={t('Bills Owed')}
         value={money(summary.bills_owed_paise)}
         context={t('{count} open bills', {
           count: number(summary.bills_owed_count),

@@ -11,7 +11,7 @@ import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
-  title: 'Notice complete | Homeish',
+  title: 'Notice Complete | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -45,10 +45,10 @@ export default async function NoticeDonePage({
       actions={[
         {
           href: `/admin/notices/${notice.id}`,
-          label: t('View notice'),
+          label: t('View Notice'),
           primary: true,
         },
-        { href: '/admin/notices/new', label: t('Post another') },
+        { href: '/admin/notices/new', label: t('Post Another') },
         { href: '/admin/notices', label: t('Back to Notices') },
       ]}
       outcome={outcome}
@@ -65,7 +65,7 @@ export default async function NoticeDonePage({
               : t('{count} residents', { count: notice.audience_count }),
         },
         {
-          label: scheduled ? t('Posting time') : t('Published'),
+          label: scheduled ? t('Posting Time') : t('Published'),
           value: noticeDateTime(
             (scheduled ? notice.scheduled_for : notice.published_at)!,
             locale,

@@ -9,9 +9,9 @@ export type GettingStartedStage = (typeof GETTING_STARTED_STAGES)[number];
 export const GETTING_STARTED_STAGE_LABELS: Readonly<
   Record<GettingStartedStage, string>
 > = {
-  setup: 'Set up once',
-  enter: 'Enter data',
-  read: 'Read the dashboard',
+  setup: 'Set Up Once',
+  enter: 'Enter Data',
+  read: 'Read the Dashboard',
 };
 
 export interface GettingStartedLink extends HelpLink {
@@ -96,7 +96,7 @@ export const GETTING_STARTED_PATHS: Readonly<
       links: [
         {
           href: '/requests/new',
-          label: 'New request',
+          label: 'New Request',
           module: 'service_request',
         },
         { href: '/amenities', label: 'Amenities', module: 'amenity' },
@@ -143,12 +143,12 @@ export const GETTING_STARTED_PATHS: Readonly<
       links: [
         {
           href: '/housekeeping/rounds',
-          label: 'Daily checks',
+          label: 'Daily Checks',
           module: 'service_request',
         },
         {
           href: '/housekeeping/requests/new',
-          label: 'Log a request',
+          label: 'Log a Request',
           module: 'service_request',
         },
       ],

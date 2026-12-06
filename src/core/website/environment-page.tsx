@@ -6,7 +6,7 @@ import type { SiteSurface } from '@/core/config/host-routing';
 
 const entries = {
   beta: {
-    label: 'Testing only',
+    label: 'Testing Only',
     title: 'Homeish beta',
     description:
       'This is the separate testing environment for upcoming Homeish changes. Society sign-in and database-backed features are not configured yet. Use synthetic data only; never use real society information here.',
@@ -43,7 +43,7 @@ export function EnvironmentPage({
           className="mt-space-6 inline-flex min-h-12 items-center text-brand underline underline-offset-4"
           href={websiteOrigin}
         >
-          Back to the Homeish website
+          Back to the Homeish Website
         </a>
       </main>
       <SiteFooter linkToWebsiteOrigin websiteOrigin={websiteOrigin} />

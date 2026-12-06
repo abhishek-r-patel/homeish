@@ -16,7 +16,7 @@ import { getRequestLocale } from '../../../core/i18n/request-locale';
 import { translateMessage } from '../../../core/i18n/messages';
 
 export const metadata = {
-  title: 'Resident directory | Homeish',
+  title: 'Resident Directory | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -70,13 +70,13 @@ export default async function ResidentDirectoryPage() {
       return (
         <section className="grid gap-space-5">
           <h1 className="text-title font-semibold">
-            {t('Resident directory')}
+            {t('Resident Directory')}
           </h1>
           <ErrorPanel
             message={t(
               'An active household membership is required to browse the directory. Contact your society administrator if you need help with your access.',
             )}
-            title={t('Directory access is not available')}
+            title={t('Directory Access Is Not Available')}
           />
         </section>
       );

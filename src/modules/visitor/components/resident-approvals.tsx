@@ -28,7 +28,7 @@ export function ResidentVisitorApprovals({
     <>
       <Card
         description={t("Approvals close after the society's response timeout.")}
-        title={t('Waiting for your response')}
+        title={t('Waiting for Your Response')}
       >
         {pending.length ? (
           <ul className="grid gap-space-3">
@@ -78,7 +78,7 @@ export function ResidentVisitorApprovals({
         description={t(
           'The QR and manual code represent the same single-use approval.',
         )}
-        title={t('Pre-approve a visitor')}
+        title={t('Pre-approve a Visitor')}
       >
         {units.length ? (
           <VisitorActionForm
@@ -108,7 +108,7 @@ export function ResidentVisitorApprovals({
               className="grid gap-space-1 text-body-strong"
               htmlFor="preapproval-name"
             >
-              {t('Visitor name')}
+              {t('Visitor Name')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="preapproval-name"
@@ -121,7 +121,7 @@ export function ResidentVisitorApprovals({
               className="grid gap-space-1 text-body-strong"
               htmlFor="preapproval-from"
             >
-              {t('Valid from (society time)')}
+              {t('Valid from (Society Time)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="preapproval-from"
@@ -134,7 +134,7 @@ export function ResidentVisitorApprovals({
               className="grid gap-space-1 text-body-strong"
               htmlFor="preapproval-to"
             >
-              {t('Valid until (society time)')}
+              {t('Valid Until (Society Time)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="preapproval-to"
@@ -147,7 +147,7 @@ export function ResidentVisitorApprovals({
               className="grid gap-space-1 text-body-strong"
               htmlFor="preapproval-vehicle"
             >
-              {t('Vehicle number (optional)')}
+              {t('Vehicle Number (Optional)')}
               <input
                 className="min-h-12 rounded-md border border-rule px-space-3"
                 id="preapproval-vehicle"
@@ -159,7 +159,7 @@ export function ResidentVisitorApprovals({
               className="min-h-14 rounded-md bg-brand px-space-4 font-semibold text-white"
               type="submit"
             >
-              {t('Create pre-approval')}
+              {t('Create Pre-approval')}
             </button>
           </VisitorActionForm>
         ) : (

@@ -25,13 +25,13 @@ export type SettingsAction = (data: FormData) => Promise<
 export type SetupTab = 'charge-types' | 'payment-settings';
 
 export const methodLabels = {
-  fixed: 'Fixed per unit',
-  per_sqft: 'Per square foot',
-  custom: 'Custom per unit',
+  fixed: 'Fixed per Unit',
+  per_sqft: 'Per Square Foot',
+  custom: 'Custom per Unit',
   percent_of_charge: 'Percentage of Maintenance',
 } as const;
 export const eligibilityLabels = {
-  all: 'All units',
+  all: 'All Units',
   owner: 'Owner-occupied',
   tenant: 'Tenant-occupied',
 } as const;

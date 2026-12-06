@@ -11,7 +11,7 @@ import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
-  title: 'Bills generated | Homeish',
+  title: 'Bills Generated | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -34,7 +34,7 @@ export default async function BillingCompletePage({
       actions={[
         {
           href: '/admin/billing?tab=bills',
-          label: t('View bills'),
+          label: t('View Bills'),
           primary: true,
         },
         { href: '/admin/billing', label: t('Back to Billing') },
@@ -47,16 +47,16 @@ export default async function BillingCompletePage({
       )}
       summary={[
         {
-          label: t('Billing month'),
+          label: t('Billing Month'),
           value: formatBillingPeriod(completion.period_start),
         },
-        { label: t('Bills generated'), value: String(count) },
+        { label: t('Bills Generated'), value: String(count) },
         {
-          label: t('Total amount'),
+          label: t('Total Amount'),
           value: formatRupees(completion.total_paise),
         },
       ]}
-      title={t(count === 0 ? 'No new bills generated' : 'Bills generated')}
+      title={t(count === 0 ? 'No New Bills Generated' : 'Bills Generated')}
     />
   );
 }

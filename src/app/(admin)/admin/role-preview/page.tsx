@@ -14,7 +14,7 @@ import { buildRequestContext } from '@/core/tenancy/request-context';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Role preview | Homeish',
+  title: 'Role Preview | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -35,7 +35,7 @@ export default async function RolePreviewPage({
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Role preview')}</h1>
+        <h1 className="text-title font-semibold">{t('Role Preview')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Check what another role can navigate to in this society. No real person is signed in.',
@@ -61,14 +61,14 @@ export default async function RolePreviewPage({
           className="min-h-12 rounded-md border border-brand bg-brand px-space-4 font-semibold text-on-brand"
           type="submit"
         >
-          {t('Preview role')}
+          {t('Preview Role')}
         </button>
       </form>
-      <Banner tone="info" title={t('Preview only')}>
+      <Banner tone="info" title={t('Preview Only')}>
         {t('Nothing inside the frame can be opened, pressed or saved.')}
       </Banner>
       <div className="grid items-start gap-space-5 expanded:grid-cols-[minmax(0,24rem)_1fr]">
-        <Card title={t('{role} phone preview', { role: t(preview.label) })}>
+        <Card title={t('{role} Phone Preview', { role: t(preview.label) })}>
           <div
             aria-hidden="true"
             className="mx-auto grid min-h-[44rem] w-full max-w-sm content-start gap-space-4 overflow-hidden rounded-lg border-8 border-ink bg-paper p-space-4 shadow-card"
@@ -113,17 +113,17 @@ export default async function RolePreviewPage({
             </div>
           </div>
         </Card>
-        <Card title={t('Accessible text list')}>
+        <Card title={t('Accessible Text List')}>
           <div className="grid gap-space-5">
             <section>
-              <h2 className="text-body-strong">{t('Phone tabs')}</h2>
+              <h2 className="text-body-strong">{t('Phone Tabs')}</h2>
               <p className="mt-space-2 text-body text-ink-muted">
                 {preview.tabs.map((tab) => t(tab)).join(', ') ||
                   t('No tabs for this role')}
               </p>
             </section>
             <section>
-              <h2 className="text-body-strong">{t('Available actions')}</h2>
+              <h2 className="text-body-strong">{t('Available Actions')}</h2>
               <ul className="mt-space-2 list-disc pl-space-5 text-body">
                 {preview.actions.length ? (
                   preview.actions.map((action) => (
@@ -148,7 +148,7 @@ export default async function RolePreviewPage({
         </Card>
       </div>
       <Link className="text-body text-brand underline" href="/admin/history">
-        {t('Review change history')}
+        {t('Review Change History')}
       </Link>
     </section>
   );

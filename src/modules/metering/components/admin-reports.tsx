@@ -39,14 +39,14 @@ export function BillingCard({
   const { charges } = workspace;
   return (
     <Card
-      title={t('Utility billing')}
+      title={t('Utility Billing')}
       description={t(
         'Monthly bill generation adds approved unit-meter readings to a separate utility bill for each unit, once. Use this to add readings for units not yet covered. Common-area meters are never billed.',
       )}
     >
       <div className="grid gap-space-4">
         {!workspace.billing_enabled ? (
-          <Banner tone="info" title={t('Billing is turned off')}>
+          <Banner tone="info" title={t('Billing Is Turned Off')}>
             {t(
               'Readings and reports still work. Nothing is billed, and readings approved while billing is off are never billed later.',
             )}
@@ -55,7 +55,7 @@ export function BillingCard({
         <dl className="grid gap-space-2 md:grid-cols-2">
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('Waiting to bill')}
+              {t('Waiting to Bill')}
             </dt>
             <dd className="text-body">
               {formatLocalizedNumber(charges.pending_count, locale)}
@@ -71,7 +71,7 @@ export function BillingCard({
           </div>
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('Billed so far')}
+              {t('Billed so Far')}
             </dt>
             <dd className="text-body">
               {t('{count} charges, {amount}', {
@@ -81,13 +81,13 @@ export function BillingCard({
             </dd>
           </div>
           <div>
-            <dt className="text-caption text-ink-muted">{t('No charge')}</dt>
+            <dt className="text-caption text-ink-muted">{t('No Charge')}</dt>
             <dd className="text-body">
               {formatLocalizedNumber(charges.no_charge_count, locale)}
             </dd>
           </div>
           <div>
-            <dt className="text-caption text-ink-muted">{t('Last billed')}</dt>
+            <dt className="text-caption text-ink-muted">{t('Last Billed')}</dt>
             <dd className="text-body">
               {charges.last_billed_at
                 ? meteringDisplayTime(charges.last_billed_at, locale)
@@ -98,7 +98,7 @@ export function BillingCard({
         {workspace.can_manage && workspace.billing_enabled ? (
           <ModuleActionForm
             action={actions.runBilling}
-            submitLabel={t('Add usage to bills')}
+            submitLabel={t('Add Usage to Bills')}
             confirmMessage={t(
               "Add approved usage up to this date to each unit's bills? Usage already billed is never added again.",
             )}
@@ -113,7 +113,7 @@ export function BillingCard({
               id={`${id}-date`}
               name="billDate"
               type="date"
-              label={t('Bill date')}
+              label={t('Bill Date')}
               helpText={t(
                 'Readings dated on or before this day are billed. Run it once a month.',
               )}
@@ -139,7 +139,7 @@ export function ReportCard({
   const shown = months.slice(shownFrom);
   return (
     <Card
-      title={t('Usage by month')}
+      title={t('Usage by Month')}
       description={t(
         "Flags: high is more than twice the average of the previous {count} months with usage; zero is no usage on an occupied unit's meter in a month with a reading.",
         {

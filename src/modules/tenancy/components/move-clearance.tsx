@@ -90,9 +90,9 @@ export function MoveClearancePanel({
   const approved = handovers.some((handover) => handover.status === 'approved');
   const party = parties.find((item) => item.id === responsibleId);
   return (
-    <Card title={t('Conditional handover and certificate')}>
+    <Card title={t('Conditional Handover and Certificate')}>
       <Banner
-        title={t('Dues remain with the unit')}
+        title={t('Dues Remain with the Unit')}
         tone={owed ? 'warning' : 'neutral'}
       >
         {t(
@@ -167,7 +167,7 @@ export function MoveClearancePanel({
             ?.files.map((file) => (
               <TransferDocumentLink
                 key={file.id}
-                label={t('signed agreement')}
+                label={t('Signed Agreement')}
                 path={file.path}
               />
             ))}
@@ -193,7 +193,7 @@ export function MoveClearancePanel({
         >
           <SelectInput
             id={`${id}-party`}
-            label={t('Party responsible for unpaid dues')}
+            label={t('Party Responsible for Unpaid Dues')}
             onChange={(event) => setResponsibleId(event.currentTarget.value)}
             options={parties.map((item) => ({
               value: item.id,
@@ -203,7 +203,7 @@ export function MoveClearancePanel({
           />
           <TextInput
             id={`${id}-note`}
-            label={t('Agreement evidence note')}
+            label={t('Agreement Evidence Note')}
             onChange={(event) => setNote(event.currentTarget.value)}
             value={note}
           />
@@ -233,14 +233,14 @@ export function MoveClearancePanel({
         >
           <TextInput
             id={`${id}-purpose`}
-            label={t('Certificate purpose')}
+            label={t('Certificate Purpose')}
             onChange={(event) => setPurpose(event.currentTarget.value)}
             required
             value={purpose}
           />
           <TextInput
             id={`${id}-designation`}
-            label={t('Signatory designation')}
+            label={t('Signatory Designation')}
             onChange={(event) => setDesignation(event.currentTarget.value)}
             required
             value={designation}
@@ -250,7 +250,7 @@ export function MoveClearancePanel({
               'The kind is derived on issue from a new dues check; the exact PDF is issued under a permanent society financial-year number.',
             )}
           </p>
-          <Banner title={t('Certificate preview')} tone="neutral">
+          <Banner title={t('Certificate Preview')} tone="neutral">
             <p>
               {t(
                 'Number: NOC/{financial year}/next sequence (allocated only on final issue).',

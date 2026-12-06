@@ -197,8 +197,8 @@ function MeteringPhotoField({
         id={id}
         label={
           required
-            ? t('Photo of the meter')
-            : t('Photo of the meter (optional)')
+            ? t('Photo of the Meter')
+            : t('Photo of the Meter (Optional)')
         }
         acceptedTypes={METERING_PHOTO_CONTENT_TYPES}
         maxFileBytes={MAX_FILE_BYTES}
@@ -297,7 +297,7 @@ export function MeteringReadingForm({
       action={action}
       idempotent
       submitLabel={
-        mode === 'submit' ? t('Send reading for approval') : t('Save reading')
+        mode === 'submit' ? t('Send Reading for Approval') : t('Save Reading')
       }
       submitDisabled={
         blocked || uploading || (requirePhoto && photoPath === null)
@@ -381,7 +381,7 @@ export function MeteringReadingForm({
         id={`${id}-date`}
         name="readingDate"
         type="date"
-        label={t('Reading date')}
+        label={t('Reading Date')}
         required
         max={today}
         defaultValue={today}
@@ -391,8 +391,8 @@ export function MeteringReadingForm({
         name="lowerReason"
         label={
           preview?.isReset
-            ? t('Why is the reading lower?')
-            : t('Why is the reading lower? (only if it is)')
+            ? t('Why Is the Reading Lower?')
+            : t('Why Is the Reading Lower? (Only If It Is)')
         }
         required={preview?.isReset ?? false}
         maxLength={METERING_REASON_MAX}
@@ -469,7 +469,7 @@ export function MeteringPhotoLink({
         variant="secondary"
         onClick={() => void prepare()}
       >
-        {link ? t('Refresh photo link') : t('View meter photo')}
+        {link ? t('Refresh Photo Link') : t('View Meter Photo')}
       </Button>
       {link ? (
         <a
@@ -478,7 +478,7 @@ export function MeteringPhotoLink({
           rel="noopener noreferrer"
           className="inline-flex min-h-12 items-center text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
         >
-          {t('Open photo (private link, up to five minutes)')}
+          {t('Open Photo (Private Link, up to Five Minutes)')}
         </a>
       ) : null}
       {error ? (

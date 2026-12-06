@@ -41,7 +41,7 @@ export function SlotForm({
       action={actions.saveSlot}
       idempotent
       submitLabel={
-        slot ? t('Save slot {label}', { label: slot.label }) : t('Add slot')
+        slot ? t('Save Slot {label}', { label: slot.label }) : t('Add Slot')
       }
       input={(form, clientRequestId) =>
         parkingSlotInputSchema.parse({
@@ -57,7 +57,7 @@ export function SlotForm({
       <TextInput
         id={`${id}-label`}
         name="label"
-        label={t('Slot label or number')}
+        label={t('Slot Label or Number')}
         required
         maxLength={40}
         defaultValue={slot?.label}
@@ -76,7 +76,7 @@ export function SlotForm({
         <SelectInput
           id={`${id}-type`}
           name="slotType"
-          label={t('Slot type')}
+          label={t('Slot Type')}
           required
           options={PARKING_SLOT_TYPES.map((value) => ({
             value,
@@ -87,7 +87,7 @@ export function SlotForm({
       <TextInput
         id={`${id}-location`}
         name="locationNote"
-        label={t('Location note (optional)')}
+        label={t('Location Note (Optional)')}
         helpText={t('For example Basement 1, near lift B.')}
         maxLength={200}
         defaultValue={slot?.location_note ?? ''}
@@ -115,7 +115,7 @@ export function AllocateForm({
   return (
     <ModuleActionForm
       action={actions.allocate}
-      submitLabel={t('Allocate slot {label}', { label: slot.label })}
+      submitLabel={t('Allocate Slot {label}', { label: slot.label })}
       input={(form) =>
         parkingAllocateInputSchema.parse({
           slotId: slot.id,
@@ -151,7 +151,7 @@ export function AllocateForm({
           id={`${id}-reason`}
           name="skipReason"
           label={t(
-            'Reason for skipping the waitlist (only if not the next unit)',
+            'Reason for Skipping the Waitlist (Only If Not the Next Unit)',
           )}
           maxLength={500}
         />
@@ -172,7 +172,7 @@ export function ConditionForm({
   return (
     <ModuleActionForm
       action={actions.setCondition}
-      submitLabel={t('Save condition for slot {label}', { label: slot.label })}
+      submitLabel={t('Save Condition for Slot {label}', { label: slot.label })}
       input={(form) =>
         parkingConditionInputSchema.parse({
           slotId: slot.id,
@@ -184,7 +184,7 @@ export function ConditionForm({
       <SelectInput
         id={`${id}-condition`}
         name="conditionStatus"
-        label={t('Slot condition')}
+        label={t('Slot Condition')}
         defaultValue={slot.condition_status ?? 'available'}
         options={PARKING_CONDITION_STATUSES.map((value) => ({
           value,
@@ -258,7 +258,7 @@ export function SlotItem({
           {allocation ? (
             <ParkingQuickAction
               action={actions.endAllocation}
-              label={t('End allocation of slot {label}', { label: slot.label })}
+              label={t('End Allocation of Slot {label}', { label: slot.label })}
               confirmMessage={t(
                 "End unit {unit}'s allocation of slot {label}?",
                 {
@@ -271,7 +271,7 @@ export function SlotItem({
           ) : slot.slot_type !== 'visitor' ? (
             <details className="grid gap-space-2">
               <summary className="min-h-12 cursor-pointer content-center text-brand underline">
-                {t('Allocate slot {label}', { label: slot.label })}
+                {t('Allocate Slot {label}', { label: slot.label })}
               </summary>
               <AllocateForm
                 slot={slot}
@@ -282,20 +282,20 @@ export function SlotItem({
           ) : null}
           <details className="grid gap-space-2">
             <summary className="min-h-12 cursor-pointer content-center text-brand underline">
-              {t('Edit slot {label}', { label: slot.label })}
+              {t('Edit Slot {label}', { label: slot.label })}
             </summary>
             <SlotForm slot={slot} actions={actions} />
           </details>
           <details className="grid gap-space-2">
             <summary className="min-h-12 cursor-pointer content-center text-brand underline">
-              {t('Set condition for slot {label}', { label: slot.label })}
+              {t('Set Condition for Slot {label}', { label: slot.label })}
             </summary>
             <ConditionForm slot={slot} actions={actions} />
           </details>
           {allocation ? null : (
             <ParkingQuickAction
               action={actions.archiveSlot}
-              label={t('Archive slot {label}', { label: slot.label })}
+              label={t('Archive Slot {label}', { label: slot.label })}
               confirmMessage={t('Archive slot {label}? Its history is kept.', {
                 label: slot.label,
               })}

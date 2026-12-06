@@ -47,7 +47,7 @@ export function MajorWorksStatusForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Change project status')}
+      submitLabel={t('Change Project Status')}
       input={(data) => ({
         projectId: project.id,
         status: data.get('status'),
@@ -60,7 +60,7 @@ export function MajorWorksStatusForm({
     >
       <SelectInput
         id={`${id}-status`}
-        label={t('Next status')}
+        label={t('Next Status')}
         name="status"
         onChange={(event) =>
           setStatus(event.currentTarget.value as MajorWorksProject['status'])
@@ -88,11 +88,11 @@ export function MajorWorksStatusForm({
           <div className="grid gap-space-3 medium:grid-cols-2">
             <SelectInput
               id={`${id}-body`}
-              label={t('Approved by')}
+              label={t('Approved By')}
               name="approvalBody"
               options={[
                 { value: 'committee', label: t('Committee') },
-                { value: 'general_body', label: t('General body') },
+                { value: 'general_body', label: t('General Body') },
                 { value: 'other', label: t('Other') },
               ]}
               placeholder={t('Choose approving body')}
@@ -100,7 +100,7 @@ export function MajorWorksStatusForm({
             />
             <TextInput
               id={`${id}-date`}
-              label={t('Approval date')}
+              label={t('Approval Date')}
               name="approvalDate"
               required
               type="date"
@@ -109,10 +109,10 @@ export function MajorWorksStatusForm({
           {meetingResolutions.length ? (
             <SelectInput
               id={`${id}-resolution`}
-              label={t('Passed meeting resolution')}
+              label={t('Passed Meeting Resolution')}
               name="meetingResolutionId"
               options={[
-                { value: '', label: t('No Homeish resolution link') },
+                { value: '', label: t('No Homeish Resolution Link') },
                 ...meetingResolutions.map((resolution) => ({
                   value: resolution.id,
                   label: `${resolution.title} (${resolution.passed_on})`,
@@ -142,7 +142,7 @@ export function MajorWorksBudgetForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Save project budget')}
+      submitLabel={t('Save Project Budget')}
       input={(data) => ({
         projectId: project.id,
         source,
@@ -153,16 +153,16 @@ export function MajorWorksBudgetForm({
     >
       <SelectInput
         id={`${id}-source`}
-        label={t('Budget source')}
+        label={t('Budget Source')}
         name="source"
         onChange={(event) =>
           setSource(event.currentTarget.value as 'typed' | 'sanctioned_work')
         }
         options={[
-          { value: 'typed', label: t('Typed budget') },
+          { value: 'typed', label: t('Typed Budget') },
           {
             value: 'sanctioned_work',
-            label: t('Linked sanctioned work'),
+            label: t('Linked Sanctioned Work'),
             disabled: sanctionedWorks.length === 0,
           },
         ]}
@@ -171,7 +171,7 @@ export function MajorWorksBudgetForm({
       <AmountInput
         defaultValue={rupeesFromPaise(project.typed_budget_paise)}
         id={`${id}-amount`}
-        label={t('Typed budget')}
+        label={t('Typed Budget')}
         name="typedBudgetRupees"
         required
       />
@@ -179,7 +179,7 @@ export function MajorWorksBudgetForm({
         <SelectInput
           defaultValue={project.fund_work_id ?? ''}
           id={`${id}-work`}
-          label={t('Sanctioned work')}
+          label={t('Sanctioned Work')}
           name="fundWorkId"
           options={sanctionedWorks.map((work) => ({
             value: work.id,

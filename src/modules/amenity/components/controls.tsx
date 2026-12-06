@@ -82,7 +82,7 @@ export function AmenityForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t(amenity ? 'Save amenity' : 'Add amenity')}
+      submitLabel={t(amenity ? 'Save Amenity' : 'Add Amenity')}
       input={(data) => ({
         amenityId: amenity?.id ?? null,
         expectedUpdatedAt: amenity?.updated_at ?? null,
@@ -102,7 +102,7 @@ export function AmenityForm({
     >
       <TextInput
         id={`${prefix}-name`}
-        label={t('Amenity name')}
+        label={t('Amenity Name')}
         name="name"
         required
         maxLength={120}
@@ -110,7 +110,7 @@ export function AmenityForm({
       />
       <TextInput
         id={`${prefix}-capacity`}
-        label={t('Maximum guests per booking')}
+        label={t('Maximum Guests per Booking')}
         name="capacity"
         type="number"
         min={1}
@@ -120,7 +120,7 @@ export function AmenityForm({
       />
       <TextInput
         id={`${prefix}-fee`}
-        label={t('Fee per booking in rupees (0 for free)')}
+        label={t('Fee per Booking in Rupees (0 for Free)')}
         name="feeRupees"
         required
         inputMode="decimal"
@@ -128,7 +128,7 @@ export function AmenityForm({
       />
       <TextInput
         id={`${prefix}-deposit`}
-        label={t('Refundable deposit in rupees (0 to turn off)')}
+        label={t('Refundable Deposit in Rupees (0 to Turn Off)')}
         name="depositRupees"
         inputMode="decimal"
         defaultValue={rupeesFromPaise(amenity?.deposit_paise ?? 0)}
@@ -141,10 +141,10 @@ export function AmenityForm({
           name="depositRequired"
           type="checkbox"
         />
-        {t('Require the full deposit before confirmation')}
+        {t('Require the Full Deposit Before Confirmation')}
       </label>
       <div className="grid min-w-0 gap-space-2">
-        <label htmlFor={`${prefix}-rules`}>{t('Amenity rules')}</label>
+        <label htmlFor={`${prefix}-rules`}>{t('Amenity Rules')}</label>
         <textarea
           id={`${prefix}-rules`}
           name="rules"
@@ -159,9 +159,9 @@ export function AmenityForm({
           name="active"
           defaultChecked={amenity?.active ?? true}
         />
-        {t('Active amenity')}
+        {t('Active Amenity')}
       </label>
-      <h3 className="text-body-strong">{t('Recurring weekday slots')}</h3>
+      <h3 className="text-body-strong">{t('Recurring Weekday Slots')}</h3>
       {rows.map((r, i) => (
         <fieldset
           key={r.key}
@@ -192,7 +192,7 @@ export function AmenityForm({
           </label>
           <TextInput
             id={`${prefix}-start-${r.key}`}
-            label={t('Slot start (society local time)')}
+            label={t('Slot Start (Society Local Time)')}
             name={`start-${r.key}`}
             type="time"
             required
@@ -200,7 +200,7 @@ export function AmenityForm({
           />
           <TextInput
             id={`${prefix}-end-${r.key}`}
-            label={t('Slot end (society local time)')}
+            label={t('Slot End (Society Local Time)')}
             name={`end-${r.key}`}
             type="time"
             required
@@ -211,7 +211,7 @@ export function AmenityForm({
               type="button"
               onClick={() => setRows(rows.filter((row) => row.key !== r.key))}
             >
-              {t('Remove slot {number}', {
+              {t('Remove Slot {number}', {
                 number: formatLocalizedNumber(i + 1, locale),
               })}
             </Button>
@@ -229,7 +229,7 @@ export function AmenityForm({
           setNext(next + 1);
         }}
       >
-        {t('Add recurring slot')}
+        {t('Add Recurring Slot')}
       </Button>
       <p className="text-caption text-ink-muted">
         {t(
@@ -258,7 +258,7 @@ export function AmenityBookingForm({
     <ModuleActionForm
       action={action}
       idempotent
-      submitLabel={t('Confirm exclusive booking')}
+      submitLabel={t('Confirm Exclusive Booking')}
       input={(data) => ({
         amenityId: amenity.id,
         slotId: occurrence.slot_id,
@@ -270,7 +270,7 @@ export function AmenityBookingForm({
       })}
     >
       <label htmlFor={`${prefix}-unit`} className="grid min-w-0 gap-space-1">
-        {t('Occupied unit')}
+        {t('Occupied Unit')}
         <select
           id={`${prefix}-unit`}
           name="unitId"
@@ -286,7 +286,7 @@ export function AmenityBookingForm({
       </label>
       <TextInput
         id={`${prefix}-guests`}
-        label={t('Guest count')}
+        label={t('Guest Count')}
         name="guestCount"
         type="number"
         min={1}
@@ -301,7 +301,7 @@ export function AmenityBookingForm({
           </p>
           <label className="flex min-h-12 items-center gap-space-2">
             <input type="checkbox" name="rulesAccepted" required />
-            {t('I acknowledge the current amenity rules')}
+            {t('I Acknowledge the Current Amenity Rules')}
           </label>
         </>
       ) : null}
@@ -330,7 +330,7 @@ export function AmenityCancellationForm({
   return (
     <ModuleActionForm
       action={action}
-      submitLabel={t('Cancel booking')}
+      submitLabel={t('Cancel Booking')}
       confirmMessage={t(
         'Cancel this booking and credit any fee to the unit ledger?',
       )}
@@ -338,7 +338,7 @@ export function AmenityCancellationForm({
         admin
           ? {
               field: 'reason',
-              label: t('Administrator cancellation reason'),
+              label: t('Administrator Cancellation Reason'),
               maxLength: 500,
             }
           : undefined

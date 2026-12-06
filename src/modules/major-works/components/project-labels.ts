@@ -12,7 +12,7 @@ export const CATEGORY_LABELS = {
   lifts: 'Lifts',
   plumbing: 'Plumbing',
   electrical: 'Electrical',
-  fire_safety: 'Fire safety',
+  fire_safety: 'Fire Safety',
   other: 'Other',
 } as const satisfies Record<
   (typeof EXPENSE_REPAIR_FORECAST_CATEGORIES)[number],
@@ -30,8 +30,8 @@ export const STATUS_LABELS = {
   planned: 'Planned',
   quoting: 'Quoting',
   approved: 'Approved',
-  in_progress: 'In progress',
-  on_hold: 'On hold',
+  in_progress: 'In Progress',
+  on_hold: 'On Hold',
   completed: 'Completed',
   cancelled: 'Cancelled',
 } as const satisfies Record<(typeof MAJOR_WORKS_STATUSES)[number], string>;

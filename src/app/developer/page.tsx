@@ -46,7 +46,7 @@ export default async function DeveloperHomePage({
     return (
       <ErrorPanel
         message="The page number or row count is not valid. Choose a valid page and try again."
-        title="Society list could not be opened"
+        title="Society List Could Not Be Opened"
       />
     );
   }
@@ -104,19 +104,19 @@ export default async function DeveloperHomePage({
       ) : null}
       <Card
         description={`${featureRequests.filter(({ status }) => status === 'new').length} new requests`}
-        title="Feature requests"
+        title="Feature Requests"
       >
         <DeveloperFeatureRequests requests={featureRequests} />
       </Card>
       <Card
         description="Control the public contact address and per-network enquiry limit."
-        title="Website settings"
+        title="Website Settings"
       >
         <DeveloperWebsiteSettings settings={websiteSettings} />
       </Card>
       <Card
         description={`${enquiries.filter(({ status }) => status === 'new').length} new enquiries`}
-        title="Website enquiries"
+        title="Website Enquiries"
       >
         <DeveloperWebsiteEnquiries enquiries={enquiries} />
       </Card>

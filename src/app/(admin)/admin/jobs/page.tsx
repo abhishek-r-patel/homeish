@@ -31,7 +31,7 @@ export default async function JobsPage({ searchParams }: JobListPageProps) {
     return (
       <ErrorPanel
         message={t('Choose a valid page and row count.')}
-        title={t('Jobs could not be opened')}
+        title={t('Jobs Could Not Be Opened')}
       />
     );
   }
@@ -48,7 +48,7 @@ export default async function JobsPage({ searchParams }: JobListPageProps) {
         </p>
       </header>
       <Card
-        title={t('Recent jobs')}
+        title={t('Recent Jobs')}
         description={t(result.total === 1 ? '{count} job' : '{count} jobs', {
           count: formatLocalizedNumber(result.total, locale),
         })}

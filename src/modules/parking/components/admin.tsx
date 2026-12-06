@@ -58,15 +58,15 @@ export function ParkingAdminView({
 
   return (
     <section className="grid min-w-0 gap-space-5">
-      <h1 className="text-title font-semibold">{t('Society parking')}</h1>
+      <h1 className="text-title font-semibold">{t('Society Parking')}</h1>
       {workspace.can_manage ? null : (
-        <Banner tone="neutral" title={t('View only')}>
+        <Banner tone="neutral" title={t('View Only')}>
           {t('Only administrators can change slots, allocations and settings.')}
         </Banner>
       )}
 
       {summary ? (
-        <Card title={t('Parking summary')}>
+        <Card title={t('Parking Summary')}>
           <dl className="grid gap-space-3 medium:grid-cols-3">
             {[
               ['Active slots', summary.slots_total],
@@ -122,7 +122,7 @@ export function ParkingAdminView({
           {workspace.can_manage && workspace.can_edit_settings !== false ? (
             <details className="grid gap-space-2">
               <summary className="min-h-12 cursor-pointer content-center text-brand underline">
-                {t('Add a slot')}
+                {t('Add a Slot')}
               </summary>
               <SlotForm slot={null} actions={actions} />
             </details>
@@ -130,7 +130,7 @@ export function ParkingAdminView({
           {archived.length > 0 ? (
             <details className="grid gap-space-2">
               <summary className="min-h-12 cursor-pointer content-center text-brand underline">
-                {t('Archived slots ({count})', {
+                {t('Archived Slots ({count})', {
                   count: formatLocalizedNumber(archived.length, locale),
                 })}
               </summary>
@@ -193,7 +193,7 @@ export function ParkingAdminView({
         </div>
       </Card>
 
-      <Card title={t('Visitor passes')}>
+      <Card title={t('Visitor Passes')}>
         {!workspace.visitor_enabled ? (
           <p className="text-body text-ink-muted">
             {t('Visitor passes need the Visitors module, which is turned off.')}
@@ -223,7 +223,7 @@ export function ParkingAdminView({
       </Card>
 
       <Card
-        title={t('Wrong-parking reports')}
+        title={t('Wrong-parking Reports')}
         description={t('{count} open.', {
           count: formatLocalizedNumber(openReports.length, locale),
         })}
@@ -241,7 +241,7 @@ export function ParkingAdminView({
                 {workspace.can_manage && report.status === 'open' ? (
                   <ModuleActionForm
                     action={actions.resolveReport}
-                    submitLabel={t('Mark resolved')}
+                    submitLabel={t('Mark Resolved')}
                     input={(form) =>
                       parkingReportResolveInputSchema.parse({
                         reportId: report.id,
@@ -254,7 +254,7 @@ export function ParkingAdminView({
                     <TextAreaInput
                       id={`${id}-resolve-${report.id}`}
                       name="resolutionNote"
-                      label={t('Resolution note (optional)')}
+                      label={t('Resolution Note (Optional)')}
                       maxLength={500}
                     />
                   </ModuleActionForm>
@@ -266,7 +266,7 @@ export function ParkingAdminView({
       </Card>
 
       <Card
-        title={t('Photo retention')}
+        title={t('Photo Retention')}
         description={t(
           'Wrong-parking photos are deleted automatically after this many days.',
         )}
@@ -274,7 +274,7 @@ export function ParkingAdminView({
         {workspace.can_manage ? (
           <ModuleActionForm
             action={actions.saveSettings}
-            submitLabel={t('Save retention')}
+            submitLabel={t('Save Retention')}
             successFeedback="toast"
             input={(form) =>
               parkingSettingsInputSchema.parse({
@@ -287,7 +287,7 @@ export function ParkingAdminView({
               name="photoRetentionDays"
               type="number"
               inputMode="numeric"
-              label={t('Keep photos for (days)')}
+              label={t('Keep Photos for (Days)')}
               helpText={t('{min} to {max} days.', {
                 min: formatLocalizedNumber(
                   PARKING_PHOTO_RETENTION_MIN_DAYS,

@@ -76,7 +76,7 @@ export async function ExpenseBookWorkspace({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <FeatureTabs items={featureTabs} />
-      <h1 className="text-title font-semibold">{t('Society accounts')}</h1>
+      <h1 className="text-title font-semibold">{t('Society Accounts')}</h1>
       <ExpenseNav current="book" canManage={w.can_manage} locale={locale} />
       <ExpenseBookOverview locale={locale} workspace={w} />
       <ExpenseBookEntries
@@ -126,7 +126,7 @@ export function ExpenseBookOverview({
         </p>
       ) : null}
       {w.accounts.length === 0 ? (
-        <Card title={t('Set up accounts')}>
+        <Card title={t('Set Up Accounts')}>
           <p>
             {t('No cash or bank accounts yet.')}{' '}
             {w.can_manage ? (
@@ -134,7 +134,7 @@ export function ExpenseBookOverview({
                 className="text-brand underline"
                 href="/admin/expenses/setup"
               >
-                {t("Add the society's accounts and opening balances")}
+                {t("Add the Society's Accounts and Opening Balances")}
               </Link>
             ) : (
               t('An administrator needs to add them first.')
@@ -161,7 +161,7 @@ export function ExpenseBookOverview({
       )}
 
       <Card
-        title={t('Awaiting committee approval')}
+        title={t('Awaiting Committee Approval')}
         description={t(
           'Expenses above {amount} post only after a committee member who did not record them approves.',
           {
@@ -198,7 +198,7 @@ export function ExpenseBookOverview({
                     rel="noreferrer"
                     className="text-brand underline"
                   >
-                    {t('View private receipt')}
+                    {t('View Private Receipt')}
                   </a>
                 ) : null}
                 {w.can_approve && e.recorded_by !== w.actor_id ? (
@@ -233,7 +233,7 @@ export function ExpenseBookOverview({
 
       {w.can_manage && w.accounts.some((a) => a.active) ? (
         <div className="grid min-w-0 gap-space-5 medium:grid-cols-3">
-          <Card title={t('Record expense')}>
+          <Card title={t('Record Expense')}>
             <ExpenseRecordForm
               accounts={w.accounts}
               categories={w.categories}
@@ -241,11 +241,11 @@ export function ExpenseBookOverview({
               thresholdPaise={w.settings.approval_threshold_paise}
             />
           </Card>
-          <Card title={t('Record other income')}>
+          <Card title={t('Record Other Income')}>
             <ExpenseIncomeForm accounts={w.accounts} today={w.today} />
           </Card>
           <Card
-            title={t('Transfer between accounts')}
+            title={t('Transfer Between Accounts')}
             description={t(
               'Moves money between this society’s own Accounts and is never income or expense.',
             )}
@@ -259,7 +259,7 @@ export function ExpenseBookOverview({
 }
 
 const STATUS_LABELS: Record<(typeof EXPENSE_STATUSES)[number], string> = {
-  pending_approval: 'Awaiting approval',
+  pending_approval: 'Awaiting Approval',
   posted: 'Posted',
   rejected: 'Rejected',
 };
@@ -336,7 +336,7 @@ export function ExpenseBookExpenses({
                   rel="noreferrer"
                   className="text-brand underline"
                 >
-                  {t('View private receipt')}
+                  {t('View Private Receipt')}
                 </a>
               ) : null}
             </li>
@@ -349,7 +349,7 @@ export function ExpenseBookExpenses({
           total={expenses.total}
           pageSize={EXPENSE_PAGE_SIZE}
           href={(page) => query({ expensesPage: page })}
-          label={t('Expense pages')}
+          label={t('Expense Pages')}
         />
       </Card>
       );

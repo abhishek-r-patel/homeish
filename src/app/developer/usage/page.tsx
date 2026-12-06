@@ -9,7 +9,7 @@ import { logUnexpectedError } from '@/core/logging/error-logger';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Usage overview | Developer Console | Homeish',
+  title: 'Usage Overview | Developer Console | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -26,7 +26,7 @@ export default async function DeveloperUsagePage() {
     return (
       <ErrorPanel
         message="Usage figures are unavailable. No zero values were substituted."
-        title="Usage overview unavailable"
+        title="Usage Overview Unavailable"
       />
     );
   }
@@ -34,7 +34,7 @@ export default async function DeveloperUsagePage() {
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">Usage overview</h1>
+        <h1 className="text-title font-semibold">Usage Overview</h1>
         <p className="text-body text-surface/80">
           Counts from this Homeish copy only. No names, phones or flat numbers
           are returned.

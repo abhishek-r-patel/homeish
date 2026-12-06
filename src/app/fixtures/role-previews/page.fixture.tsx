@@ -44,17 +44,17 @@ function Preview() {
       : role === 'guard'
         ? 'Good morning, Gate desk'
         : role === 'housekeeping'
-          ? 'Today’s work'
+          ? 'Today’s Work'
           : role === 'committee'
             ? 'Committee workspace'
             : 'Dashboard';
   const actions =
     role === 'resident'
       ? [
-          { label: 'Pre-approve a guest', moduleKey: 'visitor' as const },
+          { label: 'Pre-approve a Guest', moduleKey: 'visitor' as const },
           { label: 'View my bill', moduleKey: 'billing' as const },
-          { label: 'Raise a request', moduleKey: 'service_request' as const },
-          { label: 'My household', moduleKey: 'core' as const },
+          { label: 'Raise a Request', moduleKey: 'service_request' as const },
+          { label: 'My Household', moduleKey: 'core' as const },
         ]
       : role === 'guard'
         ? [
@@ -75,14 +75,14 @@ function Preview() {
                 moduleKey: 'housekeeping' as const,
               },
               {
-                label: 'Open requests',
+                label: 'Open Requests',
                 moduleKey: 'service_request' as const,
               },
             ]
           : [
-              { label: 'Post a notice', moduleKey: 'notice' as const },
+              { label: 'Post a Notice', moduleKey: 'notice' as const },
               { label: 'Review payments', moduleKey: 'billing' as const },
-              { label: 'Generate bills', moduleKey: 'billing' as const },
+              { label: 'Generate Bills', moduleKey: 'billing' as const },
               { label: 'Add expense', moduleKey: 'expense' as const },
             ];
 
@@ -103,13 +103,13 @@ function Preview() {
         </header>
         {role === 'admin' || role === 'committee' ? (
           <div className="grid grid-cols-2 gap-space-3 expanded:grid-cols-4">
-            <StatTile label="Visitors today" value="12" />
-            <StatTile label="Open requests" value="7" />
-            <StatTile label="Collected this month" value="₹4.5L" />
+            <StatTile label="Visitors Today" value="12" />
+            <StatTile label="Open Requests" value="7" />
+            <StatTile label="Collected This Month" value="₹4.5L" />
             <StatTile label="Outstanding" value="₹1.2L" />
           </div>
         ) : null}
-        <Card title="Quick actions">
+        <Card title="Quick Actions">
           <div className="grid grid-cols-2 gap-space-3 expanded:grid-cols-4">
             {actions.map((action) => (
               <div
@@ -123,7 +123,7 @@ function Preview() {
           </div>
         </Card>
         <div className="grid gap-space-4 expanded:grid-cols-2">
-          <Card title="Needs attention">
+          <Card title="Needs Attention">
             <ul className="grid gap-space-2 text-body">
               <li className="rounded-md border border-rule p-space-3">
                 2 visitor requests waiting
@@ -133,7 +133,7 @@ function Preview() {
               </li>
             </ul>
           </Card>
-          <Card title="Coming up">
+          <Card title="Coming Up">
             <ul className="grid gap-space-2 text-body">
               <li className="rounded-md border border-rule p-space-3">
                 Monthly meeting · 28 Nov

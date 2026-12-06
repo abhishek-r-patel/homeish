@@ -47,7 +47,7 @@ function WorkOrderCreateForm({
     <ModuleActionForm
       action={actions.createWorkOrder}
       idempotent
-      submitLabel={t('Issue work order')}
+      submitLabel={t('Issue Work Order')}
       input={(form, clientRequestId) =>
         vendorWorkOrderCreateInputSchema.parse({
           purchaseRequestId: text(form, 'purchaseRequestId'),
@@ -62,7 +62,7 @@ function WorkOrderCreateForm({
       <SelectInput
         id={`${id}-request`}
         name="purchaseRequestId"
-        label={t('Approved purchase request')}
+        label={t('Approved Purchase Request')}
         required
         options={data.approved_requests.map((request) => ({
           value: request.id,
@@ -72,21 +72,21 @@ function WorkOrderCreateForm({
       <TextAreaInput
         id={`${id}-description`}
         name="description"
-        label={t('Description (optional)')}
+        label={t('Description (Optional)')}
         helpText={t('Leave blank to use the request title.')}
         maxLength={2000}
       />
       <AmountInput
         id={`${id}-value`}
         name="value"
-        label={t('Value (optional)')}
+        label={t('Value (Optional)')}
         helpText={t('Leave blank to use the selected quote amount.')}
       />
       <TextInput
         id={`${id}-issued`}
         name="issuedOn"
         type="date"
-        label={t('Issue date')}
+        label={t('Issue Date')}
         required
         defaultValue={data.today}
       />
@@ -94,7 +94,7 @@ function WorkOrderCreateForm({
         id={`${id}-due`}
         name="dueOn"
         type="date"
-        label={t('Due date (optional)')}
+        label={t('Due Date (Optional)')}
       />
     </ModuleActionForm>
   );
@@ -123,13 +123,13 @@ function WorkOrderManage({
             reason: null,
             expectedVersion: order.version,
           })}
-          label={t('Mark in progress')}
+          label={t('Mark in Progress')}
         />
       ) : null}
-      <MoreForm label={t('Mark completed')}>
+      <MoreForm label={t('Mark Completed')}>
         <ModuleActionForm
           action={actions.setWorkOrderStatus}
-          submitLabel={t('Mark completed')}
+          submitLabel={t('Mark Completed')}
           input={(form) =>
             vendorWorkOrderStatusInputSchema.parse({
               workOrderId: order.id,
@@ -144,7 +144,7 @@ function WorkOrderManage({
             id={`${id}-completed`}
             name="completedOn"
             type="date"
-            label={t('Completion date')}
+            label={t('Completion Date')}
             min={order.issued_on}
             max={today}
             required
@@ -152,10 +152,10 @@ function WorkOrderManage({
           />
         </ModuleActionForm>
       </MoreForm>
-      <MoreForm label={t('Edit work order')}>
+      <MoreForm label={t('Edit Work Order')}>
         <ModuleActionForm
           action={actions.updateWorkOrder}
-          submitLabel={t('Save work order')}
+          submitLabel={t('Save Work Order')}
           input={(form) =>
             vendorWorkOrderUpdateInputSchema.parse({
               workOrderId: order.id,
@@ -177,23 +177,23 @@ function WorkOrderManage({
             id={`${id}-due`}
             name="dueOn"
             type="date"
-            label={t('Due date (optional)')}
+            label={t('Due Date (Optional)')}
             min={order.issued_on}
             defaultValue={order.due_on ?? ''}
           />
         </ModuleActionForm>
       </MoreForm>
-      <MoreForm label={t('Cancel work order')}>
+      <MoreForm label={t('Cancel Work Order')}>
         <ModuleActionForm
           action={actions.setWorkOrderStatus}
-          submitLabel={t('Cancel work order')}
+          submitLabel={t('Cancel Work Order')}
           confirmMessage={t(
             'Cancel this work order? It stays in the register with the reason.',
           )}
           confirmReason={{
             field: 'reason',
             helpText: t('This reason is recorded in the audit log.'),
-            label: t('Reason for cancelling'),
+            label: t('Reason for Cancelling'),
             maxLength: 500,
           }}
           input={(form) =>
@@ -236,7 +236,7 @@ export function WorkOrdersView({
           <div className="grid gap-space-4">
             {load.data.work_orders.length === 0 ? (
               <EmptyState
-                title={t('No work orders yet')}
+                title={t('No Work Orders Yet')}
                 description={t(
                   load.data.can_manage
                     ? 'Issue one below from an approved purchase request.'
@@ -304,7 +304,7 @@ export function WorkOrdersView({
             )}
             {load.data.can_manage ? (
               load.data.approved_requests.length > 0 ? (
-                <MoreForm label={t('Issue a work order')}>
+                <MoreForm label={t('Issue a Work Order')}>
                   <WorkOrderCreateForm data={load.data} actions={actions} />
                 </MoreForm>
               ) : (

@@ -51,7 +51,7 @@ function ProviderFields({
       <TextInput
         id={`${id}-name`}
         name="name"
-        label={t('Provider or business name')}
+        label={t('Provider or Business Name')}
         required
         maxLength={HOME_SERVICES_NAME_MAX}
         defaultValue={provider?.name}
@@ -60,7 +60,7 @@ function ProviderFields({
       <SelectInput
         id={`${id}-type`}
         name="serviceType"
-        label={t('Service type')}
+        label={t('Service Type')}
         required
         defaultValue={provider?.service_type ?? 'plumber'}
         options={HOME_SERVICE_TYPES.map((value) => ({
@@ -71,7 +71,7 @@ function ProviderFields({
       <TextInput
         id={`${id}-phone`}
         name="phone"
-        label={t('Phone number')}
+        label={t('Phone Number')}
         type="tel"
         inputMode="tel"
         required
@@ -85,7 +85,7 @@ function ProviderFields({
       <TextInput
         id={`${id}-area`}
         name="area"
-        label={t('Area served (optional)')}
+        label={t('Area Served (Optional)')}
         helpText={t('For example Sector 5 or nearby societies.')}
         maxLength={HOME_SERVICES_AREA_MAX}
         defaultValue={provider?.area ?? ''}
@@ -94,7 +94,7 @@ function ProviderFields({
       <TextAreaInput
         id={`${id}-notes`}
         name="notes"
-        label={t('Notes (optional)')}
+        label={t('Notes (Optional)')}
         helpText={t(
           'Timings, specialities or how to book. Residents can see these notes.',
         )}
@@ -118,7 +118,7 @@ export function ProviderForm({
       action={actions.saveProvider}
       idempotent
       submitLabel={
-        provider ? t('Save {name}', { name: provider.name }) : t('Add provider')
+        provider ? t('Save {name}', { name: provider.name }) : t('Add Provider')
       }
       input={(form, clientRequestId) =>
         homeServicesProviderInputSchema.parse({
@@ -144,7 +144,7 @@ export function SuggestForm({ actions }: { actions: HomeServicesActions }) {
     <ModuleActionForm
       action={actions.suggestProvider}
       idempotent
-      submitLabel={t('Send suggestion')}
+      submitLabel={t('Send Suggestion')}
       input={(form, clientRequestId) =>
         homeServicesSuggestionInputSchema.parse({
           name: text(form, 'name'),
@@ -183,10 +183,10 @@ function ReviewForms({
         label={t('Approve {name}', { name: provider.name })}
       />
       <details>
-        <summary className={SUMMARY_CLASS}>{t('Do not approve')}</summary>
+        <summary className={SUMMARY_CLASS}>{t('Do Not Approve')}</summary>
         <ModuleActionForm
           action={actions.reviewSuggestion}
-          submitLabel={t('Do not approve {name}', { name: provider.name })}
+          submitLabel={t('Do Not Approve {name}', { name: provider.name })}
           input={(form) =>
             homeServicesReviewInputSchema.parse({
               providerId: provider.id,
@@ -199,7 +199,7 @@ function ReviewForms({
           <TextAreaInput
             id={`${id}-reason`}
             name="reason"
-            label={t('Reason (optional)')}
+            label={t('Reason (Optional)')}
             helpText={t(
               'The committee member who suggested it can see this reason.',
             )}
@@ -279,7 +279,7 @@ function ManagedProviderItem({
           name: provider.name,
         })}
       >
-        {t('Details and comments')}
+        {t('Details and Comments')}
       </a>
       {canManage && state === 'pending' ? (
         <ReviewForms provider={provider} actions={actions} />

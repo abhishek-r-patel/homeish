@@ -115,7 +115,7 @@ function RecoveryActionForm({
       />
       <SelectInput
         id={`recovery-${action?.id ?? 'new'}-type`}
-        label={t('Action type')}
+        label={t('Action Type')}
         onChange={(event) => {
           const value = ACTION_TYPES.find(
             ([option]) => option === event.currentTarget.value,
@@ -141,21 +141,21 @@ function RecoveryActionForm({
       />
       <DatePicker
         id={`recovery-${action?.id ?? 'new'}-action-date`}
-        label={t('Action date')}
+        label={t('Action Date')}
         onChange={setActionDate}
         required
         value={actionDate}
       />
       <DatePicker
         id={`recovery-${action?.id ?? 'new'}-next-action`}
-        label={t('Next action date')}
+        label={t('Next Action Date')}
         onChange={setNextActionDate}
         required
         value={nextActionDate}
       />
       <SelectInput
         id={`recovery-${action?.id ?? 'new'}-assignee`}
-        label={t('Assigned administrator (optional)')}
+        label={t('Assigned Administrator (Optional)')}
         onChange={(event) => setAssignee(event.currentTarget.value)}
         options={adminOptions}
         placeholder={t('No assignee')}
@@ -163,7 +163,7 @@ function RecoveryActionForm({
       />
       <SelectInput
         id={`recovery-${action?.id ?? 'new'}-status`}
-        label={t('Follow-up status')}
+        label={t('Follow-up Status')}
         onChange={(event) => {
           const value = event.currentTarget.value;
           if (value === 'open' || value === 'closed') setStatus(value);
@@ -177,7 +177,7 @@ function RecoveryActionForm({
       />
       <ActionResult result={save.result} />
       <Button loading={save.pending} type="submit">
-        {action ? t('Save recovery-action changes') : t('Save recovery action')}
+        {action ? t('Save Recovery-action Changes') : t('Save Recovery Action')}
       </Button>
     </form>
   );
@@ -234,7 +234,7 @@ function RecoveryActionRow({
         {canManage ? (
           <details className="border-t border-rule pt-space-3">
             <summary className="min-h-12 cursor-pointer py-space-3 text-body-strong">
-              {t('Edit recovery action')}
+              {t('Edit Recovery Action')}
             </summary>
             <RecoveryActionForm
               action={action}
@@ -270,7 +270,7 @@ export function RecoveryActionsPanel({
           description={t(
             'These internal records do not send messages or represent legal service.',
           )}
-          title={t('Record recovery action')}
+          title={t('Record Recovery Action')}
         >
           {units.length ? (
             <RecoveryActionForm admins={admins} today={today} units={units} />
@@ -281,7 +281,7 @@ export function RecoveryActionsPanel({
           )}
         </Card>
       ) : null}
-      <Card title={t('Recovery follow-ups')}>
+      <Card title={t('Recovery Follow-ups')}>
         {actions.length ? (
           <div className="grid gap-space-4">
             {actions.map((action) => (

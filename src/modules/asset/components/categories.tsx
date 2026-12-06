@@ -35,7 +35,7 @@ function CategoryForm({
     <ModuleActionForm
       action={actions.saveCategory}
       idempotent
-      submitLabel={t(category ? 'Rename category' : 'Add category')}
+      submitLabel={t(category ? 'Rename Category' : 'Add Category')}
       input={(form, clientRequestId) =>
         assetCategoryInputSchema.parse({
           categoryId: category?.id ?? null,
@@ -50,8 +50,8 @@ function CategoryForm({
         name="name"
         label={
           category
-            ? t('New name for {name}', { name: category.name })
-            : t('Category name')
+            ? t('New Name for {name}', { name: category.name })
+            : t('Category Name')
         }
         helpText={category ? undefined : t('For example Lifts, Pumps or CCTV.')}
         required
@@ -75,9 +75,9 @@ export function AssetCategoriesView({
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
         <a href={ASSET_BASE_HREF} className={ASSET_LINK_CLASS}>
-          {t('Back to the register')}
+          {t('Back to the Register')}
         </a>
-        <h1 className="text-title font-semibold">{t('Asset categories')}</h1>
+        <h1 className="text-title font-semibold">{t('Asset Categories')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Categories group the register. Inactive categories stay on existing assets but cannot be chosen for new ones.',
@@ -85,14 +85,14 @@ export function AssetCategoriesView({
         </p>
       </header>
       {workspace.can_manage ? (
-        <Card title={t('Add a category')}>
+        <Card title={t('Add a Category')}>
           <CategoryForm category={null} actions={actions} />
         </Card>
       ) : null}
       <Card title={t('Categories')}>
         {workspace.categories.length === 0 ? (
           <EmptyState
-            title={t('No categories yet')}
+            title={t('No Categories Yet')}
             description={
               workspace.can_manage
                 ? t('Add the first category above.')
@@ -132,8 +132,8 @@ export function AssetCategoriesView({
                       })}
                       label={
                         category.active
-                          ? t('Deactivate category')
-                          : t('Activate category')
+                          ? t('Deactivate Category')
+                          : t('Activate Category')
                       }
                     />
                   </>

@@ -11,7 +11,7 @@ import { loadPollPage } from '@/modules/poll/server/page-access';
 import { z } from 'zod';
 
 export const metadata = {
-  title: 'Edit poll draft | Homeish',
+  title: 'Edit Poll Draft | Homeish',
   robots: { index: false, follow: false },
 };
 

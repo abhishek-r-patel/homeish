@@ -25,7 +25,7 @@ export function PollElectionVotersCard({
       <ModuleActionForm
         action={initPollElectionVotersAction}
         idempotent
-        submitLabel={t('Create owner voter list')}
+        submitLabel={t('Create Owner Voter List')}
         input={() => ({ electionId: election.id })}
       >
         <p>{t('The default is the earliest active owner for each unit.')}</p>
@@ -54,7 +54,7 @@ export function PollElectionVotersCard({
               {voter.removed ? (
                 <ModuleActionForm
                   action={restorePollElectionVoterAction}
-                  submitLabel={t('Restore unit')}
+                  submitLabel={t('Restore Unit')}
                   input={() => ({
                     electionId: election.id,
                     unitId: voter.unit_id,
@@ -90,7 +90,7 @@ function PollElectionVoterSetForm({
   return (
     <ModuleActionForm
       action={setPollElectionVoterAction}
-      submitLabel={t('Change voter')}
+      submitLabel={t('Change Voter')}
       input={(data) => ({
         electionId: election.id,
         unitId: voter.unit_id,
@@ -101,7 +101,7 @@ function PollElectionVoterSetForm({
       <SelectInput
         id={`${id}-member`}
         name="membershipId"
-        label={t('Owner voter')}
+        label={t('Owner Voter')}
         defaultValue={voter.membership_id}
         options={voter.owner_options.map((owner) => ({
           value: owner.membership_id,
@@ -124,7 +124,7 @@ function PollElectionVoterRemoveForm({
   return (
     <ModuleActionForm
       action={removePollElectionVoterAction}
-      submitLabel={t('Remove unit')}
+      submitLabel={t('Remove Unit')}
       input={(data) => ({
         electionId,
         unitId,

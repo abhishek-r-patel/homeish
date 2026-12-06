@@ -628,7 +628,7 @@ describe.skipIf(!hasDatabase)('meeting lifecycle database contracts', () => {
         fixture.societyId,
         draft.meetingId,
         draft.version,
-        'Not needed',
+        'Not Needed',
         requestId('cancel'),
       ]),
       'meeting_invalid_state',

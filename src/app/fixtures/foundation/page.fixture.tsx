@@ -104,7 +104,7 @@ function FoundationFixtureContent() {
           />
           <CodeInput
             id="fixture-code"
-            label="Six-digit code"
+            label="Six-digit Code"
             name="fixtureCode"
             onChange={(event) => setCode(event.currentTarget.value)}
             value={code}

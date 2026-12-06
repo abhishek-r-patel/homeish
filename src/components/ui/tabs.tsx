@@ -167,8 +167,8 @@ type DateRangePresetsProps = {
 
 const dateRangeOptions: readonly (SegmentOption & { id: DateRangePreset })[] = [
   { id: 'today', label: 'Today' },
-  { id: '7days', label: '7 days' },
-  { id: 'month', label: 'This month' },
+  { id: '7days', label: '7 Days' },
+  { id: 'month', label: 'This Month' },
   { id: 'custom', label: 'Custom' },
 ];
 
@@ -176,7 +176,7 @@ export function DateRangePresets({ onChange, value }: DateRangePresetsProps) {
   const { translate } = useUiTranslator();
   return (
     <SegmentedControl
-      label={translate('Date range')}
+      label={translate('Date Range')}
       onChange={(id) => {
         if (
           id === 'today' ||

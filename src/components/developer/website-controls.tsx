@@ -51,7 +51,7 @@ export function DeveloperWebsiteSettings({
         defaultValue={settings.contactEmail ?? ''}
         helpText="When empty, the Talk to us link is hidden on the public website."
         id="website-contact-email"
-        label="Public contact email"
+        label="Public Contact Email"
         maxLength={254}
         name="contactEmail"
         type="email"
@@ -61,7 +61,7 @@ export function DeveloperWebsiteSettings({
         helpText="Valid enquiries allowed from one network address per hour."
         id="website-enquiry-hourly-limit"
         inputMode="numeric"
-        label="Enquiries per network per hour"
+        label="Enquiries per Network per Hour"
         max={100}
         min={1}
         name="enquiryHourlyLimit"
@@ -69,7 +69,7 @@ export function DeveloperWebsiteSettings({
         type="number"
       />
       <Button disabled={pending} loading={pending} type="submit">
-        Save website settings
+        Save Website Settings
       </Button>
       <ActionMessage state={state} />
     </form>
@@ -143,7 +143,7 @@ export function WebsiteEnquiryRow({
             type="button"
             variant="secondary"
           >
-            Mark handled
+            Mark Handled
           </Button>
         ) : null}
         <Button
@@ -157,14 +157,14 @@ export function WebsiteEnquiryRow({
       </div>
       <ActionMessage state={state} />
       <ConfirmDialog
-        actionLabel="Delete enquiry"
+        actionLabel="Delete Enquiry"
         description="Delete this enquiry and its contact details permanently? The deletion is audit-logged without copying the details."
         id={`delete-website-enquiry-${enquiry.id}`}
         loading={pending}
         onConfirm={() => handle('delete')}
         onOpenChange={setDeleteOpen}
         open={deleteOpen}
-        title="Delete enquiry"
+        title="Delete Enquiry"
         variant="destructive"
       />
     </li>

@@ -26,14 +26,14 @@ export function GuardVehicleLookup({
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">{t('Vehicle lookup')}</h1>
+        <h1 className="text-title font-semibold">{t('Vehicle Lookup')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Search a registration number to confirm its registered vehicle type and unit. Only verified active vehicles are shown.',
           )}
         </p>
       </header>
-      <Card title={t('Find a registered vehicle')}>
+      <Card title={t('Find a Registered Vehicle')}>
         <form
           className="grid gap-space-4"
           onSubmit={(event) => {
@@ -52,27 +52,27 @@ export function GuardVehicleLookup({
             autoComplete="off"
             autoCapitalize="characters"
             id="vehicle-registration-lookup"
-            label={t('Vehicle registration number')}
+            label={t('Vehicle Registration Number')}
             maxLength={32}
             name="registrationNumber"
             placeholder={t('For example, MH 01 AB 1234')}
             required
           />
           <Button disabled={pending} loading={pending} type="submit">
-            {t('Look up vehicle')}
+            {t('Look up Vehicle')}
           </Button>
         </form>
         {result && !result.ok ? (
           <ErrorPanel
             message={translateFeedback(result.message)}
             referenceId={result.referenceId}
-            title={t('Vehicle lookup failed')}
+            title={t('Vehicle Lookup Failed')}
           />
         ) : null}
         {result?.ok && !result.data ? (
           <ErrorPanel
             message={t('The vehicle lookup returned an invalid response.')}
-            title={t('Vehicle lookup failed')}
+            title={t('Vehicle Lookup Failed')}
           />
         ) : null}
         {result?.ok && result.data?.length ? (

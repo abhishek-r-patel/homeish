@@ -49,7 +49,7 @@ function StaffCheckForm({
     <ModuleActionForm
       action={actions.saveStaffDayCheck}
       idempotent={!check}
-      submitLabel={t(check ? 'Save check' : 'Add check')}
+      submitLabel={t(check ? 'Save Check' : 'Add Check')}
       input={(form, clientRequestId) =>
         vendorStaffDayCheckInputSchema.parse({
           checkId: check?.id ?? null,
@@ -109,7 +109,7 @@ function StaffCheckForm({
           type="number"
           min={1}
           max={31}
-          label={t('Sanctioned days')}
+          label={t('Sanctioned Days')}
           helpText={t('Pre-filled from the contract; change it if needed.')}
           required
           defaultValue={
@@ -124,14 +124,14 @@ function StaffCheckForm({
           type="number"
           min={0}
           max={31}
-          label={t('Actual days worked')}
+          label={t('Actual Days Worked')}
           required
           defaultValue={check?.actual_days.toString() ?? ''}
         />
         <AmountInput
           id={`${id}-contracted`}
           name="contractedAmount"
-          label={t('Contracted amount for the month')}
+          label={t('Contracted Amount for the Month')}
           required
           defaultValue={
             check ? paiseToRupeesInput(check.contracted_amount_paise) : ''
@@ -140,7 +140,7 @@ function StaffCheckForm({
         <AmountInput
           id={`${id}-rate`}
           name="rate"
-          label={t('Deduction per missing day (optional)')}
+          label={t('Deduction per Missing Day (Optional)')}
           helpText={t('Use either a per-day rate or a manual deduction.')}
           defaultValue={
             check
@@ -155,7 +155,7 @@ function StaffCheckForm({
         <AmountInput
           id={`${id}-manual`}
           name="manualDeduction"
-          label={t('Manual deduction (optional)')}
+          label={t('Manual Deduction (Optional)')}
           defaultValue={
             check?.manual_deduction_paise
               ? paiseToRupeesInput(check.manual_deduction_paise)
@@ -165,14 +165,14 @@ function StaffCheckForm({
         <TextInput
           id={`${id}-manual-reason`}
           name="manualDeductionReason"
-          label={t('Reason for manual deduction')}
+          label={t('Reason for Manual Deduction')}
           maxLength={500}
           defaultValue={check?.manual_deduction_reason ?? ''}
         />
         <AmountInput
           id={`${id}-bill`}
           name="billRaised"
-          label={t('Bill raised by the agency (optional)')}
+          label={t('Bill Raised by the Agency (Optional)')}
           defaultValue={
             check?.bill_raised_paise != null
               ? paiseToRupeesInput(check.bill_raised_paise)
@@ -184,7 +184,7 @@ function StaffCheckForm({
         <TextAreaInput
           id={`${id}-edit-reason`}
           name="editReason"
-          label={t('Reason for editing')}
+          label={t('Reason for Editing')}
           helpText={t('This reason is recorded in the audit log.')}
           required
           maxLength={500}
@@ -223,7 +223,7 @@ export function AgencyChecksView({
           <div className="grid gap-space-4">
             {load.data.checks.length === 0 ? (
               <EmptyState
-                title={t('No agency checks yet')}
+                title={t('No Agency Checks Yet')}
                 description={t(
                   load.data.can_manage
                     ? 'Record a month below to compare days worked with the bill.'
@@ -287,7 +287,7 @@ export function AgencyChecksView({
                             })}
                     </p>
                     {load.data.can_manage ? (
-                      <MoreForm label={t('Edit check')}>
+                      <MoreForm label={t('Edit Check')}>
                         <StaffCheckForm
                           check={check}
                           contracts={contracts}
@@ -301,7 +301,7 @@ export function AgencyChecksView({
             )}
             {load.data.can_manage ? (
               pickable.length > 0 ? (
-                <MoreForm label={t('Add an agency check')}>
+                <MoreForm label={t('Add an Agency Check')}>
                   <StaffCheckForm contracts={pickable} actions={actions} />
                 </MoreForm>
               ) : (

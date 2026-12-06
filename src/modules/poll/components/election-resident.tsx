@@ -33,7 +33,7 @@ export function PollElectionNominationForm({
       action={action}
       refresh={refresh}
       idempotent
-      submitLabel={t('Nominate yourself')}
+      submitLabel={t('Nominate Yourself')}
       input={(data) => ({
         electionId: election.id,
         postIds: data.getAll('postIds'),
@@ -41,7 +41,7 @@ export function PollElectionNominationForm({
     >
       <fieldset className="grid gap-space-2">
         <legend className="font-semibold">
-          {t('Choose one or more posts')}
+          {t('Choose One or More Posts')}
         </legend>
         {election.posts.map((post) => (
           <CheckboxInput
@@ -85,7 +85,7 @@ export function PollElectionNominationList({
           {election.stage === 'nominations_open' ? (
             <ModuleActionForm
               action={withdrawPollElectionNominationAction}
-              submitLabel={t('Withdraw nomination')}
+              submitLabel={t('Withdraw Nomination')}
               input={() => nomination.id}
             >
               <p>{t('Withdraw before nominations close.')}</p>
@@ -96,7 +96,7 @@ export function PollElectionNominationList({
               <ModuleActionForm
                 key={supporter.id}
                 action={respondPollElectionSupporterAction}
-                submitLabel={t('Confirm support')}
+                submitLabel={t('Confirm Support')}
                 input={() => ({ supporterId: supporter.id, confirm: true })}
               >
                 <p>{t('Confirm support for this nomination.')}</p>
@@ -119,7 +119,7 @@ export function PollElectionSupportersForm({
   return (
     <ModuleActionForm
       action={addPollElectionSupportersAction}
-      submitLabel={t('Request proposer and seconder')}
+      submitLabel={t('Request Proposer and Seconder')}
       input={(data) => ({
         nominationId,
         proposerUserId: data.get('proposerUserId'),
@@ -129,13 +129,13 @@ export function PollElectionSupportersForm({
       <TextAreaInput
         id={`${id}-proposer`}
         name="proposerUserId"
-        label={t('Proposer user ID')}
+        label={t('Proposer User ID')}
         required
       />
       <TextAreaInput
         id={`${id}-seconder`}
         name="seconderUserId"
-        label={t('Seconder user ID')}
+        label={t('Seconder User ID')}
         required
       />
     </ModuleActionForm>
@@ -156,7 +156,7 @@ export function PollElectionBallotForm({
     <ModuleActionForm
       action={action}
       refresh={refresh}
-      submitLabel={t('Submit secret ballot')}
+      submitLabel={t('Submit Secret Ballot')}
       confirmMessage={t('Submit your unit’s choices? You cannot vote again.')}
       input={(data) => ({
         electionId: election.id,
@@ -192,7 +192,7 @@ export function PollElectionBallotForm({
               id={`nota-${post.id}`}
               name={`post-${post.id}`}
               value="nota"
-              label={t('None of the above')}
+              label={t('None of the Above')}
             />
           </fieldset>
         ))}
@@ -216,7 +216,7 @@ export function PollElectionPostChoiceForm({
   return (
     <ModuleActionForm
       action={choosePollElectionPostAction}
-      submitLabel={t('Choose post')}
+      submitLabel={t('Choose Post')}
       input={(data) => ({
         electionId: election.id,
         candidateUserId,
@@ -226,7 +226,7 @@ export function PollElectionPostChoiceForm({
       <SelectInput
         id="chosen-post"
         name="chosenPostId"
-        label={t('Post to keep')}
+        label={t('Post to Keep')}
         options={election.posts.map((post) => ({
           value: post.id,
           label: post.name,

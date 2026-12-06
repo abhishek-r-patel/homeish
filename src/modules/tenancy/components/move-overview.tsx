@@ -23,7 +23,7 @@ export function TenancyMoveOverview({
   const noc = detail.documents.find((document) => document.kind === 'noc');
   return (
     <>
-      <Card title={t('Request details')}>
+      <Card title={t('Request Details')}>
         <dl className="grid min-w-0 gap-space-3 text-body">
           <div>
             <dt className="text-caption text-ink-muted">{t('Tenant')}</dt>
@@ -31,7 +31,7 @@ export function TenancyMoveOverview({
           </div>
           <div>
             <dt className="text-caption text-ink-muted">
-              {t('Moving window')}
+              {t('Moving Window')}
             </dt>
             <dd>
               {t('{start} to {end}', {
@@ -44,7 +44,7 @@ export function TenancyMoveOverview({
             <>
               <div>
                 <dt className="text-caption text-ink-muted">
-                  {t('Rental agreement expiry')}
+                  {t('Rental Agreement Expiry')}
                 </dt>
                 <dd>
                   {detail.agreement_expires_on
@@ -54,7 +54,7 @@ export function TenancyMoveOverview({
               </div>
               <div>
                 <dt className="text-caption text-ink-muted">
-                  {t('Police-verification proof')}
+                  {t('Police-verification Proof')}
                 </dt>
                 <dd>
                   {t(
@@ -100,7 +100,7 @@ export function TenancyMoveOverview({
           {detail.completed_at ? (
             <div>
               <dt className="text-caption text-ink-muted">
-                {t('Actual completion')}
+                {t('Actual Completion')}
               </dt>
               <dd>{time(detail.completed_at, workspace.timezone)}</dd>
             </div>
@@ -112,7 +112,7 @@ export function TenancyMoveOverview({
           )}
         </p>
       </Card>
-      <Card title={t('Move progress')}>
+      <Card title={t('Move Progress')}>
         <ol className="grid gap-space-3">
           {progress.steps.map((step) => (
             <li
@@ -127,7 +127,7 @@ export function TenancyMoveOverview({
                     required_proofs: 'Required proofs',
                     verification: 'Optional verification',
                     admin_scheduled: 'Administrator scheduling',
-                    actual_completion: 'Actual completion',
+                    actual_completion: 'Actual Completion',
                     core_occupancy: 'Core occupancy updated',
                   }[step.key],
                 )}

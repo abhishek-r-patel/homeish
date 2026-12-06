@@ -43,7 +43,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
     return (
       <ErrorPanel
         message={t('Check the job address.')}
-        title={t('Job not found')}
+        title={t('Job Not Found')}
       />
     );
   }
@@ -108,7 +108,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                 className="w-fit text-body text-brand underline"
                 href={`/admin/jobs/${job.id}/errors.csv`}
               >
-                {t('Download row error report')}
+                {t('Download Row Error Report')}
               </a>
             ) : null}
           </div>

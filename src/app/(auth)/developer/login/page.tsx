@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { DeveloperSignInFlow } from '@/components/auth/developer-sign-in-flow';
 
 export const metadata: Metadata = {
-  title: 'Developer sign in | Homeish',
+  title: 'Developer Sign In | Homeish',
   robots: { index: false, follow: false },
 };
 

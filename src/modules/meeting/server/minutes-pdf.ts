@@ -25,9 +25,9 @@ type PdfWriter = {
 };
 
 export const MEETING_TYPE_LABELS: Readonly<Record<MeetingType, string>> = {
-  agm: 'Annual general meeting',
-  sgm: 'Special general meeting',
-  committee: 'Committee meeting',
+  agm: 'Annual General Meeting',
+  sgm: 'Special General Meeting',
+  committee: 'Committee Meeting',
 };
 
 const OUTCOME_LABELS = {
@@ -38,10 +38,10 @@ const OUTCOME_LABELS = {
 } as const;
 
 const MODE_LABELS = {
-  in_person: 'In person',
+  in_person: 'In Person',
   online: 'Online',
   proxy: 'Proxy',
-  self: 'Self check-in',
+  self: 'Self Check-in',
 } as const;
 
 export function meetingMinutesFileName(title: string) {

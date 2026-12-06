@@ -9,7 +9,7 @@ export default function P60DeveloperFixture() {
   return (
     <main className="mx-auto grid max-w-content-wide gap-space-5 bg-dev-bar p-space-5 text-surface">
       <h1 className="text-title font-semibold">P60 developer workspace</h1>
-      <Card title="Release notes">
+      <Card title="Release Notes">
         <DeveloperPlatformUpdates
           saveAction={async () => ({
             ok: true,
@@ -32,7 +32,7 @@ export default function P60DeveloperFixture() {
           })}
         />
       </Card>
-      <Card title="Usage overview">
+      <Card title="Usage Overview">
         <DeveloperUsageTable
           rows={[
             {

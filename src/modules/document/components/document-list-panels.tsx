@@ -84,7 +84,7 @@ export function DocumentRow({
             })}
             className={linkClass}
           >
-            {t('Versions and details: {title}', { title: document.title })}
+            {t('Versions and Details: {title}', { title: document.title })}
           </a>
         ) : null}
       </div>
@@ -113,7 +113,7 @@ export function DocumentDetailPanel({
   const activeVersions = versions.filter((version) => !version.archived_at);
   return (
     <Card
-      title={t('Version history: {title}', { title: document.title })}
+      title={t('Version History: {title}', { title: document.title })}
       description={t(
         'Every version is kept. Residents see only the latest active version.',
       )}
@@ -144,7 +144,7 @@ export function DocumentDetailPanel({
               <div className="flex flex-wrap items-start gap-space-3">
                 <DocumentDownloadButton
                   versionId={version.id}
-                  label={t('version {number}', {
+                  label={t('Version {number}', {
                     number: version.version_number,
                   })}
                   download={actions.download}
@@ -165,8 +165,8 @@ export function DocumentDetailPanel({
           <div className="grid gap-space-4">
             <div className="grid gap-space-3 medium:grid-cols-2">
               <DocumentFormDialog
-                actionLabel={t('Publish a new version')}
-                title={t('Publish a new version')}
+                actionLabel={t('Publish a New Version')}
+                title={t('Publish a New Version')}
                 triggerVariant="primary"
               >
                 {({ onSaved, onDirtyChange, onPendingChange }) => (
@@ -181,8 +181,8 @@ export function DocumentDetailPanel({
                 )}
               </DocumentFormDialog>
               <DocumentFormDialog
-                actionLabel={t('Edit details')}
-                title={t('Edit details for {title}', { title: document.title })}
+                actionLabel={t('Edit Details')}
+                title={t('Edit Details for {title}', { title: document.title })}
               >
                 {({ onSaved, onDirtyChange, onPendingChange }) => (
                   <DocumentDetailsForm
@@ -205,7 +205,7 @@ export function DocumentDetailPanel({
           href={documentHref(baseHref, { ...selection, document: undefined })}
           className={linkClass}
         >
-          {t('Close version history')}
+          {t('Close Version History')}
         </a>
       </div>
     </Card>

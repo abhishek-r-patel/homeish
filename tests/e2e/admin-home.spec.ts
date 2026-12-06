@@ -15,32 +15,32 @@ test('shows four figures, quick actions, Coming up and both activity lists', asy
     '₹12,500.00',
   );
   await expect(
-    page.getByRole('region', { name: 'Quick actions' }),
-  ).toContainText('Post a notice');
+    page.getByRole('region', { name: 'Quick Actions' }),
+  ).toContainText('Post a Notice');
   await expect(
     page
-      .getByRole('region', { name: 'Coming up' })
+      .getByRole('region', { name: 'Coming Up' })
       .getByRole('link', { name: /Annual general meeting/ }),
   ).toHaveAttribute('href', /\/admin\/meetings\/b1d55fc3/);
-  const attention = page.getByRole('region', { name: 'Needs attention' });
+  const attention = page.getByRole('region', { name: 'Needs Attention' });
   await expect(
-    attention.getByRole('link', { name: /AMC contracts ending soon/ }),
+    attention.getByRole('link', { name: /AMC Contracts Ending Soon/ }),
   ).toHaveAttribute('href', '/admin/amc?status=urgent');
   await expect(
-    attention.getByRole('link', { name: /Payments to confirm/ }),
+    attention.getByRole('link', { name: /Payments to Confirm/ }),
   ).toHaveAttribute('href', '/admin/billing?tab=payments');
   await expect(attention).toContainText('1 out of stock');
-  const activity = page.getByRole('region', { name: 'Society activity' });
+  const activity = page.getByRole('region', { name: 'Society Activity' });
   await expect(activity.getByRole('listitem')).toHaveCount(3);
   await expect(
-    activity.getByRole('link', { name: /New registration/ }),
+    activity.getByRole('link', { name: /New Registration/ }),
   ).toHaveAttribute('href', '/admin/members');
-  const actions = page.getByRole('region', { name: 'Admin actions' });
+  const actions = page.getByRole('region', { name: 'Admin Actions' });
   await expect(actions.getByRole('listitem')).toHaveCount(2);
-  await expect(actions).toContainText('Payment confirmed');
+  await expect(actions).toContainText('Payment Confirmed');
   await expect(actions).toContainText('Committee');
   await expect(
-    page.getByRole('img', { name: 'Collection trend' }),
+    page.getByRole('img', { name: 'Collection Trend' }),
   ).toBeVisible();
   await expect(page.getByRole('img', { name: /Collected %: / })).toBeVisible();
 });
@@ -51,12 +51,12 @@ test('shows the collections holo card and module icons in the admin frame', asyn
   await page.goto('/fixtures/admin-home');
   const today = page.getByRole('region', { name: 'Today' });
   await expect(today.locator('a.holo-surface')).toContainText(
-    'Collected this month',
+    'Collected This Month',
   );
   await expect(today.locator('svg').first()).toBeVisible();
   await expect(
     page
-      .getByRole('region', { name: 'Needs attention' })
+      .getByRole('region', { name: 'Needs Attention' })
       .locator('svg')
       .first(),
   ).toBeVisible();
@@ -74,9 +74,9 @@ test('hides the admin actions feed from committee members', async ({
 }) => {
   await page.goto('/fixtures/admin-home?state=committee');
   await expect(
-    page.getByRole('region', { name: 'Society activity' }),
+    page.getByRole('region', { name: 'Society Activity' }),
   ).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Admin actions' })).toHaveCount(
+  await expect(page.getByRole('region', { name: 'Admin Actions' })).toHaveCount(
     0,
   );
 });
@@ -88,7 +88,7 @@ test('searches and opens quick-create and personal action editing', async ({
   const searchButton = page.getByRole('button', { name: 'Search Homeish' });
   await searchButton.focus();
   await searchButton.press('Control+k');
-  const searchDialog = page.getByRole('dialog', { name: 'Quick jump' });
+  const searchDialog = page.getByRole('dialog', { name: 'Quick Jump' });
   await searchDialog.getByRole('searchbox').fill('billing');
   await expect(
     searchDialog.getByRole('link', { name: /Billing/ }),
@@ -99,24 +99,24 @@ test('searches and opens quick-create and personal action editing', async ({
   ).toBeVisible();
   await searchDialog.getByRole('searchbox').press('ArrowDown');
   await expect(
-    searchDialog.getByRole('link', { name: 'Post a notice' }),
+    searchDialog.getByRole('link', { name: 'Post a Notice' }),
   ).toHaveAttribute('aria-current', 'true');
   await searchDialog.getByRole('searchbox').press('ArrowUp');
   await searchDialog.getByRole('searchbox').press('Enter');
   await expect(page).toHaveURL(/fixtures\/admin-home\?jump=billing/);
 
   await page.goto('/fixtures/admin-home');
-  await page.getByRole('button', { name: 'Quick create' }).click();
-  const createDialog = page.getByRole('dialog', { name: 'Quick create' });
+  await page.getByRole('button', { name: 'Quick Create' }).click();
+  const createDialog = page.getByRole('dialog', { name: 'Quick Create' });
   await expect(
-    createDialog.getByRole('link', { name: 'Post a notice' }),
+    createDialog.getByRole('link', { name: 'Post a Notice' }),
   ).toBeVisible();
   await createDialog.getByRole('button', { name: 'Close dialog' }).click();
 
-  await page.getByRole('button', { name: 'Edit actions' }).click();
-  const editDialog = page.getByRole('dialog', { name: 'Edit quick actions' });
-  await expect(editDialog.getByText('Generate monthly bills')).toBeVisible();
-  await editDialog.getByRole('button', { name: 'Save actions' }).click();
+  await page.getByRole('button', { name: 'Edit Actions' }).click();
+  const editDialog = page.getByRole('dialog', { name: 'Edit Quick Actions' });
+  await expect(editDialog.getByText('Generate Monthly Bills')).toBeVisible();
+  await editDialog.getByRole('button', { name: 'Save Actions' }).click();
   await expect(editDialog).not.toBeVisible();
 });
 
@@ -126,29 +126,29 @@ test('marks failed sections unavailable with a retry instead of showing zero', a
   await page.goto('/fixtures/admin-home?state=unavailable');
   const today = page.getByRole('region', { name: 'Today' });
   await expect(
-    today.getByRole('link', { name: /Open requests.*Unavailable/ }),
+    today.getByRole('link', { name: /Open Requests.*Unavailable/ }),
   ).toHaveAttribute('href', '/admin');
   await expect(
-    today.getByRole('link', { name: /Visitors today/ }),
+    today.getByRole('link', { name: /Visitors Today/ }),
   ).toContainText('12');
-  for (const name of ['Society activity', 'Admin actions']) {
+  for (const name of ['Society Activity', 'Admin Actions']) {
     await expect(
       page.getByRole('region', { name }).getByRole('link', { name: 'Retry' }),
     ).toBeVisible();
   }
   await expect(
     page
-      .getByRole('region', { name: 'Needs attention' })
+      .getByRole('region', { name: 'Needs Attention' })
       .getByRole('link', { name: 'Retry' }),
   ).toHaveCount(3);
 });
 
 test('explains empty, suspended and loading states', async ({ page }) => {
   await page.goto('/fixtures/admin-home?state=empty');
-  await expect(page.getByText('Your week is clear')).toBeVisible();
-  await expect(page.getByText('No recent activity')).toBeVisible();
-  await expect(page.getByText('No admin actions this week')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Visitors today/ })).toHaveCount(
+  await expect(page.getByText('Your Week Is Clear')).toBeVisible();
+  await expect(page.getByText('No Recent Activity')).toBeVisible();
+  await expect(page.getByText('No Admin Actions This Week')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Visitors Today/ })).toHaveCount(
     0,
   );
   await page.goto('/fixtures/admin-home?state=suspended');

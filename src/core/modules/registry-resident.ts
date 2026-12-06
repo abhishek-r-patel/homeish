@@ -211,19 +211,19 @@ export const ResidentModules: Readonly<
       hk_supervisor: [
         {
           href: '/housekeeping/requests/new',
-          label: 'Log a request',
+          label: 'Log a Request',
           permission: 'request:log',
         },
         {
           href: '/housekeeping/rounds',
-          label: 'Daily checks',
+          label: 'Daily Checks',
           permission: 'request:rounds',
         },
       ],
       guard: [
         {
           href: '/guard/rounds',
-          label: 'Daily checks',
+          label: 'Daily Checks',
           permission: 'request:rounds',
         },
       ],
@@ -263,7 +263,7 @@ export const ResidentModules: Readonly<
       guard: [
         {
           href: '/guard/staff',
-          label: 'Staff entry',
+          label: 'Staff Entry',
           permission: 'staff:gate',
         },
       ],

@@ -146,7 +146,7 @@ export default function StaffFixturePage() {
                 setApproved(true),
               )}
               decision="active"
-              label="Approve unit link"
+              label="Approve Unit Link"
               linkId={linkId}
             />
           )}
@@ -209,8 +209,8 @@ export default function StaffFixturePage() {
         <p role="status">Shift status: {shiftStatus}</p>
       </section>
 
-      <section aria-label="Committee view" className="grid gap-space-4">
-        <h2 className="text-heading font-semibold">Committee view</h2>
+      <section aria-label="Committee View" className="grid gap-space-4">
+        <h2 className="text-heading font-semibold">Committee View</h2>
         <StaffNotesPanel
           canManage={false}
           notes={[{ ...initialNote, can_edit: false }]}

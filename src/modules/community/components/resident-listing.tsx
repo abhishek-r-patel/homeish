@@ -109,7 +109,7 @@ export function CommunityListingForm({
     <ModuleActionForm
       action={listing ? actions.updateListing : actions.createListing}
       idempotent={!listing}
-      submitLabel={t(listing ? 'Save changes' : 'Send for review')}
+      submitLabel={t(listing ? 'Save Changes' : 'Send for Review')}
       submitDisabled={photos.uploading}
       onSaved={(data) => {
         const created = listingCreatedSchema.safeParse(data);
@@ -135,7 +135,7 @@ export function CommunityListingForm({
       <RadioGroup
         id={`${id}-type`}
         name={`${id}-type`}
-        label={t('What kind of listing is it?')}
+        label={t('What Kind of Listing Is It?')}
         value={type}
         onChange={(value) =>
           setType(
@@ -161,7 +161,7 @@ export function CommunityListingForm({
       <TextAreaInput
         id={`${id}-description`}
         name="description"
-        label={t('Description (optional)')}
+        label={t('Description (Optional)')}
         rows={4}
         maxLength={COMMUNITY_LISTING_DESCRIPTION_MAX}
         defaultValue={listing?.description ?? ''}
@@ -170,7 +170,7 @@ export function CommunityListingForm({
         <AmountInput
           id={`${id}-price`}
           name="price"
-          label={t('Price (optional)')}
+          label={t('Price (Optional)')}
           defaultValue={rupeeTextFromPaise(listing?.pricePaise ?? null)}
           helpText={t(
             'In rupees. Enter 0 to show it as free. Payment is between you and the buyer.',
@@ -180,7 +180,7 @@ export function CommunityListingForm({
       <TextInput
         id={`${id}-phone`}
         name="contactPhone"
-        label={t('Phone number to share (optional)')}
+        label={t('Phone Number to Share (Optional)')}
         type="tel"
         inputMode="tel"
         autoComplete="tel"
@@ -218,7 +218,7 @@ export function CommunityNewListingView({
       <Link className={COMMUNITY_LINK_CLASS} href="/community/marketplace">
         {t('Back to Marketplace')}
       </Link>
-      <CommunityPageHeader title={t('New listing')} />
+      <CommunityPageHeader title={t('New Listing')} />
       <CommunityListingForm
         actions={actions}
         request={request}
@@ -251,7 +251,7 @@ function ListingAuthorActions({
         {state === 'live' ? (
           <ModuleActionForm
             action={actions.closeListing}
-            submitLabel={t('Mark as closed')}
+            submitLabel={t('Mark as Closed')}
             confirmMessage={t(
               'Close this listing? It leaves the marketplace and no new replies can be sent.',
             )}
@@ -263,7 +263,7 @@ function ListingAuthorActions({
         {canRenewListing(state) && !renewBlocked ? (
           <ModuleActionForm
             action={actions.renewListing}
-            submitLabel={t('Renew for 30 days')}
+            submitLabel={t('Renew for 30 Days')}
             input={input}
           >
             {null}
@@ -272,7 +272,7 @@ function ListingAuthorActions({
         {['pending', 'approved', 'hidden'].includes(listing.status) ? (
           <ModuleActionForm
             action={actions.withdrawListing}
-            submitLabel={t('Delete listing')}
+            submitLabel={t('Delete Listing')}
             confirmMessage={t(
               'Delete this listing? Its replies and photos are deleted too.',
             )}
@@ -339,7 +339,7 @@ export function CommunityListingView({
           />
         ) : null}
         {state === 'expired' ? (
-          <Banner title={t('This listing has expired')} tone="info">
+          <Banner title={t('This Listing Has Expired')} tone="info">
             {t('It is no longer shown in the marketplace.')}
             {listing.mine
               ? ` ${t('Renew it to show it for another 30 days.')}`
@@ -347,7 +347,7 @@ export function CommunityListingView({
           </Banner>
         ) : null}
         {state === 'closed' ? (
-          <Banner title={t('This listing is closed')} tone="info">
+          <Banner title={t('This Listing Is Closed')} tone="info">
             {t('The poster has marked it as done.')}
           </Banner>
         ) : null}
@@ -377,13 +377,13 @@ export function CommunityListingView({
         <CommunityPhotoGallery
           paths={paths}
           photoUrls={photoUrls}
-          label={t('Listing photos')}
+          label={t('Listing Photos')}
         />
       </article>
       {editable && listing.version && (!mute || mute.canEditPending) ? (
         <details className="min-w-0 rounded-md border border-rule p-space-3">
           <summary className="min-h-12 cursor-pointer content-center text-body-strong focus-visible:outline-2 focus-visible:outline-focus">
-            {t('Edit listing')}
+            {t('Edit Listing')}
           </summary>
           <div className="mt-space-3">
             <CommunityListingForm
@@ -407,7 +407,7 @@ export function CommunityListingView({
           targetType="listing"
           targetId={listing.id}
           action={actions.report}
-          noun="listing"
+          noun="Listing"
         />
       ) : null}
       {reportable && mute && !mute.canReport ? (

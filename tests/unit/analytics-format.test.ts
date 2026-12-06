@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatAnalyticsValue,
+  formatAnalyticsItemLabel,
   formatFinancialYear,
   formatGeneratedAt,
   formatPaise,
@@ -51,6 +52,16 @@ describe('P43 report periods', () => {
 });
 
 describe('analytics formatting', () => {
+  it('uses Title Case for displayed English breakdown labels only', () => {
+    expect(formatAnalyticsItemLabel('Awaiting approval')).toBe(
+      'Awaiting Approval',
+    );
+    expect(formatAnalyticsItemLabel('Pest control')).toBe('Pest Control');
+    expect(formatAnalyticsItemLabel('Society staff')).toBe('Society Staff');
+    expect(formatAnalyticsItemLabel('AMC status')).toBe('AMC Status');
+    expect(formatAnalyticsItemLabel('Pest control', 'hi')).toBe('कीट नियंत्रण');
+  });
+
   it('formats money in whole rupees with Indian grouping', () => {
     expect(formatPaise(12_345_600)).toBe('₹1,23,456');
     expect(formatPaise(-50_000)).toBe('-₹500');
