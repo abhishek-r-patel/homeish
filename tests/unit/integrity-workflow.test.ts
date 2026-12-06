@@ -1,4 +1,4 @@
-// Keep scheduled integrity checks pinned to the non-production test database.
+// Keep hosted database workflows pinned to their intended projects and branches.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -21,5 +21,23 @@ describe('database integrity workflow', () => {
     expect(job).toContain('npm run integrity:check');
     expect(job).not.toContain('secrets.SUPABASE_DB_URL');
     expect(job).not.toContain('upload-artifact');
+  });
+});
+
+describe('live fresh install workflow', () => {
+  it('runs only manually from main with a typed confirmation against homeish-live', () => {
+    const workflow = readFileSync(
+      new URL('../../.github/workflows/live-install.yml', import.meta.url),
+      'utf8',
+    );
+
+    expect(workflow).not.toMatch(/^\s+(push|pull_request|schedule):/m);
+    expect(workflow).toContain(
+      "github.ref == 'refs/heads/main' &&\n      inputs.confirm == 'install homeish-live'",
+    );
+    expect(workflow).toContain("expectedProjectRef = 'yhwadldjeyirkgbmoctb'");
+    expect(workflow).toContain('node scripts/db.mjs fresh-install\n');
+    expect(workflow).not.toContain('--wipe-testdb');
+    expect(workflow).not.toContain('upload-artifact');
   });
 });

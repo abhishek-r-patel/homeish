@@ -1,0 +1,82 @@
+name: Live Fresh Install
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "install homeish-live" to install every migration into the empty live database
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-fresh-install
+  cancel-in-progress: false
+
+jobs:
+  live-fresh-install:
+    # Live runs only from CI (AD-14); the installer itself refuses a database that is not empty.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm == 'install homeish-live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.1
+          cache: npm
+      - run: npm ci
+      - name: Confirm the connection targets the homeish-live session pooler
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_CA_CERT: ${{ vars.SUPABASE_DB_CA_CERT }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          const expectedProjectRef = 'yhwadldjeyirkgbmoctb';
+          const value = process.env.SUPABASE_DB_URL;
+          const rootCertificate = process.env.SUPABASE_DB_CA_CERT?.trim();
+          if (!value) {
+            console.error('SUPABASE_DB_URL is not configured.');
+            process.exit(1);
+          }
+          let url;
+          try {
+            url = new URL(value);
+          } catch {
+            console.error('SUPABASE_DB_URL is malformed.');
+            process.exit(1);
+          }
+          if (
+            !['postgres:', 'postgresql:'].includes(url.protocol) ||
+            url.username !== `postgres.${expectedProjectRef}` ||
+            !/^aws-\d+-ap-south-1\.pooler\.supabase\.com$/.test(url.hostname) ||
+            !['', '5432'].includes(url.port)
+          ) {
+            console.error('SUPABASE_DB_URL is not the homeish-live session pooler.');
+            process.exit(1);
+          }
+          if (!rootCertificate?.startsWith('-----BEGIN CERTIFICATE-----') ||
+              !rootCertificate.includes('-----END CERTIFICATE-----')) {
+            console.error('SUPABASE_DB_CA_CERT is not configured as a PEM certificate.');
+            process.exit(1);
+          }
+          console.info('Verified install target: homeish-live.');
+          NODE
+      - name: Install every migration into the empty database
+        run: node scripts/db.mjs fresh-install
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_CA_CERT: ${{ vars.SUPABASE_DB_CA_CERT }}
+          HOMEISH_LIVE_INSTALL: fresh-install
+      - name: Run read-only database integrity checks
+        run: npm run integrity:check
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_CA_CERT: ${{ vars.SUPABASE_DB_CA_CERT }}

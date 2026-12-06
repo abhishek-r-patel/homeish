@@ -190,15 +190,22 @@ CREATE TABLE IF NOT EXISTS supabase_migrations.schema_migrations (
 
 async function assertEmpty(client) {
   const leftovers = (await client.query(LEFTOVERS_SQL)).rows[0];
-  const history = await client.query(
-    `SELECT CASE WHEN to_regclass('supabase_migrations.schema_migrations') IS NULL
-       THEN 0 ELSE (SELECT count(*) FROM supabase_migrations.schema_migrations) END
-       AS history`,
+  // PostgreSQL resolves table names before CASE runs, so a new project without the history table needs two queries.
+  const hasHistory = (
+    await client.query(
+      "SELECT to_regclass('supabase_migrations.schema_migrations') IS NOT NULL AS present",
+    )
+  ).rows[0].present;
+  const history = hasHistory
+    ? (
+        await client.query(
+          'SELECT count(*) AS history FROM supabase_migrations.schema_migrations',
+        )
+      ).rows[0].history
+    : 0;
+  const found = Object.entries({ ...leftovers, history }).filter(
+    ([, count]) => Number(count) !== 0,
   );
-  const found = Object.entries({
-    ...leftovers,
-    history: history.rows[0].history,
-  }).filter(([, count]) => Number(count) !== 0);
   if (found.length > 0) {
     throw new FreshInstallError(
       `The database is not empty (${found.map(([name, count]) => `${name}: ${count}`).join(', ')}).`,
