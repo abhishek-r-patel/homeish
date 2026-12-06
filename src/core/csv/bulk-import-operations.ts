@@ -4,7 +4,10 @@ import { z } from 'zod';
 import { callModuleRpc, parseModuleInput } from '../db/validated-rpc';
 import { AppError, createRequestId, ValidationError } from '../errors';
 import type { ModuleKey } from '../modules';
-import { authorizeRequest } from '../permissions/authorize';
+import {
+  authorizeRequest,
+  type AuthorizationRequirement,
+} from '../permissions/authorize';
 import { enforceRateLimit } from '../rate-limit';
 import { buildRequestContext } from '../tenancy/request-context';
 import {
@@ -69,19 +72,27 @@ const ACCESS: Readonly<
   assets: { moduleKey: 'asset', permission: 'asset:manage' },
 };
 
+// Choosing another society is developer-only; the check itself always runs so
+// a request field can never decide whether authorization happens.
+function importRequirement(
+  kind: BulkImportKind,
+  societyId: string | undefined,
+  write: boolean,
+): AuthorizationRequirement {
+  return societyId === undefined
+    ? {
+        moduleKey: ACCESS[kind].moduleKey,
+        permission: ACCESS[kind].permission,
+        write,
+      }
+    : { developer: true };
+}
+
 async function getImportContext(kind: BulkImportKind, societyId?: string) {
   const context = await buildRequestContext(createRequestId());
   const targetSocietyId = societyId ?? context.societyId;
   if (!targetSocietyId) throw new AppError('FORBIDDEN');
-  if (societyId !== undefined) {
-    if (!context.isDeveloper) throw new AppError('FORBIDDEN');
-  } else {
-    authorizeRequest(context, {
-      moduleKey: ACCESS[kind].moduleKey,
-      permission: ACCESS[kind].permission,
-      write: false,
-    });
-  }
+  authorizeRequest(context, importRequirement(kind, societyId, false));
   const data = await callModuleRpc(
     context,
     'bulk_import_context_get',
@@ -120,17 +131,15 @@ export async function previewBulkImport(input: unknown) {
 
 export async function saveBulkImport(input: unknown) {
   const parsed = parseModuleInput(importInputSchema, input);
+  const requestedSocietyId = parsed.societyId ?? undefined;
   const { context, societyId, data } = await getImportContext(
     parsed.kind,
-    parsed.societyId ?? undefined,
+    requestedSocietyId,
   );
-  if (!parsed.societyId) {
-    authorizeRequest(context, {
-      moduleKey: ACCESS[parsed.kind].moduleKey,
-      permission: ACCESS[parsed.kind].permission,
-      write: true,
-    });
-  }
+  authorizeRequest(
+    context,
+    importRequirement(parsed.kind, requestedSocietyId, true),
+  );
   await enforceRateLimit(
     'otherWritesUserMinute',
     context.userId,
