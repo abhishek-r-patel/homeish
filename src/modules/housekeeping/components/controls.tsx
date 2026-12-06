@@ -131,7 +131,7 @@ export function StockTransactionForm({
           value={kind}
           onChange={(event) => setKind(event.target.value)}
         >
-          <option value="in">{t('Stock in / Opening Stock')}</option>
+          <option value="in">{t('Stock In / Opening Stock')}</option>
           <option value="out">{t('Stock Out / Usage')}</option>
           <option value="adjustment">{t('Adjustment with Reason')}</option>
         </select>

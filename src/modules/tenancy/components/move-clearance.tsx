@@ -54,8 +54,7 @@ function responsibleParties(
     name:
       detail.tenant_membership_id === membershipId
         ? detail.tenant_name
-        : (workspace.tenants.find((item) => item.id === membershipId)?.name ??
-          'Active owner'),
+        : workspace.tenants.find((item) => item.id === membershipId)?.name,
     role:
       detail.tenant_membership_id === membershipId
         ? ('tenant' as const)
@@ -197,7 +196,7 @@ export function MoveClearancePanel({
             onChange={(event) => setResponsibleId(event.currentTarget.value)}
             options={parties.map((item) => ({
               value: item.id,
-              label: `${item.name} (${item.role})`,
+              label: `${item.name ?? t('Active Owner')} (${item.role === 'tenant' ? t('Tenant') : t('Owner')})`,
             }))}
             value={responsibleId}
           />

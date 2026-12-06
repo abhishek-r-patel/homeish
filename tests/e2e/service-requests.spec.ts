@@ -72,7 +72,7 @@ test('resident submits a request and follows its lifecycle accessibly', async ({
 
   const origin = await storageOrigin(page);
   await mockUpload(page, origin);
-  await page.getByLabel('Photos (Optional, up To 3)').setInputFiles(photo);
+  await page.getByLabel('Photos (Optional, Up to 3)').setInputFiles(photo);
   await expect(page.getByText('Request photos uploaded.')).toBeVisible();
   await expect(page.getByText('Photo attached')).toBeVisible();
 

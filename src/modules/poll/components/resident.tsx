@@ -198,12 +198,11 @@ export function PollRepresentativesView({
   representatives: PollRepresentatives & { canSetRepresentative: boolean };
   action: ModuleFormAction;
 }) {
-  const { locale, translate: t } = useUiTranslator();
+  const { translate: t } = useUiTranslator();
   const relationship = (value: string) => {
-    if (locale !== 'hi') return value;
     if (value === 'owner') return t('Owner');
     if (value === 'tenant') return t('Tenant');
-    if (value === 'family') return t('Family member');
+    if (value === 'family') return t('Family Member');
     throw new Error(`Unknown voting relationship: ${value}`);
   };
   const id = useId();

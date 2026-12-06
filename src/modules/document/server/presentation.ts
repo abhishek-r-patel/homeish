@@ -30,7 +30,7 @@ export const DOCUMENT_UNIT_AUDIENCE_LABELS: Record<
   DocumentUnitAudience,
   string
 > = {
-  all_occupants: 'Everyone In the Unit',
+  all_occupants: 'Everyone in the Unit',
   owners_only: 'Unit Owners Only',
 };
 

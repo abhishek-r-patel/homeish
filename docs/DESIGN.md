@@ -361,6 +361,7 @@ Rules:
 ### 6.3 Select, combobox, multi-select
 
 - Native selects on `compact` where the list ≤ 10 options (best mobile UX). For long lists (blocks, units, categories) use a searchable combobox that opens as a **bottom sheet** on `compact` and an anchored popover (same width as trigger) on larger screens.
+- Write fixed English choices in Title Case (for example, "In Progress" and "1st of Each Month"). Keep the submitted value separate from the display label. When a choice includes a name, date, identifier or society-configured wording, use Title Case only for the app-written label and leave the data as supplied.
 - Combobox: type-to-filter, arrow keys, Enter, Escape, announces result count politely. From P62.14 (DD-15) the list shows group headings (for example the block), a visible match count and a check on the chosen item.
 - **Unit picker** is a specialised combobox: block first, then unit; shows "No matching unit" with the CSV-import hint for admins.
 

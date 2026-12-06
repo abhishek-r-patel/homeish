@@ -11,7 +11,11 @@ import {
   SwitchInput,
 } from '../../src/components/ui/choice-controls';
 import { Combobox } from '../../src/components/ui/combobox';
-import { StatusChip, statusMap } from '../../src/components/ui/data-display';
+import {
+  StatusChip,
+  StatusOption,
+  statusMap,
+} from '../../src/components/ui/data-display';
 import { DataTable, SortHeader } from '../../src/components/ui/data-table';
 import {
   DatePicker,
@@ -334,6 +338,18 @@ describe('shared UI controls', () => {
     expect(inProgress).toContain('bg-info-tint');
   });
 
+  it('renders a readable status option without changing the selected value', () => {
+    const filter = render(
+      <select defaultValue="in_progress">
+        <StatusOption status="request.in_progress" value="in_progress" />
+      </select>,
+    );
+
+    expect(filter).toContain(
+      '<option value="in_progress" selected="">In Progress</option>',
+    );
+  });
+
   it('renders reusable cards, tappable list rows, stat tiles and identities', () => {
     const card = render(
       <Card description="Recent Activity" title="Visitors">
@@ -581,6 +597,7 @@ describe('shared UI controls', () => {
     expect(prompt).toContain('Leave Without Saving?');
     expect(prompt).toContain('Your changes will be lost.');
     expect(prompt).toContain('>Leave</span>');
+    expect(date).toContain('Visit date (required)');
     expect(date).toContain('type="date"');
     expect(date).toContain('role="spinbutton"');
     expect(date).toContain('aria-label="Choose a date"');

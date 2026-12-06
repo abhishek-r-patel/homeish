@@ -1,6 +1,6 @@
 // Administration workspace for request triage, logging, categories, reports and daily checks.
 import { FeatureTabs } from '@/components/home/feature-tabs';
-import { StatusChip } from '@/components/ui/data-display';
+import { StatusChip, StatusOption } from '@/components/ui/data-display';
 import { Card, StatTile } from '@/components/ui/record-display';
 import { getFeatureTabs } from '@/core/home/feature-tabs';
 import { formatLocalizedDate, formatLocalizedNumber } from '@/core/i18n/format';
@@ -224,9 +224,11 @@ export async function ServiceRequestAdminScreen({
                 >
                   <option value="">{t('All Statuses')}</option>
                   {serviceRequestStatusSchema.options.map((value) => (
-                    <option key={value} value={value}>
-                      {value.replaceAll('_', ' ')}
-                    </option>
+                    <StatusOption
+                      key={value}
+                      status={`request.${value}`}
+                      value={value}
+                    />
                   ))}
                 </select>
               </label>

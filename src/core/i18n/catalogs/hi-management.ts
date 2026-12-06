@@ -894,7 +894,6 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
     'केवल देखने की समय-सारणी। केवल {unitLabel}, तारीख, समय और स्थिति; किरायेदार की पहचान और निजी दस्तावेज़ शामिल नहीं हैं।',
   'Refresh {label} link': '{label} का लिंक फिर लें',
   'Rental agreement expiry': 'किरायानामे की समाप्ति तारीख',
-  'Rental agreement expiry (required)': 'किरायानामे की समाप्ति तारीख (ज़रूरी)',
   'Rental agreements are always required. Police-verification proof is off by default. Never collect Aadhaar or other government ID copies.':
     'किरायानामा हमेशा ज़रूरी है। पुलिस सत्यापन का प्रमाण शुरू में ज़रूरी नहीं रखा जाता। आधार या दूसरी सरकारी पहचान की प्रतियाँ कभी न लें।',
   'Request timeline': 'अनुरोध का घटनाक्रम',
@@ -1148,6 +1147,8 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Uploaded {date}': '{date} को अपलोड हुआ',
   'Version history: {title}': 'संस्करण इतिहास: {title}',
   'Version {number}': 'संस्करण {number}',
+  Historical: 'पुराना रिकॉर्ड',
+  '(Currently Linked)': '(अभी जुड़ा है)',
   'Versions and details: {title}': 'संस्करण और जानकारी: {title}',
   'What changed (optional)': 'क्या बदला (वैकल्पिक)',
   'Who can view': 'कौन देख सकता है',

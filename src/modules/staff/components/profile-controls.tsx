@@ -21,8 +21,8 @@ const dateClass =
 const EMPLOYMENT_TYPES = [
   ['permanent', 'Permanent'],
   ['contract', 'Contract'],
-  ['daily_wage', 'Daily wage'],
-  ['part_time', 'Part time'],
+  ['daily_wage', 'Daily Wage'],
+  ['part_time', 'Part Time'],
 ] as const;
 
 const WEEKDAYS = [

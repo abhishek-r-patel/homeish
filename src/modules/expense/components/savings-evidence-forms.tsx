@@ -83,15 +83,15 @@ export function ExpenseSavingsEvidenceForm({
           { value: '', label: t('No Source Link') },
           ...workspace.source_choices.entries.map((entry) => ({
             value: `entry:${entry.id}`,
-            label: `${t('Accounts entry')} · ${entry.label}`,
+            label: `${t('Accounts Entry')} · ${entry.label}`,
           })),
           ...workspace.source_choices.vendor_bills.map((bill) => ({
             value: `bill:${bill.id}`,
-            label: `${t('Vendor bill')} · ${bill.label}`,
+            label: `${t('Vendor Bill')} · ${bill.label}`,
           })),
           ...workspace.source_choices.vendor_contracts.map((contract) => ({
             value: `contract:${contract.id}`,
-            label: `${t('Vendor contract')} · ${contract.label}`,
+            label: `${t('Vendor Contract')} · ${contract.label}`,
           })),
         ]}
       />

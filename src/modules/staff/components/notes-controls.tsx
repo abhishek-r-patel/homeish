@@ -17,7 +17,7 @@ const selectClass =
 const dateClass =
   'min-h-12 rounded-md border border-rule px-space-3 focus-visible:outline-2 focus-visible:outline-focus';
 const NOTE_CATEGORIES = [
-  ['training_needed', 'Training needed'],
+  ['training_needed', 'Training Needed'],
   ['warning', 'Warning'],
   ['appraisal', 'Appraisal'],
   ['appreciation', 'Appreciation'],
@@ -105,7 +105,7 @@ function StaffNoteForm({
           <option value="">{t('No Rating')}</option>
           {[1, 2, 3, 4, 5].map((value) => (
             <option key={value} value={value}>
-              {t('{rating} Out Of 5', { rating: value })}
+              {t('{rating} Out of 5', { rating: value })}
             </option>
           ))}
         </select>

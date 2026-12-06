@@ -248,7 +248,7 @@ function ProfileForm({
                   key={field.key}
                   {...common}
                   options={[
-                    { value: '', label: t(NOT_ADDED) },
+                    { value: '', label: t('Not Added') },
                     ...Object.entries(SOCIETY_TYPE_LABELS).map(
                       ([value, label]) => ({ value, label: t(label) }),
                     ),
@@ -261,7 +261,7 @@ function ProfileForm({
                   key={field.key}
                   {...common}
                   options={[
-                    { value: '', label: t(NOT_ADDED) },
+                    { value: '', label: t('Not Added') },
                     ...MONTH_LABELS.map((_, index) => ({
                       value: String(index + 1),
                       label: dates.month(index + 1),

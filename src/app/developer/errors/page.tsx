@@ -1,6 +1,7 @@
 // Search error records and resolve or ignore actionable diagnostics.
 import { ErrorList } from '@/components/developer/error-list';
 import { QueryPagination } from '@/components/developer/query-pagination';
+import { StatusOption } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
 import { Card } from '@/components/ui/record-display';
 import { listDeveloperErrors } from '@/core/developer/log-operations';
@@ -18,9 +19,13 @@ type ErrorLogPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-const errorSources = ['server', 'client', 'job'] as const;
-const errorSeverities = ['critical', 'error', 'warning', 'info'] as const;
-const errorStatuses = ['open', 'resolved', 'ignored'] as const;
+const ERROR_SOURCES = [
+  ['server', 'Server'],
+  ['client', 'Client'],
+  ['job', 'Job'],
+] as const;
+const ERROR_SEVERITIES = ['critical', 'error', 'warning', 'info'] as const;
+const ERROR_STATUSES = ['open', 'resolved', 'ignored'] as const;
 
 export default async function DeveloperErrorsPage({
   searchParams,
@@ -156,10 +161,12 @@ export default async function DeveloperErrorsPage({
               name="severity"
             >
               <option value="">All Severities</option>
-              {errorSeverities.map((severity) => (
-                <option key={severity} value={severity}>
-                  {severity}
-                </option>
+              {ERROR_SEVERITIES.map((severity) => (
+                <StatusOption
+                  key={severity}
+                  status={`severity.${severity}`}
+                  value={severity}
+                />
               ))}
             </select>
           </label>
@@ -175,10 +182,12 @@ export default async function DeveloperErrorsPage({
               name="status"
             >
               <option value="">All Statuses</option>
-              {errorStatuses.map((status) => (
-                <option key={status} value={status}>
-                  {status}
-                </option>
+              {ERROR_STATUSES.map((status) => (
+                <StatusOption
+                  key={status}
+                  status={`error_log.${status}`}
+                  value={status}
+                />
               ))}
             </select>
           </label>
@@ -194,9 +203,9 @@ export default async function DeveloperErrorsPage({
               name="source"
             >
               <option value="">All Sources</option>
-              {errorSources.map((source) => (
+              {ERROR_SOURCES.map(([source, label]) => (
                 <option key={source} value={source}>
-                  {source}
+                  {label}
                 </option>
               ))}
             </select>

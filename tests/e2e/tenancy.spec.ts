@@ -214,6 +214,15 @@ async function attach(page: Page, label = 'Rental Agreement') {
   ).toBeVisible();
 }
 
+test('marks rental agreement expiry as required exactly once', async ({
+  page,
+}) => {
+  await open(page);
+  await expect(
+    page.getByText('Rental Agreement Expiry (required)', { exact: true }),
+  ).toHaveCount(1);
+});
+
 for (const width of [390, 1280]) {
   test(`move-in preserves retry identity and changes access only on actual completion at ${width}px`, async ({
     page,

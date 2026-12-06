@@ -18,16 +18,16 @@ import { billingDate } from './presentation';
 type UnitOption = { id: string; number: string };
 
 const ACTION_TYPES = [
-  ['phone_call', 'Phone call'],
-  ['in_person_discussion', 'In-person discussion'],
+  ['phone_call', 'Phone Call'],
+  ['in_person_discussion', 'In-person Discussion'],
   ['meeting', 'Meeting'],
-  ['other_internal', 'Other internal action'],
+  ['other_internal', 'Other Internal Action'],
 ] as const;
 
 const ACTION_OUTCOMES = [
   ['reached', 'Reached'],
-  ['no_response', 'No response'],
-  ['follow_up_needed', 'Follow-up needed'],
+  ['no_response', 'No Response'],
+  ['follow_up_needed', 'Follow-up Needed'],
   ['resolved', 'Resolved'],
   ['other', 'Other'],
 ] as const;
