@@ -388,8 +388,9 @@ describe('shared UI controls', () => {
     expect(groupedStatTile.match(/<wbr\/>/g)).toHaveLength(5);
     expect(largeStatTile).toContain('break-normal');
     expect(largeStatTile.match(/<wbr\/>/g)).toHaveLength(5);
-    expect(largeStatTile.replace(/<[^>]*>/g, '')).toContain(
-      'Rs. 9876543210987.00',
+    expect(largeStatTile).toContain(
+      '<span>Rs. 98<wbr/></span><span>76<wbr/></span><span>54<wbr/></span>' +
+        '<span>32<wbr/></span><span>10<wbr/></span><span>987.00</span>',
     );
     expect(avatar).toContain('size-24');
     expect(avatar).toContain('AP');
