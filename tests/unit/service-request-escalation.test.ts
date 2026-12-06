@@ -4,11 +4,11 @@ import {
   buildServiceRequestEscalationEmail,
   deliverServiceRequestEscalationEmails,
   type ServiceRequestEscalationEmail,
-} from '../../src/core/service-requests/escalation';
+} from '../../src/modules/service-requests/server/escalation';
 import {
   serviceRequestCategoryInputSchema,
   serviceRequestEscalationSettingsInputSchema,
-} from '../../src/core/service-requests/validation';
+} from '../../src/modules/service-requests/schemas/record-validation';
 
 function recipient(
   index: number,

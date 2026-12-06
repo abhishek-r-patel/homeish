@@ -6,7 +6,7 @@ import {
   renderBillPdf,
   renderReceiptPdf,
   toCsv,
-} from '../../src/core/billing/documents';
+} from '../../src/modules/billing/server/documents';
 import {
   billDisplayStatus,
   formatBillingDate,
@@ -14,12 +14,12 @@ import {
   formatRupees,
   isUuid,
   todayInTimeZone,
-} from '../../src/core/billing/format';
+} from '../../src/modules/billing/server/format';
+import { billingBillDetailsSchema } from '../../src/modules/billing/schemas/validation';
 import {
-  billingBillDetailsSchema,
   billingReceiptSchema,
   exportJobSchema,
-} from '../../src/core/billing/validation';
+} from '../../src/modules/billing/schemas/report-validation';
 import { notificationPath } from '../../src/core/notifications/links';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';

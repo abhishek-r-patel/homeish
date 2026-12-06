@@ -1,12 +1,12 @@
 // Let administrators choose which analytics the committee dashboard shows.
-import { AnalyticsSettingsView } from '@/components/analytics/settings';
-import { AnalyticsRouteState } from '@/components/analytics/shared';
+import { AnalyticsSettingsView } from '@/modules/analytics/components/settings';
+import { AnalyticsRouteState } from '@/modules/analytics/components/shared';
 import { updateAnalyticsSettingsAction } from '@/app/(admin)/admin/analytics/actions';
-import { getAnalyticsSettings } from '@/core/analytics/operations';
-import { loadAnalyticsPage } from '@/core/analytics/page-access';
+import { getAnalyticsSettings } from '@/modules/analytics/server/operations';
+import { loadAnalyticsPage } from '@/modules/analytics/server/page-access';
 
 export const metadata = {
-  title: 'Analytics settings | Homeish',
+  title: 'Analytics Settings | Homeish',
   robots: { index: false, follow: false },
 };
 

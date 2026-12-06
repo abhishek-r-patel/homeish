@@ -6,8 +6,10 @@ playwright-report/
 test-results/
 .vercel/
 .turbo/
+.repowise/
 *.tsbuildinfo
 .env*
 !.env.example
 !.env.backup.example
 supabase/.temp/
+certificates/

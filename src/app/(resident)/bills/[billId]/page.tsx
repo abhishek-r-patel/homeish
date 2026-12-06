@@ -1,10 +1,14 @@
 // Resident bill detail with line items and PDF download.
 import { notFound } from 'next/navigation';
-import { BillDetail } from '@/components/billing/bill-detail';
-import { isUuid, todayInTimeZone } from '@/core/billing/format';
-import { getBillingBill, getResidentBilling } from '@/core/billing/operations';
+import { BillDetail } from '@/modules/billing/components/bill-detail';
+import { isUuid, todayInTimeZone } from '@/modules/billing/server/format';
+import {
+  getBillingBill,
+  getResidentBilling,
+} from '@/modules/billing/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { recordBillShareAction } from '../actions';
 
 export const metadata = {
   title: 'Bill | Homeish',
@@ -30,6 +34,7 @@ export default async function ResidentBillPage({
       backLabel={translateMessage(locale, 'Bills')}
       bill={bill}
       ledgerHref="/bills?tab=ledger"
+      shareAction={recordBillShareAction}
       today={todayInTimeZone(billing.timezone)}
     />
   );

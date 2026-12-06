@@ -5,7 +5,7 @@ import {
   getAmcWorkspace,
   filterAmcContracts,
   amcCsv,
-} from '@/core/amc/operations';
+} from '@/modules/amc/server/operations';
 import { parseModuleInput } from '@/core/db/validated-rpc';
 export async function GET(request: Request) {
   return runDownloadRoute(request, '/api/amc/export', async () => {

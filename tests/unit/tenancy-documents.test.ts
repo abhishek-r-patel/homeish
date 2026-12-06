@@ -12,11 +12,11 @@ import type { RequestContext } from '../../src/core/tenancy/request-context';
 import {
   tenancyNocPdf,
   tenancyNocText,
-} from '../../src/core/tenancy/moves/documents';
+} from '../../src/modules/tenancy/server/moves/documents';
 import {
   tenancyNocPreparationSchema,
   type TenancyNocSnapshot,
-} from '../../src/core/tenancy/moves/validation';
+} from '../../src/modules/tenancy/schemas/moves/validation';
 
 const privilegedMocks = vi.hoisted(() => ({
   download: vi.fn(),
@@ -31,7 +31,7 @@ vi.mock('../../src/core/privileged/server-client', () => ({
 vi.mock('../../src/core/db/untyped-rpc', () => ({
   invokeUntypedRpc: privilegedMocks.rpc,
 }));
-import { storePreparedTenancyNoc } from '../../src/core/tenancy/moves/files';
+import { storePreparedTenancyNoc } from '../../src/modules/tenancy/server/moves/files';
 import { attestTenancyNocPrivileged } from '../../src/core/privileged/tenancy';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';

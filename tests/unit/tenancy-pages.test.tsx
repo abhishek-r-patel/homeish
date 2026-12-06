@@ -4,31 +4,50 @@ import { AppError } from '../../src/core/errors';
 import type {
   TenancyPage,
   TenancyWorkspace,
-} from '../../src/core/tenancy/moves/validation';
+} from '../../src/modules/tenancy/schemas/moves/validation';
 
 const mocks = vi.hoisted(() => ({
   workspace: vi.fn<(includeTargets?: boolean) => Promise<TenancyWorkspace>>(),
   list: vi.fn<() => Promise<TenancyPage>>(),
   detail: vi.fn(),
+  progress: vi.fn(),
+  handovers: vi.fn(),
+  handoverDetail: vi.fn(),
+  unitHandovers: vi.fn(),
   routeState: vi.fn(() => null),
   workspaceView: vi.fn(() => null),
   moveView: vi.fn(() => null),
 }));
 vi.mock('server-only', () => ({}));
-vi.mock('../../src/core/tenancy/moves/operations', () => ({
+vi.mock('../../src/modules/tenancy/server/moves/operations', () => ({
   getTenancyWorkspace: mocks.workspace,
   listTenancyMoves: mocks.list,
   getTenancyMove: mocks.detail,
+  getTenancyMoveProgress: mocks.progress,
 }));
-vi.mock('../../src/components/tenancy/workspace', () => ({
-  TenancyRouteState: mocks.routeState,
-  TenancyWorkspaceView: mocks.workspaceView,
+vi.mock(
+  '../../src/modules/tenancy/server/transfers/clearance-operations',
+  () => ({
+    listClearanceHandovers: mocks.handovers,
+    getClearanceHandover: mocks.handoverDetail,
+  }),
+);
+vi.mock('../../src/modules/structure/server/handover-operations', () => ({
+  getUnitHandoverWorkspace: mocks.unitHandovers,
+}));
+vi.mock('../../src/modules/tenancy/components/workspace', () => ({
   TenancyMoveView: mocks.moveView,
+}));
+vi.mock('../../src/modules/tenancy/components/schedule', () => ({
+  TenancyWorkspaceView: mocks.workspaceView,
+}));
+vi.mock('../../src/modules/tenancy/components/route-state', () => ({
+  TenancyRouteState: mocks.routeState,
 }));
 import {
   TenancyDetailPage,
   TenancyIndexPage,
-} from '../../src/components/tenancy/server-pages';
+} from '../../src/modules/tenancy/components/server-pages';
 
 const moveId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';
 const workspace: TenancyWorkspace = {
@@ -49,6 +68,30 @@ beforeEach(() => {
   vi.resetAllMocks();
   mocks.workspace.mockResolvedValue(workspace);
   mocks.list.mockResolvedValue({ items: [], total: 0, limit: 25, offset: 0 });
+  mocks.progress.mockResolvedValue({
+    move_id: moveId,
+    version: 3,
+    steps: [],
+    verification_tracking_enabled: false,
+    verification: { status: null, checked_on: null, reference: null },
+    agreement: { type: null, starts_on: null, expires_on: null },
+  });
+  mocks.handovers.mockResolvedValue({
+    items: [],
+    total: 0,
+    limit: 25,
+    offset: 0,
+  });
+  mocks.unitHandovers.mockResolvedValue({
+    can_manage: false,
+    today: '2026-11-15',
+    template: { items: [], version: 0, updated_at: null },
+    parties: [],
+    moves: [],
+    transfer_cases: [],
+    readings: [],
+    handovers: [],
+  });
 });
 
 describe('moving screen boundaries', () => {

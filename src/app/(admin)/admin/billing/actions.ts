@@ -5,17 +5,25 @@ import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
 import {
   addBillingFine,
+  acknowledgeBillingInterest,
+  cancelBillingPaymentPlan,
   confirmBillingPayment,
+  confirmTenantMoveIn,
+  estimateBilling,
   exportBillingReport,
   generateBillingBills,
   recordBillingPayment,
   previewBillingBills,
+  saveBillingPaymentPlan,
+  saveBillingRecoveryAction,
+  saveBillingInterestRate,
   rejectBillingPayment,
+  recordBillShare,
   saveBillingCharge,
   updateBillingSettings,
   updateBillingPaymentDetails,
   waiveBillingBill,
-} from '@/core/billing/operations';
+} from '@/modules/billing/server/operations';
 
 function value(formData: FormData, key: string): string {
   const input = formData.get(key);
@@ -72,12 +80,48 @@ export async function updateBillingSettingsAction(formData: FormData) {
       {
         dueDay: value(formData, 'dueDay'),
         rounding: value(formData, 'rounding'),
+        billEmailOnPublish: formData.get('billEmailOnPublish') === 'true',
         expectedUpdatedAt: value(formData, 'expectedUpdatedAt'),
       },
       requestId,
     );
     revalidatePath('/admin/billing');
     return { data: result, message: 'Society billing preferences saved.' };
+  });
+}
+
+export async function recordBillShareAction(formData: FormData) {
+  return runServerAction('billing.bill.share', async (requestId) => {
+    const result = await recordBillShare(
+      {
+        billId: value(formData, 'billId'),
+        channel: value(formData, 'channel'),
+      },
+      requestId,
+    );
+    return { data: result, message: 'Share started.' };
+  });
+}
+
+export async function acknowledgeBillingInterestAction() {
+  return runServerAction('billing.interest.acknowledge', async (requestId) => {
+    const result = await acknowledgeBillingInterest(requestId);
+    revalidatePath('/admin/billing');
+    return { data: result, message: 'Interest warning acknowledged.' };
+  });
+}
+
+export async function saveBillingInterestRateAction(formData: FormData) {
+  return runServerAction('billing.interest.save', async (requestId) => {
+    const result = await saveBillingInterestRate(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    return {
+      data: result,
+      message: 'Interest mode and rate history saved.',
+    };
   });
 }
 
@@ -114,6 +158,9 @@ export async function saveBillingChargeAction(formData: FormData) {
         name: value(formData, 'name'),
         method: value(formData, 'method'),
         amountRupees: value(formData, 'amountRupees'),
+        eligibility: value(formData, 'eligibility') || 'all',
+        percentRate: value(formData, 'percentRate'),
+        baseChargeTypeId: value(formData, 'baseChargeTypeId') || null,
         active: value(formData, 'active') === 'true',
         expectedUpdatedAt: value(formData, 'expectedUpdatedAt') || null,
       },
@@ -138,6 +185,28 @@ export async function updateBillingPaymentDetailsAction(formData: FormData) {
     revalidatePath('/admin/billing');
     return { data: result.details, message: result.message };
   });
+}
+
+export async function estimateBillingAction(formData: FormData) {
+  return runServerAction('billing.estimate', async (requestId) => ({
+    data: await estimateBilling(jsonValue(formData, 'input'), requestId),
+  }));
+}
+
+export async function confirmTenantMoveInAction(formData: FormData) {
+  return runServerAction(
+    'billing.occupancy.confirmMoveIn',
+    async (requestId) => {
+      await confirmTenantMoveIn(
+        {
+          occupantId: value(formData, 'occupantId'),
+          moveInOn: value(formData, 'moveInOn'),
+        },
+        requestId,
+      );
+      return 'Actual move-in date confirmed for billing.';
+    },
+  );
 }
 
 export async function addBillingFineAction(formData: FormData) {
@@ -174,6 +243,49 @@ export async function waiveBillingBillAction(formData: FormData) {
     return {
       data: result,
       message: cancel ? 'Bill cancelled.' : 'Waiver applied.',
+    };
+  });
+}
+
+export async function saveBillingPaymentPlanAction(formData: FormData) {
+  return runServerAction('billing.paymentPlan.save', async (requestId) => {
+    const result = await saveBillingPaymentPlan(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    return {
+      data: result,
+      message: value(formData, 'id')
+        ? 'Payment plan updated.'
+        : 'Payment plan created.',
+    };
+  });
+}
+
+export async function cancelBillingPaymentPlanAction(formData: FormData) {
+  return runServerAction('billing.paymentPlan.cancel', async (requestId) => {
+    const result = await cancelBillingPaymentPlan(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    return { data: result, message: 'Payment plan cancelled and retained.' };
+  });
+}
+
+export async function saveBillingRecoveryActionAction(formData: FormData) {
+  return runServerAction('billing.recoveryAction.save', async (requestId) => {
+    const result = await saveBillingRecoveryAction(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    return {
+      data: result,
+      message: value(formData, 'id')
+        ? 'Recovery action updated.'
+        : 'Recovery action saved.',
     };
   });
 }

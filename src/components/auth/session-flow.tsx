@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import {
   signOutAction,
   switchSocietyAction,
@@ -18,6 +18,7 @@ import {
   translateKnownAuthResponse,
 } from '../../core/i18n/catalogs/hi-auth';
 import type { MessageValues } from '../../core/i18n/messages';
+import { resolveStartingPlace } from '../../core/tenancy/starting-place';
 import { useLanguage } from '../language-provider';
 import { Banner } from '../ui/feedback';
 import { Button } from '../ui/button';
@@ -165,7 +166,7 @@ export function SocietyPicker({
           {t('Society selection')}
         </p>
         <h1 className="text-heading font-semibold">
-          {t('Choose your society')}
+          {t('Choose Your Society')}
         </h1>
         <p className="text-body text-ink-muted">
           {t('You’re signed in as {name}. Choose where you want to continue.', {
@@ -182,7 +183,7 @@ export function SocietyPicker({
         translateResponse={translateResponse}
       />
       <SignOutButton
-        label={t('Sign out')}
+        label={t('Sign Out')}
         onSignOut={signOut}
         pending={pending}
       />
@@ -208,6 +209,25 @@ export function CurrentSession({
     translateKnownAuthResponse(locale, source, translate);
   const { chooseSociety, notice, pending, signOut } = useSessionActions();
   const [showSocieties, setShowSocieties] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    let lastUsed: string | null = null;
+    try {
+      lastUsed = window.localStorage.getItem(
+        `homeish:last-place:${activeSociety.id}`,
+      );
+    } catch (error) {
+      console.warn('Could not read the last Homeish place.', error);
+    }
+    router.replace(
+      resolveStartingPlace(
+        activeSociety.roles,
+        session.startingPlace,
+        lastUsed,
+      ),
+    );
+  }, [activeSociety.id, activeSociety.roles, router, session.startingPlace]);
 
   return (
     <div className="grid gap-space-5">
@@ -234,7 +254,7 @@ export function CurrentSession({
       {pendingSocieties.length > 0 ? (
         <section className="grid gap-space-2" aria-labelledby="pending-heading">
           <h2 id="pending-heading" className="text-body-strong">
-            {t('Waiting for approval')}
+            {t('Waiting for Approval')}
           </h2>
           <p className="text-caption text-ink-muted">
             {pendingSocieties.map(({ name }) => name).join(', ')}
@@ -244,7 +264,7 @@ export function CurrentSession({
       {activeSocieties.length > 1 ? (
         <section className="grid gap-space-3" aria-labelledby="switch-heading">
           <h2 id="switch-heading" className="text-body-strong">
-            {t('Switch society')}
+            {t('Switch Society')}
           </h2>
           {showSocieties ? (
             <SocietyOptions
@@ -260,7 +280,7 @@ export function CurrentSession({
               onClick={() => setShowSocieties(true)}
               variant="secondary"
             >
-              {t('Choose another society')}
+              {t('Choose Another Society')}
             </Button>
           )}
         </section>
@@ -273,8 +293,24 @@ export function CurrentSession({
           Open Developer Console
         </Link>
       ) : null}
+      {session.officerAssignments.length ? (
+        <section className="grid gap-space-2">
+          <h2 className="text-body-strong">
+            {t('Returning Officer Assignments')}
+          </h2>
+          {session.officerAssignments.map((assignment) => (
+            <Link
+              key={assignment.election_id}
+              className="text-brand underline"
+              href={`/elections/${assignment.election_id}/officer`}
+            >
+              {assignment.title}
+            </Link>
+          ))}
+        </section>
+      ) : null}
       <SignOutButton
-        label={t('Sign out')}
+        label={t('Sign Out')}
         onSignOut={signOut}
         pending={pending}
       />
@@ -300,12 +336,12 @@ export function MembershipStatus({
     <div className="grid gap-space-5">
       <div className="grid gap-space-2">
         <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-          {waiting ? t('Waiting for approval') : t('No society access')}
+          {waiting ? t('Waiting for Approval') : t('No society access')}
         </p>
         <h1 className="text-heading font-semibold">
           {waiting
-            ? t('Your request is pending')
-            : t('No society is linked yet')}
+            ? t('Your Request Is Pending')
+            : t('No Society Is Linked Yet')}
         </h1>
         <p className="text-body text-ink-muted">
           {waiting
@@ -328,19 +364,35 @@ export function MembershipStatus({
           ))}
         </ul>
       ) : null}
+      {session.officerAssignments.length ? (
+        <section className="grid gap-space-2">
+          <h2 className="text-body-strong">
+            {t('Returning Officer Assignments')}
+          </h2>
+          {session.officerAssignments.map((assignment) => (
+            <Link
+              key={assignment.election_id}
+              className="text-brand underline"
+              href={`/elections/${assignment.election_id}/officer`}
+            >
+              {assignment.title}
+            </Link>
+          ))}
+        </section>
+      ) : null}
       <ActionNotice state={notice} translateResponse={translateResponse} />
       <SignOutButton
-        label={t('Sign out')}
+        label={t('Sign Out')}
         onSignOut={signOut}
         pending={pending}
       />
       {!waiting ? (
         <Link className="text-caption text-brand underline" href="/register">
-          {t('Request access with a society code')}
+          {t('Request Access with a Society Code')}
         </Link>
       ) : null}
       <Link className="text-caption text-brand underline" href="/login">
-        {t('Sign in with a different email')}
+        {t('Sign In with a Different Email')}
       </Link>
     </div>
   );

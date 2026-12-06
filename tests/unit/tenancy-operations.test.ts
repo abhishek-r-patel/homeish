@@ -7,19 +7,21 @@ import { MODULE_REGISTRY } from '../../src/core/modules';
 import { SOCIETY_ROLES } from '../../src/core/permissions';
 import {
   tenancyDocumentInputSchema,
+  tenancyAgreementMetadataInputSchema,
   tenancyDuesSchema,
   tenancyMoveInputSchema,
   tenancyListSearchSchema,
   tenancyMoveDetailSchema,
   tenancyWorkspaceSchema,
-} from '../../src/core/tenancy/moves/validation';
+  tenancyVerificationInputSchema,
+} from '../../src/modules/tenancy/schemas/moves/validation';
 import {
   formatTenancyBalance,
   formatTenancyDate,
   formatTenancyTimestamp,
   tenancyProofsReady,
   tenancyTenantChoices,
-} from '../../src/core/tenancy/moves/presentation';
+} from '../../src/modules/tenancy/server/moves/presentation';
 
 const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
@@ -38,7 +40,7 @@ vi.mock('../../src/core/db/untyped-rpc', () => ({
 vi.mock('../../src/core/rate-limit', () => ({
   enforceRateLimit: mocks.enforceRateLimit,
 }));
-vi.mock('../../src/core/tenancy/moves/files', () => ({
+vi.mock('../../src/modules/tenancy/server/moves/files', () => ({
   storePreparedTenancyNoc: mocks.storePreparedTenancyNoc,
 }));
 vi.mock('../../src/core/privileged', () => ({
@@ -56,7 +58,7 @@ import {
   listTenancyMoves,
   issueTenancyNoc,
   saveTenancySettings,
-} from '../../src/core/tenancy/moves/operations';
+} from '../../src/modules/tenancy/server/moves/operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const moveId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';
@@ -244,7 +246,15 @@ const operationCases = [
     name: 'settings',
     permissions: ['tenancy:manage'],
     run: () =>
-      saveTenancySettings({ policeVerificationRequired: true }, requestId),
+      saveTenancySettings(
+        {
+          policeVerificationRequired: true,
+          verificationTrackingEnabled: false,
+          clearanceHandoverBasis: 'bills',
+          clearanceAgreementEvidence: 'admin_note',
+        },
+        requestId,
+      ),
     result: null,
   },
 ];
@@ -268,10 +278,14 @@ describe('tenancy operation boundaries', () => {
       );
       it(`${allowed ? 'allows' : 'denies'} ${role} to ${operation.name}`, async () => {
         mocks.buildRequestContext.mockResolvedValue(context({ roles: [role] }));
-        mocks.invokeUntypedRpc.mockResolvedValue(operation.result);
+        mocks.invokeUntypedRpc.mockImplementation(async (_db, name) =>
+          name === 'module_setting_access_list' ? [] : operation.result,
+        );
         if (allowed) {
           await operation.run();
-          expect(mocks.invokeUntypedRpc).toHaveBeenCalledOnce();
+          expect(mocks.invokeUntypedRpc).toHaveBeenCalledTimes(
+            operation.name === 'workspace' && role === 'admin' ? 2 : 1,
+          );
         } else {
           await expect(operation.run()).rejects.toMatchObject({
             code: 'FORBIDDEN',
@@ -609,5 +623,45 @@ describe('tenancy inputs', () => {
         }).success,
       ).toBe(false);
     }
+  });
+
+  it('limits optional tenancy metadata to approved tracking values without identity copies', () => {
+    expect(
+      tenancyVerificationInputSchema.parse({
+        moveId,
+        expectedVersion: 4,
+        status: 'verified',
+        recordedOn: '2026-11-22',
+        reference: 'Police receipt 123',
+      }),
+    ).toMatchObject({ status: 'verified' });
+    expect(
+      tenancyVerificationInputSchema.safeParse({
+        moveId,
+        expectedVersion: 4,
+        status: 'compliant',
+        recordedOn: '2026-11-22',
+        reference: '123',
+      }).success,
+    ).toBe(false);
+    expect(
+      tenancyAgreementMetadataInputSchema.safeParse({
+        moveId,
+        expectedVersion: 4,
+        agreementType: 'company_lease',
+        startsOn: '2026-11-01',
+        expiresOn: '2027-10-31',
+      }).success,
+    ).toBe(true);
+    expect(
+      tenancyAgreementMetadataInputSchema.safeParse({
+        moveId,
+        expectedVersion: 4,
+        agreementType: 'company_lease',
+        startsOn: '2026-11-01',
+        expiresOn: '2027-10-31',
+        identityDocument: 'forbidden.pdf',
+      }).success,
+    ).toBe(false);
   });
 });

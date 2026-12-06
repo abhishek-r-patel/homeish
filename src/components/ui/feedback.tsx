@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FocusEvent, ReactNode } from 'react';
+import { RiCloseLine } from '@remixicon/react';
 import { Button } from './button';
 import { useUiTranslator } from './language';
 
@@ -63,16 +64,7 @@ export function Banner({
         <Button
           aria-label={translate('Dismiss message')}
           iconOnly
-          leadingIcon={
-            <svg fill="none" viewBox="0 0 24 24">
-              <path
-                d="m6 6 12 12M18 6 6 18"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="2"
-              />
-            </svg>
-          }
+          leadingIcon={<RiCloseLine aria-hidden="true" />}
           onClick={onDismiss}
           variant="tertiary"
         />
@@ -143,16 +135,7 @@ export function Toast({
       <Button
         aria-label={translate('Dismiss notification')}
         iconOnly
-        leadingIcon={
-          <svg fill="none" viewBox="0 0 24 24">
-            <path
-              d="m6 6 12 12M18 6 6 18"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeWidth="2"
-            />
-          </svg>
-        }
+        leadingIcon={<RiCloseLine aria-hidden="true" />}
         onClick={onDismiss}
         variant="tertiary"
       />
@@ -195,7 +178,7 @@ export function ErrorSummary({ errors, title }: ErrorSummaryProps) {
       tabIndex={-1}
     >
       <h2 className="text-subheading" id={`${id}-title`}>
-        {title ?? translate('There is a problem')}
+        {title ?? translate('There Is a Problem')}
       </h2>
       <ul className="mt-space-2 list-inside list-disc">
         {errors.map((error) => (
@@ -233,7 +216,7 @@ export function ErrorPanel({
       role="alert"
     >
       <h2 className="text-heading" id={`${id}-title`}>
-        {title ?? translate('We could not complete that request')}
+        {title ?? translate('We Could Not Complete That Request')}
       </h2>
       <p className="text-body">{message}</p>
       {referenceId ? (
@@ -301,6 +284,14 @@ export function Skeleton({ label, rows = 3 }: SkeletonProps) {
       </div>
       <span className="sr-only">{loadingLabel}</span>
     </div>
+  );
+}
+
+export function RouteLoading() {
+  return (
+    <section className="mx-auto grid min-h-80 w-full max-w-content-default content-start px-space-4 py-space-6">
+      <Skeleton rows={6} />
+    </section>
   );
 }
 

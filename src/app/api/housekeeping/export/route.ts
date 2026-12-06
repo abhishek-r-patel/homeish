@@ -1,10 +1,10 @@
 // Download inventory reports only after checking society, module and role access.
 import { runDownloadRoute } from '@/core/files/download';
-import { getInventoryReport } from '@/core/housekeeping/operations';
+import { getInventoryReport } from '@/modules/housekeeping/server/operations';
 import {
   inventoryReportCsv,
   inventoryReportKindSchema,
-} from '@/core/housekeeping/reports';
+} from '@/modules/housekeeping/server/reports';
 import { ValidationError } from '@/core/errors';
 
 export async function GET(request: Request) {

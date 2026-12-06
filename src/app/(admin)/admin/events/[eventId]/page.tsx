@@ -1,11 +1,9 @@
 // Show event details, totals, RSVPs and the publish, cancel and delete actions.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { EventRouteState } from '@/components/event/shared';
-import {
-  EventAdminDetailView,
-  type EventAdminActions,
-} from '@/components/event/admin';
+import { EventRouteState } from '@/modules/event/components/shared';
+import { EventAdminDetailView } from '@/modules/event/components/admin';
+import type { EventAdminActions } from '@/modules/event/components/admin-lifecycle';
 import {
   cancelEventAction,
   deleteEventDraftAction,
@@ -14,11 +12,11 @@ import {
 import {
   getEventAdminDetail,
   getEventBlockOptions,
-} from '@/core/event/operations';
-import { loadEventPage } from '@/core/event/page-access';
+} from '@/modules/event/server/operations';
+import { loadEventPage } from '@/modules/event/server/page-access';
 
 export const metadata = {
-  title: 'Event details | Homeish',
+  title: 'Event Details | Homeish',
   robots: { index: false, follow: false },
 };
 

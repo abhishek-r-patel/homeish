@@ -1,6 +1,6 @@
 // Exercise the resident listing, reply and report journeys and the administrator review, removal and mute journeys with synthetic actions.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from './fixtures';
+import { confirmDialogAction, expect, test, type Page } from './fixtures';
 
 async function expectNoViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page })
@@ -32,36 +32,36 @@ test('resident lists an item, replies to a listing and reports it', async ({
   await page.getByLabel('Fixture screen').selectOption('listing-new');
   await expectNoViolations(page);
 
-  await page.getByText('Free to a good home', { exact: true }).click();
+  await page.getByText('Free to a Good Home', { exact: true }).click();
   await expect(
-    page.getByRole('radio', { name: 'Free to a good home' }),
+    page.getByRole('radio', { name: 'Free to a Good Home' }),
   ).toBeChecked();
   await page.getByLabel('Title (required)').fill('Box of storybooks');
   await page
-    .getByLabel('Description (optional)')
+    .getByLabel('Description (Optional)')
     .fill('Twenty picture books for ages 4 to 7.');
-  await page.getByRole('button', { name: 'Send for review' }).click();
-  await expectFormSuccess(page, 'Send for review');
+  await page.getByRole('button', { name: 'Send for Review' }).click();
+  await expectFormSuccess(page, 'Send for Review');
 
   await page.getByLabel('Fixture screen').selectOption('listing-pending');
-  await expect(page.getByText('Awaiting review').first()).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Send reply' })).toHaveCount(0);
+  await expect(page.getByText('Awaiting Review').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Send Reply' })).toHaveCount(0);
 
   await page.getByLabel('Fixture screen').selectOption('listing');
   await expect(page.getByText('+91 98765 43210')).toBeVisible();
   await expectNoViolations(page);
-  await page.getByLabel('Your reply').fill('Is the chair still available?');
-  await page.getByRole('button', { name: 'Send reply' }).click();
-  await expectFormSuccess(page, 'Send reply');
+  await page.getByLabel('Your Reply').fill('Is the chair still available?');
+  await page.getByRole('button', { name: 'Send Reply' }).click();
+  await expectFormSuccess(page, 'Send Reply');
 
-  const reportSummary = page.getByText('Report this listing', { exact: true });
+  const reportSummary = page.getByText('Report This Listing', { exact: true });
   const report = page.locator('details').filter({ has: reportSummary });
   await reportSummary.click();
-  await report.getByText('Looks like a scam', { exact: true }).click();
+  await report.getByText('Looks Like a Scam', { exact: true }).click();
   await expect(
-    report.getByRole('radio', { name: 'Looks like a scam' }),
+    report.getByRole('radio', { name: 'Looks Like a Scam' }),
   ).toBeChecked();
-  await report.getByRole('button', { name: 'Send report' }).click();
+  await report.getByRole('button', { name: 'Send Report' }).click();
   await expect(
     report.getByText(SYNTHETIC_SUCCESS, { exact: true }),
   ).toBeVisible();
@@ -86,23 +86,19 @@ test('administrator approves a listing, removes a hidden post and mutes its auth
   ).toBeVisible();
   await expectNoViolations(page);
 
-  await page
-    .getByLabel('Why is it being removed?')
-    .fill('Advertising is not allowed in groups.');
-  const dialogPromise = page.waitForEvent('dialog');
-  const clickPromise = page
-    .getByRole('button', { name: 'Remove post' })
-    .click();
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toBe(
+  await page.getByRole('button', { name: 'Remove Post' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText(
     'Remove this post? Residents will no longer see it, and it is erased after 30 days.',
   );
-  await dialog.accept();
-  await clickPromise;
-  await expectFormSuccess(page, 'Remove post');
+  await confirmDialogAction(page, 'Remove Post', {
+    label: 'Why is it being removed? (required)',
+    value: 'Advertising is not allowed in groups.',
+  });
+  await expectFormSuccess(page, 'Remove Post');
 
-  await page.getByText('30 days', { exact: true }).click();
-  await expect(page.getByRole('radio', { name: '30 days' })).toBeChecked();
+  await page.getByText('30 Days', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: '30 Days' })).toBeChecked();
   await page
     .getByLabel('Reason (required)')
     .fill('Repeated advertising in groups.');
@@ -117,19 +113,19 @@ test('administrator sets what muted residents may do and a muted resident sees w
   await page.getByLabel('Fixture role').selectOption('admin');
   await page.getByLabel('Fixture screen').selectOption('admin-mutes');
   const report = page.getByRole('checkbox', {
-    name: 'Report posts, listings and replies',
+    name: 'Report Posts, Listings and Replies',
   });
   await expect(report).not.toBeChecked();
   await expect(
-    page.getByRole('checkbox', { name: 'Renew their marketplace listings' }),
+    page.getByRole('checkbox', { name: 'Renew Their Marketplace Listings' }),
   ).toBeChecked();
   await expectNoViolations(page);
   await page
-    .getByText('Report posts, listings and replies', { exact: true })
+    .getByText('Report Posts, Listings and Replies', { exact: true })
     .click();
   await expect(report).toBeChecked();
-  await page.getByRole('button', { name: 'Save settings' }).click();
-  await expectFormSuccess(page, 'Save settings');
+  await page.getByRole('button', { name: 'Save Settings' }).click();
+  await expectFormSuccess(page, 'Save Settings');
 
   await page.getByLabel('Fixture role').selectOption('resident');
   await page.getByLabel('Fixture screen').selectOption('listing-muted');
@@ -137,10 +133,10 @@ test('administrator sets what muted residents may do and a muted resident sees w
     page.getByText(/You cannot renew this listing while muted\./),
   ).toBeVisible();
   await expect(
-    page.getByRole('button', { name: 'Renew for 30 days' }),
+    page.getByRole('button', { name: 'Renew for 30 Days' }),
   ).toHaveCount(0);
   await expect(
-    page.getByRole('button', { name: 'Delete listing' }),
+    page.getByRole('button', { name: 'Delete Listing' }),
   ).toBeVisible();
   await expectNoViolations(page);
 });

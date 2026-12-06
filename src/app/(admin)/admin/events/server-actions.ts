@@ -10,8 +10,8 @@ import {
   deleteEventDraft,
   publishEvent,
   updateEvent,
-} from '@/core/event/operations';
-import { eventUpdateMessage } from '@/core/event/summary';
+} from '@/modules/event/server/operations';
+import { eventUpdateMessage } from '@/modules/event/server/summary';
 
 export async function createEventAction(form: FormData) {
   return runServerAction('/admin/events/new', async (requestId) => ({

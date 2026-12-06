@@ -1,9 +1,9 @@
 // Unauthenticated routes share a centered authentication shell.
+import { LanguageProvider } from '@/components/language-provider';
+import { AuthShell } from '@/components/shell-views';
+import { isLocale, LANGUAGE_PREFERENCE_COOKIE } from '@/core/i18n/locale';
 import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
-import { AuthShell } from '@/components/app-shells';
-import { LanguageProvider } from '@/components/language-provider';
-import { isLocale, LANGUAGE_PREFERENCE_COOKIE } from '@/core/i18n/locale';
 
 export default async function AuthLayout({
   children,

@@ -1,5 +1,5 @@
 // Show administrator amenity definitions and committee read-only bookings.
-import { AmenityWorkspace } from '@/components/amenity/workspace';
+import { AmenityWorkspace } from '@/modules/amenity/components/workspace';
 export const metadata = {
   title: 'Amenities | Homeish',
   robots: { index: false, follow: false },
@@ -7,7 +7,14 @@ export const metadata = {
 export default async function AdminAmenitiesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string }>;
+  searchParams: Promise<{ date?: string; month?: string }>;
 }) {
-  return <AmenityWorkspace date={(await searchParams).date} />;
+  const query = await searchParams;
+  return (
+    <AmenityWorkspace
+      audience="management"
+      date={query.date}
+      month={query.month}
+    />
+  );
 }

@@ -110,6 +110,79 @@ test('foundation fixture stays accessible and fits supported widths', async ({
       element.style.setProperty('font-size', `${size * 2}px`, 'important');
     }
   });
+  const scaledOverflow = await page.evaluate(() => ({
+    width: document.documentElement.scrollWidth,
+    targets: Array.from(document.querySelectorAll<HTMLElement>('body *'))
+      .filter(
+        (element) =>
+          element.getBoundingClientRect().right > window.innerWidth + 1,
+      )
+      .map(
+        (element) =>
+          `${element.tagName.toLowerCase()}.${element.className} right=${Math.round(element.getBoundingClientRect().right)} width=${Math.round(element.getBoundingClientRect().width)}`,
+      ),
+  }));
+  expect(
+    scaledOverflow.width,
+    scaledOverflow.targets.join('\n'),
+  ).toBeLessThanOrEqual(320);
+});
+
+test('calendar grids provide 48px targets and scroll within narrow dialogs', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/fixtures/foundation');
+
+  async function expectScrollableGrid(dialog: Locator) {
+    await expect(dialog).toBeVisible();
+    const region = dialog.getByRole('region', { name: 'Calendar dates' });
+    const cells = await dialog
+      .getByRole('grid')
+      .getByRole('gridcell')
+      .getByRole('button')
+      .all();
+
+    expect(cells.length).toBeGreaterThan(0);
+    for (const cell of cells) {
+      const box = await cell.boundingBox();
+      expect(box?.width).toBe(48);
+      expect(box?.height).toBe(48);
+    }
+
+    await expect
+      .poll(() =>
+        region.evaluate((element) => element.scrollWidth > element.clientWidth),
+      )
+      .toBe(true);
+    await region.focus();
+    await region.press('ArrowRight');
+    await expect
+      .poll(() => region.evaluate((element) => element.scrollLeft))
+      .toBeGreaterThan(0);
+  }
+
+  const dateTrigger = page.locator('#fixture-date-picker-expanded');
+  await dateTrigger.click();
+  const dateDialog = page.getByRole('dialog', { name: 'Choose a date' });
+  await expectScrollableGrid(dateDialog);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await dateDialog
+    .getByRole('grid')
+    .getByRole('gridcell')
+    .last()
+    .getByRole('button')
+    .click();
+  await expect(
+    page.getByText('Selected date: 31 January 2026', { exact: true }),
+  ).toBeVisible();
+
+  const rangeTrigger = page.locator('#fixture-date-range-expanded');
+  await rangeTrigger.click();
+  const rangeDialog = page.getByRole('dialog', { name: 'Fixture range' });
+  await expectScrollableGrid(rangeDialog);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
@@ -154,7 +227,7 @@ test('foundation controls support keyboard, focus, calendar and file interaction
 
   await filtersTrigger.click();
   await expect(filterDialog).toBeVisible();
-  await filterDialog.getByRole('button', { name: 'Apply filters' }).click();
+  await filterDialog.getByRole('button', { name: 'Apply Filters' }).click();
   await expect(filterDialog).not.toBeVisible();
   await expect(filtersTrigger).toBeFocused();
 
@@ -163,16 +236,42 @@ test('foundation controls support keyboard, focus, calendar and file interaction
   const filterSheet = page.getByRole('dialog', { name: 'Filters' });
   await expect(filterSheet).toBeVisible();
   await expect(filterSheet).toHaveAttribute('aria-modal', 'true');
-  await filterSheet.getByRole('button', { name: 'Apply filters' }).click();
+  await filterSheet.getByRole('button', { name: 'Apply Filters' }).click();
   await expect(filterSheet).not.toBeVisible();
   await expect(filtersTrigger).toBeFocused();
 
   await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByLabel('Sample option').selectOption('second');
+  await expect(page.getByLabel('Sample option')).toHaveValue('second');
+  const combobox = page.getByRole('combobox', {
+    name: 'Sample searchable option',
+  });
+  await combobox.fill('Synthetic');
+  await page.getByRole('option', { name: 'Synthetic Second' }).click();
+  await expect(combobox).toHaveValue('Synthetic Second');
+  await page.getByText('Fixture checkbox', { exact: true }).click();
+  await expect(page.getByLabel('Fixture checkbox')).toBeChecked();
+  await page.getByText('Fixture switch', { exact: true }).click();
+  await expect(page.getByLabel('Fixture switch')).toBeChecked();
+  await page.getByText('Radio two', { exact: true }).click();
+  await expect(page.getByLabel('Radio two')).toBeChecked();
+  await page.getByLabel('Digit 1 of 6').fill('123456');
+  await expect(page.getByLabel('Digit 1 of 6')).toHaveValue('1');
+  await expect(page.getByLabel('Digit 6 of 6')).toHaveValue('6');
+  await page.getByLabel('Digit 6 of 6').press('Backspace');
+  await expect(page.getByLabel('Digit 6 of 6')).toHaveValue('');
+
   await page.locator('#fixture-date-picker-expanded').click();
   const calendar = page.getByRole('dialog', { name: 'Choose a date' });
   await calendar.getByRole('button', { name: /16 January 2026/ }).click();
   await expect(page.locator('#fixture-date-picker-value')).toContainText(
     '16 January 2026',
+  );
+  await page.locator('#fixture-date-range-expanded').click();
+  await page.getByRole('button', { name: '7 Days' }).click();
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.locator('#fixture-date-range-value')).not.toHaveText(
+    '2026-01-01 to 2026-01-31',
   );
 
   await page.locator('#fixture-upload').setInputFiles({

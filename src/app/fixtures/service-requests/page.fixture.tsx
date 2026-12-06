@@ -1,14 +1,15 @@
 // Exercise the service request create, update and rating journey with synthetic data.
 'use client';
 
-import { useState } from 'react';
-import { ServiceRequestCreateForm } from '@/components/service-requests/create-form';
-import { ServiceRequestActionForm } from '@/components/service-requests/action-form';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { publicEnvironment } from '@/core/config/public-env';
+import { Card } from '@/components/ui/record-display';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import { serviceRequestCreateInputSchema } from '@/core/service-requests/validation';
+import { publicEnvironment } from '@/core/config/public-env';
+import { ServiceRequestActionForm } from '@/modules/service-requests/components/action-form';
+import { ServiceRequestCreateForm } from '@/modules/service-requests/components/create-form';
+import { serviceRequestCreateInputSchema } from '@/modules/service-requests/schemas/input-validation';
+import { useState } from 'react';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const unitId = '5a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -110,8 +111,8 @@ export default function ServiceRequestsFixturePage() {
         Development-only in-memory data. No request or comment is written to a
         database. Reload to reset.
       </Banner>
-      <h1 className="text-title font-semibold">Service requests</h1>
-      <Card className="min-w-0" title="New service request">
+      <h1 className="text-title font-semibold">Service Requests</h1>
+      <Card className="min-w-0" title="New Service Request">
         <ServiceRequestCreateForm
           action={createAction}
           categories={[category]}
@@ -132,7 +133,7 @@ export default function ServiceRequestsFixturePage() {
               action={statusAction}
               input={() => ({ status: 'resolved' })}
               refresh={false}
-              submitLabel="Mark resolved"
+              submitLabel="Mark Resolved"
             >
               {null}
             </ServiceRequestActionForm>
@@ -142,7 +143,7 @@ export default function ServiceRequestsFixturePage() {
               action={statusAction}
               input={() => ({ status: 'closed' })}
               refresh={false}
-              submitLabel="Close request"
+              submitLabel="Close Request"
             >
               {null}
             </ServiceRequestActionForm>
@@ -154,7 +155,7 @@ export default function ServiceRequestsFixturePage() {
                 rating: Number(formData.get('rating')),
               })}
               refresh={false}
-              submitLabel="Submit rating"
+              submitLabel="Submit Rating"
             >
               <label className="grid gap-space-1" htmlFor="fixture-rating">
                 Rating
@@ -188,7 +189,7 @@ export default function ServiceRequestsFixturePage() {
                 body: String(formData.get('body') ?? ''),
               })}
               refresh={false}
-              submitLabel="Add comment"
+              submitLabel="Add Comment"
             >
               <label className="grid gap-space-1" htmlFor="fixture-comment">
                 Comment

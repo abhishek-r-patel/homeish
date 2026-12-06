@@ -60,15 +60,34 @@ Modules are built one at a time in this order, each shippable behind its module 
 
 This is not a greenfield scaffold. Inspect the current implementation and [root code map](../AGENTS.md#current-code-map) before adding files; do not recreate already implemented modules from the target architecture diagram.
 
+### 03.3 Phase workflow
+
+Update the implementation plan one subphase at a time, as work happens. Record planning and approval, set the active row to 🔵 **In progress** before editing implementation files, and record build, verification, local commit, push, beta checks, release and owner acceptance separately as they occur. Use the plan's legend; when an unchanged status needs context (for example, a check result or remote branch), put the note in a `Status notes:` line after the table, not in the status cell. Never write commit hashes into the plan. A local commit or feature-branch push is not Beta/TestDB; beta is not release or owner acceptance. Keep the task row, overview, phase status line, "Current next steps" and the plan header consistent, without advancing other rows that have not reached the same milestone.
+
+Plan table format (owner rule, 2026-12-03), the same in every phase:
+
+- Every phase overview table has exactly the columns `Phase | Name | Key | PRD | Size | Blocks | Builds on | Source | Status`. Leave out `Builds on` or `Source` only when every row in that table would be `—`. `Blocks` is always a whole number (S = 1, M = 2, L = 3 unless re-estimated), never text such as `19+`; use `—` only for a phase that was never estimated.
+- **Overview grouping (owner preference):** put related phase families in one numbered overview section when they share a coherent planning story and can be explained with a shared introduction, diagram and phase table. Avoid scattering small related groups across separate numbered sections; keep their distinct scope, approvals and status clear in concise group notes and individual phase rows. Use diagrams to show actual dependencies or clearly labelled reading order, not to imply dependencies that are not in the plan. When combining sections, preserve phase rows, navigation, and existing anchors or links to them.
+- Every task (subphase) table has exactly the columns `ID | Task | Size | Depends on | Sources | Status`. No other columns (no Block, Waiting on or similar); 6-hour blocks are counted only in the overview's `Blocks` column.
+- Each status cell holds only the exact legend icon and label (for example `🟠 On Beta/TestDB`); put any short note in a `**Status notes:** ID: note; ID: note.` line straight after the table. Overview task exceptions (🚧, 💤, 📝, 📅) go on their own lines after `<br>`.
+- Every task row has an ID in `Pn.n` form (a letter suffix such as `P63.11a` is allowed), Depends on (`None` or task IDs) and Sources (plain-text requirement, decision and design references such as `DD-13, DESIGN 1.1, 2.5–2.7`; at minimum the phase's overview PRD reference). If either is missing, derive it from the phase text, PRD and DESIGN rather than writing `—`; never cite a reference the documents do not contain. Every task has a Size: if one is missing, estimate it and say so in the phase's prerequisites line (for example "task sizes were added after the build on 2026-12-03"). Only work that is deferred or not yet planned (a phase with no tasks, or future reference tasks such as the Android stages) shows `—` for Size and Blocks until its planning.
+- Each task has its own Size (S, M or L). The phase's overview `Size` combines its tasks (for example `2 S, 8 M, 1 L`) and `Blocks` is their sum (S = 1, M = 2, L = 3). A recorded kickoff re-estimate is shown as an addition, for example `12 M, 4 L (+7)` with Blocks 43, and explained in the phase's prerequisites line.
+- After every planning decision that adds, removes or re-sizes tasks, update the phase's Size, Blocks and totals line in the same change, so the plan is current before the build starts.
+
+1. In the planning slice, identify the phase scope and blocked tasks, gather foreseeable owner decisions with plain-language options, recommendations and examples, and prepare the implementation plan and affected contract changes. Do not reopen approved decisions; mark proposals and open questions as such.
+2. Present the completed plan and proposed contracts, then pause for the owner's explicit go-ahead before writing application code, migrations or tests. Allow the owner to change models before confirming. Record approved decisions in the governing documents; do not make intermediate commits while planning or building.
+3. After the go-ahead, implement and verify the agreed phase scope. If a new consequential decision arises, pause and ask; report failed or unrun checks rather than calling the phase complete.
+4. Once the agreed work is complete, propose the local commits and wait for the owner's confirmation under the [commit workflow](../AGENTS.md#commit-and-release-workflow). Wait for a separate owner go-ahead before starting the next phase; ask for direction if the current phase is blocked or incomplete.
+
 ---
 
 ## 04 Project and Folder Structure
 
-ARCHITECTURE Section 9 describes the target structure. The current domain services live under `src/core/<domain>/`, domain UI under `src/components/<domain>/`, and the central registry and permission maps in `src/core/modules/index.ts`; there is no `src/modules/` tree today. Preserve the existing locations for focused changes. A move to the target structure needs a separately approved task, not a second implementation alongside existing code.
+ARCHITECTURE Section 9 describes the target structure. P63 moved product domains into `src/modules/<domain>/`; shared platform code and the central registry and permission maps remain in `src/core/`. Some domain UI still lives in `src/components/`. Preserve existing locations for focused changes; any further structural move needs separately approved scope, not a second implementation alongside existing code.
 
 Key boundaries still apply:
 
-- **Modular monolith.** One Next.js app. The target separates the always-on platform from toggleable modules; a domain's current location in `src/core/` does not exempt it from module-toggle checks. `src/components/ui/` holds shared controls; `src/app/` contains thin routing, layout and operation entry points.
+- **Modular monolith.** One Next.js app. The separation between the always-on platform and toggleable modules does not change module-toggle checks. `src/components/ui/` holds shared controls; `src/app/` contains thin routing, layout and operation entry points.
 - **Layers inside a module** (ARCHITECTURE 6.1): screens → server operations (thin) → service (business rules) → queries (database access). Each layer calls only the one below it. Screens never touch the database; queries contain no business rules.
 - **Modules never import other modules.** Cross-module needs go through `core` (units, notifications, memberships) or a route link. A module imports only from `core`, `components/ui` and `lib`.
 - **Adding a module** = one folder, one registry entry, its migrations, its navigation items, its permission map. Touch nothing else.
@@ -83,13 +102,16 @@ Key boundaries still apply:
 
 - **Naming**
   - Files and folders: `kebab-case`. Components and types: `PascalCase`. Functions and variables: `camelCase`. Constants: `UPPER_SNAKE_CASE`. Database objects: `snake_case`, tables plural, module-prefixed (DATABASE 1).
+  - `npm run check:naming` enforces source file/folder, JSX component and type naming; it is included in `npm run check` and recognizes Next.js route syntax and existing test/fixture suffixes.
   - Server operations are named `area.verbNoun` (API 3.1). Error codes, enumeration values and statuses use the exact spelling in API and DATABASE.
   - Names describe the domain in the product's vocabulary (DESIGN Section 16): _visitor_, _delivery_, _dues_, _bill_, _unit_, _society_, _service request_ — not synonyms. Never hard-code a society's custom wording; use the configured label.
   - No abbreviations that are not already in the documents. Booleans read as questions (`isActive`, `hasHistory`).
 - **Small, single-purpose functions** and components. Prefer clear code over clever code; avoid deep nesting; return early.
+- **About 300 lines is a review prompt, not a target (owner, 2026-12-02); split only when a file does more than one job.** The review triggers are server logic mixed with screen layout, several unrelated screens or forms, or business rules/database access in a route file. A cohesive file up to about 450 lines may stay, with a one-line reason in the area report. About 500 lines is the ceiling; anything above needs a specific reason and the cohesive behaviour-preserving split should happen by job. One cohesive screen, one related schema set, a content catalogue, a test file or generated code may stay while it remains clear and under about 450 lines. Merges use the same rule: combine only files that do one job together, are used by one other file, normally change together, remain under about 450 lines and are on the same client/server side; preserve exports and point callers directly at the merged file without re-export files.
 - **No dead code, commented-out code, unused exports, leftover debug output or TODOs without an owner and a reason.**
+- **Deliberate shortcuts are marked**, never hidden: a one-line `shortcut: <the limit>, <when to upgrade>` comment where the simpler code stops being enough (for example a list read without paging). Never shortcut validation, permissions, money, privacy, accessibility or error handling that prevents data loss.
 - **Header comment in every source file:** one or two lines stating the file's purpose. **Inline comments only for non-obvious decisions** (why, never what). Do not write multi-paragraph comments or comments that narrate your change.
-- **Plain-language user text** follows DESIGN Section 1.3 and Section 16 (sentence case, Title Case on primary buttons, no jargon, no emoji). All user-facing strings are kept together per module so they can be translated later (PRD NFR-13).
+- **Plain-language user text** follows DESIGN Section 1.3 and Section 16 (Title Case for English UI labels, sentence case for prose, no jargon, no emoji). Preserve acronyms, proper names, configured wording, interpolation placeholders and deliberately uppercase rendering; do not apply automatic CSS casing to dynamic values. All user-facing strings are kept together per module so they can be translated later (PRD NFR-13).
 - **Money** is integer paise everywhere; dates and times follow API 3.3; time zone rules follow DESIGN DA-01.
 
 ---
@@ -97,6 +119,7 @@ Key boundaries still apply:
 ## 06 Component and Pattern Reuse
 
 - **Reuse before you create.** Search `components/ui/` and the module for an existing component, hook, schema or helper that already does the job. Extend it if the change is small and general; otherwise compose it.
+- **BoardUI free components are the approved component source (owner, 2026-12-02; DESIGN DD-15).** When `components/ui/` has nothing suitable, check BoardUI's free set (the MIT repository [BoardUI/boardui](https://github.com/BoardUI/boardui), `components/base`, `components/application` and `hooks`) before writing a control from scratch. Copy the source of one component at a time into `components/ui/` (or the module for a one-module composite), keep the MIT notice in a header comment, and restyle it with Holo tokens, fonts and Remix line icons; add Hindi text, the DESIGN 9 states and 48px targets. Never run `npx boardui init` (it overwrites the global styles, fonts and tokens) and copy by hand rather than with `boardui add`, so files land in Homeish's folders and nothing else changes; never use BoardUI Pro components or templates (paid, separate licence), and do not use the AI chat, agent or token-input blocks or the agent runtime.
 - Create a new shared component only when the same UI is needed in **at least two places** or DESIGN names it in the component inventory (DESIGN Section 19). A new composite belonging to one module lives inside that module.
 - **Use design tokens only** (DESIGN Sections 2–4): colour, type, spacing, radius, motion. No raw hex values, arbitrary pixel values or one-off styles in components. If a token is missing, propose it by updating DESIGN first.
 - Status chips, empty states, error panels, skeletons, dialogs, forms, tables, pagination and filters must use the shared components and the exact behavior in DESIGN Sections 4.4, 6, 7 and 9.
@@ -115,7 +138,7 @@ Key boundaries still apply:
 
 ## 07 Dependency Management
 
-- **Default: no new dependency.** Use the platform, the existing stack and what is already installed. The approved stack and its roles are in ARCHITECTURE Section 2; do not swap or add alternatives (no ORM, state library, CSS-in-JS, component kit, job queue, cache, search engine or second validation library).
+- **Default: no new dependency.** Use the platform, the existing stack and what is already installed. The approved stack and its roles are in ARCHITECTURE Section 2; do not swap or add alternatives (no ORM, state library, CSS-in-JS, component kit, job queue, cache, search engine or second validation library). The one component-kit exception is BoardUI's free source, copied in as described in Section 06; its base packages `react-aria-components`, `@internationalized/date`, `tailwind-merge` and `@remixicon/react` are approved for that use (owner, 2026-12-02), and `recharts` for chart cards (DESIGN DD-14), and `@tanstack/react-table` for BoardUI's Data Table only (owner, 2026-12-02, P62.15). Any other package a BoardUI block needs still needs approval under the next rule.
 - Add a package only when it replaces substantial hard-to-get-right code (auth, PDF, validation, accessibility primitives, push, error reporting) **and** the user has approved it. In your request, state in plain words: what it does, why existing tools are not enough, its cost/licence, how widely it is used and maintained, and the recommendation.
 - Check before adding: maintained recently, licence allows commercial use, no known serious vulnerabilities, small footprint, compatible with the project's runtime.
 - Pin versions through the lockfile; commit the lockfile with the manifest change. Use locked installs in CI. Never run blanket upgrade commands; upgrade one package at a time, for a stated reason, with tests passing.
@@ -168,7 +191,7 @@ Follow ARCHITECTURE 14 and API 3.5, 14.
 - Authorization is enforced on the server and in the database. Hiding a button is only a convenience.
 - Follow the pipeline in API 2.5 for every operation: authenticated → developer MFA (if developer) → society state → module enabled → role → ownership → database rules.
 - Derive identity from the verified session, never from a client-supplied user or society ID. Re-read roles from the database for each request.
-- The permission matrix lives in **one code map per module**; the service checks, the screen visibility and the tests all read from it. Do not duplicate permission logic in screens.
+- The permission matrix lives in **one code map per module**; the service checks, the screen visibility and the tests all read from it. Do not duplicate permission logic in screens. PRD §8.2's full permission map is generated from these maps and `tests/unit/permission-docs.test.ts` fails when they drift; refresh it in the same change.
 - Never use the service-role (privileged) identity outside the isolated privileged module and the cases listed in ARCHITECTURE 8.4. Anything that can run under the user's own session must.
 
 **General**
@@ -282,11 +305,18 @@ Update documents **in the same task** as the code, without being asked.
 | Working rules                                                           | This file                                   |
 
 - Keep document tables consistent: IDs (A-nn, D-nn, DD-nn, AA-nn, AD-nn, DBA-nn, DBD-nn, APA-nn, APD-nn) are never reused; approved decisions are marked **Approved** with the date; open ones stay visibly open.
+- In documents other than the decision's source, refer to approvals by a descriptive link such as `[D-61: Meetings and AGM](./PRD.md#d-61)`, not by date alone. Keep the date in the source decision entry. When a decision changes, give the new decision a plain-language title, state exactly what it replaces and link the old decision; add a reciprocal “Replaced by” note to the old entry and update affected documents.
 - After a decision change, search all documents for stale wording and fix it.
 - **Do not create new markdown files** to describe changes. Update the existing documents. Create a new document only when the user asks.
 - Do not claim a feature is implemented, tested or approved unless it is. Do not fabricate approvals, test results or measurements.
 - Keep the README current with real setup and run instructions once code exists.
 - Add the file's header comment, and list new files in the structure section of ARCHITECTURE when they introduce a new folder or module.
+
+### Future web-based guides
+
+- **Owner direction recorded 2026-11-20:** after the app is complete, create a web-based user guide and technical guide, similar to `arp-civic-pulse`. This records future intent, not approval to build the guides now.
+- When that work is requested, use [Diagram Design](https://github.com/cathrynlavery/diagram-design) with Homeish's colours and typography from DESIGN.md for clear, polished workflow and architecture diagrams. Keep diagrams accurate to the implemented app and pair them with plain-language explanations and accessible text descriptions.
+- The skill and optional `homeish` style profile are currently personal installations, not repository dependencies. Do not assume another developer has them; confirm availability and any installation or sharing changes before proceeding.
 
 ---
 
@@ -297,7 +327,7 @@ The personal instructions cover worktree safety, focused changes, approvals and 
 - Work on a branch named for the task (e.g., `module-visitor/approval-flow`), not directly on the main branch.
 - Follow the approval sequence and per-commit/full-release gates in [root AGENTS.md](../AGENTS.md#commit-and-release-workflow); do not duplicate or weaken that workflow here.
 - Commit messages follow [.vscode/settings.json](../.vscode/settings.json); put relevant plan, requirement or screen IDs (e.g., `P0.6`, `VIS-4`, `G-02`) in a bullet, not the subject.
-- Releases follow ARCHITECTURE 19: migrations before code, backward-compatible, modules shipped dark and enabled per society.
+- Releases follow ARCHITECTURE 19: migrations before code, backward-compatible, modules shipped dark and enabled per society. The redesign's fresh start (empty databases, no upgrade of older data) is in [DEPLOYMENT Section 3](./DEPLOYMENT.md#3-database-migrations).
 
 ---
 
@@ -306,6 +336,7 @@ The personal instructions cover worktree safety, focused changes, approvals and 
 Windows and PowerShell practices come from the owner's personal Copilot instructions. Project additions:
 
 - Use the manifest scripts and [local setup guide](./LOCAL_SETUP.md), including the disposable PostgreSQL runner for database tests. Plain `npm run test:integration` may skip locally without a configured server; skipped tests are not a pass.
+- RepoWise is optional and uses the separate committed snapshot in [local setup](./LOCAL_SETUP.md#7-optional-repowise). Its results can be stale and omit uncommitted work; verify them against the actual working tree and tests. Do not index the working tree, enable model or network features, or remove code solely on its findings without owner approval.
 - The personal guardrail reads [.github/copilot-protected.txt](../.github/copilot-protected.txt). It asks before edits to deployment/CI configuration, hosted-database and backup tooling, or `src/core/privileged/`. Secret files, generated files, lockfiles and committed migrations already have shared protection.
 - This list requests edit confirmation in Copilot; it does not guard every shell command, replace code review/CI or authorize hosted operations. The managed gitleaks pre-commit hook is installed locally, not committed with the app.
 

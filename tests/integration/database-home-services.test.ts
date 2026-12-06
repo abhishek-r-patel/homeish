@@ -12,7 +12,7 @@ import {
   homeServicesAdminWorkspaceSchema,
   homeServicesDirectorySchema,
   homeServicesProviderDetailSchema,
-} from '../../src/core/home-services/validation';
+} from '../../src/modules/home-services/schemas/validation';
 
 const ACTORS = [
   'admin',

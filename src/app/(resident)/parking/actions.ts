@@ -16,8 +16,9 @@ import {
   resolveParkingReport,
   saveParkingSettings,
   saveParkingSlot,
+  setParkingCondition,
   setParkingVehicleLink,
-} from '@/core/parking/operations';
+} from '@/modules/parking/server/operations';
 
 export async function saveParkingSettingsAction(form: FormData) {
   return runServerAction('/admin/parking', async (requestId) => {
@@ -37,6 +38,13 @@ export async function archiveParkingSlotAction(form: FormData) {
   return runServerAction('/admin/parking', async (requestId) => {
     await archiveParkingSlot(readModuleActionInput(form), requestId);
     return 'Slot archived. Its history is kept.';
+  });
+}
+
+export async function setParkingConditionAction(form: FormData) {
+  return runServerAction('/admin/parking', async (requestId) => {
+    await setParkingCondition(readModuleActionInput(form), requestId);
+    return 'Slot condition saved.';
   });
 }
 

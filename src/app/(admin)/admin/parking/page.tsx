@@ -2,7 +2,7 @@
 import {
   PARKING_PAGE_METADATA,
   ParkingAdminPage,
-} from '@/components/parking/server-pages';
+} from '@/modules/parking/components/server-pages';
 export const metadata = PARKING_PAGE_METADATA;
 export default function Page() {
   return <ParkingAdminPage />;

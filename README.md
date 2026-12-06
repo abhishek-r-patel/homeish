@@ -35,20 +35,24 @@ npm run env -- testdb <command...>     # any other command with that profile
 
 ## Website, society addresses and beta
 
-Approved hosting topology (2026-11-09), following Civic Pulse's two-project pattern. The owner approved resuming scaffold hosting and automatic deployments through beta, then main. The Vercel team is `arp-dev`. `homeish.vercel.app` is attached to `homeish`; the currently attached beta address is `beta-homeish.vercel.app`. Nested demo/beta addresses below remain planned, not verified live addresses.
+Approved hosting topology (revised 2026-11-25, PRD D-97 and ARCHITECTURE AD-15). The Vercel team is `arp-dev`; `homeish.vercel.app` is attached to `homeish`, `beta-homeish.vercel.app` to `beta-homeish`. Vercel refuses new nested free addresses, so the planned demo and society addresses use flat names.
 
-| Host                           | Vercel project | Git branch | Purpose                                         |
-| ------------------------------ | -------------- | ---------- | ----------------------------------------------- |
-| `homeish.vercel.app`           | `homeish`      | `main`     | Public marketing website                        |
-| `demo.homeish.vercel.app`      | `homeish`      | `main`     | Deferred synthetic demo; not connected          |
-| `<society>.homeish.vercel.app` | `homeish`      | `main`     | Future society host, provisioned only after MVP |
-| `beta.homeish.vercel.app`      | `beta-homeish` | `beta`     | Isolated testing and future features            |
+| Host                           | Vercel project | Git branch | Purpose                                                |
+| ------------------------------ | -------------- | ---------- | ------------------------------------------------------ |
+| `homeish.vercel.app`           | `homeish`      | `main`     | Public marketing website and live societies            |
+| `demo-homeish.vercel.app`      | `demo-homeish` | `main`     | Public demo (P61; project created, connection pending) |
+| `beta-homeish.vercel.app`      | `beta-homeish` | `beta`     | Beta website and testing                               |
+| `demo-beta-homeish.vercel.app` | `beta-homeish` | `beta`     | Beta demo (P61 on beta; hosted smoke verified)         |
+| `maplewood-homeish.vercel.app` | `homeish`      | `main`     | Claimed; local flat-host routing is verified           |
+| `<slug>-homeish.vercel.app`    | `homeish`      | `main`     | Future society addresses, claimed at onboarding        |
 
-`APP_DEPLOYMENT=shared` serves the website and demo entries; `APP_DEPLOYMENT=beta` serves beta only. `APP_BASE_DOMAIN` defaults to `homeish.vercel.app`. Unknown society hosts return 404, never another society or the public demo. Provider-supplied deployment aliases resolve only to their own project's website/beta entry. Hostnames select a screen, not an authenticated society or permission.
+**Checked 2026-11-25:** Vercel refused nested free addresses, so P61 uses these flat names. `demo-beta-homeish.vercel.app` is connected to `beta-homeish` and serves Production; `demo-homeish.vercel.app` is claimed but the public demo is not connected yet. `maplewood-homeish.vercel.app` is also claimed on `homeish`; P61's flat-host routing is verified locally and the address is reserved until onboarding is approved. See [Deployment](docs/DEPLOYMENT.md) section 1.
 
-The demo is a browser-memory illustration with invented data, manual reset and a 15-minute automatic reset while open. It is not a database-backed visitor workflow. Maplewood's address is reserved in code (`src/core/config/societies.ts`) with status `disabled`: its host shows only a noindexed "Maplewood is not open yet" page, and every other path returns 404. No society record, sign-in, data or onboarding is provisioned. The owner will onboard them through a future create-society script after MVP. Beta uses the shared non-production `homeish-testdb` backend with synthetic data only (see Beta configuration below). No real society data or credentials are provisioned by this work.
+`APP_DEPLOYMENT=shared` serves the website and society hosts; `APP_DEPLOYMENT=demo` serves the public demo; `APP_DEPLOYMENT=beta` serves beta and the beta demo. `APP_BASE_DOMAIN` defaults to `homeish.vercel.app`. Unknown society hosts return 404, never another society or the public demo. Provider-supplied deployment aliases resolve only to their own project's surface. Hostnames select a screen, not an authenticated society or permission.
 
-**Homepage refresh (H1/H2, owner-authorised 2026-11-15):** committee-first copy distinguishes modules released for testing, local-only expenses/directory work and the separate planned roadmap. Product previews are original screenshots of synthetic development fixtures, not a connected demo or proof of live availability. **Try demo** stays disabled with **Demo coming soon**, no demo URL and no inline substitute (PRD D-49). The owner deferred demo hosting and connection until the product is ready; they require separate approval and verification. Existing local demo-host behavior is preserved. No new dependency, route, backend or tracker is introduced.
+The working P61 beta demo uses two labelled synthetic societies in `homeish-testdb`: Green Meadows Residency (50 flats, English, 27 enabled modules) and Gulmohar Apartments (30 flats, Hindi, the MVP modules plus Language Support). The host-locked **Try as** flow is hosted-smoke verified for all six roles; database resets revoke demo sessions and rebuild the data. Full owner UAT and the public-demo/main release remain open. Maplewood remains disabled in code (`src/core/config/societies.ts`), and its flat host serves only a noindexed "Maplewood is not open yet" page after release. Beta uses only synthetic data in `homeish-testdb`.
+
+**Homepage and demo (hosted beta, 2026-12-04):** the committee-first page uses one **Try demo** entry at each call to action. The demo host chooses a society and one of all six roles. The connected demo uses the real app, shows the persistent reset banner, and resets only its labelled database. Hosted Admin and Resident smoke checks pass; full owner UAT and public-demo/main release remain separate gates.
 
 **Tenancy (P18 T1–T3, 2026-11-15):** the disabled-by-default move workflow, private proofs/NOC, Core occupancy integration and authenticated screens are implemented and verified locally. Owner UAT, real Storage/Auth-provider checks and an approved release remain pending. The development-only `/fixtures/tenancy` uses synthetic records and in-memory file transport by default; it is not present in production. Local implementation does not change public roadmap availability. See [the implementation plan](docs/IMPLEMENTATION_PLAN.md#phase-p18--tenancy-move-in-and-move-out-tenancy) for evidence and remaining gates.
 
@@ -56,9 +60,9 @@ For local beta, stop the shared dev server, set `$env:APP_DEPLOYMENT='beta'` and
 
 ### Release and hosting setup
 
-Feature branches → pull request into `beta` → automatic deployment to `beta-homeish` → verify the beta site → merge `beta` into `main` → automatic deployment to `homeish`. Both Vercel projects use their **Production deployment target**, but only `homeish` is the eventual live-society app. Their Production branches are `beta` and `main` respectively. CI runs for pull requests and both release branches. `vercel.json` enables `main` and `beta` and disables feature-branch deployments; the ignored-build script prevents each project building the other release branch. Keep Preview branch tracking disabled and automatic Production domain assignment enabled in both projects. Configure `APP_DEPLOYMENT=beta` in `beta-homeish` and `APP_DEPLOYMENT=shared` in `homeish`. A direct push to either release branch also triggers deployment; this configuration does not itself enforce pull-request-only merges or wait for CI before publishing.
+Feature branches → pull request into `beta` → automatic deployment to `beta-homeish` → verify the beta site → separately approved pull request from `beta` into `main` → automatic deployment to `homeish`. Both Vercel projects use their **Production deployment target**, but only `homeish` is the eventual live-society app. Their Production branches are `beta` and `main` respectively. GitHub requires pull requests on both branches. Full CI runs on pull requests and pushes to `main`, not again after a merge to `beta`; CodeQL also runs on pushes to both protected branches. See the [release pipeline](docs/DEPLOYMENT.md#2-release-pipeline) for the required checks and approval gates. `vercel.json` enables `main` and `beta`, disables feature-branch deployments and sets Vercel Functions to Mumbai (`bom1`). Static assets remain on Vercel's global network. Future Homeish Vercel projects must use Mumbai; Supabase projects use South Asia/Mumbai (`ap-south-1`). The ignored-build script prevents each project building the other release branch. Keep Preview branch tracking disabled and automatic Production domain assignment enabled in both projects. Configure `APP_DEPLOYMENT=beta` in `beta-homeish` and `APP_DEPLOYMENT=shared` in `homeish`.
 
-Attach only the bare website and demo hostnames to `homeish`, and the beta hostname to `beta-homeish`; verify DNS/TLS and availability rather than assuming an alias is reserved. The Maplewood host may be attached to `homeish` when hosting resumes (it serves only the disabled placeholder); do not attach other society hosts yet. Connect both projects to the same GitHub repository. Never copy Civic Pulse credentials or configuration into Homeish.
+The Maplewood flat address is attached to `homeish` but remains unavailable as a working society host until P61 routing is released; do not attach other society hosts before onboarding. The `demo-homeish` project is not yet connected to Git. Never copy Civic Pulse credentials or configuration into Homeish.
 
 Until database/auth foundations exist, hosted entry pages may use `NEXT_PUBLIC_APP_ENV=preview` with explicitly nonfunctional scaffold values (reserved `.invalid` backend URL and placeholder integration keys). This does **not** make either project production-ready; the Vercel target name is not an app-readiness claim. Before enabling workflows, connect staging/beta to the shared non-production `homeish-testdb` project (AD-13), provision the paused `homeish-live` project for production and `homeish-demo` for the demo (AD-14), give demo a synthetic-only backend/reset boundary, configure real integrations, set the correct application environment, and verify isolation. Never reset a shared production database or onboard Maplewood as part of demo setup.
 
@@ -75,7 +79,7 @@ Until database/auth foundations exist, hosted entry pages may use `NEXT_PUBLIC_A
 ### Beta configuration (2026-11-11)
 
 - `beta-homeish` is connected to the shared non-production `homeish-testdb` project (synthetic data only), with Brevo transactional email, Sentry error reporting and an external uptime monitor. Its Production target uses `NEXT_PUBLIC_APP_ENV=staging`. See [Operations](docs/OPERATIONS.md) for monitoring, email and configuration-change procedures.
-- Beta runs the P5–P7 release (`9010a32`). After a cache-free rebuild, `https://beta-homeish.vercel.app/api/health` returned `200`. P9 is not yet released.
+- Beta is live on `homeish-testdb`, the P61 migration set and 80-flat seed are applied, and `https://beta-homeish.vercel.app/api/health` plus `https://demo-beta-homeish.vercel.app/api/health` return `200`.
 - `homeish` and the paused `homeish-live` project are unchanged; no real society credentials are connected.
 
 ### Off-site backup setup
@@ -95,7 +99,7 @@ npm run e2e
 npm run build
 ```
 
-`npm run check` runs formatting, lint, strict type checking, unit tests, source-header checks, a public-environment-name check and the migration naming check. `npm run test:integration:local` applies all migrations to a throwaway local PostgreSQL 17 server and runs the database integration tests (see [Local setup](docs/LOCAL_SETUP.md)). GitHub Actions runs static checks and build, database integration tests on a disposable `postgres:17` service, and browser tests as parallel jobs; it also scans repository history with Gitleaks, and CodeQL scans the code for vulnerabilities on pushes, pull requests and weekly. Other database commands (`npm run db:list`, `db:push`, `db:types`, `db:types:check`, `db:new`) are listed in [Local setup](docs/LOCAL_SETUP.md). Playwright runs the browser smoke and accessibility check. The disabled-society control assertions are scoped to the page's main content so framework development tools do not count as society controls.
+`npm run check` runs formatting, lint, strict type checking, unit tests, source-header checks, a public-environment-name check, the migration naming check and the privileged-import check. `npm run test:integration:local` applies all migrations to a throwaway local PostgreSQL 17 server and runs the database integration tests (see [Local setup](docs/LOCAL_SETUP.md)). GitHub Actions runs static checks and build, database integration tests on a disposable `postgres:17` service, and browser tests as parallel jobs; it also scans repository history with Gitleaks, and CodeQL scans the code for vulnerabilities on pushes, pull requests and weekly. Other database commands (`npm run db:list`, `db:push`, `db:types`, `db:types:check`, `db:new`) are listed in [Local setup](docs/LOCAL_SETUP.md). Playwright runs the browser smoke and accessibility check. The disabled-society control assertions are scoped to the page's main content so framework development tools do not count as society controls.
 
 ## Project structure
 
@@ -127,6 +131,7 @@ TypeScript follows Microsoft's side-by-side setup for the 7.0 transition: `@type
 - [API](docs/API.md)
 - [Agent instructions](docs/AGENTS.md)
 - [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
+- [Toolkit gap review](docs/toolkit-gap-review.md) — supporting evidence; approved decisions remain in the implementation plan
 - [Local setup](docs/LOCAL_SETUP.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Accessibility manual checklist](docs/ACCESSIBILITY_CHECKLIST.md)

@@ -4,12 +4,20 @@
 import { useRef, useState } from 'react';
 import { Banner } from '@/components/ui/feedback';
 import { Button } from '@/components/ui/button';
+import {
+  CheckboxInput,
+  RadioGroup,
+  SwitchInput,
+} from '@/components/ui/choice-controls';
+import { Combobox } from '@/components/ui/combobox';
 import { DatePicker } from '@/components/ui/date-time-inputs';
+import { DateRangePicker } from '@/components/ui/date-time-inputs';
 import { Dialog } from '@/components/ui/dialog';
 import { FileUpload } from '@/components/ui/file-upload';
 import type { UploadFile } from '@/components/ui/file-upload';
 import { FilterBar } from '@/components/ui/table-controls';
 import { SelectInput } from '@/components/ui/select-input';
+import { CodeInput } from '@/components/ui/specialized-inputs';
 import { Tabs } from '@/components/ui/tabs';
 import { TextInput } from '@/components/ui/text-input';
 import { LanguageProvider } from '@/components/language-provider';
@@ -26,6 +34,16 @@ export default function FoundationFixturePage() {
 function FoundationFixtureContent() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [date, setDate] = useState('2026-01-15');
+  const [dateRange, setDateRange] = useState({
+    start: '2026-01-01',
+    end: '2026-01-31',
+  });
+  const [code, setCode] = useState('');
+  const [choice, setChoice] = useState('first');
+  const [checked, setChecked] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+  const [selectedOption, setSelectedOption] = useState('first');
+  const [comboboxValue, setComboboxValue] = useState<string | null>(null);
   const [files, setFiles] = useState<readonly UploadFile[]>([]);
   const [search, setSearch] = useState('');
   const [selectedTab, setSelectedTab] = useState('summary');
@@ -56,7 +74,7 @@ function FoundationFixtureContent() {
         <h2 className="text-heading font-semibold" id="fixture-controls">
           Controls and validation
         </h2>
-        <div className="grid gap-space-4 medium:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 gap-space-4 medium:grid-cols-2">
           <TextInput
             error="Enter a valid sample value."
             helpText="Use this field to inspect the error and focus states."
@@ -71,8 +89,48 @@ function FoundationFixtureContent() {
               { label: 'First option', value: 'first' },
               { label: 'Second option', value: 'second' },
             ]}
-            onChange={() => {}}
-            value="first"
+            onChange={(event) => setSelectedOption(event.currentTarget.value)}
+            value={selectedOption}
+          />
+          <Combobox
+            id="fixture-combobox"
+            label="Sample searchable option"
+            onChange={setComboboxValue}
+            options={[
+              { label: 'Synthetic First', value: 'first' },
+              { label: 'Synthetic Second', value: 'second' },
+            ]}
+            value={comboboxValue}
+          />
+          <CodeInput
+            id="fixture-code"
+            label="Six-digit Code"
+            name="fixtureCode"
+            onChange={(event) => setCode(event.currentTarget.value)}
+            value={code}
+          />
+          <CheckboxInput
+            checked={checked}
+            id="fixture-checkbox"
+            label="Fixture checkbox"
+            onChange={(event) => setChecked(event.currentTarget.checked)}
+          />
+          <SwitchInput
+            checked={enabled}
+            id="fixture-switch"
+            label="Fixture switch"
+            onChange={(event) => setEnabled(event.currentTarget.checked)}
+          />
+          <RadioGroup
+            id="fixture-radio"
+            label="Fixture radio"
+            name="fixture-radio"
+            onChange={setChoice}
+            options={[
+              { label: 'Radio one', value: 'first' },
+              { label: 'Radio two', value: 'second' },
+            ]}
+            value={choice}
           />
         </div>
         <div className="flex min-w-0 flex-wrap gap-space-2">
@@ -102,6 +160,18 @@ function FoundationFixtureContent() {
           onChange={setDate}
           value={date}
         />
+        <DateRangePicker
+          id="fixture-date-range"
+          label="Fixture range"
+          onChange={setDateRange}
+          value={dateRange}
+        />
+        <p
+          className="text-caption text-ink-muted"
+          id="fixture-date-range-value"
+        >
+          {dateRange.start} to {dateRange.end}
+        </p>
         <FileUpload
           files={files}
           id="fixture-upload"

@@ -1,10 +1,22 @@
 // Load the permission-scoped inventory workspace for housekeeping supervisors.
+import { ComingUp } from '@/components/home/dashboard-graphs';
+import { QuickActionTiles } from '@/components/home/dashboard-sections';
+import { ModuleIconTile } from '@/components/ui/module-icon';
+import { createRequestId } from '@/core/errors';
+import { getComingUp } from '@/core/home/dashboard-reads';
+import {
+  getAllowedQuickActions,
+  getConfiguredQuickActions,
+} from '@/core/home/workspace-operations';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import { CallGate } from '@/modules/guards/components/call-gate';
+import { listGateContacts } from '@/modules/guards/server/operations';
 import {
   InventoryWorkspace,
   type InventorySearch,
-} from '@/components/housekeeping/workspace';
+} from '@/modules/housekeeping/components/workspace';
 export const metadata = {
-  title: 'Housekeeping inventory | Homeish',
+  title: 'Housekeeping Inventory | Homeish',
   robots: { index: false, follow: false },
 };
 export default async function HousekeepingPage({
@@ -12,5 +24,38 @@ export default async function HousekeepingPage({
 }: {
   searchParams: Promise<InventorySearch>;
 }) {
-  return <InventoryWorkspace search={await searchParams} />;
+  const context = await buildRequestContext(createRequestId());
+  const [quickActions, allQuickActions, comingUp, search, gateContacts] =
+    await Promise.all([
+      getConfiguredQuickActions(context, 'hk_supervisor'),
+      getAllowedQuickActions(context, 'hk_supervisor'),
+      getComingUp(context),
+      searchParams,
+      listGateContacts(),
+    ]);
+  return (
+    <section className="grid gap-space-5">
+      <header className="flex items-center gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card">
+        <ModuleIconTile moduleKey="housekeeping" />
+        <div className="grid gap-space-1">
+          <div className="flex flex-1 flex-wrap items-start justify-between gap-space-3">
+            <div className="grid gap-space-1">
+              <p className="text-caption font-semibold uppercase tracking-wide text-brand">
+                Housekeeping
+              </p>
+              <h1 className="text-heading font-semibold">Today’s Work</h1>
+            </div>
+            <CallGate contacts={gateContacts} />
+          </div>
+        </div>
+      </header>
+      <QuickActionTiles
+        actions={quickActions}
+        availableActions={allQuickActions}
+        firstFourOnPhone
+      />
+      <ComingUp items={comingUp} timezone="Asia/Kolkata" />
+      <InventoryWorkspace search={search} />
+    </section>
+  );
 }

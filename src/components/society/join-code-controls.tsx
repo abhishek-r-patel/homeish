@@ -6,7 +6,7 @@ import { useState, useTransition } from 'react';
 import {
   disableJoinCodeAction,
   rotateJoinCodeAction,
-} from '@/app/(admin)/settings/actions';
+} from '@/app/(admin)/admin/settings/actions';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
@@ -81,7 +81,7 @@ export function JoinCodeControls({
           onClick={() => setConfirmAction('rotate')}
           type="button"
         >
-          {joinCode ? t('Rotate code') : t('Create code')}
+          {joinCode ? t('Rotate Code') : t('Create Code')}
         </Button>
         {joinCode ? (
           <Button
@@ -90,14 +90,14 @@ export function JoinCodeControls({
             type="button"
             variant="secondary"
           >
-            {t('Disable code')}
+            {t('Disable Code')}
           </Button>
         ) : null}
       </div>
       <ActionMessage result={result} />
       <ConfirmDialog
         actionLabel={
-          confirmAction === 'disable' ? t('Disable code') : t('Rotate code')
+          confirmAction === 'disable' ? t('Disable Code') : t('Rotate Code')
         }
         description={
           confirmAction === 'disable'
@@ -117,8 +117,8 @@ export function JoinCodeControls({
         open={confirmAction !== null}
         title={
           confirmAction === 'disable'
-            ? t('Disable registration code?')
-            : t('Change registration code?')
+            ? t('Disable Registration Code?')
+            : t('Change Registration Code?')
         }
         variant="destructive"
       />

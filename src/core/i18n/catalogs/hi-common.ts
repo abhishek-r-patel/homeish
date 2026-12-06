@@ -2,6 +2,7 @@
 export const HI_COMMON: Readonly<Record<string, string>> = {
   Account: 'खाता',
   'Account details': 'खाते की जानकारी',
+  Appearance: 'दिखावट',
   'Account profile': 'खाता प्रोफ़ाइल',
   'Account settings': 'खाता सेटिंग',
   Accounts: 'हिसाब-किताब',
@@ -49,9 +50,11 @@ export const HI_COMMON: Readonly<Record<string, string>> = {
   Gate: 'गेट',
   Guards: 'गार्ड',
   Home: 'घर',
+  Help: 'सहायता',
   'Home services': 'घरेलू सेवाएँ',
   Household: 'परिवार',
   Housekeeping: 'हाउसकीपिंग',
+  Information: 'जानकारी',
   Jobs: 'काम',
   Marketplace: 'मार्केटप्लेस',
   Meetings: 'बैठकें',
@@ -73,6 +76,7 @@ export const HI_COMMON: Readonly<Record<string, string>> = {
   Posts: 'पोस्ट',
   Print: 'प्रिंट',
   'Primary navigation': 'मुख्य नेविगेशन',
+  'Privacy policy': 'गोपनीयता नीति',
   Registration: 'पंजीकरण',
   Requests: 'अनुरोध',
   Reports: 'रिपोर्ट',
@@ -94,6 +98,11 @@ export const HI_COMMON: Readonly<Record<string, string>> = {
   Users: 'उपयोगकर्ता',
   Erase: 'मिटाएँ',
   'Skip to content': 'मुख्य सामग्री पर जाएँ',
+  'Demo — all data is made up and resets on {date}.':
+    'डेमो — सारा डेटा काल्पनिक है और {date} को रीसेट होगा।',
+  'Demo — all data is made up. The scheduled reset is paused.':
+    'डेमो — सारा डेटा काल्पनिक है। तय समय पर रीसेट अभी बंद है।',
+  'Switch role': 'भूमिका बदलें',
   'A connected service is temporarily unavailable.':
     'कनेक्ट की गई सेवा अभी उपलब्ध नहीं है।',
   'This action can no longer be completed. Refresh and try again.':
@@ -123,6 +132,15 @@ export const HI_COMMON: Readonly<Record<string, string>> = {
   'Choose a supported font preference.': 'फ़ॉन्ट की मान्य पसंद चुनें।',
   'Choose English or Hindi.': 'अंग्रेज़ी या हिन्दी चुनें।',
   'Font preference': 'फ़ॉन्ट की पसंद',
+  'Colour theme': 'रंग वाली थीम',
+  Light: 'हल्का',
+  Dark: 'गहरा',
+  'Same as my phone': 'मेरे फ़ोन के अनुसार',
+  'Saved on this device. It does not change your Homeish account or any other device.':
+    'इस डिवाइस पर सहेजा गया। इससे आपका होमिश खाता या कोई दूसरी डिवाइस नहीं बदलती।',
+  'Theme changed for this device.': 'इस डिवाइस की थीम बदल गई।',
+  'This browser cannot save the theme choice. Check its storage setting.':
+    'यह ब्राउज़र थीम की पसंद सहेज नहीं सकता। इसकी स्टोरेज सेटिंग जाँचें।',
   'Full name': 'पूरा नाम',
   Hindi: 'हिन्दी',
   'Hello {name}': 'नमस्ते {name}',

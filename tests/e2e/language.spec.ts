@@ -26,15 +26,15 @@ test('keeps the previous language when a dirty form change is cancelled', async 
   page,
 }) => {
   await page.goto('/login');
-  const email = page.getByLabel('Email address');
+  const email = page.getByLabel('Email Address');
   await email.fill('resident@example.test');
 
-  const dialogPromise = page.waitForEvent('dialog');
-  const changePromise = page.getByLabel('Choose a language').selectOption('hi');
-  const dialog = await dialogPromise;
-  expect(dialog.message()).toContain('unsaved');
-  await dialog.dismiss();
-  await changePromise;
+  await page.getByLabel('Choose a language').selectOption('hi');
+  const dialog = page.getByRole('dialog');
+  await expect(
+    dialog.getByRole('heading', { name: 'Change language?' }),
+  ).toBeVisible();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(email).toHaveValue('resident@example.test');
@@ -44,13 +44,14 @@ test('keeps form input when the user confirms a language change', async ({
   page,
 }) => {
   await page.goto('/login');
-  const email = page.getByLabel('Email address');
+  const email = page.getByLabel('Email Address');
   await email.fill('resident@example.test');
 
-  const dialogPromise = page.waitForEvent('dialog');
-  const changePromise = page.getByLabel('Choose a language').selectOption('hi');
-  await (await dialogPromise).accept();
-  await changePromise;
+  await page.getByLabel('Choose a language').selectOption('hi');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Change language' })
+    .click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
   await expect(page.locator('#sign-in-email')).toHaveValue(
@@ -76,21 +77,18 @@ test('only confirms edits to a newly rendered prefilled select', async ({
     form.append(select);
     document.body.append(form);
   });
-  const prompts: string[] = [];
-  page.on('dialog', async (dialog) => {
-    prompts.push(dialog.message());
-    await dialog.accept();
-  });
   await page.getByLabel('भाषा चुनें').selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  expect(prompts).toEqual([]);
   const select = page.locator('#synthetic-prefilled-select');
   await expect(select).toHaveValue('approved');
   await select.focus();
   await select.selectOption('pending');
   await page.getByLabel('Choose a language').selectOption('hi');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Change language' })
+    .click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
-  expect(prompts).toHaveLength(1);
   await expect(select).toHaveValue('pending');
 });
 
@@ -178,16 +176,14 @@ test('confirms an SOS draft language change without losing the note or emergency
   await page.goto('/fixtures/sos');
   await page.getByRole('radio', { name: 'Medical', exact: true }).check();
   await page
-    .getByLabel('Short note (optional)')
+    .getByLabel('Short Note (Optional)')
     .fill('Keep this synthetic note.');
-  const prompts: string[] = [];
-  page.on('dialog', async (dialog) => {
-    prompts.push(dialog.message());
-    await dialog.accept();
-  });
   await page.getByLabel('Choose a language').selectOption('hi');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Change language' })
+    .click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
-  expect(prompts).toHaveLength(1);
   await expect(page.getByLabel('छोटी टिप्पणी (वैकल्पिक)')).toHaveValue(
     'Keep this synthetic note.',
   );
@@ -215,10 +211,23 @@ test('reflows longer Hindi controls at 320px and 200 percent zoom with keyboard 
     await expect(
       page.getByRole('button', { name: 'फ़ाइल चुनें', exact: true }),
     ).toBeVisible();
+    const overflow = await page.evaluate(() => ({
+      fits: document.documentElement.scrollWidth <= window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      viewport: window.innerWidth,
+      targets: Array.from(document.querySelectorAll<HTMLElement>('body *'))
+        .filter(
+          (element) =>
+            element.getBoundingClientRect().right > window.innerWidth + 1,
+        )
+        .map(
+          (element) =>
+            `${element.tagName.toLowerCase()}.${element.className} right=${Math.round(element.getBoundingClientRect().right)} width=${Math.round(element.getBoundingClientRect().width)}`,
+        ),
+    }));
     expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= window.innerWidth,
-      ),
+      overflow.fits,
+      `${overflow.scrollWidth}/${overflow.viewport}\n${overflow.targets.join('\n')}`,
     ).toBe(true);
   }
   await page.getByLabel('भाषा चुनें').focus();

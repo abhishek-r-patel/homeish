@@ -6,19 +6,23 @@ import {
   documentListInputSchema,
   documentPathSchema,
   documentSearchSchema,
+  documentSettingsSchema,
   documentUploadInputSchema,
-} from '../../src/core/document/validation';
+} from '@/modules/document/schemas/document-validation';
+import { documentGovernanceSaveInputSchema } from '@/modules/document/schemas/governance-validation';
 import {
   documentFileNameFromUpload,
   documentUnitLabel,
   documentUploadPath,
   formatDocumentFileSize,
-} from '../../src/core/document/presentation';
+} from '../../src/modules/document/server/presentation';
+import { documentHref } from '@/modules/document/components/document-links';
 
 const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
   invokeUntypedRpc: vi.fn(),
   enforceRateLimit: vi.fn(),
+  documentWorkspaceView: vi.fn(() => null),
 }));
 vi.mock('server-only', () => ({}));
 vi.mock('../../src/core/tenancy/request-context', () => ({
@@ -30,12 +34,23 @@ vi.mock('../../src/core/db/untyped-rpc', () => ({
 vi.mock('../../src/core/rate-limit', () => ({
   enforceRateLimit: mocks.enforceRateLimit,
 }));
+vi.mock('@/modules/document/components/workspace', () => ({
+  // Next.js gives server code a reference, not the value of a client export.
+  DOCUMENT_PAGE_SIZE: vi.fn(),
+  DocumentRouteState: vi.fn(() => null),
+  DocumentWorkspaceView: mocks.documentWorkspaceView,
+}));
 
+import { DocumentIndexPage } from '@/modules/document/components/server-pages';
 import {
   getDocumentWorkspace,
   saveDocumentFolder,
   setDocumentVersionArchived,
-} from '../../src/core/document/operations';
+} from '../../src/modules/document/server/operations';
+import {
+  saveGovernanceRecord,
+  updateDocumentReminderSettings,
+} from '../../src/modules/document/server/governance-operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const folderId = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';
@@ -71,6 +86,91 @@ function context(roles: string[], enabled = true) {
 }
 
 describe('document validation', () => {
+  it('requires linked evidence for verified governance records', () => {
+    const input = {
+      recordId: null,
+      kind: 'validity',
+      title: 'Registration certificate',
+      state: 'verified',
+      source: null,
+      approvingResolutionId: null,
+      details: {
+        issuingAuthority: 'Registrar',
+        reference: 'REG-1',
+        issueDate: '2026-01-01',
+        expiryKind: 'dated',
+        expiryDate: '2027-01-01',
+      },
+      expectedVersion: null,
+      reason: null,
+      clientRequestId: fileId,
+    };
+    expect(documentGovernanceSaveInputSchema.safeParse(input).success).toBe(
+      false,
+    );
+    expect(
+      documentGovernanceSaveInputSchema.safeParse({
+        ...input,
+        source: { kind: 'document_version', id: fileId },
+      }).success,
+    ).toBe(true);
+  });
+
+  it('limits dated expiry, house-rule length and correction reasons', () => {
+    expect(
+      documentGovernanceSaveInputSchema.safeParse({
+        recordId: null,
+        kind: 'validity',
+        title: 'Certificate',
+        state: 'draft',
+        source: null,
+        approvingResolutionId: null,
+        details: {
+          issuingAuthority: null,
+          reference: null,
+          issueDate: null,
+          expiryKind: 'perpetual',
+          expiryDate: '2027-01-01',
+        },
+        expectedVersion: null,
+        reason: null,
+        clientRequestId: fileId,
+      }).success,
+    ).toBe(false);
+    expect(
+      documentGovernanceSaveInputSchema.safeParse({
+        recordId: folderId,
+        kind: 'house_rule',
+        title: 'Rule',
+        state: 'verified',
+        source: { kind: 'document_version', id: fileId },
+        approvingResolutionId: fileId,
+        details: {
+          text: 'x'.repeat(5001),
+          approvalDate: '2026-01-01',
+          effectiveDate: '2026-01-02',
+        },
+        expectedVersion: 1,
+        reason: 'Correct the text',
+        clientRequestId: unitId,
+      }).success,
+    ).toBe(false);
+  });
+
+  it('keeps the empty Documents settings compatible and defaults reminders off', () => {
+    expect(documentSettingsSchema.parse({})).toEqual({});
+    expect(
+      documentSettingsSchema.parse({ expiry_reminders_enabled: true }),
+    ).toEqual({ expiry_reminders_enabled: true });
+    expect(
+      documentSettingsSchema.parse({ expiry_reminders_enabled: false }),
+    ).toEqual({ expiry_reminders_enabled: false });
+    expect(
+      documentSettingsSchema.safeParse({ case_reminders_enabled: true })
+        .success,
+    ).toBe(false);
+  });
+
   it('requires exactly one target and a unit audience only for units', () => {
     expect(documentCreateInputSchema.parse(createInput).description).toBe(null);
     expect(
@@ -149,14 +249,29 @@ describe('document validation', () => {
     ).toEqual({
       folder: undefined,
       unit: unitId,
-      document: undefined,
       archived: false,
       offset: 0,
+      governanceKind: 'validity',
+      governanceSourceKind: 'document_version',
+      governanceSourceOffset: 0,
+      governanceArchived: false,
+      governanceOffset: 0,
     });
   });
 });
 
 describe('document presentation', () => {
+  it('builds document workspace links from the selected filters', () => {
+    expect(documentHref('/admin/documents', {})).toBe('/admin/documents');
+    expect(
+      documentHref('/admin/documents', {
+        folder: folderId,
+        archived: true,
+        offset: 25,
+      }),
+    ).toBe(`/admin/documents?folder=${folderId}&archived=1&offset=25`);
+  });
+
   it('formats sizes, unit labels, upload paths and file names', () => {
     expect(formatDocumentFileSize(300)).toBe('1 KB');
     expect(formatDocumentFileSize(2.5 * 1024 * 1024)).toBe('2.5 MB');
@@ -178,6 +293,51 @@ describe('document operations', () => {
     mocks.buildRequestContext.mockReset();
     mocks.invokeUntypedRpc.mockReset();
     mocks.enforceRateLimit.mockReset();
+  });
+
+  it('loads committee documents and governance with numeric page limits', async () => {
+    mocks.buildRequestContext.mockResolvedValue(context(['committee']));
+    mocks.invokeUntypedRpc
+      .mockResolvedValueOnce({
+        can_manage: false,
+        is_staff: true,
+        writable: true,
+        tenancy_enabled: false,
+        folders: [],
+        units: [],
+      })
+      .mockResolvedValueOnce({
+        folder: null,
+        unit: null,
+        total: 0,
+        items: [],
+        tenancy_nocs: [],
+      })
+      .mockResolvedValueOnce({
+        total: 0,
+        items: [],
+        settings: { expiryRemindersEnabled: false },
+        tenancyEnabled: false,
+        meetingEnabled: false,
+      });
+
+    const page = await DocumentIndexPage({
+      mode: 'management',
+      baseHref: '/admin/documents',
+      searchParams: Promise.resolve({ folder: folderId }),
+    });
+
+    expect(mocks.invokeUntypedRpc).toHaveBeenCalledWith(
+      {},
+      'document_list',
+      expect.objectContaining({ p_folder_id: folderId, p_limit: 25 }),
+    );
+    expect(mocks.invokeUntypedRpc).toHaveBeenCalledWith(
+      {},
+      'document_governance_list',
+      expect.objectContaining({ p_limit: 25 }),
+    );
+    expect(page.type).toBe(mocks.documentWorkspaceView);
   });
 
   it('refuses reads when the module is disabled', async () => {
@@ -253,5 +413,79 @@ describe('document operations', () => {
         'request-1',
       ),
     ).rejects.toMatchObject({ code: 'CONFLICT' });
+  });
+
+  it('maps governance sources and reminder settings without widening access', async () => {
+    mocks.buildRequestContext.mockResolvedValue(context(['admin']));
+    mocks.invokeUntypedRpc.mockResolvedValue({
+      id: folderId,
+      kind: 'validity',
+      title: 'Registration certificate',
+      state: 'verified',
+      source: {
+        state: 'available',
+        kind: 'document_version',
+        id: fileId,
+        label: 'Certificate',
+      },
+      version: 1,
+      archivedAt: null,
+      createdAt: '2026-11-22T10:00:00Z',
+      updatedAt: '2026-11-22T10:00:00Z',
+      validity: {
+        issuingAuthority: 'Registrar',
+        reference: 'REG-1',
+        issueDate: '2026-01-01',
+        expiryKind: 'dated',
+        expiryDate: '2027-01-01',
+      },
+    });
+    await saveGovernanceRecord(
+      {
+        recordId: null,
+        kind: 'validity',
+        title: 'Registration certificate',
+        state: 'verified',
+        source: { kind: 'document_version', id: fileId },
+        approvingResolutionId: null,
+        details: {
+          issuingAuthority: 'Registrar',
+          reference: 'REG-1',
+          issueDate: '2026-01-01',
+          expiryKind: 'dated',
+          expiryDate: '2027-01-01',
+        },
+        expectedVersion: null,
+        reason: null,
+        clientRequestId: fileId,
+      },
+      'request-1',
+    );
+    expect(mocks.invokeUntypedRpc).toHaveBeenCalledWith(
+      {},
+      'document_governance_save',
+      expect.objectContaining({
+        p_document_version_id: fileId,
+        p_tenancy_document_id: null,
+        p_resolution_id: null,
+        p_approving_resolution_id: null,
+      }),
+    );
+    mocks.invokeUntypedRpc.mockResolvedValue({
+      expiry_reminders_enabled: true,
+    });
+    await updateDocumentReminderSettings(
+      { expiryRemindersEnabled: true },
+      'request-1',
+    );
+    expect(mocks.invokeUntypedRpc).toHaveBeenLastCalledWith(
+      {},
+      'document_settings_update',
+      {
+        p_society_id: societyId,
+        p_expiry_reminders_enabled: true,
+        p_request_id: 'request-1',
+      },
+    );
   });
 });

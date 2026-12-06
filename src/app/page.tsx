@@ -1,6 +1,6 @@
 // Thin host-aware entry route for the website and environment entry screens.
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { serverEnvironment } from '@/core/config/server-env';
 import {
@@ -14,6 +14,7 @@ import { websiteContent } from '@/core/website/content';
 import { MarketingPage } from '@/core/website/marketing-page';
 import { SocietyHomePage } from '@/core/website/society-home-page';
 import { SocietyUnavailablePage } from '@/core/website/society-unavailable-page';
+import { THEME_COOKIE } from '@/core/theme';
 
 async function requestSite() {
   const host = (await headers()).get('host');
@@ -39,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title:
       surface === 'website'
-        ? 'Homeish | A little more like home'
+        ? 'Homeish | A Little More Like Home'
         : `Homeish | ${surface}`,
     description:
       surface === 'website'
@@ -56,6 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const { surface, host, configuration, society } = await requestSite();
   const websiteOrigin = siteOrigin('website', host, configuration);
+  const demoOrigin = siteOrigin('demo', host, configuration);
   if (surface === 'society') {
     if (!society) notFound();
     // The code entry alone never opens a host: the database society must carry the same slug.
@@ -75,9 +77,16 @@ export default async function HomePage() {
       <SocietyUnavailablePage society={society} websiteOrigin={websiteOrigin} />
     );
   }
-  return surface === 'website' ? (
-    <MarketingPage websiteOrigin={websiteOrigin} />
-  ) : (
-    <EnvironmentPage surface={surface} websiteOrigin={websiteOrigin} />
-  );
+  if (surface === 'website' || surface === 'beta') {
+    const savedTheme = (await cookies()).get(THEME_COOKIE)?.value;
+    return (
+      <MarketingPage
+        initialTheme={savedTheme === 'dark' ? 'dark' : 'light'}
+        isBeta={surface === 'beta'}
+        demoOrigin={demoOrigin}
+        websiteOrigin={websiteOrigin}
+      />
+    );
+  }
+  return <EnvironmentPage surface={surface} websiteOrigin={websiteOrigin} />;
 }

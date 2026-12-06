@@ -1,14 +1,14 @@
 // Show one community post with its photos, replies and the author's or reader's actions.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { CommunityPostView } from '@/components/community/resident';
-import { CommunityRouteState } from '@/components/community/shared';
-import { getCommunityPost } from '@/core/community/operations';
-import { loadCommunityPage } from '@/core/community/page-access';
+import { CommunityPostView } from '@/modules/community/components/resident-post';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { getCommunityPost } from '@/modules/community/server/reads';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityResidentActions } from '../../action-set';
 
 export const metadata = {
-  title: 'Community post | Homeish',
+  title: 'Community Post | Homeish',
   robots: { index: false, follow: false },
 };
 

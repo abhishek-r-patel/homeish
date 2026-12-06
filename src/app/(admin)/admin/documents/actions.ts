@@ -4,7 +4,7 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import { prepareDocumentUpload } from '@/core/document/files';
+import { prepareDocumentUpload } from '@/modules/document/server/files';
 import {
   addDocumentVersion,
   createDocument,
@@ -13,7 +13,12 @@ import {
   setDocumentFolderArchived,
   setDocumentVersionArchived,
   updateDocument,
-} from '@/core/document/operations';
+} from '@/modules/document/server/operations';
+import {
+  saveGovernanceRecord,
+  setGovernanceRecordArchived,
+  updateDocumentReminderSettings,
+} from '@/modules/document/server/governance-operations';
 
 const ROUTE = '/admin/documents';
 
@@ -82,5 +87,34 @@ export async function setDocumentVersionArchivedAction(form: FormData) {
   return runServerAction(ROUTE, async (requestId) => {
     await setDocumentVersionArchived(readModuleActionInput(form), requestId);
     return 'Version updated. Residents see the latest active version.';
+  });
+}
+
+export async function saveGovernanceRecordAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => {
+    await saveGovernanceRecord(readModuleActionInput(form), requestId);
+    return 'Governance record saved. It remains factual and is not a legal-compliance finding.';
+  });
+}
+
+export async function setGovernanceRecordArchivedAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => {
+    const record = await setGovernanceRecordArchived(
+      readModuleActionInput(form),
+      requestId,
+    );
+    return record.archivedAt
+      ? 'Record archived. Its private history was kept.'
+      : 'Record restored as a draft. Recheck its evidence before verifying it.';
+  });
+}
+
+export async function updateDocumentReminderSettingsAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => {
+    await updateDocumentReminderSettings(
+      readModuleActionInput(form),
+      requestId,
+    );
+    return 'Document expiry reminder setting saved.';
   });
 }

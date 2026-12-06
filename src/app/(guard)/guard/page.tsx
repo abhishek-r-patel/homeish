@@ -1,12 +1,21 @@
 // Show a minimal gate home and the signed-in guard identity.
-import Link from 'next/link';
-import { getRoleNavigation } from '@/core/modules';
-import { AppError, createRequestId } from '@/core/errors';
-import { buildRequestContext } from '@/core/tenancy/request-context';
-import { requireIdentifiedGuard } from '@/core/guards/operations';
+import { ComingUp } from '@/components/home/dashboard-graphs';
+import { QuickActionTiles } from '@/components/home/dashboard-sections';
 import { Banner } from '@/components/ui/feedback';
-import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ModuleIconTile } from '@/components/ui/module-icon';
+import { AppError, createRequestId } from '@/core/errors';
+import { getComingUp } from '@/core/home/dashboard-reads';
+import {
+  getAllowedQuickActions,
+  getConfiguredQuickActions,
+} from '@/core/home/workspace-operations';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { getRoleNavigation } from '@/core/modules';
+import { buildRequestContext } from '@/core/tenancy/request-context';
+import { isPettyCashCustodian } from '@/modules/expense/server/reconciliation-operations';
+import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
+import Link from 'next/link';
 
 export default async function GuardHomePage() {
   const locale = await getRequestLocale();
@@ -27,15 +36,27 @@ export default async function GuardHomePage() {
     (item) =>
       item.moduleKey === 'visitor' ||
       item.moduleKey === 'delivery' ||
-      item.moduleKey === 'tenancy',
+      item.moduleKey === 'tenancy' ||
+      item.moduleKey === 'service_request',
   );
+  const showPettyCash = await isPettyCashCustodian(context);
+  const [quickActions, allQuickActions, comingUp] = await Promise.all([
+    getConfiguredQuickActions(context, 'guard'),
+    getAllowedQuickActions(context, 'guard'),
+    getComingUp(context),
+  ]);
   return (
     <section className="grid gap-space-4">
-      <header className="grid gap-space-2">
-        <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
-          {t('Gate')}
-        </p>
-        <h1 className="text-heading font-semibold">{t('Gate home')}</h1>
+      <header className="flex items-center gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card">
+        <ModuleIconTile moduleKey="core" />
+        <div className="grid gap-space-1">
+          <p className="text-caption font-semibold uppercase tracking-wide text-brand">
+            {t('Gate')}
+          </p>
+          <h1 className="text-heading font-semibold">
+            {guard ? t('Hello {name}', { name: guard.name }) : t('Gate Home')}
+          </h1>
+        </div>
       </header>
       {guard ? (
         <Banner tone="success">
@@ -56,10 +77,11 @@ export default async function GuardHomePage() {
         <nav aria-label={t('Gate activity')} className="grid gap-space-3">
           {gateLinks.map((item) => (
             <Link
-              className="flex min-h-16 items-center rounded-md border border-rule bg-surface px-space-4 text-body-strong focus-visible:outline-2 focus-visible:outline-focus"
+              className="flex min-h-16 items-center gap-space-3 rounded-lg border border-rule bg-surface px-space-4 text-body-strong shadow-card focus-visible:outline-2 focus-visible:outline-focus"
               href={item.href}
               key={item.href}
             >
+              <ModuleIconTile moduleKey={item.moduleKey} size="sm" />
               {t(item.label)}
             </Link>
           ))}
@@ -71,6 +93,24 @@ export default async function GuardHomePage() {
           )}
         </p>
       )}
+      {showPettyCash ? (
+        <Link
+          className="flex min-h-16 items-center gap-space-3 rounded-lg border border-rule bg-surface px-space-4 text-body-strong shadow-card focus-visible:outline-2 focus-visible:outline-focus"
+          href="/petty-cash"
+        >
+          <ModuleIconTile moduleKey="expense" size="sm" />
+          {t('Petty Cash')}
+        </Link>
+      ) : null}
+      <QuickActionTiles
+        actions={quickActions.filter(
+          (action) => !gateLinks.some((item) => item.href === action.href),
+        )}
+        availableActions={allQuickActions.filter(
+          (action) => !gateLinks.some((item) => item.href === action.href),
+        )}
+      />
+      <ComingUp items={comingUp} timezone="Asia/Kolkata" />
     </section>
   );
 }

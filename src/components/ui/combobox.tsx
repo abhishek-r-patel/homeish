@@ -1,8 +1,9 @@
-// Searchable accessible option picker with a compact bottom sheet and desktop popover.
+// BoardUI-styled searchable picker with Homeish's existing option-array API.
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ChangeEvent, KeyboardEvent, ReactNode } from 'react';
+import { RiArrowDownSLine, RiCheckLine } from '@remixicon/react';
 import type { SelectOption } from './select-input';
 import { useUiTranslator } from './language';
 
@@ -117,51 +118,50 @@ export function Combobox({
   }
 
   return (
-    <div className="grid gap-space-1">
+    <div className="grid min-w-0 gap-space-1">
       <label className="text-body-strong text-ink" htmlFor={id}>
         {label}
         {required ? ` ${translate('(required)')}` : ''}
       </label>
-      <div className="relative" ref={containerRef}>
-        <input
-          aria-activedescendant={
-            isOpen && activeOption
-              ? `${reactId}-option-${activeIndex}`
-              : undefined
-          }
-          aria-autocomplete="list"
-          aria-controls={isOpen ? listboxId : undefined}
-          aria-describedby={describedBy}
-          aria-expanded={isOpen}
-          aria-haspopup="listbox"
-          aria-invalid={error ? true : undefined}
-          autoComplete="off"
-          className={`min-h-12 w-full rounded-md border bg-surface px-space-4 pr-space-8 text-body text-ink outline-none focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-disabled ${error ? 'border-danger' : 'border-rule-strong'}`}
-          disabled={disabled}
-          id={id}
-          onChange={handleChange}
-          onFocus={openOptions}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder ?? translate('Search options')}
-          role="combobox"
-          value={isOpen ? query : (selected?.label ?? '')}
-        />
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute right-space-4 top-1/2 size-5 -translate-y-1/2 text-ink-muted"
-          fill="none"
-          viewBox="0 0 24 24"
+      <div className="relative min-w-0" ref={containerRef}>
+        <div
+          className={`flex min-h-12 w-full items-center rounded-md border bg-surface ${error ? 'border-danger' : 'border-rule-strong focus-within:border-brand'} focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus ${disabled ? 'bg-surface-sunken text-ink-disabled' : ''}`}
         >
-          <path
-            d="m6 9 6 6 6-6"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
+          <input
+            aria-activedescendant={
+              isOpen && activeOption
+                ? `${reactId}-option-${activeIndex}`
+                : undefined
+            }
+            aria-autocomplete="list"
+            aria-controls={isOpen ? listboxId : undefined}
+            aria-describedby={describedBy}
+            aria-expanded={isOpen}
+            aria-haspopup="listbox"
+            aria-invalid={error ? true : undefined}
+            autoComplete="off"
+            className="min-h-12 min-w-0 flex-1 bg-transparent px-space-4 text-body text-ink outline-none disabled:cursor-not-allowed"
+            disabled={disabled}
+            id={id}
+            onChange={handleChange}
+            onFocus={openOptions}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder ?? translate('Search options')}
+            role="combobox"
+            value={isOpen ? query : (selected?.label ?? '')}
           />
-        </svg>
+          <button
+            aria-label={`${translate('Search options')}: ${label}`}
+            className="flex min-h-12 min-w-12 items-center justify-center rounded-md text-ink-muted outline-none focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed"
+            disabled={disabled}
+            onClick={() => (isOpen ? setIsOpen(false) : openOptions())}
+            type="button"
+          >
+            <RiArrowDownSLine aria-hidden="true" className="size-5" />
+          </button>
+        </div>
         {isOpen ? (
-          <div className="fixed inset-x-0 bottom-0 z-50 max-h-96 overflow-auto rounded-t-lg border border-rule bg-surface p-space-2 shadow-overlay medium:absolute medium:inset-x-0 medium:top-full medium:bottom-auto medium:mt-space-1 medium:rounded-md">
+          <div className="absolute inset-x-0 top-full z-50 mt-space-1 max-h-96 overflow-auto rounded-md border border-rule bg-surface p-space-2 shadow-overlay">
             {filteredOptions.length > 0 ? (
               <div
                 aria-label={translate('{label} options', { label })}
@@ -170,6 +170,7 @@ export function Combobox({
               >
                 {filteredOptions.map((option, index) => (
                   <div
+                    aria-label={option.label}
                     aria-selected={value === option.value}
                     className={`flex min-h-12 cursor-pointer items-center justify-between rounded-md px-space-4 text-body ${activeIndex === index ? 'bg-brand-tint text-ink' : 'text-ink hover:bg-surface-sunken'}`}
                     id={`${reactId}-option-${index}`}
@@ -181,9 +182,10 @@ export function Combobox({
                   >
                     {option.label}
                     {value === option.value ? (
-                      <span aria-hidden="true" className="text-brand">
-                        ✓
-                      </span>
+                      <RiCheckLine
+                        aria-hidden="true"
+                        className="size-5 text-brand"
+                      />
                     ) : null}
                   </div>
                 ))}

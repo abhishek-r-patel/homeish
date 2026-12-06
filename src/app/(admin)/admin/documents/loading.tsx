@@ -1,5 +1,5 @@
 // Keep admin document navigation responsive without showing placeholder files.
-import { DocumentRouteState } from '@/components/document/workspace';
+import { DocumentRouteState } from '@/modules/document/components/workspace';
 export default function Loading() {
   return <DocumentRouteState kind="loading" />;
 }

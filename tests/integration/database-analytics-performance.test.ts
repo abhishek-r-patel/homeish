@@ -1,7 +1,7 @@
 // Opt-in (PERF_ANALYTICS=1) timing of the full analytics dashboard on a 500-unit society with a year of data.
 import { performance } from 'node:perf_hooks';
 import { describe, expect, it } from 'vitest';
-import { ANALYTICS_METRICS } from '../../src/core/analytics/catalogue';
+import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
 import { createTestDatabase, hasDatabase } from './support/database';
 import {
   createAnalyticsFixture,

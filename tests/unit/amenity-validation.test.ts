@@ -1,15 +1,20 @@
 // Verify recurring schedule overlap, exact free/paid fees and versioned booking inputs.
 import { describe, expect, it } from 'vitest';
 import {
+  amenityActivityInputSchema,
+  amenityCalendarVisibilityInputSchema,
+  amenityDepositEventInputSchema,
   amenityInputSchema,
   amenityBookingInputSchema,
-} from '../../src/core/amenity/validation';
+} from '../../src/modules/amenity/schemas/validation';
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const amenity = {
   amenityId: null,
   name: 'Hall',
   capacity: 4,
   feeRupees: '0.00',
+  depositRupees: '0.00',
+  depositRequired: false,
   rules: 'Clean up',
   active: true,
   slots: [{ weekday: 1, start: '09:00', end: '10:00' }],
@@ -55,6 +60,44 @@ describe('amenity validation', () => {
       amenityInputSchema.safeParse({ ...amenity, amenityId: id }).success,
     ).toBe(false);
   });
+
+  it('accepts optional deposit terms and requires positive evidence-backed event money', () => {
+    expect(
+      amenityInputSchema.parse({
+        ...amenity,
+        depositRupees: '2500.50',
+        depositRequired: true,
+      }),
+    ).toMatchObject({
+      depositRupees: 250050,
+      depositRequired: true,
+    });
+    expect(
+      amenityInputSchema.safeParse({
+        ...amenity,
+        depositRupees: '0.00',
+        depositRequired: true,
+      }).success,
+    ).toBe(true);
+    const event = {
+      bookingId: id,
+      kind: 'deduction',
+      amountRupees: '50',
+      eventDate: '2026-11-23',
+      accountId: null,
+      reference: null,
+      reason: 'Cleaning charge',
+      evidencePath: null,
+      clientRequestId: id,
+    };
+    expect(amenityDepositEventInputSchema.safeParse(event).success).toBe(false);
+    expect(
+      amenityDepositEventInputSchema.safeParse({
+        ...event,
+        evidencePath: `${id}/amenity-deposits/${id}/${id}.pdf`,
+      }).success,
+    ).toBe(true);
+  });
   it('rejects missing rules acknowledgement, fractional guests and injected booking fields', () => {
     const booking = {
       amenityId: id,
@@ -78,6 +121,47 @@ describe('amenity validation', () => {
     ).toBe(false);
     expect(
       amenityBookingInputSchema.safeParse({ ...booking, fee_paise: 0 }).success,
+    ).toBe(false);
+  });
+
+  it('keeps calendar visibility to the approved closed choices', () => {
+    for (const identity of [
+      'availability_only',
+      'booker_name',
+      'booker_name_and_unit',
+    ]) {
+      expect(
+        amenityCalendarVisibilityInputSchema.safeParse({ identity }).success,
+      ).toBe(true);
+    }
+    expect(
+      amenityCalendarVisibilityInputSchema.safeParse({
+        identity: 'phone_and_email',
+      }).success,
+    ).toBe(false);
+  });
+
+  it('requires a typed enabled source and bounded local facility event details', () => {
+    const input = {
+      sourceType: 'amenity_booking',
+      sourceId: id,
+      activityKind: 'use',
+      occurredAtLocal: '2026-11-22T18:30',
+      note: 'Clubhouse used for the booked event.',
+      clientRequestId: id,
+    };
+    expect(amenityActivityInputSchema.safeParse(input).success).toBe(true);
+    expect(
+      amenityActivityInputSchema.safeParse({
+        ...input,
+        sourceType: 'standalone',
+      }).success,
+    ).toBe(false);
+    expect(
+      amenityActivityInputSchema.safeParse({
+        ...input,
+        occurredAtLocal: '2026-11-22 18:30',
+      }).success,
     ).toBe(false);
   });
 });

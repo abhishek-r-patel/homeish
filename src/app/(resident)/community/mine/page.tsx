@@ -1,11 +1,11 @@
 // Show the resident's own posts and listings in every review state.
-import { CommunityMyItemsView } from '@/components/community/resident';
-import { CommunityRouteState } from '@/components/community/shared';
-import { getCommunityMyItems } from '@/core/community/operations';
-import { loadCommunityPage } from '@/core/community/page-access';
+import { CommunityMyItemsView } from '@/modules/community/components/resident-my-items';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { getCommunityMyItems } from '@/modules/community/server/reads';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
 
 export const metadata = {
-  title: 'My posts and listings | Homeish',
+  title: 'My Posts and Listings | Homeish',
   robots: { index: false, follow: false },
 };
 

@@ -9,8 +9,8 @@ import {
   createPatrolHandover,
   createPatrolIncident,
   recordPatrolScan,
-} from '@/core/patrol/operations';
-import type { PatrolScanResult } from '@/core/patrol/validation';
+} from '@/modules/patrol/server/operations';
+import type { PatrolScanResult } from '@/modules/patrol/schemas/validation';
 
 export async function recordPatrolScanAction(form: FormData) {
   return runServerAction<PatrolScanResult>(

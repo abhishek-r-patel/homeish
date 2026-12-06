@@ -1,21 +1,21 @@
 // Exercise UPI payment submission and admin review with in-memory synthetic data.
 'use client';
 
-import { Suspense, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { PaymentReviewQueue } from '@/components/billing/admin-panels';
-import { BillingPayForm } from '@/components/billing/pay-form';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import type { ServerActionResult } from '@/core/actions/server-action';
-import { formatRupees } from '@/core/billing/format';
+import { publicEnvironment } from '@/core/config/public-env';
+import { BillingPayForm } from '@/modules/billing/components/pay-form';
+import { PaymentReviewQueue } from '@/modules/billing/components/payment-review';
 import {
   billingPaymentConfirmInputSchema,
   billingPaymentRejectInputSchema,
   billingPaymentSubmitInputSchema,
   type BillingPayment,
-} from '@/core/billing/validation';
-import { publicEnvironment } from '@/core/config/public-env';
+} from '@/modules/billing/schemas/payment-validation';
+import { formatRupees } from '@/modules/billing/server/format';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useState } from 'react';
 
 const unitId = '0f8f5a3e-9f43-4d0e-8e8c-7d3b0c9a1e21';
 const residentId = '5d0c1f6e-3a2b-4c8d-9e7f-1a2b3c4d5e6f';
@@ -58,6 +58,13 @@ function Fixture() {
   const [formKey, setFormKey] = useState(0);
   const [receiptCount, setReceiptCount] = useState(0);
   const failSubmit = params.get('fail') === 'submit';
+  const balance = params.get('balance');
+  const outstandingPaise =
+    balance === 'max'
+      ? '9007199254740991'
+      : balance === 'over-max'
+        ? '9007199254740992'
+        : 250000;
 
   async function submitAction(
     formData: FormData,
@@ -171,7 +178,7 @@ function Fixture() {
       </Banner>
       <section aria-labelledby="fixture-resident" className="grid gap-space-4">
         <h1 className="text-title font-semibold" id="fixture-resident">
-          Pay maintenance
+          Pay Maintenance
         </h1>
         <BillingPayForm
           details={{
@@ -193,7 +200,7 @@ function Fixture() {
           timezone="Asia/Kolkata"
           today={today}
           unitLabel="Flat"
-          units={[{ id: unitId, number: 'A-101', outstandingPaise: 250000 }]}
+          units={[{ id: unitId, number: 'A-101', outstandingPaise }]}
         />
       </section>
       <section aria-labelledby="fixture-admin" className="grid gap-space-4">

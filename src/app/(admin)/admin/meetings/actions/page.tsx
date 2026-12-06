@@ -1,12 +1,12 @@
 // List the administrator's or committee member's own meeting action items.
-import { MeetingRouteState } from '@/components/meeting/shared';
-import { MyMeetingActionsView } from '@/components/meeting/resident';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
+import { MyMeetingActionsView } from '@/modules/meeting/components/resident';
 import { setMeetingActionStatusAction } from '@/app/(admin)/admin/meetings/server-actions';
-import { getMyMeetingActions } from '@/core/meeting/operations';
-import { loadMeetingPage } from '@/core/meeting/page-access';
+import { getMyMeetingActions } from '@/modules/meeting/server/operations';
+import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
-  title: 'My action items | Homeish',
+  title: 'My Action Items | Homeish',
   robots: { index: false, follow: false },
 };
 

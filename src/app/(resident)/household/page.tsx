@@ -1,11 +1,11 @@
 // Show the current resident's household and approver controls.
-import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
-import { HouseholdDirectory } from '@/components/members/household-controls';
+import { Card } from '@/components/ui/record-display';
 import { AppError } from '@/core/errors';
-import { getHouseholdMembers } from '@/core/members/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { HouseholdDirectory } from '@/modules/members/components/household-controls';
+import { getHouseholdMembers } from '@/modules/members/server/household-operations';
 
 export const metadata = {
   title: 'My Household | Homeish',
@@ -29,7 +29,7 @@ export default async function HouseholdPage() {
           message={t(
             'Only an owner or primary resident can manage household access.',
           )}
-          title={t('Household access is restricted')}
+          title={t('Household Access Is Restricted')}
         />
       );
     }
@@ -44,7 +44,7 @@ export default async function HouseholdPage() {
           {t('Manage who can approve visitors for your unit.')}
         </p>
       </header>
-      <Card title={t('Household members')}>
+      <Card title={t('Household Members')}>
         <HouseholdDirectory data={households} />
       </Card>
     </section>

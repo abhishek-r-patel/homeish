@@ -4,7 +4,7 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import { updateAnalyticsSettings } from '@/core/analytics/operations';
+import { updateAnalyticsSettings } from '@/modules/analytics/server/operations';
 
 export async function updateAnalyticsSettingsAction(form: FormData) {
   return runServerAction('/admin/analytics/settings', async (requestId) => {

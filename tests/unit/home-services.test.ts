@@ -7,12 +7,12 @@ import {
   homeServicesStarGlyphs,
   homeServicesStarLabel,
   homeServicesTelHref,
-} from '../../src/core/home-services/presentation';
+} from '../../src/modules/home-services/server/presentation';
 import {
   homeServicesProviderInputSchema,
   homeServicesRatingInputSchema,
   homeServicesReviewInputSchema,
-} from '../../src/core/home-services/validation';
+} from '../../src/modules/home-services/schemas/validation';
 
 const ID = '0f8fad5b-d9cb-469f-a165-70867728950e';
 const CLIENT = '7c9e6679-7425-40de-944b-e07fc1f90ae7';

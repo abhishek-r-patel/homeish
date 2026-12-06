@@ -51,6 +51,20 @@ export async function sendNotificationPush(notificationId: string) {
     return { failed: 0, pruned: 0, sent: 0 };
   }
 
+  const deliveryCheck = await notificationDatabase.rpc(
+    'demo_notification_allowed',
+    { p_notification_id: notificationId },
+  );
+  if (deliveryCheck.error) {
+    console.warn('Homeish push demo boundary could not be checked.', {
+      reason: 'database_read_failed',
+    });
+    return { failed: 1, pruned: 0, sent: 0 };
+  }
+  if (deliveryCheck.data !== true) {
+    return { failed: 0, pruned: 0, sent: 0 };
+  }
+
   const subscriptionsResult = await loadSubscriptions(notification.user_id);
   if (!subscriptionsResult) {
     console.warn('Homeish push subscriptions could not be loaded.', {

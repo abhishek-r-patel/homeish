@@ -11,8 +11,8 @@ import {
   saveCommunityGroup,
   unmuteCommunityMember,
   updateCommunitySettings,
-} from '@/core/community/operations';
-import { formatCommunityDateTime } from '@/core/community/presentation';
+} from '@/modules/community/server/admin-operations';
+import { formatCommunityDateTime } from '@/modules/community/server/presentation';
 
 const DECISION_MESSAGES: Readonly<Record<string, string>> = {
   approved: 'Approved. Residents can see it now and the author was told.',

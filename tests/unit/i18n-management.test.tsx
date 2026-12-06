@@ -6,19 +6,19 @@ import {
   LanguageContext,
   type LanguageContextValue,
 } from '../../src/components/language-context';
-import { ResidentDirectory } from '../../src/components/directory/resident-directory';
-import { JobResult } from '../../src/components/structure/job-result';
+import { ResidentDirectory } from '../../src/modules/directory/components/resident-directory';
+import { JobResult } from '../../src/modules/structure/components/job-result';
 import {
   billingDate,
   billingMoney,
   billingPeriod,
   billingTimestamp,
-} from '../../src/components/billing/presentation';
-import { useTenancyPresentation } from '../../src/components/tenancy/presentation';
+} from '../../src/modules/billing/components/presentation';
+import { useTenancyPresentation } from '../../src/modules/tenancy/components/presentation';
 import {
   paymentDetailsInputSchema,
   rupeesSchema,
-} from '../../src/core/billing/validation';
+} from '../../src/modules/billing/schemas/validation';
 import {
   translateFeedbackMessage,
   translateMessage,
@@ -71,12 +71,12 @@ describe('management Hindi interfaces', () => {
     expect(markup).toContain('Resident Alpha को +12025550123 पर कॉल करें');
     expect(markup).toContain('href="tel:+12025550123"');
     expect(markup).toContain('A-101');
-    expect(markup).not.toContain('Search by name or unit');
+    expect(markup).not.toContain('Search by Name or Unit');
   });
 
   it('preserves English fixtures and distinguishes a Hindi empty directory', () => {
     const english = render(<ResidentDirectory residents={directory} />);
-    expect(english).toContain('Search by name or unit');
+    expect(english).toContain('Search by Name or Unit');
     expect(english).toContain('1 directory entry available');
     expect(english).not.toContain('1 directory entries available');
     const empty = render(
@@ -111,6 +111,12 @@ describe('management Hindi interfaces', () => {
       '-₹90,07,19,92,54,74,09,93,123.45',
     );
     expect(render(<Balance />)).toContain('-Rs. 9007199254740993123.45');
+  });
+
+  it('keeps a large billing balance exact in Hindi', () => {
+    expect(billingMoney('9007199255804991', 'hi')).toBe(
+      '₹9,00,71,99,25,58,049.91',
+    );
   });
 
   it('translates job counts and row failures while preserving entered content and English export records', () => {

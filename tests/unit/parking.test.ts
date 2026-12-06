@@ -2,19 +2,20 @@
 import { describe, expect, it } from 'vitest';
 import {
   normalizeVehicleNumber,
+  parkingConditionInputSchema,
   parkingPassInputSchema,
   parkingReportInputSchema,
   parkingSettingsInputSchema,
   parkingSlotInputSchema,
-} from '../../src/core/parking/validation';
+} from '../../src/modules/parking/schemas/validation';
 import {
   parkingPassEnd,
   parkingPassState,
   parkingQueueText,
-} from '../../src/core/parking/presentation';
+} from '../../src/modules/parking/server/presentation';
 
 const UNIT = 'd0d55fc3-0751-4b79-86c1-5b3e25942392';
-const SLOT = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';
+const SLOT = '00000000-0000-4000-8000-000000000002';
 const REQUEST_ID = 'b0d55fc3-0751-4b79-86c1-5b3e25942392';
 
 function pass(startsAt: string, endsAt: string) {
@@ -112,6 +113,23 @@ describe('parking validation', () => {
         expectedVersion: 2,
       }).success,
     ).toBe(true);
+  });
+
+  it('accepts only the three parking condition states and a current version', () => {
+    expect(
+      parkingConditionInputSchema.safeParse({
+        slotId: SLOT,
+        conditionStatus: 'available',
+        expectedVersion: 2,
+      }).success,
+    ).toBe(true);
+    expect(
+      parkingConditionInputSchema.safeParse({
+        slotId: SLOT,
+        conditionStatus: 'occupied',
+        expectedVersion: 2,
+      }).success,
+    ).toBe(false);
   });
 });
 

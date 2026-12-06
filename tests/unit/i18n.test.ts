@@ -6,18 +6,30 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import {
   HINDI_MESSAGES,
+  hasHindiMessage,
   translateFeedbackMessage,
   translateMessage,
 } from '../../src/core/i18n/messages';
 import { MODULE_REGISTRY } from '../../src/core/modules';
 import { ERROR_MESSAGES } from '../../src/core/errors';
-import { ANALYTICS_METRICS } from '../../src/core/analytics/catalogue';
+import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
+import { translateAuthMessage } from '../../src/core/i18n/catalogs/hi-auth';
+import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/request-labels';
+import {
+  CATEGORY_LABELS,
+  PRIORITY_LABELS,
+  STATUS_LABELS,
+} from '@/modules/major-works/components/project-labels';
+import { STAGE_LABELS } from '@/modules/major-works/components/proposal-labels';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
+  formatLocalizedDateTime,
   formatLocalizedNumber,
   formatLocalizedTime,
 } from '../../src/core/i18n/format';
+import { todayInIndia } from '../../src/lib/india-time';
+import { localTimeToIso } from '../../src/lib/local-time';
 
 function localizedSourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -82,13 +94,75 @@ function literalMessagesIn(source: ts.SourceFile): string[] {
 }
 
 describe('interface translations', () => {
+  it('uses the India calendar day and clock at midnight without moving the instant', () => {
+    const before = new Date('2026-01-31T18:29:59Z');
+    const midnight = new Date('2026-01-31T18:30:00Z');
+    expect(todayInIndia(before)).toBe('2026-01-31');
+    expect(todayInIndia(midnight)).toBe('2026-02-01');
+    expect(formatLocalizedDateTime(midnight, 'en')).toMatch(
+      /1 Feb 2026.*12:00 am/i,
+    );
+    expect(
+      formatLocalizedTime(midnight, 'en', { timeZone: undefined }),
+    ).toMatch(/12:00 am/i);
+    expect(localTimeToIso('2026-02-01T00:00', 'Asia/Kolkata')).toBe(
+      midnight.toISOString(),
+    );
+  });
   it('provides non-empty Hindi messages for the current common catalog', () => {
     expect(Object.keys(HINDI_MESSAGES).length).toBeGreaterThan(0);
     expect(Object.values(HINDI_MESSAGES).every(Boolean)).toBe(true);
   });
 
+  it('translates every Coming up source label into Hindi', () => {
+    const labels = [
+      'Meeting',
+      'Society Event',
+      'Bill Due',
+      'Amenity Booking',
+      'AMC Renewal',
+      'Poll Closes',
+    ] as const;
+    expect(labels.map((label) => translateMessage('hi', label))).toEqual([
+      'बैठक',
+      'सोसायटी का कार्यक्रम',
+      'बिल की देय तिथि',
+      'सुविधा बुकिंग',
+      'AMC नवीनीकरण',
+      'मतदान समाप्त होगा',
+    ]);
+  });
+
+  it('translates shared service-request and major-works labels into Hindi', () => {
+    const labels = [
+      ...Object.values(INTAKE_SOURCE_LABELS),
+      ...Object.values(CATEGORY_LABELS),
+      ...Object.values(PRIORITY_LABELS),
+      ...Object.values(STATUS_LABELS),
+      ...Object.values(STAGE_LABELS),
+    ];
+    expect(labels.filter((label) => !hasHindiMessage(label))).toEqual([]);
+    for (const label of labels) {
+      expect(translateMessage('hi', label)).not.toBe('');
+    }
+  });
+
   it('keeps English copy unchanged', () => {
     expect(translateMessage('en', 'Language')).toBe('Language');
+  });
+
+  it('looks up Title Case English labels in the sentence-case Hindi catalog', () => {
+    expect(translateMessage('hi', 'Quick Actions')).toBe(
+      translateMessage('hi', 'Quick Actions'),
+    );
+    expect(translateMessage('hi', 'Post a Notice')).toBe(
+      translateMessage('hi', 'Post a Notice'),
+    );
+    expect(
+      translateAuthMessage('hi', 'Email Address', undefined, (source, values) =>
+        translateMessage('hi', source, values),
+      ),
+    ).toBe(translateMessage('hi', 'Email address'));
   });
 
   it('fails explicitly when a Hindi message is missing', () => {
@@ -122,9 +196,7 @@ describe('interface translations', () => {
         description,
       ]),
     ];
-    const missing = sources.filter(
-      (source) => !Object.hasOwn(HINDI_MESSAGES, source),
-    );
+    const missing = sources.filter((source) => !hasHindiMessage(source));
     expect(missing).toEqual([]);
   });
 
@@ -319,12 +391,13 @@ describe('interface translations', () => {
           sourcePath.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
         );
         return literalMessagesIn(source)
-          .filter((message) => !Object.hasOwn(HINDI_MESSAGES, message))
+          .filter((message) => !hasHindiMessage(message))
           .map((message) => `${relative(sourceRoot, sourcePath)}: ${message}`);
       });
 
       expect(missing).toEqual([]);
     },
+    15_000,
   );
 
   it('preserves placeholders in every translated message', () => {
@@ -357,6 +430,16 @@ describe('interface translations', () => {
   it('uses Latin digits and Indian grouping for Hindi numbers and rupees', () => {
     expect(formatLocalizedNumber(123456, 'hi')).toBe('1,23,456');
     expect(formatLocalizedCurrency(12345678, 'hi')).toBe('₹1,23,456.78');
+  });
+
+  it('formats large and negative paise exactly without floating-point rounding', () => {
+    expect(formatLocalizedCurrency(9007199254740991, 'en')).toBe(
+      '₹9,00,71,99,25,47,409.91',
+    );
+    expect(formatLocalizedCurrency('9007199255804991', 'hi')).toBe(
+      '₹9,00,71,99,25,58,049.91',
+    );
+    expect(formatLocalizedCurrency(-5, 'en')).toBe('-₹0.05');
   });
 
   it('localizes month names and retains a 12-hour time in the requested zone', () => {

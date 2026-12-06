@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
+  rpc: vi.fn(),
   sendNotification: vi.fn(),
   setVapidDetails: vi.fn(),
 }));
@@ -24,7 +25,7 @@ vi.mock('../../src/core/config/server-env', () => ({
   },
 }));
 vi.mock('../../src/core/privileged/server-client', () => ({
-  privilegedClient: { from: mocks.from },
+  privilegedClient: { from: mocks.from, rpc: mocks.rpc },
 }));
 
 import { sendNotificationPushesForRequest } from '../../src/core/privileged/notification-delivery';
@@ -103,6 +104,7 @@ describe('post-commit notification push dispatch', () => {
     vi.clearAllMocks();
     filters.length = 0;
     mocks.from.mockImplementation((table: string) => createQuery(table));
+    mocks.rpc.mockResolvedValue({ data: true, error: null });
     mocks.sendNotification.mockResolvedValue(undefined);
   });
 

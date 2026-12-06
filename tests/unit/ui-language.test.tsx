@@ -88,12 +88,12 @@ describe('generic UI language support', () => {
   it('keeps existing English copy when no language provider is present', () => {
     const markup = render(
       <>
-        <TextInput id="name" label="Full name" required />
+        <TextInput id="name" label="Full Name" required />
         <SwitchInput checked id="enabled" label="Enabled" onChange={() => {}} />
       </>,
     );
 
-    expect(markup).toContain('Full name (required)');
+    expect(markup).toContain('Full Name (required)');
     expect(markup).toContain('>On</span>');
   });
 });

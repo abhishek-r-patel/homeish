@@ -6,8 +6,8 @@ import {
   projectPollResults,
   publicPollOutcome,
   privatePollOutcome,
-} from '../../src/core/poll/results';
-import type { PollResults } from '../../src/core/poll/validation';
+} from '../../src/modules/poll/server/results';
+import type { PollResults } from '../../src/modules/poll/schemas/validation';
 
 const publicResults: PollResults = {
   voteId: '00000000-0000-4000-8000-000000000001',

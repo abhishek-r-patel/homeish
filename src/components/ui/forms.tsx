@@ -6,6 +6,8 @@ import type { FormEvent, ReactNode } from 'react';
 import { ConfirmDialog } from './dialog';
 import { useUiTranslator } from './language';
 
+let bypassNextNavigation = false;
+
 type FormLayoutProps = {
   children: ReactNode;
   className?: string;
@@ -74,7 +76,7 @@ export function UnsavedChangesPrompt({
         }
       }}
       open={open}
-      title={translate('Leave without saving?')}
+      title={translate('Leave Without Saving?')}
       variant="primary"
     />
   );
@@ -97,6 +99,74 @@ export function useUnsavedChanges(isDirty: boolean) {
     return () => window.removeEventListener('beforeunload', warnBeforeUnload);
   }, [isDirty]);
 
+  useEffect(() => {
+    if (!isDirty) return;
+
+    function guardLink(event: MouseEvent) {
+      if (
+        bypassNextNavigation ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      ) {
+        return;
+      }
+      const link = event.target.closest<HTMLAnchorElement>('a[href]');
+      if (
+        !link ||
+        link.hasAttribute('download') ||
+        (link.target && link.target !== '_self')
+      ) {
+        return;
+      }
+      const next = new URL(link.href, window.location.href);
+      if (!['http:', 'https:'].includes(next.protocol)) return;
+      if (
+        next.origin === window.location.origin &&
+        next.pathname === window.location.pathname &&
+        next.search === window.location.search
+      ) {
+        return;
+      }
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setPendingAction(() => () => link.click());
+    }
+
+    document.addEventListener('click', guardLink, true);
+    return () => document.removeEventListener('click', guardLink, true);
+  }, [isDirty]);
+
+  useEffect(() => {
+    if (!isDirty) return;
+    const navigation = window.navigation;
+    if (!navigation) return;
+
+    function guardTraverse(event: NavigateEvent) {
+      if (
+        !['push', 'traverse'].includes(event.navigationType) ||
+        bypassNextNavigation ||
+        !event.canIntercept ||
+        !event.cancelable
+      ) {
+        return;
+      }
+      event.preventDefault();
+      setPendingAction(() => () => {
+        if (event.destination.key) {
+          void navigation.traverseTo(event.destination.key);
+        }
+      });
+    }
+
+    navigation.addEventListener('navigate', guardTraverse);
+    return () => navigation.removeEventListener('navigate', guardTraverse);
+  }, [isDirty]);
+
   function requestNavigation(action: () => void) {
     if (isDirty) {
       setPendingAction(() => action);
@@ -112,7 +182,11 @@ export function useUnsavedChanges(isDirty: boolean) {
   function confirmNavigation() {
     const action = pendingAction;
     setPendingAction(null);
+    bypassNextNavigation = true;
     action?.();
+    window.setTimeout(() => {
+      bypassNextNavigation = false;
+    }, 0);
   }
 
   return {

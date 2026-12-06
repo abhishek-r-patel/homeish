@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="3158" viewBox="0 0 1200 3158" role="img" aria-labelledby="title description">
+  <title id="title">BoardUI components across Homeish: options</title>
+  <desc id="description">Sample mockups comparing Homeish's current shared UI kit with BoardUI's free components (date picker, combobox, sign-in code boxes, toast, dialog and small controls), a colour choice, and three options.</desc>
+  <rect width="1200" height="3158" fill="#f6f7fb"/>
+  <text x="24" y="46" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">BoardUI components across Homeish: today vs replaced</text>
+  <text x="24" y="74" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="400" fill="#526077" text-anchor="start">Sample mockups for discussion · not built · drawn from our src/components/ui code and BoardUI&#x27;s free component pages</text>
+  <rect x="24" y="98" width="1152" height="126" rx="12" fill="#eef2ff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="44" y="126" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="700" fill="#4338ca" text-anchor="start">What is being proposed</text>
+  <text x="44" y="150" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">Replace Homeish&#x27;s shared UI kit (src/components/ui) with BoardUI&#x27;s free (MIT) components: date and time pickers, combobox and select,</text>
+  <text x="44" y="170" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">code boxes, icon buttons, toasts, modals and drawers, switches, checkboxes, radios, tooltips and popovers. Anything BoardUI does not have is</text>
+  <text x="44" y="190" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">restyled to match. The component names stay the same, so the ~98 screens that use them change without being rewritten one by one.</text>
+  <text x="44" y="210" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">Hindi text, “Unavailable” states, big guard buttons and our accessibility checks stay. Charts are separate (P62.13, our own cards).</text>
+  <text x="24" y="256" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">1 · Date picker — e.g. Reports, Amenity booking, Visitor pass</text>
+  <rect x="24" y="276" width="568" height="610" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="292" width="46.800000000000004" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="306" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Today</text>
+  <text x="40" y="342" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Phone: the phone&#x27;s own date wheel · Laptop: one month</text>
+  <text x="40" y="364" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">DatePicker in date-time-inputs.tsx; ranges use preset chips.</text>
+  <rect x="40" y="386" width="180" height="200" rx="18" fill="#1f2430"/>
+  <text x="130" y="412" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#c9cfdb" text-anchor="middle">Phone&#x27;s own picker</text>
+  <text x="74" y="456" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="400" fill="#7c8499" text-anchor="middle">30</text>
+  <text x="128" y="456" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="400" fill="#7c8499" text-anchor="middle">Nov</text>
+  <text x="182" y="456" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="400" fill="#7c8499" text-anchor="middle">2025</text>
+  <rect x="50" y="468" width="160" height="30" rx="8" fill="#323848"/>
+  <text x="74" y="490" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="128" y="490" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Dec</text>
+  <text x="182" y="490" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">2026</text>
+  <text x="74" y="524" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="400" fill="#7c8499" text-anchor="middle">2</text>
+  <text x="128" y="524" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="400" fill="#7c8499" text-anchor="middle">Jan</text>
+  <text x="182" y="524" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="15" font-weight="400" fill="#7c8499" text-anchor="middle">2027</text>
+  <text x="130" y="572" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="400" fill="#c9cfdb" text-anchor="middle">Looks different on every phone</text>
+  <text x="238" y="392" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Visit date (required)</text>
+  <rect x="238" y="400" width="338" height="44" rx="14" fill="#ffffff" stroke="#7a8597" stroke-width="1.2"/>
+  <text x="254" y="428" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="400" fill="#0f172a" text-anchor="start">1 December 2026</text>
+  <rect x="546" y="416" width="14" height="12" rx="2.5" fill="none" stroke="#526077" stroke-width="1.5"/>
+  <line x1="546" y1="420" x2="560" y2="420" stroke="#526077" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="550" y1="414" x2="550" y2="417" stroke="#526077" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="556" y1="414" x2="556" y2="417" stroke="#526077" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="238" y="452" width="338" height="276" rx="14" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="406.0" y="482" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">December 2026</text>
+  <text x="258" y="482" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" font-weight="700" fill="#526077" text-anchor="start">‹</text>
+  <text x="548" y="482" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" font-weight="700" fill="#526077" text-anchor="start">›</text>
+  <text x="274.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Su</text>
+  <text x="318.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Mo</text>
+  <text x="362.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Tu</text>
+  <text x="406.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">We</text>
+  <text x="450.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Th</text>
+  <text x="494.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Fr</text>
+  <text x="538.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Sa</text>
+  <rect x="342" y="517" width="40" height="40" rx="8" fill="#4338ca"/>
+  <text x="362.0" y="541.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="387" y="517" width="38" height="40" rx="8" fill="none" stroke="#4338ca" stroke-width="1.4"/>
+  <text x="406.0" y="541.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">2</text>
+  <text x="450.0" y="541.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">3</text>
+  <text x="494.0" y="541.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">4</text>
+  <text x="538.0" y="541.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">5</text>
+  <text x="274.0" y="583.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">6</text>
+  <text x="318.0" y="583.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">7</text>
+  <text x="362.0" y="583.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">8</text>
+  <text x="406.0" y="583.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">9</text>
+  <text x="450.0" y="583.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">10</text>
+  <text x="494.0" y="583.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">11</text>
+  <text x="538.0" y="583.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">12</text>
+  <text x="274.0" y="625.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">13</text>
+  <text x="318.0" y="625.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">14</text>
+  <text x="362.0" y="625.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">15</text>
+  <text x="406.0" y="625.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">16</text>
+  <text x="450.0" y="625.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">17</text>
+  <text x="494.0" y="625.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">18</text>
+  <text x="538.0" y="625.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">19</text>
+  <text x="274.0" y="667.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">20</text>
+  <text x="318.0" y="667.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">21</text>
+  <text x="362.0" y="667.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">22</text>
+  <text x="406.0" y="667.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">23</text>
+  <text x="450.0" y="667.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">24</text>
+  <text x="494.0" y="667.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">25</text>
+  <text x="538.0" y="667.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">26</text>
+  <text x="274.0" y="709.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">27</text>
+  <text x="318.0" y="709.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">28</text>
+  <text x="362.0" y="709.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">29</text>
+  <text x="406.0" y="709.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">30</text>
+  <text x="450.0" y="709.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">31</text>
+  <rect x="40" y="746" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="48" y="760" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="48" y="784" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Phone wheel is familiar and quick</text>
+  <rect x="40" y="811" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="48" y="825" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="48" y="849" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Phone and laptop look different</text>
+  <text x="48" y="868" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Ranges are chips + two separate dates</text>
+  <rect x="608" y="276" width="568" height="610" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="624" y="292" width="89.92" height="20" rx="10" fill="#eef2ff"/>
+  <text x="632" y="306" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">With BoardUI</text>
+  <text x="624" y="342" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">One calendar everywhere, ranges in one go</text>
+  <text x="624" y="364" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Quick ranges, then Cancel / Apply. Sheet from the bottom on phones.</text>
+  <text x="624" y="392" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Report period</text>
+  <rect x="624" y="400" width="250" height="44" rx="12" fill="#f1f5f9" stroke="#4338ca" stroke-width="2"/>
+  <rect x="638" y="416" width="14" height="12" rx="2.5" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="638" y1="420" x2="652" y2="420" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="642" y1="414" x2="642" y2="417" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="648" y1="414" x2="648" y2="417" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="662" y="428" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="400" fill="#0f172a" text-anchor="start">2 – 8 Dec 2026</text>
+  <rect x="625" y="458" width="536" height="250" rx="16" fill="#0f172a" opacity="0.06"/>
+  <rect x="624" y="454" width="536" height="250" rx="16" fill="#0f172a" opacity="0.05"/>
+  <rect x="624" y="452" width="536" height="250" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="646" y="486" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Today</text>
+  <text x="646" y="516" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Yesterday</text>
+  <rect x="634" y="528" width="112" height="26" rx="8" fill="#eef2ff"/>
+  <text x="646" y="546" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#4338ca" text-anchor="start">Last week</text>
+  <text x="646" y="576" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">This month</text>
+  <text x="646" y="606" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Last month</text>
+  <text x="646" y="636" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">This year</text>
+  <line x1="756" y1="462" x2="756" y2="692" stroke="#dbe2ea" stroke-width="1" stroke-linecap="round"/>
+  <text x="907.0" y="482" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">December 2026</text>
+  <path d="M782 472 l-4 5 l4 5" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M1032 472 l4 5 l-4 5" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="793.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Su</text>
+  <text x="831.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Mo</text>
+  <text x="869.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Tu</text>
+  <text x="907.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">We</text>
+  <text x="945.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Th</text>
+  <text x="983.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Fr</text>
+  <text x="1021.0" y="506" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="600" fill="#526077" text-anchor="middle">Sa</text>
+  <text x="869.0" y="538.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">1</text>
+  <rect x="891" y="517" width="35" height="34" rx="17.0" fill="#eef2ff"/>
+  <rect x="891" y="517" width="32" height="34" rx="17.0" fill="#4338ca"/>
+  <text x="907.0" y="538.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">2</text>
+  <rect x="926" y="517" width="38" height="34" rx="0" fill="#eef2ff"/>
+  <text x="945.0" y="538.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">3</text>
+  <rect x="964" y="517" width="38" height="34" rx="0" fill="#eef2ff"/>
+  <text x="983.0" y="538.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">4</text>
+  <rect x="1002" y="517" width="35" height="34" rx="17.0" fill="#eef2ff"/>
+  <text x="1021.0" y="538.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">5</text>
+  <rect x="777" y="553" width="35" height="34" rx="17.0" fill="#eef2ff"/>
+  <text x="793.0" y="574.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">6</text>
+  <rect x="812" y="553" width="38" height="34" rx="0" fill="#eef2ff"/>
+  <text x="831.0" y="574.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">7</text>
+  <rect x="850" y="553" width="35" height="34" rx="17.0" fill="#eef2ff"/>
+  <rect x="853" y="553" width="32" height="34" rx="17.0" fill="#4338ca"/>
+  <text x="869.0" y="574.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="907.0" y="574.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">9</text>
+  <text x="945.0" y="574.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">10</text>
+  <text x="983.0" y="574.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">11</text>
+  <text x="1021.0" y="574.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">12</text>
+  <text x="793.0" y="610.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">13</text>
+  <text x="831.0" y="610.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">14</text>
+  <text x="869.0" y="610.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">15</text>
+  <text x="907.0" y="610.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">16</text>
+  <text x="945.0" y="610.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">17</text>
+  <text x="983.0" y="610.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">18</text>
+  <text x="1021.0" y="610.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">19</text>
+  <text x="793.0" y="646.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">20</text>
+  <text x="831.0" y="646.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">21</text>
+  <text x="869.0" y="646.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">22</text>
+  <text x="907.0" y="646.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">23</text>
+  <text x="945.0" y="646.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">24</text>
+  <text x="983.0" y="646.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">25</text>
+  <text x="1021.0" y="646.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">26</text>
+  <text x="793.0" y="682.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">27</text>
+  <text x="831.0" y="682.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">28</text>
+  <text x="869.0" y="682.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">29</text>
+  <text x="907.0" y="682.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">30</text>
+  <text x="945.0" y="682.0" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle">31</text>
+  <rect x="1054" y="656" width="46" height="30" rx="15" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="1077" y="676" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">Cancel</text>
+  <rect x="1106" y="656" width="46" height="30" rx="15" fill="#0f172a"/>
+  <text x="1129" y="676" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Apply</text>
+  <rect x="624" y="746" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="632" y="760" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="632" y="784" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Same look on every phone and laptop</text>
+  <text x="632" y="803" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Pick a range in one place</text>
+  <rect x="624" y="830" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="632" y="844" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="632" y="868" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Typing a date by keyboard must still work</text>
+  <text x="24" y="934" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">2 · Combobox, select and unit picker — e.g. assign a request, pick a flat</text>
+  <rect x="24" y="954" width="568" height="450" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="970" width="46.800000000000004" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="984" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Today</text>
+  <text x="40" y="1020" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Outlined field, plain list</text>
+  <text x="40" y="1042" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Combobox / UnitPicker: works, but plain.</text>
+  <text x="40" y="1070" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Unit (required)</text>
+  <rect x="40" y="1078" width="536" height="44" rx="14" fill="#ffffff" stroke="#7a8597" stroke-width="1.2"/>
+  <text x="56" y="1106" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="400" fill="#0f172a" text-anchor="start">A-1</text>
+  <path d="M550 1098 l4 4 l4 -4" fill="none" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="40" y="1130" width="536" height="130" rx="14" fill="#ffffff" stroke="#7a8597" stroke-width="1.2"/>
+  <rect x="46" y="1138" width="524" height="34" rx="8" fill="#eef2ff"/>
+  <text x="60" y="1160" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">A-101</text>
+  <text x="60" y="1198" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">A-102</text>
+  <text x="60" y="1236" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">A-103</text>
+  <rect x="40" y="1270" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="48" y="1284" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="48" y="1308" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Keyboard and screen reader already work</text>
+  <rect x="40" y="1335" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="48" y="1349" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="48" y="1373" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• No result count, no grouping or hints</text>
+  <rect x="608" y="954" width="568" height="450" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="624" y="970" width="89.92" height="20" rx="10" fill="#eef2ff"/>
+  <text x="632" y="984" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">With BoardUI</text>
+  <text x="624" y="1020" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Soft field, grouped list, ticks</text>
+  <text x="624" y="1042" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Block headings, a match count and a tick on the chosen one.</text>
+  <text x="624" y="1070" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Unit</text>
+  <rect x="624" y="1078" width="536" height="44" rx="12" fill="#f1f5f9" stroke="#4338ca" stroke-width="2"/>
+  <circle cx="644" cy="1099" r="5" fill="none" stroke="#526077" stroke-width="1.6"/>
+  <line x1="648" y1="1103" x2="652" y2="1107" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="662" y="1106" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="400" fill="#0f172a" text-anchor="start">A-1</text>
+  <path d="M1134 1098 l4 4 l4 -4" fill="none" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="625" y="1136" width="536" height="150" rx="14" fill="#0f172a" opacity="0.06"/>
+  <rect x="624" y="1132" width="536" height="150" rx="14" fill="#0f172a" opacity="0.05"/>
+  <rect x="624" y="1130" width="536" height="150" rx="14" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="640" y="1152" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="700" fill="#526077" text-anchor="start">TOWER A · 3 matches</text>
+  <rect x="630" y="1160" width="524" height="32" rx="8" fill="#f1f5f9"/>
+  <rect x="640" y="1166" width="30" height="20" rx="6" fill="#eef2ff"/>
+  <text x="655" y="1180" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">A</text>
+  <text x="680" y="1181" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">A-101</text>
+  <text x="738" y="1181" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#526077" text-anchor="start">Mehta family</text>
+  <path d="M1128 1175 l3.5 3.5 l7 -7" fill="none" stroke="#4338ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="640" y="1202" width="30" height="20" rx="6" fill="#eef2ff"/>
+  <text x="655" y="1216" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">A</text>
+  <text x="680" y="1217" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">A-102</text>
+  <text x="738" y="1217" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#526077" text-anchor="start">Vacant</text>
+  <rect x="640" y="1238" width="30" height="20" rx="6" fill="#eef2ff"/>
+  <text x="655" y="1252" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">A</text>
+  <text x="680" y="1253" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">A-103</text>
+  <text x="738" y="1253" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#526077" text-anchor="start">Rao family</text>
+  <rect x="624" y="1290" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="632" y="1304" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="632" y="1328" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Faster to scan in a 300-flat society</text>
+  <text x="24" y="1452" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">3 · Sign-in code (OTP)</text>
+  <rect x="24" y="1472" width="568" height="290" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="1488" width="46.800000000000004" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="1502" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Today</text>
+  <text x="40" y="1538" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">One box, six digits</text>
+  <text x="40" y="1560" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">CodeInput: autofill from SMS/email already works.</text>
+  <text x="40" y="1588" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">6-digit code</text>
+  <rect x="40" y="1596" width="300" height="44" rx="14" fill="#ffffff" stroke="#7a8597" stroke-width="1.2"/>
+  <text x="56" y="1624" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="400" fill="#0f172a" text-anchor="start">4  8  2  _  _  _</text>
+  <rect x="364" y="1584" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="372" y="1598" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="372" y="1622" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Paste and autofill work</text>
+  <rect x="364" y="1649" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="372" y="1663" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="372" y="1687" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Hard to see which digit is wrong</text>
+  <rect x="608" y="1472" width="568" height="290" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="624" y="1488" width="89.92" height="20" rx="10" fill="#eef2ff"/>
+  <text x="632" y="1502" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">With BoardUI</text>
+  <text x="624" y="1538" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Six boxes, grouped 3 + 3</text>
+  <text x="624" y="1560" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Typing moves on, Backspace steps back, paste fills all six.</text>
+  <rect x="624" y="1592" width="48" height="56" rx="12" fill="#f1f5f9"/>
+  <text x="648" y="1628" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <rect x="682" y="1592" width="48" height="56" rx="12" fill="#f1f5f9"/>
+  <text x="706" y="1628" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">8</text>
+  <rect x="740" y="1592" width="48" height="56" rx="12" fill="#f1f5f9"/>
+  <text x="764" y="1628" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">2</text>
+  <rect x="818" y="1592" width="48" height="56" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <line x1="842" y1="1608" x2="842" y2="1632" stroke="#4338ca" stroke-width="2" stroke-linecap="round"/>
+  <rect x="876" y="1592" width="48" height="56" rx="12" fill="#f1f5f9"/>
+  <rect x="934" y="1592" width="48" height="56" rx="12" fill="#f1f5f9"/>
+  <text x="793" y="1626" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#526077" text-anchor="middle">–</text>
+  <rect x="624" y="1666" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="632" y="1680" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="632" y="1704" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Wrong code turns all six boxes red, with a message</text>
+  <text x="24" y="1810" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">4 · Toast, dialog and small controls</text>
+  <rect x="24" y="1830" width="568" height="470" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="1846" width="46.800000000000004" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="1860" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Today</text>
+  <text x="40" y="1896" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Outlined toast, plain dialog, basic switch</text>
+  <text x="40" y="1918" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Already a bottom sheet on phones.</text>
+  <rect x="40" y="1942" width="536" height="56" rx="14" fill="#ffffff" stroke="#047857" stroke-width="1.2"/>
+  <text x="60" y="1976" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" font-weight="700" fill="#047857" text-anchor="start">✓</text>
+  <text x="82" y="1975" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#0f172a" text-anchor="start">Notice published to 214 homes</text>
+  <text x="494" y="1975" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start">Undo</text>
+  <line x1="550" y1="1966" x2="559" y2="1975" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="559" y1="1966" x2="550" y2="1975" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="40" y="2016" width="536" height="150" rx="24" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="60" y="2050" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Cancel this booking?</text>
+  <line x1="550" y1="2038" x2="559" y2="2047" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="559" y1="2038" x2="550" y2="2047" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="60" y="2076" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Clubhouse, 6 Dec, 7–9 pm. The fee is credited back.</text>
+  <rect x="324" y="2112" width="110" height="40" rx="12" fill="#ffffff" stroke="#7a8597" stroke-width="1"/>
+  <text x="379" y="2137" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Keep it</text>
+  <rect x="444" y="2112" width="116" height="40" rx="12" fill="#be123c"/>
+  <text x="502" y="2137" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Cancel booking</text>
+  <rect x="40" y="2182" width="44" height="24" rx="12" fill="#4338ca"/>
+  <circle cx="72" cy="2194" r="9" fill="#fff"/>
+  <text x="94" y="2199" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">Visitor alerts</text>
+  <rect x="244" y="2182" width="22" height="22" rx="6" fill="#4338ca"/>
+  <path d="M249 2193 l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="276" y="2199" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">I accept the rules</text>
+  <rect x="40" y="2220" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="48" y="2234" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="48" y="2258" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Correct, but every control looks “form-like”</text>
+  <rect x="608" y="1830" width="568" height="470" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="624" y="1846" width="89.92" height="20" rx="10" fill="#eef2ff"/>
+  <text x="632" y="1860" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">With BoardUI</text>
+  <text x="624" y="1896" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Status toast with timer, softer dialog, spring switch</text>
+  <text x="624" y="1918" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Same words and buttons; new shapes and motion.</text>
+  <rect x="625" y="1948" width="536" height="62" rx="16" fill="#0f172a" opacity="0.06"/>
+  <rect x="624" y="1944" width="536" height="62" rx="16" fill="#0f172a" opacity="0.05"/>
+  <rect x="624" y="1942" width="536" height="62" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <circle cx="652" cy="1971" r="12" fill="#ecfdf5"/>
+  <path d="M646 1970 l3.5 3.5 l7 -7" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="674" y="1966" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Notice published</text>
+  <text x="674" y="1985" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12" font-weight="400" fill="#526077" text-anchor="start">Sent to 214 homes</text>
+  <text x="1078" y="1976" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#4338ca" text-anchor="start">Undo</text>
+  <line x1="1134" y1="1967" x2="1143" y2="1976" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1143" y1="1967" x2="1134" y2="1976" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="624" y="2000" width="380" height="4" rx="2" fill="#4338ca"/>
+  <rect x="625" y="2028" width="536" height="150" rx="24" fill="#0f172a" opacity="0.06"/>
+  <rect x="624" y="2024" width="536" height="150" rx="24" fill="#0f172a" opacity="0.05"/>
+  <rect x="624" y="2022" width="536" height="150" rx="24" fill="#ffffff"/>
+  <circle cx="660" cy="2058" r="18" fill="#fff1f2"/>
+  <text x="660" y="2064" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="17" font-weight="800" fill="#be123c" text-anchor="middle">!</text>
+  <text x="690" y="2056" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Cancel this booking?</text>
+  <circle cx="1138" cy="2044" r="13" fill="#f1f5f9"/>
+  <line x1="1133.5" y1="2039.5" x2="1142.5" y2="2048.5" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1142.5" y1="2039.5" x2="1133.5" y2="2048.5" stroke="#526077" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="690" y="2080" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Clubhouse, 6 Dec, 7–9 pm. The fee is credited back.</text>
+  <rect x="908" y="2118" width="110" height="40" rx="20" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <text x="963" y="2143" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Keep it</text>
+  <rect x="1028" y="2118" width="116" height="40" rx="20" fill="#be123c"/>
+  <text x="1086" y="2143" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Cancel booking</text>
+  <rect x="624" y="2188" width="48" height="28" rx="14" fill="#4338ca"/>
+  <circle cx="658" cy="2202" r="11" fill="#fff"/>
+  <text x="682" y="2207" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">Visitor alerts</text>
+  <rect x="808" y="2190" width="24" height="24" rx="7" fill="#4338ca"/>
+  <path d="M814 2202 l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="842" y="2207" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#0f172a" text-anchor="start">I accept the rules</text>
+  <rect x="998" y="2186" width="36" height="36" rx="12" fill="#f1f5f9"/>
+  <line x1="1008" y1="2204" x2="1024" y2="2204" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1016" y1="2196" x2="1016" y2="2212" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="1042" y="2186" width="36" height="36" rx="12" fill="#ffffff" stroke="#dbe2ea" stroke-width="1"/>
+  <circle cx="1058" cy="2202" r="5" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="1062" y1="2206" x2="1066" y2="2210" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M1084 2204 l6 -5 v10 z" fill="#0f172a"/>
+  <rect x="1090" y="2192" width="72" height="24" rx="8" fill="#0f172a"/>
+  <text x="1126" y="2208" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">Add visitor</text>
+  <rect x="624" y="2234" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="632" y="2248" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="632" y="2272" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Each control is retested with keyboard and screen reader</text>
+  <text x="24" y="2348" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">5 · Whose colours and fonts? (same modal, two skins)</text>
+  <rect x="24" y="2368" width="568" height="290" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="40" y="2384" width="83.76" height="20" rx="10" fill="#eef2ff"/>
+  <text x="48" y="2398" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">Recommended</text>
+  <text x="40" y="2434" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">BoardUI shapes, Holo colours and fonts</text>
+  <text x="40" y="2456" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Indigo, Nunito + Quicksand, Lucide icons, dark theme kept (DD-13).</text>
+  <rect x="65" y="2486" width="488" height="120" rx="22" fill="#0f172a" opacity="0.06"/>
+  <rect x="64" y="2482" width="488" height="120" rx="22" fill="#0f172a" opacity="0.05"/>
+  <rect x="64" y="2480" width="488" height="120" rx="22" fill="#ffffff"/>
+  <text x="88" y="2514" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">Invite a family member</text>
+  <text x="88" y="2534" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start"></text>
+  <rect x="88" y="2542" width="260" height="44" rx="12" fill="#f1f5f9"/>
+  <text x="102" y="2570" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="14" font-weight="400" fill="#0f172a" text-anchor="start">name@example.com</text>
+  <rect x="428" y="2542" width="104" height="40" rx="20" fill="#4338ca"/>
+  <text x="480" y="2567" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Send invite</text>
+  <text x="40" y="2630" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Keeps the look you approved on beta; only shapes and motion change.</text>
+  <rect x="608" y="2368" width="568" height="290" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="624" y="2384" width="52.96" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="632" y="2398" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Option</text>
+  <text x="624" y="2434" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">BoardUI exactly as it ships</text>
+  <text x="624" y="2456" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="400" fill="#526077" text-anchor="start">Bright blue, Inter font, Remix icons — replaces the Holo look.</text>
+  <rect x="649" y="2486" width="488" height="120" rx="22" fill="#0f172a" opacity="0.06"/>
+  <rect x="648" y="2482" width="488" height="120" rx="22" fill="#0f172a" opacity="0.05"/>
+  <rect x="648" y="2480" width="488" height="120" rx="22" fill="#ffffff"/>
+  <text x="672" y="2514" font-family="Inter, &#x27;Segoe UI&#x27;, sans-serif" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start">Invite a family member</text>
+  <rect x="672" y="2542" width="260" height="40" rx="10" fill="#ececec"/>
+  <text x="686" y="2567" font-family="Inter, &#x27;Segoe UI&#x27;, sans-serif" font-size="13.5" font-weight="400" fill="#777" text-anchor="start">name@example.com</text>
+  <rect x="1012" y="2542" width="104" height="40" rx="10" fill="#1a73f8"/>
+  <text x="1064" y="2567" font-family="Inter, &#x27;Segoe UI&#x27;, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Send invite</text>
+  <text x="624" y="2630" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Looks like many other SaaS apps; undoes DD-13 and redoes P62.</text>
+  <text x="24" y="2706" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">Your choice</text>
+  <rect x="24" y="2726" width="368" height="360" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="40" y="2742" width="52.96" height="20" rx="10" fill="#f1f5f9"/>
+  <text x="48" y="2756" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#526077" text-anchor="start">Option</text>
+  <text x="40" y="2792" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">A · Keep our kit</text>
+  <rect x="40" y="2812" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="48" y="2826" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="48" y="2850" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• No work, nothing to retest</text>
+  <text x="48" y="2869" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Already accessible and in Hindi</text>
+  <rect x="40" y="2896" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="48" y="2910" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="48" y="2934" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Forms stay plain next to the</text>
+  <text x="48" y="2953" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• new chart cards</text>
+  <text x="40" y="3066" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#526077" text-anchor="start">Cost: none</text>
+  <rect x="416" y="2726" width="368" height="360" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="432" y="2742" width="83.76" height="20" rx="10" fill="#eef2ff"/>
+  <text x="440" y="2756" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="start">Recommended</text>
+  <text x="432" y="2792" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">B · BoardUI free kit in Holo</text>
+  <rect x="432" y="2812" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="440" y="2826" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="440" y="2850" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Rows 1–4 above, every role</text>
+  <text x="440" y="2869" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Same names: screens auto-update</text>
+  <text x="440" y="2888" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Holo colours, fonts, dark theme</text>
+  <rect x="432" y="2915" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="440" y="2929" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="440" y="2953" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• 3 new libraries (react-aria-</text>
+  <text x="440" y="2972" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• components, @internationalized/date,</text>
+  <text x="440" y="2991" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• tailwind-merge), all free</text>
+  <text x="440" y="3010" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Every form retested; ~14 date and</text>
+  <text x="440" y="3029" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• ~55 control steps in browser tests</text>
+  <text x="432" y="3066" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#4338ca" text-anchor="start">Effort: about 6–8 work blocks · Recommended</text>
+  <rect x="808" y="2726" width="368" height="360" rx="16" fill="#ffffff" stroke="#dbe2ea" stroke-width="1.2"/>
+  <rect x="824" y="2742" width="52.96" height="20" rx="10" fill="#fffbeb"/>
+  <text x="832" y="2756" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Option</text>
+  <text x="824" y="2792" font-family="Quicksand, &#x27;Segoe UI&#x27;, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">C · BoardUI as it ships</text>
+  <rect x="824" y="2812" width="40.64" height="20" rx="10" fill="#ecfdf5"/>
+  <text x="832" y="2826" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="start">Good</text>
+  <text x="832" y="2850" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Fastest copy-paste</text>
+  <rect x="824" y="2877" width="71.44" height="20" rx="10" fill="#fffbeb"/>
+  <text x="832" y="2891" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">Watch out</text>
+  <text x="832" y="2915" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• Blue + Inter replace Holo (DD-13)</text>
+  <text x="832" y="2934" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• P62 restyle redone; Hindi font</text>
+  <text x="832" y="2953" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">• and guard rules re-checked</text>
+  <text x="824" y="3066" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="start">Effort: B + redoing the P62 look</text>
+  <text x="24" y="3114" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#526077" text-anchor="start">Not built. In every option BoardUI&#x27;s setup command is ruled out (it overwrites globals.css, fonts and icons); components are copied one by one.</text>
+  <text x="24" y="3134" font-family="Nunito, &#x27;Segoe UI&#x27;, sans-serif" font-size="12.5" font-weight="400" fill="#526077" text-anchor="start">BoardUI&#x27;s charts, data table and dashboards are Pro (paid) and are not part of this proposal.</text>
+</svg>

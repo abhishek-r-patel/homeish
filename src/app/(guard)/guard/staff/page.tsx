@@ -1,16 +1,16 @@
 // Show privacy-limited staff gate entry and exit controls.
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   GateStaffCodeForm,
   GateStaffList,
   GateUnitSelector,
-} from '@/components/staff/gate-controls';
-import { getGateStaffWorkspace } from '@/core/staff/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage, type MessageValues } from '@/core/i18n/messages';
+} from '@/modules/staff/components/gate-controls';
+import { getGateStaffWorkspace } from '@/modules/staff/server/attendance-operations';
 
 export const metadata = {
-  title: 'Staff at the gate | Homeish',
+  title: 'Staff at the Gate | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -32,7 +32,7 @@ export default async function GuardStaffPage({
         <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted">
           {t('Gate · Handled by {name}', { name: workspace.guard.name })}
         </p>
-        <h1 className="text-title font-semibold">{t('Domestic staff')}</h1>
+        <h1 className="text-title font-semibold">{t('Domestic Staff')}</h1>
         <p className="text-body text-ink-muted">
           {t(
             'Check staff in and out at the destination unit. A staff member can have only one open gate attendance at a time.',
@@ -59,11 +59,11 @@ export default async function GuardStaffPage({
             description={t(
               'Enter the code from the staff member’s registration when they are not listed below.',
             )}
-            title={t('Check in by code')}
+            title={t('Check In by Code')}
           >
             <GateStaffCodeForm unitId={selectedUnitId} />
           </Card>
-          <Card title={t('Staff linked to this unit')}>
+          <Card title={t('Staff Linked to This Unit')}>
             <GateStaffList
               staff={workspace.staff.map((member) => ({
                 ...member,

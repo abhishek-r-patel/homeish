@@ -1,19 +1,21 @@
 // Admin view of one unit's running billing ledger.
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { LedgerTable } from '@/components/billing/tables';
-import { Card } from '@/components/ui/data-display';
-import { isUuid } from '@/core/billing/format';
+import { Card } from '@/components/ui/record-display';
+import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { LedgerTable } from '@/modules/billing/components/tables';
+import { TenantMoveInForm } from '@/modules/billing/components/tenant-move-in';
+import { isUuid, todayInTimeZone } from '@/modules/billing/server/format';
 import {
   getBillingAdminContext,
   getBillingLedger,
   listBillingUnits,
-} from '@/core/billing/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
-import { translateMessage } from '@/core/i18n/messages';
+  listUnconfirmedTenantMoves,
+} from '@/modules/billing/server/operations';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 export const metadata = {
-  title: 'Unit ledger | Homeish',
+  title: 'Unit Ledger | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -34,6 +36,10 @@ export default async function AdminUnitLedgerPage({
   ]);
   const unit = units.find((item) => item.id === unitId);
   const name = `${admin.unitLabel} ${unit?.number ?? ''}`.trim();
+  const pendingMoves = admin.canManage
+    ? await listUnconfirmedTenantMoves(unitId)
+    : [];
+  const today = todayInTimeZone(admin.timezone);
   return (
     <section className="grid gap-space-5">
       <Link className="text-body text-brand underline" href="/admin/billing">
@@ -49,9 +55,26 @@ export default async function AdminUnitLedgerPage({
           )}
         </p>
       </header>
+      {pendingMoves.length ? (
+        <Card
+          title={t('Tenant Move-in Dates')}
+          description={t(
+            'Confirm the day the tenant actually moved in. This changes future bill calculations, not published bills or resident access.',
+          )}
+        >
+          {pendingMoves.map((move) => (
+            <TenantMoveInForm
+              key={move.id}
+              id={move.id}
+              name={move.name}
+              maxDate={move.ended_on ?? today}
+            />
+          ))}
+        </Card>
+      ) : null}
       <Card title={t('Ledger')}>
         <LedgerTable
-          caption={t('{name} ledger', { name })}
+          caption={t('{name} Ledger', { name })}
           entries={entries}
           timeZone={admin.timezone}
         />

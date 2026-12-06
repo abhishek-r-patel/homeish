@@ -1,10 +1,10 @@
 // Account profile settings for the signed-in user.
 import { ErrorPanel } from '@/components/ui/feedback';
-import { ProfileContent } from '@/components/members/profile-controls';
+import { ProfileContent } from '@/modules/members/components/profile-controls';
 import { LanguageProvider } from '@/components/language-provider';
 import { AppError } from '@/core/errors';
 import { isLocale } from '@/core/i18n/locale';
-import { getProfile } from '@/core/members/operations';
+import { getProfile } from '@/modules/members/server/operations';
 
 export const metadata = {
   title: 'Profile | Homeish',
@@ -27,7 +27,7 @@ export default async function ProfilePage() {
       return (
         <ErrorPanel
           message="Sign in to view and update your account profile."
-          title="Profile unavailable"
+          title="Profile Unavailable"
         />
       );
     }

@@ -1,19 +1,24 @@
 // Review and update one society's Core Platform configuration.
-import Link from 'next/link';
+import { DeveloperOnboardingForm } from '@/components/developer/onboarding-controls';
 import {
+  CommitteeHistoryControl,
   FirstAdminForm,
   SocietyForm,
   SocietyStatusControl,
-} from '@/components/developer/console-controls';
-import { Card } from '@/components/ui/data-display';
-import {
-  getDeveloperSociety,
-  societyStatusSchema,
-} from '@/core/developer/console';
+} from '@/components/developer/society-controls';
+import { BulkImportControl } from '@/components/home/bulk-import';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { societyStatusSchema } from '@/core/developer/status';
+import {
+  getDeveloperCommitteeHistorySetting,
+  getDeveloperOnboarding,
+  getDeveloperSociety,
+} from '@/core/developer/workspace-operations';
+import Link from 'next/link';
 
 export const metadata = {
-  title: 'Society configuration | Developer Console | Homeish',
+  title: 'Society Configuration | Developer Console | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -33,11 +38,15 @@ export default async function SocietyDetailPage({
     return (
       <ErrorPanel
         message="Check the society address and try again."
-        title="Society not found"
+        title="Society Not Found"
       />
     );
   }
-  const society = await getDeveloperSociety(societyId);
+  const [society, onboarding, committeeHistoryEnabled] = await Promise.all([
+    getDeveloperSociety(societyId),
+    getDeveloperOnboarding(societyId),
+    getDeveloperCommitteeHistorySetting(societyId),
+  ]);
   const status = societyStatusSchema.safeParse(society.status);
   if (!status.success) {
     throw new Error('The society has an unsupported status.');
@@ -50,12 +59,44 @@ export default async function SocietyDetailPage({
           className="text-caption text-dev-label underline"
           href="/developer"
         >
-          Back to societies
+          Back to Societies
         </Link>
         <h1 className="text-title font-semibold">{society.name}</h1>
       </header>
       <Card
-        title="Society status"
+        title="Onboarding Record"
+        description="Developer-only agreement, contact, stage and read-only admin progress. Contact details are never copied into audit text."
+      >
+        <DeveloperOnboardingForm record={onboarding} societyId={society.id} />
+      </Card>
+      <Card
+        title="Bulk Import"
+        description="Use the same atomic CSV flow as society administrators. These imports are audited as developer actions."
+      >
+        <div className="grid gap-space-5">
+          {(
+            [
+              ['units', 'Units'],
+              ['residents', 'Residents'],
+              ['opening_dues', 'Opening dues'],
+              ['vehicles', 'Vehicles'],
+              ['staff', 'Staff'],
+              ['assets', 'Assets'],
+            ] as const
+          ).map(([kind, title]) => (
+            <section className="grid gap-space-3" key={kind}>
+              <h3 className="text-body-strong">{title}</h3>
+              <BulkImportControl
+                auditHref="/developer/audit?run="
+                kind={kind}
+                societyId={society.id}
+              />
+            </section>
+          ))}
+        </div>
+      </Card>
+      <Card
+        title="Society Status"
         description="Suspension makes this society read-only. Archiving blocks access but keeps its data."
       >
         <SocietyStatusControl
@@ -64,7 +105,16 @@ export default async function SocietyDetailPage({
         />
       </Card>
       <Card
-        title="Society details"
+        title="Committee Change History"
+        description="Admins always see their society history. Turn committee access on only when agreed for this society."
+      >
+        <CommitteeHistoryControl
+          enabled={committeeHistoryEnabled}
+          societyId={society.id}
+        />
+      </Card>
+      <Card
+        title="Society Details"
         description="Changes are recorded in the platform audit log."
       >
         <SocietyForm initial={society} />
@@ -86,7 +136,7 @@ export default async function SocietyDetailPage({
         </p>
       </Card>
       <Card
-        title="First admin"
+        title="First Admin"
         description="Create the society's first admin invitation. No email is sent until the person requests a sign-in code."
       >
         <FirstAdminForm societyId={society.id} />

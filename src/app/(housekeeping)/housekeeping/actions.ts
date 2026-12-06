@@ -6,7 +6,7 @@ import { ValidationError } from '@/core/errors';
 import {
   recordInventoryStock,
   saveInventoryItem,
-} from '@/core/housekeeping/operations';
+} from '@/modules/housekeeping/server/operations';
 
 function input(formData: FormData): unknown {
   const raw = formData.get('input');

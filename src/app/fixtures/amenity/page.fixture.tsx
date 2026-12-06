@@ -5,18 +5,23 @@ import {
   AmenityForm,
   AmenityBookingForm,
   AmenityCancellationForm,
-} from '@/components/amenity/controls';
+} from '@/modules/amenity/components/controls';
+import { AmenityCalendarView } from '@/modules/amenity/components/calendar';
+import { AmenityFacilitiesView } from '@/modules/amenity/components/facilities';
+import { AmenityCalendarSettings } from '@/modules/amenity/components/settings';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
   amenityInputSchema,
   amenityBookingInputSchema,
   amenityCancelInputSchema,
+  amenityActivityInputSchema,
+  amenityCalendarVisibilityInputSchema,
   type Amenity,
   type AmenityBooking,
   type AmenitySlot,
-} from '@/core/amenity/validation';
-import { rupeesFromPaise } from '@/core/billing/validation';
+} from '@/modules/amenity/schemas/validation';
+import { rupeesFromPaise } from '@/modules/billing/schemas/validation';
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const slotId = '7a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const unitId = '6a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -46,6 +51,9 @@ export default function AmenityFixturePage() {
       name: v.name,
       capacity: v.capacity,
       fee_paise: v.feeRupees,
+      deposit_paise: v.depositRupees === 0 ? null : v.depositRupees,
+      deposit_required_before_confirmation:
+        v.depositRequired && v.depositRupees > 0,
       rules: v.rules,
       active: v.active,
       updated_at: new Date().toISOString(),
@@ -94,6 +102,7 @@ export default function AmenityFixturePage() {
       status: 'confirmed',
       cancel_reason: null,
       can_cancel: true,
+      deposit: null,
     });
     if (amenity.fee_paise) setLedger((rows) => [...rows, amenity.fee_paise]);
     return { ok: true, message: 'Booking confirmed.' };
@@ -115,6 +124,37 @@ export default function AmenityFixturePage() {
       message: 'Booking cancelled with a full ledger credit.',
     };
   };
+  const saveCalendar: ModuleFormAction = async (data) => {
+    const parsed = amenityCalendarVisibilityInputSchema.safeParse(input(data));
+    return parsed.success
+      ? {
+          ok: true,
+          message: `Calendar visibility saved: ${parsed.data.identity}.`,
+        }
+      : {
+          ok: false,
+          code: 'VALIDATION_FAILED',
+          message: 'Choose a listed calendar visibility mode.',
+        };
+  };
+  const saveDepositPolicy: ModuleFormAction = async () => ({
+    ok: true,
+    message: 'Amenity deposit confirmation policy saved.',
+  });
+  const recordActivity: ModuleFormAction = async (data) => {
+    const parsed = amenityActivityInputSchema.safeParse(input(data));
+    return parsed.success
+      ? {
+          ok: true,
+          data: crypto.randomUUID(),
+          message: 'Facility activity recorded.',
+        }
+      : {
+          ok: false,
+          code: 'VALIDATION_FAILED',
+          message: parsed.error.issues[0]?.message ?? 'Check the activity.',
+        };
+  };
   return (
     <main className="mx-auto grid min-h-dvh w-full max-w-content-default gap-space-5 px-space-4 py-space-6 text-ink">
       <Banner title="Synthetic amenity fixture" tone="info">
@@ -122,6 +162,62 @@ export default function AmenityFixturePage() {
         Reload to reset.
       </Banner>
       <h1 className="text-title font-semibold">Amenity workflows</h1>
+      <section aria-label="Amenity calendar settings">
+        <AmenityCalendarSettings
+          identity="booker_name"
+          directoryEnabled
+          canManage
+          action={saveCalendar}
+          depositPolicy="per_amenity"
+          depositPolicyAction={saveDepositPolicy}
+        />
+      </section>
+      <AmenityCalendarView
+        baseHref="/fixtures/amenity"
+        calendar={{
+          month: '2026-11',
+          timezone: 'Asia/Kolkata',
+          identity_mode: 'booker_name',
+          items: [
+            {
+              amenity_id: id,
+              amenity_name: 'Hall',
+              starts_at: '2026-11-22T03:30:00Z',
+              ends_at: '2026-11-22T05:30:00Z',
+              booker_name: 'Synthetic Resident',
+              unit_number: null,
+              overlap_warning: false,
+            },
+            {
+              amenity_id: id,
+              amenity_name: 'Hall',
+              starts_at: '2026-11-23T03:30:00Z',
+              ends_at: '2026-11-23T05:30:00Z',
+              booker_name: null,
+              unit_number: null,
+              overlap_warning: true,
+            },
+          ],
+        }}
+      />
+      <AmenityFacilitiesView
+        action={recordActivity}
+        report={{
+          timezone: 'Asia/Kolkata',
+          can_record: true,
+          limit: 100,
+          offset: 0,
+          total: 0,
+          source_choices: [
+            {
+              source_kind: 'asset',
+              source_id: id,
+              label: 'Synthetic lift · Tower A',
+            },
+          ],
+          items: [],
+        }}
+      />
       <section
         aria-label="Amenity definition"
         className="grid min-w-0 gap-space-3"

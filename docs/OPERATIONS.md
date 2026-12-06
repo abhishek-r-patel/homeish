@@ -122,6 +122,90 @@ Beta email, 2026-11-11:
    escalation is not lost. Escalation email uses the same transactional email
    setup as the other alerts.
 
+### Demo data reset (on beta/TestDB 2026-12-04, PRD D-97; IMPLEMENTATION_PLAN P61)
+
+The seed, transactional database reset, durable file cleanup, daily scheduler, developer card and safe command-line tooling are deployed on the beta demo. TestDB backup, one-time cleanup, P61 migrations and the 80-flat seed are complete; all integrity checks pass, and hosted Admin, Resident and all six Auth-role link checks pass. Full owner UAT and the public-demo/main release remain open.
+
+The owner-approved one-time TestDB transition used
+`scripts/testdb-backup.mjs` and `scripts/testdb-cleanup.mjs`. The backup
+command requires a new absolute directory outside the repository, dumps the
+database with PostgreSQL 17 custom format, downloads every physical Storage
+object with a SHA-256 manifest, validates the archive with `pg_restore --list`,
+and records the names/counts-only cleanup inventory. The cleanup command is
+hard-coded to `homeish-testdb`, requires the manifest and inventory fingerprints
+recorded by that backup, and runs only once. The database also verifies the
+service-role JWT's signed project-ref claim before either inventory or deletion;
+the known project literal alone is not sufficient. Verified developer accounts and
+platform-level settings/audit remain; old societies, tenant data, non-developer
+logins and Storage objects are removed. If physical Storage deletion fails after
+the transaction commits, `resume-files` retries the durable queue. Do not use
+this transition for `homeish-demo` or live.
+
+Current beta seed: Green Meadows Residency has 50 flats and 27 enabled
+modules; Gulmohar Apartments has 30 flats and 6 enabled modules. The fixed
+demo account set contains 114 reserved profiles/Auth users. The initial
+cleanup completed once and will refuse a second run.
+
+- **Where the demo lives.**
+  - The beta demo uses the demo-labelled societies in `homeish-testdb` and is
+    served by `beta-homeish` at `demo-beta-homeish.vercel.app`.
+  - The public demo uses `homeish-demo` and is served by its own project,
+    `demo-homeish`, at `demo-homeish.vercel.app` (ARCHITECTURE AD-15).
+  - Real society data never mixes in: only societies with `is_demo` and
+    accounts ending `@demo.homeish.invalid` are touched.
+- **Schedule (both demos).**
+  - A daily scheduler call reaches `/api/jobs/demo-reset`. It resets only
+    when that demo's developer portal switch is On and today (IST) is a chosen
+    weekday; the default is Monday at about 5:00 AM IST.
+  - The scheduler may run up to an hour late. One reset runs per IST date.
+  - Pause it with the switch in the developer portal's Demo data card: on
+    `demo-homeish.vercel.app/developer` for the public demo, and in beta's
+    developer portal for the beta demo. Each demo has its own settings.
+- **Reset now.** Use the Demo data card in either portal, or run
+  `node scripts/demo-reset.mjs` through an allowed environment profile. The
+  command is a dry run by default; add `--apply` only after reviewing the named
+  target and reset date. Local and testdb are accepted. Hosted demo requires
+  `--confirm-demo`. Live and unknown databases are refused.
+- **What a reset does.** It deletes every demo society's records and files,
+  including normally permanent ones (DATABASE DBD-6), and signs out all demo
+  sessions. It then rebuilds both societies with dates counted from the reset
+  day and recreates their reserved sign-in accounts. A private transaction
+  checks every demo account and blocks the reset before deletion if any
+  membership points to a non-demo account or a demo account also belongs to a
+  real society. A durable file-cleanup batch survives retries; file removal is
+  retried idempotently before the next reset and the batch is closed only
+  after Storage confirms removal.
+- **If a reset fails.**
+  - The P61.9 private PDF fix (deployed on beta/TestDB) stages a new PDF before
+    replacing data. A failed upload leaves the
+    current demo and sessions intact. An unused upload becomes eligible for
+    cleanup after the 15-minute reset lock window and is cleared by the next
+    reset after that.
+  - Any database or reseed failure rolls back the transaction, so the old
+    demo rows, Auth sessions and Storage metadata stay. P61.6 turns the
+    failure into a `critical` log and developer email.
+  - If the database phase succeeds but physical Storage deletion fails, the
+    file-cleanup batch remains queued and the command does not report success.
+    The next run retries it before another reset.
+  - Open Error Logs and fix the cause, then use **Reset now**.
+  - Do not delete the run key to force a scheduled retry; use **Reset now**
+    instead.
+- **Opening the public demo** (P61.10, after owner UAT passes):
+  1. Resume `homeish-demo`. The free plan keeps only two projects running; before
+     go-live that is testdb and demo, and live stays paused.
+  2. Apply migrations to `homeish-demo`.
+  3. Run the seed.
+  4. Connect the `demo-homeish` Vercel project to Git (branch `main`) and add
+     its variables with `homeish-demo` values (DEPLOYMENT 5).
+  5. Check `demo-homeish.vercel.app`.
+
+  After go-live, testdb and `homeish-demo` cannot both be active on the free
+  plan. Plan any beta UAT for a time when the public demo can be paused, or
+  upgrade Supabase (a billing change only; no app settings change).
+
+- **Abuse.** Visitors can upload files to the demo. They are deleted at the
+  next reset. If something harmful is uploaded before then, run **Reset now**.
+
 ## Database backups and restore
 
 Google Drive replaces the disabled R2 implementation. The encrypted
@@ -277,7 +361,10 @@ passed on 2026-11-12.
 ## Society onboarding
 
 A real society gets its own host, `<slug>.<APP_BASE_DOMAIN>`, on the shared
-`homeish` deployment (PRD D-34). Beta never serves society hosts. Onboarding has
+`homeish` deployment (PRD D-34). **Planned (P61.4):** Vercel refuses new nested
+free addresses, so this becomes `<slug>-homeish.vercel.app` until a custom
+domain exists (PRD §4.0). P61.4 must be released before the first society is
+onboarded. Beta never serves society hosts. Onboarding has
 two halves, and the host opens only when both are done:
 
 1. **Database:** the society row with the matching `slug`, plus an invited
@@ -306,7 +393,8 @@ module stays disabled; only `core` is on.
 
 **Prerequisites.** Migration `20261114090000_core_society_slugs.sql` must be
 applied to the target project. You need a developer account with an enrolled
-authenticator (sign in to the Developer Console once to enrol it), an
+authenticator (create it with `npm run developer:create`, DEPLOYMENT Section 3,
+then sign in to the Developer Console once to enrol it), an
 interactive terminal, and the society's name, street address, city and
 first-admin email.
 
@@ -321,11 +409,13 @@ first-admin email.
      --developer-email you@example.test
    ```
 
-   Optional flags: `--contact-email`, `--contact-phone`, `--timezone` (default
-   `Asia/Kolkata`), `--currency` (default `INR`), `--unit-label` (default
+   Optional flags: `--contact-email`, `--contact-phone`, `--timezone` (only
+   `Asia/Kolkata`, also the default), `--currency` (default `INR`), `--unit-label` (default
    `Unit`), `--plan` and `--society-id`. Run with `--help` to list them. Slugs
    are 1–63 lowercase letters, digits or hyphens. `www`, `demo`, `beta`,
-   `admin` and `api` are reserved. A slug cannot be changed once it is set.
+   `admin` and `api` are reserved (P61.4 adds `demo-beta`, because flat
+   addresses would make it the beta demo's address). A slug cannot be changed
+   once it is set.
 
 2. Add `--apply` and enter your password and authenticator code when prompted.
    Check the printed summary: society created, reused or adopted; admin invited
@@ -337,10 +427,12 @@ first-admin email.
    homeish-live target that lacks `--confirm-live`.
 4. Make the code change that the script prints. Add the entry, or change an
    existing reserved entry such as Maplewood from `status: 'disabled'` to
-   `status: 'active'`. In the `homeish` Vercel project, confirm that the host
-   is attached as a domain, the same way the `demo` host is. Release through
+   `status: 'active'`. In the `homeish` Vercel project, add the society's
+   address as a domain (after P61.4, `<slug>-homeish.vercel.app`; claim it
+   early, because free names are first come, first served). Release through
    beta → main as described in the commit and release workflow in `AGENTS.md`.
-5. After the main deployment, open `https://<slug>.<APP_BASE_DOMAIN>/` and check
+5. After the main deployment, open `https://<slug>.<APP_BASE_DOMAIN>/` (after
+   P61.4, `https://<slug>-homeish.vercel.app/`) and check
    that it shows the society name and **Sign in**. The first admin signs in with
    an email code on that host and continues the onboarding journey: blocks and
    units, guards, then residents (PRD §5 flow 1).

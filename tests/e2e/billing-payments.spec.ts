@@ -49,7 +49,7 @@ test('resident pays by UPI and an admin confirms with a corrected amount', async
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/fixtures/billing-payments');
   await expect(
-    page.getByRole('heading', { name: 'Pay maintenance', exact: true }),
+    page.getByRole('heading', { name: 'Pay Maintenance', exact: true }),
   ).toBeVisible();
   for (const width of [320, 390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -66,7 +66,7 @@ test('resident pays by UPI and an admin confirms with a corrected amount', async
     'homeish-fixture@example',
   );
 
-  const amount = page.getByLabel('Amount paid');
+  const amount = page.getByLabel('Amount Paid');
   await expect(amount).toHaveValue('2500.00');
   const payLink = page.getByRole('link', {
     name: 'Pay with UPI App',
@@ -77,7 +77,7 @@ test('resident pays by UPI and an admin confirms with a corrected amount', async
   await expect(payLink).toHaveAttribute('href', /am=1200\.00/);
   await expect(payLink).toHaveAttribute('href', /pa=homeish-fixture%40example/);
 
-  const reference = page.getByLabel('UPI reference number');
+  const reference = page.getByLabel('UPI Reference Number');
   await reference.fill('utr-4455 66ab');
   await expect(reference).toHaveValue('UTR445566AB');
 
@@ -111,10 +111,10 @@ test('resident pays by UPI and an admin confirms with a corrected amount', async
 
   await submitted.getByRole('button', { name: 'Confirm', exact: true }).click();
   const dialog = page.getByRole('dialog', {
-    name: 'Confirm payment',
+    name: 'Confirm Payment',
     exact: true,
   });
-  await dialog.getByLabel('Corrected amount (optional)').fill('1150');
+  await dialog.getByLabel('Corrected Amount (Optional)').fill('1150');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await dialog
     .getByRole('button', { name: 'Confirm Payment', exact: true })
@@ -129,6 +129,41 @@ test('resident pays by UPI and an admin confirms with a corrected amount', async
   await expect(queue.getByText('UTR445566AB')).toHaveCount(0);
 });
 
+test('preserves the exact entered paise in large UPI links', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/billing-payments');
+  const amount = page.getByLabel('Amount Paid');
+  const payLink = page.getByRole('link', {
+    name: 'Pay with UPI App',
+    exact: true,
+  });
+  await amount.fill('90071992547409.91');
+  await expect(payLink).toHaveAttribute('href', /am=90071992547409\.91/);
+  await amount.fill('90071992547409.92');
+  await expect(payLink).not.toHaveAttribute('href', /(?:[?&])am=/);
+});
+
+test('only prefills a household balance within the single-payment limit', async ({
+  page,
+}) => {
+  const warning = page.getByText(
+    'Your balance is too large for one payment. Enter a smaller amount.',
+  );
+  const amount = page.getByLabel('Amount Paid');
+  await page.goto('/fixtures/billing-payments?balance=max');
+  await expect(amount).toHaveValue('90071992547409.91');
+  await expect(warning).toHaveCount(0);
+
+  await page.goto('/fixtures/billing-payments?balance=over-max');
+  await expect(amount).toHaveValue('');
+  await expect(warning).toBeVisible();
+  await amount.fill('1000');
+  await expect(
+    page.getByRole('link', { name: 'Pay with UPI App', exact: true }),
+  ).toHaveAttribute('href', /am=1000\.00/);
+});
+
 test('admin rejection requires a reason and committee members only view', async ({
   page,
 }) => {
@@ -140,7 +175,7 @@ test('admin rejection requires a reason and committee members only view', async 
     .filter({ hasText: 'OLDREF123456' });
   await stale.getByRole('button', { name: 'Reject', exact: true }).click();
   const dialog = page.getByRole('dialog', {
-    name: 'Reject payment',
+    name: 'Reject Payment',
     exact: true,
   });
   const rejectButton = dialog.getByRole('button', {
@@ -183,7 +218,7 @@ test('resubmission shows the rejection reason and failures stay visible', async 
       exact: true,
     }),
   ).toBeVisible();
-  await page.getByLabel('UPI reference number').fill('UTR987654');
+  await page.getByLabel('UPI Reference Number').fill('UTR987654');
   await page
     .getByRole('button', { name: 'Submit Payment Details', exact: true })
     .click();
@@ -195,19 +230,19 @@ test('resubmission shows the rejection reason and failures stay visible', async 
   await expect(
     page.getByText('Reference: fixture-reference', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByLabel('UPI reference number')).toHaveValue(
+  await expect(page.getByLabel('UPI Reference Number')).toHaveValue(
     'UTR987654',
   );
 
   await page.goto('/fixtures/billing-payments');
-  await page.getByLabel('UPI reference number').fill('ABC');
+  await page.getByLabel('UPI Reference Number').fill('ABC');
   await page
     .getByRole('button', { name: 'Submit Payment Details', exact: true })
     .click();
   await expect(
     page.getByText('Enter 6 to 30 letters or numbers.').first(),
   ).toBeVisible();
-  await page.getByLabel('UPI reference number').fill('OLDREF123456');
+  await page.getByLabel('UPI Reference Number').fill('OLDREF123456');
   await page
     .getByRole('button', { name: 'Submit Payment Details', exact: true })
     .click();

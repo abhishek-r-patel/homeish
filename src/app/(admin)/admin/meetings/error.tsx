@@ -13,11 +13,11 @@ export default function Error({
   const { translate: t } = useLanguage();
   return (
     <ErrorPanel
-      title={t('Could not load meetings')}
+      title={t('Could Not Load Meetings')}
       message={t('Nothing has changed. Try again in a moment.')}
       action={
         <Button onClick={retry} type="button" variant="secondary">
-          {t('Try again')}
+          {t('Try Again')}
         </Button>
       }
     />

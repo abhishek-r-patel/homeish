@@ -15,23 +15,28 @@ export function SocietyEntry({ websiteOrigin }: { websiteOrigin: string }) {
       .toLowerCase();
     if (
       !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(slug) ||
-      ['www', 'demo', 'beta', 'admin', 'api'].includes(slug)
+      ['www', 'demo', 'demo-beta', 'beta', 'admin', 'api'].includes(slug)
     ) {
       setError('Enter your society’s address name, not a full website URL.');
       return;
     }
     const target = new URL(websiteOrigin);
-    target.hostname = `${slug}.${target.hostname}`;
+    target.hostname = target.hostname.endsWith('.localhost')
+      ? `${slug}.${target.hostname}`
+      : target.hostname === 'localhost'
+        ? `${slug}.localhost`
+        : `${slug}-${target.hostname}`;
     window.location.assign(target.origin);
   }
 
   return (
     <form className="mt-space-5" onSubmit={openSociety}>
       <label className="block text-body-strong" htmlFor="society">
-        Society address name
+        Society Address Name
       </label>
       <p className="mt-space-2 text-caption text-ink-muted" id="society-help">
-        Use the name shared by your society admin. Do not enter a society code.
+        Use the name shared by your society administrator. Do not enter a
+        society code.
       </p>
       <div className="mt-space-3 flex flex-wrap gap-space-3">
         <input

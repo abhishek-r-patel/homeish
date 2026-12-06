@@ -16,6 +16,7 @@ it('enables only release branch deployments with the project build gate', () => 
   expect(config.ignoreCommand).toBe('node scripts/vercel-ignore-build.mjs');
   expect(config.crons).toEqual([
     { path: '/api/jobs/daily', schedule: '30 18 * * *' },
+    { path: '/api/jobs/demo-reset', schedule: '30 23 * * *' },
   ]);
 });
 
@@ -26,6 +27,9 @@ it.each([
   ['beta', 'main', 0],
   ['beta', 'beta', 1],
   ['beta', 'feature/test', 0],
+  ['demo', 'main', 1],
+  ['demo', 'beta', 0],
+  ['demo', 'feature/test', 0],
   ['invalid', 'main', 0],
   ['shared', '', 1],
 ])('gates %s project builds from %s', (deployment, branch, status) => {

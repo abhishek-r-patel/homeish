@@ -2,6 +2,7 @@
 'use client';
 
 import type { InputHTMLAttributes, ReactNode, Ref } from 'react';
+import { RiErrorWarningLine } from '@remixicon/react';
 import { useUiTranslator } from './language';
 
 type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & {
@@ -67,20 +68,10 @@ export function TextInput({
           tabIndex={inputProps.readOnly ? -1 : inputProps.tabIndex}
         />
         {error ? (
-          <svg
+          <RiErrorWarningLine
             aria-hidden="true"
             className="size-5 shrink-0 text-danger"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M12 8v5m0 3h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-            />
-          </svg>
+          />
         ) : null}
         {endAdornment}
       </div>

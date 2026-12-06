@@ -9,13 +9,13 @@ import {
   EventAdminListView,
   type EventAdminActions,
   type EventAdminWorkspace,
-} from '@/components/event/admin';
-import { EventEditor } from '@/components/event/editor';
+} from '@/modules/event/components/admin';
+import { EventEditor } from '@/modules/event/components/editor';
 import {
   ResidentEventDetailView,
   ResidentEventListView,
-} from '@/components/event/resident';
-import { EventRouteState } from '@/components/event/shared';
+} from '@/modules/event/components/resident';
+import { EventRouteState } from '@/modules/event/components/shared';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 import type { ServerActionResult } from '@/core/actions/server-action';
@@ -25,7 +25,7 @@ import type {
   EventMemberDetail,
   EventMemberList,
   EventStatus,
-} from '@/core/event/validation';
+} from '@/modules/event/schemas/validation';
 
 const roleSchema = z.enum(['resident', 'admin', 'committee']);
 const scenarioSchema = z.enum([

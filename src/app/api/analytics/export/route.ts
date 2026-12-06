@@ -5,12 +5,12 @@ import {
   analyticsExportCsv,
   analyticsExportFileName,
   analyticsExportPdf,
-} from '@/core/analytics/export';
-import { getAnalyticsExport } from '@/core/analytics/operations';
+} from '@/modules/analytics/server/export';
+import { getAnalyticsExport } from '@/modules/analytics/server/operations';
 import {
   analyticsExportInputSchema,
   parseAnalyticsExportInput,
-} from '@/core/analytics/validation';
+} from '@/modules/analytics/schemas/validation';
 
 export const runtime = 'nodejs';
 

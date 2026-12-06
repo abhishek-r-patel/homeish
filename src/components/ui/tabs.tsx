@@ -1,6 +1,12 @@
-// Keyboard-accessible tabs and segmented choices for related views and filters.
+// BoardUI-derived React Aria tabs and segmented choices for related views.
 'use client';
 
+import {
+  Tab as AriaTab,
+  TabList,
+  TabPanel,
+  Tabs as AriaTabs,
+} from 'react-aria-components';
 import { useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { useUiTranslator } from './language';
@@ -20,7 +26,6 @@ type TabsProps = {
 
 export function Tabs({ items, label, onChange, value }: TabsProps) {
   const id = useId();
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const selectedIndex = items.findIndex((item) => item.id === value);
 
   if (items.length === 0) {
@@ -30,69 +35,49 @@ export function Tabs({ items, label, onChange, value }: TabsProps) {
     throw new RangeError('The selected tab must match an item ID.');
   }
 
-  function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let nextIndex: number | null = null;
-    if (event.key === 'ArrowRight') {
-      nextIndex = (index + 1) % items.length;
-    } else if (event.key === 'ArrowLeft') {
-      nextIndex = (index - 1 + items.length) % items.length;
-    } else if (event.key === 'Home') {
-      nextIndex = 0;
-    } else if (event.key === 'End') {
-      nextIndex = items.length - 1;
-    }
-
-    if (nextIndex !== null) {
-      event.preventDefault();
-      tabRefs.current[nextIndex]?.focus();
-    }
-  }
-
   const selected = items[selectedIndex];
 
   return (
-    <div className="w-full min-w-0">
+    <AriaTabs
+      className="w-full min-w-0"
+      onSelectionChange={(key) => {
+        const selectedItem = items.find(
+          (item) => `${id}-tab-${item.id}` === String(key),
+        );
+        if (selectedItem) {
+          onChange(selectedItem.id);
+        }
+      }}
+      selectedKey={`${id}-tab-${value}`}
+    >
       <div className="relative min-w-0 after:pointer-events-none after:absolute after:right-0 after:top-0 after:h-full after:w-space-5 after:bg-gradient-to-l after:from-paper after:to-transparent medium:after:hidden">
-        <div
+        <TabList
           aria-label={label}
           aria-orientation="horizontal"
           className="flex min-w-0 overflow-x-auto border-b border-rule"
-          role="tablist"
         >
-          {items.map((item, index) => {
-            const selectedTab = index === selectedIndex;
+          {items.map((item) => {
             return (
-              <button
+              <AriaTab
                 aria-controls={`${id}-panel-${item.id}`}
-                aria-selected={selectedTab}
-                className={`min-h-12 shrink-0 whitespace-nowrap border-b-2 px-space-4 text-body ${selectedTab ? 'border-brand font-semibold text-brand' : 'border-transparent text-ink-muted hover:text-ink'}`}
+                className="min-h-12 shrink-0 cursor-pointer whitespace-nowrap border-b-2 border-transparent px-space-4 text-body text-ink-muted outline-none hover:text-ink data-[selected]:border-brand data-[selected]:font-semibold data-[selected]:text-brand focus-visible:outline-2 focus-visible:outline-focus"
                 id={`${id}-tab-${item.id}`}
                 key={item.id}
-                onClick={() => onChange(item.id)}
-                onKeyDown={(event) => moveFocus(event, index)}
-                role="tab"
-                ref={(element) => {
-                  tabRefs.current[index] = element;
-                }}
-                tabIndex={selectedTab ? 0 : -1}
-                type="button"
               >
                 {item.label}
-              </button>
+              </AriaTab>
             );
           })}
-        </div>
+        </TabList>
       </div>
-      <div
+      <TabPanel
         aria-labelledby={`${id}-tab-${selected.id}`}
         className="pt-space-4"
-        id={`${id}-panel-${selected.id}`}
-        role="tabpanel"
-        tabIndex={0}
+        id={`${id}-tab-${selected.id}`}
       >
         {selected.panel}
-      </div>
-    </div>
+      </TabPanel>
+    </AriaTabs>
   );
 }
 
@@ -182,8 +167,8 @@ type DateRangePresetsProps = {
 
 const dateRangeOptions: readonly (SegmentOption & { id: DateRangePreset })[] = [
   { id: 'today', label: 'Today' },
-  { id: '7days', label: '7 days' },
-  { id: 'month', label: 'This month' },
+  { id: '7days', label: '7 Days' },
+  { id: 'month', label: 'This Month' },
   { id: 'custom', label: 'Custom' },
 ];
 
@@ -191,7 +176,7 @@ export function DateRangePresets({ onChange, value }: DateRangePresetsProps) {
   const { translate } = useUiTranslator();
   return (
     <SegmentedControl
-      label={translate('Date range')}
+      label={translate('Date Range')}
       onChange={(id) => {
         if (
           id === 'today' ||

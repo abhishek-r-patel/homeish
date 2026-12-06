@@ -10,9 +10,11 @@ scripts/vercel-ignore-build.mjs
 
 # Hosted-database access, society provisioning and encrypted backup tooling.
 scripts/db.mjs
+scripts/fresh-install.mjs
 scripts/with-env.mjs
 scripts/set-db-password.ps1
 scripts/create-society.mjs
+scripts/developer-account.mjs
 scripts/backup-*.mjs
 
 # Service-role access stays isolated and requires deliberate review.

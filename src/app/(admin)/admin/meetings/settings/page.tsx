@@ -1,12 +1,12 @@
 // Show the society's meeting notice, quorum and action-owner rules; administrators can change them.
-import { MeetingRouteState } from '@/components/meeting/shared';
-import { MeetingSettingsView } from '@/components/meeting/admin';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
+import { MeetingSettingsView } from '@/modules/meeting/components/admin';
 import { updateMeetingSettingsAction } from '@/app/(admin)/admin/meetings/server-actions';
-import { getMeetingSettings } from '@/core/meeting/operations';
-import { loadMeetingPage } from '@/core/meeting/page-access';
+import { getMeetingSettings } from '@/modules/meeting/server/settings-operations';
+import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
-  title: 'Meeting settings | Homeish',
+  title: 'Meeting Settings | Homeish',
   robots: { index: false, follow: false },
 };
 

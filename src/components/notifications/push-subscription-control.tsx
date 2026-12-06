@@ -156,7 +156,7 @@ export function PushSubscriptionControl() {
   return (
     <div className="flex flex-wrap items-center gap-space-3">
       <button
-        className="min-h-11 rounded-md border border-rule-strong px-space-4 text-body-strong text-brand focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-60"
+        className="min-h-12 rounded-md border border-rule-strong px-space-4 text-body-strong text-brand focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-60"
         disabled={busy}
         onClick={state === 'subscribed' ? unsubscribe : subscribe}
         type="button"
@@ -164,8 +164,8 @@ export function PushSubscriptionControl() {
         {busy
           ? t('Updating…')
           : state === 'subscribed'
-            ? t('Turn off device alerts')
-            : t('Turn on device alerts')}
+            ? t('Turn Off Device Alerts')
+            : t('Turn on Device Alerts')}
       </button>
       {message ? (
         <p

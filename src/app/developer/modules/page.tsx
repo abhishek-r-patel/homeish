@@ -1,15 +1,21 @@
 // Manage enabled modules for one society without changing stored module data.
-import Link from 'next/link';
+import {
+  ModuleSettingAccessControl,
+  ModuleSettingsControl,
+  ModuleToggleControl,
+  ResidentModuleVisibilityControl,
+} from '@/components/developer/module-controls';
+import { QuickActionDefaultsControls } from '@/components/developer/quick-action-controls';
+import { StatusChip } from '@/components/ui/data-display';
+import { EmptyState, ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
 import {
   getDeveloperModules,
   getDeveloperSocieties,
-} from '@/core/developer/console';
-import {
-  ModuleSettingsControl,
-  ModuleToggleControl,
-} from '@/components/developer/console-controls';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import { EmptyState, ErrorPanel } from '@/components/ui/feedback';
+  getDeveloperWorkspaceControls,
+} from '@/core/developer/workspace-operations';
+import { INDIA_TIME_ZONE } from '@/lib/india-time';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Modules | Developer Console | Homeish',
@@ -48,7 +54,7 @@ export default async function DeveloperModulesPage({
                 </Link>
               }
               description="Create a society before managing its modules."
-              title="No societies yet"
+              title="No Societies Yet"
             />
           </Card>
         ) : (
@@ -94,7 +100,7 @@ export default async function DeveloperModulesPage({
     return (
       <ErrorPanel
         message="Choose a valid society and try again."
-        title="Module settings could not be opened"
+        title="Module Settings Could Not Be Opened"
       />
     );
   }
@@ -104,11 +110,14 @@ export default async function DeveloperModulesPage({
     return (
       <ErrorPanel
         message="This society is not available in the developer console."
-        title="Society not found"
+        title="Society Not Found"
       />
     );
   }
-  const modules = await getDeveloperModules(societyId);
+  const [modules, workspaceControls] = await Promise.all([
+    getDeveloperModules(societyId),
+    getDeveloperWorkspaceControls(societyId),
+  ]);
 
   return (
     <section className="grid gap-space-5">
@@ -145,7 +154,7 @@ export default async function DeveloperModulesPage({
         {modules.filter(({ key }) => key !== 'core').length === 0 ? (
           <EmptyState
             description="There are no optional modules in the registry."
-            title="No modules available"
+            title="No Modules Available"
           />
         ) : (
           <ul className="divide-y divide-rule">
@@ -163,6 +172,7 @@ export default async function DeveloperModulesPage({
                         ? `Last changed by ${module.updatedByName}${
                             module.updatedAt
                               ? ` on ${new Intl.DateTimeFormat('en', {
+                                  timeZone: INDIA_TIME_ZONE,
                                   dateStyle: 'medium',
                                   timeStyle: 'short',
                                 }).format(new Date(module.updatedAt))}`
@@ -182,14 +192,24 @@ export default async function DeveloperModulesPage({
                       societyId={societyId}
                     />
                   </div>
+                  <ResidentModuleVisibilityControl
+                    moduleKey={module.key}
+                    residentsVisible={module.residentsVisible}
+                    societyId={societyId}
+                  />
                   <details className="w-full">
-                    <summary className="min-h-10 cursor-pointer text-body text-brand underline">
-                      Edit settings
+                    <summary className="min-h-12 cursor-pointer text-body text-brand underline">
+                      Edit Settings
                     </summary>
                     <div className="mt-space-3 max-w-content-narrow">
                       <ModuleSettingsControl
                         moduleKey={module.key}
                         settings={module.settings}
+                        societyId={societyId}
+                      />
+                      <ModuleSettingAccessControl
+                        moduleKey={module.key}
+                        settings={workspaceControls.settingAccess}
                         societyId={societyId}
                       />
                     </div>
@@ -198,6 +218,16 @@ export default async function DeveloperModulesPage({
               ))}
           </ul>
         )}
+      </Card>
+      <Card
+        description="Society overrides win over the all-society list. Missing permissions and switched-off modules are filtered at runtime."
+        title="Dashboard Quick Actions"
+      >
+        <QuickActionDefaultsControls
+          defaults={workspaceControls.quickActionDefaults}
+          overrides={workspaceControls.quickActionOverrides}
+          societyId={societyId}
+        />
       </Card>
     </section>
   );

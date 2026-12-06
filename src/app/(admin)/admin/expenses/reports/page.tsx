@@ -1,25 +1,25 @@
 // Summarize income and expenditure, export the books and close finished months.
-import { Card, StatTile } from '@/components/ui/data-display';
-import {
-  ExpenseMonthCloseForm,
-  ExpenseMonthReopenForm,
-} from '@/components/expense/controls';
-import { ExpenseNav } from '@/components/expense/nav';
-import {
-  getExpenseReport,
-  getExpenseWorkspace,
-} from '@/core/expense/operations';
-import { expenseRangeOrDefault } from '@/core/expense/validation';
-import { incomeSourceLabel } from '@/core/expense/documents';
+import { Card, StatTile } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
   formatLocalizedDate,
 } from '@/core/i18n/format';
-import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ExpenseNav } from '@/modules/expense/components/nav';
+import {
+  ExpenseMonthCloseForm,
+  ExpenseMonthReopenForm,
+} from '@/modules/expense/components/period-forms';
+import { expenseRangeOrDefault } from '@/modules/expense/schemas/book-read-validation';
+import {
+  getExpenseReport,
+  getExpenseWorkspace,
+} from '@/modules/expense/server/book-read-operations';
+import { incomeSourceLabel } from '@/modules/expense/server/export-format';
 
 export const metadata = {
-  title: 'Accounts reports | Homeish',
+  title: 'Accounts Reports | Homeish',
   robots: { index: false, follow: false },
 };
 const fieldClass =
@@ -77,7 +77,7 @@ export default async function ExpenseReportsPage({
 
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
-      <h1 className="text-title font-semibold">{t('Accounts reports')}</h1>
+      <h1 className="text-title font-semibold">{t('Accounts Reports')}</h1>
       <ExpenseNav current="reports" canManage={w.can_manage} locale={locale} />
       <Card title={t('Period')}>
         <form
@@ -106,7 +106,7 @@ export default async function ExpenseReportsPage({
             type="submit"
             className="min-h-12 self-end rounded-md border border-rule"
           >
-            {t('Show report')}
+            {t('Show Report')}
           </button>
         </form>
         <p className="mt-space-3 text-caption text-ink-muted">
@@ -123,13 +123,13 @@ export default async function ExpenseReportsPage({
             className="text-brand underline"
             href={`/api/expense/export?${query}&format=csv`}
           >
-            {t('Download entries CSV')}
+            {t('Download Entries CSV')}
           </a>
           <a
             className="text-brand underline"
             href={`/api/expense/export?${query}&format=pdf`}
           >
-            {t('Download summary PDF')}
+            {t('Download Summary PDF')}
           </a>
         </div>
       </Card>
@@ -155,7 +155,7 @@ export default async function ExpenseReportsPage({
         </p>
       ) : null}
 
-      <Card title={t('Month by month')}>
+      <Card title={t('Month by Month')}>
         <ul className="grid min-w-0 gap-space-3">
           {monthsBetween(report.from, report.to).map((month) => {
             const row = totals.get(month);
@@ -175,11 +175,17 @@ export default async function ExpenseReportsPage({
                   {t('Expenditure')}{' '}
                   {formatLocalizedCurrency(row?.expense_paise ?? 0, locale)}
                 </p>
+                <p>
+                  {t('Net surplus or deficit')}{' '}
+                  {formatSignedCurrency(row?.net_paise ?? 0)} ·{' '}
+                  {t('Financial year to date (not a balance)')}{' '}
+                  {formatSignedCurrency(row?.cumulative_net_paise ?? 0)}
+                </p>
                 {w.can_manage && month < currentMonth ? (
                   isClosed ? (
                     <details>
-                      <summary className="cursor-pointer">
-                        {t('Reopen month')}
+                      <summary className="min-h-12 cursor-pointer content-center">
+                        {t('Reopen Month')}
                       </summary>
                       <ExpenseMonthReopenForm month={month} />
                     </details>
@@ -194,7 +200,7 @@ export default async function ExpenseReportsPage({
       </Card>
 
       <div className="grid min-w-0 gap-space-5 medium:grid-cols-2">
-        <Card title={t('Expenditure by category')}>
+        <Card title={t('Expenditure by Category')}>
           {report.categories.length ? (
             <ul className="grid gap-space-2">
               {report.categories.map((c) => (
@@ -213,7 +219,7 @@ export default async function ExpenseReportsPage({
             <p>{t('No expenditure in this period.')}</p>
           )}
         </Card>
-        <Card title={t('Income by source')}>
+        <Card title={t('Income by Source')}>
           {report.income_sources.length ? (
             <ul className="grid gap-space-2">
               {report.income_sources.map((s) => (
@@ -231,12 +237,17 @@ export default async function ExpenseReportsPage({
         </Card>
       </div>
 
-      <Card title={t('Closing balances')}>
+      <Card title={t('Closing Balances')}>
         <ul className="grid gap-space-2">
           {report.balances.map((b) => (
             <li key={b.account} className="flex justify-between gap-space-3">
               <span>
-                {b.account} ({b.account_type === 'cash' ? t('Cash') : t('Bank')}
+                {b.account} (
+                {b.account_type === 'cash'
+                  ? t('Cash')
+                  : b.account_type === 'deposit'
+                    ? t('Deposit')
+                    : t('Bank')}
                 {b.active ? '' : ', inactive'})
               </span>
               <span className="tabular-nums">

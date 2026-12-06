@@ -11,8 +11,17 @@ import {
   type SocietyRole,
 } from '../permissions';
 import { buildRequestContext, type SocietyStatus } from './request-context';
+import { serverEnvironment } from '../config/server-env';
 
 const switchSocietySchema = z.object({ societyId: z.string().uuid() }).strict();
+const officerAssignmentsSchema = z.array(
+  z.object({
+    election_id: z.string().uuid(),
+    society_id: z.string().uuid(),
+    title: z.string(),
+    stage: z.string(),
+  }),
+);
 
 export interface SessionSociety {
   id: string;
@@ -32,6 +41,13 @@ export interface SessionSnapshot {
   activeSocietyId: string | null;
   roles: readonly SocietyRole[];
   enabledModules: readonly ModuleKey[];
+  officerAssignments: readonly {
+    election_id: string;
+    society_id: string;
+    title: string;
+    stage: string;
+  }[];
+  startingPlace: 'last_used' | 'home' | 'work' | 'gate' | 'housekeeping';
   isDeveloperAccount: boolean;
   mfaVerified: boolean;
 }
@@ -59,14 +75,21 @@ export async function getSession(
   requestId = createRequestId(),
 ): Promise<SessionSnapshot> {
   const context = await buildRequestContext(requestId);
-  const [profileResult, membershipResult] = await Promise.all([
-    context.db
-      .from('profiles')
-      .select('email, full_name, status')
-      .eq('id', context.userId)
-      .maybeSingle(),
-    context.db.rpc('session_memberships'),
-  ]);
+  const [profileResult, membershipResult, officerResult, preferenceResult] =
+    await Promise.all([
+      context.db
+        .from('profiles')
+        .select('email, full_name, status')
+        .eq('id', context.userId)
+        .maybeSingle(),
+      context.db.rpc('session_memberships'),
+      context.db.rpc('poll_election_officer_assignments'),
+      context.societyId
+        ? context.db.rpc('person_workspace_preferences_get', {
+            p_society_id: context.societyId,
+          })
+        : Promise.resolve({ data: [], error: null }),
+    ]);
   if (profileResult.error) {
     throw new Error('Could not load the current user profile.', {
       cause: profileResult.error,
@@ -77,9 +100,32 @@ export async function getSession(
       cause: membershipResult.error,
     });
   }
+  if (officerResult.error) {
+    throw new Error("Could not load the current user's election assignments.", {
+      cause: officerResult.error,
+    });
+  }
+  if (preferenceResult.error) {
+    throw new Error("Could not load the current user's workspace preference.", {
+      cause: preferenceResult.error,
+    });
+  }
   if (!profileResult.data || profileResult.data.status !== 'active') {
     throw new AppError('UNAUTHENTICATED');
   }
+  const startingPlace = z
+    .array(
+      z.object({
+        starting_place: z.enum([
+          'last_used',
+          'home',
+          'work',
+          'gate',
+          'housekeeping',
+        ]),
+      }),
+    )
+    .parse(preferenceResult.data)[0]?.starting_place;
 
   const societies: SessionSociety[] = membershipResult.data.map((row) => {
     if (
@@ -111,8 +157,10 @@ export async function getSession(
     activeSocietyId: context.societyId,
     roles: context.roles,
     enabledModules,
+    officerAssignments: officerAssignmentsSchema.parse(officerResult.data),
     isDeveloperAccount: context.isDeveloperAccount,
     mfaVerified: context.mfaVerified,
+    startingPlace: startingPlace ?? 'last_used',
   };
 }
 
@@ -135,6 +183,6 @@ export async function switchSociety(input: unknown): Promise<void> {
     maxAge: 30 * 24 * 60 * 60,
     path: '/',
     sameSite: 'lax',
-    secure: process.env.NEXT_PUBLIC_APP_ENV !== 'local',
+    secure: serverEnvironment.public.NEXT_PUBLIC_APP_ENV !== 'local',
   });
 }

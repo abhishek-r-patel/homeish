@@ -1,12 +1,12 @@
 // List muted residents, lift mutes and find a resident to mute.
-import { CommunityAdminMutesView } from '@/components/community/admin';
-import { CommunityRouteState } from '@/components/community/shared';
-import { getCommunityAdminMutes } from '@/core/community/operations';
-import { loadCommunityPage } from '@/core/community/page-access';
+import { CommunityAdminMutesView } from '@/modules/community/components/admin';
+import { CommunityRouteState } from '@/modules/community/components/shared';
+import { getCommunityAdminMutes } from '@/modules/community/server/reads';
+import { loadCommunityPage } from '@/modules/community/server/page-access';
 import { communityAdminActions } from '../action-set';
 
 export const metadata = {
-  title: 'Muted residents | Homeish',
+  title: 'Muted Residents | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -34,6 +34,7 @@ export default async function AdminCommunityMutesPage({
       members={result.data.members}
       search={result.data.search}
       settings={result.data.settings}
+      canEditSettings={result.data.canEditSettings}
       actions={communityAdminActions}
     />
   );

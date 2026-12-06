@@ -1,25 +1,66 @@
-// Public homepage with evidenced availability, synthetic screenshots and a deferred demo action.
-import Image from 'next/image';
+// Public P57 homepage: evidence-based modules, role previews and a private enquiry flow.
 import Link from 'next/link';
+import { RiCheckLine } from '@remixicon/react';
 import { Brand } from '@/components/ui/brand';
-import { Button } from '@/components/ui/button';
+import { Accordion } from '@/components/ui/accordion';
+import { Chip } from '@/components/ui/data-display';
+import { ModuleIconTile } from '@/components/ui/module-icon';
+import { WebsiteEnquiryForm } from '@/components/website/enquiry-form';
+import { WebsiteContactActions } from '@/components/website/contact-actions';
+import { SiteFooter } from '@/components/website/site-footer';
+import {
+  MarketingPreviewImage,
+  MarketingThemeSwitch,
+} from '@/components/website/marketing-interactions';
+import {
+  MarketingEnlargeView,
+  MarketingScreenGallery,
+} from '@/components/website/marketing-gallery';
+import { MarketingProblemSlider } from '@/components/website/marketing-problems';
+import type { ServerActionResult } from '@/core/actions/server-action';
+import type { ResolvedTheme } from '@/core/theme';
 import { websiteContent as copy } from './content';
 import { SocietyEntry } from './society-entry';
 
-function DemoAction() {
+function DemoAction({
+  demoOrigin,
+  describedBy,
+}: {
+  demoOrigin: string;
+  describedBy?: string;
+}) {
   return (
-    <div className="grid justify-items-start gap-space-3">
-      <Button disabled>{copy.demo.action}</Button>
-      <p className="text-caption font-semibold text-ink-muted">
-        {copy.demo.notice}
-      </p>
-    </div>
+    <a
+      aria-describedby={describedBy}
+      className="inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-brand px-space-4 text-body-strong text-on-brand transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-brand-hover"
+      href={demoOrigin}
+    >
+      {copy.demo.action}
+    </a>
   );
 }
 
-export function MarketingPage({ websiteOrigin }: { websiteOrigin: string }) {
-  const paymentPreview = copy.heroPreview;
-
+export function MarketingPage({
+  demoOrigin,
+  websiteOrigin,
+  isBeta = false,
+  enquiryAction,
+  contactSettingsAction,
+  initialTheme = 'light',
+}: {
+  demoOrigin: string;
+  websiteOrigin: string;
+  isBeta?: boolean;
+  enquiryAction?: (formData: FormData) => Promise<ServerActionResult>;
+  contactSettingsAction?: () => Promise<
+    ServerActionResult<{
+      contactEmail: string | null;
+      enquiryHourlyLimit: number;
+    }>
+  >;
+  initialTheme?: ResolvedTheme;
+}) {
+  const heroPreview = copy.heroPreview;
   return (
     <>
       <a
@@ -28,15 +69,14 @@ export function MarketingPage({ websiteOrigin }: { websiteOrigin: string }) {
       >
         {copy.labels.skip}
       </a>
-      <header className="border-b border-rule">
+      <header className="sticky top-0 z-20 border-b border-rule bg-surface/90 shadow-card backdrop-blur-xl">
         <div className="mx-auto flex max-w-content-marketing flex-wrap items-center justify-between gap-space-5 px-space-5 py-space-5">
-          <Link
-            aria-label={copy.labels.home}
-            className="inline-flex min-h-12 items-center"
-            href="/"
-          >
-            <Brand />
-          </Link>
+          <div className="flex items-center gap-space-3">
+            <Link className="inline-flex min-h-12 items-center" href="/">
+              <Brand subtitle={copy.tagline} />
+            </Link>
+            {isBeta ? <Chip tone="warning">Beta</Chip> : null}
+          </div>
           <nav
             aria-label={copy.labels.navigation}
             className="flex flex-wrap gap-x-space-5 gap-y-space-2"
@@ -53,7 +93,7 @@ export function MarketingPage({ websiteOrigin }: { websiteOrigin: string }) {
           </nav>
           <nav
             aria-label={copy.labels.societyNavigation}
-            className="flex flex-wrap gap-space-5 text-brand"
+            className="flex flex-wrap items-center gap-space-5 text-brand"
           >
             <a
               className="inline-flex min-h-12 items-center underline underline-offset-4"
@@ -64,13 +104,14 @@ export function MarketingPage({ websiteOrigin }: { websiteOrigin: string }) {
             <Link className="inline-flex min-h-12 items-center" href="/login">
               {copy.labels.signIn}
             </Link>
+            <MarketingThemeSwitch initialTheme={initialTheme} />
           </nav>
         </div>
       </header>
-      <main id="main" tabIndex={-1}>
+      <main className="marketing-page-main" id="main" tabIndex={-1}>
         <section
           aria-labelledby="intro-title"
-          className="mx-auto grid max-w-content-marketing items-center gap-space-7 px-space-5 py-space-8 expanded:grid-cols-2"
+          className="mx-auto grid max-w-content-marketing gap-space-7 px-space-5 py-space-8 expanded:grid-cols-2"
         >
           <div className="min-w-0">
             <p className="mb-space-5 text-caption font-semibold uppercase tracking-widest text-ink-muted">
@@ -85,30 +126,81 @@ export function MarketingPage({ websiteOrigin }: { websiteOrigin: string }) {
             <p className="mt-space-5 text-heading text-ink-muted">
               {copy.introduction}
             </p>
-            <div className="mt-space-6">
-              <DemoAction />
+            <ul className="holo-surface mt-space-6 grid gap-space-3 rounded-lg p-space-5 medium:grid-cols-2">
+              {copy.facts.map((fact) => (
+                <li
+                  className="relative z-10 flex min-h-12 items-center gap-space-2 border-b border-on-holo/20 py-space-2 last:border-b-0"
+                  key={fact}
+                >
+                  <RiCheckLine aria-hidden="true" className="size-5 shrink-0" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-space-6 flex flex-wrap items-center gap-space-3">
+              <DemoAction
+                demoOrigin={demoOrigin}
+                describedBy="demo-description"
+              />
+              <WebsiteContactActions settingsAction={contactSettingsAction} />
             </div>
-            <p className="mt-space-4 text-caption text-ink-muted">
+            <p
+              className="mt-space-3 text-caption text-ink-muted"
+              id="demo-description"
+            >
               {copy.demo.description}
             </p>
-            <p className="mt-space-5 border-t border-rule pt-space-4 text-caption text-ink-muted">
-              {copy.availability}
-            </p>
           </div>
-          <figure className="min-w-0 overflow-hidden rounded-lg border border-rule bg-surface">
-            <figcaption className="border-b border-rule p-space-5">
+          {/* Laptop view across the top; the phone view overlaps its lower right and the caption fills the space beside it, so the card stays full at the text column's height. */}
+          <figure className="grid min-w-0 grid-cols-2 content-center gap-x-space-5 rounded-lg border border-rule bg-surface p-space-5 shadow-float">
+            <div className="col-span-2 overflow-hidden rounded-md border border-rule">
+              <MarketingEnlargeView
+                alt={heroPreview.admin.alt}
+                closeLabel={copy.gallery.close}
+                description={heroPreview.admin.description}
+                enlargeLabel={copy.gallery.enlarge}
+                iconAtStart
+                image={heroPreview.admin.image}
+                initialTheme={initialTheme}
+                title={heroPreview.admin.title}
+              >
+                <MarketingPreviewImage
+                  alt={heroPreview.admin.alt}
+                  dark={heroPreview.admin.image.dark}
+                  eager
+                  initialTheme={initialTheme}
+                  light={heroPreview.admin.image.light}
+                  sizes="(min-width: 1200px) 510px, (min-width: 1024px) 45vw, 90vw"
+                />
+              </MarketingEnlargeView>
+            </div>
+            <div className="col-start-2 row-start-2 -mt-space-8 overflow-hidden rounded-lg border border-rule shadow-float">
+              <MarketingEnlargeView
+                alt={heroPreview.resident.alt}
+                closeLabel={copy.gallery.close}
+                description={heroPreview.resident.description}
+                enlargeLabel={copy.gallery.enlarge}
+                image={heroPreview.resident.image}
+                initialTheme={initialTheme}
+                narrow
+                title={heroPreview.resident.title}
+              >
+                <MarketingPreviewImage
+                  alt={heroPreview.resident.alt}
+                  dark={heroPreview.resident.image.dark}
+                  eager
+                  initialTheme={initialTheme}
+                  light={heroPreview.resident.image.light}
+                  sizes="(min-width: 1200px) 250px, (min-width: 1024px) 22vw, 45vw"
+                />
+              </MarketingEnlargeView>
+            </div>
+            <figcaption className="col-start-1 row-start-2 pt-space-5">
               <p className="text-caption font-semibold text-ink-muted">
                 {copy.labels.screenshot}
               </p>
               <p className="mt-space-3 text-body-strong">{copy.heroCaption}</p>
             </figcaption>
-            <Image
-              alt={paymentPreview.alt}
-              className="h-auto w-full"
-              loading="eager"
-              sizes="(min-width: 1200px) 552px, (min-width: 1024px) 50vw, 100vw"
-              src={paymentPreview.image}
-            />
           </figure>
         </section>
         <section
@@ -135,165 +227,101 @@ export function MarketingPage({ websiteOrigin }: { websiteOrigin: string }) {
           </div>
         </section>
         <section
+          aria-labelledby="problems-title"
+          className="mx-auto max-w-content-default px-space-5 py-space-8"
+        >
+          <h2 className="text-display font-bold" id="problems-title">
+            {copy.problemsTitle}
+          </h2>
+          <p className="mt-space-4 text-ink-muted">
+            {copy.problemsDescription}
+          </p>
+          <MarketingProblemSlider
+            items={copy.problems}
+            labels={copy.problemLabels}
+          />
+        </section>
+        <section
           aria-labelledby="features-title"
           className="mx-auto max-w-content-marketing scroll-mt-space-5 px-space-5 py-space-8"
           id="features"
         >
-          <p className="text-caption font-semibold text-ink-muted">
-            {copy.testingLabel}
-          </p>
-          <h2 className="mt-space-3 text-display font-bold" id="features-title">
+          <h2 className="text-display font-bold" id="features-title">
             {copy.featuresTitle}
           </h2>
           <p className="mt-space-4 max-w-content-default text-ink-muted">
             {copy.featuresDescription}
           </p>
-          <div className="mt-space-7 grid gap-space-6 medium:grid-cols-2 expanded:grid-cols-3">
-            {copy.modules.map((module) => (
+          <div className="mt-space-7 grid gap-space-6 expanded:grid-cols-2">
+            {copy.moduleGroups.map((group) => (
               <article
-                className="border-t border-rule pt-space-5"
-                key={module.name}
-              >
-                <h3 className="text-heading font-semibold">{module.name}</h3>
-                <p className="mt-space-3 text-ink-muted">
-                  {module.description}
-                </p>
-                <p className="mt-space-4 text-caption font-semibold text-ink-muted">
-                  {copy.testingLabel}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section
-          aria-labelledby="development-title"
-          className="border-y border-rule bg-surface"
-        >
-          <div className="mx-auto max-w-content-marketing px-space-5 py-space-7">
-            <p className="text-caption font-semibold text-ink-muted">
-              {copy.developmentLabel}
-            </p>
-            <h2
-              className="mt-space-3 text-display font-bold"
-              id="development-title"
-            >
-              {copy.developmentTitle}
-            </h2>
-            <p className="mt-space-4 text-ink-muted">
-              {copy.developmentDescription}
-            </p>
-            <div className="mt-space-6 grid gap-space-6 medium:grid-cols-2">
-              {copy.development.map((module) => (
-                <article
-                  className="border-t border-rule pt-space-5"
-                  key={module.name}
-                >
-                  <h3 className="text-heading font-semibold">{module.name}</h3>
-                  <p className="mt-space-3 text-ink-muted">
-                    {module.description}
-                  </p>
-                  <p className="mt-space-4 text-caption font-semibold text-ink-muted">
-                    {copy.developmentLabel}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section
-          aria-labelledby="people-title"
-          className="mx-auto max-w-content-marketing px-space-5 py-space-8"
-        >
-          <h2 className="text-display font-bold" id="people-title">
-            {copy.peopleTitle}
-          </h2>
-          <p className="mt-space-4 text-ink-muted">{copy.peopleDescription}</p>
-          <div className="mt-space-7 grid gap-space-6 medium:grid-cols-2 expanded:grid-cols-4">
-            {copy.people.map((person) => (
-              <article
-                className="border-t border-rule pt-space-5"
-                key={person.name}
-              >
-                <h3 className="text-heading font-semibold">{person.name}</h3>
-                <p className="mt-space-3 text-ink-muted">
-                  {person.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section
-          aria-labelledby="previews-title"
-          className="scroll-mt-space-5 border-y border-rule bg-surface"
-          id="product-preview"
-        >
-          <div className="mx-auto max-w-content-marketing px-space-5 py-space-8">
-            <p className="text-caption font-semibold text-ink-muted">
-              {copy.labels.screenshot}
-            </p>
-            <h2
-              className="mt-space-3 text-display font-bold"
-              id="previews-title"
-            >
-              {copy.previewsTitle}
-            </h2>
-            <p className="mt-space-4 max-w-content-default text-ink-muted">
-              {copy.previewsDescription}
-            </p>
-            <div className="mt-space-7 grid items-start gap-space-6 medium:grid-cols-2">
-              {copy.previews.map((preview) => (
-                <figure
-                  className="min-w-0 overflow-hidden rounded-lg border border-rule bg-paper"
-                  key={preview.image.src}
-                >
-                  <figcaption className="border-b border-rule p-space-5">
-                    <h3 className="text-heading font-semibold">
-                      {preview.title}
-                    </h3>
-                    <p className="mt-space-3 text-ink-muted">
-                      {preview.description}
-                    </p>
-                    <p className="mt-space-4 text-caption font-semibold text-ink-muted">
-                      {copy.labels.screenshot}
-                    </p>
-                  </figcaption>
-                  <Image
-                    alt={preview.alt}
-                    className="h-auto w-full"
-                    sizes="(min-width: 1200px) 552px, (min-width: 600px) 50vw, 100vw"
-                    src={preview.image}
-                  />
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section
-          aria-labelledby="roadmap-title"
-          className="mx-auto max-w-content-marketing scroll-mt-space-5 px-space-5 py-space-8"
-          id="roadmap"
-        >
-          <h2 className="text-display font-bold" id="roadmap-title">
-            {copy.roadmapTitle}
-          </h2>
-          <p className="mt-space-4 max-w-content-default text-ink-muted">
-            {copy.roadmapDescription}
-          </p>
-          <div className="mt-space-7 grid gap-space-6 expanded:grid-cols-3">
-            {copy.roadmap.map((group) => (
-              <article
-                className="border-t border-rule pt-space-5"
+                className="rounded-lg border border-rule bg-surface p-space-5 shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5 hover:border-brand/40"
                 key={group.name}
               >
                 <h3 className="text-heading font-semibold">{group.name}</h3>
-                <ul className="mt-space-4 list-disc space-y-space-3 pl-space-5 text-ink-muted">
-                  {group.modules.map((name) => (
-                    <li key={name}>{name}</li>
+                <ul className="mt-space-4 grid gap-space-2 text-body">
+                  {group.modules.map((module) => (
+                    <li
+                      className="flex items-center gap-space-3 border-t border-rule pt-space-2"
+                      key={module.key}
+                    >
+                      <ModuleIconTile moduleKey={module.key} size="sm" />
+                      {module.name}
+                    </li>
                   ))}
                 </ul>
               </article>
             ))}
           </div>
+        </section>
+        <section
+          aria-labelledby="people-title"
+          className="scroll-mt-space-5 border-y border-rule bg-surface"
+          id="roles"
+        >
+          <div className="mx-auto max-w-content-marketing px-space-5 py-space-8">
+            <h2 className="text-display font-bold" id="people-title">
+              {copy.peopleTitle}
+            </h2>
+            <p className="mt-space-4 max-w-content-default text-ink-muted">
+              {copy.peopleDescription}
+            </p>
+            <MarketingScreenGallery
+              groups={copy.previewGroups}
+              initialTheme={initialTheme}
+              labels={copy.gallery}
+            />
+          </div>
+        </section>
+        <section
+          aria-labelledby="day-title"
+          className="mx-auto max-w-content-marketing scroll-mt-space-5 px-space-5 py-space-8"
+        >
+          <h2 className="text-display font-bold" id="day-title">
+            {copy.dayTitle}
+          </h2>
+          <p className="mt-space-4 text-ink-muted">{copy.dayDescription}</p>
+          <ol className="mt-space-7 grid gap-space-6 expanded:grid-cols-2">
+            {copy.day.map((moment) => (
+              <li
+                className="flex gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card"
+                key={moment.time}
+              >
+                <ModuleIconTile moduleKey={moment.moduleKey} />
+                <div>
+                  <p className="text-caption font-semibold text-brand">
+                    {moment.time}
+                  </p>
+                  <h3 className="mt-space-2 text-heading font-semibold">
+                    {moment.title}
+                  </h3>
+                  <p className="mt-space-3 text-ink-muted">
+                    {moment.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
         <section
           aria-labelledby="steps-title"
@@ -326,8 +354,26 @@ export function MarketingPage({ websiteOrigin }: { websiteOrigin: string }) {
           </div>
         </section>
         <section
+          aria-labelledby="right-for-you-title"
+          className="mx-auto max-w-content-default px-space-5 py-space-8"
+        >
+          <h2 className="text-display font-bold" id="right-for-you-title">
+            {copy.rightForYouTitle}
+          </h2>
+          <ul className="mt-space-6 grid gap-space-3">
+            {copy.rightForYou.map((item) => (
+              <li
+                className="rounded-md border border-rule bg-surface p-space-4"
+                key={item}
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section
           aria-labelledby="society-title"
-          className="mx-auto grid max-w-content-marketing scroll-mt-space-5 gap-space-6 px-space-5 py-space-8 expanded:grid-cols-2"
+          className="mx-auto grid max-w-content-marketing scroll-mt-space-5 gap-space-6 border-y border-rule px-space-5 py-space-8 expanded:grid-cols-2"
           id="your-society"
         >
           <div>
@@ -342,51 +388,59 @@ export function MarketingPage({ websiteOrigin }: { websiteOrigin: string }) {
         </section>
         <section
           aria-labelledby="questions-title"
-          className="border-y border-rule bg-surface"
+          className="border-b border-rule bg-surface"
         >
           <div className="mx-auto max-w-content-default px-space-5 py-space-8">
             <h2 className="text-display font-bold" id="questions-title">
               {copy.questionsTitle}
             </h2>
-            <div className="mt-space-6 divide-y divide-rule border-y border-rule">
+            <div className="mt-space-6 grid gap-space-3">
               {copy.questions.map((item) => (
-                <details className="py-space-3" key={item.question}>
-                  <summary className="min-h-12 cursor-pointer content-center py-space-3 font-semibold">
-                    {item.question}
-                  </summary>
-                  <p className="pb-space-4 text-ink-muted">{item.answer}</p>
-                </details>
+                <Accordion key={item.question} title={item.question}>
+                  <p className="text-ink-muted">{item.answer}</p>
+                </Accordion>
               ))}
             </div>
           </div>
         </section>
         <section
-          aria-labelledby="closing-title"
-          className="mx-auto grid max-w-content-marketing items-center gap-space-6 px-space-5 py-space-8 expanded:grid-cols-2"
+          aria-labelledby="enquiry-title"
+          className="mx-auto grid max-w-content-default scroll-mt-space-5 gap-space-6 px-space-5 py-space-8"
+          id="enquiry"
         >
-          <div>
-            <h2 className="text-display font-bold" id="closing-title">
-              {copy.closingTitle}
+          <header className="max-w-content-narrow">
+            <h2 className="text-display font-bold" id="enquiry-title">
+              {copy.enquiryTitle}
             </h2>
             <p className="mt-space-4 text-ink-muted">
-              {copy.closingDescription}
+              {copy.enquiryDescription}
             </p>
+          </header>
+          <WebsiteEnquiryForm submitAction={enquiryAction} />
+        </section>
+        <section
+          aria-labelledby="closing-title"
+          className="border-y border-rule bg-surface"
+        >
+          <div className="mx-auto grid max-w-content-marketing items-center gap-space-6 px-space-5 py-space-8 expanded:grid-cols-2">
+            <div>
+              <h2 className="text-display font-bold" id="closing-title">
+                {copy.closingTitle}
+              </h2>
+              <p className="mt-space-4 text-ink-muted">
+                {copy.closingDescription}
+              </p>
+            </div>
+            <DemoAction demoOrigin={demoOrigin} />
           </div>
-          <DemoAction />
         </section>
       </main>
-      <footer className="border-t border-rule">
-        <div className="mx-auto flex max-w-content-marketing flex-wrap items-center justify-between gap-space-4 px-space-5 py-space-6 text-caption text-ink-muted">
-          <p>{copy.tagline}</p>
-          <Link
-            className="inline-flex min-h-12 items-center underline underline-offset-4"
-            href="/privacy"
-          >
-            {copy.labels.privacy}
-          </Link>
-          <p>{copy.footerAvailability}</p>
-        </div>
-      </footer>
+      <SiteFooter
+        demoHref={demoOrigin}
+        linkToWebsiteOrigin={isBeta}
+        websiteOrigin={websiteOrigin}
+        showSignIn={!isBeta}
+      />
     </>
   );
 }

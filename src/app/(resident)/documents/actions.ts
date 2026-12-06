@@ -4,7 +4,7 @@ import {
   readModuleActionInput,
   runServerAction,
 } from '@/core/actions/server-action';
-import { createDocumentDownloadLink } from '@/core/document/files';
+import { createDocumentDownloadLink } from '@/modules/document/server/files';
 
 export async function documentDownloadAction(form: FormData) {
   return runServerAction<{

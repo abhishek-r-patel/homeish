@@ -1,6 +1,6 @@
 // Committee analytics contracts: settings, dashboard access and ranges, export audit and catalogue parity.
 import { describe, expect, it } from 'vitest';
-import { ANALYTICS_METRICS } from '../../src/core/analytics/catalogue';
+import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
 import { createTestDatabase, dbError, hasDatabase } from './support/database';
 import {
   type AnalyticsFixture,

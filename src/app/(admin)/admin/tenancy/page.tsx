@@ -3,18 +3,29 @@ import {
   TENANCY_PAGE_METADATA,
   TenancyIndexPage,
   type TenancyPageSearch,
-} from '@/components/tenancy/server-pages';
+} from '@/modules/tenancy/components/server-pages';
+import { TenancyTransferIndexPage } from '@/modules/tenancy/components/transfer-pages';
+import { TenancyAdminTabs } from '@/modules/tenancy/components/transfer-tabs';
 export const metadata = TENANCY_PAGE_METADATA;
-export default function Page({
+export default async function Page({
   searchParams,
 }: {
   searchParams: Promise<TenancyPageSearch>;
 }) {
+  const query = await searchParams;
+  if (query.tab === 'transfers') {
+    return <TenancyTransferIndexPage searchParams={searchParams} />;
+  }
+  const moveSearch = { ...query };
+  delete moveSearch.tab;
   return (
-    <TenancyIndexPage
-      audience="management"
-      baseHref="/admin/tenancy"
-      searchParams={searchParams}
-    />
+    <>
+      <TenancyAdminTabs selected="moves" />
+      <TenancyIndexPage
+        audience="management"
+        baseHref="/admin/tenancy"
+        searchParams={Promise.resolve(moveSearch)}
+      />
+    </>
   );
 }

@@ -17,18 +17,18 @@ import {
   type SosContact,
   type SosEvent,
   type SosWorkspace,
-} from '@/core/sos/validation';
+} from '@/modules/sos/schemas/validation';
 import {
   SosRouteState,
   SosWorkspaceView,
   type SosActions,
   type SosAudience,
   type SosRouteStateKind,
-} from '@/components/sos/workspace';
+} from '@/modules/sos/components/workspace';
 import {
   SosAlertBannerView,
   type SosSoundState,
-} from '@/components/sos/alert-banner';
+} from '@/modules/sos/components/alert-banner';
 import { Banner } from '@/components/ui/feedback';
 import { CheckboxInput } from '@/components/ui/choice-controls';
 import { SelectInput } from '@/components/ui/select-input';
@@ -47,7 +47,7 @@ const ROLE_NAMES: Record<FixtureRole, string> = {
   resident: 'Resident',
   guard: 'Guard',
   admin: 'Administrator',
-  committee: 'Committee member',
+  committee: 'Committee Member',
 };
 const ROUTE_STATES = [
   'loading',
@@ -302,7 +302,7 @@ function SosFixtureContent() {
         close_reason: 'raised_by_mistake',
         events: [
           ...alert.events,
-          event('cancelled', actor, 'Raised by mistake'),
+          event('cancelled', actor, 'Raised by Mistake'),
         ],
       }));
       return { ok: true, message: 'SOS cancelled as raised by mistake.' };

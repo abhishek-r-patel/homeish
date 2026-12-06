@@ -1,7 +1,7 @@
 // Provide an MFA-protected interface for account erasure.
-import Link from 'next/link';
 import { UserErasureForm } from '@/components/developer/user-erasure-form';
-import { Card } from '@/components/ui/data-display';
+import { Card } from '@/components/ui/record-display';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Erase User | Developer Console | Homeish',
@@ -12,7 +12,7 @@ export default function DeveloperUserErasurePage() {
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
-        <h1 className="text-title font-semibold">Erase a user</h1>
+        <h1 className="text-title font-semibold">Erase a User</h1>
         <p className="text-body text-ink-muted">
           This permanently removes the user&apos;s authentication account and
           access. Their profile is anonymized so historical records remain
@@ -28,7 +28,7 @@ export default function DeveloperUserErasurePage() {
       <Card
         className="border-danger"
         description="Only submit an account covered by an approved erasure request. This action cannot be undone."
-        title="Irreversible action"
+        title="Irreversible Action"
       >
         <UserErasureForm />
       </Card>

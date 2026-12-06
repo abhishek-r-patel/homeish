@@ -37,7 +37,13 @@ export function initializeSentry(): void {
     },
     beforeSend(event) {
       const tags: NonNullable<typeof event.tags> = {};
-      for (const key of ['request_id', 'route', 'source', 'severity']) {
+      for (const key of [
+        'request_id',
+        'route',
+        'source',
+        'severity',
+        'problem_label',
+      ]) {
         const value = event.tags?.[key];
         if (typeof value === 'string') {
           tags[key] = scrubLogText(
@@ -112,6 +118,7 @@ export function captureSentryException(
     route: string;
     source: string;
     severity: 'critical' | 'error' | 'warning' | 'info';
+    problemLabel: string;
   },
 ): void {
   if (!enabled) {
@@ -122,6 +129,7 @@ export function captureSentryException(
     scope.setTag('request_id', scrubLogText(context.requestId));
     scope.setTag('source', scrubLogText(context.source));
     scope.setTag('severity', context.severity);
+    scope.setTag('problem_label', scrubLogText(context.problemLabel));
     scope.setTag('route', scrubLogText(context.route.split('?')[0] ?? ''));
     Sentry.captureException(error);
   });

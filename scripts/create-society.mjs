@@ -6,7 +6,14 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
 export const LIVE_PROJECT_REF = 'yhwadldjeyirkgbmoctb';
-export const RESERVED_SLUGS = ['www', 'demo', 'beta', 'admin', 'api'];
+export const RESERVED_SLUGS = [
+  'www',
+  'demo',
+  'demo-beta',
+  'beta',
+  'admin',
+  'api',
+];
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_PATTERN =
@@ -24,7 +31,7 @@ Required:
 Optional:
   --contact-email <email>    Society office email
   --contact-phone <phone>    10-15 digits, optional leading +
-  --timezone <zone>          Default Asia/Kolkata
+  --timezone <zone>          Only Asia/Kolkata is supported (default)
   --currency <code>          Default INR
   --unit-label <label>       Default Unit (letters and spaces)
   --plan <plan>              Free-text plan label
@@ -61,16 +68,7 @@ function text(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function isTimeZone(value) {
-  try {
-    new Intl.DateTimeFormat('en', { timeZone: value });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-// Mirrors the developer console's society and first-admin rules (src/core/developer/console.ts).
+// Mirrors the Developer society contracts and operations (src/core/developer/schemas.ts and society-operations.ts).
 export function parseOnboardingArgs(argv) {
   let parsed;
   try {
@@ -133,12 +131,8 @@ export function parseOnboardingArgs(argv) {
   if (input.contactPhone && !/^\+?[0-9]{10,15}$/.test(input.contactPhone)) {
     errors.push('--contact-phone must be 10-15 digits with an optional +.');
   }
-  if (
-    input.timezone.length < 1 ||
-    input.timezone.length > 64 ||
-    !isTimeZone(input.timezone)
-  ) {
-    errors.push('--timezone must be an IANA time zone such as Asia/Kolkata.');
+  if (input.timezone !== 'Asia/Kolkata') {
+    errors.push('--timezone must be Asia/Kolkata (India Standard Time).');
   }
   if (!/^[A-Z]{3}$/.test(input.currency)) {
     errors.push('--currency must be a three-letter code such as INR.');
@@ -205,7 +199,7 @@ function quoteTs(value) {
 export function activationInstructions(input, target) {
   const entry = `  { slug: ${quoteTs(input.slug)}, name: ${quoteTs(input.name)}, status: 'active' },`;
   return [
-    `To open https://${input.slug}.${target.baseDomain}, edit src/core/config/societies.ts so reservedSocieties contains:`,
+    `To open https://${input.slug}-${target.baseDomain}, edit src/core/config/societies.ts so reservedSocieties contains:`,
     '',
     entry,
     '',
@@ -227,7 +221,7 @@ export function buildPlan(input, target) {
       `${input.plan ? `, plan ${input.plan}` : ''}` +
       `${input.contactEmail ? `, contact ${input.contactEmail}` : ''}` +
       `${input.contactPhone ? ` ${input.contactPhone}` : ''}`,
-    `Host: https://${input.slug}.${target.baseDomain}`,
+    `Host: https://${input.slug}-${target.baseDomain}`,
     'Steps:',
     `  1. Sign in as developer ${input.developerEmail ?? '<--developer-email>'} with password and authenticator code (same MFA session rules as the developer console).`,
     `  2. ${societyStep}`,

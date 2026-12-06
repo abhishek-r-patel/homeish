@@ -1,17 +1,17 @@
 // Let administrators and committee members edit a draft or upcoming published event.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { EventRouteState } from '@/components/event/shared';
-import { EventEditor } from '@/components/event/editor';
+import { EventRouteState } from '@/modules/event/components/shared';
+import { EventEditor } from '@/modules/event/components/editor';
 import { updateEventAction } from '@/app/(admin)/admin/events/server-actions';
 import {
   getEventAdminDetail,
   getEventBlockOptions,
-} from '@/core/event/operations';
-import { loadEventPage } from '@/core/event/page-access';
+} from '@/modules/event/server/operations';
+import { loadEventPage } from '@/modules/event/server/page-access';
 
 export const metadata = {
-  title: 'Edit event | Homeish',
+  title: 'Edit Event | Homeish',
   robots: { index: false, follow: false },
 };
 

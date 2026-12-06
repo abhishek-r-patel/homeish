@@ -1,9 +1,9 @@
 // Show the administrator and committee events workspace with a status filter.
-import { EventRouteState } from '@/components/event/shared';
-import { EventAdminListView } from '@/components/event/admin';
-import { getEventAdminList } from '@/core/event/operations';
-import { loadEventPage } from '@/core/event/page-access';
-import { eventAdminFilterSchema } from '@/core/event/validation';
+import { EventRouteState } from '@/modules/event/components/shared';
+import { EventAdminListView } from '@/modules/event/components/admin';
+import { getEventAdminList } from '@/modules/event/server/operations';
+import { loadEventPage } from '@/modules/event/server/page-access';
+import { eventAdminFilterSchema } from '@/modules/event/schemas/validation';
 
 export const metadata = {
   title: 'Events | Homeish',

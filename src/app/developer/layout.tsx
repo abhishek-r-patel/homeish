@@ -1,11 +1,25 @@
 // Developer route boundary with its isolated dark shell.
-import type { ReactNode } from 'react';
-import { redirect } from 'next/navigation';
+import { DeveloperShell } from '@/components/shell-views';
+import { resolveSiteSurface } from '@/core/config/host-routing';
+import { serverEnvironment } from '@/core/config/server-env';
 import { AppError, createRequestId } from '@/core/errors';
 import { buildRequestContext } from '@/core/tenancy/request-context';
-import { DeveloperShell } from '@/components/app-shells';
+import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
+import { RouteLoading } from '@/components/ui/feedback';
+import { Suspense, type ReactNode } from 'react';
 
-export default async function DeveloperLayout({
+export default function DeveloperLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      <DeveloperLayoutContent>{children}</DeveloperLayoutContent>
+    </Suspense>
+  );
+}
+
+async function DeveloperLayoutContent({
   children,
 }: Readonly<{ children: ReactNode }>) {
   let context;
@@ -25,5 +39,10 @@ export default async function DeveloperLayout({
   if (!context.isDeveloper || !context.mfaVerified) {
     redirect('/developer/login');
   }
-  return <DeveloperShell>{children}</DeveloperShell>;
+  const isDemo =
+    resolveSiteSurface(
+      (await headers()).get('host'),
+      serverEnvironment.routing,
+    ) === 'demo';
+  return <DeveloperShell isDemo={isDemo}>{children}</DeveloperShell>;
 }

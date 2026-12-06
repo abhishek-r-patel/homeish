@@ -7,7 +7,7 @@ test('billing setup fits phones and remains accessible through charge editing', 
 }) => {
   await page.goto('/fixtures/billing');
   await expect(
-    page.getByRole('heading', { name: 'Billing setup', exact: true }),
+    page.getByRole('heading', { name: 'Billing Setup', exact: true }),
   ).toBeVisible();
   for (const width of [320, 390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -20,28 +20,99 @@ test('billing setup fits phones and remains accessible through charge editing', 
     .getByRole('button', { name: 'Add Charge Type', exact: true })
     .click();
   const dialog = page.getByRole('dialog', {
-    name: 'Add charge type',
+    name: 'Add Charge Type',
     exact: true,
   });
-  await page.getByLabel('Charge name').fill('Area maintenance');
-  await page.getByLabel('Calculation method').selectOption('per_sqft');
-  await page.getByLabel('Rate per square foot (INR)').fill('1.25');
+  await page.getByLabel('Charge Name').fill('Area maintenance');
+  await page.getByLabel('Calculation Method').selectOption('per_sqft');
+  await page.getByLabel('Rate per Square Foot (INR)').fill('1.25');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await dialog
     .getByRole('button', { name: 'Create Charge Type', exact: true })
     .click();
   await expect(dialog).not.toBeVisible();
   await expect(
-    page.getByText('Per square foot - INR 1.25', { exact: true }),
+    page.getByText('Per Square Foot - INR 1.25', { exact: true }),
   ).toBeVisible();
   await page
     .getByRole('button', { name: 'Edit Area maintenance', exact: true })
     .click();
-  await page.getByLabel('Active for future bill generation').uncheck();
+  await page.getByLabel('Active for Future Bill Generation').uncheck();
   await page
     .getByRole('button', { name: 'Save Charge Type', exact: true })
     .click();
   await expect(page.getByText('Inactive', { exact: true })).toBeVisible();
+});
+
+test('configure a tenant-only percentage charge from an active base', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/fixtures/billing');
+  const add = page.getByRole('button', {
+    name: 'Add Charge Type',
+    exact: true,
+  });
+  const save = page.getByRole('button', {
+    name: 'Create Charge Type',
+    exact: true,
+  });
+  await add.click();
+  await page.getByLabel('Charge Name').fill('Maintenance');
+  await page.getByLabel('Amount per Unit (INR)').fill('2500');
+  await save.click();
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await add.click();
+  await page.getByLabel('Charge Name').fill('Tenant surcharge');
+  await page.getByLabel('Calculation Method').selectOption('percent_of_charge');
+  await page.getByLabel('Apply To').selectOption('tenant');
+  await page.getByLabel('Base Charge').selectOption({ label: 'Maintenance' });
+  await page.getByLabel('Percentage Rate (%)').fill('12.5');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await save.click();
+  const charge = page
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { name: 'Tenant surcharge' }) });
+  await expect(
+    charge.getByText('Percentage of Maintenance (12.50%)'),
+  ).toBeVisible();
+  await expect(charge.getByText('Tenant-occupied')).toBeVisible();
+});
+
+test('interest starts behind an explicit non-advice acknowledgement', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/billing');
+  await expect(
+    page.getByRole('heading', { name: 'Interest on Overdue Bills' }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      'Interest is not legal, tax or accounting advice. Review the rate and treatment with an accountant before live use.',
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Acknowledge Interest Warning' }),
+  ).toBeVisible();
+  await expect(page.getByLabel('Yearly Interest Rate (%)')).toHaveCount(0);
+});
+
+test('bill details offer accessible native and fallback sharing', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/fixtures/billing?view=bill');
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await expect(
+    page.getByRole('link', { name: 'WhatsApp', exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Email', exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
 test('payment changes require confirmation and retain a visible success outcome', async ({
@@ -50,12 +121,12 @@ test('payment changes require confirmation and retain a visible success outcome'
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('/fixtures/billing?tab=payment-settings');
   await page.getByLabel('Society UPI ID').fill('homeish-updated@example');
-  await page.getByLabel('Payee name').fill('Updated Synthetic Society');
+  await page.getByLabel('Payee Name').fill('Updated Synthetic Society');
   await page
     .getByRole('button', { name: 'Review Payment Details', exact: true })
     .click();
   const confirmation = page.getByRole('dialog', {
-    name: 'Change society payment details?',
+    name: 'Change Society Payment Details?',
   });
   await expect(confirmation).toBeVisible();
   await expect(
@@ -87,8 +158,12 @@ test('society admins can set per-society due day and rounding preferences', asyn
   page,
 }) => {
   await page.goto('/fixtures/billing');
-  await page.getByLabel('Monthly due date').selectOption('last_day');
-  await page.getByLabel('Per-square-foot rounding').selectOption('paise');
+  const dueDate = page.getByLabel('Monthly Due Date');
+  await dueDate.selectOption({ label: '1st of Each Month' });
+  await expect(dueDate).toHaveValue('1');
+  await dueDate.selectOption({ label: 'Last Day of Each Month' });
+  await page.getByLabel('Per-square-foot Rounding').selectOption('paise');
+  await page.getByLabel('Email bill PDF when published').uncheck();
   await page
     .getByRole('button', { name: 'Save Society Preferences', exact: true })
     .click();
@@ -97,10 +172,13 @@ test('society admins can set per-society due day and rounding preferences', asyn
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.getByLabel('Monthly due date')).toHaveValue('last_day');
-  await expect(page.getByLabel('Per-square-foot rounding')).toHaveValue(
+  await expect(page.getByLabel('Monthly Due Date')).toHaveValue('last_day');
+  await expect(page.getByLabel('Per-square-foot Rounding')).toHaveValue(
     'paise',
   );
+  await expect(
+    page.getByLabel('Email bill PDF when published'),
+  ).not.toBeChecked();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
@@ -122,7 +200,7 @@ test('failed saves preserve input and unsaved tab changes require explicit disca
     'homeish-retry@example',
   );
   await page.getByRole('tab', { name: 'Charge Types', exact: true }).click();
-  const leave = page.getByRole('dialog', { name: 'Leave without saving?' });
+  const leave = page.getByRole('dialog', { name: 'Leave Without Saving?' });
   await expect(leave).toBeVisible();
   await leave.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(page.getByLabel('Society UPI ID')).toHaveValue(
@@ -157,8 +235,8 @@ test('committee setup stays read-only across both tabs', async ({ page }) => {
   await expect(
     page.getByText('homeish-fixture@example', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByLabel('Monthly due date')).toHaveCount(0);
-  await expect(page.getByLabel('Per-square-foot rounding')).toHaveCount(0);
+  await expect(page.getByLabel('Monthly Due Date')).toHaveCount(0);
+  await expect(page.getByLabel('Per-square-foot Rounding')).toHaveCount(0);
   await expect(
     page.getByText('Day 10 of each month', { exact: true }),
   ).toBeVisible();

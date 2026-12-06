@@ -5,17 +5,26 @@ import {
   completeDailyJobRun,
   listDailyJobSocieties,
   runBillingDailyTaskPrivileged,
+  runBillingEmailJobsPrivileged,
+  runComplianceRemindersPrivileged,
+  runDataCleanupPrivileged,
+  runOfficialCaseRemindersPrivileged,
   runRetentionPrivileged,
   runServiceRequestAutoClosePrivileged,
   runServiceRequestEscalationPrivileged,
   runVisitorExpirationPrivileged,
   runInventoryRemindersPrivileged,
   runAmcRemindersPrivileged,
+  runVendorContractRemindersPrivileged,
   runTenancyRemindersPrivileged,
   runPollReconcilePrivileged,
   runPollRetentionPrivileged,
   runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged,
+  runNoticeScheduledPublishPrivileged,
+  runDocumentExpiryRemindersPrivileged,
+  runMajorWorksAuditRemindersPrivileged,
+  runMajorWorksRetentionPrivileged,
   type BillingDailyTask,
 } from '../privileged';
 import { createRequestId } from '../errors';
@@ -53,8 +62,33 @@ function billingTask(name: BillingDailyTask): DailySocietyJobTask {
 // Late fees run before reminders so reminder totals include the new charge.
 export const dailyJobTasks: readonly DailyJobTask[] = [
   billingTask('billing.late_fees'),
+  billingTask('billing.interest'),
   billingTask('billing.reminders'),
   billingTask('billing.stale_payments'),
+  {
+    name: 'billing.bill_email',
+    run: async (societyId) => {
+      await runBillingEmailJobsPrivileged(societyId);
+    },
+  },
+  {
+    name: 'compliance.reminders',
+    run: async (societyId, periodKey) => {
+      await runComplianceRemindersPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'document.case_reminders',
+    run: async (societyId, periodKey) => {
+      await runOfficialCaseRemindersPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'data_cleanup',
+    run: async (societyId, periodKey) => {
+      await runDataCleanupPrivileged(societyId, periodKey);
+    },
+  },
   {
     name: 'visitor.expire',
     run: async (societyId: string) => {
@@ -86,9 +120,33 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     },
   },
   {
+    name: 'vendor.contract_reminders',
+    run: async (societyId: string) => {
+      await runVendorContractRemindersPrivileged(societyId);
+    },
+  },
+  {
     name: 'tenancy.reminders',
     run: async (societyId: string) => {
       await runTenancyRemindersPrivileged(societyId);
+    },
+  },
+  {
+    name: 'document.expiry_reminders',
+    run: async (societyId: string) => {
+      await runDocumentExpiryRemindersPrivileged(societyId);
+    },
+  },
+  {
+    name: 'major_works.audit_reminders',
+    run: async (societyId: string) => {
+      await runMajorWorksAuditRemindersPrivileged(societyId);
+    },
+  },
+  {
+    name: 'major_works.retention',
+    run: async (societyId: string, periodKey: string) => {
+      await runMajorWorksRetentionPrivileged(societyId, periodKey);
     },
   },
   {
@@ -107,6 +165,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'event.reminders',
     run: async (societyId: string) => {
       await runEventRemindersPrivileged(societyId);
+    },
+  },
+  {
+    name: 'notice.scheduled_publish',
+    run: async (societyId: string, periodKey: string) => {
+      await runNoticeScheduledPublishPrivileged(societyId, periodKey);
     },
   },
   {

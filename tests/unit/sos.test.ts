@@ -4,14 +4,14 @@ import {
   sosBannerTitle,
   sosRecipientSummary,
   sosTelHref,
-} from '../../src/core/sos/presentation';
+} from '../../src/modules/sos/server/presentation';
 import {
   sosBannerAlertSchema,
   sosCloseInputSchema,
   sosContactInputSchema,
   sosRaiseInputSchema,
   sosSettingsInputSchema,
-} from '../../src/core/sos/validation';
+} from '../../src/modules/sos/schemas/validation';
 
 const ALERT_ID = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';
 const UNIT_ID = 'd0d55fc3-0751-4b79-86c1-5b3e25942392';

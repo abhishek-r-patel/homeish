@@ -12,7 +12,7 @@ import {
   assetDetailSchema,
   assetFormOptionsSchema,
   assetWorkspaceSchema,
-} from '../../src/core/asset/validation';
+} from '../../src/modules/asset/schemas/validation';
 
 const ACTORS = [
   'admin',

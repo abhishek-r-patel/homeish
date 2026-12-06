@@ -1,14 +1,14 @@
 // Guard-only vehicle lookup with no resident or contact details.
-import { GuardVehicleLookup } from '@/components/directory/guard-vehicle-lookup';
+import { GuardVehicleLookup } from '@/modules/directory/components/guard-vehicle-lookup';
 import { ErrorPanel } from '@/components/ui/feedback';
-import { assertDirectoryLookupAccess } from '@/core/directory/operations';
+import { assertDirectoryLookupAccess } from '@/modules/directory/server/read-operations';
 import { AppError } from '@/core/errors';
 import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
-  title: 'Vehicle lookup | Homeish',
+  title: 'Vehicle Lookup | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ export default async function GuardDirectoryPage() {
           message={t(
             'Sign in with an authorized guard account for this society.',
           )}
-          title={t('Vehicle lookup is restricted')}
+          title={t('Vehicle Lookup Is Restricted')}
         />
       );
     }

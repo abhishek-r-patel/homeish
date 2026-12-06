@@ -1,11 +1,13 @@
 // Show the administrator and committee poll workspace.
 import Link from 'next/link';
-import { PollRouteState } from '@/components/poll/shared';
-import { PollAdminListView } from '@/components/poll/admin';
-import { getPollAdminList } from '@/core/poll/operations';
-import { loadPollPage } from '@/core/poll/page-access';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { PollAdminListView } from '@/modules/poll/components/admin';
+import { getPollAdminList } from '@/modules/poll/server/poll-read-operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { FeatureTabs } from '@/components/home/feature-tabs';
+import { getFeatureTabs } from '@/core/home/feature-tabs';
 
 export const metadata = {
   title: 'Polls | Homeish',
@@ -25,8 +27,10 @@ export default async function AdminPollsPage() {
       />
     );
   }
+  const featureTabs = await getFeatureTabs('meetings-notices');
   return (
     <>
+      <FeatureTabs items={featureTabs} />
       {result.data.canManage ? (
         <nav
           aria-label={t('Poll management')}
@@ -36,13 +40,19 @@ export default async function AdminPollsPage() {
             className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
             href="/admin/polls/representatives"
           >
-            {t('Voting representatives')}
+            {t('Voting Representatives')}
           </Link>
           <Link
             className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
             href="/admin/polls/settings"
           >
-            {t('Poll settings')}
+            {t('Poll Settings')}
+          </Link>
+          <Link
+            className="text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
+            href="/admin/polls/elections"
+          >
+            {t('Official Elections')}
           </Link>
         </nav>
       ) : null}

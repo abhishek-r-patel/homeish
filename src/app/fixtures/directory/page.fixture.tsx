@@ -2,28 +2,28 @@
 'use client';
 
 import { useState } from 'react';
-import { ResidentDirectory } from '@/components/directory/resident-directory';
+import { ResidentDirectory } from '@/modules/directory/components/resident-directory';
 import {
   HouseholdDirectoryControls,
   type HouseholdDirectoryActions,
-} from '@/components/directory/household-controls';
+} from '@/modules/directory/components/household-controls';
 import {
   DirectoryManagementWorkspace,
   type DirectoryManagementActions,
-} from '@/components/directory/management-workspace';
-import { GuardVehicleLookup } from '@/components/directory/guard-vehicle-lookup';
+} from '@/modules/directory/components/management-workspace';
+import { GuardVehicleLookup } from '@/modules/directory/components/guard-vehicle-lookup';
 import { SelectInput } from '@/components/ui/select-input';
 import type {
   DirectoryEmergencyContact,
   DirectoryPage,
   DirectoryResident,
   DirectoryVehicle,
-} from '@/core/directory/validation';
+} from '@/modules/directory/schemas/validation';
 import {
   directoryEmergencyContactInputSchema,
   directoryPageInputSchema,
   directoryVehicleInputSchema,
-} from '@/core/directory/validation';
+} from '@/modules/directory/schemas/validation';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Banner } from '@/components/ui/feedback';

@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
   getRequestLocale: vi.fn(),
 }));
-vi.mock('../../src/core/directory/operations', () => ({
+vi.mock('../../src/modules/directory/server/read-operations', () => ({
   getDirectoryResidents: vi.fn(),
 }));
 vi.mock('../../src/app/directory/actions', () => ({
@@ -21,7 +21,7 @@ vi.mock('../../src/core/i18n/request-locale', () => ({
 }));
 
 import ResidentDirectoryPage from '../../src/app/(resident)/directory/page';
-import { getDirectoryResidents } from '../../src/core/directory/operations';
+import { getDirectoryResidents } from '../../src/modules/directory/server/read-operations';
 
 describe('resident directory page', () => {
   beforeEach(() => {
@@ -64,7 +64,7 @@ describe('resident directory page', () => {
     expect(markup).toContain('Not shared');
     expect(markup).toContain('href="tel:+12025550123"');
     expect(markup.match(/href="tel:/g)).toHaveLength(1);
-    expect(markup).toContain('Search by name or unit');
+    expect(markup).toContain('Search by Name or Unit');
   });
 
   it('distinguishes an empty directory from a failed read', async () => {
@@ -77,8 +77,8 @@ describe('resident directory page', () => {
 
     const markup = renderToStaticMarkup(await ResidentDirectoryPage());
 
-    expect(markup).toContain('No residents to show');
-    expect(markup).toContain('Search by name or unit');
+    expect(markup).toContain('No Residents to Show');
+    expect(markup).toContain('Search by Name or Unit');
   });
 
   it('shows the standard module-disabled page for a disabled directory', async () => {
@@ -90,7 +90,7 @@ describe('resident directory page', () => {
 
     expect(markup).toContain('is not available');
     expect(markup).toContain('Existing information has not been removed.');
-    expect(markup).not.toContain('No residents to show');
+    expect(markup).not.toContain('No Residents to Show');
   });
 
   it('shows denied household access explicitly rather than an empty list', async () => {
@@ -101,8 +101,8 @@ describe('resident directory page', () => {
     const markup = renderToStaticMarkup(await ResidentDirectoryPage());
 
     expect(markup).toContain('role="alert"');
-    expect(markup).toContain('Directory access is not available');
-    expect(markup).not.toContain('No residents to show');
+    expect(markup).toContain('Directory Access Is Not Available');
+    expect(markup).not.toContain('No Residents to Show');
   });
 
   it('propagates unexpected failures to the reporting and retry boundary', async () => {

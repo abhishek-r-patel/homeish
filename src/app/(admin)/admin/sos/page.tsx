@@ -3,7 +3,7 @@ import {
   SOS_PAGE_METADATA,
   SosIndexPage,
   type SosPageSearch,
-} from '@/components/sos/server-pages';
+} from '@/modules/sos/components/server-pages';
 export const metadata = SOS_PAGE_METADATA;
 export default function Page({
   searchParams,

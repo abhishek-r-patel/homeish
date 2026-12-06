@@ -1,12 +1,12 @@
 // Let administrators manage voting representatives for active units.
-import { PollRouteState } from '@/components/poll/shared';
-import { PollRepresentativesView } from '@/components/poll/resident';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { PollRepresentativesView } from '@/modules/poll/components/resident';
 import { setPollRepresentativeAction } from '@/app/(admin)/admin/polls/actions';
-import { getPollRepresentatives } from '@/core/poll/operations';
-import { loadPollPage } from '@/core/poll/page-access';
+import { getPollRepresentatives } from '@/modules/poll/server/poll-read-operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {
-  title: 'Voting representatives | Homeish',
+  title: 'Voting Representatives | Homeish',
   robots: { index: false, follow: false },
 };
 

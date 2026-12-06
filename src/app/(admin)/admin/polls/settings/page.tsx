@@ -1,12 +1,12 @@
 // Configure the society default for tenant representative eligibility.
-import { PollRouteState } from '@/components/poll/shared';
-import { PollSettingsView } from '@/components/poll/admin';
+import { PollRouteState } from '@/modules/poll/components/shared';
+import { PollSettingsView } from '@/modules/poll/components/admin-settings';
 import { updatePollSettingsAction } from '@/app/(admin)/admin/polls/actions';
-import { getPollSettings } from '@/core/poll/operations';
-import { loadPollPage } from '@/core/poll/page-access';
+import { getPollSettings } from '@/modules/poll/server/poll-read-operations';
+import { loadPollPage } from '@/modules/poll/server/page-access';
 
 export const metadata = {
-  title: 'Poll settings | Homeish',
+  title: 'Poll Settings | Homeish',
   robots: { index: false, follow: false },
 };
 

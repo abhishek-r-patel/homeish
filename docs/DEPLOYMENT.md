@@ -11,12 +11,31 @@ Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 
 ## 1. Environments
 
-| Environment | Vercel project          | Git branch | Supabase project                       | `NEXT_PUBLIC_APP_ENV` | `APP_DEPLOYMENT` | Data                         |
-| ----------- | ----------------------- | ---------- | -------------------------------------- | --------------------- | ---------------- | ---------------------------- |
-| Local       | none                    | any        | `homeish-testdb` (`.env.testdb.local`) | `local`               | `shared`         | Synthetic                    |
-| Beta        | `beta-homeish`          | `beta`     | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic only               |
-| Production  | `homeish`               | `main`     | `homeish-live` (paused)                | `production`          | `shared`         | Real societies; never copied |
-| Demo        | `demo-homeish` (future) | —          | `homeish-demo` (paused)                | —                     | —                | Synthetic, resettable        |
+| Environment | Vercel project                  | Git branch   | Supabase project                       | `NEXT_PUBLIC_APP_ENV` | `APP_DEPLOYMENT` | Data                         |
+| ----------- | ------------------------------- | ------------ | -------------------------------------- | --------------------- | ---------------- | ---------------------------- |
+| Local       | none                            | any          | `homeish-testdb` (`.env.testdb.local`) | `local`               | `shared`         | Synthetic                    |
+| Beta        | `beta-homeish`                  | `beta`       | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic only               |
+| Production  | `homeish`                       | `main`       | `homeish-live` (paused)                | `production`          | `shared`         | Real societies; never copied |
+| Beta demo   | `beta-homeish`                  | `beta`       | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
+| Public demo | `demo-homeish` (created, empty) | `main` (P61) | `homeish-demo` (paused)                | set in P61.10         | `demo`           | Synthetic, resettable        |
+
+**Planned 2026-11-25 (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
+
+- **Public demo:** the `demo-homeish` project builds `main` against `homeish-demo` and serves `demo-homeish.vercel.app`. It shows what live societies have. It opens only with the redesign promotion to `main`.
+- **Beta demo:** the `beta-homeish` project also serves `demo-beta-homeish.vercel.app`, using the demo-labelled societies in `homeish-testdb`. It shows new features to existing societies before release and needs no new keys.
+
+Merging to `beta` updates beta and the beta demo; merging to `main` updates the website, live societies and the public demo. Both demos are seeded by the same scripts, so they match whenever the branches match.
+
+**Addresses (checked 2026-11-25):** Vercel refuses new nested free addresses (`demo.homeish.vercel.app` and `beta.demo-homeish.vercel.app` were both refused, even on the owning project), so every address is a flat `-homeish.vercel.app` name until a custom domain exists. Societies get `<slug>-homeish.vercel.app`, claimed in the `homeish` project when the society is onboarded (OPERATIONS "Society onboarding"). Already claimed:
+
+- `demo-homeish.vercel.app` on `demo-homeish` (no deployment yet, so it returns 404);
+- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment and serving the beta demo with health 200. Beta's own address is unchanged.
+
+The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is implemented; the address remains reserved until the matching public release and onboarding approval.
+
+Vercel's project settings currently show `iad1` for `homeish`, `beta-homeish` and `demo-homeish`. The owner approved Mumbai for all Homeish server-side functions; `vercel.json` now sets `regions: ["bom1"]`. Vercel requires a new deployment for this setting to take effect, so the existing deployments remain in `iad1` until redeployed. When `demo-homeish` is connected to Git (P61.10), it will use the shared region setting. Static assets remain on Vercel's global network. All three Supabase projects are already in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
+
+The free plan keeps only two databases running, so after go-live testdb and `homeish-demo` take turns until Supabase is upgraded (OPERATIONS "Demo data reset"). Upgrading to Supabase Pro is a billing change only: project addresses and keys stay the same, so no variable here changes.
 
 Rules that never change:
 
@@ -30,50 +49,231 @@ Rules that never change:
 
 ## 2. Release pipeline
 
+The only supported path is `feature/*` → pull request → `beta` → pull request
+→ `main`. Existing `feature-build-*` branches are also accepted into `beta`.
+Do not push directly to `beta` or `main`, and do not create a `main` pull
+request from a feature branch.
+
+Active GitHub rulesets on both branches require pull requests and the existing
+CI and CodeQL checks; they block force-pushes and deletion and have no bypass
+actors. `release-path` is now required on `beta` with checks, database, e2e and
+CodeQL. Beta requires its PR checks to be up to date with the target branch.
+Full CI runs on pull requests and on pushes to `main`, but not again on pushes
+to `beta`; CodeQL still runs on pull requests, pushes to both protected
+branches and its weekly schedule. CI splits database and browser tests into
+four parallel shards each; the `database` and `e2e` summary checks pass only
+when every shard passes. For the first beta-to-main policy pull
+request, manually verify the head is exactly `beta` and wait for the existing
+checks; after it merges, make `release-path` required on `main`. Main's source
+restriction is not remotely enforced until that first promotion; direct pushes
+are already blocked.
+
 1. **Feature branch.** Work happens on a feature branch. Before pushing, run the
-   full local gate on its head:
+   local gate on its head:
 
    ```powershell
    npm run check
-   npm run test:integration:local
+   npm run test:integration:local -- <affected test files>
    npm run build
-   npx playwright test
+   npx playwright test <affected specs>
    ```
 
-   Stop the local testdb dev server first and load `.env.example` values for
-   Playwright, as CI does (`cp .env.example .env.local`). Feature-branch pushes
-   do not run CI.
+   Locally, run only the database test files and browser specs for the
+   affected areas. When a change touches shared permissions, tenancy, the test
+   harness or adds a migration, also run `database-cross-society`,
+   `database-authorization` and `database-schema-checks`. When it touches
+   shared UI (`src/components/ui/`, layouts, navigation, styles or the module
+   registry), also run the `accessibility`, `app-shell` and `smoke` specs. The
+   full database and browser suites run in the four CI `database` and `e2e`
+   shards on the pull request (owner, 2026-12-05); until both are green on the
+   latest PR commit, the change is not fully verified. Run the full local
+   suites instead when CI is unavailable or the change touches
+   `scripts/test-integration-local.ps1` or `playwright.config.ts`.
 
-2. **Beta.** Fast-forward local `beta` to `origin/beta`, merge the feature branch
-   with `--no-ff`, and push. GitHub Actions runs CI (checks, database, e2e) and
-   CodeQL, and Vercel builds `beta-homeish` at the same time. Vercel does not
-   wait for CI, so treat a beta release as accepted only when CI and CodeQL are
-   green **and** the beta checks in Section 6 pass.
+   Stop the local testdb dev server first and load `.env.example` values for
+   Playwright, as CI does (`cp .env.example .env.local`). Push only the feature
+   branch, then open a pull request to `beta`. Feature-branch pushes do not run
+   CI.
+
+2. **Beta.** Merge only when the PR's checks (including checks, database, e2e,
+   CodeQL and `release-path`) pass. The beta ruleset requires these checks to
+   be up to date with `beta` before merging. After merge, CodeQL runs on the
+   beta push, but the full CI suite does not repeat; Vercel builds
+   `beta-homeish`. Vercel does not wait for CI, so treat a beta release as
+   accepted only when all required PR checks are green **and** the beta checks
+   in Section 6 pass. Then merge `origin/beta` back into the active feature
+   branch and push that branch. Confirm
+   `git merge-base --is-ancestor origin/beta origin/<feature-branch>` succeeds
+   before starting more feature work. That keeps every beta commit present in
+   the feature branch and leaves feature ahead of beta for the next change.
 3. **Database changes for beta** are applied to `homeish-testdb` before or with
    the beta push (Section 3).
-4. **Production.** Merge verified `beta` into `main` with `--no-ff`
-   (`chore(release): merge verified beta into main`) and push. Vercel builds
-   `homeish`. Production migrations are applied first (Section 3).
+4. **Production.** After the owner separately approves promotion, open a pull
+   request from verified `beta` to `main`. For the first policy promotion,
+   manually verify the head is exactly `beta` and wait for CI, e2e and CodeQL;
+   after it merges, make `release-path` required on `main`. Later promotions
+   must also pass `release-path`. Vercel builds `homeish`. Production
+   migrations are applied first (Section 3). For the current redesign, keep
+   `main` on the existing app until the owner confirms the new design and its
+   new phases are complete and separately approves promotion from beta.
 5. Nothing is committed, pushed or merged, and no hosted migration is applied,
    without the owner's approval (AGENTS.md).
+
+### 2.1 Feature-to-beta flow and failures
+
+Quick, focused checks run locally; the full database and browser suites run in
+CI's four shards each (owner, 2026-12-05). Nothing reaches beta or testdb until every PR
+check is green on the latest commit.
+
+```mermaid
+flowchart TD
+    A[Build the feature locally] --> B[Focused local checks:<br/>affected database files and browser specs,<br/>related unit tests, typecheck]
+    B -->|fail| A
+    B -->|pass| C[Local gate: npm run check,<br/>npm run build]
+    C -->|fail| A
+    C -->|pass| D{Owner approves<br/>commit and push?}
+    D -->|no| A
+    D -->|yes| E[Push feature branch,<br/>open PR to beta]
+    E --> F[CI: checks, 4 database shards,<br/>4 e2e shards, CodeQL, release-path]
+    F -->|any check fails| G[Read the failing shard log,<br/>rerun that file locally]
+    G --> A
+    F -->|all green| H{Migration in<br/>this change?}
+    H -->|yes, owner approves| I[testdb: db:list, db:push,<br/>db:types:check]
+    I -->|fails| J[Stop and report;<br/>fix forward with a new migration]
+    H -->|no| K[Merge PR to beta]
+    I -->|pass| K
+    K --> L[Vercel deploys beta;<br/>run Section 6 checks]
+    L -->|broken| M[Fix on the feature branch,<br/>new PR through the same flow]
+    L -->|good| N[Merge origin/beta back<br/>into the feature branch]
+```
+
+| What fails                       | What you see                                                | What to do                                                                                                        |
+| -------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Focused local test               | Red test in the terminal                                    | Fix and rerun that file; nothing has left the machine                                                             |
+| `npm run check` or build         | Lint, type or build error                                   | Fix before pushing                                                                                                |
+| One CI database or e2e shard     | `database shard N/4` or `e2e shard N/4` and its summary red | Find the failing file in the log, run only that file locally, fix and push; the newer push cancels the older run. |
+| A test in an untouched area      | Red shard for a file the change did not edit                | The accepted cost of focused local runs; CI catches it before beta. Fix the same way                              |
+| Test passes only on rerun        | Green after retry without a fix                             | Not a pass on its own; record the unreliable test and fix it separately                                           |
+| CI unavailable or out of minutes | Checks queued or not starting                               | Run the full local suites (`npm run test:integration:local`, `npx playwright test`) and report CI as pending      |
+| testdb migration                 | `db:push` error                                             | Stop and report; never edit the applied migration, fix forward with a new one                                     |
+| Beta deploys but is broken       | Section 6 checks fail                                       | Fix on the feature branch and open a new PR; never push directly to beta                                          |
+| e2e failure unclear from the log | Text log lacks enough detail, even after a local rerun      | CI keeps no Playwright traces by owner choice (2026-12-05); propose enabling trace uploads and wait for approval  |
+
+Until CI is green on the latest PR commit, report a change as "focused checks
+passed; full suite pending in CI", not as verified.
 
 ## 3. Database migrations
 
 Migrations live in `supabase/migrations`, are forward-only, and are never edited
 after they reach a hosted project (DATABASE Section 14).
 
-| Step | testdb (beta)                                                            | homeish-live (production)                                      |
-| ---- | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| 1    | Pass `npm run test:integration:local` (every migration on PostgreSQL 17) | Same commit already applied to testdb and verified on beta     |
-| 2    | `npm run db:list` to see pending migrations                              | Take a fresh backup and confirm the last nightly off-site copy |
-| 3    | `npm run db:push` (add `-- --yes` only in agent mode, after approval)    | Apply from the approved operator session with the live profile |
-| 4    | Deploy the app (push `beta`)                                             | Deploy the app (push `main`)                                   |
-| 5    | `npm run db:types:check` stays clean                                     | `npm run integrity:check` against live; check `/api/health`    |
+The table below is for normal releases to a database that already holds the
+schema. An empty database is set up with the fresh install below instead.
+
+| Step | testdb (beta)                                                             | homeish-live (production)                                      |
+| ---- | ------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 1    | The PR's `database` check is green on the latest commit (all four shards) | Same commit already applied to testdb and verified on beta     |
+| 2    | `npm run db:list` to see pending migrations                               | Take a fresh backup and confirm the last nightly off-site copy |
+| 3    | `npm run db:push` (add `-- --yes` only in agent mode, after approval)     | Apply from the approved operator session with the live profile |
+| 4    | Merge the approved pull request to `beta`                                 | Merge the approved pull request to `main`                      |
+| 5    | `npm run db:types:check` stays clean                                      | `npm run integrity:check` against live; check `/api/health`    |
 
 Order matters: **migrate first, then deploy code.** Every migration must keep
 the previous app build working (expand/contract): add tables, columns and new
 function parameters with defaults first; remove old ones only in a later
 release once no running build uses them.
+
+**Fresh start for the redesign (owner approved).** The redesign replaces the
+existing app, so new empty databases use the fresh-install flow below instead
+of being upgraded. For the P61 beta transition only, the owner separately
+approved replacing all old tenant data in `homeish-testdb` while keeping
+verified developer accounts and platform settings. That transition takes a
+verified PostgreSQL 17 database dump plus all physical Storage objects to an
+external directory before deletion, inventories names/counts, applies pending
+migrations, and then runs the one-time guarded cleanup and seed. It is never
+used for `homeish-live`. Testdb otherwise holds synthetic data only (AD-13).
+
+The P61 transition commands are:
+
+```powershell
+npm run db:list
+npm run db:push
+node scripts/with-env.mjs testdb node scripts/testdb-backup.mjs --output C:\secure\outside-repo\homeish-testdb-YYYYMMDD
+node scripts/with-env.mjs testdb node scripts/testdb-cleanup.mjs inventory
+node scripts/with-env.mjs testdb node scripts/testdb-cleanup.mjs apply --backup-manifest C:\secure\outside-repo\homeish-testdb-YYYYMMDD\manifest.json --society-count N --society-fingerprint HASH --developer-count N --developer-fingerprint HASH --tenant-fingerprint HASH --storage-fingerprint HASH --deletion-fingerprint HASH --request-trace P61-CLEAN-YYYYMMDD
+```
+
+The apply command refuses a mismatched inventory or backup, any invalid
+developer, an already-completed run, and any demo-labelled society. It queues
+Storage deletion in the database before removing physical files. If physical
+cleanup is interrupted, rerun the last step with the same profile as:
+
+```powershell
+node scripts/with-env.mjs testdb node scripts/testdb-cleanup.mjs resume-files
+```
+
+Freeze beta/demo writes and scheduled jobs from the start of the backup until
+cleanup completes. The database transaction additionally takes an access-exclusive
+maintenance lock on the affected tenant, Auth and Storage metadata tables and
+rechecks row-content fingerprints. The cleanup scripts also re-download every
+backed-up Storage object before apply and compare its SHA-256 digest.
+
+Only after a zero-society/zero-non-developer/zero-Storage verification passes,
+run the P61 dry-run and seed through `scripts/demo-seed.mjs`.
+
+`node scripts\db.mjs fresh-install` applies every migration on the profile's
+database, each in its own transaction together with its Supabase migration
+history row. It refuses a database that is not empty (any app tables or
+functions, the `private` schema, storage buckets or policies, login accounts or
+migration history). One transaction for the whole install is not possible:
+hosted servers cap the shared lock table (about 3,800 locks on testdb) and the
+full install exceeds it. If a migration fails, it is rolled back but earlier
+migrations stay; on testdb, rerun with `--wipe-testdb`; on an empty live
+database, reset it or repair forward. The Supabase CLI push is not used for
+this because CLI 3.2.0 does not wrap each migration in a transaction, so the
+`LOCK TABLE` in `20261124110000_expense_vouchers_reconciliation.sql` fails.
+
+**Live fresh install (owner approved 2026-12-06).** The laptop never connects to
+`homeish-live` (AD-14). The empty live database is installed only by the manual
+**Live Fresh Install** workflow (`.github/workflows/live-install.yml`), run from
+`main` with the confirmation text `install homeish-live`, after `homeish-live`
+is resumed. It reads the live session pooler address from the repository secret
+`SUPABASE_DB_URL` and the Supabase root certificate from the variable
+`SUPABASE_DB_CA_CERT`, checks that the address is the `homeish-live` session
+pooler, runs the same `fresh-install` (which refuses a database that is not
+empty), then runs the read-only integrity checks. `db.mjs` accepts live only for
+`fresh-install`, only inside GitHub Actions and only when the workflow sets
+`HOMEISH_LIVE_INSTALL`; every other action still refuses live.
+
+`--wipe-testdb` first empties testdb in its own transaction: it drops the app's
+tables, functions and `private` schema, storage policies and buckets, deletes
+every login account and the migration history, then installs. If the wipe
+fails, nothing changes. It accepts only
+the testdb session pooler (never live) and refuses if any stored file exists;
+remove files through Supabase Storage first. It needs `SUPABASE_DB_CA_CERT` set
+to the Supabase root certificate (LOCAL_SETUP Section 6). Run each hosted use
+only with the owner's approval, then check `npm run db:list`, `npm run
+integrity:check:testdb` and `npm run db:types:check`. After installation, the
+developer account is a Supabase login marked by a row in `developers`
+(ARCHITECTURE 8.1). For a laptop profile such as testdb, run `npm run
+developer:create -- --db testdb --email <email>` to preview, then add `--apply`:
+if the login does not exist, it asks for the password (typing hidden; needs an
+interactive terminal) and creates it with the email confirmed through the
+Supabase Auth admin API, then inserts the `developers` row. An existing login
+is only marked, and only if its email is confirmed and its profile is active.
+`npm run developer:delete` takes the same options and deletes the developer
+row, profile and login in one transaction (verified-authenticator sessions and
+notifications go with them). If other records reference the profile, such as
+audit history, it removes only the developer row and keeps the login. It also
+cleans up a profile left behind by a login deleted in the dashboard. Both use
+`SUPABASE_DB_URL`, `SUPABASE_DB_CA_CERT` (or `--ca-cert <file>`) and, for
+create, `SUPABASE_SERVICE_ROLE_KEY` from `.env.<profile>.local`; they refuse
+live and are safe to rerun. On live, create the login in the dashboard
+(Authentication > Users > Add user, auto-confirm on) and insert the row from
+the Supabase SQL editor.
+
+Later releases to an installed database use the normal table above and the
+expand/contract rule.
 
 ## 4. Rollback
 
@@ -84,8 +284,13 @@ release once no running build uses them.
 | Migration damaged data     | Suspend affected societies (OPERATIONS "Suspend a society"), restore the backup into a **new** project, compare, and repair forward. Never restore over the live project |
 | Secret leaked              | Rotate it (OPERATIONS "Rotate a secret"), redeploy, and check the audit and error logs                                                                                   |
 
-Because migrations are expand/contract, rolling the app back one release is
-always safe without touching the database.
+For normal expand/contract releases, rolling the app back one release is safe
+without touching the database. Builds from before the redesign fresh start
+(Section 3) cannot run against the new schema. D-99 therefore sets the
+redesign's first live release as the lowest rollback point; below that, fix
+forward instead of redeploying a pre-redesign build. Every later redesign
+build continues to read settings keys and folder audiences saved by an earlier
+redesign build, and rollback never widens an `admin_only` folder.
 
 ## 5. Secrets and configuration
 
@@ -94,18 +299,20 @@ target), GitHub Actions secrets, or ignored local profile files. Names are in
 `.env.example`; never commit values. Beta and production have **separate**
 values for every secret.
 
-| Variable                                                                                                     | Beta              | Production            | Notes                                                              |
-| ------------------------------------------------------------------------------------------------------------ | ----------------- | --------------------- | ------------------------------------------------------------------ |
-| `NEXT_PUBLIC_APP_ENV`                                                                                        | `staging`         | `production`          | Controls secure cookies and production-only limits                 |
-| `APP_DEPLOYMENT`, `APP_BASE_DOMAIN`                                                                          | yes               | yes                   | `beta` / `shared`; parent host for society subdomains              |
-| `NEXT_PUBLIC_APP_URL`, `APP_VERSION`                                                                         | yes               | yes                   |                                                                    |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`                                                  | testdb            | live                  | Public                                                             |
-| `SUPABASE_SERVICE_ROLE_KEY`                                                                                  | testdb            | live                  | Server only; used by the strict privileged list (ARCHITECTURE 8.4) |
-| `SUPABASE_DB_URL`                                                                                            | GitHub/local only | operator session only | Never set in Vercel                                                |
-| `BREVO_API_KEY`, `BREVO_DAILY_EMAIL_QUOTA`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `DEVELOPER_ALERT_EMAIL` | yes               | yes                   | Sender verified per environment                                    |
-| `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`                                         | yes               | yes                   | Separate key pairs                                                 |
-| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`                                                  | yes               | yes                   | Separate Sentry environments                                       |
-| `CRON_SECRET`, `GUARD_SESSION_SECRET`, `RATE_LIMIT_HASH_SALT`                                                | yes               | yes                   | Random, at least 32 bytes each                                     |
+| Variable                                                                                                     | Beta              | Production            | Notes                                                                                      |
+| ------------------------------------------------------------------------------------------------------------ | ----------------- | --------------------- | ------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_APP_ENV`                                                                                        | `staging`         | `production`          | Controls secure cookies and production-only limits                                         |
+| `APP_DEPLOYMENT`, `APP_BASE_DOMAIN`                                                                          | yes               | yes                   | `beta` / `shared` / `demo`; parent host used to build flat `-homeish.vercel.app` addresses |
+| `NEXT_PUBLIC_APP_URL`, `APP_VERSION`                                                                         | yes               | yes                   |                                                                                            |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`                                                  | testdb            | live                  | Public                                                                                     |
+| `SUPABASE_SERVICE_ROLE_KEY`                                                                                  | testdb            | live                  | Server only; used by the strict privileged list (ARCHITECTURE 8.4)                         |
+| `SUPABASE_DB_URL`                                                                                            | GitHub/local only | operator session only | Never set in Vercel                                                                        |
+| `BREVO_API_KEY`, `BREVO_DAILY_EMAIL_QUOTA`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `DEVELOPER_ALERT_EMAIL` | yes               | yes                   | Sender verified per environment                                                            |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`                                         | yes               | yes                   | Separate key pairs                                                                         |
+| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`                                                  | yes               | yes                   | Separate Sentry environments                                                               |
+| `CRON_SECRET`, `GUARD_SESSION_SECRET`, `RATE_LIMIT_HASH_SALT`                                                | yes               | yes                   | Random, at least 32 bytes each                                                             |
+
+The `demo-homeish` project (P61) uses the same variable names with its own values: `homeish-demo` keys and its own random secrets. It never holds live or testdb values.
 
 The app validates configuration at start-up and fails fast if a value is missing
 or malformed (`src/core/config`). Changing a variable needs a redeploy
@@ -148,8 +355,8 @@ Do these in order. Each needs the owner; nothing here is automated.
 - [ ] Resume `homeish-live` (PostgreSQL 17; confirm its region is India, and
       set the Vercel function region to match, API APA-04). Upgrade to the paid
       plan with daily backups once the first society pays.
-- [ ] Apply all migrations from the approved operator session; run
-      `npm run integrity:check`.
+- [ ] Install the empty database with `fresh-install` (Section 3) from the
+      approved operator session; run `npm run integrity:check`.
 - [ ] Configure Supabase Auth (Brevo SMTP sender, code settings, rate limits,
       site URL and redirect URLs for the production host).
 - [ ] Create the developer account and enrol its authenticator.

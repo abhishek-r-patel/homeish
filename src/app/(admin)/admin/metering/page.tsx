@@ -2,7 +2,7 @@
 import {
   METERING_PAGE_METADATA,
   MeteringAdminPage,
-} from '@/components/metering/server-pages';
+} from '@/modules/metering/components/server-pages';
 export const metadata = METERING_PAGE_METADATA;
 export default function Page() {
   return <MeteringAdminPage />;

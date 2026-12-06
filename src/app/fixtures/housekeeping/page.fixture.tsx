@@ -5,7 +5,7 @@ import { useRef, useState } from 'react';
 import {
   InventoryItemForm,
   StockTransactionForm,
-} from '@/components/housekeeping/controls';
+} from '@/modules/housekeeping/components/controls';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
@@ -14,7 +14,7 @@ import {
   quantityThousandths,
   formatStockQuantity,
   type InventoryItem,
-} from '@/core/housekeeping/validation';
+} from '@/modules/housekeeping/schemas/validation';
 
 const itemId = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const today = new Date().toISOString().slice(0, 10);
@@ -89,6 +89,7 @@ export default function InventoryFixturePage() {
   };
   return (
     <main className="mx-auto grid min-h-dvh w-full max-w-content-default gap-space-5 px-space-4 py-space-6 text-ink">
+      <title>Housekeeping fixture | Homeish</title>
       <Banner title="Synthetic inventory fixture" tone="info">
         Development-only in-memory data. No database records are written. Reload
         to reset.
@@ -97,29 +98,29 @@ export default function InventoryFixturePage() {
         Housekeeping inventory workflows
       </h1>
       <section
-        aria-label="Item definition"
+        aria-label="Item Definition"
         className="grid min-w-0 gap-space-3"
       >
-        <h2 className="text-heading font-semibold">Item definition</h2>
+        <h2 className="text-heading font-semibold">Item Definition</h2>
         <InventoryItemForm action={save} />
       </section>
       {item ? (
         <section
-          aria-label="Stock recording"
+          aria-label="Stock Recording"
           className="grid min-w-0 gap-space-3"
         >
-          <h2 className="text-heading font-semibold">Stock recording</h2>
+          <h2 className="text-heading font-semibold">Stock Recording</h2>
           <p>
             Current stock: {item.stock} {item.unit_of_measure}
           </p>
-          {item.low_stock ? <p>Low stock</p> : null}
+          {item.low_stock ? <p>Low Stock</p> : null}
           <label className="flex min-h-12 items-center gap-space-2">
             <input
               type="checkbox"
               checked={loseReply}
               onChange={(event) => setLoseReply(event.target.checked)}
             />
-            Simulate a lost response
+            Simulate a Lost Response
           </label>
           <StockTransactionForm item={item} today={today} action={record} />
         </section>

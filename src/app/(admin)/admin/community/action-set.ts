@@ -1,5 +1,5 @@
 // Bundle the administrator Community server actions for the screens.
-import type { CommunityAdminActions } from '@/components/community/admin';
+import type { CommunityAdminActions } from '@/modules/community/components/admin';
 import {
   archiveCommunityGroupAction,
   moderateCommunityItemAction,

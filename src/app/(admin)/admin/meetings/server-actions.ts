@@ -5,28 +5,38 @@ import {
   runServerAction,
 } from '@/core/actions/server-action';
 import {
+  archiveMeetingAgendaTemplate,
   cancelMeeting,
   createMeeting,
-  createMeetingResolutionPoll,
   deleteMeetingDraft,
+  markMeetingHeld,
+  saveMeetingAgendaTemplate,
+  scheduleMeeting,
+  setMeetingCheckin,
+  updateMeeting,
+} from '@/modules/meeting/server/lifecycle-operations';
+import {
+  removeMeetingAttendance,
+  setMeetingAttendance,
+} from '@/modules/meeting/server/attendance-operations';
+import {
+  createMeetingResolutionPoll,
   deleteMeetingResolution,
   linkMeetingResolutionPoll,
-  markMeetingHeld,
-  publishMeetingMinutes,
-  removeMeetingAttendance,
-  retryMeetingMinutesCopy,
-  saveMeetingAction,
-  saveMeetingMinutes,
   saveMeetingResolution,
-  scheduleMeeting,
-  searchMeetingOwners,
-  setMeetingActionStatus,
-  setMeetingAttendance,
-  setMeetingCheckin,
   setMeetingResolutionOutcome,
-  updateMeeting,
-  updateMeetingSettings,
-} from '@/core/meeting/operations';
+} from '@/modules/meeting/server/resolution-operations';
+import {
+  publishMeetingMinutes,
+  retryMeetingMinutesCopy,
+  saveMeetingMinutes,
+} from '@/modules/meeting/server/minutes-operations';
+import {
+  saveMeetingAction,
+  setMeetingActionStatus,
+} from '@/modules/meeting/server/action-operations';
+import { searchMeetingOwners } from '@/modules/meeting/server/operations';
+import { updateMeetingSettings } from '@/modules/meeting/server/settings-operations';
 
 function shortNoticeSuffix(
   notice: { requiredDays: number; givenDays: number; short: boolean } | null,
@@ -50,6 +60,28 @@ export async function updateMeetingAction(form: FormData) {
       message: `${result.rescheduled ? 'Changes saved and invitees notified.' : 'Changes saved.'}${shortNoticeSuffix(result.notice)}`,
       data: result,
     };
+  });
+}
+
+export async function saveMeetingAgendaTemplateAction(form: FormData) {
+  return runServerAction('/admin/meetings/templates', async (requestId) => ({
+    message: 'Agenda template saved.',
+    data: await saveMeetingAgendaTemplate(
+      readModuleActionInput(form),
+      requestId,
+    ),
+  }));
+}
+
+export async function archiveMeetingAgendaTemplateAction(form: FormData) {
+  return runServerAction('/admin/meetings/templates', async (requestId) => {
+    const result = await archiveMeetingAgendaTemplate(
+      readModuleActionInput(form),
+      requestId,
+    );
+    return result.archived
+      ? 'Agenda template archived.'
+      : 'Agenda template restored.';
   });
 }
 

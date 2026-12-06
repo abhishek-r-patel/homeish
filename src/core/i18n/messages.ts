@@ -2,12 +2,15 @@
 import { HI_ADMIN } from './catalogs/hi-admin';
 import { HI_AUTH } from './catalogs/hi-auth';
 import { HI_COMMON } from './catalogs/hi-common';
+import { HI_COMMUNICATION } from './catalogs/hi-communication';
 import { HI_COMPONENTS } from './catalogs/hi-components';
 import { HI_ENGAGEMENT } from './catalogs/hi-engagement';
 import { HI_GUARD } from './catalogs/hi-guard';
+import { HI_HELP_LETTERS } from './catalogs/hi-help-letters';
 import { HI_MANAGEMENT } from './catalogs/hi-management';
 import { HI_OPERATIONS } from './catalogs/hi-operations';
 import { HI_RESIDENT } from './catalogs/hi-resident';
+import { HI_TOOLKIT } from './catalogs/hi-toolkit';
 import { HI_UI } from './catalogs/hi-ui';
 import { formatLocalizedDate, formatLocalizedNumber } from './format';
 
@@ -54,7 +57,26 @@ export const HINDI_MESSAGES: Readonly<Record<string, string>> = {
   ...HI_OPERATIONS,
   ...HI_GUARD,
   ...HI_UI,
+  ...HI_TOOLKIT,
+  ...HI_HELP_LETTERS,
+  ...HI_COMMUNICATION,
 };
+
+const CASE_INSENSITIVE_HINDI_MESSAGES = new Map(
+  Object.entries(HINDI_MESSAGES).map(([source, message]) => [
+    source.toLowerCase(),
+    message,
+  ]),
+);
+
+function getHindiMessage(source: string): string | undefined {
+  if (Object.hasOwn(HINDI_MESSAGES, source)) return HINDI_MESSAGES[source];
+  return CASE_INSENSITIVE_HINDI_MESSAGES.get(source.toLowerCase());
+}
+
+export function hasHindiMessage(source: string): boolean {
+  return getHindiMessage(source) !== undefined;
+}
 
 export type MessageValues = Readonly<Record<string, string | number>>;
 
@@ -63,12 +85,7 @@ export function translateMessage(
   source: string,
   values?: MessageValues,
 ): string {
-  const message =
-    locale === 'en'
-      ? source
-      : Object.hasOwn(HINDI_MESSAGES, source)
-        ? HINDI_MESSAGES[source]
-        : undefined;
+  const message = locale === 'en' ? source : getHindiMessage(source);
   if (message === undefined) {
     throw new Error(`Missing Hindi translation for: ${source}`);
   }
@@ -86,8 +103,7 @@ export function translateFeedbackMessage(
   source: string,
 ): string {
   if (!source || locale === 'en') return source;
-  if (Object.hasOwn(HINDI_MESSAGES, source))
-    return translateMessage(locale, source);
+  if (hasHindiMessage(source)) return translateMessage(locale, source);
   if (
     [
       'Failed to fetch',
@@ -114,6 +130,36 @@ export function translateFeedbackMessage(
   if (referenced) {
     return `${translateFeedbackMessage(locale, referenced[1]!)} ${translateMessage(locale, 'Reference: {id}', { id: referenced[2]! })}`;
   }
+
+  const tenantMove =
+    /^Confirm the actual tenant move-in date for (.+) before applying occupancy rules\.$/.exec(
+      source,
+    );
+  if (tenantMove)
+    return translateMessage(
+      locale,
+      'Confirm the actual tenant move-in date for {unit} before applying occupancy rules.',
+      { unit: tenantMove[1]! },
+    );
+  const missingBase =
+    /^No base charge is available for (.+) this month\. Include the base charge in the run\.$/.exec(
+      source,
+    );
+  if (missingBase)
+    return translateMessage(
+      locale,
+      'No base charge is available for {unit} this month. Include the base charge in the run.',
+      { unit: missingBase[1]! },
+    );
+  const missingCustom = /^Enter the custom amount for (.+) on (.+)\.$/.exec(
+    source,
+  );
+  if (missingCustom)
+    return translateMessage(
+      locale,
+      'Enter the custom amount for {charge} on {unit}.',
+      { charge: missingCustom[1]!, unit: missingCustom[2]! },
+    );
 
   const stringBound =
     /^Too (small|big): expected string to have (>=|<=)(\d+) characters$/.exec(

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculatePerSqftPaise } from '../../src/core/billing/validation';
+import { calculatePerSqftPaise } from '../../src/modules/billing/schemas/validation';
 
 describe('calculatePerSqftPaise', () => {
   it('rounds exact decimal area calculations to the nearest paise, half up', () => {

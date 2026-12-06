@@ -40,7 +40,7 @@ export default async function SessionExpiredPage({
           {t('Session expired')}
         </p>
         <h1 className="text-heading font-semibold">
-          {t('Your session has ended')}
+          {t('Your Session Has Ended')}
         </h1>
         <p className="text-body text-ink-muted">
           {t('Sign in again to continue where you left off.')}
@@ -50,7 +50,7 @@ export default async function SessionExpiredPage({
         className="inline-flex min-h-12 w-full items-center justify-center rounded-md border border-brand bg-brand px-space-4 text-body-strong text-on-brand hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus medium:w-auto"
         href={loginUrl}
       >
-        {t('Sign in')}
+        {t('Sign In')}
       </Link>
     </div>
   );

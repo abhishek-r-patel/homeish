@@ -7,17 +7,24 @@ const mocks = vi.hoisted(() => ({
   claimDailyJobRun: vi.fn(),
   completeDailyJobRun: vi.fn(),
   runBillingDailyTaskPrivileged: vi.fn(),
+  runBillingEmailJobsPrivileged: vi.fn(),
+  runComplianceRemindersPrivileged: vi.fn(),
+  runDataCleanupPrivileged: vi.fn(),
+  runOfficialCaseRemindersPrivileged: vi.fn(),
   runRetentionPrivileged: vi.fn(),
   runVisitorExpirationPrivileged: vi.fn(),
   runServiceRequestAutoClosePrivileged: vi.fn(),
   runServiceRequestEscalationPrivileged: vi.fn(),
   runInventoryRemindersPrivileged: vi.fn(),
   runAmcRemindersPrivileged: vi.fn(),
+  runVendorContractRemindersPrivileged: vi.fn(),
   runTenancyRemindersPrivileged: vi.fn(),
   runPollReconcilePrivileged: vi.fn(),
   runPollRetentionPrivileged: vi.fn(),
   runMeetingActionRemindersPrivileged: vi.fn(),
   runEventRemindersPrivileged: vi.fn(),
+  runNoticeScheduledPublishPrivileged: vi.fn(),
+  runDocumentExpiryRemindersPrivileged: vi.fn(),
 }));
 
 vi.mock('../../src/core/logging/error-logger', () => ({
@@ -28,6 +35,10 @@ vi.mock('../../src/core/privileged', () => ({
   claimDailyJobRun: mocks.claimDailyJobRun,
   completeDailyJobRun: mocks.completeDailyJobRun,
   runBillingDailyTaskPrivileged: mocks.runBillingDailyTaskPrivileged,
+  runBillingEmailJobsPrivileged: mocks.runBillingEmailJobsPrivileged,
+  runComplianceRemindersPrivileged: mocks.runComplianceRemindersPrivileged,
+  runDataCleanupPrivileged: mocks.runDataCleanupPrivileged,
+  runOfficialCaseRemindersPrivileged: mocks.runOfficialCaseRemindersPrivileged,
   runRetentionPrivileged: mocks.runRetentionPrivileged,
   runVisitorExpirationPrivileged: mocks.runVisitorExpirationPrivileged,
   runServiceRequestAutoClosePrivileged:
@@ -36,12 +47,18 @@ vi.mock('../../src/core/privileged', () => ({
     mocks.runServiceRequestEscalationPrivileged,
   runInventoryRemindersPrivileged: mocks.runInventoryRemindersPrivileged,
   runAmcRemindersPrivileged: mocks.runAmcRemindersPrivileged,
+  runVendorContractRemindersPrivileged:
+    mocks.runVendorContractRemindersPrivileged,
   runTenancyRemindersPrivileged: mocks.runTenancyRemindersPrivileged,
   runPollReconcilePrivileged: mocks.runPollReconcilePrivileged,
   runPollRetentionPrivileged: mocks.runPollRetentionPrivileged,
   runMeetingActionRemindersPrivileged:
     mocks.runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged: mocks.runEventRemindersPrivileged,
+  runNoticeScheduledPublishPrivileged:
+    mocks.runNoticeScheduledPublishPrivileged,
+  runDocumentExpiryRemindersPrivileged:
+    mocks.runDocumentExpiryRemindersPrivileged,
 }));
 
 import {
@@ -201,17 +218,27 @@ describe('daily jobs', () => {
     mocks.runBillingDailyTaskPrivileged.mockResolvedValue(undefined);
     expect(dailyJobTasks.map(({ name }) => name)).toEqual([
       'billing.late_fees',
+      'billing.interest',
       'billing.reminders',
       'billing.stale_payments',
+      'billing.bill_email',
+      'compliance.reminders',
+      'document.case_reminders',
+      'data_cleanup',
       'visitor.expire',
       'service_request.auto_close',
       'service_request.escalate',
       'housekeeping.low_stock',
       'amc.reminders',
+      'vendor.contract_reminders',
       'tenancy.reminders',
+      'document.expiry_reminders',
+      'major_works.audit_reminders',
+      'major_works.retention',
       'poll.reconcile',
       'meeting.action_reminders',
       'event.reminders',
+      'notice.scheduled_publish',
       'poll.retention',
       'housekeeping.retention',
     ]);
@@ -221,6 +248,8 @@ describe('daily jobs', () => {
     expect(mocks.runBillingDailyTaskPrivileged.mock.calls).toEqual([
       ['billing.late_fees', 'society-1', '2026-11-10'],
       ['billing.late_fees', 'society-2', '2026-11-10'],
+      ['billing.interest', 'society-1', '2026-11-10'],
+      ['billing.interest', 'society-2', '2026-11-10'],
       ['billing.reminders', 'society-1', '2026-11-10'],
       ['billing.reminders', 'society-2', '2026-11-10'],
       ['billing.stale_payments', 'society-1', '2026-11-10'],
@@ -247,6 +276,10 @@ describe('daily jobs', () => {
       ['society-1'],
       ['society-2'],
     ]);
+    expect(mocks.runVendorContractRemindersPrivileged.mock.calls).toEqual([
+      ['society-1'],
+      ['society-2'],
+    ]);
     expect(mocks.runTenancyRemindersPrivileged.mock.calls).toEqual([
       ['society-1'],
       ['society-2'],
@@ -263,6 +296,10 @@ describe('daily jobs', () => {
     expect(mocks.runEventRemindersPrivileged.mock.calls).toEqual([
       ['society-1'],
       ['society-2'],
+    ]);
+    expect(mocks.runNoticeScheduledPublishPrivileged.mock.calls).toEqual([
+      ['society-1', '2026-11-10'],
+      ['society-2', '2026-11-10'],
     ]);
   });
 });

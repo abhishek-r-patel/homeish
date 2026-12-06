@@ -12,6 +12,7 @@ import {
 } from '../../app/(auth)/actions';
 import { Banner } from '../ui/feedback';
 import { Button } from '../ui/button';
+import { CodeInput } from '../ui/specialized-inputs';
 import { TextInput } from '../ui/text-input';
 
 type DeveloperStep =
@@ -84,7 +85,7 @@ export function DeveloperSignInFlow() {
 
   return (
     <section className="w-full overflow-hidden rounded-lg border border-rule bg-surface shadow-card">
-      <header className="bg-ink px-space-5 py-space-4 text-surface">
+      <header className="border-t-4 border-accent-teal bg-accent-teal-tint px-space-5 py-space-4 text-accent-teal">
         <p className="text-caption font-semibold uppercase tracking-wide">
           Developer Console
         </p>
@@ -93,10 +94,10 @@ export function DeveloperSignInFlow() {
         <div className="grid gap-space-2">
           <h1 className="text-heading font-semibold">
             {step.step === 'credentials'
-              ? 'Developer sign in'
+              ? 'Developer Sign In'
               : step.step === 'enroll'
-                ? 'Set up your authenticator'
-                : 'Verify your authenticator'}
+                ? 'Set Up Your Authenticator'
+                : 'Verify Your Authenticator'}
           </h1>
           <p className="text-body text-ink-muted">
             {step.step === 'credentials'
@@ -118,7 +119,7 @@ export function DeveloperSignInFlow() {
             <TextInput
               autoComplete="username"
               id="developer-email"
-              label="Developer email"
+              label="Developer Email"
               maxLength={254}
               name="email"
               required
@@ -154,19 +155,15 @@ export function DeveloperSignInFlow() {
                 </p>
               </div>
             ) : null}
-            <TextInput
-              autoComplete="one-time-code"
+            <CodeInput
               autoFocus
               id="developer-mfa-code"
-              inputMode="numeric"
-              label="Authenticator code"
-              maxLength={6}
+              label="Authenticator Code"
               name="code"
-              pattern="[0-9]{6}"
               required
             />
             <Button disabled={isPending} loading={isPending} type="submit">
-              {step.step === 'enroll' ? 'Verify and finish setup' : 'Verify'}
+              {step.step === 'enroll' ? 'Verify and Finish Setup' : 'Verify'}
             </Button>
           </form>
         )}

@@ -1,7 +1,9 @@
 // Reject unconfigured hosts and keep non-public entry points out of search.
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
-import { parseRoutingEnvironment } from './core/config/env-schema';
+import { publicEnvironment } from './core/config/public-env';
+import { routingEnvironment } from './core/config/routing-env';
+import { runtimeEnvironment } from './core/config/runtime-env';
 import {
   resolveSiteSurface,
   resolveSociety,
@@ -16,7 +18,7 @@ import {
 
 export async function proxy(request: NextRequest) {
   const host = request.headers.get('host');
-  const routing = parseRoutingEnvironment(process.env);
+  const routing = routingEnvironment;
   const surface = resolveSiteSurface(host, routing);
   const society = surface === 'society' ? resolveSociety(host, routing) : null;
   if (
@@ -35,8 +37,8 @@ export async function proxy(request: NextRequest) {
   const nonce = createNonce();
   const contentSecurityPolicy = buildContentSecurityPolicy({
     nonce,
-    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
-    isDevelopment: process.env.NODE_ENV === 'development',
+    supabaseUrl: publicEnvironment.NEXT_PUBLIC_SUPABASE_URL,
+    isDevelopment: runtimeEnvironment.isDevelopment,
     isHttps: request.nextUrl.protocol === 'https:',
   });
   // Next.js reads the nonce from the request's CSP header while rendering.
@@ -54,34 +56,34 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith('/resident') ||
     pathname.startsWith('/guard') ||
     pathname.startsWith('/admin') ||
+    pathname.startsWith('/elections') ||
     (pathname.startsWith('/developer') && pathname !== '/developer/login');
   const hasSupabaseAuthCookie = request.cookies
     .getAll()
     .some((cookie) => /-auth-token(?:\.\d+)?$/.test(cookie.name));
 
   if (shouldRefreshSession && hasSupabaseAuthCookie) {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!supabaseUrl || !supabaseAnonKey) {
-      throw new Error('Supabase public environment is not configured.');
-    }
-    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
-      cookieOptions: supabaseAuthCookieOptions(),
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          for (const { name, value } of cookiesToSet) {
-            request.cookies.set(name, value);
-          }
-          response = forward();
-          for (const { name, value, options } of cookiesToSet) {
-            response.cookies.set(name, value, options);
-          }
+    const supabase = createServerClient(
+      publicEnvironment.NEXT_PUBLIC_SUPABASE_URL,
+      publicEnvironment.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      {
+        cookieOptions: supabaseAuthCookieOptions(),
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            for (const { name, value } of cookiesToSet) {
+              request.cookies.set(name, value);
+            }
+            response = forward();
+            for (const { name, value, options } of cookiesToSet) {
+              response.cookies.set(name, value, options);
+            }
+          },
         },
       },
-    });
+    );
     const { error } = await supabase.auth.getUser();
     // An outage must not end the session or bypass the app's error page: keep
     // the cookies and let the page report the failure with a reference ID.

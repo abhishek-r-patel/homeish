@@ -36,12 +36,12 @@ import {
   publishEvent,
   setEventRsvp,
   updateEvent,
-} from '../../src/core/event/operations';
+} from '../../src/modules/event/server/operations';
 import {
   eventUpdateMessage,
   memberRsvpStatus,
   memberRsvpSummary,
-} from '../../src/core/event/summary';
+} from '../../src/modules/event/server/summary';
 
 const id = (number: string) =>
   `f0000000-0000-4000-8000-${number.padStart(12, '0')}`;

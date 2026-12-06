@@ -1,10 +1,9 @@
 // Show cross-society audit events with readable before-and-after values.
 'use client';
 
+import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
 import type { Json } from '@/core/db/database.types';
-import type { listDeveloperAudit } from '@/core/developer/console';
-import { DataTable } from '@/components/ui/table-controls';
-import type { DataTableColumn } from '@/components/ui/table-controls';
+import { type listDeveloperAudit } from '@/core/developer/log-operations';
 
 type AuditRow = Awaited<ReturnType<typeof listDeveloperAudit>>['rows'][number];
 
@@ -42,8 +41,8 @@ function AuditDiff({ row }: { row: AuditRow }) {
   const afterValues = new Map(after);
   return (
     <details className="min-w-52">
-      <summary className="min-h-10 cursor-pointer text-brand underline">
-        View changes
+      <summary className="min-h-12 cursor-pointer text-brand underline">
+        View Changes
       </summary>
       <dl className="grid gap-space-2 p-space-2">
         {keys.map((key) => (
@@ -98,7 +97,7 @@ export function AuditList({ rows }: { rows: readonly AuditRow[] }) {
 
   return (
     <DataTable
-      caption="Audit log"
+      caption="Audit Log"
       columns={columns}
       getRowId={(row) => String(row.id)}
       getRowLabel={(row) => row.action}

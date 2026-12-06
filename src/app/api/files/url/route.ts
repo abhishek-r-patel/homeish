@@ -6,24 +6,42 @@ import {
   isBillingQrPath,
   isSocietyLogoPath,
 } from '../../../../core/files/attachments';
-import { readBillingPaymentDetails } from '../../../../core/billing/queries';
+import { readBillingPaymentDetails } from '@/modules/billing/server/queries';
 import { runFileRoute } from '../../../../core/files/http';
 import { authorizeRequest } from '../../../../core/permissions/authorize';
 import type { RequestContext } from '../../../../core/tenancy/request-context';
-import { authoriseTenancyDocumentView } from '../../../../core/tenancy/moves/files';
-import { tenancyDocumentPathSchema } from '../../../../core/tenancy/moves/validation';
-import { authoriseParkingPhotoView } from '../../../../core/parking/files';
-import { parkingPhotoPathSchema } from '../../../../core/parking/validation';
-import { authorisePatrolPhotoView } from '../../../../core/patrol/files';
-import { patrolPhotoPathSchema } from '../../../../core/patrol/validation';
-import { authoriseMeteringPhotoView } from '../../../../core/metering/files';
-import { meteringPhotoPathSchema } from '../../../../core/metering/validation';
+import { authoriseTenancyDocumentView } from '@/modules/tenancy/server/moves/files';
+import { tenancyDocumentPathSchema } from '@/modules/tenancy/schemas/moves/validation';
+import { authoriseTransferDocumentView } from '@/modules/tenancy/server/transfers/files';
+import { transferFilePathSchema } from '@/modules/tenancy/schemas/transfers/validation';
+import { authoriseParkingPhotoView } from '@/modules/parking/server/files';
+import { parkingPhotoPathSchema } from '@/modules/parking/schemas/validation';
+import { authorisePatrolPhotoView } from '@/modules/patrol/server/files';
+import { patrolPhotoPathSchema } from '@/modules/patrol/schemas/validation';
+import { authoriseMeteringPhotoView } from '@/modules/metering/server/files';
+import { meteringPhotoPathSchema } from '@/modules/metering/schemas/validation';
+import { authoriseHandoverFileView } from '@/modules/structure/server/handover-files';
+import { handoverFilePathSchema } from '@/modules/structure/schemas/handover-validation';
+import { authoriseAmenityDepositEvidenceView } from '@/modules/amenity/server/deposit-files';
+import { amenityDepositEvidencePathSchema } from '@/modules/amenity/schemas/validation';
 
 const viewSchema = z.discriminatedUnion('bucket', [
   z
     .object({
       bucket: z.literal('metering-photos'),
       path: meteringPhotoPathSchema,
+    })
+    .strict(),
+  z
+    .object({
+      bucket: z.literal('handover-photos'),
+      path: handoverFilePathSchema,
+    })
+    .strict(),
+  z
+    .object({
+      bucket: z.literal('amenity-deposit-evidence'),
+      path: amenityDepositEvidencePathSchema,
     })
     .strict(),
   z
@@ -41,7 +59,7 @@ const viewSchema = z.discriminatedUnion('bucket', [
   z
     .object({
       bucket: z.literal('tenancy-files'),
-      path: tenancyDocumentPathSchema,
+      path: z.union([tenancyDocumentPathSchema, transferFilePathSchema]),
     })
     .strict(),
   z
@@ -73,7 +91,9 @@ function parseBody(body: unknown) {
     parsed.data.bucket === 'tenancy-files' ||
     parsed.data.bucket === 'parking-photos' ||
     parsed.data.bucket === 'patrol-photos' ||
-    parsed.data.bucket === 'metering-photos'
+    parsed.data.bucket === 'metering-photos' ||
+    parsed.data.bucket === 'handover-photos' ||
+    parsed.data.bucket === 'amenity-deposit-evidence'
   ) {
     return {
       ...parsed.data,
@@ -139,8 +159,16 @@ export async function POST(request: Request) {
       await authorisePatrolPhotoView(context, input.path);
     } else if (input.bucket === 'metering-photos') {
       await authoriseMeteringPhotoView(context, input.path);
+    } else if (input.bucket === 'handover-photos') {
+      await authoriseHandoverFileView(context, input.path);
+    } else if (input.bucket === 'amenity-deposit-evidence') {
+      await authoriseAmenityDepositEvidenceView(context, input.path);
     } else if (input.bucket === 'tenancy-files') {
-      await authoriseTenancyDocumentView(context, input.path);
+      if (input.path.split('/')[1] === 'moves') {
+        await authoriseTenancyDocumentView(context, input.path);
+      } else {
+        await authoriseTransferDocumentView(context, input.path);
+      }
     } else if (input.bucket === 'delivery-photos') {
       authorizeRequest(context, {
         moduleKey: 'delivery',

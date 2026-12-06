@@ -1,15 +1,17 @@
 // Responsive society directory table for the developer console.
 'use client';
 
+import type { ProductStatus } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
+import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
+import { EmptyState } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import { Pagination, type PageSize } from '@/components/ui/table-controls';
+import { societyStatusSchema } from '@/core/developer/status';
+import { type getDeveloperSocieties } from '@/core/developer/workspace-operations';
+import { INDIA_TIME_ZONE } from '@/lib/india-time';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { DataTable, Pagination } from '@/components/ui/table-controls';
-import type { DataTableColumn, PageSize } from '@/components/ui/table-controls';
-import { Card, StatusChip } from '@/components/ui/data-display';
-import type { ProductStatus } from '@/components/ui/data-display';
-import { EmptyState } from '@/components/ui/feedback';
-import { societyStatusSchema } from '@/core/developer/status';
-import type { getDeveloperSocieties } from '@/core/developer/console';
 
 type SocietyList = Awaited<ReturnType<typeof getDeveloperSocieties>>;
 type SocietyListRow = SocietyList['societies'][number];
@@ -32,6 +34,7 @@ function statusChip(status: string): ProductStatus | undefined {
 function formatTime(value: string | null) {
   if (!value) return 'None';
   return new Intl.DateTimeFormat('en', {
+    timeZone: INDIA_TIME_ZONE,
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(new Date(value));
@@ -71,12 +74,12 @@ export function SocietyList({ result }: { result: SocietyList }) {
       render: (society) => society.plan ?? 'Not set',
     },
     {
-      header: 'Enabled modules',
+      header: 'Enabled Modules',
       id: 'modules',
       render: (society) => society.enabledModuleCount,
     },
     {
-      header: 'Last error',
+      header: 'Last Error',
       id: 'last-error',
       render: (society) => formatTime(society.lastErrorAt),
     },
@@ -91,7 +94,7 @@ export function SocietyList({ result }: { result: SocietyList }) {
       <Card>
         <EmptyState
           description="Create the first society to begin setting up its Core Platform."
-          title="No societies yet"
+          title="No Societies Yet"
         />
       </Card>
     );

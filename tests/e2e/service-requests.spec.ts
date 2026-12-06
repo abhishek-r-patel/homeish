@@ -51,7 +51,7 @@ test('resident submits a request and follows its lifecycle accessibly', async ({
 }) => {
   await page.goto('/fixtures/service-requests');
   await expect(
-    page.getByRole('heading', { name: 'Service requests', exact: true }),
+    page.getByRole('heading', { name: 'Service Requests', exact: true }),
   ).toBeVisible();
 
   for (const width of [320, 390, 768, 1280, 1440]) {
@@ -64,38 +64,38 @@ test('resident submits a request and follows its lifecycle accessibly', async ({
   await page.setViewportSize({ width: 390, height: 900 });
 
   await page.getByLabel('Category').selectOption({ label: 'Plumbing' });
-  await page.getByLabel('My unit').check();
+  await page.getByLabel('My Unit').check();
   await page.locator('#request-unit').selectOption({ label: 'A · A-101' });
   await page
-    .getByLabel('Describe the issue')
+    .getByLabel('Describe the Issue')
     .fill('The kitchen tap is leaking.');
 
   const origin = await storageOrigin(page);
   await mockUpload(page, origin);
-  await page.getByLabel('Photos (optional, up to 3)').setInputFiles(photo);
+  await page.getByLabel('Photos (Optional, Up to 3)').setInputFiles(photo);
   await expect(page.getByText('Request photos uploaded.')).toBeVisible();
   await expect(page.getByText('Photo attached')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Submit request' }).click();
+  await page.getByRole('button', { name: 'Submit Request' }).click();
   await expect(
     page.getByText('Your request was submitted.', { exact: true }),
   ).toBeVisible();
   await expect(page.getByText('The kitchen tap is leaking.')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Mark resolved' }).click();
+  await page.getByRole('button', { name: 'Mark Resolved' }).click();
   await expect(page.getByRole('region', { name: 'Plumbing' })).toContainText(
     'Resolved',
   );
-  await page.getByRole('button', { name: 'Close request' }).click();
+  await page.getByRole('button', { name: 'Close Request' }).click();
   await expect(page.getByRole('region', { name: 'Plumbing' })).toContainText(
     'Closed',
   );
   await page.getByLabel('Rating').selectOption('4');
-  await page.getByRole('button', { name: 'Submit rating' }).click();
+  await page.getByRole('button', { name: 'Submit Rating' }).click();
   await expect(page.getByText('Rated 4 stars.', { exact: true })).toBeVisible();
 
   await page.locator('#fixture-comment').fill('Thank you for fixing this.');
-  await page.getByRole('button', { name: 'Add comment' }).click();
+  await page.getByRole('button', { name: 'Add Comment' }).click();
   await expect(page.getByText('Thank you for fixing this.')).toBeVisible();
   await expect(
     page.getByText('Your comment was added.', { exact: true }),
@@ -104,6 +104,13 @@ test('resident submits a request and follows its lifecycle accessibly', async ({
 
 test('administrator creates a category accessibly', async ({ page }) => {
   await page.goto('/fixtures/service-requests-admin');
+  const stages = page.getByRole('img', {
+    name: 'Open: 3, Resolved: 7, Rejected: 2',
+  });
+  await expect(stages).toBeVisible();
+  await expect(stages).toContainText('3');
+  await expect(stages).toContainText('7');
+  await expect(stages).toContainText('2');
 
   for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -114,9 +121,12 @@ test('administrator creates a category accessibly', async ({ page }) => {
   }
 
   await page.getByLabel('Name').first().fill('Electrical');
-  await page.getByLabel('SLA target (hours, optional)').first().fill('12');
-  await page.getByLabel('Display order').first().fill('1');
-  await page.getByRole('button', { name: 'Add category' }).click();
+  await page
+    .getByLabel('Escalate to Committee After (Days, Per-category Wait)')
+    .first()
+    .fill('5');
+  await page.getByLabel('Display Order').first().fill('1');
+  await page.getByRole('button', { name: 'Add Category' }).click();
 
   await expect(
     page.getByText('The request category was saved.', { exact: true }),

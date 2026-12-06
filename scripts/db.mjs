@@ -1,4 +1,4 @@
-// Run Supabase CLI database commands against the loaded profile's database (never a local stack or live).
+// Run Supabase CLI database commands against the loaded profile's database (never a local stack; live only for the CI fresh install).
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isValidMigrationLabel, NAMING_HELP } from './migration-rules.mjs';
@@ -20,7 +20,15 @@ function redact(text) {
   return text.replace(/postgres(?:ql)?:\/\/[^\s"'`]+/g, '<database-url>');
 }
 
-function targetDatabaseUrl() {
+// Only the manual Live Fresh Install workflow sets this flag (AD-14: live runs only from CI).
+function liveFreshInstallAllowed() {
+  return (
+    process.env.GITHUB_ACTIONS === 'true' &&
+    process.env.HOMEISH_LIVE_INSTALL === 'fresh-install'
+  );
+}
+
+function targetDatabaseUrl({ allowLive = false } = {}) {
   const url = process.env.SUPABASE_DB_URL ?? '';
   const match = /^postgres(?:ql)?:\/\/postgres\.([a-z0-9]+):([^@]*)@/.exec(url);
   if (!match) {
@@ -29,7 +37,7 @@ function targetDatabaseUrl() {
         'Run through a profile, e.g. npm run db:list.',
     );
   }
-  if (match[1] === LIVE_PROJECT_REF) {
+  if (match[1] === LIVE_PROJECT_REF && !allowLive) {
     fail('Refusing to run against homeish-live from a laptop (AD-14).');
   }
   if (match[2] === '' || match[2] === '__SET_DB_PASSWORD__') {
@@ -130,9 +138,25 @@ switch (action) {
   case 'types':
     await generateTypes(rest.includes('--check'));
     break;
+  case 'fresh-install': {
+    const { FreshInstallError, runFreshInstall } =
+      await import('./fresh-install.mjs');
+    try {
+      await runFreshInstall(rest, () =>
+        targetDatabaseUrl({ allowLive: liveFreshInstallAllowed() }),
+      );
+    } catch (error) {
+      fail(
+        error instanceof FreshInstallError
+          ? error.message
+          : 'Fresh install failed unexpectedly. Run npm run db:list before retrying.',
+      );
+    }
+    break;
+  }
   default:
     fail(
-      'Usage: node scripts/db.mjs <new|list|push|types> [options]\n' +
+      'Usage: node scripts/db.mjs <new|list|push|types|fresh-install> [options]\n' +
         'Database commands run through a profile, e.g. npm run db:push.',
     );
 }

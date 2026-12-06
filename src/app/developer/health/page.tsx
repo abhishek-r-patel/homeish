@@ -1,13 +1,15 @@
 // Display the platform error summary for the preceding 24 hours.
-import Link from 'next/link';
-import { Card, StatusChip } from '@/components/ui/data-display';
+import type { ProductStatus } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
+import { Card } from '@/components/ui/record-display';
+import type { Json } from '@/core/db/database.types';
 import {
   getDeveloperDailyJobHealthSummary,
   getDeveloperHealthSummary,
-} from '@/core/developer/console';
-import type { Json } from '@/core/db/database.types';
-import type { ProductStatus } from '@/components/ui/data-display';
+} from '@/core/developer/log-operations';
+import { formatLocalizedDateTime } from '@/core/i18n/format';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Platform Health | Developer Console | Homeish',
@@ -153,7 +155,7 @@ export default async function DeveloperHealthPage() {
     return (
       <ErrorPanel
         message="The health summary could not be read. Try again or review the error logs."
-        title="Platform health is unavailable"
+        title="Platform Health Is Unavailable"
       />
     );
   }
@@ -185,7 +187,7 @@ export default async function DeveloperHealthPage() {
         ))}
       </div>
       <div className="grid gap-space-4 expanded:grid-cols-2">
-        <Card title="Most affected routes">
+        <Card title="Most Affected Routes">
           {summary.topRoutes.length === 0 ? (
             <p className="text-body text-ink-muted">
               No route errors in the last 24 hours.
@@ -204,7 +206,7 @@ export default async function DeveloperHealthPage() {
             </ol>
           )}
         </Card>
-        <Card title="Societies with most errors">
+        <Card title="Societies with Most Errors">
           {summary.societyErrors.length === 0 ? (
             <p className="text-body text-ink-muted">
               No society errors in the last 24 hours.
@@ -232,7 +234,7 @@ export default async function DeveloperHealthPage() {
             </ol>
           )}
         </Card>
-        <Card title="Daily jobs">
+        <Card title="Daily Jobs">
           <div className="grid gap-space-2">
             <p className="text-body-strong">
               {dailyJobHealth.isFresh
@@ -242,7 +244,10 @@ export default async function DeveloperHealthPage() {
             <p className="text-caption text-ink-muted">
               Last completed run:{' '}
               {dailyJobHealth.lastDailyRunAt
-                ? new Date(dailyJobHealth.lastDailyRunAt).toLocaleString()
+                ? formatLocalizedDateTime(
+                    new Date(dailyJobHealth.lastDailyRunAt),
+                    'en',
+                  )
                 : 'No completed run recorded'}
             </p>
             {dailyJobHealth.ageHours !== null && (

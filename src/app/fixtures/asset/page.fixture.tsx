@@ -12,16 +12,16 @@ import {
   type AssetDetail,
   type AssetFormOptions,
   type AssetWorkspace,
-} from '@/core/asset/validation';
-import { AssetFormView } from '@/components/asset/asset-form';
-import { AssetCategoriesView } from '@/components/asset/categories';
-import { AssetDetailView } from '@/components/asset/detail';
+} from '@/modules/asset/schemas/validation';
+import { AssetFormView } from '@/modules/asset/components/asset-form';
+import { AssetCategoriesView } from '@/modules/asset/components/categories';
+import { AssetDetailView } from '@/modules/asset/components/detail';
 import {
   AssetRouteState,
   type AssetActions,
   type AssetRouteStateKind,
-} from '@/components/asset/shared';
-import { AssetWorkspaceView } from '@/components/asset/workspace';
+} from '@/modules/asset/components/shared';
+import { AssetWorkspaceView } from '@/modules/asset/components/workspace';
 import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 

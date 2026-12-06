@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createGuardDutyToken,
   verifyGuardDutyToken,
-} from '../../src/core/guards/token';
+} from '../../src/modules/guards/server/token';
 
 const payload = {
   expiresAt: 1_800_000_100,

@@ -1,15 +1,16 @@
 // Responsive, developer-only view of scrubbed operational error records.
 'use client';
 
-import Link from 'next/link';
-import { DataTable } from '@/components/ui/table-controls';
-import type { DataTableColumn } from '@/components/ui/table-controls';
-import { StatusChip } from '@/components/ui/data-display';
 import type { ProductStatus } from '@/components/ui/data-display';
+import { StatusChip } from '@/components/ui/data-display';
+import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
 import type { Database } from '@/core/db/database.types';
-import { ErrorStatusControl } from './console-controls';
+import Link from 'next/link';
+import { ErrorStatusControl } from './error-controls';
 
-type ErrorRow = Database['public']['Tables']['error_logs']['Row'];
+type ErrorRow = Database['public']['Tables']['error_logs']['Row'] & {
+  problem_label?: string | null;
+};
 
 const severityStatus: Record<string, ProductStatus> = {
   critical: 'severity.critical',
@@ -66,6 +67,15 @@ export function ErrorList({
       render: (row) => row.module_key ?? 'Core',
     },
     {
+      header: 'Problem',
+      id: 'problem',
+      render: (row) => (
+        <span className="font-mono text-caption">
+          {row.problem_label ?? 'Unlabelled'}
+        </span>
+      ),
+    },
+    {
       header: 'Route',
       id: 'route',
       render: (row) => row.route ?? 'Not recorded',
@@ -100,7 +110,7 @@ export function ErrorList({
 
   return (
     <DataTable
-      caption="Error log"
+      caption="Error Log"
       columns={columns}
       getRowHref={(row) => `/developer/errors/${row.id}`}
       getRowId={(row) => row.id}
@@ -116,6 +126,7 @@ export function ErrorList({
       mobileSecondary={(row) => (
         <span>
           {formatTime(row.created_at)} · {row.route ?? 'Route not recorded'}
+          {row.problem_label ? ` · ${row.problem_label}` : ''}
         </span>
       )}
       mobileStatus={(row) => severityStatus[row.severity] ?? 'severity.error'}

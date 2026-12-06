@@ -1,14 +1,13 @@
 // Review audited platform changes across societies.
-import Link from 'next/link';
 import { AuditList } from '@/components/developer/audit-list';
+import { DeveloperAuditSocietyPrompt } from '@/components/developer/audit-society-prompt';
 import { QueryPagination } from '@/components/developer/query-pagination';
-import { Card } from '@/components/ui/data-display';
 import { ErrorPanel } from '@/components/ui/feedback';
-import {
-  auditFilterSchema,
-  getDeveloperSocieties,
-  listDeveloperAudit,
-} from '@/core/developer/console';
+import { Card } from '@/components/ui/record-display';
+import { listDeveloperAudit } from '@/core/developer/log-operations';
+import { auditFilterSchema } from '@/core/developer/schemas';
+import { getDeveloperSocieties } from '@/core/developer/workspace-operations';
+import Link from 'next/link';
 
 export const metadata = {
   title: 'Audit Log | Developer Console | Homeish',
@@ -33,15 +32,15 @@ export default async function DeveloperAuditPage({
     return (
       <ErrorPanel
         message="Check the filters and dates, then try again."
-        title="Audit log filters could not be applied"
+        title="Audit Log Filters Could Not Be Applied"
       />
     );
   }
 
-  const [result, societyList] = await Promise.all([
-    listDeveloperAudit(filters.data),
-    getDeveloperSocieties(1, 100),
-  ]);
+  const societyList = await getDeveloperSocieties(1, 100);
+  const result = filters.data.societyId
+    ? await listDeveloperAudit(filters.data)
+    : null;
   const queryFilters = Object.fromEntries(
     Object.entries(filters.data)
       .filter(
@@ -63,7 +62,7 @@ export default async function DeveloperAuditPage({
           className="text-caption text-dev-label underline"
           href="/developer"
         >
-          Back to societies
+          Back to Societies
         </Link>
       </header>
       <Card title="Filters">
@@ -83,7 +82,7 @@ export default async function DeveloperAuditPage({
               id="audit-society"
               name="societyId"
             >
-              <option value="">All societies</option>
+              <option value="">Choose a Society</option>
               {societyList.societies.map((society) => (
                 <option key={society.id} value={society.id}>
                   {society.name}
@@ -95,7 +94,7 @@ export default async function DeveloperAuditPage({
             className="grid gap-space-1 text-body-strong"
             htmlFor="audit-actor"
           >
-            Actor user ID
+            Actor User ID
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 font-mono text-body text-ink"
               defaultValue={filters.data.actorId ?? ''}
@@ -121,7 +120,7 @@ export default async function DeveloperAuditPage({
             className="grid gap-space-1 text-body-strong"
             htmlFor="audit-entity"
           >
-            Entity type
+            Entity Type
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
               defaultValue={filters.data.entityType ?? ''}
@@ -148,7 +147,7 @@ export default async function DeveloperAuditPage({
             className="grid gap-space-1 text-body-strong"
             htmlFor="audit-before"
           >
-            Before (IST, exclusive)
+            Before (IST, Exclusive)
             <input
               className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
               defaultValue={filters.data.before ?? ''}
@@ -173,21 +172,25 @@ export default async function DeveloperAuditPage({
           </div>
         </form>
       </Card>
-      <Card
-        title="Recent changes"
-        description={`${result.total} matching audit record${result.total === 1 ? '' : 's'}`}
-      >
-        <AuditList rows={result.rows} />
-        <div className="mt-space-4">
-          <QueryPagination
-            filters={queryFilters}
-            href="/developer/audit"
-            page={filters.data.page}
-            pageSize={filters.data.pageSize}
-            total={result.total}
-          />
-        </div>
-      </Card>
+      {result ? (
+        <Card
+          title="Recent Changes"
+          description={`${result.total} matching audit record${result.total === 1 ? '' : 's'}`}
+        >
+          <AuditList rows={result.rows} />
+          <div className="mt-space-4">
+            <QueryPagination
+              filters={queryFilters}
+              href="/developer/audit"
+              page={filters.data.page}
+              pageSize={filters.data.pageSize}
+              total={result.total}
+            />
+          </div>
+        </Card>
+      ) : (
+        <DeveloperAuditSocietyPrompt />
+      )}
     </section>
   );
 }

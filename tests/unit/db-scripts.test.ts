@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { databasePoolOptions } from '../../scripts/integrity-check.mjs';
+import { testdbSessionUrl } from '../../scripts/fresh-install.mjs';
 
 const scriptPath = (name: string) =>
   fileURLToPath(new URL(`../../scripts/${name}`, import.meta.url));
@@ -66,6 +68,11 @@ describe('db', () => {
     'postgresql://postgres.yhwadldjeyirkgbmoctb:secret-value@aws-0-ap-south-1.pooler.supabase.com:5432/postgres';
   const testdbUrl = (password: string) =>
     `postgresql://postgres.oqyagsabodaueghtrocv:${password}@aws-0-ap-south-1.pooler.supabase.com:5432/postgres`;
+  const invalidTestdbUrl = (change: (url: URL) => void) => {
+    const url = new URL(testdbUrl('synthetic-password'));
+    change(url);
+    return url.toString();
+  };
 
   it.each(['create_things', 'core', 'core_Bad', 'unknown_create_things'])(
     'rejects migration label %j before calling the CLI',
@@ -92,12 +99,97 @@ describe('db', () => {
     expect(result.stderr).toContain('SUPABASE_DB_URL');
   });
 
+  describe('live fresh install', () => {
+    const unreachableLiveUrl =
+      'postgresql://postgres.yhwadldjeyirkgbmoctb:secret-value@127.0.0.1:1/postgres';
+
+    it('still refuses live outside GitHub Actions even with the install flag', () => {
+      const result = run('db.mjs', ['fresh-install'], {
+        SUPABASE_DB_URL: unreachableLiveUrl,
+        GITHUB_ACTIONS: '',
+        HOMEISH_LIVE_INSTALL: 'fresh-install',
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('homeish-live');
+    });
+
+    it('still refuses other actions against live inside the install workflow', () => {
+      const result = run('db.mjs', ['list'], {
+        SUPABASE_DB_URL: unreachableLiveUrl,
+        GITHUB_ACTIONS: 'true',
+        HOMEISH_LIVE_INSTALL: 'fresh-install',
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('homeish-live');
+    });
+
+    it('lets the install workflow reach the empty-database installer', () => {
+      const result = run('db.mjs', ['fresh-install'], {
+        SUPABASE_DB_URL: unreachableLiveUrl,
+        GITHUB_ACTIONS: 'true',
+        HOMEISH_LIVE_INSTALL: 'fresh-install',
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).not.toContain('homeish-live');
+      expect(result.stderr).toContain('Could not connect to the database');
+      expect(result.stderr + result.stdout).not.toContain('secret-value');
+    });
+  });
+
   it('refuses when the password placeholder is still present', () => {
     const result = run('db.mjs', ['push'], {
       SUPABASE_DB_URL: testdbUrl('__SET_DB_PASSWORD__'),
     });
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('set-db-password.ps1');
+  });
+
+  it.each([['--apply'], ['--wipe-testdb', '--yes']])(
+    'rejects unknown fresh-install options %j before connecting',
+    (...args) => {
+      const result = run('db.mjs', ['fresh-install', ...args], {
+        SUPABASE_DB_URL: testdbUrl('synthetic-password'),
+      });
+
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('fresh-install [--wipe-testdb]');
+      expect(result.stderr + result.stdout).not.toContain('synthetic-password');
+    },
+  );
+
+  it.each([
+    liveUrl,
+    invalidTestdbUrl((url) => {
+      url.username = 'postgres.otherproject';
+    }),
+    invalidTestdbUrl((url) => {
+      url.hostname = 'outside.example';
+    }),
+    invalidTestdbUrl((url) => {
+      url.port = '6543';
+    }),
+    invalidTestdbUrl((url) => {
+      url.searchParams.set('host', 'outside.example');
+    }),
+  ])('refuses to wipe an unsafe target', (url) => {
+    const result = run('db.mjs', ['fresh-install', '--wipe-testdb'], {
+      SUPABASE_DB_URL: url,
+    });
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/homeish-live|testdb session pooler/);
+    expect(result.stderr + result.stdout).not.toContain('synthetic-password');
+    expect(result.stderr + result.stdout).not.toContain('secret-value');
+  });
+
+  it('keeps certificate verification for an accepted testdb target', () => {
+    const url = testdbSessionUrl(
+      `${testdbUrl('synthetic-password')}?sslmode=disable`,
+    );
+    const options = databasePoolOptions(url);
+
+    expect(options.ssl).toEqual({ rejectUnauthorized: true });
+    expect(options.connectionString).not.toContain('sslmode');
   });
 
   it('rejects an unknown action', () => {

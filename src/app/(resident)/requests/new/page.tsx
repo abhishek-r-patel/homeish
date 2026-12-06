@@ -1,14 +1,14 @@
 // Resident form for submitting a service request with optional photos.
-import Link from 'next/link';
-import { Card } from '@/components/ui/data-display';
 import { Banner } from '@/components/ui/feedback';
-import { ServiceRequestCreateForm } from '@/components/service-requests/create-form';
-import { getServiceRequestCreateOptions } from '@/core/service-requests/operations';
-import { getRequestLocale } from '@/core/i18n/request-locale';
+import { Card } from '@/components/ui/record-display';
 import { translateMessage } from '@/core/i18n/messages';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { ServiceRequestCreateForm } from '@/modules/service-requests/components/create-form';
+import { getServiceRequestCreateOptions } from '@/modules/service-requests/server/operations';
+import Link from 'next/link';
 
 export const metadata = {
-  title: 'New request | Homeish',
+  title: 'New Request | Homeish',
   robots: { index: false, follow: false },
 };
 
@@ -20,9 +20,9 @@ export default async function NewServiceRequestPage() {
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
         <Link className="text-body text-brand underline" href="/requests">
-          {t('Back to requests')}
+          {t('Back to Requests')}
         </Link>
-        <h1 className="text-title font-semibold">{t('New service request')}</h1>
+        <h1 className="text-title font-semibold">{t('New Service Request')}</h1>
         <p className="text-body text-ink-muted">
           {t('Share enough detail to help the society resolve the issue.')}
         </p>
@@ -34,7 +34,7 @@ export default async function NewServiceRequestPage() {
           )}
         </Banner>
       ) : (
-        <Card className="min-w-0" title={t('Request details')}>
+        <Card className="min-w-0" title={t('Request Details')}>
           <ServiceRequestCreateForm categories={categories} units={units} />
         </Card>
       )}

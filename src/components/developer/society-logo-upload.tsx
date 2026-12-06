@@ -189,7 +189,7 @@ export function SocietyLogoUpload({
       ) : null}
       {initialPath && logoPath === initialPath ? (
         <Button onClick={removeSavedLogo} type="button" variant="tertiary">
-          Remove saved logo
+          Remove Saved Logo
         </Button>
       ) : null}
       <FileUpload
@@ -197,7 +197,7 @@ export function SocietyLogoUpload({
         files={files}
         helpText="JPG or PNG · Up to 5 MB"
         id={`society-logo-${societyId}`}
-        label="Society logo"
+        label="Society Logo"
         maxFileBytes={5 * 1024 * 1024}
         maxFiles={1}
         onFilesChange={changeFiles}

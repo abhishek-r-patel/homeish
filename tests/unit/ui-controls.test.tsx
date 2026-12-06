@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Button } from '../../src/components/ui/button';
+import { ActionMenu } from '../../src/components/ui/action-menu';
 import {
   CheckboxInput,
   OptionCard,
@@ -11,48 +12,43 @@ import {
 } from '../../src/components/ui/choice-controls';
 import { Combobox } from '../../src/components/ui/combobox';
 import {
-  Avatar,
-  Card,
-  CodeDisplay,
-  ListItem,
-  StatTile,
   StatusChip,
+  StatusOption,
   statusMap,
-  Timeline,
 } from '../../src/components/ui/data-display';
+import { DataTable, SortHeader } from '../../src/components/ui/data-table';
+import {
+  DatePicker,
+  TimePicker,
+} from '../../src/components/ui/date-time-inputs';
 import { ConfirmDialog, Dialog } from '../../src/components/ui/dialog';
 import {
   Banner,
   EmptyState,
   ErrorPanel,
   ErrorSummary,
+  RouteLoading,
   Skeleton,
   Spinner,
   Toast,
 } from '../../src/components/ui/feedback';
-import {
-  DatePicker,
-  TimePicker,
-} from '../../src/components/ui/date-time-inputs';
 import { FileUpload } from '../../src/components/ui/file-upload';
 import {
   FormLayout,
   FormSection,
   UnsavedChangesPrompt,
 } from '../../src/components/ui/forms';
+import {
+  Avatar,
+  CodeDisplay,
+  Timeline,
+} from '../../src/components/ui/identity-display';
+import {
+  Card,
+  ListItem,
+  StatTile,
+} from '../../src/components/ui/record-display';
 import { SelectInput } from '../../src/components/ui/select-input';
-import {
-  DataTable,
-  FilterBar,
-  Pagination,
-  SortHeader,
-} from '../../src/components/ui/table-controls';
-import {
-  DateRangePresets,
-  SegmentedControl,
-  Tabs,
-} from '../../src/components/ui/tabs';
-import { UnitPicker } from '../../src/components/ui/unit-picker';
 import {
   AmountInput,
   CodeInput,
@@ -63,7 +59,14 @@ import {
   SearchInput,
   TextAreaInput,
 } from '../../src/components/ui/specialized-inputs';
+import { FilterBar, Pagination } from '../../src/components/ui/table-controls';
+import {
+  DateRangePresets,
+  SegmentedControl,
+  Tabs,
+} from '../../src/components/ui/tabs';
 import { TextInput } from '../../src/components/ui/text-input';
+import { UnitPicker } from '../../src/components/ui/unit-picker';
 
 const options = [
   { label: 'Admin', value: 'admin' },
@@ -119,6 +122,8 @@ describe('shared UI controls', () => {
     expect(code).toContain('autoComplete="one-time-code"');
     expect(code).toContain('inputMode="numeric"');
     expect(code).toContain('maxLength="6"');
+    expect(code.match(/type="text"/g)).toHaveLength(7);
+    expect(code.match(/Digit \d of 6/g)).toHaveLength(6);
     expect(phone).toContain('>+91</span>');
     expect(phone).toContain('maxLength="10"');
   });
@@ -198,7 +203,7 @@ describe('shared UI controls', () => {
       <OptionCard
         defaultChecked
         id="delivery"
-        label="Leave at gate"
+        label="Leave at Gate"
         name="delivery"
         value="gate"
       />,
@@ -224,7 +229,7 @@ describe('shared UI controls', () => {
 
     expect(checkbox).toContain('type="checkbox"');
     expect(checkbox).toContain('Email alerts');
-    expect(optionCard).toContain('Leave at gate');
+    expect(optionCard).toContain('Leave at Gate');
     expect(radioGroup).toContain('<fieldset');
     expect(radioGroup).toContain('<legend');
     expect(switchInput).toContain('role="switch"');
@@ -249,6 +254,20 @@ describe('shared UI controls', () => {
         title="Waive fine?"
       />,
     );
+    const reasonConfirmation = render(
+      <ConfirmDialog
+        actionLabel="Override quote rule"
+        description="Record why this quote rule is being overridden."
+        id="override"
+        onConfirm={vi.fn()}
+        onOpenChange={vi.fn()}
+        open
+        reasonLabel="Override reason"
+        reasonMinLength={5}
+        requiresReason
+        title="Override quote rule?"
+      />,
+    );
 
     expect(dialog).toContain('<dialog');
     expect(dialog).toContain('aria-modal="true"');
@@ -257,6 +276,8 @@ describe('shared UI controls', () => {
     expect(confirmation).toContain('maxLength="500"');
     expect(confirmation).toContain('Cancel');
     expect(confirmation).toContain('Waive Fine');
+    expect(reasonConfirmation).toContain('Override reason (required)');
+    expect(reasonConfirmation).toContain('minLength="5"');
   });
 
   it('renders persistent feedback, copyable references and loading states', () => {
@@ -266,7 +287,7 @@ describe('shared UI controls', () => {
       </Banner>,
     );
     const toast = render(
-      <Toast message="Request raised" onDismiss={vi.fn()} onUndo={vi.fn()} />,
+      <Toast message="Request Raised" onDismiss={vi.fn()} onUndo={vi.fn()} />,
     );
     const summary = render(
       <ErrorSummary
@@ -283,9 +304,10 @@ describe('shared UI controls', () => {
       <ErrorPanel message="Please try again." referenceId="ERR-0123456789" />,
     );
     const empty = render(
-      <EmptyState description="Try another search." title="No results" />,
+      <EmptyState description="Try another search." title="No Results" />,
     );
     const skeleton = render(<Skeleton rows={2} />);
+    const routeLoading = render(<RouteLoading />);
     const spinner = render(<Spinner />);
 
     expect(banner).toContain('role="status"');
@@ -295,8 +317,9 @@ describe('shared UI controls', () => {
     expect(summary).toContain('role="alert"');
     expect(summary).toContain('href="#phone"');
     expect(panel).toContain('ERR-0123456789');
-    expect(empty).toContain('No results');
+    expect(empty).toContain('No Results');
     expect(skeleton).toContain('aria-busy="true"');
+    expect(routeLoading).toContain('Loading content');
     expect(spinner).toContain('aria-label="Loading"');
   });
 
@@ -311,13 +334,25 @@ describe('shared UI controls', () => {
     });
     expect(overdueBill).toContain('bg-danger-tint');
     expect(overdueBill).toContain('Overdue');
-    expect(inProgress).toContain('In progress');
+    expect(inProgress).toContain('In Progress');
     expect(inProgress).toContain('bg-info-tint');
+  });
+
+  it('renders a readable status option without changing the selected value', () => {
+    const filter = render(
+      <select defaultValue="in_progress">
+        <StatusOption status="request.in_progress" value="in_progress" />
+      </select>,
+    );
+
+    expect(filter).toContain(
+      '<option value="in_progress" selected="">In Progress</option>',
+    );
   });
 
   it('renders reusable cards, tappable list rows, stat tiles and identities', () => {
     const card = render(
-      <Card description="Recent activity" title="Visitors">
+      <Card description="Recent Activity" title="Visitors">
         <p>Two visitors are waiting.</p>
       </Card>,
     );
@@ -332,18 +367,31 @@ describe('shared UI controls', () => {
     const statTile = render(
       <StatTile context="Today" href="/visitors" label="Visitors" value={12} />,
     );
+    const groupedStatTile = render(
+      <StatTile label="Net Billed" value="Rs. 98,76,54,32,10,987.00" />,
+    );
+    const largeStatTile = render(
+      <StatTile label="Net Billed" value="Rs. 9876543210987.00" />,
+    );
     const avatar = render(
       <Avatar name="Aarav Patel" size="guard" unit="Unit 101" />,
     );
 
     expect(card).toContain('<section');
     expect(card).toContain('Visitors');
-    expect(card).not.toContain('shadow-');
+    expect(card).toContain('shadow-card');
     expect(listItem).toContain('href="/visitors/123"');
     expect(listItem).toContain('Maplewood · Unit 101');
     expect(listItem).toContain('Pending');
     expect(statTile).toContain('tabular-nums');
     expect(statTile).toContain('>12</span>');
+    expect(groupedStatTile.match(/<wbr\/>/g)).toHaveLength(5);
+    expect(largeStatTile).toContain('break-normal');
+    expect(largeStatTile.match(/<wbr\/>/g)).toHaveLength(5);
+    expect(largeStatTile).toContain(
+      '<span>Rs. 98<wbr/></span><span>76<wbr/></span><span>54<wbr/></span>' +
+        '<span>32<wbr/></span><span>10<wbr/></span><span>987.00</span>',
+    );
     expect(avatar).toContain('size-24');
     expect(avatar).toContain('AP');
     expect(avatar).toContain('Unit 101');
@@ -392,7 +440,7 @@ describe('shared UI controls', () => {
     const table = render(
       <DataTable
         bulkActions={<button type="button">Export selected</button>}
-        caption="Visitor log"
+        caption="Visitor Log"
         columns={[
           {
             header: 'Visitor',
@@ -438,11 +486,11 @@ describe('shared UI controls', () => {
       />,
     );
     const sortHeader = render(
-      <SortHeader direction="desc" label="Due date" onSort={vi.fn()} />,
+      <SortHeader direction="desc" label="Due Date" onSort={vi.fn()} />,
     );
 
     expect(table).toContain('<table');
-    expect(table).toContain('<caption class="sr-only">Visitor log</caption>');
+    expect(table).toContain('<caption class="sr-only">Visitor Log</caption>');
     expect(table).toContain('role="region"');
     expect(table).toContain('aria-sort="ascending"');
     expect(table).toContain('aria-label="Select Aarav Patel"');
@@ -452,10 +500,10 @@ describe('shared UI controls', () => {
     expect(table).toContain('1 selected');
     expect(table).toContain('medium:hidden');
     expect(pagination).toContain('Page 1 of 1 · 0 results');
-    expect(pagination).toContain('aria-label="First page"');
+    expect(pagination).toContain('aria-label="First Page"');
     expect(pagination).toContain('disabled=""');
     expect(pagination).toContain('100</option>');
-    expect(sortHeader).toContain('aria-label="Sort by Due date ascending"');
+    expect(sortHeader).toContain('aria-label="Sort by Due Date ascending"');
   });
 
   it('renders filter chips, date ranges, tabs and segmented choices', () => {
@@ -475,7 +523,7 @@ describe('shared UI controls', () => {
       <Tabs
         items={[
           { id: 'details', label: 'Details', panel: <p>Visitor details</p> },
-          { id: 'history', label: 'History', panel: <p>Visitor history</p> },
+          { id: 'history', label: 'History', panel: <p>Visitor History</p> },
         ]}
         label="Visitor details"
         onChange={vi.fn()}
@@ -493,13 +541,16 @@ describe('shared UI controls', () => {
         value="today"
       />,
     );
+    const ranges = render(
+      <DateRangePresets onChange={vi.fn()} value="7days" />,
+    );
 
     expect(filterBar).toContain('Search visitors');
     expect(filterBar).toContain('Filters (1)');
     expect(filterBar).toContain('Remove filter Pending');
-    expect(filterBar).toContain('Clear all');
-    expect(filterBar).toContain('<dialog');
-    expect(filterBar).toContain('7 days');
+    expect(filterBar).toContain('Clear All');
+    expect(filterBar).toContain('aria-haspopup="dialog"');
+    expect(ranges).toContain('7 Days');
     expect(tabs).toContain('role="tablist"');
     expect(tabs).toContain('aria-selected="true"');
     expect(tabs).toContain('role="tabpanel"');
@@ -544,16 +595,32 @@ describe('shared UI controls', () => {
     expect(form).toContain('max-w-content-narrow');
     expect(form).toContain('<fieldset');
     expect(form).toContain('Your unit details.');
-    expect(prompt).toContain('Leave without saving?');
+    expect(prompt).toContain('Leave Without Saving?');
     expect(prompt).toContain('Your changes will be lost.');
     expect(prompt).toContain('>Leave</span>');
+    expect(date).toContain('Visit date (required)');
     expect(date).toContain('type="date"');
-    expect(date).toContain('id="visit-date-expanded"');
+    expect(date).toContain('role="spinbutton"');
+    expect(date).toContain('aria-label="Choose a date"');
     expect(date).toContain('Selected date:');
     expect(date).toContain('2026');
     expect(time).toContain('AM/PM');
     expect(time).toContain('Asia/Kolkata');
     expect(time).toContain('required=""');
+  });
+
+  it('names the shared secondary-action menu from the row', () => {
+    const markup = render(
+      <ActionMenu
+        items={[
+          { formId: 'archive-row', label: 'Archive row', destructive: true },
+        ]}
+        name="Vendor A"
+      />,
+    );
+
+    expect(markup).toContain('aria-label="Actions for Vendor A"');
+    expect(markup).toContain('aria-haspopup="true"');
   });
 
   it('shows upload constraints, previews, progress and per-file recovery', () => {

@@ -111,10 +111,89 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Download {report} CSV ({count} rows)':
     '{report} का CSV डाउनलोड करें ({count} पंक्तियाँ)',
   'Bill details': 'बिल की जानकारी',
+  'Email bill PDF when published': 'प्रकाशित होने पर बिल PDF ईमेल करें',
+  'Email the bill summary and PDF to active unit occupants. Failed delivery is never shown as sent.':
+    'सक्रिय यूनिट निवासियों को बिल का सारांश और PDF ईमेल करें। विफल डिलीवरी को भेजा गया नहीं दिखाया जाता।',
+  Share: 'साझा करें',
+  Enabled: 'चालू',
+  'Share started.': 'साझा करना शुरू हुआ।',
+  WhatsApp: 'व्हाट्सऐप',
+  'Share bill with': 'बिल यहाँ साझा करें',
+  'The bill share could not be opened. Use WhatsApp or email instead.':
+    'बिल साझा नहीं हो सका। इसके बजाय व्हाट्सऐप या ईमेल का उपयोग करें।',
+  'The bill share could not be recorded. Reconnect before sharing again.':
+    'बिल साझा करने का रिकॉर्ड नहीं बन सका। फिर साझा करने से पहले दोबारा कनेक्ट करें।',
   'View Unit Ledger': 'यूनिट का खाता देखें',
   'Fixed per unit': 'हर यूनिट के लिए तय राशि',
   'Per square foot': 'प्रति वर्ग फुट',
   'Custom per unit': 'हर यूनिट के लिए अलग राशि',
+  'Percentage of Maintenance': 'रखरखाव शुल्क का प्रतिशत',
+  'Apply to': 'इन पर लागू करें',
+  'All units': 'सभी यूनिट',
+  'Base charge': 'आधार शुल्क',
+  'Choose a base charge': 'आधार शुल्क चुनें',
+  'Percentage rate (%)': 'प्रतिशत दर (%)',
+  'Choose a different base charge.': 'कोई दूसरा आधार शुल्क चुनें।',
+  'Enter a percentage from 0.01 to 100.': '0.01 से 100 तक प्रतिशत भरें।',
+  'Percentage charges do not use a fixed amount.':
+    'प्रतिशत वाले शुल्क में तय राशि नहीं भरते।',
+  'Only percentage charges use a base charge and percentage.':
+    'आधार शुल्क और प्रतिशत केवल प्रतिशत वाले शुल्क में भरें।',
+  'Choose an active fixed, per-square-foot or custom charge as the base.':
+    'आधार के लिए सक्रिय तय, प्रति वर्ग फुट या यूनिट के अनुसार अलग शुल्क चुनें।',
+  'Change the percentage charges that use this base first.':
+    'पहले इस आधार का उपयोग करने वाले प्रतिशत शुल्क बदलें।',
+  'Wait until the billed month begins to apply occupancy rules.':
+    'निवास के नियम लागू करने के लिए बिल वाले महीने की शुरुआत तक इंतज़ार करें।',
+  'Omitted charges': 'नहीं जोड़े गए शुल्क',
+  'Occupancy does not match': 'निवास की शर्त पूरी नहीं होती',
+  'Base charge does not apply': 'आधार शुल्क लागू नहीं होता',
+  'Rounds to zero': 'राउंडिंग के बाद शून्य',
+  'There are no new charges to bill for this selection.':
+    'इस चयन के लिए कोई नया शुल्क नहीं है।',
+  Estimate: 'अनुमान',
+  'Charge estimate': 'शुल्क का अनुमान',
+  'An estimate only. No bill or unit is created.':
+    'सिर्फ अनुमान है। कोई बिल या यूनिट नहीं बनती।',
+  'No active charge types.': 'कोई सक्रिय शुल्क प्रकार नहीं है।',
+  Occupancy: 'कौन रहता है',
+  Vacant: 'खाली',
+  'Custom amounts are optional. Leave blank to exclude the charge.':
+    'कस्टम राशि भरना ज़रूरी नहीं है। शुल्क छोड़ने के लिए खाली रखें।',
+  '{charge} (INR)': '{charge} (रुपये)',
+  'Calculate Estimate': 'अनुमान निकालें',
+  'Estimated total': 'अनुमानित कुल',
+  'No charges apply to this estimate.': 'इस अनुमान में कोई शुल्क लागू नहीं होता।',
+  'No custom amount entered': 'कस्टम राशि नहीं भरी',
+  'Base charge was omitted': 'आधार शुल्क नहीं जोड़ा गया',
+  'Enter an area in square feet with up to two decimals.':
+    'वर्ग फुट में क्षेत्रफल भरें। दशमलव के बाद अधिकतम दो अंक रखें।',
+  'Collections by payment mode': 'भुगतान के तरीके के अनुसार वसूली',
+  '{count} payments': '{count} भुगतान',
+  'Wing totals': 'विंग के अनुसार कुल',
+  'Bills for the selected months, with current balances.':
+    'चुने गए महीनों के बिल और उनकी मौजूदा बकाया राशि।',
+  'No wing assigned': 'विंग नहीं चुना गया',
+  'Bill status summary': 'बिल की स्थिति का सारांश',
+  'Unapplied advance credit': 'बिलों में इस्तेमाल न हुई अग्रिम राशि',
+  'As of {date}': '{date} तक',
+  'Actual move-in date confirmed for billing.':
+    'बिल के लिए रहने की असली शुरुआत की तारीख पक्की की गई।',
+  'Tenant name unavailable': 'किरायेदार का नाम उपलब्ध नहीं है',
+  'Actual move-in date': 'रहने की असली शुरुआत की तारीख',
+  'Confirm Move-In Date': 'रहने की शुरुआत की तारीख पक्की करें',
+  'Tenant move-in dates': 'किरायेदारों के रहने की शुरुआत की तारीखें',
+  'Move-in dates': 'रहने की शुरुआत की तारीखें',
+  'Review move-in dates for {unit} (opens in a new tab)':
+    '{unit} की रहने की शुरुआत की तारीखें देखें (नए टैब में खुलेगा)',
+  'Confirm the day the tenant actually moved in. This changes future bill calculations, not published bills or resident access.':
+    'पक्का करें कि किरायेदार किस दिन रहने आया। इससे आगे की बिल गणना बदलती है, प्रकाशित बिल या निवासियों की पहुँच नहीं।',
+  'Confirm the actual tenant move-in date for {unit} before applying occupancy rules.':
+    'निवास के नियम लागू करने से पहले {unit} के किरायेदार की असली शुरुआत की तारीख पक्की करें।',
+  'No base charge is available for {unit} this month. Include the base charge in the run.':
+    'इस महीने {unit} के लिए आधार शुल्क नहीं है। बिल बनाते समय आधार शुल्क शामिल करें।',
+  'Enter the custom amount for {charge} on {unit}.':
+    '{unit} पर {charge} की कस्टम राशि भरें।',
   'Charge name': 'शुल्क का नाम',
   'Calculation method': 'गणना का तरीका',
   "Enter each unit's amount when generating bills.":
@@ -209,6 +288,14 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'A billing period is one calendar month.': 'बिल की अवधि एक कैलेंडर महीना है।',
   '1. Choose a billing period': '1. बिल की अवधि चुनें',
   'Billing month': 'बिल का महीना',
+  'View bills': 'बिल देखें',
+  'Back to Billing': 'बिलिंग पर वापस',
+  'Total amount': 'कुल राशि',
+  'No new bills generated': 'कोई नया बिल नहीं बना',
+  '{count} bill was generated for the selected billing period.':
+    'चुने गए बिल अवधि के लिए {count} बिल बनाया गया।',
+  '{count} bills were generated for the selected billing period.':
+    'चुने गए बिल अवधि के लिए {count} बिल बनाए गए।',
   'Choose Units and Charges': 'यूनिट और शुल्क चुनें',
   'Select active units and charge types. Custom charges need an amount for each selected unit.':
     'सक्रिय यूनिट और शुल्क के प्रकार चुनें। अलग शुल्क के लिए हर चुनी यूनिट की राशि भरनी होगी।',
@@ -652,6 +739,11 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Each guard has an account': 'हर गार्ड का अपना खाता है',
   'Gate account mode': 'गेट खाते का तरीका',
   'Gate sign-in': 'गेट साइन-इन',
+  'Gate phone numbers': 'गेट के फ़ोन नंबर',
+  'Gate {number}': 'गेट {number}',
+  'Up to three named numbers. Residents, committee members and housekeeping supervisors can use them to call the gate.':
+    'अधिकतम तीन नाम वाले नंबर। निवासी, समिति सदस्य और हाउसकीपिंग पर्यवेक्षक इनसे गेट को कॉल कर सकते हैं।',
+  'Save gate numbers': 'गेट नंबर सहेजें',
   'Guard account': 'गार्ड खाता',
   'Guard name': 'गार्ड का नाम',
   'Guard on duty': 'ड्यूटी पर गार्ड',
@@ -666,6 +758,10 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Picking a name': 'नाम चुनकर',
   'Save PIN': 'PIN सहेजें',
   'Save gate settings': 'गेट सेटिंग सहेजें',
+  'Gate numbers updated.': 'गेट नंबर अपडेट हुए।',
+  'Call gate': 'गेट को कॉल करें',
+  'Call {gate}': '{gate} को कॉल करें',
+  'Choose a gate to call': 'कॉल करने के लिए गेट चुनें',
   'Save guard': 'गार्ड सहेजें',
   'Set or reset PIN (4–6 digits)': 'PIN बनाएँ या बदलें (4–6 अंक)',
   'Switch guard': 'गार्ड बदलें',
@@ -779,6 +875,13 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Open {label} (private link, up to five minutes)':
     '{label} खोलें (निजी लिंक, अधिकतम पाँच मिनट)',
   'Owner consent': 'मालिक की सहमति',
+  'Proof attached': 'प्रमाण जोड़ा गया',
+  'Required for this request; no retained proof is available.':
+    'इस अनुरोध के लिए ज़रूरी है; कोई सहेजा हुआ प्रमाण उपलब्ध नहीं है।',
+  'Not required for this request': 'इस अनुरोध के लिए ज़रूरी नहीं है',
+  'Available in private documents': 'निजी दस्तावेज़ों में उपलब्ध है',
+  'Issued; file no longer available': 'जारी किया गया; फ़ाइल अब उपलब्ध नहीं है',
+  'No NOC available': 'कोई NOC उपलब्ध नहीं है',
   'Police-verification proof is not required by this society.':
     'इस सोसाइटी में पुलिस सत्यापन का प्रमाण ज़रूरी नहीं है।',
   'Positive dues block completion and NOC issue. There is no override.':
@@ -791,7 +894,6 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
     'केवल देखने की समय-सारणी। केवल {unitLabel}, तारीख, समय और स्थिति; किरायेदार की पहचान और निजी दस्तावेज़ शामिल नहीं हैं।',
   'Refresh {label} link': '{label} का लिंक फिर लें',
   'Rental agreement expiry': 'किरायानामे की समाप्ति तारीख',
-  'Rental agreement expiry (required)': 'किरायानामे की समाप्ति तारीख (ज़रूरी)',
   'Rental agreements are always required. Police-verification proof is off by default. Never collect Aadhaar or other government ID copies.':
     'किरायानामा हमेशा ज़रूरी है। पुलिस सत्यापन का प्रमाण शुरू में ज़रूरी नहीं रखा जाता। आधार या दूसरी सरकारी पहचान की प्रतियाँ कभी न लें।',
   'Request timeline': 'अनुरोध का घटनाक्रम',
@@ -880,6 +982,89 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'All residents': 'सभी निवासी',
   'Owners only': 'केवल मालिक',
   'Committee and admins': 'कमेटी और व्यवस्थापक',
+  'Administrators only': 'केवल व्यवस्थापक',
+  'Only administrators can view. This folder may be used for private case evidence when created this way.':
+    'केवल व्यवस्थापक देख सकते हैं। इस तरह बनाया गया फ़ोल्डर निजी मामला प्रमाण के लिए उपयोग हो सकता है।',
+  'Official correspondence and cases': 'आधिकारिक पत्राचार और मामले',
+  'Save official case reminders': 'आधिकारिक मामला रिमाइंडर सहेजें',
+  'No official cases have been entered.':
+    'कोई आधिकारिक मामला दर्ज नहीं किया गया है।',
+  'Next recorded date': 'अगली दर्ज तारीख',
+  Reviewer: 'समीक्षक',
+  'Compliance link': 'अनुपालन लिंक',
+  'No private evidence linked.': 'कोई निजी प्रमाण नहीं जुड़ा।',
+  'Link private case evidence': 'निजी मामला प्रमाण जोड़ें',
+  'Admin-only evidence file': 'केवल व्यवस्थापक प्रमाण फ़ाइल',
+  'Choose a private file': 'निजी फ़ाइल चुनें',
+  'Edit official case': 'आधिकारिक मामला बदलें',
+  'Add official case': 'आधिकारिक मामला जोड़ें',
+  'Save official case': 'आधिकारिक मामला सहेजें',
+  'Government or regulatory authority': 'सरकारी या नियामक प्राधिकरण',
+  Subject: 'विषय',
+  'Relevant period (optional)': 'संबंधित अवधि (वैकल्पिक)',
+  'Received date': 'प्राप्ति तारीख',
+  'Filing date': 'फाइलिंग तारीख',
+  'Reply due date': 'जवाब की नियत तारीख',
+  'Hearing or deadline date': 'सुनवाई या अंतिम तारीख',
+  'Response date': 'जवाब तारीख',
+  'Closed date (for Closed)': 'बंद करने की तारीख',
+  'Filing mode (optional)': 'फाइलिंग तरीका (वैकल्पिक)',
+  'Filing acknowledgement (optional)': 'फाइलिंग पावती (वैकल्पिक)',
+  Status: 'स्थिति',
+  'Reviewer (optional)': 'समीक्षक (वैकल्पिक)',
+  'No reviewer': 'कोई समीक्षक नहीं',
+  'Compliance record (optional)': 'अनुपालन रिकॉर्ड (वैकल्पिक)',
+  'No compliance link': 'कोई अनुपालन लिंक नहीं',
+  'Factual case note': 'तथ्यात्मक मामला नोट',
+  Event: 'लेन-देन',
+  Refund: 'वापसी',
+  'Amount in rupees': 'रुपये में राशि',
+  'Choose an account': 'खाता चुनें',
+  'Reference (optional)': 'संदर्भ (वैकल्पिक)',
+  'Void this deposit event and preserve a permanent correction?':
+    'इस जमा लेन-देन को रद्द कर स्थायी सुधार रखें?',
+  'Interest is not legal, tax or accounting advice. Review the rate and treatment with an accountant before live use.':
+    'ब्याज कानूनी, कर या लेखांकन सलाह नहीं है। लाइव उपयोग से पहले एकाउंटेंट से दर और व्यवहार की समीक्षा करें।',
+  'Off by default. A society administrator must acknowledge this warning before selecting interest.':
+    'डिफ़ॉल्ट रूप से बंद। ब्याज चुनने से पहले सोसाइटी व्यवस्थापक को यह चेतावनी स्वीकार करनी होगी।',
+  'Above 0% and at most 24%. This is an app safety limit, not a statement of the lawful rate. Leave the rate blank for Late fee only.':
+    '0% से अधिक और अधिकतम 24%। यह ऐप की सुरक्षा सीमा है, वैध दर का कथन नहीं। केवल विलंब शुल्क में दर खाली छोड़ें।',
+  'Current mode: {mode}.': 'वर्तमान तरीका: {mode}।',
+  'Current mode: Late fee only.': 'वर्तमान तरीका: केवल विलंब शुल्क।',
+  'Records are kept permanently by default. Enabling cleanup permanently deletes eligible records and their attached case files after the selected age; this is audited and cannot be undone.':
+    'रिकॉर्ड डिफ़ॉल्ट रूप से स्थायी रखे जाते हैं। सफाई चालू करने पर चुनी अवधि बाद योग्य रिकॉर्ड और जुड़े मामला फ़ाइलें स्थायी हटती हैं; यह ऑडिट होता है और वापस नहीं लिया जा सकता।',
+  'An administrator must record the accepted-risk acknowledgement before the register is available.':
+    'रजिस्टर उपलब्ध होने से पहले व्यवस्थापक को स्वीकार-जोखिम पुष्टि दर्ज करनी होगी।',
+  'Homeish supplies no obligations or deadlines. Enter only facts verified by your society and keep the original authority.':
+    'होमीश कोई दायित्व या समयसीमा नहीं देता। केवल सोसाइटी द्वारा सत्यापित तथ्य दर्ज करें और मूल प्राधिकरण रखें।',
+  'Send in-app reminders to administrators 30 and 7 days before a verified due date.':
+    'सत्यापित नियत तारीख से 30 और 7 दिन पहले व्यवस्थापकों को ऐप के भीतर रिमाइंडर भेजें।',
+  'Off by default. No email, SMS or WhatsApp is sent.':
+    'डिफ़ॉल्ट रूप से बंद। ईमेल, एसएमएस या व्हाट्सऐप नहीं भेजा जाता।',
+  '30-day and 7-day reminders are on.': '30-दिन और 7-दिन रिमाइंडर चालू हैं।',
+  'Reminders are off.': 'रिमाइंडर बंद हैं।',
+  Repeat: 'दोहराव',
+  'Choose a member': 'सदस्य चुनें',
+  'Do not treat an evidence file, completion date or this register as legal certification.':
+    'प्रमाण फ़ाइल, पूर्णता तारीख या इस रजिस्टर को कानूनी प्रमाणन न मानें।',
+  'An administrator must first acknowledge the warning in the Compliance register.':
+    'पहले व्यवस्थापक को अनुपालन रजिस्टर में चेतावनी स्वीकार करनी होगी।',
+  'Send admin-only in-app reminders 30 and 7 days before a recorded reply or hearing date.':
+    'दर्ज जवाब या सुनवाई तारीख से 30 और 7 दिन पहले केवल व्यवस्थापक ऐप रिमाइंडर भेजें।',
+  'This log does not send, submit or draft a legal response, calculate liability or grant access to evidence.':
+    'यह लॉग कानूनी जवाब भेजता, दाखिल या तैयार नहीं करता, देनदारी नहीं गिनता और प्रमाण तक पहुँच नहीं देता।',
+  'Interest on overdue bills': 'बकाया बिलों पर ब्याज',
+  'Acknowledge interest warning': 'ब्याज चेतावनी स्वीकार करें',
+  'Overdue charge mode': 'बकाया शुल्क तरीका',
+  'Late fee only': 'केवल विलंब शुल्क',
+  'Interest only': 'केवल ब्याज',
+  'Late fee and interest': 'विलंब शुल्क और ब्याज',
+  'Yearly interest rate (%)': 'वार्षिक ब्याज दर (%)',
+  'Save interest mode and rate': 'ब्याज तरीका और दर सहेजें',
+  'Rate history': 'दर इतिहास',
+  'No interest settings have been recorded.':
+    'अभी कोई ब्याज सेटिंग दर्ज नहीं की गई।',
+  'Effective date': 'प्रभावी तारीख',
   'Owners, tenants and family members can view.':
     'मालिक, किरायेदार और परिवार के सदस्य देख सकते हैं।',
   'Only residents who own a unit can view.':
@@ -962,6 +1147,8 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Uploaded {date}': '{date} को अपलोड हुआ',
   'Version history: {title}': 'संस्करण इतिहास: {title}',
   'Version {number}': 'संस्करण {number}',
+  Historical: 'पुराना रिकॉर्ड',
+  '(Currently Linked)': '(अभी जुड़ा है)',
   'Versions and details: {title}': 'संस्करण और जानकारी: {title}',
   'What changed (optional)': 'क्या बदला (वैकल्पिक)',
   'Who can view': 'कौन देख सकता है',
@@ -1240,8 +1427,8 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'CSV format is invalid.': 'CSV का फ़ॉर्मैट सही नहीं है।',
   'Add a header and at least one resident row.':
     'शीर्षक पंक्ति और कम से कम एक निवासी की पंक्ति जोड़ें।',
-  'Import no more than 1000 resident rows at a time.':
-    'एक बार में अधिकतम 1,000 निवासियों की पंक्तियाँ आयात करें।',
+  'Import no more than 2000 resident rows at a time.':
+    'एक बार में अधिकतम 2,000 निवासियों की पंक्तियाँ आयात करें।',
   'Use the template columns: block, unit, email, relationship, primary, approver.':
     'नमूने के कॉलम इस्तेमाल करें: block, unit, email, relationship, primary, approver।',
   'This row has a different number of columns than the header.':
@@ -1290,8 +1477,8 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Could not update the unit.': 'यूनिट बदली नहीं जा सकी।',
   'Add a header and at least one unit row.':
     'शीर्षक पंक्ति और कम से कम एक यूनिट की पंक्ति जोड़ें।',
-  'Import no more than 1000 unit rows at a time.':
-    'एक बार में अधिकतम 1,000 यूनिट की पंक्तियाँ आयात करें।',
+  'Import no more than 2000 unit rows at a time.':
+    'एक बार में अधिकतम 2,000 यूनिट की पंक्तियाँ आयात करें।',
   'Unit number must be 1–20 characters.': 'यूनिट नंबर 1–20 अक्षरों का होना चाहिए।',
   'Unit number already exists in this block.': 'इस ब्लॉक में यूनिट नंबर पहले से है।',
   'Floor must be a whole number.': 'मंज़िल पूरी संख्या में होनी चाहिए।',
@@ -1305,7 +1492,7 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
     'आयात के लिए मौजूदा यूनिट लोड नहीं हो सकीं।',
   'Fix every row error before confirming the import.':
     'आयात की पुष्टि से पहले हर पंक्ति की त्रुटि ठीक करें।',
-  'The import must contain 1–1000 rows.': 'आयात में 1–1000 पंक्तियाँ होनी चाहिए।',
+  'The import must contain 1–2000 rows.': 'आयात में 1–2000 पंक्तियाँ होनी चाहिए।',
   'Could not create the units import job.':
     'यूनिट आयात का काम बनाया नहीं जा सका।',
   'The units import job did not return an identifier.':
@@ -1589,4 +1776,86 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   Email: 'ईमेल',
   Invited: 'आमंत्रित',
   Deactivated: 'निष्क्रिय',
+  'Payment plan': 'भुगतान योजना',
+  'Plan date: {date}': 'योजना की तारीख: {date}',
+  'Plan balance snapshot: {amount}': 'योजना के समय बकाया: {amount}',
+  'Confirmed payments since plan date: {amount}':
+    'योजना की तारीख से पक्के भुगतान: {amount}',
+  'Down payment': 'अग्रिम भुगतान',
+  'Down payment: {amount} · confirmed: {paid}':
+    'अग्रिम भुगतान: {amount} · पक्का: {paid}',
+  'Number of installments': 'किस्तों की संख्या',
+  'First installment date': 'पहली किस्त की तारीख',
+  'Remarks (optional)': 'टिप्पणी (वैकल्पिक)',
+  'Monthly installment: {amount} · final: {finalAmount}':
+    'मासिक किस्त: {amount} · अंतिम किस्त: {finalAmount}',
+  'Confirmed toward installments: {amount}': 'किस्तों के लिए पक्का भुगतान: {amount}',
+  'Save payment-plan terms': 'भुगतान योजना की शर्तें सहेजें',
+  'Cancel payment plan': 'भुगतान योजना रद्द करें',
+  'This keeps the plan history and releases its bills for a replacement plan.':
+    'योजना का इतिहास सुरक्षित रहेगा और उसके बिल नई योजना के लिए उपलब्ध होंगे।',
+  'Payment plan cancelled and retained.':
+    'भुगतान योजना रद्द करके उसका इतिहास सुरक्षित रखा गया।',
+  'Payment plan created.': 'भुगतान योजना बनाई गई।',
+  'Payment plan updated.': 'भुगतान योजना अपडेट की गई।',
+  'Create payment plan': 'भुगतान योजना बनाएँ',
+  'There are no open bills available to add to a new plan.':
+    'नई योजना में जोड़ने के लिए कोई खुला बिल उपलब्ध नहीं है।',
+  'Open bills': 'खुले बिल',
+  'Plans track selected open bills and do not change the ledger.':
+    'योजनाएँ चुने गए खुले बिलों का रिकॉर्ड रखती हैं और खाता बही नहीं बदलतीं।',
+  'Select one or more bills from this unit.': 'इस यूनिट के एक या अधिक बिल चुनें।',
+  'Progress counts confirmed payments dated on or after the plan date. Current ledger due remains authoritative.':
+    'प्रगति में योजना की तारीख या उसके बाद के पक्के भुगतान गिने जाते हैं। वर्तमान खाता बही का बकाया ही मान्य है।',
+  'No payment plans have been created.': 'अभी कोई भुगतान योजना नहीं बनाई गई है।',
+  'Action type': 'कार्रवाई का प्रकार',
+  'Phone call': 'फ़ोन कॉल',
+  'In-person discussion': 'आमने-सामने बातचीत',
+  Meeting: 'बैठक',
+  'Other internal action': 'अन्य आंतरिक कार्रवाई',
+  Outcome: 'नतीजा',
+  Reached: 'बात हुई',
+  'No response': 'जवाब नहीं मिला',
+  'Follow-up needed': 'फ़ॉलो-अप ज़रूरी है',
+  Resolved: 'हल हुआ',
+  'Action date': 'कार्रवाई की तारीख',
+  'Next action date': 'अगली कार्रवाई की तारीख',
+  'Assigned administrator (optional)': 'जिम्मेदार व्यवस्थापक (वैकल्पिक)',
+  'No assignee': 'कोई जिम्मेदार नहीं',
+  'Follow-up status': 'फ़ॉलो-अप की स्थिति',
+  'Due Soon': 'जल्द देय',
+  Overdue: 'समय-सीमा बीती',
+  Scheduled: 'तय',
+  'Inactive administrator': 'निष्क्रिय व्यवस्थापक',
+  inactive: 'निष्क्रिय',
+  'Save recovery-action changes': 'रिकवरी कार्रवाई में बदलाव सहेजें',
+  'Save recovery action': 'रिकवरी कार्रवाई सहेजें',
+  'Recovery action updated.': 'रिकवरी कार्रवाई अपडेट की गई।',
+  'Recovery action saved.': 'रिकवरी कार्रवाई सहेजी गई।',
+  '{type} · {outcome}': '{type} · {outcome}',
+  'Next action: {date} · {status}': 'अगली कार्रवाई: {date} · {status}',
+  'Assigned to: {name}': 'जिम्मेदारी: {name}',
+  'Edit recovery action': 'रिकवरी कार्रवाई संपादित करें',
+  'These internal records do not send messages or represent legal service.':
+    'ये आंतरिक रिकॉर्ड संदेश नहीं भेजते और कानूनी सूचना का प्रमाण नहीं हैं।',
+  'Record recovery action': 'रिकवरी कार्रवाई दर्ज करें',
+  'There are no active units available.': 'कोई सक्रिय यूनिट उपलब्ध नहीं है।',
+  'No recovery actions have been recorded.':
+    'अभी कोई रिकवरी कार्रवाई दर्ज नहीं की गई है।',
+  'Today: {date}': 'आज: {date}',
+  'As-of date': 'इस तारीख तक',
+  'As-of date: {date}': 'इस तारीख तक: {date}',
+  'Confirmed payments allocated to bills due by this date; advance credit is excluded.':
+    'इस तारीख तक देय बिलों में आवंटित पक्के भुगतान; अग्रिम जमा इसमें शामिल नहीं है।',
+  'Confirmed allocations to bills due by the as-of date':
+    'इस तारीख तक देय बिलों में पक्की आवंटित राशि',
+  'Original bill amounts less approved waivers':
+    'मूल बिल राशि में से स्वीकृत माफ़ी घटाकर',
+  'Billed after waivers': 'माफ़ी के बाद बिल राशि',
+  'No bills were due by this date': 'इस तारीख तक कोई बिल देय नहीं था',
+  '{percent}% collected': '{percent}% वसूला गया',
+  'Collection efficiency': 'वसूली की दक्षता',
+  'Not available': 'उपलब्ध नहीं',
+  'This report is read-only and separate from the existing collection and defaulter reports.':
+    'यह रिपोर्ट केवल देखने के लिए है और मौजूदा वसूली तथा बकाया रिपोर्ट से अलग है।',
 };

@@ -1,11 +1,11 @@
 // Show meeting details, lifecycle, attendance, resolutions, minutes and action items.
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
-import { MeetingRouteState } from '@/components/meeting/shared';
+import { MeetingRouteState } from '@/modules/meeting/components/shared';
 import {
   MeetingAdminDetailView,
   type MeetingAdminActions,
-} from '@/components/meeting/admin';
+} from '@/modules/meeting/components/admin';
 import {
   cancelMeetingAction,
   createMeetingResolutionPollAction,
@@ -26,14 +26,12 @@ import {
   setMeetingCheckinAction,
   setMeetingResolutionOutcomeAction,
 } from '@/app/(admin)/admin/meetings/server-actions';
-import {
-  getMeetingAdminDetail,
-  getMeetingDocumentFolders,
-} from '@/core/meeting/operations';
-import { loadMeetingPage } from '@/core/meeting/page-access';
+import { getMeetingAdminDetail } from '@/modules/meeting/server/operations';
+import { getMeetingDocumentFolders } from '@/modules/meeting/server/minutes-operations';
+import { loadMeetingPage } from '@/modules/meeting/server/page-access';
 
 export const metadata = {
-  title: 'Meeting details | Homeish',
+  title: 'Meeting Details | Homeish',
   robots: { index: false, follow: false },
 };
 

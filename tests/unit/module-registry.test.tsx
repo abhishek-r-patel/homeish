@@ -1,16 +1,23 @@
 // Verify the module registry, settings hooks and disabled-module experience.
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { HELP_ARTICLES } from '../../src/core/help/articles';
+import { GETTING_STARTED_PATHS } from '../../src/core/help/getting-started';
 import {
   getModuleDefinition,
   getModuleNavigation,
   getRoleNavigation,
+  getRoleNavigationGroups,
+  getRoleTabs,
   MODULE_KEYS,
   MODULE_REGISTRY,
   parseModuleSettings,
 } from '../../src/core/modules';
 import { ModuleDisabledPage } from '../../src/core/modules/module-disabled-page';
 import { hasPermission } from '../../src/core/permissions';
+import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
 
 describe('module registry', () => {
   it('registers every supported module with core as mandatory', () => {
@@ -33,6 +40,18 @@ describe('module registry', () => {
     expect(hasPermission(['committee'], 'amc', 'amc:list')).toBe(true);
     expect(hasPermission(['committee'], 'amc', 'amc:manage')).toBe(false);
     expect(hasPermission(['resident'], 'amc', 'amc:list')).toBe(false);
+    expect(
+      hasPermission(['committee'], 'billing', 'billing:charges:read'),
+    ).toBe(true);
+    expect(
+      hasPermission(['committee'], 'billing', 'billing:monthly_report:export'),
+    ).toBe(false);
+    expect(
+      hasPermission(['committee'], 'billing', 'billing:dues_follow_up:read'),
+    ).toBe(false);
+    expect(
+      hasPermission(['admin'], 'billing', 'billing:dues_follow_up:read'),
+    ).toBe(true);
     expect(hasPermission(['committee'], 'amenity', 'amenity:list')).toBe(true);
     expect(hasPermission(['committee'], 'amenity', 'amenity:book')).toBe(false);
     expect(hasPermission(['resident'], 'amenity', 'amenity:book')).toBe(true);
@@ -78,7 +97,7 @@ describe('module registry', () => {
     expect(getModuleNavigation('staff', 'guard')).toEqual([
       {
         href: '/guard/staff',
-        label: 'Staff entry',
+        label: 'Staff Entry',
         permission: 'staff:gate',
       },
     ]);
@@ -102,12 +121,67 @@ describe('module registry', () => {
     expect(getRoleNavigation(['admin'], []).map(({ href }) => href)).toEqual([
       '/admin',
       '/admin/analytics',
+      '/admin/reports',
+      '/admin/communication',
       '/admin/structure',
       '/admin/members',
       '/admin/settings',
       '/admin/guards',
+      '/admin/society-profile',
+      '/admin/adoption',
+      '/admin/features',
+      '/admin/calendar',
       '/admin/jobs',
+      '/admin/action-plans',
+      '/admin/letters',
+      '/admin/contact-log',
+      '/admin/compliance',
+      '/admin/history',
+      '/admin/whats-new',
+      '/admin/role-preview',
+      '/help',
     ]);
+    expect(
+      getRoleNavigation(['committee'], []).map(({ href }) => href),
+    ).toEqual([
+      '/admin',
+      '/admin/analytics',
+      '/admin/reports',
+      '/admin/communication',
+      '/admin/structure',
+      '/admin/guards',
+      '/admin/society-profile',
+      '/admin/adoption',
+      '/admin/features',
+      '/admin/calendar',
+      '/admin/action-plans',
+      '/admin/letters',
+      '/admin/contact-log',
+      '/admin/compliance',
+      '/admin/history',
+      '/admin/whats-new',
+      '/help',
+    ]);
+    expect(hasPermission(['committee'], 'core', 'contact_log:manage')).toBe(
+      false,
+    );
+    expect(hasPermission(['committee'], 'core', 'contact_log:read')).toBe(true);
+    expect(hasPermission(['admin'], 'core', 'contact_log:manage')).toBe(true);
+    expect(hasPermission(['admin'], 'core', 'action_plan:delete_task')).toBe(
+      true,
+    );
+    expect(
+      hasPermission(['committee'], 'core', 'action_plan:delete_task'),
+    ).toBe(false);
+    expect(hasPermission(['resident'], 'core', 'contact_log:manage')).toBe(
+      false,
+    );
+    expect(hasPermission(['guard'], 'core', 'communication:read')).toBe(false);
+    expect(hasPermission(['committee'], 'core', 'society_profile:manage')).toBe(
+      false,
+    );
+    expect(hasPermission(['committee'], 'core', 'adoption:manage')).toBe(false);
+    expect(hasPermission(['guard'], 'core', 'action_plan:manage')).toBe(false);
     expect(hasPermission(['admin'], 'core', 'membership:read')).toBe(true);
     expect(hasPermission(['committee'], 'core', 'membership:read')).toBe(true);
     expect(hasPermission(['resident'], 'core', 'membership:read')).toBe(false);
@@ -152,6 +226,9 @@ describe('module registry', () => {
     expect(nav.map(({ href }) => href)).toEqual([
       '/home',
       '/household',
+      '/action-plans',
+      '/help',
+      '/calendar',
       '/visitors',
       '/bills',
     ]);
@@ -159,7 +236,47 @@ describe('module registry', () => {
       getRoleNavigation(['resident'], ['visitor'], permissionMaps).map(
         ({ href }) => href,
       ),
-    ).toEqual(['/home', '/household', '/visitors']);
+    ).toEqual([
+      '/home',
+      '/household',
+      '/action-plans',
+      '/help',
+      '/calendar',
+      '/visitors',
+    ]);
+  });
+
+  it('keeps primary tabs fixed by role instead of registry order', () => {
+    const staffModules = ['visitor', 'billing', 'service_request'] as const;
+    expect(getRoleTabs('admin', staffModules).map(({ href }) => href)).toEqual([
+      '/admin',
+      '/admin/visitors',
+      '/admin/billing',
+      '/admin/requests',
+    ]);
+    expect(
+      getRoleTabs('committee', staffModules).map(({ href }) => href),
+    ).toEqual(['/admin', '/admin/billing', '/admin/requests']);
+    expect(
+      getRoleTabs('resident', staffModules).map(({ href }) => href),
+    ).toEqual(['/home', '/visitors', '/bills', '/requests']);
+  });
+
+  it('uses deliveries as the fixed resident second tab when visitors is off', () => {
+    expect(
+      getRoleTabs('resident', ['delivery', 'billing', 'service_request']).map(
+        ({ href }) => href,
+      ),
+    ).toEqual(['/home', '/deliveries', '/bills', '/requests']);
+  });
+
+  it('groups every navigation destination without losing empty-safe routes', () => {
+    const groups = getRoleNavigationGroups(['admin'], ['visitor', 'billing']);
+    expect(groups.every((group) => group.items.length > 0)).toBe(true);
+    expect(groups.flatMap((group) => group.items).length).toBe(
+      getRoleNavigation(['admin'], ['visitor', 'billing']).length,
+    );
+    expect(getRoleNavigationGroups(['admin'], [])).not.toEqual([]);
   });
 
   it('exposes enabled directory routes for each permitted role', () => {
@@ -185,6 +302,14 @@ describe('module registry', () => {
   });
 
   it('validates settings through each module schema', () => {
+    expect(parseModuleSettings('document', {})).toEqual({});
+    expect(
+      parseModuleSettings('document', { expiry_reminders_enabled: true }),
+    ).toEqual({ expiry_reminders_enabled: true });
+    expect(
+      parseModuleSettings('document', { expiry_reminders_enabled: false }),
+    ).toEqual({ expiry_reminders_enabled: false });
+
     expect(parseModuleSettings('staff', {})).toEqual({});
     expect(
       parseModuleSettings('staff', { resident_approval_required: true }),
@@ -288,5 +413,58 @@ describe('module registry', () => {
       due_day_of_month: 'last_day',
       rounding: 'rupee',
     });
+  });
+});
+
+describe('in-app links', () => {
+  const KNOWN_UNBUILT = new Set<string>();
+
+  function appRoutes() {
+    const appDir = join(__dirname, '../../src/app');
+    const routes: RegExp[] = [];
+    const walk = (dir: string, segments: string[]) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (entry.isDirectory()) {
+          walk(join(dir, entry.name), [...segments, entry.name]);
+        } else if (/^(page|route)\.tsx?$/.test(entry.name)) {
+          const path = segments
+            .filter((segment) => !/^\(.*\)$/.test(segment))
+            .map((segment) =>
+              /^\[.*\]$/.test(segment)
+                ? '[^/]+'
+                : segment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+            )
+            .join('/');
+          routes.push(new RegExp(`^/${path}$`));
+        }
+      }
+    };
+    walk(appDir, []);
+    return routes;
+  }
+
+  it('point menus, help and analytics tiles at pages that exist', () => {
+    const hrefs = [
+      ...Object.values(MODULE_REGISTRY).flatMap((definition) =>
+        Object.values(definition.navigation).flatMap((items) =>
+          (items ?? []).map((item) => item.href),
+        ),
+      ),
+      ...HELP_ARTICLES.flatMap((article) =>
+        article.links.map((link) => link.href),
+      ),
+      ...Object.values(GETTING_STARTED_PATHS).flatMap((steps) =>
+        steps.flatMap((step) => step.links.map((link) => link.href)),
+      ),
+      ...ANALYTICS_METRICS.map((metric) => metric.href),
+    ];
+    const routes = appRoutes();
+    const missing = [
+      ...new Set(hrefs.map((href) => href.split(/[?#]/)[0] || '/')),
+    ].filter(
+      (path) =>
+        !KNOWN_UNBUILT.has(path) && !routes.some((route) => route.test(path)),
+    );
+    expect(missing).toEqual([]);
   });
 });

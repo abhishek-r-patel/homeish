@@ -28,14 +28,14 @@ vi.mock('../../src/core/permissions/authorize', () => ({
 vi.mock('../../src/core/privileged/notification-delivery', () => ({
   sendNotificationPushesForRequest: mocks.sendPushes,
 }));
-vi.mock('../../src/core/document/operations', () => ({
+vi.mock('../../src/modules/document/server/operations', () => ({
   getDocumentWorkspace: vi.fn(),
 }));
-vi.mock('../../src/core/poll/operations', () => ({
+vi.mock('../../src/modules/poll/server/operations', () => ({
   createPollDraft: mocks.createPollDraft,
   savePollDraft: mocks.savePollDraft,
 }));
-vi.mock('../../src/core/meeting/document-copy', () => ({
+vi.mock('../../src/modules/meeting/server/document-copy', () => ({
   copyMinutesToDocuments: mocks.copyMinutes,
   defaultMinutesFolderId: vi.fn(),
   eligibleMinutesFolders: vi.fn(),
@@ -44,12 +44,14 @@ vi.mock('../../src/core/meeting/document-copy', () => ({
 import { AppError } from '../../src/core/errors';
 import {
   cancelMeeting,
-  createMeetingResolutionPoll,
-  mapMeetingError,
-  publishMeetingMinutes,
-  saveMeetingAction,
+  archiveMeetingAgendaTemplate,
+  saveMeetingAgendaTemplate,
   scheduleMeeting,
-} from '../../src/core/meeting/operations';
+} from '../../src/modules/meeting/server/lifecycle-operations';
+import { createMeetingResolutionPoll } from '../../src/modules/meeting/server/resolution-operations';
+import { publishMeetingMinutes } from '../../src/modules/meeting/server/minutes-operations';
+import { saveMeetingAction } from '../../src/modules/meeting/server/action-operations';
+import { mapMeetingError } from '../../src/modules/meeting/server/operation-support';
 
 const id = (number: string) =>
   `e0000000-0000-4000-8000-${number.padStart(12, '0')}`;
@@ -160,6 +162,51 @@ describe('meeting operations', () => {
       scheduleMeeting({ meetingId: MEETING, expectedVersion: 1 }, REQUEST),
     ).rejects.toMatchObject({ code: 'CONFLICT' });
     expect(mocks.sendPushes).not.toHaveBeenCalled();
+  });
+
+  it('validates and saves agenda templates through admin-only RPCs', async () => {
+    mocks.callModuleRpc
+      .mockResolvedValueOnce({ templateId: id('8'), version: 1 })
+      .mockResolvedValueOnce({
+        templateId: id('8'),
+        version: 2,
+        archived: true,
+      });
+    await expect(
+      saveMeetingAgendaTemplate(
+        {
+          templateId: null,
+          expectedVersion: null,
+          clientRequestId: id('9'),
+          template: {
+            name: 'AGM standard',
+            meetingTypes: ['agm', 'committee'],
+            items: [
+              {
+                title: 'Accounts',
+                description: null,
+                suggestedDurationMinutes: 20,
+              },
+            ],
+          },
+        },
+        REQUEST,
+      ),
+    ).resolves.toEqual({ templateId: id('8'), version: 1 });
+    await expect(
+      archiveMeetingAgendaTemplate(
+        { templateId: id('8'), expectedVersion: 1, archived: true },
+        REQUEST,
+      ),
+    ).resolves.toEqual({
+      templateId: id('8'),
+      version: 2,
+      archived: true,
+    });
+    expect(mocks.callModuleRpc.mock.calls.map((call) => call[1])).toEqual([
+      'meeting_agenda_template_save',
+      'meeting_agenda_template_archive',
+    ]);
   });
 
   it('returns a failed Documents copy without failing publication', async () => {

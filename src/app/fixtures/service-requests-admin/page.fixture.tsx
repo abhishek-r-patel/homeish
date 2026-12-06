@@ -1,20 +1,63 @@
 // Exercise the administrative category workflow with synthetic in-memory data.
 'use client';
 
-import { useState } from 'react';
+import { Card } from '@/components/ui/record-display';
+import type { ServerActionResult } from '@/core/actions/server-action';
+import type { RequestFormAction } from '@/modules/service-requests/components/action-form';
 import {
   ServiceRequestCategoryManager,
   ServiceRequestEscalationSettingsForm,
-} from '@/components/service-requests/category-manager';
-import type { RequestFormAction } from '@/components/service-requests/action-form';
-import { Card } from '@/components/ui/data-display';
-import type { ServerActionResult } from '@/core/actions/server-action';
+} from '@/modules/service-requests/components/category-manager';
+import { ServiceRequestReportView } from '@/modules/service-requests/components/report';
 import {
   serviceRequestCategoryInputSchema,
   serviceRequestEscalationSettingsInputSchema,
   type ServiceRequestCategory,
   type ServiceRequestEscalationSettings,
-} from '@/core/service-requests/validation';
+} from '@/modules/service-requests/schemas/record-validation';
+import type { ServiceRequestReport } from '@/modules/service-requests/schemas/report-validation';
+import { useState } from 'react';
+
+const report = {
+  from_month: '2026-10',
+  totals: {
+    logged: 12,
+    rejected: 2,
+    resolved: 7,
+    with_target: 10,
+    on_time: 8,
+    avg_days: 2.5,
+  },
+  by_category: [
+    { category: 'Plumbing', logged: 8, resolved: 5, avg_days: 2 },
+    { category: 'Electrical', logged: 4, resolved: 2, avg_days: 3 },
+  ],
+  by_priority: [
+    { priority: 'high', logged: 4, resolved: 3, avg_days: 1 },
+    { priority: 'medium', logged: 8, resolved: 4, avg_days: 3 },
+  ],
+  by_month: [
+    {
+      month: '2026-10',
+      logged: 12,
+      resolved: 7,
+      avg_days: 2.5,
+      closing_backlog: 3,
+    },
+  ],
+  open_load: [{ assignee: 'Synthetic Supervisor', open: 2 }],
+  unassigned_open: 1,
+  repeats: [],
+  feedback: {
+    rated: 4,
+    avg_overall: 4.5,
+    avg_quality: 4.5,
+    avg_speed: 4,
+    avg_behaviour: 5,
+    follow_up_needed: 1,
+  },
+  comments: [],
+} satisfies ServiceRequestReport;
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 
@@ -41,6 +84,8 @@ export default function ServiceRequestsAdminFixturePage() {
   const [escalationSettings, setEscalationSettings] =
     useState<ServiceRequestEscalationSettings>({
       delivery: 'in_app',
+      committee_wait_mode: 'per_priority',
+      committee_waits: { critical: 1, high: 2, medium: 3, low: 5 },
       updated_at: null,
     });
 
@@ -53,10 +98,13 @@ export default function ServiceRequestsAdminFixturePage() {
     }
     const parsed = serviceRequestEscalationSettingsInputSchema.safeParse(input);
     if (!parsed.success) return failure('Choose how escalations are sent.');
-    setEscalationSettings({
+    setEscalationSettings((current) => ({
       delivery: parsed.data.delivery,
+      committee_wait_mode:
+        parsed.data.committeeWaitMode ?? current.committee_wait_mode,
+      committee_waits: parsed.data.committeeWaits ?? current.committee_waits,
       updated_at: '2026-11-10T10:00:00.000Z',
-    });
+    }));
     return { ok: true, message: 'The escalation settings were saved.' };
   };
 
@@ -102,7 +150,7 @@ export default function ServiceRequestsAdminFixturePage() {
 
   return (
     <main className="mx-auto grid min-h-dvh w-full min-w-0 max-w-content-default gap-space-5 px-space-4 py-space-6 text-ink">
-      <h1 className="text-title font-semibold">Service requests</h1>
+      <h1 className="text-title font-semibold">Service Requests</h1>
       <Card
         className="min-w-0"
         description="Synthetic in-memory data. Reload to reset."
@@ -120,6 +168,7 @@ export default function ServiceRequestsAdminFixturePage() {
         categories={categories}
         saveAction={saveAction}
       />
+      <ServiceRequestReportView report={report} />
     </main>
   );
 }
