@@ -233,6 +233,18 @@ database, reset it or repair forward. The Supabase CLI push is not used for
 this because CLI 3.2.0 does not wrap each migration in a transaction, so the
 `LOCK TABLE` in `20261124110000_expense_vouchers_reconciliation.sql` fails.
 
+**Live fresh install (owner approved 2026-12-06).** The laptop never connects to
+`homeish-live` (AD-14). The empty live database is installed only by the manual
+**Live Fresh Install** workflow (`.github/workflows/live-install.yml`), run from
+`main` with the confirmation text `install homeish-live`, after `homeish-live`
+is resumed. It reads the live session pooler address from the repository secret
+`SUPABASE_DB_URL` and the Supabase root certificate from the variable
+`SUPABASE_DB_CA_CERT`, checks that the address is the `homeish-live` session
+pooler, runs the same `fresh-install` (which refuses a database that is not
+empty), then runs the read-only integrity checks. `db.mjs` accepts live only for
+`fresh-install`, only inside GitHub Actions and only when the workflow sets
+`HOMEISH_LIVE_INSTALL`; every other action still refuses live.
+
 `--wipe-testdb` first empties testdb in its own transaction: it drops the app's
 tables, functions and `private` schema, storage policies and buckets, deletes
 every login account and the migration history, then installs. If the wipe

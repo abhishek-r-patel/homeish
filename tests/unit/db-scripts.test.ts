@@ -99,6 +99,43 @@ describe('db', () => {
     expect(result.stderr).toContain('SUPABASE_DB_URL');
   });
 
+  describe('live fresh install', () => {
+    const unreachableLiveUrl =
+      'postgresql://postgres.yhwadldjeyirkgbmoctb:secret-value@127.0.0.1:1/postgres';
+
+    it('still refuses live outside GitHub Actions even with the install flag', () => {
+      const result = run('db.mjs', ['fresh-install'], {
+        SUPABASE_DB_URL: unreachableLiveUrl,
+        GITHUB_ACTIONS: '',
+        HOMEISH_LIVE_INSTALL: 'fresh-install',
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('homeish-live');
+    });
+
+    it('still refuses other actions against live inside the install workflow', () => {
+      const result = run('db.mjs', ['list'], {
+        SUPABASE_DB_URL: unreachableLiveUrl,
+        GITHUB_ACTIONS: 'true',
+        HOMEISH_LIVE_INSTALL: 'fresh-install',
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('homeish-live');
+    });
+
+    it('lets the install workflow reach the empty-database installer', () => {
+      const result = run('db.mjs', ['fresh-install'], {
+        SUPABASE_DB_URL: unreachableLiveUrl,
+        GITHUB_ACTIONS: 'true',
+        HOMEISH_LIVE_INSTALL: 'fresh-install',
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).not.toContain('homeish-live');
+      expect(result.stderr).toContain('Could not connect to the database');
+      expect(result.stderr + result.stdout).not.toContain('secret-value');
+    });
+  });
+
   it('refuses when the password placeholder is still present', () => {
     const result = run('db.mjs', ['push'], {
       SUPABASE_DB_URL: testdbUrl('__SET_DB_PASSWORD__'),
