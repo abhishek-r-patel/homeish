@@ -125,7 +125,7 @@ export function ExpenseFundReconciliation({
                   <p className="mt-space-2">{account.note ?? t('No note')}</p>
                   {canManage ? (
                     <details className="mt-space-2">
-                      <summary className="cursor-pointer font-semibold">
+                      <summary className="min-h-12 cursor-pointer content-center font-semibold">
                         {account.updated_at
                           ? t('Update Statement Balance')
                           : t('Enter Statement Balance')}
@@ -211,7 +211,7 @@ export function ExpenseFundReconciliation({
                   )}
                   {canManage ? (
                     <details className="mt-space-2">
-                      <summary className="cursor-pointer font-semibold">
+                      <summary className="min-h-12 cursor-pointer content-center font-semibold">
                         {t('Edit Target')}
                       </summary>
                       <div className="mt-space-3 min-w-[18rem]">

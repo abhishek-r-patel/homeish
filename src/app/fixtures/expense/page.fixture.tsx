@@ -824,7 +824,9 @@ export default function ExpenseFixturePage() {
           )}
         />
         <details>
-          <summary className="cursor-pointer">Audit Year</summary>
+          <summary className="min-h-12 cursor-pointer content-center">
+            Audit Year
+          </summary>
           <ExpenseAuditYearForm
             financialYearStart={`${financialYear}-04-01`}
             year={null}
@@ -833,7 +835,9 @@ export default function ExpenseFixturePage() {
           />
         </details>
         <details>
-          <summary className="cursor-pointer">Audit Query</summary>
+          <summary className="min-h-12 cursor-pointer content-center">
+            Audit Query
+          </summary>
           <ExpenseAuditQueryForm
             auditYearId={auditYearId}
             query={null}

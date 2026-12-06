@@ -349,7 +349,7 @@ function PointForm({
           type="number"
         />
       </label>
-      <label className="flex min-h-10 items-center gap-space-2">
+      <label className="flex min-h-12 items-center gap-space-2">
         <input
           defaultChecked={point?.active ?? true}
           name="active"

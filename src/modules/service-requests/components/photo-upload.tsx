@@ -146,7 +146,7 @@ export function ServiceRequestPhotoUpload({
         >
           <span>{t('Photo attached')}</span>
           <button
-            className="min-h-10 rounded-md px-space-2 text-danger underline"
+            className="min-h-12 rounded-md px-space-2 text-danger underline"
             onClick={() =>
               setPaths((current) => current.filter((item) => item !== path))
             }

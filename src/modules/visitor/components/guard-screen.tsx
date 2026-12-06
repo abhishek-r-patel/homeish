@@ -214,7 +214,7 @@ export async function GuardVisitorsScreen() {
                     >
                       {t('Allow by Guard (Reason Required)')}
                       <input
-                        className="min-h-11 rounded-md border border-rule px-space-3"
+                        className="min-h-14 rounded-md border border-rule px-space-3"
                         id={`override-${entry.id}`}
                         maxLength={500}
                         name="reason"

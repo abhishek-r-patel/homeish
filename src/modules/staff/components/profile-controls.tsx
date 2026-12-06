@@ -270,7 +270,7 @@ function StaffProfileFields({
         maxLength={4}
         name="idLastFour"
       />
-      <label className="flex min-h-11 items-center gap-space-2 text-body">
+      <label className="flex min-h-12 items-center gap-space-2 text-body">
         <input
           defaultChecked={staff?.police_verified ?? false}
           name="policeVerified"
@@ -306,7 +306,7 @@ function StaffProfileFields({
           <div className="grid gap-space-2 sm:grid-cols-2">
             {units.map((unit) => (
               <label
-                className="flex min-h-11 items-center gap-space-2 text-body"
+                className="flex min-h-12 items-center gap-space-2 text-body"
                 key={unit.id}
               >
                 <input

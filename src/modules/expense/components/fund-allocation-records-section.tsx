@@ -53,7 +53,7 @@ export function FundAllocationRecordsSection({
                 </p>
                 {fundTransfers.can_manage ? (
                   <details className="mt-space-2">
-                    <summary className="cursor-pointer">
+                    <summary className="min-h-12 cursor-pointer content-center">
                       {t('Edit Transfer Pair')}
                     </summary>
                     <div className="mt-space-3">
@@ -74,7 +74,7 @@ export function FundAllocationRecordsSection({
         {fundTransfers.can_manage ? (
           <>
             <details className="mt-space-3 rounded-md border border-rule p-space-3">
-              <summary className="cursor-pointer">
+              <summary className="min-h-12 cursor-pointer content-center">
                 {t('Add Transfer Pair')}
               </summary>
               <div className="mt-space-3">
@@ -83,7 +83,7 @@ export function FundAllocationRecordsSection({
             </details>
             {fundTransfers.rules.some((rule) => rule.active) ? (
               <details className="mt-space-3 rounded-md border border-rule p-space-3">
-                <summary className="cursor-pointer">
+                <summary className="min-h-12 cursor-pointer content-center">
                   {t('Record Fund Allocation Transfer')}
                 </summary>
                 <div className="mt-space-3">
@@ -121,7 +121,7 @@ export function FundAllocationRecordsSection({
                 </p>
               ) : fundTransfers.can_manage ? (
                 <details>
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {t('Reverse Allocation Transfer')}
                   </summary>
                   <div className="mt-space-3">
@@ -203,7 +203,7 @@ export function FundAllocationRecordsSection({
                 {corpus.can_manage ? (
                   <>
                     <details>
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Edit Corpus Record')}
                       </summary>
                       <div className="mt-space-3">
@@ -217,7 +217,7 @@ export function FundAllocationRecordsSection({
                       </div>
                     </details>
                     <details>
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Link Accounts Receipt')}
                       </summary>
                       <div className="mt-space-3">
@@ -237,7 +237,7 @@ export function FundAllocationRecordsSection({
         )}
         {corpus.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">
+            <summary className="min-h-12 cursor-pointer content-center">
               {t('Add Corpus Record')}
             </summary>
             <div className="mt-space-3">

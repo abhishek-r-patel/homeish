@@ -216,7 +216,7 @@ export function StaffNotesPanel({
                 </p>
                 {canManage && note.can_edit ? (
                   <details>
-                    <summary className="cursor-pointer rounded-sm text-caption focus-visible:outline-2 focus-visible:outline-focus">
+                    <summary className="min-h-12 cursor-pointer content-center rounded-sm text-caption focus-visible:outline-2 focus-visible:outline-focus">
                       {t('Edit Note')}
                     </summary>
                     <div className="mt-space-3">
@@ -252,7 +252,7 @@ export function StaffNotesPanel({
         )}
         {canManage ? (
           <details>
-            <summary className="cursor-pointer rounded-sm text-body-strong focus-visible:outline-2 focus-visible:outline-focus">
+            <summary className="min-h-12 cursor-pointer content-center rounded-sm text-body-strong focus-visible:outline-2 focus-visible:outline-focus">
               {t('Add a Note')}
             </summary>
             <div className="mt-space-3">

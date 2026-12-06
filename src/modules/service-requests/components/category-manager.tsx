@@ -91,7 +91,7 @@ function CategoryForm({
           type="number"
         />
       </label>
-      <label className="flex min-h-10 items-center gap-space-2">
+      <label className="flex min-h-12 items-center gap-space-2">
         <input
           defaultChecked={category?.active ?? true}
           name="active"
@@ -248,7 +248,7 @@ export function ServiceRequestEscalationSettingsForm({
           </legend>
           {deliveryOptions.map((option) => (
             <label
-              className="flex min-h-10 items-center gap-space-2"
+              className="flex min-h-12 items-center gap-space-2"
               key={option.value}
             >
               <input
@@ -265,7 +265,7 @@ export function ServiceRequestEscalationSettingsForm({
           <legend className="text-body-strong">
             {t('Committee Wait Is Set')}
           </legend>
-          <label className="flex min-h-10 items-center gap-space-2">
+          <label className="flex min-h-12 items-center gap-space-2">
             <input
               checked={waitMode === 'per_category'}
               name="committeeWaitMode"
@@ -275,7 +275,7 @@ export function ServiceRequestEscalationSettingsForm({
             />
             {t('Per Category')}
           </label>
-          <label className="flex min-h-10 items-center gap-space-2">
+          <label className="flex min-h-12 items-center gap-space-2">
             <input
               checked={waitMode === 'per_priority'}
               name="committeeWaitMode"

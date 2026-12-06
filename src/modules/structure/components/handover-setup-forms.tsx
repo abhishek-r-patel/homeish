@@ -70,7 +70,7 @@ export function UnitHandoverTemplateForm({
           />
           <button
             type="button"
-            className="justify-self-start text-brand underline"
+            className="min-h-12 justify-self-start text-brand underline"
             disabled={items.length === 1}
             onClick={() =>
               setItems((current) =>

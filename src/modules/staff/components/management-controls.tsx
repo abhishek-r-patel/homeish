@@ -55,7 +55,7 @@ export function StaffApprovalSetting({
       submitLabel={t('Save Approval Setting')}
       submitVariant="secondary"
     >
-      <label className="flex min-h-11 items-center gap-space-2 text-body">
+      <label className="flex min-h-12 items-center gap-space-2 text-body">
         <input
           defaultChecked={residentApprovalRequired}
           name="approvalRequired"
@@ -105,7 +105,7 @@ export function SocietyStaffShiftForm({
           <input name="attendanceDate" type="hidden" value={attendanceDate} />
         ) : null}
         <input
-          className="min-h-11 rounded-md border border-rule px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
+          className="min-h-12 rounded-md border border-rule px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           defaultValue={attendanceDate}
           disabled={fixedDate}
           id={`${prefix}-date`}
@@ -121,7 +121,7 @@ export function SocietyStaffShiftForm({
       >
         {t('Attendance')}
         <select
-          className="min-h-11 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
+          className="min-h-12 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus"
           defaultValue={initialStatus}
           id={`${prefix}-status`}
           name="status"

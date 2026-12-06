@@ -143,3 +143,15 @@ for (const path of screens) {
     });
   });
 }
+
+test('SOS emergency call link has a 48px touch target', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/fixtures/sos');
+  const call112 = page.getByRole('link', { name: 'Call 112', exact: true });
+  const bounds = await call112.boundingBox();
+
+  expect(bounds?.height).toBeGreaterThanOrEqual(48);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});

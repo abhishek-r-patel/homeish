@@ -227,7 +227,7 @@ export function StructureRows({
                   {t(block.active ? 'Deactivate' : 'Reactivate')}
                 </Button>
                 <details className="w-full">
-                  <summary className="min-h-10 cursor-pointer text-body text-brand underline">
+                  <summary className="min-h-12 cursor-pointer text-body text-brand underline">
                     {t('Edit Block')}
                   </summary>
                   <div className="mt-space-2 max-w-content-narrow">
@@ -286,7 +286,7 @@ export function StructureRows({
                   {t(unit.active ? 'Deactivate' : 'Reactivate')}
                 </Button>
                 <details className="w-full">
-                  <summary className="min-h-10 cursor-pointer text-body text-brand underline">
+                  <summary className="min-h-12 cursor-pointer text-body text-brand underline">
                     {t('Edit Unit')}
                   </summary>
                   <div className="mt-space-2">

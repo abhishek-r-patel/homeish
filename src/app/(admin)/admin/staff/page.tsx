@@ -146,7 +146,7 @@ export default async function AdminStaffPage() {
                 className="rounded-md border border-rule p-space-4"
                 key={staff.id}
               >
-                <summary className="cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-focus">
+                <summary className="min-h-12 cursor-pointer content-center rounded-sm focus-visible:outline-2 focus-visible:outline-focus">
                   <span className="inline-flex items-center gap-space-3">
                     <Avatar
                       name={staff.full_name}
@@ -233,7 +233,7 @@ async function CommitteeStaffView({
               className="rounded-md border border-rule p-space-4"
               key={staff.id}
             >
-              <summary className="cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-focus">
+              <summary className="min-h-12 cursor-pointer content-center rounded-sm focus-visible:outline-2 focus-visible:outline-focus">
                 <span className="inline-flex flex-wrap items-center gap-space-3">
                   <Avatar name={staff.full_name} />
                   <span className="text-caption text-ink-muted">

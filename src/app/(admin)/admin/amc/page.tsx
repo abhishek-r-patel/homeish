@@ -201,7 +201,7 @@ export default async function AmcPage({
               ) : null}
               {w.can_manage ? (
                 <details>
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {t('Edit Contract')}
                   </summary>
                   <AmcContractForm
@@ -213,7 +213,7 @@ export default async function AmcPage({
               ) : null}
               {w.can_manage ? (
                 <details>
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {t('Edit Service Schedule')}
                   </summary>
                   <AmcScheduleForm
@@ -225,7 +225,7 @@ export default async function AmcPage({
               ) : null}
               {w.can_manage && !c.successor_id ? (
                 <details>
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {t('Renew Contract')}
                   </summary>
                   <AmcContractForm contract={c} renew today={w.today} />
@@ -255,7 +255,7 @@ export default async function AmcPage({
                     ) : null}
                     {w.can_manage ? (
                       <details>
-                        <summary className="cursor-pointer">
+                        <summary className="min-h-12 cursor-pointer content-center">
                           {t('Correct Visit')}
                         </summary>
                         <AmcVisitForm
@@ -270,7 +270,7 @@ export default async function AmcPage({
                 ))}
               {w.can_manage ? (
                 <details>
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {t('Record Service Visit')}
                   </summary>
                   <AmcVisitForm contractId={c.id} today={w.today} />

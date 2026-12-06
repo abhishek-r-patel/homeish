@@ -251,7 +251,7 @@ export function NoticeForm({
             ['owners', 'Owners only'],
           ] as const
         ).map(([value, text]) => (
-          <label className="flex min-h-10 items-center gap-space-2" key={value}>
+          <label className="flex min-h-12 items-center gap-space-2" key={value}>
             <input
               checked={audience === value}
               name="audience"
@@ -273,7 +273,7 @@ export function NoticeForm({
           ) : (
             blocks.map((block) => (
               <label
-                className="flex min-h-10 items-center gap-space-2"
+                className="flex min-h-12 items-center gap-space-2"
                 key={block.id}
               >
                 <input
@@ -313,7 +313,7 @@ export function NoticeForm({
         />
         {expiresOn ? (
           <button
-            className="min-h-10 justify-self-start rounded-md px-space-2 text-body text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
+            className="min-h-12 justify-self-start rounded-md px-space-2 text-body text-brand underline focus-visible:outline-2 focus-visible:outline-focus"
             onClick={() => setExpiresOn('')}
             type="button"
           >
@@ -322,7 +322,7 @@ export function NoticeForm({
         ) : null}
       </div>
       {published ? null : (
-        <label className="flex min-h-10 items-center gap-space-2 text-body-strong">
+        <label className="flex min-h-12 items-center gap-space-2 text-body-strong">
           <input
             defaultChecked={notice?.pinned ?? false}
             name="pinned"
@@ -343,7 +343,7 @@ export function NoticeForm({
             ] as const
           ).map(([value, text]) => (
             <label
-              className="flex min-h-10 items-center gap-space-2"
+              className="flex min-h-12 items-center gap-space-2"
               key={value}
             >
               <input

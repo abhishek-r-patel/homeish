@@ -184,7 +184,7 @@ export default async function ExpenseReportsPage({
                 {w.can_manage && month < currentMonth ? (
                   isClosed ? (
                     <details>
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Reopen Month')}
                       </summary>
                       <ExpenseMonthReopenForm month={month} />

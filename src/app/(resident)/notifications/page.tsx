@@ -60,7 +60,7 @@ export default async function NotificationsPage() {
         {notifications.some((notification) => !notification.read_at) ? (
           <form action={markAllNotificationsReadAction}>
             <button
-              className="min-h-11 rounded-md border border-rule-strong px-space-4 text-body-strong text-brand focus-visible:outline-2 focus-visible:outline-focus"
+              className="min-h-12 rounded-md border border-rule-strong px-space-4 text-body-strong text-brand focus-visible:outline-2 focus-visible:outline-focus"
               type="submit"
             >
               {t('Mark All as Read')}

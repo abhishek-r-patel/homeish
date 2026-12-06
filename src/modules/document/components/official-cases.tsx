@@ -142,7 +142,9 @@ export function OfficialCasesWorkspace({
                       </label>
                     </ModuleActionForm>
                     <details>
-                      <summary>{t('Edit Official Case')}</summary>
+                      <summary className="min-h-12 cursor-pointer content-center">
+                        {t('Edit Official Case')}
+                      </summary>
                       <OfficialCaseForm item={item} workspace={workspace} />
                     </details>
                   </li>

@@ -237,7 +237,7 @@ export async function GuardDeliveriesScreen() {
                     >
                       {t('Decision and Reason for Handling the Timeout')}
                       <select
-                        className="min-h-11 rounded-md border border-rule bg-surface px-space-3"
+                        className="min-h-14 rounded-md border border-rule bg-surface px-space-3"
                         defaultValue="allowed"
                         name="decision"
                       >
@@ -259,7 +259,7 @@ export async function GuardDeliveriesScreen() {
                       />
                     </label>
                     <button
-                      className="min-h-11 w-fit rounded-md border border-rule-strong px-space-3 font-semibold"
+                      className="min-h-14 w-fit rounded-md border border-rule-strong px-space-3 font-semibold"
                       type="submit"
                     >
                       {t('Record Guard Decision')}

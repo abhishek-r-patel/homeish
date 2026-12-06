@@ -78,7 +78,7 @@ function RoleOptions({ selected = ['resident'] }: { selected?: string[] }) {
       <div className="flex flex-wrap gap-space-3">
         {ROLES.map(([value, label]) => (
           <label
-            className="inline-flex min-h-10 items-center gap-space-2"
+            className="inline-flex min-h-12 items-center gap-space-2"
             key={value}
           >
             <input
@@ -137,7 +137,7 @@ function AssignOccupancyForm({
       >
         {t('Assign Unit')}
         <select
-          className="min-h-10 rounded-md border border-rule-strong bg-surface px-space-2"
+          className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-2"
           id={`assign-${member.membership_id}`}
           name="unitId"
           required
@@ -152,7 +152,7 @@ function AssignOccupancyForm({
       <label className="grid gap-space-1 text-caption">
         {t('Relationship')}
         <select
-          className="min-h-10 rounded-md border border-rule-strong bg-surface px-space-2"
+          className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-2"
           name="relationship"
           onChange={(event) => {
             const value = event.currentTarget.value;
@@ -168,11 +168,11 @@ function AssignOccupancyForm({
           <option value="family">{t('Family')}</option>
         </select>
       </label>
-      <label className="inline-flex min-h-10 items-center gap-space-2 text-caption">
+      <label className="inline-flex min-h-12 items-center gap-space-2 text-caption">
         <input name="isPrimary" type="checkbox" />
         {t('Primary')}
       </label>
-      <label className="inline-flex min-h-10 items-center gap-space-2 text-caption">
+      <label className="inline-flex min-h-12 items-center gap-space-2 text-caption">
         <input
           checked={isApprover}
           name="isApprover"
@@ -212,7 +212,7 @@ function OccupancyControls({
         <label className="grid gap-space-1 text-caption">
           {t('Move To')}
           <select
-            className="min-h-10 rounded-md border border-rule-strong bg-surface px-space-2"
+            className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-2"
             name="unitId"
           >
             {units

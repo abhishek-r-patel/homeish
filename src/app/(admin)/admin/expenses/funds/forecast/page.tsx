@@ -102,7 +102,7 @@ export default async function ExpenseRepairForecastPage({
                 className="rounded-md border border-rule p-space-3"
                 key={item.id}
               >
-                <summary className="cursor-pointer">
+                <summary className="min-h-12 cursor-pointer content-center">
                   <span className="font-semibold">{item.name}</span>
                   <span className="ml-space-2 text-caption text-ink-muted">
                     {t(EXPENSE_REPAIR_FORECAST_CATEGORY_LABELS[item.category])}
@@ -157,7 +157,9 @@ export default async function ExpenseRepairForecastPage({
         )}
         {forecast.can_manage ? (
           <details className="mt-space-4 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add Repair Item')}</summary>
+            <summary className="min-h-12 cursor-pointer content-center">
+              {t('Add Repair Item')}
+            </summary>
             <div className="mt-space-3 max-w-[42rem]">
               <RepairForecastItemForm />
             </div>

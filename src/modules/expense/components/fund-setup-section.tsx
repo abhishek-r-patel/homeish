@@ -61,7 +61,7 @@ export function FundSetupSection({
                   key={fund.id}
                   className="rounded-md border border-rule p-space-3"
                 >
-                  <summary className="cursor-pointer">
+                  <summary className="min-h-12 cursor-pointer content-center">
                     {fund.name}
                     {fund.active ? '' : ` ${t('(inactive)')}`}
                   </summary>
@@ -85,7 +85,9 @@ export function FundSetupSection({
         )}
         {workspace.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add Fund')}</summary>
+            <summary className="min-h-12 cursor-pointer content-center">
+              {t('Add Fund')}
+            </summary>
             <div className="mt-space-3">
               <ExpenseFundForm />
             </div>
@@ -178,7 +180,7 @@ export function FundSetupSection({
           </p>
           {workspace.can_manage ? (
             <details className="mt-space-4 rounded-md border border-rule p-space-3">
-              <summary className="cursor-pointer">
+              <summary className="min-h-12 cursor-pointer content-center">
                 {opening.review_required
                   ? t('Review and Re-confirm Opening')
                   : t('Correct Opening Allocations')}

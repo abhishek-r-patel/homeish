@@ -145,7 +145,7 @@ export function BulkImportControl({
         )}
       </ol>
       <a
-        className="w-fit text-body text-brand underline"
+        className="inline-flex min-h-12 items-center w-fit text-body text-brand underline"
         download={`homeish-${kind}-template.csv`}
         href={templateUrl}
       >

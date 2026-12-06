@@ -43,7 +43,10 @@ export default async function MajorWorksRedevelopmentPage() {
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <Link className="text-brand underline" href="/admin/major-works">
+        <Link
+          className="inline-flex min-h-12 items-center text-brand underline"
+          href="/admin/major-works"
+        >
           {t('Back to Major Works')}
         </Link>
         <h1 className="text-title font-semibold">
@@ -193,7 +196,7 @@ export default async function MajorWorksRedevelopmentPage() {
             </Link>
             {data.can_manage && !proposal.archived_at ? (
               <details className="rounded-md border border-rule p-space-3">
-                <summary className="cursor-pointer">
+                <summary className="min-h-12 cursor-pointer content-center">
                   {t('Manage Proposal')}
                 </summary>
                 <div className="mt-space-3 grid gap-space-4">

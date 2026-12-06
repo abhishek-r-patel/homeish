@@ -97,7 +97,7 @@ export function DeveloperOnboardingForm({
         <fieldset className="grid gap-space-2">
           <legend className="text-body-strong">Agreed Modules</legend>
           {MODULE_KEYS.filter((key) => key !== 'core').map((key) => (
-            <label className="flex min-h-10 items-center gap-space-2" key={key}>
+            <label className="flex min-h-12 items-center gap-space-2" key={key}>
               <input
                 defaultChecked={record.agreed_modules.includes(key)}
                 name="agreedModule"

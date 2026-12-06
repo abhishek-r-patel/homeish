@@ -183,7 +183,7 @@ export default async function MajorWorksProposalPage({
                   ) : null}
                   {proposals.can_manage ? (
                     <details>
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Record Admin Consent')}
                       </summary>
                       <div className="mt-space-3">
@@ -222,7 +222,7 @@ export default async function MajorWorksProposalPage({
                 {milestone.note ? <p>{milestone.note}</p> : null}
                 {milestones.can_manage ? (
                   <details className="mt-space-2">
-                    <summary className="cursor-pointer">
+                    <summary className="min-h-12 cursor-pointer content-center">
                       {t('Edit Milestone')}
                     </summary>
                     <div className="mt-space-3">
@@ -241,7 +241,9 @@ export default async function MajorWorksProposalPage({
         )}
         {milestones.can_manage ? (
           <details className="mt-space-4 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">{t('Add Milestone')}</summary>
+            <summary className="min-h-12 cursor-pointer content-center">
+              {t('Add Milestone')}
+            </summary>
             <div className="mt-space-3">
               <MajorWorksMilestoneForm proposalId={proposalId} />
             </div>

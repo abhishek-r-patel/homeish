@@ -96,7 +96,7 @@ export function PendingRegistrations({
           >
             {t('Rejection Note (Optional)')}
             <input
-              className="min-h-10 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
+              className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3 text-body text-ink"
               id={`reject-reason-${registration.membership_id}`}
               maxLength={200}
               onChange={(event) => {

@@ -90,7 +90,7 @@ export function DeveloperDemoDataCard({
             <div className="flex flex-wrap gap-x-space-4 gap-y-space-2">
               {weekdays.map(([value, label]) => (
                 <label
-                  className="inline-flex min-h-11 items-center gap-space-2 text-body"
+                  className="inline-flex min-h-12 items-center gap-space-2 text-body"
                   key={value}
                 >
                   <input

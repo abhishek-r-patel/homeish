@@ -18,9 +18,9 @@ import { MetricCard } from './metric-cards';
 const linkClass =
   'text-brand underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 const pillClass =
-  'inline-flex min-h-11 items-center rounded-md border px-space-3 text-caption focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+  'inline-flex min-h-12 items-center rounded-md border px-space-3 text-caption focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 const actionClass =
-  'inline-flex min-h-11 items-center rounded-md border border-rule-strong bg-surface px-space-4 text-body-strong text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+  'inline-flex min-h-12 items-center rounded-md border border-rule-strong bg-surface px-space-4 text-body-strong text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 export type AnalyticsDashboardViewProps = {
   dashboard: AnalyticsDashboard;

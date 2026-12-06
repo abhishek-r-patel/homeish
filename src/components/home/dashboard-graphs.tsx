@@ -232,7 +232,7 @@ export function ResidentGraph({ graph }: { graph: ResidentDashboardGraph }) {
         <div className="flex gap-space-2" aria-label={t('Graph type')}>
           <button
             aria-pressed={mode === 'water'}
-            className="min-h-10 rounded-md border border-rule bg-surface px-space-3 text-body-strong"
+            className="min-h-12 rounded-md border border-rule bg-surface px-space-3 text-body-strong"
             disabled={pending}
             onClick={() => changeMode('water')}
             type="button"
@@ -241,7 +241,7 @@ export function ResidentGraph({ graph }: { graph: ResidentDashboardGraph }) {
           </button>
           <button
             aria-pressed={mode === 'bills'}
-            className="min-h-10 rounded-md border border-rule bg-surface px-space-3 text-body-strong"
+            className="min-h-12 rounded-md border border-rule bg-surface px-space-3 text-body-strong"
             disabled={pending}
             onClick={() => changeMode('bills')}
             type="button"

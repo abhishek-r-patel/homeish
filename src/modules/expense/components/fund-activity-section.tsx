@@ -341,7 +341,7 @@ export function FundAllocationListSection({
                       </p>
                     ) : workspace.can_manage && !entry.month_closed ? (
                       <details>
-                        <summary className="cursor-pointer">
+                        <summary className="min-h-12 cursor-pointer content-center">
                           {t('Correct Allocation')}
                         </summary>
                         <div className="mt-space-3">
@@ -361,7 +361,7 @@ export function FundAllocationListSection({
                   </>
                 ) : workspace.can_manage && !entry.month_closed ? (
                   <details>
-                    <summary className="cursor-pointer">
+                    <summary className="min-h-12 cursor-pointer content-center">
                       {entry.suggested_fund_id
                         ? t('Review Suggested Allocation')
                         : t('Set Fund Allocation')}

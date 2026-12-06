@@ -256,7 +256,7 @@ export function TopBar({
                     </p>
                     {societyPlaces.map((place) => (
                       <button
-                        className="min-h-11 rounded-sm px-space-3 py-space-2 text-left text-body hover:bg-brand-tint"
+                        className="min-h-12 rounded-sm px-space-3 py-space-2 text-left text-body hover:bg-brand-tint"
                         disabled={switchingSociety}
                         key={`${place.societyId}-${place.unitId ?? (place.allFlats ? 'all' : place.href)}`}
                         onClick={() => switchPlace(place)}
@@ -312,21 +312,21 @@ export function TopBar({
             className={`absolute right-0 top-full z-30 mt-space-2 grid min-w-48 gap-space-1 rounded-md border p-space-2 shadow-overlay ${dark ? 'border-dev-label/30 bg-dev-bar text-surface' : 'border-rule bg-surface text-ink'}`}
           >
             <Link
-              className={`rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
+              className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
               href="/profile"
             >
               {translate('Profile')}
             </Link>
             {role === 'admin' || role === 'committee' ? (
               <Link
-                className={`rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
+                className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
                 href="/admin/whats-new"
               >
                 {translate("What's New")}
               </Link>
             ) : null}
             <Link
-              className={`rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
+              className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
               href="/login"
             >
               {translate('Sign Out')}

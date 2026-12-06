@@ -130,7 +130,7 @@ export function DomesticStaffRegistrationForm({
           name="idLastFour"
         />
       </label>
-      <label className="flex min-h-11 items-center gap-space-2 text-body">
+      <label className="flex min-h-12 items-center gap-space-2 text-body">
         <input name="policeVerified" type="checkbox" />
         {t('Police Verification Checked')}
       </label>

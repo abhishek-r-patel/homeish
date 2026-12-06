@@ -109,7 +109,7 @@ export async function InventoryWorkspace({
                 ) : null}
                 {workspace.canManage ? (
                   <details>
-                    <summary className="cursor-pointer focus-visible:outline-2 focus-visible:outline-focus">
+                    <summary className="min-h-12 cursor-pointer content-center focus-visible:outline-2 focus-visible:outline-focus">
                       {t('Manage {name}', { name: item.name })}
                     </summary>
                     <div className="mt-space-3 grid gap-space-4">

@@ -387,7 +387,7 @@ export function StatementComparisonSection({
               className="rounded-md border border-rule p-space-3"
               key={`heads-${year.financial_year_start}`}
             >
-              <summary className="cursor-pointer font-semibold">
+              <summary className="min-h-12 cursor-pointer content-center font-semibold">
                 {yearLabel(year.financial_year_start)} · {t('Heads')}
               </summary>
               {year.not_available ? (

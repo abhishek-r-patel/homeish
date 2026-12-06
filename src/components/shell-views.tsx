@@ -154,7 +154,7 @@ export function SocietyShell({
                 )}
               </span>
               <Link
-                className="min-h-11 content-center font-semibold underline underline-offset-2"
+                className="min-h-12 content-center font-semibold underline underline-offset-2"
                 href="/"
               >
                 {translate('Switch Role')}
@@ -291,7 +291,7 @@ export function DeveloperShell({
                 schedule.
               </span>
               <Link
-                className="min-h-11 content-center font-semibold underline underline-offset-2"
+                className="min-h-12 content-center font-semibold underline underline-offset-2"
                 href="/"
               >
                 Switch Role

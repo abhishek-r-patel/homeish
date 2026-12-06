@@ -33,7 +33,10 @@ export function MajorWorksSummaryView({
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
-        <Link className="text-brand underline" href="/admin/major-works">
+        <Link
+          className="inline-flex min-h-12 items-center text-brand underline"
+          href="/admin/major-works"
+        >
           {t('Back to Major Works')}
         </Link>
         <h1 className="text-title font-semibold">{t('Major Works Summary')}</h1>

@@ -124,7 +124,7 @@ export function FundInvestmentSection({
                 {fixedDeposits.can_manage ? (
                   <>
                     <details>
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Edit Fixed Deposit')}
                       </summary>
                       <div className="mt-space-3">
@@ -138,7 +138,7 @@ export function FundInvestmentSection({
                       </div>
                     </details>
                     <details>
-                      <summary className="cursor-pointer">
+                      <summary className="min-h-12 cursor-pointer content-center">
                         {t('Record Renewal')}
                       </summary>
                       <div className="mt-space-3">
@@ -161,7 +161,7 @@ export function FundInvestmentSection({
         )}
         {fixedDeposits.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">
+            <summary className="min-h-12 cursor-pointer content-center">
               {t('Add Fixed Deposit')}
             </summary>
             <div className="mt-space-3">
@@ -247,7 +247,7 @@ export function FundInvestmentSection({
                 {record.note ? <p>{record.note}</p> : null}
                 {interestRecords.can_manage ? (
                   <details>
-                    <summary className="cursor-pointer">
+                    <summary className="min-h-12 cursor-pointer content-center">
                       {t('Edit Interest Record')}
                     </summary>
                     <div className="mt-space-3">
@@ -269,7 +269,7 @@ export function FundInvestmentSection({
         )}
         {interestRecords.can_manage ? (
           <details className="mt-space-3 rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer">
+            <summary className="min-h-12 cursor-pointer content-center">
               {t('Add Interest Record')}
             </summary>
             <div className="mt-space-3">

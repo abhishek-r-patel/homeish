@@ -80,7 +80,7 @@ export function VisitorRealtimeRefresh({
               )}
       </span>
       <button
-        className="min-h-11 rounded-md border border-rule-strong px-space-3 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
+        className={`${gate ? 'min-h-14' : 'min-h-12'} rounded-md border border-rule-strong px-space-3 font-semibold focus-visible:outline-2 focus-visible:outline-focus`}
         onClick={() => router.refresh()}
         type="button"
       >

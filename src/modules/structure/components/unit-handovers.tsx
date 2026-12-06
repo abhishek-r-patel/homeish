@@ -84,7 +84,7 @@ export function UnitHandoversPanel({
         ) : null}
         {workspace.can_manage && templateAction ? (
           <details className="rounded-md border border-rule p-space-3">
-            <summary className="cursor-pointer font-semibold">
+            <summary className="min-h-12 cursor-pointer content-center font-semibold">
               {t('Handover Checklist')}
             </summary>
             <div className="mt-space-3">
@@ -140,7 +140,7 @@ export function UnitHandoversPanel({
                   <>
                     {itemsAction ? (
                       <details className="mt-space-3 min-w-0">
-                        <summary className="cursor-pointer font-semibold">
+                        <summary className="min-h-12 cursor-pointer content-center font-semibold">
                           {t('Checklist Answers')}
                         </summary>
                         <div className="mt-space-3">
@@ -153,7 +153,7 @@ export function UnitHandoversPanel({
                     ) : null}
                     {readingAction && workspace.readings.length ? (
                       <details className="mt-space-3 min-w-0">
-                        <summary className="cursor-pointer font-semibold">
+                        <summary className="min-h-12 cursor-pointer content-center font-semibold">
                           {t('Link Meter Reading')}
                         </summary>
                         <div className="mt-space-3">
