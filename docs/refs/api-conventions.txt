@@ -1,0 +1,152 @@
+
+  id: "api-conventions",
+  group: "Foundation",
+  order: 5,
+  title: "API conventions",
+  summary: "Nestora's Convex API uses predictable file paths, tenant-first arguments, consistent authorization, and bounded pagination.",
+  body: `## Function organization and naming
+
+Place backend functions under domain folders using a domain-oriented path such as convex/visitors/entries.ts. Export clear camelCase function names. The generated client reference follows the file path and exported name, for example api.visitors.entries.create.
+
+Keep queries, mutations, and actions focused on one business operation. Queries are read-only. Mutations validate and write atomically. Actions are reserved for external side effects such as Hercules Email or AI Gateway calls and should use internal functions when they need trusted database reads or writes.
+
+## Standard arguments
+
+For every society-scoped function, societyId is the first named argument in the argument schema and in the logical API contract. Validate it as a society ID. The client-supplied societyId selects the target; the function must still verify membership and record ownership server-side.
+
+Do not accept a userId argument to identify the caller. Derive the current user from ctx.auth.getUserIdentity and look up the local user by tokenIdentifier. When a function targets another user, authorize the action against that target using backend data.
+
+Use narrow, validated arguments. Enforce nonblank strings, valid numeric ranges, enum values, and cross-field business rules in the writing function, not only in the form.
+
+## Authorization sequence
+
+For a protected society operation, use a consistent order:
+
+1. Require an authenticated identity where appropriate.
+2. Resolve active membership for societyId and the allowed role set.
+3. Require the feature module for module-owned operations.
+4. Load referenced records through society-first indexes or direct IDs followed by explicit society validation.
+5. Check flat ownership, assignment, and status transitions.
+6. Perform the operation and add an audit event for sensitive changes.
+
+Return a stable error rather than silently returning data from another society. Module-disabled functions return MODULE_DISABLED even if a caller has a valid role.
+
+## Error codes
+
+| Code | Use |
+| --- | --- |
+| UNAUTHENTICATED | No signed-in Hercules Auth identity is available |
+| FORBIDDEN | Caller lacks membership, role, scope, or record-level permission |
+| NOT_FOUND | Requested record does not exist or is intentionally concealed from this caller |
+| BAD_REQUEST | Input fails shape or business validation |
+| CONFLICT | Duplicate or incompatible state, such as an already-used invite |
+| MODULE_DISABLED | Society has not enabled the required module |
+
+Use ConvexError with a short message and one of the codes above. Keep messages useful but do not disclose private data or reveal whether another society's record exists.
+
+## Pagination standard
+
+Every growing list API accepts Convex pagination options and returns the standard page, isDone, and continueCursor result. Use a default initial page size of 25 in the UI and a backend cap of 100 unless a specific workload justifies a different limit. Never exceed Convex's supported maximum.
+
+Apply every user-visible filter in the database query before pagination. Prefer society-first indexes and indexed range constraints. Never fetch an unbounded list and filter it in the browser. The frontend uses Convex's usePaginatedQuery for interactive lists and shows Load more whenever another page is available.
+
+## API tables by phase
+
+Each phase blueprint section should include a function table with these columns: Function, Type query/mutation/action, Who can call, Purpose. Include the generated API path and make module access explicit. For each function, note whether it is society-scoped, paginated, and whether it creates an audit record where relevant.
+
+## Core API surface
+
+The list below is the intended product contract. Exact names may be refined as phase-specific workflows are implemented, but authorization and society scope must remain consistent.
+
+| Function | Type query/mutation/action | Who can call | Purpose |
+| --- | --- | --- | --- |
+| societies.register | mutation | Public, with rate limiting and input validation | Create a pending self-signup society request; do not grant platform-owner permissions |
+| societies.getPublicStatus | query | Public | Return only safe public status or registration guidance for a known slug |
+| owner.listSocieties | query | Platform owner | Paginated society approval and lifecycle queue |
+| owner.approveSociety | mutation | Platform owner | Activate a pending society and create its initial admin membership according to approved onboarding data |
+| owner.rejectSociety | mutation | Platform owner | Reject a pending request with a recorded reason and audit event |
+| owner.setSocietyStatus | mutation | Platform owner | Suspend or reactivate a society and record the change |
+| owner.setModule | mutation | Platform owner | Enable or disable a registry module after checking dependencies and plan entitlements |
+| owner.listModules | query | Platform owner | Read the shared module registry and per-society settings |
+| societies.getCurrent | query | Active society member | Read safe profile data for the selected society |
+| societies.updateProfile | mutation | Society admin | Update society name, address, and approved profile fields |
+| members.invite | mutation | Society admin | Create an expiring invite and invited membership; send email through a controlled side effect |
+| members.acceptInvite | mutation | Signed-in invite recipient | Validate and consume the invite, then activate the membership |
+| members.list | query | Society admin, admin read-only | Paginated member list, with sensitive fields limited by role |
+| members.updateRole | mutation | Society admin | Change an allowed society role and write an audit event |
+| members.remove | mutation | Society admin | Remove access and preserve the membership history |
+| members.getMyMemberships | query | Signed-in user | List only the caller's active society memberships for workspace selection |
+| towers.list | query | Society admin, admin read-only | Paginated tower list for the authorized society |
+| towers.create | mutation | Society admin | Create a tower with society-local duplicate validation |
+| towers.update | mutation | Society admin | Update allowed tower fields after verifying society scope |
+| towers.archive | mutation | Society admin | Deactivate a tower without orphaning flats or occupant history |
+| flats.list | query | Society admin, admin read-only | Paginated flat records, filtered by tower or status before pagination |
+| flats.create | mutation | Society admin | Create one flat after verifying the parent tower belongs to the society |
+| flats.update | mutation | Society admin | Update flat details while preserving occupant relationships |
+| flats.bulkCreate | mutation | Society admin | Validate and create a bounded batch of flats; return row-level validation results |
+| flats.getOccupants | query | Society admin, permitted resident for own flat | Read occupant associations after verifying membership and flat scope |
+| audit.list | query | Society admin, admin read-only, controlled platform owner | Paginated, scoped audit history with sensitive metadata omitted |
+| notifications.list | query | Signed-in recipient with active society membership | Paginated notifications for the current user and society |
+| notifications.markRead | mutation | Notification recipient | Mark an owned notification as read after verifying recipient identity |
+
+For the email side effect in members.invite, keep the write and outbound send failure behavior explicit. Create the invite in a mutation, then send email through an action or a deliberate workflow; do not lose an invite silently when delivery fails. Avoid recurring retry schedules unless approved.
+
+## Naming and compatibility
+
+- Use one verb per function, such as create, update, archive, list, approve, or acceptInvite.
+- Use explicit argument names such as societyId, towerId, and paginationOpts.
+- Avoid overloading a function with unrelated modes.
+- Add optional fields before making schema fields required; plan a backfill for any later required field.
+- Do not return tokens, invite secrets, internal credentials, or private fields that the UI does not render.
+- Keep route loaders read-only because they may run on hover and in both server and browser environments.
+
+## State transitions and idempotency
+
+Mutations should describe allowed state transitions instead of accepting arbitrary status strings. For example, an invite can move from pending to accepted or revoked, but an accepted invite cannot be accepted again. Validate the current state and requested transition in the same mutation that writes it.
+
+For requests that users may repeat after a slow response, design safe retry behavior. Use stable record references or a deduplication key where a duplicate would create harm, such as duplicate payment records or multiple invite emails. Do not treat a client button's disabled state as protection against repeated calls.
+
+## Bulk operations
+
+Bulk actions must have a clear maximum batch size and validate every row on the server. For flat creation, return a bounded per-row result that identifies accepted and rejected input without exposing unrelated records. Do not silently skip invalid data. If a future import can exceed one mutation's safe write budget, split it into bounded, resumable batches with a visible progress state.
+
+## Public and private function boundaries
+
+Public registration functions accept only the information needed to request a society and return a minimal confirmation. Public callers cannot create an active society, assign themselves as platform owner, enable paid capabilities, or inspect pending requests belonging to another person.
+
+Private society functions always require an active membership. Platform owner functions independently verify the platform-owner flag and use the smallest amount of society data necessary for the platform operation. A society admin role must never satisfy an owner-only function.
+
+## Phase-specific API tables
+
+Visitor, billing, helpdesk, community, security, finance, operations, governance, growth, and AI phase sections should each document their APIs in a table with Function, Type query/mutation/action, Who can call, and Purpose. Include disabled-module errors and access boundaries for every write path.
+
+## Query, mutation, and action responsibilities
+
+- Queries return only the data needed by the caller and do not create side effects. Society queries must constrain records through the requested society and verified membership.
+- Mutations own validation and state changes. Enforce business rules, permissions, idempotency, and audit writes in the same transaction where possible.
+- Actions call external services such as Hercules Email and the AI Gateway. They do not access the database directly; use a protected query or mutation reference for data operations and keep external credentials in backend secrets.
+- Never send a success response for a state change until the authoritative mutation has completed.
+- Handle external service failure explicitly. Avoid duplicate emails or financial actions when a client retries.
+
+## Return shapes
+
+Use stable, minimal return values. A create mutation may return the new record identifier and a short status, not the full unrelated society record. A list query returns the paginated result shape. A validation workflow may return a discriminated result with accepted and rejected rows, and must not obscure errors.
+
+Private function results should contain only fields required by the current screen. Do not return raw invite code hashes, identity tokens, hidden admin notes, or private contact fields simply because they are available in the document.
+
+## Contract review checklist
+
+- Does the function name describe one operation?
+- Is societyId the first argument for a society-scoped operation?
+- Is the caller identity derived from Hercules Auth rather than a request field?
+- Does the allowed-role set match the exact action?
+- Is the module gate checked before feature data is read or written?
+- Are referenced records verified to belong to the same society?
+- Are lists indexed, filtered before pagination, and bounded?
+- Does the error identify the correction without exposing another user's data?
+- Are sensitive writes audited and safe to repeat after a network delay?
+- Does the function avoid returning fields the screen does not need?
+
+## API evolution
+
+Changing a function's argument or return shape can break deployed clients and route loaders. Prefer adding optional input fields and additive return fields when appropriate. If semantics change, update the phase blueprint table and every consumer together. Avoid aliases that permit two competing authorization paths; keep one canonical function per business action.

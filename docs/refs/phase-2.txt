@@ -1,0 +1,1111 @@
+
+  id: "phase-2",
+  group: "Phases",
+  order: 12,
+  title: "Phase 2: Community and communication",
+  summary: "Give residents and committees focused tools for announcements, decisions, shared spaces, events, discovery, discussion, and timely communication.",
+  body: `# Overview
+
+## Goals
+- Turn Nestora from an operational gate-and-billing product into the society's trusted community hub.
+- Make society-wide information discoverable, audience-aware, and measurable without exposing private resident data.
+- Provide auditable participation flows for polls, elections, bookings, events, and moderated conversations.
+- Give each resident control over optional communication channels while preserving urgent operational delivery.
+- Keep all decisions and content scoped to the active society workspace at /s/$societySlug/*.
+
+## Module list
+1. Notices and announcements
+2. Polls and voting
+3. Amenity booking
+4. Events and calendar
+5. Resident directory
+6. Forum and groups
+7. Notifications center
+
+## Build order
+1. Notices and announcements establish publishing, attachment, audience, and read-receipt patterns.
+2. Notifications center provides delivery preferences and inbox primitives used by all later modules; its preference and inbox foundations should be built alongside notices before other modules emit notifications.
+3. Polls and voting can then reuse notice audiences and notification delivery.
+4. Amenity booking follows, using existing flats and the maintenance billing module for charges.
+5. Events and calendar reuses notice publishing, notifications, RSVP patterns, and optional amenity references.
+6. Resident directory depends on core membership and flat relationships and should be shipped after privacy controls are reviewed.
+7. Forum and groups reuse membership, audience visibility, attachment handling, notifications, and moderation foundations.
+
+## Dependencies on earlier phases
+- Core societies, memberships, roles, towers, flats, invites, and society slug routing from Phase 1.
+- Visitor and gate records where a guard needs to validate a booking or event attendee at entry.
+- Maintenance billing bills, payments, and receipts for paid amenity bookings and refundable deposits.
+- Helpdesk tickets as a familiar society workflow, but community content remains separate from support cases.
+- Hercules Auth for signed-in identity, Hercules Email for email delivery, push notifications for device delivery, and Convex File Storage for end-user uploaded attachments and gallery media.
+
+## Out of scope
+- Direct messaging, chat, video calls, or external social network integrations.
+- Publicly accessible resident directories or searchable cross-society profiles.
+- Election legal advice, digital signatures, proxy voting, or identity verification beyond the signed-in membership and per-flat eligibility rules.
+- Accounting, payment capture, or refund settlement beyond adding permitted charges to the existing flat billing workflow.
+- A promise of guaranteed email or push delivery; delivery states and retry outcomes must be visible.
+
+## Shared implementation rules
+- Every society-scoped table includes societyId and has indexes whose first field is societyId. Index names begin with by_societyId, followed by remaining indexed fields.
+- Every public query, mutation, or action accepts societyId, calls requireMember(ctx, societyId, roles), and calls requireModule(ctx, societyId, moduleKey) before returning or changing module data. Role lists are least-privilege and are stated in each API table.
+- Platform owner module toggles hide the module in navigation and block all server operations when disabled. Existing records remain retained and inaccessible until re-enabled or deleted through an approved retention workflow.
+- Platform owner access is for platform configuration and support, not silent participation in society votes or resident-only content.
+- Use integer paise for all monetary amounts, ISO UTC strings for timestamps, and YYYY-MM-DD strings for calendar days.
+- Errors use UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, BAD_REQUEST, CONFLICT, or MODULE_DISABLED. Do not reveal whether another society has a matching record.
+- Derive the acting user from Hercules Auth and the membership record. Never accept a client-supplied user identity as proof of authority.
+- Store end-user-uploaded content in Convex File Storage; persist storage IDs and validate that retrieved files belong to the same society and owning record.
+
+# Notices and announcements
+
+### Purpose
+- Provide a reliable, audience-targeted place for official society updates, urgent instructions, and reference notices.
+- Let publishers verify who has seen important information without treating a read receipt as proof of agreement.
+
+### Features
+- Create drafts with title, body, optional category, audience, publication time, expiry time, urgency flag, and optional pinned state.
+- Select an audience by society, tower, flat, resident type, or a saved eligible set; validate every selected target against the same society.
+- Schedule publication for a future ISO UTC instant and allow an authorized publisher to cancel or reschedule a draft before it is published.
+- Pin active notices within the society feed; expire pins and notices automatically at the configured expiry instant.
+- Mark a notice urgent with a required short reason and an explicit confirmation step before broad delivery.
+- Attach multiple images or documents stored in Convex File Storage, with size, content-type, ownership, and society checks.
+- Show chronological notice feed, unread markers, filters, pinned notices, upcoming scheduled notices, and expired archive where permitted.
+- Capture an individual read receipt when a member opens a published notice; repeated views update lastReadAt rather than duplicating receipt rows.
+- Show publishers aggregate delivery and read totals, plus a permitted flat-level receipt list for operational follow-up.
+- Allow a publisher to edit a draft freely; editing a published notice creates a visible revision record and does not erase prior read evidence.
+- Support cancellation and archival with an audit trail; never hard-delete a notice with receipts or delivered notifications through ordinary UI.
+- Notify recipients according to notification preferences and the urgent override rules in Notifications center.
+
+### Roles and access
+| Role | Read notices | Publish and schedule | Pin or mark urgent | View receipt details | Manage society notice settings |
+|---|---|---|---|---|---|
+| Platform owner | Platform support only when explicitly authorized | No routine publishing | No routine control | No routine access | Manage platform module availability only |
+| Society admin | All society notices | Yes | Yes | Yes, within society | Yes |
+| Admin read-only | All society notices | No | No | Aggregate totals only | No |
+| Resident owner | Notices matching membership and audience | No | No | Own read state only | Manage own notification preferences |
+| Resident tenant | Notices matching membership and audience | No | No | Own read state only | Manage own notification preferences |
+| Resident family | Notices matching membership and audience | No | No | Own read state only | Manage own notification preferences |
+| Security guard | Guard-targeted and society-wide notices | No | No | Own read state only | Manage own notification preferences |
+| Housekeeping supervisor | Supervisor-targeted and society-wide notices | No | No | Own read state only | Manage own notification preferences |
+
+### User journeys
+1. A society admin opens Notices, creates a draft, writes the message, chooses the audience, and previews the recipient scope.
+2. The admin adds an attachment, selects publish now or a future time, and confirms any urgent delivery reason.
+3. The system validates society membership and module availability, saves the notice, and schedules delivery if needed.
+4. Eligible members see the notice in the society feed and receive allowed email or push delivery; urgent notices use the configured override.
+5. A resident opens the notice, reads its content, and receives a recorded read state for that membership.
+6. The admin reviews aggregate receipt progress, narrows to flats that have not read the notice, and may send a permitted reminder.
+7. At expiry, the notice leaves active feeds and is retained in the archive according to society retention policy.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/notices | Society members with read permission | Active feed, pinned items, audience-appropriate filters, unread state, and archive link |
+| /s/$societySlug/notices/new | Society admins | Draft editor, audience picker, attachment picker, schedule and urgency controls, recipient preview |
+| /s/$societySlug/notices/$noticeId | Eligible society members | Full notice, attachments, published revision, read state, and permitted actions |
+| /s/$societySlug/notices/$noticeId/receipts | Society admins | Aggregate totals and permitted flat-level read receipt report |
+| /s/$societySlug/notices/scheduled | Society admins | Scheduled drafts, publication times, edit, reschedule, and cancel actions |
+
+### Data tables
+#### notices
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key on every query and index. |
+| authorMembershipId | Id of memberships | Membership that created the notice. |
+| title | string | Required, trimmed, bounded length. |
+| body | string | Plain text or approved structured rich text; never render untrusted raw HTML. |
+| status | draft, scheduled, published, cancelled, archived | State transitions validated by mutation. |
+| audience | object | Society, tower, flat, resident-type, or explicit eligible membership targeting. |
+| urgent | boolean | Urgent channel override requires role and reason. |
+| urgentReason | optional string | Required when urgent is true. |
+| pinnedAt | optional ISO UTC string | Null when not pinned. |
+| publishAt | optional ISO UTC string | UTC publication instant for scheduled content. |
+| expiresAt | optional ISO UTC string | Must be later than publication time. |
+| publishedAt | optional ISO UTC string | Set on successful publication. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+| revision | number | Increments when a published notice is changed. |
+| archivedAt | optional ISO UTC string | Retention lifecycle marker. |
+Indexes: by_societyId_status_publishAt, by_societyId_status_pinnedAt, by_societyId_expiresAt, by_societyId_authorMembershipId.
+
+#### noticeAttachments
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| noticeId | Id of notices | Parent notice in same society. |
+| storageId | Convex storage ID | Uploaded file reference; verify ownership and availability. |
+| fileName | string | Display-safe original name. |
+| contentType | string | Allowlisted type used for safe rendering. |
+| sizeBytes | number | Enforce configured limit. |
+| sortOrder | number | Stable display order. |
+| createdAt | ISO UTC string | Attachment creation instant. |
+Indexes: by_societyId_noticeId, by_societyId_storageId.
+
+#### noticeReceipts
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| noticeId | Id of notices | Parent in same society. |
+| membershipId | Id of memberships | Reader membership; not a client-asserted identity. |
+| firstReadAt | ISO UTC string | First successful open. |
+| lastReadAt | ISO UTC string | Updated on later opens. |
+| readCount | number | Bounded or omitted if not needed; never used as proof of consent. |
+Indexes: by_societyId_noticeId, by_societyId_membershipId, by_societyId_noticeId_membershipId with uniqueness enforced in mutation logic.
+
+#### noticeRevisions
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| noticeId | Id of notices | Parent in same society. |
+| revision | number | Monotonically increasing per notice. |
+| title, body, audience | prior values | Snapshot needed to show edit history. |
+| editorMembershipId | Id of memberships | Authorized editor. |
+| changedAt | ISO UTC string | Revision creation instant. |
+Indexes: by_societyId_noticeId, by_societyId_noticeId_revision.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| notices.items.list | Query | Society members with notice read permission | Return bounded, audience-filtered active notices and cursor metadata. |
+| notices.items.get | Query | Eligible society member | Return one visible notice and its safe attachment metadata. |
+| notices.items.create | Mutation | Society admin | Create a validated draft. |
+| notices.items.updateDraft | Mutation | Society admin who authored it, or society admin | Update a draft before publication. |
+| notices.items.schedule | Mutation | Society admin | Set future publication and expiry instants. |
+| notices.items.publish | Mutation | Society admin | Publish now, create revision, and enqueue recipient delivery. |
+| notices.items.cancel | Mutation | Society admin | Cancel a scheduled item or archive an active notice with reason. |
+| notices.items.setPinned | Mutation | Society admin | Pin or unpin within society. |
+| notices.items.markUrgent | Mutation | Society admin | Set urgency and required reason with audit record. |
+| notices.items.markRead | Mutation | Eligible society member | Upsert the reader's own receipt. |
+| notices.receipts.list | Query | Society admin | Return paginated receipt details limited to the same society. |
+| notices.attachments.add | Mutation | Society admin | Attach a validated Convex File Storage object to a draft. |
+| notices.attachments.remove | Mutation | Society admin | Remove an attachment from a draft or approved revision flow. |
+Every handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "notices") before data access or mutation; internal scheduled publication revalidates scope, module state, and status before acting.
+
+### Notifications triggered
+- Notice published: in-app inbox entry, then email and push according to recipient preferences.
+- Urgent notice published: in-app and urgent email/push delivery using the declared override policy; record each channel outcome.
+- Scheduled publication cancelled or changed: notify only admins who opted into management alerts.
+- Optional read reminder: send only to eligible memberships without a receipt and respect reminder throttles.
+- Expiry: no recipient alert by default; optional admin summary if configured.
+
+### Edge cases and rules
+- A user with multiple active society memberships sees only the audience that matches the selected workspace and current membership.
+- A membership removed after publication cannot use a stale URL to read the notice or add a receipt.
+- Audience expansion or reduction on a published notice creates a revision; do not silently broaden exposure.
+- A scheduled item whose module is disabled does not publish. It remains paused and admins receive an in-app explanation.
+- Expired and cancelled items cannot be pinned, edited as active content, or used to create new receipts.
+- A failed push or email delivery does not roll back notice publication; delivery status is retriable and auditable.
+- Read totals count eligible memberships, not flats, unless the report explicitly labels a flat-level rollup.
+- Attachment URLs are never accepted as proof of society ownership; validate storage references server-side.
+
+### Done criteria
+- [ ] Society admins can draft, target, preview, schedule, publish, pin, and expire notices.
+- [ ] Members see only notices allowed by their current membership and audience.
+- [ ] Read receipts are idempotent per notice and membership and are not represented as consent.
+- [ ] Urgent delivery requires an authorized role and a reason and records each delivery outcome.
+- [ ] All notice tables and functions enforce society scope and module state.
+- [ ] Society module disablement hides routes and blocks direct query and mutation calls.
+- [ ] Attachments are stored in Convex File Storage and are validated against society and notice ownership.
+- [ ] Empty, loading, archived, scheduled, expired, and delivery-failure states are understandable.
+
+# Polls and voting
+
+### Purpose
+- Let a society gather accountable opinions and conduct controlled per-flat decisions with transparent eligibility and results.
+- Separate informal polls from election workflows so that ballot privacy, nominations, quorum, and exports are explicit.
+
+### Features
+- Create a poll with question, description, one or more options, open and close instants, eligible audience, and result visibility policy.
+- Support named votes where the voter's eligible flat and membership are recorded, and anonymous votes where ballot choices are stored without a direct membership link.
+- Enforce one vote per eligible flat per poll, with an explicit method for a flat to choose or change its submitted ballot before closing.
+- Count eligible flats for quorum at opening using a persisted eligibility snapshot, excluding revoked or ineligible memberships according to the configured rule.
+- Show participation rate and quorum status without exposing choices before the configured reveal time.
+- Add election mode with nomination opening and closing dates, candidate profile statement, eligibility validation, and admin review.
+- Allow elections to define nomination limits, ballot options, and permitted vote count per flat.
+- Publish results only after close and according to named or anonymous visibility settings.
+- Export results as a downloadable, society-scoped file with summary counts and audit metadata; include identifiable voter detail only for named polls and authorized roles.
+- Send opening, closing-soon, and results notifications with configurable recipient preferences.
+- Preserve a tamper-evident audit trail for poll settings, eligibility snapshot, ballot changes, and result publication.
+
+### Roles and access
+| Role | View eligible poll | Cast flat vote | Create poll or election | Review nominations | View identified results | Export |
+|---|---|---|---|---|---|---|
+| Platform owner | No routine ballot access | No | No | No | No | No |
+| Society admin | Yes | Only if also an eligible resident | Yes | Yes | Named poll only as configured | Yes, subject to result policy |
+| Admin read-only | Eligible society polls | No | No | Read-only where permitted | Aggregate only | No |
+| Resident owner | Eligible polls for own flat | One ballot for own flat | No | Nominate self if eligible | Published results | No |
+| Resident tenant | Eligible polls for own flat when configured | One ballot for own flat when configured | No | Nominate self if eligible | Published results | No |
+| Resident family | Eligible polls only if society policy grants household eligibility | No by default | No | No by default | Published results | No |
+| Security guard | Polls explicitly targeted to staff | No by default | No | No | Published public-to-society results | No |
+| Housekeeping supervisor | Polls explicitly targeted to staff | No by default | No | No | Published public-to-society results | No |
+
+### User journeys
+1. An admin chooses Poll or Election, sets the question, audience, options, opening and closing times, and result privacy rules.
+2. For an election, the admin enables nominations, supplies eligibility requirements, and opens nomination submission.
+3. Eligible candidates submit a statement and optional approved photo; an admin verifies eligibility and publishes the slate.
+4. At opening, the system freezes the eligible flat snapshot and sends opening notifications.
+5. A resident reviews the ballot, confirms their flat context, selects permitted options, and submits once for that flat.
+6. The system confirms submission without revealing another flat's vote; a permitted replacement ballot supersedes the prior ballot before close.
+7. After closing, the system calculates participation, quorum, and results and presents them only under the selected release policy.
+8. An authorized admin exports an audit-labeled results file and shares the published summary through a notice if desired.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/polls | Society members | Open, upcoming, and closed polls filtered by eligibility and visibility |
+| /s/$societySlug/polls/new | Society admins | Poll builder, eligibility and privacy settings, schedule, and preview |
+| /s/$societySlug/polls/$pollId | Eligible members and admins | Question, options, ballot or results based on state and access |
+| /s/$societySlug/polls/$pollId/nominate | Eligible residents | Nomination form, eligibility notes, and submission status |
+| /s/$societySlug/polls/$pollId/admin | Society admins | Eligibility snapshot, nomination review, audit timeline, and close controls |
+| /s/$societySlug/polls/$pollId/results | Allowed members and admins | Results, quorum state, disclosure notice, and approved export action |
+
+### Data tables
+#### polls
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| title, question, description | string | User-facing poll copy. |
+| mode | poll or election | Election enables nomination and candidate rules. |
+| status | draft, nominations, scheduled, open, closed, resultsPublished, cancelled | State transitions are server-validated. |
+| options | bounded array of option records | Labels and stable option IDs; limit option count. |
+| eligibilityRule | object | Resident types, flats, and flat voting policy. |
+| resultVisibility | object | Aggregate release time and whether named details are allowed. |
+| anonymous | boolean | Anonymous ballot separation required when true. |
+| opensAt, closesAt | ISO UTC strings | Close strictly after open. |
+| quorumPercent | optional number | Range 0 to 100. |
+| eligibleFlatCount | number | Frozen at opening based on eligibility snapshot. |
+| creatorMembershipId | Id of memberships | Admin creator. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status_opensAt, by_societyId_closesAt, by_societyId_creatorMembershipId.
+
+#### pollEligibility
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| pollId | Id of polls | Parent poll. |
+| flatId | Id of flats | One eligibility record per flat. |
+| eligible | boolean | Frozen eligibility result. |
+| eligibleResidentTypes | bounded array | Auditable rule outcome, not sensitive identity. |
+| capturedAt | ISO UTC string | Snapshot instant. |
+Indexes: by_societyId_pollId, by_societyId_pollId_flatId.
+
+#### pollBallots
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| pollId | Id of polls | Parent poll. |
+| flatId | Id of flats | Enforces per-flat voting. |
+| namedMembershipId | optional Id of memberships | Present only for named ballots. |
+| encrypted or separated choice payload | object | Anonymous choice stored without direct membership linkage; do not claim cryptographic secrecy unless implemented. |
+| submittedAt | ISO UTC string | Last accepted ballot time. |
+| revision | number | Increment on valid replacement before close. |
+Indexes: by_societyId_pollId, by_societyId_pollId_flatId, by_societyId_pollId_namedMembershipId.
+
+#### pollNominations
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| pollId | Id of polls | Election parent. |
+| flatId | Id of flats | Candidate's eligible flat. |
+| nomineeMembershipId | Id of memberships | Candidate identity for nomination review. |
+| statement | string | Bounded plain text. |
+| status | submitted, approved, rejected, withdrawn | Admin-reviewed state. |
+| submittedAt | ISO UTC string | Submission time. |
+| reviewedByMembershipId | optional Id of memberships | Reviewer and decision audit. |
+| reviewedAt | optional ISO UTC string | Review time. |
+Indexes: by_societyId_pollId, by_societyId_pollId_status, by_societyId_nomineeMembershipId.
+
+#### pollAuditEvents
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| pollId | Id of polls | Parent. |
+| actorMembershipId | Id of memberships | Authenticated actor. |
+| eventType | string | Allowlisted lifecycle and configuration action. |
+| details | object | Minimal audit details; never store anonymous ballot choice here. |
+| occurredAt | ISO UTC string | Event time. |
+Indexes: by_societyId_pollId, by_societyId_pollId_occurredAt.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| polls.items.list | Query | Society members | List only records visible to current membership. |
+| polls.items.get | Query | Eligible member or admin | Load poll state and current member's flat eligibility. |
+| polls.items.create | Mutation | Society admin | Create validated poll or election draft. |
+| polls.items.update | Mutation | Society admin | Edit a draft or permitted future poll. |
+| polls.items.open | Mutation | Society admin or controlled scheduler | Snapshot eligibility and open ballots after revalidation. |
+| polls.items.close | Mutation | Society admin or controlled scheduler | Close ballot acceptance idempotently. |
+| polls.ballots.cast | Mutation | Eligible resident for own flat | Cast or replace one flat ballot before close. |
+| polls.nominations.submit | Mutation | Eligible resident candidate | Submit a nomination for an election. |
+| polls.nominations.review | Mutation | Society admin | Approve, reject, or return nomination with reason. |
+| polls.results.get | Query | Eligible member after release, or authorized admin | Calculate or return allowed results and quorum state. |
+| polls.results.export | Action | Society admin | Generate a scoped export with disclosure controls and audit event. |
+| polls.items.publishResults | Mutation | Society admin | Make results visible under configured release policy. |
+Every handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "polls"). Mutations validate current membership, frozen flat eligibility, poll status, and allowed ballot count; anonymous ballot handlers never accept arbitrary flat or membership IDs as authority.
+
+### Notifications triggered
+- Poll or nomination window opens: in-app entry and optional email/push for eligible members.
+- Closing reminder: sent only to eligible flats without a ballot, subject to quiet hours and reminder limits.
+- Nomination submitted or reviewed: notify candidate and appropriate administrators.
+- Poll closes and results publish: notify the configured audience with a link to allowed result detail.
+- Cancellation or schedule change: notify affected eligible members and preserve the reason.
+
+### Edge cases and rules
+- A flat with multiple residents has one ballot by default; society policy determines which resident types may submit, and a valid later submission replaces the earlier ballot.
+- Membership changes after opening do not silently alter the frozen eligibility snapshot; admins must cancel and recreate when eligibility materially changes.
+- Anonymous polls cannot expose voter names through result queries, logs, exports, notifications, or audit details.
+- Named polls disclose individual choices only to permitted roles and only after the configured disclosure time.
+- A ballot submitted at or after closesAt is rejected even if the browser still shows the poll as open.
+- Quorum uses eligible flats as denominator and submitted eligible flat ballots as numerator; report both counts and percentage.
+- An election with no approved candidates cannot open voting; a poll with insufficient options cannot publish.
+- Export files are scoped, access logged, and expire or follow the society retention policy.
+
+### Done criteria
+- [ ] Society admins can configure, schedule, open, close, and cancel polls and elections.
+- [ ] Election nominations have eligibility review and auditable approval outcomes.
+- [ ] Server rules enforce one eligible ballot per flat and replacement only before close.
+- [ ] Anonymous results do not reveal voter-to-choice linkage through any surface.
+- [ ] Quorum and result release behavior match the saved policy and eligibility snapshot.
+- [ ] Exports are permission-checked, society-scoped, and audited.
+- [ ] Disabled polls module blocks direct function access and hides module routes.
+
+# Amenity booking
+
+### Purpose
+- Let residents reserve shared spaces fairly, understand local rules, and manage approvals, charges, deposits, and attendance.
+- Give society staff a clear view of capacity and check-in without exposing unrelated household details.
+
+### Features
+- Maintain amenity profiles with name, location, description, operating days, booking horizon, slot duration, capacity, rules, and status.
+- Define slots with start and end instants, capacity, blackout dates, booking limits per flat, and optional approval requirements.
+- Support resident booking requests, admin approval or rejection, cancellation windows, waitlists, and promotion when capacity becomes available.
+- Configure free bookings, fixed charges, variable deposits, or both using integer paise and INR currency.
+- For paid bookings, create a charge against the flat through the existing maintenance billing module; do not create a second payment ledger.
+- Track deposit amount and refund status as a booking obligation; actual refund handling follows the established billing/payment workflow.
+- Present rules and cancellation consequences before confirmation and require explicit acknowledgement where society policy specifies it.
+- Allow residents to manage their flat booking within a configurable monthly or rolling limit.
+- Provide guard check-in and check-out against an active booking with limited booking details and a timestamped audit record.
+- Provide admin calendars, conflict visibility, approval queues, occupancy summaries, blackout controls, and cancellation reasons.
+- Support check-in QR or booking code as a convenience only; staff must verify current booking state server-side.
+
+### Roles and access
+| Role | Browse availability | Book for own flat | Approve or configure | View booking list | Guard check-in |
+|---|---|---|---|---|---|
+| Platform owner | No routine booking access | No | Platform toggle only | No routine access | No |
+| Society admin | All amenities and slots | Only as resident if eligible | Yes | Full society operations view | Yes |
+| Admin read-only | Availability and permitted summaries | No | No | Read-only operational view | No |
+| Resident owner | Public-to-residents amenity details | Yes for own flat | No | Own flat bookings | No |
+| Resident tenant | Public-to-residents amenity details | Yes for own flat where policy permits | No | Own flat bookings | No |
+| Resident family | Amenity details | Only if society policy permits | No | Own flat bookings where eligible | No |
+| Security guard | Minimum check-in details | No | No | Current shift's necessary bookings only | Yes |
+| Housekeeping supervisor | Amenity schedule where needed for operations | No | No | Relevant cleaning schedule only | No |
+
+### User journeys
+1. An admin creates an amenity, sets operating rules, time slots, capacity, blackout periods, charges, deposit, and approval requirements.
+2. A resident selects a date and slot, reviews rules and price, chooses the eligible flat context, and submits a booking request.
+3. The server checks society membership, module status, flat eligibility, capacity, duplicate overlap, and booking limits atomically.
+4. If approval is required, the booking enters pending status; otherwise it is confirmed and any charge is added to the flat bill through billing.
+5. An approver accepts or rejects a pending request with an optional reason; the resident receives the result.
+6. If a confirmed booking is cancelled within policy, billing receives the appropriate charge or deposit adjustment and the next waitlisted flat may be offered the slot.
+7. On the booking day, a guard finds or scans the booking, confirms its current state, and records check-in or check-out.
+8. Admins review attendance, cancellations, waitlist movement, and usage summaries.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/amenities | Society members | Amenity catalogue, rules, availability, and current status |
+| /s/$societySlug/amenities/$amenityId | Eligible residents | Amenity details, calendar, price, rules, and booking limits |
+| /s/$societySlug/amenities/$amenityId/book | Eligible residents | Slot selection, flat context, terms acknowledgement, and confirmation |
+| /s/$societySlug/bookings | Residents | Own-flat upcoming and past bookings, cancellations, waitlist state |
+| /s/$societySlug/amenities/admin | Society admins | Amenity setup, slot rules, blackout dates, approval queue, and usage |
+| /s/$societySlug/guard/bookings | Security guards | Search or scan limited current booking data and check-in controls |
+
+### Data tables
+#### amenities
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| name, description, location | string | Society-visible catalogue details. |
+| rules | bounded array of strings | Clear use and cancellation rules. |
+| capacity | number | Positive maximum occupancy or bookings. |
+| slotDurationMinutes | number | Bounded by society policy. |
+| operatingSchedule | object | Local operating days and hours; convert actual slot instants to UTC. |
+| bookingHorizonDays | number | Maximum future booking range. |
+| approvalRequired | boolean | Whether requests require admin approval. |
+| chargePaise, depositPaise | nonnegative integer | INR amounts; do not store floating-point money. |
+| active | boolean | Inactive amenities cannot accept new bookings. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_active, by_societyId_name.
+
+#### amenitySlots
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| amenityId | Id of amenities | Parent amenity. |
+| startsAt, endsAt | ISO UTC strings | End after start; no overlapping active slot rules. |
+| capacity | number | Slot capacity, no greater than configured maximum. |
+| status | open, blocked, closed | Slot acceptance state. |
+| createdAt | ISO UTC string | Creation instant. |
+Indexes: by_societyId_amenityId_startsAt, by_societyId_startsAt, by_societyId_status_startsAt.
+
+#### amenityBookings
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| amenityId, slotId | Ids of amenities and amenitySlots | Both belong to same society. |
+| flatId | Id of flats | Booking beneficiary flat. |
+| requesterMembershipId | Id of memberships | Authenticated requester with flat permission. |
+| status | pending, confirmed, waitlisted, rejected, cancelled, checkedIn, completed | Validated state machine. |
+| guestCount | number | Must not exceed slot capacity or policy. |
+| chargePaise, depositPaise | nonnegative integers | Snapshot of booking price in paise. |
+| billId | optional Id of bills | Link to existing billing charge when applicable. |
+| cancellationReason | optional string | Required for admin cancellation. |
+| termsAcceptedAt | optional ISO UTC string | Evidence that rules were shown and accepted. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_slotId_status, by_societyId_flatId_startsAt, by_societyId_requesterMembershipId.
+
+#### amenityWaitlist
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| slotId | Id of amenitySlots | Parent slot. |
+| flatId | Id of flats | Eligible household. |
+| membershipId | Id of memberships | Requesting member. |
+| position | number | Maintained atomically when moved or offered. |
+| status | waiting, offered, accepted, expired, removed | Offer expiry is explicit. |
+| createdAt, expiresAt | ISO UTC strings | Offer window and queue creation time. |
+Indexes: by_societyId_slotId_status, by_societyId_slotId_position, by_societyId_flatId.
+
+#### amenityCheckIns
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| bookingId | Id of amenityBookings | Parent booking. |
+| guardMembershipId | Id of memberships | Current authorized guard. |
+| action | checkIn or checkOut | State transition. |
+| occurredAt | ISO UTC string | Server time. |
+| note | optional string | Bounded operational note. |
+Indexes: by_societyId_bookingId, by_societyId_guardMembershipId_occurredAt.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| amenities.catalog.list | Query | Society members | List active amenity profiles. |
+| amenities.slots.list | Query | Eligible residents | Return available slots for a date range. |
+| amenities.bookings.create | Mutation | Eligible resident | Atomically reserve capacity or join waitlist. |
+| amenities.bookings.cancel | Mutation | Requesting resident for own flat, or admin | Apply policy, update capacity, and progress waitlist. |
+| amenities.bookings.listMine | Query | Resident | List only bookings for flats the current member may access. |
+| amenities.bookings.review | Mutation | Society admin | Approve or reject a pending booking. |
+| amenities.bookings.checkIn | Mutation | Security guard or society admin | Validate active booking and record check-in. |
+| amenities.bookings.checkOut | Mutation | Security guard or society admin | Record check-out and complete the visit. |
+| amenities.admin.saveAmenity | Mutation | Society admin | Create or update amenity rules and pricing. |
+| amenities.admin.saveSlots | Mutation | Society admin | Create or block a bounded range of slots. |
+| amenities.waitlist.respond | Mutation | Offered flat member | Accept or decline a time-limited slot offer. |
+| amenities.billing.addCharge | Internal mutation path invoked by authorized booking workflow | Booking workflow | Add paise charge or deposit obligation to the existing flat billing module. |
+Every external handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "amenities"); the billing integration additionally validates the billing module and must be idempotent for each booking charge.
+
+### Notifications triggered
+- Booking received, confirmed, rejected, cancelled, or moved to waitlist: in-app alert and optional email/push.
+- Approval queue item: notify society admins who opted into operational alerts.
+- Waitlist offer: notify the next eligible flat with a clear expiry instant.
+- Upcoming booking reminder: notify the booking household; do not expose household identity to other residents.
+- Charge or deposit added: link to the existing bill and receipt workflow, not a parallel payment flow.
+- Guard check-in: optional resident confirmation and admin activity feed entry.
+
+### Edge cases and rules
+- Capacity checks and booking inserts must occur in one mutation to prevent simultaneous overbooking.
+- A flat cannot hold overlapping active bookings for the same amenity unless society policy explicitly allows it.
+- A cancelled booking frees capacity exactly once; retrying cancellation cannot duplicate a bill adjustment or waitlist offer.
+- Paid charges use integer paise and the existing billing module; if billing is disabled, paid booking creation is blocked with MODULE_DISABLED.
+- A slot uses an explicit society timezone for calendar display and recurring operating hours; stored instants remain ISO UTC.
+- A guard can see only the minimum data needed to validate the booking, not payment history, resident contact details, or other bookings.
+- Waitlist positions are not promised until a slot offer is issued; expired offers move to the next eligible flat.
+- Booking limits are computed from bounded, indexed records or maintained counters when volume requires it.
+- A disabled amenity or module prevents new access and check-in but preserves prior billing and audit records.
+
+### Done criteria
+- [ ] Residents can browse availability, book for an eligible flat, cancel within policy, and view booking status.
+- [ ] Capacity and duplicate-booking rules are enforced atomically.
+- [ ] Approval, waitlist offer, acceptance, expiry, and promotion work without duplicate state changes.
+- [ ] Paid bookings use the existing billing flow and paise amounts; no second payment ledger exists.
+- [ ] Guards can check in and out while receiving only necessary booking details.
+- [ ] Admins can manage amenities, schedules, blackouts, rules, deposits, and approvals.
+- [ ] Direct API calls are blocked when the society module or required billing module is disabled.
+
+# Events and calendar
+
+### Purpose
+- Make society activities easy to discover, plan, and staff through one calendar and participation workflow.
+- Support resident attendance, contributions, volunteering, and event galleries with clear privacy boundaries.
+
+### Features
+- Create events with title, description, location, start and end instants, audience, organizer, and publish status.
+- Display a society calendar with month, list, and upcoming views; filter by category and audience.
+- Allow eligible residents to RSVP with attendee head count, optional household notes, and editable response until cutoff.
+- Set attendee capacity, waitlist behavior, RSVP cutoff, and whether guests are permitted.
+- Collect optional contributions as a declared amount or commitment; financial collection routes through the approved existing billing process when enabled.
+- Publish volunteer roles, required head count, shift times, signup limits, and organizer contact route.
+- Provide an admin roster for RSVPs, volunteer assignments, attendance, and event updates.
+- Add an event gallery using Convex File Storage media with consent prompts and society-scoped moderation.
+- Link an event to an amenity booking only when both modules are enabled and the organizer has permissions.
+- Send change and cancellation alerts only to affected RSVP recipients, assigned volunteers, and relevant admins.
+- Allow past events to move to an archive while preserving registrations and gallery permissions.
+
+### Roles and access
+| Role | View events | RSVP | Create or edit | Manage volunteers | Add gallery media | Moderate gallery |
+|---|---|---|---|---|---|---|
+| Platform owner | No routine event access | No | No | No | No | No |
+| Society admin | All society events | Only if resident-eligible | Yes | Yes | Yes | Yes |
+| Admin read-only | Published society events | No | No | Read-only roster when permitted | No | No |
+| Resident owner | Audience-eligible events | Yes for own household | No | Sign up for own self | Yes if event permits | Report content |
+| Resident tenant | Audience-eligible events | Yes for own household | No | Sign up for own self | Yes if event permits | Report content |
+| Resident family | Audience-eligible events | If society policy permits | No | Sign up for own self | Yes if event permits | Report content |
+| Security guard | Events relevant to gate or shift | No | No | No | No | No |
+| Housekeeping supervisor | Events relevant to assigned operations | No | No | No | No | No |
+
+### User journeys
+1. An admin creates an event, sets audience, time, location, capacity, RSVP rules, volunteer roles, and optional contribution details.
+2. The admin publishes the event and eligible residents receive an in-app notice plus their permitted email or push delivery.
+3. A resident opens the event, enters an attendee head count, reviews any rules or contribution request, and submits an RSVP.
+4. When capacity is reached, the next eligible resident may join a waitlist and receives an offer if a place opens.
+5. A resident signs up for a volunteer shift; the system checks role capacity and confirms or waitlists the signup.
+6. The organizer updates event details or cancels; affected participants receive a clear explanation and revised details.
+7. After the event, authorized members upload approved gallery media, while residents can report content that violates society rules.
+8. The admin archives the event and reviews attendance, volunteer participation, contributions status, and gallery reports.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/calendar | Society members | Calendar and list views with audience-aware event details |
+| /s/$societySlug/events | Society members | Upcoming, past, and category-filtered events |
+| /s/$societySlug/events/new | Society admins | Event editor, audience, schedule, RSVP, volunteer, and contribution setup |
+| /s/$societySlug/events/$eventId | Eligible members | Event details, RSVP, volunteer signups, updates, and gallery |
+| /s/$societySlug/events/$eventId/admin | Society admins | Attendee roster, waitlists, volunteer shifts, attendance, reports |
+| /s/$societySlug/events/$eventId/gallery | Eligible members | Approved event gallery, upload flow, and report action |
+
+### Data tables
+#### events
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| title, description, location | string | Bounded, safe display content. |
+| status | draft, published, cancelled, completed, archived | Validated lifecycle. |
+| audience | object | Society, tower, flat, or resident-type scope. |
+| startsAt, endsAt | ISO UTC strings | End after start. |
+| timezone | string | IANA zone used for calendar display and recurring interpretation. |
+| rsvpClosesAt | optional ISO UTC string | Cannot be later than start without explicit policy. |
+| capacity | optional number | Maximum attendee count. |
+| allowGuests | boolean | Guest count constrained by policy. |
+| organizerMembershipId | Id of memberships | Responsible organizer. |
+| amenityBookingId | optional Id of amenityBookings | Valid only when amenity module is active. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status_startsAt, by_societyId_organizerMembershipId, by_societyId_amenityBookingId.
+
+#### eventRsvps
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| eventId | Id of events | Parent event. |
+| flatId | Id of flats | Household associated with RSVP. |
+| membershipId | Id of memberships | Member who submitted. |
+| response | attending, notAttending, waitlisted | Current response. |
+| headCount | number | Includes resident and permitted guest count. |
+| notes | optional string | Private to organizer and member. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_eventId, by_societyId_eventId_response, by_societyId_flatId, by_societyId_membershipId.
+
+#### eventVolunteerRoles
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| eventId | Id of events | Parent event. |
+| title, description | string | Role requirements. |
+| startsAt, endsAt | ISO UTC strings | Volunteer shift. |
+| capacity | number | Maximum confirmed volunteers. |
+| active | boolean | Closed roles accept no new signups. |
+Indexes: by_societyId_eventId, by_societyId_eventId_active.
+
+#### eventVolunteerSignups
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| roleId | Id of eventVolunteerRoles | Parent role. |
+| membershipId | Id of memberships | Volunteer. |
+| status | confirmed, waitlisted, cancelled | Server-managed state. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_roleId_status, by_societyId_membershipId.
+
+#### eventGalleryMedia
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| eventId | Id of events | Parent event. |
+| storageId | Convex storage ID | Validated upload reference. |
+| uploaderMembershipId | Id of memberships | Authenticated uploader. |
+| status | pending, approved, hidden, removed | Moderation state. |
+| caption | optional string | Bounded plain text. |
+| createdAt, reviewedAt | ISO UTC strings | Upload and moderation times. |
+Indexes: by_societyId_eventId_status, by_societyId_uploaderMembershipId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| events.items.list | Query | Society members | List events visible to current membership. |
+| events.items.get | Query | Eligible member | Return event and permitted participation state. |
+| events.items.create | Mutation | Society admin | Create event draft with validated schedule and scope. |
+| events.items.update | Mutation | Society admin | Edit event and record impactful changes. |
+| events.items.publish | Mutation | Society admin | Publish event and notify audience. |
+| events.items.cancel | Mutation | Society admin | Cancel event and notify affected participants. |
+| events.rsvps.respond | Mutation | Eligible resident | Create or update RSVP and head count. |
+| events.volunteers.signup | Mutation | Eligible resident | Reserve volunteer capacity or join waitlist. |
+| events.volunteers.cancel | Mutation | Signup owner or admin | Cancel signup and promote eligible waitlist member. |
+| events.gallery.add | Mutation | Eligible event member | Link validated Convex File Storage media. |
+| events.gallery.moderate | Mutation | Society admin | Approve, hide, or remove gallery media with audit. |
+| events.reports.create | Mutation | Society member | Report event or gallery content for review. |
+Every handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "events"); linked amenity actions also requireModule for amenities, while any contribution billed to a flat requires the billing module and idempotent charge creation.
+
+### Notifications triggered
+- Event published, updated, or cancelled: notify audience or existing participants according to change severity.
+- RSVP confirmation, waitlist offer, and promotion: notify the submitting membership.
+- Volunteer signup, reminder, and shift change: notify assigned volunteers and organizer.
+- Gallery media approved or hidden: notify uploader with moderation outcome.
+- RSVP cutoff and event reminder: send to confirmed attendees and relevant volunteers only.
+- Contribution charge: direct the household to the existing billing experience without including sensitive payment detail in push content.
+
+### Edge cases and rules
+- A head count is positive and respects event capacity, flat policy, and guest limits; concurrent RSVP updates must not exceed capacity.
+- A member cannot RSVP on behalf of a flat they no longer belongs to or is not authorized to represent.
+- Event edits that change time, location, or capacity create an audit entry and notify affected attendees.
+- A contribution is not a payment-provider checkout; any bill item uses the Phase 1 billing module and remains visible through its normal receipt flow.
+- Uploads require an eligible event membership and valid storage reference; an event gallery cannot expose media after access is revoked.
+- Cancellation keeps the event and participation records for audit; do not silently delete RSVP history.
+- A linked amenity booking cannot proceed when amenities are disabled, even if the event remains available.
+
+### Done criteria
+- [ ] Admins can publish and manage events with calendar, RSVP, capacity, and volunteer workflows.
+- [ ] Resident views respect audience targeting and current membership access.
+- [ ] RSVP and volunteer capacity remain correct during simultaneous submissions.
+- [ ] Notifications distinguish event changes, reminders, waitlists, and volunteer shifts.
+- [ ] Gallery uploads use Convex File Storage and moderation/reporting controls.
+- [ ] Contributions and amenity references use their respective existing modules and block when dependencies are disabled.
+
+# Resident directory
+
+### Purpose
+- Help residents find neighbors and authorized society contacts without turning private household details into public information.
+- Let each member control which profile fields are visible and to whom.
+
+### Features
+- Provide an opt-in directory profile based on existing membership and flat records; do not create a second identity system.
+- Offer field-level visibility settings for display name, flat, phone, email, household role, and optional introduction.
+- Make visibility choices independently configurable for same-flat household members, society members, committee, and emergency-only access.
+- Let residents opt out of discovery while retaining required operational records in core membership tables.
+- Display committee contacts and emergency contacts as separate, society-admin-managed contact collections with review dates.
+- Provide search by resident name, tower, flat, and committee role only within the active society and only across visible fields.
+- Avoid exposing resident profile details to guards or other operational roles unless a specific emergency policy grants limited access.
+- Allow a resident to preview their directory card as another eligible member would see it.
+- Record profile visibility changes and contact verification status without retaining unnecessary access logs indefinitely.
+- Allow admins to invite members who lack an opt-in directory profile without auto-enabling their visibility.
+
+### Roles and access
+| Role | View directory | Edit profile | View committee contacts | View emergency contacts |
+|---|---|---|---|---|
+| Platform owner | No routine resident details | No | No | No, unless a documented support escalation authorizes it |
+| Society admin | Visible fields and operationally necessary contacts | No resident impersonation | Yes | Yes for emergency administration |
+| Admin read-only | Visible society directory fields | No | Yes if configured public to admins | Masked or no access by default |
+| Resident owner | Visible fields for own society | Own profile and preferences | Yes | Emergency-only access as policy permits |
+| Resident tenant | Visible fields for own society | Own profile and preferences | Yes | Emergency-only access as policy permits |
+| Resident family | Visible fields for own society | Own profile and preferences | Yes | Emergency-only access as policy permits |
+| Security guard | No general directory | No | Gate-relevant contacts only if explicitly configured | Minimum on-duty emergency contacts only |
+| Housekeeping supervisor | No general directory | No | No by default | No by default |
+
+### User journeys
+1. A resident opens Directory and is shown the privacy choices before creating a profile visible to other members.
+2. The resident selects fields and visibility audiences, previews the result, and saves preferences.
+3. A neighbor searches within the active society and sees only opted-in fields that match the selected visibility audience.
+4. A resident updates or withdraws visibility; changes take effect immediately for subsequent queries.
+5. A society admin updates committee or emergency contact records, confirms current contact permission, and sets a review date.
+6. During a permitted emergency, an authorized role opens the minimal emergency contact view and the access is logged with reason where policy requires it.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/directory | Society members | Searchable opt-in directory with visibility-aware cards |
+| /s/$societySlug/directory/profile | Residents | Own profile editor, field-level visibility, preview, and opt-out |
+| /s/$societySlug/committee | Society members | Committee names and contact methods approved for display |
+| /s/$societySlug/admin/contacts | Society admins | Committee and emergency contact management, verification, review dates |
+| /s/$societySlug/guard/emergency-contacts | Authorized guards | Minimal current emergency contact view with reason and access log |
+
+### Data tables
+#### directoryProfiles
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| membershipId | Id of memberships | Current membership owner. |
+| displayName | optional string | Member-selected display label. |
+| introduction | optional string | Bounded plain text. |
+| visibility | object | Visibility per field and audience; secure defaults are private. |
+| optedIn | boolean | False by default until explicit resident action. |
+| updatedAt | ISO UTC string | Last preference update. |
+Indexes: by_societyId_optedIn, by_societyId_membershipId.
+
+#### societyContacts
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| contactType | committee or emergency | Distinct display and access policies. |
+| name, role, phone, email | optional strings | Store only permitted contact fields. |
+| visibility | object | Audience and allowed fields. |
+| active | boolean | Inactive contacts are not returned. |
+| verifiedAt | optional ISO UTC string | Admin verification date. |
+| reviewDueAt | optional YYYY-MM-DD string | Calendar review date in society local time. |
+| updatedByMembershipId | Id of memberships | Admin audit attribution. |
+Indexes: by_societyId_contactType_active, by_societyId_reviewDueAt.
+
+#### directoryAccessEvents
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| actorMembershipId | Id of memberships | Authorized viewer. |
+| contactId | optional Id of societyContacts | Contact accessed, when relevant. |
+| accessPurpose | emergency or administration | Allowlisted reason category. |
+| reason | optional string | Required for emergency access if policy says so. |
+| occurredAt | ISO UTC string | Server time; retention policy applies. |
+Indexes: by_societyId_actorMembershipId_occurredAt, by_societyId_contactId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| directory.profiles.search | Query | Society members | Return bounded records with server-filtered visible fields only. |
+| directory.profiles.getMine | Query | Resident | Load own profile and privacy configuration. |
+| directory.profiles.updateMine | Mutation | Resident | Save own profile and field-level privacy settings. |
+| directory.contacts.listCommittee | Query | Society members | Return active, display-approved committee contacts. |
+| directory.contacts.listEmergency | Query | Explicitly authorized roles | Return minimal emergency contact fields and record access event. |
+| directory.contacts.save | Mutation | Society admin | Create or update verified committee or emergency contacts. |
+| directory.contacts.deactivate | Mutation | Society admin | Disable an outdated contact without deleting audit history. |
+| directory.profiles.preview | Query | Resident | Evaluate own settings as seen by a selected audience without exposing another member. |
+Every handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "directory"); access to emergency contacts applies an additional least-privilege role and purpose check.
+
+### Notifications triggered
+- Profile privacy settings changed: no broad notification; optional confirmation to the profile owner.
+- Committee or emergency contact updated: notify affected contact and administrators responsible for review.
+- Contact review due: notify authorized admins, not the entire society.
+- Emergency contact access: optional audit alert to designated society admins under the society's privacy policy.
+
+### Edge cases and rules
+- Privacy defaults are opt-out: no resident profile becomes searchable until the member explicitly opts in.
+- Removing a membership immediately removes its directory profile from search, regardless of cached client results.
+- Search results are filtered on the server before returning, and hidden fields are omitted rather than masked only in the interface.
+- Flat numbers and resident names are disclosed only if the profile's visibility policy permits them for the requesting role.
+- A committee contact is not necessarily an emergency contact; do not merge their access rules.
+- Directory search is bounded and indexed; no unbounded full-society table subscription.
+- Emergency access is restricted, logged, and excluded from routine resident directory analytics.
+
+### Done criteria
+- [ ] Residents can opt in, edit field-level visibility, preview, and opt out.
+- [ ] Search results contain only fields permitted for the requesting membership and role.
+- [ ] Committee and emergency contacts have separate policies, verification, and review dates.
+- [ ] Guards and supervisors cannot browse general resident contact details.
+- [ ] Emergency access requires explicit permission and leaves a scoped audit event.
+- [ ] Disabled directory module blocks direct read and write operations.
+
+# Forum and groups
+
+### Purpose
+- Give residents structured spaces to ask questions, organize interest groups, and discuss society topics under clear moderation rules.
+- Keep discussion discoverable without mixing resident conversation with official notices or helpdesk cases.
+
+### Features
+- Create society forum topics with a title, description, audience, posting permissions, and moderation mode.
+- Create resident groups with name, purpose, visibility, organizer, and member-join policy.
+- Support public-to-society groups, invite-only groups, and private groups with explicit membership checks on every read and write.
+- Allow members to create posts and threaded replies with bounded text and approved attachment types.
+- Offer reactions as simple aggregate counts only; do not expose unnecessary member activity tracking.
+- Pin or lock a topic, close an outdated discussion, and mark an admin response without turning it into a support ticket.
+- Let any member report content or behavior with a reason; reports go to authorized moderators and do not expose reporter identity to the reported member.
+- Give moderators tools to hide, restore, lock, remove, or warn with reason and audit record.
+- Apply rate limits and posting limits to reduce spam and repeated harassment.
+- Let members mute or leave groups and choose notification preferences per group.
+- Support an optional conversion action that links a discussion to a new helpdesk ticket only after the resident confirms the handoff; private discussion content is not copied by default.
+
+### Roles and access
+| Role | Read public topics | Create posts | Manage groups | Moderate content | Report content |
+|---|---|---|---|---|---|
+| Platform owner | No routine resident discussion access | No | No | No routine moderation | No |
+| Society admin | Society-visible topics and groups | Yes where policy permits | Yes | Yes, with audit | Yes |
+| Admin read-only | Public-to-society discussions | No | No | No | Yes |
+| Resident owner | Public and joined-group content | Yes | Create a group if enabled by society policy | Report only | Yes |
+| Resident tenant | Public and joined-group content | Yes | Create a group if enabled by society policy | Report only | Yes |
+| Resident family | Public and joined-group content | Per society posting policy | No by default | Report only | Yes |
+| Security guard | Staff-specific topics only | Only in permitted staff topics | No | No | Yes |
+| Housekeeping supervisor | Staff-specific topics only | Only in permitted staff topics | No | No | Yes |
+
+### User journeys
+1. An admin creates a topic or enables group creation and defines who can view, join, and post.
+2. A resident finds a topic, joins an eligible group, or requests membership in a restricted group.
+3. A member posts a question or reply and receives confirmation that it is visible to the intended audience.
+4. Another member replies or reacts; notification delivery respects group and module preferences.
+5. A member reports problematic content and supplies a reason without publicly disclosing the report.
+6. A moderator reviews the report, checks context they are authorized to see, and records an action with a reason.
+7. The author receives a neutral moderation outcome and may appeal or edit only if the society policy allows it.
+8. If a discussion needs operational follow-up, the resident may explicitly create a helpdesk ticket without copying private group content automatically.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/forum | Society members | Public topics, recent posts, group directory, and moderation-safe search |
+| /s/$societySlug/forum/topics/$topicId | Topic audience | Topic details, posts, replies, and participation controls |
+| /s/$societySlug/groups | Society members | Visible groups, membership state, and join or request actions |
+| /s/$societySlug/groups/$groupId | Group members | Group posts, membership, notification preferences, and leave action |
+| /s/$societySlug/forum/reports | Society admins and moderators | Restricted report queue and audit actions |
+| /s/$societySlug/admin/forum | Society admins | Topic, group, posting, and moderation settings |
+
+### Data tables
+#### forumTopics
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| title, description | string | Bounded and safe text. |
+| audience | object | Society, staff, tower, or selected memberships. |
+| status | open, locked, archived | Only open topics accept new posts. |
+| createdByMembershipId | Id of memberships | Authorized creator. |
+| pinnedAt | optional ISO UTC string | Pin expiry policy may apply. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status_updatedAt, by_societyId_createdByMembershipId.
+
+#### forumGroups
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| name, purpose | string | Bounded group profile. |
+| visibility | society or private | Private group membership gates every read. |
+| joinPolicy | open, request, inviteOnly | Validated transitions. |
+| status | active, archived | Archived groups are read-only as policy permits. |
+| organizerMembershipId | Id of memberships | Current organizer. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status, by_societyId_visibility, by_societyId_organizerMembershipId.
+
+#### forumGroupMembers
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| groupId | Id of forumGroups | Parent group. |
+| membershipId | Id of memberships | Society member. |
+| role | member, organizer, moderator | Group-scoped role, never replaces society membership. |
+| status | requested, active, declined, left, removed | Membership lifecycle. |
+| notificationMode | all, mentions, muted | Per-group preference. |
+| joinedAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_groupId_status, by_societyId_membershipId_status.
+
+#### forumPosts
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| topicId | optional Id of forumTopics | Topic parent when applicable. |
+| groupId | optional Id of forumGroups | Group parent when applicable. |
+| authorMembershipId | Id of memberships | Author. |
+| parentPostId | optional Id of forumPosts | Thread parent. |
+| body | string | Bounded plain text or sanitized structured content. |
+| status | visible, hidden, removed | Moderation state. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_topicId_createdAt, by_societyId_groupId_createdAt, by_societyId_parentPostId, by_societyId_authorMembershipId.
+
+#### forumReports
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| postId | Id of forumPosts | Reported content. |
+| reporterMembershipId | Id of memberships | Private from reported member. |
+| reason | string | Allowlisted category plus bounded detail. |
+| status | open, reviewed, actioned, dismissed | Moderation queue status. |
+| reviewerMembershipId | optional Id of memberships | Assigned moderator. |
+| resolution | optional string | Bounded internal or author-visible reason. |
+| createdAt, resolvedAt | ISO UTC strings | Audit timestamps. |
+Indexes: by_societyId_status_createdAt, by_societyId_postId, by_societyId_reviewerMembershipId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| forum.topics.list | Query | Society members | List only topics visible to current membership. |
+| forum.topics.create | Mutation | Society admin or approved group organizer | Create a moderated topic. |
+| forum.groups.list | Query | Society members | List groups visible under visibility policy. |
+| forum.groups.create | Mutation | Eligible resident when enabled, or society admin | Create a group with validated join policy. |
+| forum.groups.join | Mutation | Society member | Join or request group membership. |
+| forum.groups.leave | Mutation | Active group member | Leave and stop group notifications. |
+| forum.posts.list | Query | Topic audience or active group members | Return bounded visible posts and replies. |
+| forum.posts.create | Mutation | Eligible topic or group member | Create a rate-limited post or reply. |
+| forum.posts.report | Mutation | Society member | Create private moderation report. |
+| forum.moderation.resolveReport | Mutation | Society admin or assigned moderator | Resolve report, apply content action, and audit. |
+| forum.moderation.setStatus | Mutation | Society admin or authorized moderator | Hide, restore, lock, or archive content with reason. |
+Every handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "forum"); group membership and topic audience checks are repeated on every operation, not trusted from prior client navigation.
+
+### Notifications triggered
+- New post or reply: notify group members or topic followers who opted into that level, excluding the author.
+- Mention: notify the mentioned member only if they are eligible to view the content.
+- Join request or approval: notify group organizer and applicant.
+- Report created: notify authorized moderators, never the reported user.
+- Moderation decision: notify author with the permitted resolution summary.
+- Group invite or removal: notify the affected member without revealing private group details to outsiders.
+
+### Edge cases and rules
+- A private group post cannot be read through an ID-guessing query by a non-member.
+- A moderator cannot use a group-scoped role to bypass society membership or platform module checks.
+- Removed members lose future group access immediately; retained posts follow the society retention policy and display an appropriate former-member label.
+- Reporters remain private from the reported author unless a formal society process explicitly requires otherwise.
+- Rate limits are enforced server-side and are scoped to membership and society; client disabling is not sufficient.
+- Attachments are not enabled by default; if enabled, validate file storage ownership, content type, group audience, and removal behavior.
+- A forum-to-helpdesk handoff requires confirmation and creates a new ticket with only user-approved summary content.
+
+### Done criteria
+- [ ] Members can browse topics, join eligible groups, create posts, reply, and manage group notifications.
+- [ ] Private group visibility and membership are enforced server-side on every query and mutation.
+- [ ] Moderators can process reports and apply audited actions without revealing reporter identity.
+- [ ] Rate limits and content bounds prevent unbounded spam or oversized records.
+- [ ] Group and mention notifications never disclose content to an ineligible recipient.
+- [ ] Disabled forum module blocks all direct function calls and hides forum routes.
+
+# Notifications center
+
+### Purpose
+- Give each member one clear place to see in-app activity and control optional email and push delivery across Nestora modules.
+- Preserve urgent operational delivery without silently overriding every communication preference.
+
+### Features
+- Provide a society-scoped in-app inbox with unread count, read state, category filters, and pagination.
+- Keep a member's inbox rows separate from source records; links resolve through normal society membership and module access checks.
+- Offer per-module preferences for in-app, email, and push where those channels are available.
+- Provide quiet hours by society-local timezone with start and end clock times and explicit handling for overnight windows.
+- Define urgent override eligibility by source module, actor role, urgency reason, and allowed channels; never let arbitrary clients set an urgent flag.
+- Let a member mute optional categories, digest non-urgent email, and manage device push subscriptions through the approved push-notification service.
+- Record delivery attempts and outcomes for support and retries without storing full message bodies or sensitive data unnecessarily.
+- Support notification templates with safe variable substitution, plain-text fallback, and deep links to an authorized society route.
+- Deduplicate repeated source events using a stable idempotency key and prevent duplicate alerts on retries.
+- Provide an admin delivery overview with aggregated success and failure information, not access to private resident inbox content.
+- Allow a member to mark one or all eligible inbox entries read, and to delete or archive their own inbox items where policy permits.
+
+### Roles and access
+| Role | View own inbox | Change own preferences | Manage delivery settings | View delivery aggregates |
+|---|---|---|---|---|
+| Platform owner | No routine inbox access | No | Platform provider configuration only | Platform operational health only |
+| Society admin | Own inbox only | Own preferences | Society urgent policy and templates | Aggregated society delivery status |
+| Admin read-only | Own inbox only | Own preferences | No | Read-only aggregates if permitted |
+| Resident owner | Own inbox | Own preferences | No | No |
+| Resident tenant | Own inbox | Own preferences | No | No |
+| Resident family | Own inbox | Own preferences | No | No |
+| Security guard | Own inbox | Own preferences | No | No |
+| Housekeeping supervisor | Own inbox | Own preferences | No | No |
+
+### User journeys
+1. A member opens Notifications and sees a paginated inbox of events addressed to their current society membership.
+2. The member filters unread items, opens an item, and is routed to the source screen only if still authorized.
+3. The member adjusts email, push, and in-app choices per module and configures quiet hours and timezone.
+4. The member grants push permission at point of use, registers a device subscription, and can later remove it.
+5. A module event is emitted with a source idempotency key, audience, urgency policy, and safe template data.
+6. The system writes inbox entries and evaluates preferences, quiet hours, channel availability, and urgent override rules.
+7. Failed optional delivery is recorded and retried within limits while successful channels remain successful.
+8. An admin reviews aggregated delivery outcomes and updates policy without reading personal inbox contents.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/notifications | Society members | Inbox, unread filter, category filters, read and archive actions |
+| /s/$societySlug/settings/notifications | Society members | Per-module channel preferences, quiet hours, timezone, digest and push settings |
+| /s/$societySlug/admin/notifications | Society admins | Urgent policy, template configuration, aggregated delivery status, and retries |
+| /s/$societySlug/settings/notifications/devices | Society members | Registered push devices, last activity, and remove-device action |
+
+### Data tables
+#### notificationInbox
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| membershipId | Id of memberships | Recipient membership. |
+| moduleKey | string | Source module key, validated against enabled modules. |
+| category | string | Allowlisted notification category. |
+| sourceType | string | Source record type. |
+| sourceId | string | Opaque source reference; reauthorize before navigation. |
+| idempotencyKey | string | Stable unique event key per recipient and channel policy. |
+| title, preview | string | Safe concise display; no secrets or sensitive details. |
+| urgent | boolean | Set only by trusted source policy. |
+| readAt | optional ISO UTC string | Null until read. |
+| createdAt | ISO UTC string | Server timestamp. |
+Indexes: by_societyId_membershipId_createdAt, by_societyId_membershipId_readAt, by_societyId_idempotencyKey.
+
+#### notificationPreferences
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| membershipId | Id of memberships | Preference owner. |
+| moduleKey | string | Module preference key. |
+| inAppEnabled, emailEnabled, pushEnabled | boolean | Respect supported channel policy. |
+| digestMode | immediate or dailyDigest | Optional non-urgent email mode. |
+| quietStart, quietEnd | optional local clock strings | Society/member timezone interpreted by policy. |
+| timezone | string | Valid IANA timezone. |
+| updatedAt | ISO UTC string | Last update. |
+Indexes: by_societyId_membershipId, by_societyId_membershipId_moduleKey.
+
+#### notificationDeliveries
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| membershipId | Id of recipient. |
+| inboxId | optional Id of notificationInbox | Associated in-app item. |
+| idempotencyKey | string | Prevent duplicate channel delivery. |
+| channel | inApp, email, push | Delivery channel. |
+| status | queued, sent, failed, suppressed | Current delivery outcome. |
+| attemptCount | number | Bounded retry count. |
+| providerReference | optional string | Safe external delivery reference. |
+| errorCode | optional string | Sanitized non-secret provider outcome. |
+| nextAttemptAt | optional ISO UTC string | Retry time when allowed. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_membershipId_createdAt, by_societyId_status_nextAttemptAt, by_societyId_idempotencyKey.
+
+#### pushSubscriptions
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| membershipId | Id of memberships | Subscription owner. |
+| providerSubscriptionId | string | Reference managed by supported push service; protect as sensitive. |
+| deviceLabel | optional string | User-controlled label. |
+| status | active, expired, removed | Lifecycle. |
+| createdAt, lastSeenAt | ISO UTC strings | Activity timestamps. |
+Indexes: by_societyId_membershipId_status, by_societyId_providerSubscriptionId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| notifications.inbox.list | Query | Society member | Return own paginated inbox only. |
+| notifications.inbox.markRead | Mutation | Inbox item owner | Mark an eligible item read idempotently. |
+| notifications.inbox.markAllRead | Mutation | Society member | Mark a bounded set of own items read. |
+| notifications.preferences.getMine | Query | Society member | Load own preference settings. |
+| notifications.preferences.updateMine | Mutation | Society member | Save channel, module, quiet-hours, and timezone preferences. |
+| notifications.push.register | Mutation | Society member | Register a device through the supported push flow after permission. |
+| notifications.push.remove | Mutation | Subscription owner | Remove own push subscription. |
+| notifications.admin.deliverySummary | Query | Society admin | Return aggregate channel outcomes without inbox bodies. |
+| notifications.admin.retryDelivery | Mutation | Society admin | Retry an eligible failure within safe retry policy. |
+| notifications.events.enqueue | Internal action or mutation | Trusted module workflows only | Create idempotent inbox and delivery records from validated source events. |
+Every member-facing handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "notifications"); source module actions additionally revalidate the source module, audience, urgency authorization, and recipient membership before enqueueing.
+
+### Notifications triggered
+- This module delivers notification events generated by the other Phase 2 and Phase 3 modules; it does not recursively notify on its own read-state updates.
+- Preference changes may receive a private confirmation in the inbox but do not send email or push by default.
+- Push device removal may produce a private confirmation only.
+- Delivery failures create admin aggregate status and bounded retry work; they do not generate an alert storm.
+- Urgent override sends only the channels permitted by the source module policy and records why normal preferences were overridden.
+
+### Edge cases and rules
+- An inbox item is visible only to its recipient membership and only while that membership remains active in the society.
+- A notification deep link is not authorization; source queries re-check membership, role, module state, and record audience.
+- Quiet hours are calculated using the configured IANA timezone and apply to optional channels; urgent overrides are explicit and auditable.
+- A disabled source module cannot enqueue new events; existing inbox rows remain inaccessible through source routes when that module is disabled.
+- Push permission is requested only after the user chooses to enable push and receives a brief explanation.
+- Store push provider references securely and never expose subscription secrets in page data, logs, or exports.
+- Failed delivery retries use bounded attempts and backoff; permanent failures are marked and shown as suppressed or failed.
+- Email delivery uses Hercules Email and respects sender verification requirements; no unverified sender behavior is assumed.
+- Never include sensitive poll choices, private group content, visitor details, payment information, or emergency report content in notification previews.
+
+### Done criteria
+- [ ] Each member sees and changes only their own society-scoped inbox and preferences.
+- [ ] Per-module channel preferences, quiet hours, timezone, and urgent overrides behave as described.
+- [ ] Inbox creation and channel delivery are idempotent across retried source events.
+- [ ] Push registration is user-initiated, revocable, and stored without exposing provider credentials.
+- [ ] Email and push failures are tracked and retried within bounded limits.
+- [ ] Admins can view aggregate delivery health but cannot read resident inbox contents.
+- [ ] Module state and membership are rechecked before enqueue and when opening every deep link.

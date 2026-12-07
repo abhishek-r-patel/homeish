@@ -1,0 +1,576 @@
+
+  id: "phase-6",
+  group: "Phases",
+  order: 16,
+  title: "Phase 6: Governance and compliance",
+  summary: "Give societies auditable governance workflows, controlled documents, verified tenancy records, and exportable compliance history.",
+  body: `## Overview
+
+### Goals
+- Help committees run transparent, well-documented meetings and track decisions through completion.
+- Protect sensitive society records while making approved documents accessible to the right people.
+- Maintain reliable owner, tenant, agreement, and verification records without exposing one household's information to another.
+- Give society admins an immutable account of important system and operational changes.
+- Treat every feature as society-scoped and enforce permissions in the Hercules Backend, not only in the interface.
+
+### Module list
+- Meetings: AGM, SGM, and committee meeting lifecycle, quorum, decisions, minutes, and actions.
+- Documents vault: governed files, versions, expiry reminders, and approved certificate requests.
+- Tenant and rental management: registration, agreement tracking, verification status, visibility rules, and move-out.
+- Audit log: append-only security and operational events, search, export, and retention controls.
+
+### Build order
+1. Establish permission conventions, event vocabulary, and society-level retention settings.
+2. Build the document vault and its access checks; meetings and certificates depend on safe document access.
+3. Add meeting scheduling, attendance, quorum calculation, resolutions, and action tracking.
+4. Add tenant and rental records, owner review, verification tracking, and move-out handling.
+5. Instrument all four modules with audit events, then add filtering and export.
+
+### Dependencies on earlier phases
+- Requires Phase 1 society membership, roles, flats, residents, billing identity, helpdesk foundation, and notices/notification infrastructure.
+- Requires Phase 2 polls and notices if resolutions reuse poll mechanics and meeting notices use existing delivery preferences.
+- Requires Phase 4 file and accounting conventions where applicable, but does not require online payments.
+- Uses Convex File Storage for user-uploaded agreements and documents; save storage IDs and serve files only after authorization.
+- Uses the existing module-toggle policy. If a module is disabled for a society, hide its navigation and reject every associated backend operation.
+
+### Out of scope
+- Legal advice, automatic statutory interpretation, or guarantees that a meeting satisfies every state-specific housing law.
+- Publicly accessible document links or unrestricted society-wide access to personal records.
+- E-signatures, identity-provider integrations, and automatic police or government verification.
+- Editing or deleting historical audit events. Corrections are new events with a reason.
+- Automatically sending certificates, messages, or financial changes without a human approval step.
+
+## Meetings
+
+### Purpose
+Provide a clear, defensible workflow for annual general meetings, special general meetings, and committee meetings, from notice through minutes and completed actions.
+
+### Features
+- Create a meeting with type, title, society-local display time, ISO UTC start and end, venue or online joining details, and organizer.
+- Configure notice period and record when notice was published; prevent a meeting from being marked compliant when the configured minimum is not met.
+- Maintain agenda items with owners, supporting documents, time estimates, and an ordering that can be revised before the meeting.
+- Record expected eligible membership and calculate quorum using the society's configured rules and the eligible population snapshot.
+- Record attendance with member identity, flat, attendance method, arrival and departure times, and an authorized representative where permitted.
+- Record proxy grants with grantor, proxy holder, validity, scope, and the society's rule basis; reject duplicate or invalid proxy use.
+- Start and close agenda items, capture resolution text, voting method, eligible count, votes, abstentions, and outcome.
+- Reuse Phase 2 poll behavior only where the poll is explicitly tied to a meeting resolution and its electorate is fixed for that vote.
+- Draft minutes from the meeting record; allow an authorized secretary to edit, submit for approval, approve, publish, and preserve a version history.
+- Convert decisions into action items with responsible member, due date, status, and a link back to the originating resolution.
+- Send meeting notices, reminders, publication updates, and action assignments using the established notification preferences.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Configure platform defaults and support access; society meeting content only through an explicitly audited support flow. |
+| Society admin | Create, schedule, configure quorum, manage attendee records, publish notices, and administer minutes and actions. |
+| Admin read-only | View meetings and approved minutes; cannot change schedule, attendance, vote, or action data. |
+| Resident owner | Receive eligible notices, RSVP, attend, vote when eligible, review published minutes, and view actions visible to residents. |
+| Resident tenant | View meeting information permitted by society policy; voting and proxy eligibility follow the society's recorded rule configuration. |
+| Resident family | View household-shared meeting notices; no vote or proxy rights unless independently eligible by the society's policy. |
+| Security guard | No meeting records by default; may receive only event-day access instructions if assigned. |
+| Housekeeping supervisor | View only logistics assigned for the meeting, such as room setup. |
+| Accountant | Read approved resolutions relevant to finance; no access to ballots or private attendance notes by default. |
+| Housekeeping staff | No meeting records except assigned event setup instructions. |
+
+### User journeys
+1. An authorized admin creates an AGM, chooses the notice rule, sets time and venue, and saves a draft.
+2. The admin adds agenda items and supporting documents, verifies the member eligibility snapshot, and publishes the notice.
+3. Residents receive the notice and RSVP; eligible attendees check in at the venue or online.
+4. The chair records attendance and proxy evidence; the system shows quorum status and blocks an invalid resolution workflow when quorum is not met.
+5. The secretary records each resolution and vote, confirms the result, and assigns action owners and deadlines.
+6. The secretary prepares minutes; an authorized approver reviews and approves them before resident publication.
+7. Residents view approved minutes, while action owners update their assigned items and admins review overdue work.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/meetings | Residents and permitted staff | Upcoming and past meetings, filters, RSVP state, published minutes, and eligible actions. |
+| /s/$societySlug/meetings/new | Society admins | Meeting type, date/time, venue, notice rule, agenda editor, and draft controls. |
+| /s/$societySlug/meetings/$meetingId | Eligible members and staff | Meeting overview, agenda, attendance state, documents, and permitted participation controls. |
+| /s/$societySlug/meetings/$meetingId/manage | Society admins and assigned secretary | Attendance, quorum, proxies, agenda progress, votes, minutes review, and actions. |
+| /s/$societySlug/meetings/actions | Residents and staff by permission | Action list, owner, due date, originating decision, status, and overdue filters. |
+
+### Data tables
+
+#### meetings
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required scope for every read and write. |
+| title | String | Nonblank display name. |
+| meetingType | Literal union | AGM, SGM, or committee. |
+| startsAt | ISO UTC string | Stored UTC instant; render in society timezone. |
+| endsAt | Optional ISO UTC string | Must be later than startsAt when provided. |
+| venue | Optional string | Address or online location label; sensitive join details need restricted access. |
+| status | Literal union | Draft, scheduled, in progress, completed, cancelled, or archived. |
+| noticePublishedAt | Optional ISO UTC string | Required for a published notice. |
+| noticeMinimumDays | Number | Snapshot of the configured notice rule applied at scheduling. |
+| quorumRuleSnapshot | Object | Immutable rule snapshot used for that meeting. |
+| createdBy | User ID | Derived authenticated actor. |
+
+Indexes: by societyId and startsAt; by societyId and status; by societyId and meetingType.
+
+#### meetingAgendaItems
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| meetingId | Id of meetings | Must belong to the same society. |
+| position | Number | Stable agenda order within the meeting. |
+| title | String | Required agenda label. |
+| details | Optional string | Keep personal data out of general agenda text. |
+| ownerUserId | Optional user ID | Assigned presenter or lead. |
+| attachmentIds | Array of storage references | Bounded list; validate each attachment's society and access. |
+| state | Literal union | Pending, active, completed, or deferred. |
+
+Indexes: by societyId and meetingId; by societyId and meetingId and position.
+
+#### meetingAttendance
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| meetingId | Id of meetings | Society match required. |
+| memberId | Id of membership | Eligibility is evaluated at meeting snapshot time. |
+| flatId | Optional flat ID | Snapshot household association. |
+| attendanceMode | Literal union | In person, online, or proxy. |
+| checkedInAt | Optional ISO UTC string | Recorded in UTC. |
+| checkedOutAt | Optional ISO UTC string | Must not precede check-in. |
+| proxyForMemberId | Optional membership ID | Must be valid and cannot create duplicate representation. |
+
+Indexes: by societyId and meetingId; by societyId and meetingId and memberId.
+
+#### meetingResolutions
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| meetingId | Id of meetings | Parent meeting must match society. |
+| agendaItemId | Optional agenda item ID | Must belong to the same meeting. |
+| text | String | Final decision wording. |
+| voteMethod | Literal union | Show of hands, recorded ballot, or linked poll. |
+| eligibleCount | Number | Frozen count at vote time. |
+| yesCount | Number | Nonnegative and within recorded participation. |
+| noCount | Number | Nonnegative and within recorded participation. |
+| abstainCount | Number | Nonnegative and within recorded participation. |
+| outcome | Literal union | Passed, failed, deferred, or withdrawn. |
+
+Indexes: by societyId and meetingId.
+
+#### meetingMinutes and meetingActions
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope in each table. |
+| meetingId | Id of meetings | Parent meeting within same society. |
+| body or title | String | Minutes content or action summary. |
+| version or status | Number or literal union | Preserve published version history; actions have tracked status. |
+| submittedAt / dueDate | Optional ISO UTC or YYYY-MM-DD | Use UTC instant for submission and local calendar day for deadline. |
+| approvedBy / assigneeId | Optional user or membership ID | Must be authorized and society-scoped. |
+
+Indexes: meetingMinutes by societyId and meetingId and version; meetingActions by societyId and meetingId; by societyId and status; by societyId and assigneeId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| meetings.create | Mutation | Society admin | Create a draft after requireMember and requireModule checks. |
+| meetings.update | Mutation | Society admin | Update permitted draft fields and enforce notice and date rules. |
+| meetings.publishNotice | Mutation | Society admin | Snapshot rules and eligible audience, publish notice, and log event. |
+| meetings.rsvp | Mutation | Eligible resident | Record or change own RSVP only. |
+| meetings.recordAttendance | Mutation | Admin or designated secretary | Check in an eligible member and validate proxy constraints. |
+| meetings.recordResolution | Mutation | Chair or authorized admin | Record result only when the meeting state and quorum allow it. |
+| meetings.approveMinutes | Mutation | Authorized approver | Approve a submitted version and preserve the prior version. |
+| meetings.list | Query | Society member by access policy | List bounded or paginated meetings after module and role checks. |
+| meetings.get | Query | Society member by access policy | Return only fields permitted for the caller. |
+| meetings.updateAction | Mutation | Assigned owner or admin | Update permitted action status and append audit event. |
+
+Every function takes societyId explicitly, invokes requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, moduleKey), and validates child records against that society. No client-provided user identity is trusted.
+
+### Notifications triggered
+- Notice published, meeting time or venue changed, and meeting cancelled.
+- Reminder at configured intervals, respecting the resident's notification preferences.
+- RSVP acknowledgement and approved proxy confirmation where policy requires it.
+- Minutes submitted for approval, approved, or published.
+- Action assignment, due-soon reminder, overdue notice, and completion.
+- Avoid sending ballots or sensitive attendance detail through notification previews.
+
+### Edge cases and rules
+- Meeting notice rules are configurable and stored as a meeting snapshot; changing society settings later does not rewrite history.
+- A meeting cannot be published if its required notice period is not satisfied unless an authorized exception is recorded with reason and audit event.
+- Quorum uses the frozen eligible denominator and only valid attendees; do not count one person twice through both direct attendance and proxy.
+- Voting eligibility and vote weight must follow the society's approved rule configuration. Do not infer legal rules from role names.
+- Resolution results are immutable once minutes are approved; corrections require a new recorded correction event or supplemental resolution.
+- UTC is used for instants; society timezone is only a display and calendar interpretation setting.
+- Cancelled meetings preserve notice, attendance, and cancellation history but reject new votes.
+- Files attached to agenda or minutes are authorized independently from the meeting record.
+- Admin read-only access never exposes private ballot choices where the configured voting method is secret.
+
+### Done criteria
+- [ ] Society module toggle hides all meeting navigation and rejects all meeting API calls while off.
+- [ ] Notice, quorum, proxy, and vote rules are enforced in Convex mutations.
+- [ ] Members can only see notices, attendance data, minutes, and actions allowed by their role.
+- [ ] Meeting records and child records are indexed by societyId first.
+- [ ] Meeting history and approved minutes remain auditable and versioned.
+- [ ] Notification delivery respects the existing resident preference and privacy rules.
+- [ ] Mobile residents can RSVP and read published minutes without horizontal overflow.
+
+## Documents vault
+
+### Purpose
+Store and govern society documents with least-privilege access, version history, expiry tracking, and a controlled request flow for resident certificates.
+
+### Features
+- Create folders with name, description, classification, allowed roles, and optional flat or committee scope.
+- Upload through Convex File Storage; record the storage ID, original filename, content type, byte size, uploader, and upload time.
+- Keep each replacement as a new version with checksum metadata where available; never silently overwrite a prior version.
+- Provide role-aware search, folder browsing, download authorization, and access history.
+- Track important documents such as insurance, fire NOC, lift license, and maintenance contracts with issuer, reference number, issue date, expiry date, and responsible contact.
+- Configure reminders before expiry and flag expired documents without implying legal compliance.
+- Allow residents to request supported certificates such as NOC or residence proof with a purpose and required evidence.
+- Route requests to an authorized reviewer, capture approval or rejection and reason, generate the final PDF only after approval, and store it as a versioned document.
+- Let an admin withdraw or supersede a document while preserving historical records and a reason.
+- Let users download only after server-side membership, module, role, and document permission checks.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Platform configuration; no default access to society document contents. |
+| Society admin | Manage folders, permissions, uploads, expiry metadata, requests, approvals, and retention settings. |
+| Admin read-only | View documents explicitly granted to read-only admins; no upload, permission change, or approval. |
+| Resident owner | View shared society documents and their household's approved certificates; request certificates. |
+| Resident tenant | View tenant-appropriate society documents and own approved certificate requests; no owner-only property documents. |
+| Resident family | View household-shared documents only when granted by the household and society policy. |
+| Security guard | No vault access; only a specific assigned document if a separate operational permission allows it. |
+| Housekeeping supervisor | View operational documents explicitly shared for work, such as safety procedures. |
+| Accountant | View finance and statutory folders granted to accounting role; cannot change access rules. |
+| Housekeeping staff | Access only assigned safety or operating documents. |
+
+### User journeys
+1. An admin creates a restricted folder, selects roles and scope, and uploads a society document.
+2. The backend stores the file in Convex File Storage and creates a metadata row linked to the society and folder.
+3. A permitted member searches or browses the vault; the server returns only authorized metadata and a short-lived authorized download URL.
+4. An admin records an expiry date for an insurance or safety certificate and selects reminder intervals.
+5. The responsible admin receives expiry reminders and uploads a replacement, which becomes a new version.
+6. A resident submits a certificate request with purpose and any required details.
+7. An authorized reviewer approves or rejects the request; an approved request generates a PDF, stores it, and notifies the resident.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/documents | Permitted members | Authorized folders, search, document cards, expiry badges, and upload/request actions allowed by role. |
+| /s/$societySlug/documents/$folderId | Permitted members | Folder contents, versions, access labels, and upload controls for authorized roles. |
+| /s/$societySlug/documents/expiries | Society admin and accountant | Expiring and expired records, reminder status, responsible person, and replacement action. |
+| /s/$societySlug/certificates | Residents | Own household request history, status, and approved download. |
+| /s/$societySlug/admin/certificate-requests | Society admin | Queue, supporting details, approve/reject actions, and generated certificate history. |
+
+### Data tables
+
+#### documentFolders
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| parentFolderId | Optional folder ID | Must be same society; prevent cycles and excessive depth. |
+| name | String | Nonblank and unique within parent scope where practical. |
+| classification | Literal union | General, finance, governance, personal, or operations. |
+| allowedRoles | Array of role literals | Explicitly restrict access; never treat hidden navigation as authorization. |
+| flatId | Optional flat ID | Restrict household-specific records. |
+| createdBy | User ID | Derived actor. |
+
+Indexes: by societyId and parentFolderId; by societyId and classification.
+
+#### societyDocuments and documentVersions
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| folderId or documentId | Id reference | Validate same-society relationship. |
+| currentVersion | Number | Increment only when a new version is added. |
+| storageId | Convex storage ID | Private file; never expose a raw public URL without authorization. |
+| filename and contentType | String | Sanitize for display and validate file type and size. |
+| uploadedBy | User ID | Authenticated actor. |
+| versionNumber | Number | Unique per document and society. |
+| expiryDate | Optional YYYY-MM-DD | Calendar date, not UTC timestamp. |
+| category and status | Literal union | E.g. insurance, fire NOC, lift license; active, superseded, withdrawn. |
+
+Indexes: societyDocuments by societyId and folderId; by societyId and category; by societyId and expiryDate. documentVersions by societyId and documentId and versionNumber.
+
+#### certificateRequests
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| requesterMembershipId | Membership ID | Derived from authenticated member, not client-selected. |
+| flatId | Flat ID | Must be linked to requester under society policy. |
+| certificateType | Literal union | Residence proof, NOC, or approved configured type. |
+| purpose | String | Required and length-limited. |
+| status | Literal union | Submitted, needs information, approved, rejected, issued, or withdrawn. |
+| reviewedBy | Optional user ID | Authorized reviewer. |
+| generatedStorageId | Optional storage ID | Present only after approval and successful generation. |
+| decisionReason | Optional string | Required for rejection or exception. |
+
+Indexes: by societyId and status; by societyId and requesterMembershipId; by societyId and flatId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| documents.createFolder | Mutation | Society admin | Create a society-scoped folder and permission policy. |
+| documents.createUploadUrl | Mutation | Authorized uploader | Generate a private Convex upload URL after checks. |
+| documents.saveUpload | Mutation | Authorized uploader | Validate uploaded storage metadata and create a version. |
+| documents.list | Query | Society member by folder ACL | Return bounded authorized metadata only. |
+| documents.getDownloadUrl | Query or action | Authorized viewer | Recheck permissions and return an authorized download URL. |
+| documents.recordExpiry | Mutation | Society admin or accountant | Set expiry metadata and reminder configuration. |
+| certificates.request | Mutation | Resident | Create a request for the authenticated household. |
+| certificates.review | Mutation | Society admin | Approve, request information, or reject with recorded reason. |
+| certificates.issue | Action | Authorized workflow after approval | Generate PDF and store it; no approval bypass. |
+
+Each society-scoped function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, moduleKey); file access revalidates the record's society and ACL on every request.
+
+### Notifications triggered
+- Certificate request received, more information requested, approved, rejected, or issued.
+- Expiry reminders to the responsible admin at configured lead times, plus an expired status alert.
+- New or replaced document notification only to roles granted access.
+- Permission changes are logged; do not reveal restricted document names in broad notification previews.
+
+### Edge cases and rules
+- Folder access is inherited only if explicitly configured; a restrictive child folder cannot become public through a broad parent default.
+- A file upload URL is short-lived and one-purpose; metadata is not accepted until the storage upload is verified.
+- Validate MIME type, filename, and configured size limit; never render uploaded files as trusted HTML.
+- Expiry reminders use YYYY-MM-DD in the society's local calendar; timestamps for uploads and decisions remain ISO UTC.
+- Removing a member revokes future access; preserve audit history and legal retention records as configured.
+- A generated certificate is not issued until an authorized person approves its content and request.
+- Failed PDF creation leaves the request approved but not issued, and offers a retry to an authorized admin without duplicate certificates.
+- Deletion is replaced by withdrawal or superseding where records need retention.
+
+### Done criteria
+- [ ] Files are stored in Convex File Storage and are never available through an unchecked public link.
+- [ ] Folder and document access is enforced server-side for all roles and household scope.
+- [ ] Version history and expiry metadata persist and are searchable within a society.
+- [ ] Certificate generation requires an approval and is auditable.
+- [ ] Society module disablement blocks reads, writes, downloads, and requests.
+- [ ] Expiry notices are deduplicated and use local calendar dates.
+
+## Tenant and rental management
+
+### Purpose
+Give owners and society administrators a controlled record of occupancy, tenancy agreements, expiry dates, and verification status, while respecting tenant privacy.
+
+### Features
+- Register a tenant against a flat through an owner invitation or admin-assisted workflow; verify that the flat belongs to the current society.
+- Store only necessary tenant contact and occupancy details, with explicit consent and a clear retention policy.
+- Upload a rental agreement to the private documents system and track agreement start and end dates.
+- Track police verification as a status and evidence reference; do not claim direct verification unless an authorized external process exists.
+- Separate owner, tenant, and household visibility for invoices, property records, notices, visitor passes, and helpdesk cases.
+- Allow owner review or confirmation for tenant registration, based on society policy.
+- Track pending, active, ending soon, ended, or rejected occupancy states with effective dates.
+- Notify the owner and tenant before agreement expiry according to society policy.
+- Provide a tenant move-out link with a bounded signed token, expiry, one-time use, and no ability to change unrelated account data.
+- Record move-out date, return relevant access state, preserve financial and audit references, and avoid deleting historical records.
+- Allow a new tenant to be registered only after the previous occupancy is ended or an admin records a valid overlap exception.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Platform settings; no routine access to tenancy personal data. |
+| Society admin | Review and manage all society tenancy records, agreement status, and verification tracking. |
+| Admin read-only | View tenancy status and permitted documents; cannot approve or alter. |
+| Resident owner | Manage tenancy for their own flat, review tenant registration, and view property documents. |
+| Resident tenant | View and update own allowed profile fields, own agreement metadata, and own move-out flow. |
+| Resident family | No tenancy management; access only household-shared information explicitly allowed. |
+| Security guard | Receive only active occupancy and approved gate-list details needed for assigned duties. |
+| Housekeeping supervisor | No agreement or identity documents; may see occupancy status only if needed for a service. |
+| Accountant | View occupancy dates and billing responsibility when required; no agreement contents by default. |
+| Housekeeping staff | No tenant records. |
+
+### User journeys
+1. An owner selects their flat, invites a tenant, and supplies the minimum required occupancy dates and contact details.
+2. The tenant follows the invitation, reviews the privacy notice, confirms details, and uploads the agreement if requested.
+3. The owner confirms the registration; society admin reviews any required verification status and records the evidence reference.
+4. The system grants tenant access to only the designated society functions and household data allowed by policy.
+5. Before agreement expiry, both tenant and owner receive reminders; the owner can renew the agreement with a new version.
+6. At move-out, the tenant uses the expiring one-time link to request move-out; the owner or admin confirms the effective date.
+7. The system ends occupancy access, retains legally required history, and notifies the appropriate billing and gate workflows.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/tenancy | Society admin | Occupancy list, status filters, agreements expiring, verification status, and review queue. |
+| /s/$societySlug/tenancy/$flatId | Owner and authorized admin | Flat tenancy history, active tenant, agreement metadata, and controlled documents. |
+| /s/$societySlug/my-tenancy | Tenant | Own registration, agreement status, expiry, and move-out request. |
+| /s/$societySlug/tenancy/invite | Flat owner | Invite flow, occupancy dates, consent, and required documentation. |
+| /s/$societySlug/tenancy/move-out | Tenant with valid link | Narrow move-out confirmation form and request status. |
+
+### Data tables
+
+#### tenancies
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| flatId | Id of flat | Must belong to society. |
+| ownerMembershipId | Membership ID | Confirmed owner association. |
+| tenantMembershipId | Optional membership ID | Set only after tenant account is linked. |
+| status | Literal union | Invited, pending review, active, ending soon, ended, or rejected. |
+| startsOn and endsOn | YYYY-MM-DD strings | Local calendar dates; end must not precede start. |
+| agreementDocumentId | Optional document ID | Must be in private society vault and same society. |
+| verificationStatus | Literal union | Not required, pending, submitted, verified by society, or rejected. |
+| verifiedAt | Optional ISO UTC string | Society-recorded event time, not a government assertion. |
+
+Indexes: by societyId and flatId; by societyId and tenantMembershipId; by societyId and status; by societyId and endsOn.
+
+#### tenancyInvitations and moveOutRequests
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| tenancyId | Optional tenancy ID | Required after a tenancy record is created. |
+| tokenHash | String | Store hash only; never persist a usable invitation token. |
+| expiresAt | ISO UTC string | Enforce expiration on every use. |
+| usedAt | Optional ISO UTC string | Set once; one-time token semantics. |
+| requestedBy | Membership ID | Derive from the authenticated actor for signed-in requests. |
+| requestedMoveOutOn | YYYY-MM-DD string | Calendar date in society context. |
+| status | Literal union | Pending, confirmed, declined, expired, or completed. |
+
+Indexes: invitations by societyId and tenancyId; moveOutRequests by societyId and status; by societyId and tenancyId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| tenancy.inviteTenant | Mutation | Flat owner or admin | Create a constrained invite for an authorized flat. |
+| tenancy.acceptInvitation | Mutation | Invite recipient | Link their own account and submit consented data. |
+| tenancy.review | Mutation | Society admin or owner by policy | Approve, reject, or request missing information. |
+| tenancy.updateAgreement | Mutation | Flat owner or admin | Add a new private agreement version and dates. |
+| tenancy.recordVerification | Mutation | Society admin | Record status and evidence reference without asserting external verification. |
+| tenancy.requestMoveOut | Mutation | Active tenant | Create a move-out request or validate a one-time link. |
+| tenancy.confirmMoveOut | Mutation | Owner or admin by policy | End occupancy and revoke tenant-scoped access. |
+| tenancy.list | Query | Admin roles | Paginated society-wide tenancy list with minimized fields. |
+| tenancy.getMine | Query | Linked resident | Return only the caller's own tenancy and permitted household data. |
+
+All functions require membership and the tenancy module; child entities must match societyId and the caller's permitted flat relationship.
+
+### Notifications triggered
+- Tenant invitation, acceptance, owner confirmation, admin review, and rejected or incomplete registration.
+- Agreement expiry reminders to owner and tenant, avoiding duplicate notices for the same lead interval.
+- Verification status changes to parties who need to act.
+- Move-out requested, confirmed, or completed; send only necessary access-state changes to related modules.
+
+### Edge cases and rules
+- A tenant cannot claim ownership, select an arbitrary flat, or view another flat's agreement.
+- Invitation links are hashed at rest, expire, are single-use, and cannot bypass society membership checks.
+- Tenant identity documents and agreements are private; security staff see only operational details needed for access control.
+- Police verification status is descriptive recordkeeping, not proof of government approval.
+- Tenancy date overlap is blocked unless an admin records the exception and reason.
+- Agreement end reminders do not automatically terminate occupancy; an authorized review confirms the move-out or renewal.
+- Ending tenancy revokes tenant access without removing historical helpdesk, invoice, or audit references.
+- Tenant-visible billing and property data follows explicit society policy and is not assumed from role alone.
+
+### Done criteria
+- [ ] Owners can manage only flats they are authorized to represent.
+- [ ] Tenants can access only their own tenancy and approved society features.
+- [ ] Agreement files use private file authorization and versioning.
+- [ ] Move-out links are bounded, one-use, and cannot change unrelated account data.
+- [ ] Occupancy end revokes access while retaining history.
+- [ ] Verification wording accurately represents society-recorded status.
+
+## Audit log
+
+### Purpose
+Maintain a tamper-resistant history of significant society operations so authorized users can investigate changes and produce controlled exports.
+
+### Features
+- Record actor, action, subject type and ID, society, event time, request correlation ID, and outcome for consequential operations.
+- Record before and after values only for approved fields; redact secrets, tokens, private file contents, and unnecessary personal data.
+- Capture events from governance, document permissions, tenancy, payments, module toggles, role changes, and access decisions as those phases are built.
+- Use append-only writes from the same mutation transaction as the operation being audited where possible.
+- Represent correction as a second event referencing the original event; do not expose update or delete APIs for audit rows.
+- Provide filters by date range, actor, category, target, outcome, and action type, with bounded pagination.
+- Export authorized audit data as CSV or JSON with a recorded export event, selected filters, requester, and timestamp.
+- Configure retention according to platform policy and applicable requirements; use a reviewed archival process rather than in-place edits.
+- Separate platform-owner support audit events from society-visible operational events.
+- Avoid logging sensitive field values; provide a concise change summary and field names when value capture is not justified.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Platform-level audit and explicitly authorized support actions; access is itself audited. |
+| Society admin | View and export society audit records within retention and policy. |
+| Admin read-only | View permitted audit records; export disabled unless expressly granted. |
+| Resident owner | No general audit access; may see a narrow receipt for their own requests and approvals. |
+| Resident tenant | No general audit access; may see events concerning their own requests only. |
+| Resident family | No general audit access. |
+| Security guard | No general audit access; operational activity may be recorded but is not broadly visible. |
+| Housekeeping supervisor | No general audit access; assigned operational logs remain separate. |
+| Accountant | View financial audit categories granted for reconciliation; no access to unrelated personal records. |
+| Housekeeping staff | No audit browser access. |
+
+### User journeys
+1. An authorized user completes a consequential action, such as changing a folder permission or approving minutes.
+2. The same transaction appends a normalized audit event containing the actor, target, allowed change summary, and UTC timestamp.
+3. A society admin opens the log, selects a date range and event category, and reviews a paginated result set.
+4. The admin exports the filtered records; the system rechecks permissions, applies redaction, and records the export event.
+5. If an event was incorrect, an authorized admin records a correction with a reason; the original remains unchanged.
+6. When retention requires archival or expiry, an approved platform process records its disposition and preserves required evidence.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/admin/audit-log | Society admin and granted accountant | Filter panel, event list, actor and target summaries, and detail drawer with redacted before/after values. |
+| /s/$societySlug/admin/audit-log/export | Society admin | Export filters, preview counts within a bounded query, file generation status, and export history. |
+| /owner/audit | Platform owner | Platform-scoped event stream, support access trail, and platform actions. |
+
+### Data tables
+
+#### auditEvents
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Optional society ID | Society records have societyId; platform-only events use an explicit platform scope representation. |
+| actorUserId | Optional user ID | Null only for a verified system actor; never client-supplied. |
+| actorRoleSnapshot | Optional role literal | Captured at event time to explain authorization context. |
+| action | String | Stable action key, not arbitrary user text. |
+| category | Literal union | Governance, documents, tenancy, finance, access, module, or platform. |
+| subjectType and subjectId | String | Target reference, validated and non-sensitive. |
+| occurredAt | ISO UTC string | Immutable event instant. |
+| outcome | Literal union | Succeeded, denied, failed, or corrected. |
+| beforeSummary and afterSummary | Optional structured object | Allowlisted values only; redact private or sensitive fields. |
+| reason | Optional string | Required for exceptions, correction, or privileged support access. |
+| correlationId | String | Groups related events without exposing credentials. |
+
+Indexes: by societyId and occurredAt; by societyId and category and occurredAt; by societyId and actorUserId and occurredAt; by societyId and subjectType and subjectId.
+
+#### auditExports
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| requestedBy | User ID | Derived actor. |
+| filters | Structured object | Normalized date and category selection. |
+| status | Literal union | Queued, ready, failed, expired, or revoked. |
+| storageId | Optional storage ID | Private generated export, authorized at download. |
+| requestedAt | ISO UTC string | Export request time. |
+| expiresAt | ISO UTC string | Download expiry and cleanup boundary. |
+
+Indexes: by societyId and requestedAt; by societyId and status.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| audit.list | Query | Society admin or explicitly granted role | Return paginated, redacted events after access checks. |
+| audit.get | Query | Society admin or explicitly granted role | Return one event's permitted detail. |
+| audit.requestExport | Mutation | Society admin | Create a bounded export request and append export-request event. |
+| audit.generateExport | Action | Internal authorized process | Create a private export and mark status without widening access. |
+| audit.getExportUrl | Query or action | Original requester or authorized admin | Recheck access, scope, and expiry before download. |
+| audit.recordCorrection | Mutation | Society admin | Append a correction event referencing the original. |
+
+Audit append helpers are internal to the owning mutation workflow where feasible. Public reads require requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, moduleKey). Audit events have no public update or delete function.
+
+### Notifications triggered
+- Export ready or failed, delivered only to the requesting authorized admin.
+- Privileged support access or configured high-risk changes alert the society's designated administrators.
+- Do not notify on every routine event; alert policy should be configurable and avoid flooding.
+
+### Edge cases and rules
+- Audit writes must not be silently skipped on successful sensitive mutations; use the same transaction for the business write and event append.
+- A failed business operation records a denied or failed event only when safe and technically available; failure logging must not mask the original error.
+- Audit events cannot contain raw auth tokens, upload URLs, payment credentials, full document contents, or unredacted identity documents.
+- Actor identity comes from ctx.auth.getUserIdentity and the resolved membership, never from a supplied user ID.
+- A society-scoped event always validates that referenced records belong to that society.
+- Exports use bounded date ranges and pagination; do not scan unbounded history in a reactive query.
+- Retention and archival are governed by platform policy; no user-facing delete control is offered.
+- Search filters are applied server-side before pagination; a later page must not omit matching events.
+
+### Done criteria
+- [ ] Significant module operations append a society-scoped immutable event.
+- [ ] No public mutation can edit or delete audit history.
+- [ ] Filters and exports enforce role, society, date-range, redaction, and retention constraints.
+- [ ] Every export and privileged support operation is itself audited.
+- [ ] Sensitive credentials and document contents are excluded from event payloads.
+- [ ] Logs are paginated and indexed by societyId first for society-specific reads.
