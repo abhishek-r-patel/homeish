@@ -7,6 +7,27 @@ import {
   applyDemoWithDocument,
   createDemoDocumentClient,
 } from '../../src/core/privileged/demo-document.mjs';
+import { demoSettingsSchema } from '../../src/core/demo/reset';
+
+vi.mock('server-only', () => ({}));
+vi.mock('../../src/core/config/server-env', () => ({
+  serverEnvironment: { routing: {}, server: {} },
+}));
+vi.mock('../../src/core/privileged/demo', () => ({}));
+vi.mock('../../src/core/privileged/transactional-email', () => ({}));
+
+describe('P61 demo settings', () => {
+  it('accepts the last reset time with the database UTC offset', () => {
+    const settings = demoSettingsSchema.parse({
+      scheduleEnabled: true,
+      scheduleWeekdays: [1],
+      lastRunAt: '2026-12-08T15:30:12.345678+00:00',
+      lastRunResult: 'succeeded',
+      lastRunMessage: 'Demo records, sessions and files were reset.',
+    });
+    expect(settings.lastRunAt).toBe('2026-12-08T15:30:12.345678+00:00');
+  });
+});
 
 describe('P61 demo reset command', () => {
   it('states the demo-only scope without exposing a project URL', () => {
