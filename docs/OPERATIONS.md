@@ -190,11 +190,13 @@ cleanup completed once and will refuse a second run.
   - Open Error Logs and fix the cause, then use **Reset now**.
   - Do not delete the run key to force a scheduled retry; use **Reset now**
     instead.
-- **Opening the public demo** (P61.10, after owner UAT passes):
-  1. Resume `homeish-demo`. The free plan keeps only two projects running; before
-     go-live that is testdb and demo, and live stays paused.
+- **Opening the public demo** (P61.10; opened 2026-12-08 with owner approval
+  before full owner UAT):
+  1. Resume `homeish-demo`. The free plan keeps only two projects running;
+     since 2026-12-08 that is live and demo, and testdb is paused.
   2. Apply migrations to `homeish-demo`.
-  3. Run the seed.
+  3. Run the seed. If the demo societies already exist, the seed refuses;
+     run the reset instead.
   4. Connect the `demo-homeish` Vercel project to Git (branch `main`) and add
      its variables with `homeish-demo` values (DEPLOYMENT 5).
   5. Check `demo-homeish.vercel.app`.

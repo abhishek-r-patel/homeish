@@ -52,13 +52,13 @@ or grant approval for hosted changes.
 
 ## 3. Supabase projects
 
-| Project          | Ref                    | Use                                                       | State  |
-| ---------------- | ---------------------- | --------------------------------------------------------- | ------ |
-| `homeish-testdb` | `oqyagsabodaueghtrocv` | Development, manual Auth checks, staging/beta (synthetic) | Active |
-| `homeish-demo`   | `iauusmylbymplqtheinp` | Synthetic showcase data only; planned public demo (P61)   | Paused |
-| `homeish-live`   | `yhwadldjeyirkgbmoctb` | All onboarded societies — real data; changes only via CI  | Paused |
+| Project          | Ref                    | Use                                                       | State                                                                                |
+| ---------------- | ---------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `homeish-testdb` | `oqyagsabodaueghtrocv` | Development, manual Auth checks, staging/beta (synthetic) | Paused since 2026-12-08; resume it in the dashboard before local development or beta |
+| `homeish-demo`   | `iauusmylbymplqtheinp` | Synthetic showcase data only; public demo (P61)           | Active                                                                               |
+| `homeish-live`   | `yhwadldjeyirkgbmoctb` | All onboarded societies — real data; changes only via CI  | Active                                                                               |
 
-All are in South Asia (Mumbai). Paused projects must be resumed before 14 Dec 2027 (AD-14).
+All are in South Asia (Mumbai). The free plan keeps two projects running; resume a paused one before 14 Dec 2027 (AD-14). Demo-profile database commands need Supabase's root certificate; pass `--ca-cert certificates\supabase-homeish-testdb.crt` (the same Supabase root serves every project) or set `SUPABASE_DB_CA_CERT` in `.env.demo.local`.
 
 ## 4. Sign the CLI in and link testdb (once per machine)
 
