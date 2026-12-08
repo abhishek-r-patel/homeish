@@ -1,0 +1,768 @@
+
+  id: "phase-7",
+  group: "Phases",
+  order: 17,
+  title: "Phase 7: Growth and platform",
+  summary: "Expand Nestora into an extensible society platform with resident exchanges, measurable operations, paid plans, localization, and integrations.",
+  body: `## Overview
+
+### Goals
+- Increase everyday resident participation through safe, society-scoped community services.
+- Give society administrators useful operational trends and give the platform owner cross-society insight without exposing resident-level data unnecessarily.
+- Monetize bundles or per-flat subscriptions through Hercules Commerce with runtime entitlement checks.
+- Let societies brand their own space and prioritize Hindi plus one regional language, especially on guard and staff screens.
+- Offer secure, scoped integrations for approved devices and accounting tools.
+
+### Module list
+- Marketplace: society-local listings and resident services with moderation controls.
+- Lost and found: time-limited reports and claims with private contact handoff.
+- Car pool and sharing: resident ride coordination with participant-only details.
+- Analytics dashboard: society and platform trends built from explicit metric definitions and daily aggregates.
+- Platform billing: subscriptions, trials, invoices, dunning, and access suspension through Hercules Commerce.
+- White-label branding: society logo, color palette, and custom-domain readiness.
+- Multi-language: Hindi and one selected regional language, with staff-first translation coverage.
+- Developer API and webhooks: per-society credentials, scopes, rate limits, signed callbacks, and supported integrations.
+
+### Build order
+1. Define privacy boundaries, metric dictionary, billing entitlements, and society-brand configuration.
+2. Deliver low-risk resident marketplace, lost-and-found, and car-pool flows with moderation and abuse reporting.
+3. Add the analytics event taxonomy and daily denormalized aggregates; validate tenant isolation before cross-society views.
+4. Integrate subscription plans and runtime entitlement checks before showing paid modules as enabled.
+5. Add branding and language preferences, beginning with security and housekeeping screens.
+6. Release developer API and outbound webhooks only after scope, signature, retry, audit, and revocation controls are tested.
+
+### Dependencies on earlier phases
+- Depends on Phase 1 society, flat, membership, module-toggle, visitor, billing, and notification foundations.
+- Uses Phase 2 notices, polls, events, directory, and resident communication preferences where relevant.
+- Uses Phase 3 operations where metrics or integrations expose patrol and incident summaries.
+- Uses Phase 4 accounting and payments for subscription billing, finance reporting, and the Tally integration.
+- Uses Phase 5 assets and work permits for operational metrics and staff translations.
+- Uses Phase 6 document vault, tenancy privacy, and audit logging for contract files, admin actions, and integration events.
+- Use Hercules Commerce for all subscriptions and checkout. Call the Commerce entitlement check at runtime; do not maintain a local entitlement cache as the authority.
+
+### Out of scope
+- An open public marketplace that exposes a society's resident directory or unrestricted phone numbers.
+- Platform-wide analytics that expose identifiable resident activity to other societies.
+- Taking marketplace payments or escrow without a separately approved Hercules Commerce design.
+- Custom auth, unencrypted API secrets, unsigned webhooks, or arbitrary database access for integrators.
+- Promising a custom domain will be available before the domain is verified and configured.
+- Machine translation as a replacement for human review of safety-critical instructions.
+
+## Marketplace
+
+### Purpose
+Allow verified society members to discover and publish useful goods, services, and offers within their own community under clear safety and moderation rules.
+
+### Features
+- Create listings with category, title, description, condition or service details, availability, optional asking price in integer paise INR, and images stored privately.
+- Choose audience visibility within one society; no listing is globally visible by default.
+- Let owners and tenants participate according to each society's configuration; family accounts inherit only explicitly allowed rights.
+- Provide contact through an in-app interest request instead of exposing phone numbers on public listing cards.
+- Allow the listing owner to accept an inquiry and reveal only the contact details needed for that conversation.
+- Add report, hide, block, and admin moderation actions with reason tracking.
+- Set expiration and renewals; archive expired listings rather than deleting their audit trail.
+- Clearly state that Nestora does not verify item condition or seller claims.
+- Keep any eventual payment flow out of this module until Hercules Commerce checkout and compliance are explicitly approved.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Society admin | Configure rules, moderate listings, and review reports. |
+| Admin read-only | View listings and moderation status only. |
+| Resident owner | Browse, publish, inquire, and manage own listings. |
+| Resident tenant | Participate if enabled by society policy; manage only own listings. |
+| Resident family | Browse or inquire only if separately permitted; no inherited publish permission by default. |
+| Platform owner | Configure platform policy; no routine access to listing conversations. |
+| Security guard, housekeeping supervisor, accountant, housekeeping staff | No access by default; may participate only if their membership is also granted resident marketplace rights. |
+
+### User journeys
+1. A resident opens the society marketplace and browses active listings by category.
+2. The resident opens a listing and sends an interest request without seeing the poster's private phone number.
+3. The listing owner accepts or declines the request; accepted parties get a protected conversation/contact path.
+4. A seller marks the listing reserved, completed, or withdrawn; the record is archived after expiration.
+5. A member reports an unsafe or misleading listing; an admin reviews it and records the outcome.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/marketplace | Residents enabled by policy | Active listing cards, category filters, reporting, and create listing CTA. |
+| /s/$societySlug/marketplace/new | Eligible resident | Listing form, image upload, price in rupees display backed by integer paise, and preview. |
+| /s/$societySlug/marketplace/$listingId | Eligible residents | Listing details, inquiry action, owner-approved contact, report option. |
+| /s/$societySlug/admin/marketplace | Society admin | Report queue, status, moderation actions, and category settings. |
+
+### Data tables
+
+#### marketplaceListings
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| sellerMembershipId | Membership ID | Derived from authenticated user. |
+| title and description | String | Length-limited and sanitized as text. |
+| category | Literal union | Configurable allowed categories. |
+| pricePaise | Optional integer | INR paise; nonnegative and never floating-point. |
+| imageStorageIds | Bounded array | Private file references validated within society policy. |
+| status | Literal union | Active, reserved, completed, withdrawn, expired, or moderated. |
+| expiresOn | YYYY-MM-DD string | Society-local calendar date. |
+
+Indexes: by societyId and status; by societyId and category and status; by societyId and sellerMembershipId.
+
+#### marketplaceInquiries and marketplaceReports
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| listingId | Listing ID | Same-society parent. |
+| requesterMembershipId | Membership ID | Derived actor. |
+| status or reason | Literal union or string | Inquiry lifecycle or moderated report category. |
+| createdAt | ISO UTC string | Immutable event instant. |
+
+Indexes: by societyId and listingId; by societyId and requesterMembershipId; reports by societyId and status.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| marketplace.createListing | Mutation | Eligible resident | Create a validated society listing. |
+| marketplace.updateListing | Mutation | Listing owner or admin | Edit own listing or moderate by role. |
+| marketplace.list | Query | Eligible society member | Paginated active listings with private fields removed. |
+| marketplace.inquire | Mutation | Eligible resident | Create an interest request without exposing contact data. |
+| marketplace.reviewInquiry | Mutation | Listing owner | Accept or decline own listing inquiry. |
+| marketplace.report | Mutation | Eligible member | Report a listing for review. |
+
+All functions requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, moduleKey), and validate listing ownership and societyId.
+
+### Notifications triggered
+- New inquiry, accepted or declined inquiry, and moderation outcome.
+- Listing expiring soon and listing status changes.
+- Avoid pushing phone numbers or sensitive conversation details into notification previews.
+
+### Edge cases and rules
+- Require authenticated membership before listing or inquiry; do not offer anonymous contact scraping.
+- Reject invalid, negative, or fractional paise values and enforce a society-configured price ceiling if enabled.
+- Remove image access when a listing is archived or moderated where retention policy permits.
+- A user's removal from the society prevents new interactions; past reports remain available to authorized admins.
+- Moderators cannot silently rewrite seller text; preserve the original and record moderation reason.
+
+### Done criteria
+- [ ] Society module toggle hides and blocks marketplace access.
+- [ ] Contact details are not public in listing queries.
+- [ ] Listings, inquiries, and reports are society-scoped and paginated.
+- [ ] Prices use integer paise and display as INR.
+- [ ] Reports can be investigated and resolved by authorized admins.
+
+## Lost and found
+
+### Purpose
+Help residents reunite lost items with their owners without publishing sensitive identification details.
+
+### Features
+- Post a found or lost item with category, approximate location, date, description, and optional image.
+- Keep exact location and claimant contact private until an admin-approved or owner-approved handoff.
+- Allow a claimant to describe identifying details privately and an authorized finder to confirm ownership.
+- Set status, expiry, and handoff confirmation; archive closed posts.
+- Provide report and moderation controls.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Society admin | Moderate and close any society report. |
+| Admin read-only | View records allowed by policy. |
+| Resident owner or tenant | Create reports, claim items, and view own claim status. |
+| Resident family | Participate if society policy allows; no access to others' private claims. |
+| Security guard | May create a found-item report and coordinate handoff. |
+| Housekeeping supervisor | May report found items and coordinate authorized handoff. |
+| Accountant and housekeeping staff | No access by default; may report if also enabled as member. |
+| Platform owner | Platform support only; no routine claim details. |
+
+### User journeys
+1. A resident or staff member reports an item and selects whether it was lost or found.
+2. A claimant submits private proof of ownership details.
+3. The finder or admin verifies the claim without exposing private details to other residents.
+4. The parties confirm handoff; the report closes and is retained according to policy.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/lost-found | Society members allowed by policy | Active reports, safe summaries, filters, and report item action. |
+| /s/$societySlug/lost-found/new | Eligible resident or staff | Item form with location privacy guidance and image upload. |
+| /s/$societySlug/lost-found/$itemId | Society members | Public-safe item description and private claim action. |
+| /s/$societySlug/admin/lost-found | Society admin | Reports, claims, moderation, expiry, and handoff records. |
+
+### Data tables
+
+#### lostFoundItems and claims
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| reporterMembershipId | Membership ID | Derived actor; may be designated staff member. |
+| direction and category | Literal union | Lost/found and item category. |
+| description | String | No public sensitive identifiers. |
+| exactLocation | Optional string | Restricted to approved roles and claim workflow. |
+| status | Literal union | Open, claimed, handed off, expired, or moderated. |
+| claimantMembershipId | Membership ID | Stored only on a private claim record. |
+
+Indexes: items by societyId and status; by societyId and category; claims by societyId and itemId; by societyId and claimantMembershipId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| lostFound.create | Mutation | Eligible member or staff | Create a society-scoped report. |
+| lostFound.list | Query | Eligible society member | Return paginated public-safe summaries. |
+| lostFound.claim | Mutation | Eligible resident | Create private claim details. |
+| lostFound.resolve | Mutation | Finder or admin by policy | Confirm claimant and handoff outcome. |
+| lostFound.moderate | Mutation | Society admin | Hide, restore, or expire a report with reason. |
+
+### Notifications triggered
+- New claim to finder or assigned admin; resolution and handoff result to claimant.
+- Expiry reminder to reporter before an open report is archived.
+
+### Edge cases and rules
+- Never display identity document numbers, serial numbers, exact residence location, or phone numbers on the public list.
+- A claim cannot be accepted by the claimant alone; require finder or admin confirmation.
+- Expired items cannot receive new claims unless an admin reopens the report.
+- Images are private and subject to file authorization.
+
+### Done criteria
+- [ ] Public summaries exclude sensitive location and claimant details.
+- [ ] Claims and handoffs have clear authorization and history.
+- [ ] Expiry and moderation work without deleting audit evidence.
+
+## Car pool and sharing
+
+### Purpose
+Coordinate optional resident rides and shared trips within a society using consent-based participant visibility.
+
+### Features
+- Create a ride offer or request with approximate origin/destination, date and time, available seats, recurring flag, and accessibility notes.
+- Keep precise pickup details visible only to accepted participants.
+- Let members request a seat; driver confirms or declines each request.
+- Provide participant cancellation and driver cancellation flows with notifications.
+- Include a safety notice that Nestora does not screen drivers or guarantee a ride.
+- Expire completed trips and minimize retained location detail.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Society admin | Configure eligibility and moderate reports. |
+| Admin read-only | View permitted trip metadata; no participant private details. |
+| Resident owner or tenant | Create, request, and manage own rides. |
+| Resident family | Participate only if household and society policy permits. |
+| Guard, housekeeping supervisor, accountant, housekeeping staff | No access by default unless granted resident ride permissions. |
+| Platform owner | Platform support only; no routine ride details. |
+
+### User journeys
+1. A resident creates a ride offer with general route and available seats.
+2. Another eligible resident requests a seat and provides any required note privately.
+3. The driver accepts or declines; accepted participants receive precise pickup instructions.
+4. Participants cancel or mark the ride completed; the system closes the ride and limits retained location details.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/car-pool | Eligible residents | Active ride offers and requests with approximate route and date filters. |
+| /s/$societySlug/car-pool/new | Eligible resident | Ride details and privacy/safety notice. |
+| /s/$societySlug/car-pool/$rideId | Ride owner and eligible residents | Request action, owner controls, participant-only precise details. |
+| /s/$societySlug/my-rides | Ride participants | Own ride requests, confirmations, cancellations, and history. |
+
+### Data tables
+
+#### rides and rideRequests
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| ownerMembershipId | Membership ID | Derived authenticated owner. |
+| routeSummary | String | Approximate public route only. |
+| precisePickup | Optional encrypted or restricted string | Never returned to nonparticipants. |
+| departureAt | ISO UTC string | Displayed in society timezone. |
+| seatsAvailable | Integer | Nonnegative and bounded. |
+| status | Literal union | Open, full, cancelled, completed, or expired. |
+| requesterMembershipId | Membership ID | Derived from authenticated rider. |
+| requestStatus | Literal union | Pending, accepted, declined, cancelled. |
+
+Indexes: rides by societyId and departureAt; by societyId and status; requests by societyId and rideId; by societyId and requesterMembershipId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| carPool.createRide | Mutation | Eligible resident | Create an offer or request. |
+| carPool.listRides | Query | Eligible member | Return paginated approximate details. |
+| carPool.requestSeat | Mutation | Eligible resident | Request participation. |
+| carPool.reviewRequest | Mutation | Ride owner | Accept or decline and enforce seat limits. |
+| carPool.cancel | Mutation | Ride owner or participant | Cancel own participation or ride with reason. |
+| carPool.getRide | Query | Eligible member | Return precise details only to accepted participants. |
+
+### Notifications triggered
+- Seat request, acceptance, decline, cancellation, and departure reminder.
+- Do not share participant phone numbers or exact routes until accepted and only with participants.
+
+### Edge cases and rules
+- Prevent acceptance beyond available seats, including concurrent requests in one mutation transaction.
+- A ride owner cannot accept their own request or exceed society eligibility.
+- Date and time must be future when creating an open trip; recurring trips require bounded recurrence.
+- Moderation and safety reports are private and handled by authorized admins.
+
+### Done criteria
+- [ ] Precise pickup information is visible only to confirmed participants.
+- [ ] Seat limits and cancellation rules are enforced server-side.
+- [ ] Ride lists are society-scoped and paginated.
+
+## Analytics dashboard
+
+### Purpose
+Give society teams actionable operational trends and give the platform owner aggregate cross-society health metrics without creating broad access to identifiable resident behavior.
+
+### Features
+- Define every metric in a versioned dictionary: owner, numerator, denominator, timezone, refresh cadence, and exclusions.
+- Society dashboard covers collection trends, helpdesk resolution time, visitor throughput, amenities use, notices engagement, and operational backlog when source modules are enabled.
+- Cross-society dashboard is platform-owner-only and defaults to aggregated, anonymized cohorts; minimum cohort thresholds prevent single-society inference.
+- Build denormalized daily statistics through bounded scheduled or event-driven updates; no full-table scans in user-facing reactive queries.
+- Store calendar-day buckets as YYYY-MM-DD in the society timezone; record metric generation time as ISO UTC.
+- Show source module and data freshness badges; unavailable modules are omitted, not treated as zero activity.
+- Support date filters with bounded ranges, export where authorized, and drill-down only to records the caller can already access.
+- Track metric definition version to explain historical changes.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Cross-society aggregate and platform operational metrics; no default resident-level drill-down. |
+| Society admin | Society-level metrics and permitted record drill-down. |
+| Admin read-only | View society summaries; no sensitive export unless granted. |
+| Resident owner and tenant | No admin analytics; may see personal billing or request history in their own modules. |
+| Resident family | No analytics dashboard. |
+| Security guard | Only assigned shift metrics if explicitly configured. |
+| Housekeeping supervisor | Operations metrics relevant to assigned team. |
+| Accountant | Finance metrics and accounting exports only. |
+| Housekeeping staff | No aggregate dashboard by default. |
+
+### User journeys
+1. A society admin opens the dashboard and selects a bounded date range.
+2. The backend reads indexed daily aggregates for enabled modules and returns freshness and metric definitions.
+3. The admin opens an eligible chart segment to see only records they can access through the source module.
+4. The platform owner views cross-society trends with cohort thresholds and no resident-level identity fields.
+5. An authorized owner exports an aggregate report; the export action is recorded in the audit log.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/analytics | Society admin and permitted functional roles | Cards, trend charts, metric definitions, freshness, date filters, and authorized drill-down. |
+| /owner/analytics | Platform owner | Aggregate society cohorts, platform adoption, module activation, and data-quality notes. |
+| /s/$societySlug/analytics/metric/$metricKey | Authorized dashboard user | Metric definition, trend, caveats, and permitted source-record links. |
+
+### Data tables
+
+#### societyDailyStats
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| day | YYYY-MM-DD string | Society-local day bucket. |
+| metricKey | String | Stable registered metric identifier. |
+| metricVersion | Integer | Definition version. |
+| value | Number | Non-money count or duration; money metrics store paise as integer. |
+| dimensions | Optional bounded object | Only approved low-cardinality dimensions; no personal identifiers. |
+| generatedAt | ISO UTC string | Last aggregation time. |
+
+Indexes: by societyId and day; by societyId and metricKey and day.
+
+#### platformDailyStats
+| Field | Type | Notes |
+|---|---|---|
+| day | YYYY-MM-DD string | Platform reporting day. |
+| metricKey | String | Approved aggregate metric. |
+| cohortKey | Optional string | Cohort must meet minimum size and disclosure review. |
+| value | Number | Aggregate only. |
+| generatedAt | ISO UTC string | Generation instant. |
+
+Indexes: by day; by metricKey and day; by cohortKey and day.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| analytics.getSocietySummary | Query | Society admin or permitted role | Read bounded daily metrics for one society. |
+| analytics.getMetricDefinition | Query | Authorized dashboard user | Return definition and caveats. |
+| analytics.getPlatformSummary | Query | Platform owner | Return aggregated platform metrics only. |
+| analytics.getDrilldown | Query | Source-module-authorized user | Provide a limited link or summary after source permission checks. |
+| analytics.requestExport | Mutation | Authorized admin | Request bounded aggregate export and audit it. |
+
+All society reads call requireMember and requireModule for analytics, and source drill-downs repeat the source module checks.
+
+### Notifications triggered
+- Optional scheduled digest for authorized admins when configured; opt-in, rate-limited, and module-aware.
+- Data freshness or aggregation failure alert to platform operators, not residents.
+
+### Edge cases and rules
+- A disabled module's metric is omitted or clearly marked unavailable, never reported as zero.
+- Missing source events are distinguished from a true zero.
+- Cross-society cohorts must meet a configured minimum count and cannot include personally identifying dimensions.
+- Enforce start and end day bounds and a maximum query window.
+- Money metrics use integer paise; rates include numerator and denominator definitions.
+- Avoid reactive subscription to unbounded daily history; paginate or bound date ranges.
+
+### Done criteria
+- [ ] Metric definitions are documented in the UI and versioned in data.
+- [ ] Daily stats are read from bounded indexed ranges.
+- [ ] Cross-society data is restricted to platform owner and aggregated.
+- [ ] Module availability and freshness are explicit.
+- [ ] Drill-down rechecks source permissions and audit-export rules.
+
+## Platform billing
+
+### Purpose
+Sell society subscriptions through Hercules Commerce, track entitlement state at runtime, and provide a humane, auditable path for trials, renewals, failed payments, and suspension.
+
+### Features
+- Support plan bundles and per-flat pricing, with a recorded billing basis and flat-count snapshot for each billing period.
+- Provide trial eligibility, start and end dates, plan changes, renewal settings, and cancellation information.
+- Use Hercules Commerce for checkout, subscription lifecycle, invoices, customer records, and payment status.
+- Display invoices and billing history to authorized society billing contacts.
+- Process commerce webhook events through Convex HTTP actions; verify signatures, deduplicate event IDs, and apply each event once.
+- Call Hercules Commerce entitlement check at runtime before granting paid features; never treat local copied state as the authoritative entitlement.
+- Use local state only for operational display, webhook receipts, and reconciliation status.
+- Implement dunning notices with configurable grace period and reminder ladder; do not disable a society before the disclosed grace process completes.
+- Suspend only the paid entitlements specified by the plan after nonpayment; retain sign-in, billing access, data export, and recovery access.
+- Record plan changes and administrative overrides with actor, reason, audit entry, and effective time.
+- Provide a support path to reconcile delayed or duplicated events without charging twice.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Configure plans, view billing operations, reconcile events, and apply audited account changes. |
+| Society admin | View plan, subscription state, invoices, trial dates, and initiate permitted plan changes. |
+| Admin read-only | Read billing status if granted; no checkout or plan changes. |
+| Resident owner and tenant | No platform billing controls; never see society subscription details. |
+| Resident family | No billing controls. |
+| Security guard, housekeeping supervisor, accountant, housekeeping staff | No subscription changes; accountant may view society subscription invoice only if designated billing contact. |
+
+### User journeys
+1. A society admin selects a plan bundle or per-flat basis and reviews price, billing interval, trial terms, and cancellation details.
+2. The admin starts a Hercules Commerce checkout and completes the managed payment flow.
+3. A verified webhook updates the local display state and records a deduplicated receipt; access decisions still perform runtime entitlement checks.
+4. The billing contact reviews invoices and receives renewal or payment-failure reminders.
+5. On failed payment, dunning begins with a disclosed grace period and recovery link.
+6. If the grace period ends without resolution, paid modules are suspended while account recovery and data access remain available.
+7. A successful payment or support reconciliation restores entitlement after runtime verification.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /owner/billing/plans | Platform owner | Plan bundles, per-flat configuration, pricing, trial policy, and plan status. |
+| /s/$societySlug/admin/billing | Society admin or billing contact | Current plan, seats/flats basis, invoices, trial, renewal, and checkout/change-plan action. |
+| /s/$societySlug/admin/billing/recovery | Society admin or billing contact | Failed-payment state, grace deadline, recovery action, and support contact. |
+| /owner/billing/events | Platform owner | Webhook event receipt status, deduplication, retries, and reconciliation tools. |
+
+### Data tables
+
+#### societySubscriptions
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| commerceCustomerId | String | Hercules Commerce identifier; never used as proof of entitlement alone. |
+| commerceSubscriptionId | Optional string | Provider reference. |
+| planKey | String | Versioned internal plan identifier. |
+| billingBasis | Literal union | Bundle or per-flat. |
+| flatCountSnapshot | Optional integer | Billing-period quantity snapshot. |
+| displayStatus | Literal union | Trial, active, past due, grace, suspended, cancelled, or unknown. |
+| periodStartsAt and periodEndsAt | ISO UTC strings | Display/reconciliation values, not entitlement authority. |
+
+Indexes: by societyId; by societyId and displayStatus; by societyId and commerceSubscriptionId.
+
+#### commerceWebhookReceipts
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Optional society ID | Resolve from verified commerce reference; global event record has explicit scope. |
+| eventId | String | Unique provider event identifier; dedupe key. |
+| eventType | String | Allowlisted event name. |
+| receivedAt | ISO UTC string | Webhook receipt time. |
+| processingStatus | Literal union | Received, processed, ignored, or failed. |
+| attemptCount | Integer | Bounded retry count. |
+| payloadHash | String | Integrity reference; avoid unnecessary raw sensitive payload retention. |
+
+Indexes: by eventId; by societyId and receivedAt; by processingStatus and receivedAt.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| billing.createCheckout | Action | Society admin or billing contact | Check current commerce access and create subscription checkout. |
+| billing.changePlan | Action | Society admin or billing contact | Request a plan change through Hercules Commerce. |
+| billing.getStatus | Query or action | Authorized society admin | Return display state and runtime entitlement result. |
+| billing.checkEntitlement | Action or shared server helper | Every paid feature gate | Call Hercules Commerce at runtime and return current entitlement. |
+| billing.handleWebhook | HTTP action | Hercules Commerce signed request | Verify signature, deduplicate event ID, and update reconciliation state. |
+| billing.reconcile | Action | Platform owner | Compare current Commerce subscription and local display state. |
+
+### Notifications triggered
+- Trial started and approaching trial end, invoice available, renewal, payment failure, grace deadline, suspension, and restored access.
+- Send to designated billing contacts only; do not notify all residents about payment methods.
+- Use idempotency keys and delivery records to avoid repeated dunning notices.
+
+### Edge cases and rules
+- Hercules Commerce must be explicitly enabled for the account before commerce implementation; runtime access is checked in all paid flows.
+- Webhook signatures are verified before parsing business effects, and event IDs are recorded so replays apply once.
+- A webhook is not proof that an entitlement is active; runtime check remains authoritative.
+- Failure to reach Commerce returns a safe temporary-unavailable state, not an unverified grant.
+- Billing amount is integer paise INR; never use floating-point money.
+- Flat-count changes are effective according to plan terms and are snapshotted for billing reconciliation.
+- Suspension preserves billing recovery, auth, support, export, and legal retention access.
+- Do not send payment actions or change a financial entitlement without authorized human initiation.
+
+### Done criteria
+- [ ] Checkout, subscription, and invoices use Hercules Commerce.
+- [ ] Every paid module performs a runtime entitlement check.
+- [ ] Webhooks are signature-verified, deduplicated, and auditable.
+- [ ] Dunning, grace, and suspension behavior is transparent and reversible.
+- [ ] Society billing data is restricted to admins and designated billing contacts.
+- [ ] Amounts use integer paise and no double charge is triggered by webhook retries.
+
+## White-label branding
+
+### Purpose
+Let each society create a recognizable branded resident experience while retaining platform trust, accessibility, and safe domain configuration.
+
+### Features
+- Upload a society logo and optional icon through private file storage with validated dimensions and formats.
+- Set primary and accent colors with readable foreground contrast and accessible focus indicators.
+- Preview desktop and mobile headers before publishing changes.
+- Keep platform-required security, privacy, and support identity visible where applicable.
+- Provide custom-domain setup status and verification notes; do not claim a domain is active until platform verification succeeds.
+- Keep branding society-scoped and prevent one society from changing another's settings.
+- Provide a reset-to-platform-brand control and preserve change history.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Set allowed branding capabilities and domain verification policy. |
+| Society admin | Upload logo, select accessible colors, preview, and publish branding. |
+| Admin read-only | View current branding. |
+| Resident roles | See published branding only; no editing controls. |
+| Security guard and housekeeping roles | See high-contrast staff branding optimized for quick task completion. |
+| Accountant | See published branding; no editing unless also admin. |
+
+### User journeys
+1. Society admin opens branding settings and uploads a logo.
+2. The system validates file type and size, then previews contrast and mobile placement.
+3. Admin selects colors and reviews the preview in resident and staff contexts.
+4. Admin publishes the change; the previous configuration remains recoverable in history.
+5. For custom domains, the admin requests setup and follows platform verification status without treating an unverified hostname as active.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/admin/branding | Society admin | Logo upload, color controls, contrast preview, save and publish. |
+| /s/$societySlug/admin/branding/domain | Society admin | Domain request status, verification guidance, and platform-managed state. |
+| /s/$societySlug | Society members | Published branded society landing and navigation shell. |
+
+### Data tables
+
+#### societyBranding
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope and unique society relationship. |
+| logoStorageId | Optional storage ID | Private upload source; published asset access follows platform policy. |
+| primaryColor and accentColor | String | Validated color values with contrast checks. |
+| displayName | Optional string | Society display label, not a change to legal identity. |
+| domainStatus | Literal union | Not requested, pending, verified, active, failed, or removed. |
+| updatedBy | User ID | Derived actor. |
+| updatedAt | ISO UTC string | Change instant. |
+
+Indexes: by societyId; by societyId and domainStatus.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| branding.get | Query | Society member | Return published branding only. |
+| branding.updateDraft | Mutation | Society admin | Save validated draft settings. |
+| branding.publish | Mutation | Society admin | Publish accessible settings and log the change. |
+| branding.requestDomain | Mutation | Society admin | Submit a platform-managed domain request. |
+
+### Notifications triggered
+- Branding published and domain status changed, to society admins only.
+
+### Edge cases and rules
+- Reject colors with insufficient contrast for required text and controls or show a blocking accessible alternative.
+- Never allow a society to edit platform-protected legal, privacy, or support information.
+- A file update does not invalidate historical audit entries.
+- Custom-domain routing, verification, and availability are platform-managed; UI exposes status only.
+
+### Done criteria
+- [ ] Branding is scoped to the selected society and role-gated.
+- [ ] Contrast is tested and the staff view remains readable.
+- [ ] Domain status is truthful and never implies unverified activation.
+
+## Multi-language
+
+### Purpose
+Make the highest-frequency resident, guard, and staff workflows usable in Hindi and one selected regional language without changing the underlying data or authorization rules.
+
+### Features
+- Launch with Hindi plus one regional language selected through product research with the initial societies.
+- Prioritize guard and housekeeping screens, visitor instructions, parcel workflows, SOS, daily help, work permits, and key resident actions.
+- Store translation keys in the app and keep user-generated content as authored; translate labels and system prompts rather than silently rewriting resident text.
+- Let each user select a preferred language, with society default and device locale as initial suggestions.
+- Keep dates, times, numerals, currency formatting, and accessibility labels localized consistently.
+- Support fallback to the default language when a translation is missing; expose a translation quality review queue.
+- Provide human-reviewed translations for safety, emergency, legal, and payment instructions.
+- Keep notifications in the recipient's preferred language where the template is available.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Select initial supported regional language and manage translation releases. |
+| Society admin | Set society default and review operational language coverage. |
+| Admin read-only | Use the interface in their selected language. |
+| Resident owner, tenant, and family | Select preferred language and receive supported notices accordingly. |
+| Security guard | High-priority Hindi/regional task screens and clear fallback text. |
+| Housekeeping supervisor and staff | Staff workflows localized before lower-priority admin screens. |
+| Accountant | Localized billing and accounting labels; amounts remain integer paise. |
+
+### User journeys
+1. A user opens language settings or sees a suggested language based on device preference.
+2. They select Hindi or the supported regional language; the selection is saved to their own profile.
+3. The interface updates without changing stored records, roles, or module permissions.
+4. A guard receives a visitor or parcel instruction in their preferred supported language.
+5. If a translation is missing, the interface falls back clearly and does not hide the original critical instruction.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/settings/language | Signed-in society member | Language picker and preview of common labels. |
+| /s/$societySlug/guard | Security guard | Visitor, patrol, SOS, and parcel tasks with high-priority translations. |
+| /s/$societySlug/staff | Housekeeping staff and supervisor | Daily work, asset, and permit workflows in selected language. |
+| /owner/localization | Platform owner | Language coverage, reviewed strings, and release status. |
+
+### Data tables
+
+#### userPreferences and translationReleases
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Optional society ID | User preference is associated with the current society context when needed. |
+| userId | User ID | Derived authenticated user; no client identity substitution. |
+| locale | String | Allowlisted locale code. |
+| updatedAt | ISO UTC string | Preference update time. |
+| releaseKey | String | Versioned translation release identifier. |
+| reviewedBy | Optional user ID | Required for safety-critical release approval. |
+| status | Literal union | Draft, reviewed, published, or retired. |
+
+Indexes: preferences by societyId and userId; translationReleases by releaseKey and status.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| preferences.setLocale | Mutation | Signed-in user | Save an allowlisted language preference. |
+| localization.getCoverage | Query | Platform owner or society admin | Show translation completion for authorized scope. |
+| localization.publishRelease | Mutation | Platform owner | Publish reviewed translation bundle. |
+
+### Notifications triggered
+- Optional notice when the preferred language is unsupported for a high-priority message; do not duplicate the notice body in a fallback language unnecessarily.
+
+### Edge cases and rules
+- Locale selection never changes society access, role eligibility, or stored money/date semantics.
+- User-generated content is not automatically machine-translated in this phase.
+- Safety and emergency wording requires human review before publication.
+- Use a stable fallback and do not render empty labels or inaccessible unlabeled controls.
+
+### Done criteria
+- [ ] Hindi and the selected regional language cover the prioritized staff and guard flows.
+- [ ] User preference persists and can fall back safely.
+- [ ] Safety, payment, and legal messages have human-reviewed translations.
+
+## Developer API and webhooks
+
+### Purpose
+Enable approved society integrations, such as boom barriers and Tally accounting, through narrow, revocable, observable interfaces.
+
+### Features
+- Issue per-society API credentials once; store only a cryptographic hash and show the secret only at creation time.
+- Require named scopes such as visitors:read, visits:write, invoices:read, and payments:read; least privilege is default.
+- Rate-limit per key, society, endpoint, and time window; return clear retry guidance without exposing internals.
+- Provide versioned endpoints with validated request and response schemas and stable error codes.
+- Use Convex HTTP actions only for webhook endpoints and externally required callbacks; ordinary app reads and writes remain Convex functions.
+- Verify inbound signatures, timestamp freshness, replay window, and idempotency key before processing device callbacks.
+- Send outbound webhooks with HMAC signatures, timestamp, event ID, bounded retries, exponential backoff, and dead-letter visibility.
+- Allow an admin to revoke or rotate a key and see last-used time, scopes, creator, and audit events.
+- Keep API responses society-scoped and avoid exposing internal database IDs where a stable external reference is safer.
+- Provide an integration test mode with clearly labeled non-production records and no real door unlock or money movement.
+- Document supported events and integration patterns for boom barriers, Tally export, visitor updates, and payment reconciliation.
+
+### Roles and access
+| Role | Access |
+|---|---|
+| Platform owner | Configure global API policies, inspect security incidents, and revoke compromised credentials. |
+| Society admin | Create, scope, rotate, and revoke their society's integration credentials and webhook destinations. |
+| Admin read-only | View connection health if granted; cannot reveal secrets or change scopes. |
+| Resident roles | No developer credential controls. |
+| Security guard | May operate a configured integration through the staff screen; does not see API secrets. |
+| Accountant | Approve or configure accounting integration when designated; cannot read unrelated resident data. |
+| Housekeeping roles | No integration secrets or API controls. |
+
+### User journeys
+1. A society admin opens integrations and chooses a supported integration and minimum required scopes.
+2. The system displays the credential once, stores its hash, and asks the admin to copy it into the approved external device or service.
+3. The integration signs requests; Nestora checks signature, timestamp, replay protection, scope, rate limit, and society before processing.
+4. For outbound events, Nestora signs the payload and retries transient failures within a bounded schedule.
+5. The admin reviews delivery health, rotates or revokes a key, and tests a non-production event.
+6. The audit log records creation, scope changes, use anomalies, rotation, and revocation without recording the secret itself.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/admin/integrations | Society admin | Supported integrations, connection health, create connection, and revoke controls. |
+| /s/$societySlug/admin/integrations/$integrationId | Society admin and designated accountant | Scopes, webhook destination, recent delivery attempts, and key rotation. |
+| /s/$societySlug/admin/integrations/events | Society admin | Outbound event attempts, retry state, response summaries, and replay action within policy. |
+| /owner/integrations | Platform owner | Platform-wide integration health, abuse signals, and global policy settings. |
+
+### Data tables
+
+#### integrationKeys
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| keyHash | String | Cryptographic hash only; raw secret never stored. |
+| keyPrefix | String | Non-secret identifier for admin display and support. |
+| scopes | Array of literal strings | Allowlisted least-privilege scopes. |
+| status | Literal union | Active, revoked, or expired. |
+| createdBy | User ID | Derived actor. |
+| lastUsedAt | Optional ISO UTC string | Update with bounded operational strategy. |
+
+Indexes: by societyId and status; by societyId and keyPrefix.
+
+#### webhookDestinations and webhookDeliveries
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of society | Required first index scope. |
+| endpointUrl | String | HTTPS only; validate destination and block private/internal hosts. |
+| signingSecretHash or encrypted secret reference | String/reference | Never expose the signing secret after creation. |
+| eventTypes | Array of allowlisted strings | Validate each event type and required scope. |
+| deliveryId | String | Stable idempotency identifier. |
+| status and attempts | Literal union and bounded integer | Track queued, sent, retrying, failed, or disabled. |
+| nextAttemptAt | Optional ISO UTC string | Scheduled retry time. |
+
+Indexes: destinations by societyId and status; deliveries by societyId and status and nextAttemptAt; by societyId and deliveryId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| integrations.createKey | Mutation | Society admin | Create a one-time-visible scoped credential and audit it. |
+| integrations.rotateKey | Mutation | Society admin | Revoke old key and create replacement without widening scopes. |
+| integrations.revokeKey | Mutation | Society admin or platform owner | Immediately block future key usage. |
+| integrations.registerWebhook | Mutation | Society admin | Validate HTTPS destination and allowed event subscriptions. |
+| integrations.inbound | HTTP action | External integration | Verify signature, replay window, scope, and idempotency before processing. |
+| integrations.deliverWebhook | Action | Internal event workflow | Sign and send outbound event, then record bounded retry result. |
+| integrations.listDeliveries | Query | Society admin | Paginated status and redacted delivery diagnostics. |
+
+### Notifications triggered
+- Integration created, key rotated, key revoked, webhook destination changed, repeated delivery failure, or suspicious rate-limit activity.
+- Notify society admins and designated integration owners; never include secrets or full sensitive payloads.
+
+### Edge cases and rules
+- API key hashes are compared safely; raw key material is shown once and cannot be recovered.
+- All credentials are scoped to exactly one society and every request checks that scope.
+- Reject non-HTTPS callbacks, private network destinations, unsafe redirects, and unsupported hosts according to platform policy.
+- Inbound messages require signature verification, timestamp freshness, replay protection, and idempotency.
+- Outbound retries are bounded and stop after revocation or destination disablement.
+- Rate limits are enforced before expensive processing and cannot be bypassed by changing request identifiers.
+- Device calls that control physical access require a separate explicit permission and human-configured policy; no arbitrary unlock endpoint.
+- Tally exports expose only approved accounting data and never resident identity details beyond required invoice references.
+- Webhook HTTP actions validate sender and payload; they do not become general-purpose public APIs.
+
+### Done criteria
+- [ ] Per-society credentials are stored as hashes and can be revoked immediately.
+- [ ] Every endpoint validates scopes, membership context, society scope, and rate limits.
+- [ ] Inbound signatures and replay windows are verified; outbound payloads are signed and retried safely.
+- [ ] Delivery and key lifecycle events are auditable without leaking secrets.
+- [ ] Boom barrier and Tally integrations have narrow documented scopes and safe failure behavior.

@@ -2,6 +2,7 @@
 import 'server-only';
 import { invokeUntypedRpc } from '../db/untyped-rpc';
 import { privilegedClient } from './server-client';
+import { prepareSupportErasurePrivileged } from './support';
 
 function hasAuthAccount(
   value: unknown,
@@ -44,6 +45,7 @@ export async function runUserErasurePrivileged(
   if (!hasAuthAccount(preparation)) {
     throw new Error('User erasure preparation returned an invalid response.');
   }
+  await prepareSupportErasurePrivileged(userId);
 
   if (preparation.authAccountPresent) {
     const { error } = await privilegedClient.auth.admin.deleteUser(userId);

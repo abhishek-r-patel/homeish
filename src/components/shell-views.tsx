@@ -186,6 +186,7 @@ export function SocietyShell({
       ) : null}
       <MoreMenu
         activeSocietyId={activeSocietyId}
+        canUseSupport={role !== 'guard'}
         footer={
           isGuard ? null : (
             <AppFooter

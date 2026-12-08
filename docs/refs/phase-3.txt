@@ -1,0 +1,1100 @@
+
+  id: "phase-3",
+  group: "Phases",
+  order: 13,
+  title: "Phase 3: Advanced security",
+  summary: "Extend gate and operations workflows with controlled parcel handling, verified domestic-help records, parking operations, patrol accountability, emergency response, and watchlists.",
+  body: `# Overview
+
+## Goals
+- Improve traceability of high-volume gate, staff, parking, and safety workflows without giving operational roles unnecessary resident data.
+- Make every operational action accountable to an active society membership, authorized role, enabled module, and server timestamp.
+- Reduce missed handovers and response delays through practical guard, resident, and administrator workflows.
+- Use evidence and alerts proportionately, with explicit retention, privacy, appeal, and correction procedures.
+
+## Module list
+1. Deliveries and parcels advanced
+2. Daily help advanced
+3. Vehicles and parking
+4. Guard patrol and shifts
+5. Emergency and SOS
+6. Blacklist and watchlist
+
+## Build order
+1. Deliveries and parcels advanced extends Phase 1 basic deliveries and needs the existing gate entry records and resident membership relationships.
+2. Daily help advanced extends Phase 1 daily-help entry and needs core flats, resident access, and carefully scoped staff records.
+3. Vehicles and parking uses core flats, gate workflows, and optional amenity booking for EV charging slots.
+4. Guard patrol and shifts needs guard memberships, operational notification delivery, and the gate/security workflows.
+5. Emergency and SOS should follow after the security notification routes, escalation policy, and emergency contact controls are reviewed and tested.
+6. Blacklist and watchlist depends on verified delivery, staff, vehicle, guard, and incident records; it should ship last because incorrect or stale entries can cause unfair denial of entry.
+
+## Dependencies on earlier phases
+- Phase 1 societies, memberships, roles, towers, flats, invites, visitor entries, guest passes, basic deliveries, basic daily help, and billing records.
+- Phase 2 notifications center for in-app, Hercules Email, and push delivery; resident directory emergency contacts where enabled; amenity booking for EV charging slots where enabled.
+- Convex File Storage for parcel photographs, staff identity documents, attendance evidence, and incident attachments. Each file reference must be society-scoped and permission-checked.
+- Hercules Auth for all user identity and server-derived membership decisions.
+
+## Out of scope
+- Facial recognition, biometric identification, continuous audio or video surveillance, or automatic identity decisions based on photos.
+- Law-enforcement database integrations, criminal background screening performed by Nestora, or claims that an uploaded verification document guarantees safety.
+- Vehicle number plate recognition or automated fines without an explicit later product and legal review.
+- Salary disbursement, payroll, financial accounting, or automatic deductions; reminders and records are workflow aids only.
+- Emergency-service dispatch guarantees or a claim that in-app alerts replace local emergency services.
+- Cross-society watchlists or searches; all records remain isolated to the originating society.
+
+## Shared implementation rules
+- Every society-scoped table includes societyId and has indexes whose first field is societyId. Index names begin with by_societyId, followed by remaining indexed fields.
+- Every public query, mutation, or action accepts societyId, calls requireMember(ctx, societyId, roles), and calls requireModule(ctx, societyId, moduleKey) before returning or changing module data.
+- A platform owner toggles each module per society. Disabled modules disappear from navigation and all direct server operations return MODULE_DISABLED. Scheduled work also checks module state before acting.
+- Platform owner access is for platform configuration and documented support only; it does not silently bypass society permissions or expose resident records.
+- Use integer paise for amounts, ISO UTC strings for timestamps, and YYYY-MM-DD strings for calendar days. Store local display timezone explicitly where calendar behavior depends on it.
+- Use UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, BAD_REQUEST, CONFLICT, and MODULE_DISABLED error codes. Avoid resource-existence leaks across societies.
+- Derive actor identity through Hercules Auth and active membership. Client-supplied membership, flat, guard, or resident IDs are untrusted until authorized server-side.
+- Minimize stored personal data and attachments. Define retention, deletion, correction, appeal, and access-log policy before exposing sensitive identity or emergency records.
+- Every gate action is auditable by active membership, server time, record, action, and correction reason; do not allow silent modification of historical records.
+
+# Deliveries and parcels advanced
+
+### Purpose
+- Give gate teams and residents a complete chain of custody for parcels and recurring deliveries from intake through verified pickup.
+- Reduce misplaced items and repeated calls while keeping pickup credentials short-lived and recipient-specific.
+
+### Features
+- Extend the Phase 1 delivery record with parcel room inventory state, received time, shelf or compartment, carrier, tracking reference, package category, and custody handoff.
+- Allow a guard to capture an optional parcel photo in Convex File Storage with consent and a policy-controlled retention period.
+- Issue a short-lived pickup one-time passcode for the recipient household; store only a secure verifier, not the readable code.
+- Support resident pickup confirmation through a code or an authorized staff-assisted verification flow with reason and audit trail.
+- Send receipt notice, pickup reminders, expiring-code warnings, and uncollected parcel summaries without placing the code in a push preview.
+- Record pickup time, verifying guard or resident membership, and recipient flat; allow a correction record without erasing original custody evidence.
+- Support recurring milk, newspaper, and other approved delivery schedules as explicit vendor and flat authorizations with start and end dates.
+- Automatically create a daily entry from an active recurring authorization only after the module is enabled and the authorization remains valid.
+- Let residents pause, edit, or end their own household recurring delivery authorization; admins can revoke with a recorded reason.
+- Provide parcel-room shelf inventory, overdue filters, daily handover totals, and bounded search by flat, date, and status.
+- Restrict guard views to operational fields needed for intake and pickup; hide resident phone, email, and unrelated package history.
+- Export operational totals only to permitted administrators and apply the society retention policy to photos and pickup evidence.
+
+### Roles and access
+| Role | Record parcel | Assign storage | View own flat items | Confirm pickup | Manage recurring authorization | Administer inventory |
+|---|---|---|---|---|---|---|
+| Platform owner | No routine access | No | No | No | No | Module toggle only |
+| Society admin | Yes | Yes | Own household only if resident | Yes | Revoke or audit | Yes |
+| Admin read-only | No | No | No | No | Read-only summary only | Read-only inventory reports |
+| Resident owner | No | No | Yes for own flat | Yes for own parcel | Yes for own flat | No |
+| Resident tenant | No | No | Yes for own flat | Yes for own parcel | Yes for own flat | No |
+| Resident family | No | No | Yes when household policy allows | Yes when authorized | Yes when authorized | No |
+| Security guard | Yes | Yes | Operational view only | Verify and complete pickup | No | Yes for active shift |
+| Housekeeping supervisor | No by default | No | No | No | No | No |
+
+### User journeys
+1. A guard selects the receiving flat, records carrier and parcel details, selects a shelf, and optionally captures an approved parcel photo.
+2. The system verifies current gate role, society, flat, module state, and storage reference before creating the intake record.
+3. The recipient receives a delivery alert and can view their parcel details without seeing another flat's inventory.
+4. The resident presents the short-lived pickup code or uses the approved authenticated confirmation flow.
+5. The guard verifies the parcel and recipient context, marks it collected, and the system records the custody handoff exactly once.
+6. If no pickup occurs before the reminder threshold, the resident receives a reminder and the guard sees the item in overdue inventory.
+7. A resident creates an approved recurring milk or newspaper authorization with vendor, service days, validity, and flat.
+8. On each active service day, the system creates a gate entry under the authorized schedule; the guard can record a delivery exception or missed delivery.
+9. The resident pauses or ends the authorization; later daily entries are blocked immediately.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/guard/parcels | Security guards | Intake form, shelf inventory, pickup confirmation, overdue queue |
+| /s/$societySlug/parcels | Residents | Own-flat parcel list, arrival details, pickup status, reminder settings |
+| /s/$societySlug/parcels/$parcelId | Parcel recipient and authorized guard | Scoped parcel detail, pickup verification, custody timeline |
+| /s/$societySlug/deliveries/recurring | Residents | Household vendor schedules, days, validity, pause and cancel actions |
+| /s/$societySlug/admin/deliveries | Society admins | Inventory configuration, overdue reports, recurring authorization audit, retention controls |
+
+### Data tables
+#### parcels
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| flatId | Id of flats | Recipient flat in this society. |
+| receivedByMembershipId | Id of memberships | Active guard or authorized staff. |
+| carrier | optional string | Bounded carrier label. |
+| trackingReference | optional string | Avoid storing unnecessary full tracking details. |
+| category | document, small, medium, large, perishable, other | Validated enum. |
+| description | optional string | No sensitive personal details. |
+| photoStorageId | optional Convex storage ID | Retention-limited, permission-checked. |
+| shelfCode | optional string | Society-configured parcel-room location. |
+| status | received, notified, collected, returned, exception | State machine. |
+| pickupCodeVerifier | optional string | Secure verifier only; never return to client after issue. |
+| pickupCodeExpiresAt | optional ISO UTC string | Short expiry. |
+| receivedAt, collectedAt | ISO UTC strings | Server timestamps. |
+| collectedByMembershipId | optional Id of memberships | Verifier or resident that completed handoff. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status_receivedAt, by_societyId_flatId_status, by_societyId_shelfCode_status, by_societyId_trackingReference.
+
+#### parcelEvents
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| parcelId | Id of parcels | Parent parcel. |
+| actorMembershipId | Id of memberships | Authenticated actor. |
+| eventType | received, shelfChanged, codeIssued, collected, returned, corrected | Allowlisted. |
+| details | object | Minimal audit details; never include plaintext pickup code. |
+| occurredAt | ISO UTC string | Server timestamp. |
+Indexes: by_societyId_parcelId, by_societyId_actorMembershipId_occurredAt.
+
+#### recurringDeliveries
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| flatId | Id of flats | Authorized household. |
+| createdByMembershipId | Id of memberships | Current household member. |
+| vendorName | string | Bounded vendor name. |
+| deliveryType | milk, newspaper, other | Allowlisted category. |
+| weekdays | bounded array of weekday values | At least one day and no duplicate values. |
+| startsOn, endsOn | YYYY-MM-DD strings | Society-local calendar dates. |
+| status | active, paused, ended, revoked | Only active schedules create entries. |
+| notes | optional string | No credential or payment data. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_flatId_status, by_societyId_status_startsOn, by_societyId_vendorName.
+
+#### recurringDeliveryEntries
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| authorizationId | Id of recurringDeliveries | Source authorization. |
+| flatId | Id of flats | Same society as authorization. |
+| serviceDay | YYYY-MM-DD string | Unique idempotency key with authorization. |
+| status | expected, received, missed, cancelled | Daily entry state. |
+| recordedByMembershipId | optional Id of memberships | Guard if manually confirmed. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_authorizationId, by_societyId_serviceDay_status, by_societyId_flatId_serviceDay.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| deliveries.parcels.listMine | Query | Resident | List current member's authorized household parcels. |
+| deliveries.parcels.listInventory | Query | Security guard or society admin | Return bounded operational inventory. |
+| deliveries.parcels.receive | Mutation | Security guard or society admin | Record parcel intake and custody. |
+| deliveries.parcels.issuePickupCode | Mutation | Security guard or society admin | Create short-lived verifier and deliver code through approved private channel. |
+| deliveries.parcels.collect | Mutation | Recipient or security guard | Verify pickup and record handoff idempotently. |
+| deliveries.parcels.correct | Mutation | Society admin | Append a correction with reason without rewriting history. |
+| deliveries.recurring.create | Mutation | Resident | Create a household-specific delivery authorization. |
+| deliveries.recurring.updateMine | Mutation | Authorization owner or society admin | Pause, edit, or end schedule. |
+| deliveries.recurring.revoke | Mutation | Society admin | Revoke with reason and audit. |
+| deliveries.recurring.generateDailyEntry | Internal mutation | Controlled module workflow | Create an idempotent entry for an active schedule and service day. |
+Every external function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "deliveries"); daily entry generation revalidates authorization, service day, flat, and module state and has a strict per-run budget if scheduled.
+
+### Notifications triggered
+- Parcel intake: notify eligible household members through in-app and permitted email/push; never expose pickup code in previews.
+- Pickup code issuance: deliver privately through the approved authenticated surface and expire it quickly.
+- Parcel reminder: notify recipient after configured idle period with throttling.
+- Collection: optional household confirmation and guard handover activity record.
+- Recurring authorization created, changed, paused, or revoked: notify affected household and responsible admin when relevant.
+- Missed recurring entry or delivery exception: notify household only if configured and avoid repeated daily alert noise.
+
+### Edge cases and rules
+- Pickup code is single-use, short-lived, rate-limited, and stored only as a verifier; repeated invalid attempts are throttled and audited.
+- A parcel can transition to collected only once; concurrent collection attempts return a conflict and do not duplicate notifications.
+- A resident can access parcels only for flats they are currently authorized to represent.
+- Guard-assisted pickup requires the guard's active society membership and an explicit verification method; a resident's name alone is insufficient.
+- Recurring delivery creation is idempotent per authorization and service day and does not run while the module is disabled.
+- A schedule is rejected if end day precedes start day or weekdays are invalid; recurring rules are local calendar days, not UTC instants.
+- Removing a staff or resident membership revokes its access to parcels and schedules immediately while preserving required audit records.
+- Photo retention is configurable and independent from the parcel's operational history; deleted media references cannot be served.
+
+### Done criteria
+- [ ] Guards can record intake, shelf, photo, and pickup using a bounded parcel inventory.
+- [ ] Residents see only parcels tied to their currently authorized flats.
+- [ ] Pickup codes are private, expiring, single-use, and never stored or displayed as plaintext in logs.
+- [ ] Corrections append audit history instead of erasing custody events.
+- [ ] Residents can create, pause, and end recurring delivery schedules for their own flats.
+- [ ] Daily recurring entries are idempotent, bounded, and blocked when module or authorization is inactive.
+
+# Daily help advanced
+
+### Purpose
+- Maintain useful, permission-controlled records for domestic workers serving resident flats, with optional verification evidence and attendance tools.
+- Help households find verified help while avoiding unsupported claims that a document or check guarantees a person's safety.
+
+### Features
+- Create a worker profile with minimum necessary name, photo, preferred contact if voluntarily provided, work category, and status.
+- Record identity document type and a protected Convex File Storage reference only when society policy and consent permit; mask identifiers in routine screens.
+- Track verification state and verifier membership, verification date, source confirmation, and next review date without claiming law-enforcement verification unless actually completed by an authorized source.
+- Record police verification as a status and evidence metadata only; show that the society recorded a document or confirmation, not that Nestora performed a background check.
+- Link a worker to flats served through explicit resident authorization, start and end dates, and work schedule; residents can revoke their own association.
+- Provide a daily attendance calendar with check-in and check-out by guard or permitted supervisor and clear correction audit entries.
+- Allow leave reporting by the worker through an authorized account or by a household/admin with attribution; record calendar day and optional bounded note.
+- Support resident ratings with structured categories, optional private comments, abuse reporting, moderation, and a policy that prevents public reputational scores from being treated as verified facts.
+- Let residents search for verified help by category and availability only among profiles explicitly opting into discovery.
+- Provide salary due reminders as household reminders only; do not store salary amounts or pay workers through this module.
+- Show each resident only worker details relevant to flats they are authorized to manage and provide a clear correction or dispute path.
+- Restrict identity documents and sensitive contact fields to explicitly authorized administrators with audited access.
+
+### Roles and access
+| Role | Search opted-in profiles | Link worker to own flat | Record attendance | View verification status | View identity evidence | Moderate reports |
+|---|---|---|---|---|---|---|
+| Platform owner | No routine access | No | No | No | No | No |
+| Society admin | Society profiles as policy permits | Yes with resident authorization | Yes | Yes | Restricted, audited access only | Yes |
+| Admin read-only | Minimal directory fields | No | Read-only summary only | Status only if permitted | No | No |
+| Resident owner | Opted-in profile summaries | Yes for own flat | No | Limited status | No | Report content |
+| Resident tenant | Opted-in profile summaries | Yes for own flat when authorized | No | Limited status | No | Report content |
+| Resident family | Opted-in summaries | Only if flat policy permits | No | Limited status | No | Report content |
+| Security guard | Minimum gate identity and current work authorization | No | Yes during shift | Status only | No | Report discrepancy |
+| Housekeeping supervisor | Relevant worker profiles and assigned operations | No by default | Yes if role assigned | Status only | No | Report discrepancy |
+
+### User journeys
+1. An authorized admin creates or reviews a worker profile, explains what information is stored, records consent, and adds verification metadata if supplied.
+2. A resident searches the opted-in directory by category, reviews the limited profile and verification status, and requests an introduction through the approved contact path.
+3. A resident links the worker to their flat for a date range and schedule; the system records resident authorization and applies gate visibility.
+4. A guard checks current authorization and records attendance for the correct worker and local day.
+5. A household or authorized worker reports leave; the calendar updates and attendance is not falsely marked as unexplained absence.
+6. A resident submits a structured rating after an eligible service period; moderation tools handle reports and disputes without public exposure of private comments.
+7. A resident sets a salary reminder date without entering an amount; the reminder appears privately to that household.
+8. The resident ends the flat-worker relationship, and the guard's active authorization view updates immediately while the history remains available only to permitted roles.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/daily-help | Residents | Opted-in worker search, categories, verification status, and household associations |
+| /s/$societySlug/daily-help/$workerId | Authorized residents and staff | Permission-filtered profile, current flat links, and verification metadata |
+| /s/$societySlug/daily-help/manage | Residents | Own-flat worker links, dates, schedule, leave, reminders, revoke action |
+| /s/$societySlug/guard/daily-help | Security guards | Current authorized workers, gate decision fields, and attendance actions |
+| /s/$societySlug/admin/daily-help | Society admins | Profiles, verification workflow, attendance calendar, reports, and access audit |
+| /s/$societySlug/admin/daily-help/$workerId/evidence | Explicitly authorized admins | Restricted document viewer, access reason, and review history |
+
+### Data tables
+#### helpWorkers
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| displayName | string | Minimum necessary name. |
+| photoStorageId | optional Convex storage ID | Consent-based, retention-controlled. |
+| category | string | Society-controlled category. |
+| discoveryOptIn | boolean | False until explicit worker consent. |
+| status | active, inactive, disputed, removed | State changes are audited. |
+| verificationStatus | unverified, documentsSeen, referenceConfirmed, expired | Do not label as guaranteed safe or police-cleared without basis. |
+| verifiedAt | optional ISO UTC string | Verification record time. |
+| verifiedByMembershipId | optional Id of memberships | Authorized verifier. |
+| nextReviewOn | optional YYYY-MM-DD string | Society-local review day. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status, by_societyId_category_status, by_societyId_discoveryOptIn.
+
+#### helpWorkerFlatLinks
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| workerId | Id of helpWorkers | Worker in same society. |
+| flatId | Id of flats | Authorized flat. |
+| authorizedByMembershipId | Id of memberships | Resident who approved link. |
+| startsOn, endsOn | YYYY-MM-DD strings | Society-local dates. |
+| weekdays | optional bounded array | Work schedule, not attendance proof. |
+| status | active, ended, revoked | Current gate authorization. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_workerId_status, by_societyId_flatId_status, by_societyId_endsOn.
+
+#### helpWorkerEvidence
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| workerId | Id of helpWorkers | Parent worker. |
+| evidenceType | identity, policeVerification, reference, other | Allowlisted type. |
+| storageId | Convex storage ID | Restricted, encrypted at rest by platform, access-audited reference. |
+| maskedIdentifier | optional string | Masked display only; avoid full document number. |
+| status | received, reviewed, expired, rejected, deleted | Evidence lifecycle. |
+| reviewedByMembershipId | optional Id of memberships | Authorized reviewer. |
+| reviewedAt | optional ISO UTC string | Review time. |
+| expiresOn | optional YYYY-MM-DD string | Review or document expiry day. |
+| createdAt | ISO UTC string | Upload time. |
+Indexes: by_societyId_workerId, by_societyId_workerId_evidenceType, by_societyId_status_expiresOn.
+
+#### helpAttendance
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| workerId | Id of helpWorkers | Worker. |
+| flatId | Id of flats | Flat served that day. |
+| serviceDay | YYYY-MM-DD string | Society-local calendar date. |
+| checkInAt, checkOutAt | optional ISO UTC strings | Server-recorded instants. |
+| recordedByMembershipId | Id of memberships | Guard or permitted supervisor. |
+| status | present, left, missed, corrected | Correction path retains original event. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_serviceDay, by_societyId_workerId_serviceDay, by_societyId_flatId_serviceDay.
+
+#### helpLeave
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| workerId | Id of helpWorkers | Worker. |
+| flatId | optional Id of flats | Optional specific service relationship. |
+| serviceDay | YYYY-MM-DD string | Local leave day. |
+| reportedByMembershipId | Id of memberships | Worker or authorized resident/admin. |
+| note | optional string | Bounded and non-sensitive. |
+| status | reported, approved, cancelled | Policy-controlled. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_workerId_serviceDay, by_societyId_flatId_serviceDay.
+
+#### helpRatings
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| workerId | Id of helpWorkers | Worker being rated. |
+| flatId | Id of flats | Eligible service relationship. |
+| authorMembershipId | Id of memberships | Private attribution. |
+| ratingValue | integer | Validated bounded scale. |
+| categories | bounded array | Structured, non-discriminatory feedback categories. |
+| privateComment | optional string | Visible only to authorized moderation and submitter. |
+| status | visibleSummary, hidden, underReview | Moderation state. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_workerId_status, by_societyId_flatId_workerId, by_societyId_authorMembershipId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| dailyHelp.workers.search | Query | Resident | Find opted-in profiles with only approved summary fields. |
+| dailyHelp.workers.get | Query | Authorized household, guard, or admin | Return role-filtered worker detail. |
+| dailyHelp.workers.create | Mutation | Society admin | Create minimal worker profile after consent process. |
+| dailyHelp.workers.update | Mutation | Society admin | Update profile and verification state with audit. |
+| dailyHelp.links.create | Mutation | Resident authorized for own flat | Link worker to household with date range and schedule. |
+| dailyHelp.links.endMine | Mutation | Link owner or society admin | End or revoke relationship and update gate authorization. |
+| dailyHelp.attendance.record | Mutation | Security guard or assigned supervisor | Record check-in, check-out, or leave status. |
+| dailyHelp.attendance.correct | Mutation | Society admin | Append correction with reason. |
+| dailyHelp.leave.report | Mutation | Authorized worker, resident, or admin | Record leave for a service day. |
+| dailyHelp.ratings.submit | Mutation | Eligible resident | Submit a policy-compliant rating for an authorized service relation. |
+| dailyHelp.evidence.add | Mutation | Explicitly authorized society admin | Store restricted evidence reference and metadata. |
+| dailyHelp.evidence.view | Query | Explicitly authorized society admin | Record audited access and return restricted file reference. |
+| dailyHelp.reminders.create | Mutation | Resident | Add a private salary reminder date without collecting amount. |
+Every handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "dailyHelp"); document access additionally requires the specific evidence permission, consent policy, current relationship, and audit requirements.
+
+### Notifications triggered
+- Worker link created, ended, or revoked: notify the relevant household and operational admins when gate authorization changes.
+- Verification review due or expired: notify authorized administrators and avoid labeling the person as unsafe.
+- Attendance exception or leave update: notify only affected household and staff roles configured for operations.
+- Rating report or moderation outcome: notify relevant parties with privacy-preserving language.
+- Salary reminder: private notification to the household member who created it; never expose amount because none is collected.
+
+### Edge cases and rules
+- Worker profiles are not globally searchable and do not imply the worker has a Nestora account.
+- Discovery defaults off; a resident relationship does not automatically opt the worker into public-to-society search.
+- Identity and police-verification evidence is highly restricted, access-logged, and retained only as long as policy permits.
+- A displayed verification state describes a documented process and date; it is not a guarantee, endorsement, or Nestora-performed background check.
+- A former flat association stops gate authorization immediately; historic attendance remains restricted to permitted operational roles.
+- Attendance is recorded against a local service day and server instant; one worker can serve multiple flats in a day with separate relationship records.
+- Corrections append an event or revision with a reason; no actor can silently rewrite past attendance.
+- Ratings cannot include protected-class discrimination, threats, or private identity details; abuse reports enter moderation rather than public accusation.
+- Salary reminders store no amount, bank details, or payment state and do not initiate payroll or transfer.
+
+### Done criteria
+- [ ] Residents can find only opted-in worker profiles and create or revoke their own flat links.
+- [ ] Guards see current work authorization and record attendance without accessing identity evidence.
+- [ ] Verification state is clearly qualified and never represented as a safety guarantee.
+- [ ] Sensitive evidence has restricted, audited access and configurable retention.
+- [ ] Leave, attendance correction, ratings, reports, and reminders respect their access rules.
+- [ ] Removed memberships or ended links cannot continue to authorize gate entry.
+
+# Vehicles and parking
+
+### Purpose
+- Give residents and guards a shared, current view of authorized vehicles, allocated parking, guest spaces, and parking exceptions.
+- Make parking decisions auditable while avoiding automatic penalties or unreviewed identity assumptions.
+
+### Features
+- Register vehicles against a flat with vehicle type, registration text, make or color optional, ownership or authorization note, and active period.
+- Support more than one vehicle per flat under society-defined limits and a resident-owned update or removal flow.
+- Issue vehicle stickers or tags with a unique society-scoped identifier and status; never treat the sticker alone as proof of current authorization.
+- Allocate resident parking slots with effective dates, slot category, accessibility notes, and admin audit history.
+- Allow residents to request a slot change or report a duplicate or incorrect allocation.
+- Support guest parking booking with time range, guest vehicle, host flat, capacity, approval rules, and guard validation at entry.
+- Maintain an unknown vehicle log with observation time, location, optional photo, guard note, status, and resolution; avoid automated guilt or fines.
+- Accept wrong-parking complaints with location, optional photo, and affected slot; route to admins for review before action.
+- Add EV charging slot booking with charging point availability, slot duration, access rules, and optional meter or usage note.
+- When EV charging uses the amenity booking module, link to that reservation and require both modules enabled; otherwise provide a standalone parking slot workflow with no duplicate payment handling.
+- Provide guard search by registration and sticker, returning only authorization state, flat or visitor context needed for gate decisions, and escalation path.
+- Keep all vehicle records private to the society and authorized flat members; never search across societies.
+
+### Roles and access
+| Role | Manage own flat vehicles | View own allocation | Allocate slots | Validate at gate | Log unknown vehicle | Review complaints |
+|---|---|---|---|---|---|---|
+| Platform owner | No routine access | No | No | No | No | Module toggle only |
+| Society admin | Own household if eligible | Yes | Yes | Yes | Yes | Yes |
+| Admin read-only | No | Society summary if permitted | No | No | Read-only summary | Read-only case view |
+| Resident owner | Yes for own flat | Yes | Request changes | No | No | Submit complaint |
+| Resident tenant | Yes for own flat when policy permits | Yes | Request changes | No | No | Submit complaint |
+| Resident family | Only when flat policy permits | Yes when eligible | Request changes if authorized | No | No | Submit complaint |
+| Security guard | No | No | No | Yes, operational minimum | Yes | Submit evidence |
+| Housekeeping supervisor | No | No | No | No | No | No |
+
+### User journeys
+1. A resident registers a vehicle for an authorized flat and supplies only the fields required by society policy.
+2. An admin validates the request, assigns an available parking slot or sticker, and records the effective date and any conditions.
+3. A guard checks registration or sticker status and sees an authorized, expired, guest, or unknown result with a permitted next step.
+4. A resident books guest parking for a date and time, adds guest vehicle details, and receives confirmation or an approval decision.
+5. A guard records an unknown vehicle observation or a resident submits a wrong-parking complaint with optional evidence.
+6. An admin reviews the case, contacts the relevant parties through the authorized workflow, and records resolution or no-action outcome.
+7. A resident books an EV charging slot, either through the enabled amenity integration or the approved standalone slot flow.
+8. At the end of an authorization, the vehicle registration or guest booking becomes inactive and the guard view updates immediately.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/vehicles | Residents | Own-flat vehicles, sticker state, parking assignment, edit and remove actions |
+| /s/$societySlug/vehicles/new | Eligible residents | Vehicle registration form and required privacy disclosure |
+| /s/$societySlug/guest-parking | Residents | Availability, guest booking request, status and cancellation |
+| /s/$societySlug/guard/vehicles | Security guards | Registration and sticker lookup, authorized status, guest parking check |
+| /s/$societySlug/parking | Society members | Parking rules, allocated slot details, EV charging availability where permitted |
+| /s/$societySlug/admin/parking | Society admins | Slot inventory, allocation queue, unknown vehicle log, complaints, EV configuration |
+| /s/$societySlug/parking/reports | Residents and admins | Submit or review permission-filtered wrong-parking reports |
+
+### Data tables
+#### vehicles
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| flatId | Id of flats | Authorized household owner. |
+| createdByMembershipId | Id of memberships | Requesting member. |
+| registration | normalized string | Society-scoped uniqueness policy; mask in general displays. |
+| vehicleType | car, motorcycle, bicycle, EV, other | Allowlisted. |
+| make, color | optional strings | Optional identifying details. |
+| status | pending, active, expired, removed, disputed | Server-managed state. |
+| startsOn, endsOn | optional YYYY-MM-DD strings | Local authorization days. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_flatId_status, by_societyId_registration, by_societyId_status.
+
+#### vehicleTags
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| vehicleId | Id of vehicles | Parent vehicle. |
+| tagCode | string | Unique within society. |
+| status | active, lost, revoked, replaced | Sticker state. |
+| issuedAt | ISO UTC string | Issue time. |
+| issuedByMembershipId | Id of memberships | Authorized issuer. |
+Indexes: by_societyId_vehicleId, by_societyId_tagCode, by_societyId_status.
+
+#### parkingSlots
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| code | string | Unique readable slot identifier within society. |
+| area | string | Parking area or floor. |
+| slotType | resident, guest, accessible, ev | Allowlisted category. |
+| status | active, blocked, maintenance | Availability state. |
+| chargingPointId | optional Id of evChargingPoints | EV slot link. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_code, by_societyId_slotType_status.
+
+#### parkingAllocations
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| slotId | Id of parkingSlots | Allocated slot. |
+| flatId | Id of flats | Beneficiary flat. |
+| vehicleId | optional Id of vehicles | Optional registered vehicle. |
+| startsOn, endsOn | YYYY-MM-DD strings | Effective local dates. |
+| status | requested, active, ended, revoked | Lifecycle. |
+| reviewedByMembershipId | optional Id of memberships | Admin reviewer. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_slotId_status, by_societyId_flatId_status, by_societyId_vehicleId.
+
+#### guestParkingBookings
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| slotId | Id of parkingSlots | Guest slot. |
+| flatId | Id of host flat. |
+| requesterMembershipId | Id of memberships | Authorized host. |
+| vehicleRegistration | string | Restricted guest registration. |
+| guestName | optional string | Minimum necessary. |
+| startsAt, endsAt | ISO UTC strings | Valid time range. |
+| status | pending, confirmed, checkedIn, completed, cancelled, rejected | State machine. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_slotId_status, by_societyId_flatId_startsAt, by_societyId_status_startsAt.
+
+#### vehicleIncidents
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| vehicleId | optional Id of vehicles | Set only when validated. |
+| flatId | optional Id of flats | Related flat if known and authorized. |
+| reporterMembershipId | Id of memberships | Guard or resident reporter. |
+| incidentType | unknownVehicle, wrongParking, damage, other | Allowlisted. |
+| location | string | Society parking location. |
+| photoStorageId | optional Convex storage ID | Consent and retention policy applies. |
+| status | open, reviewing, resolved, noAction | Admin-controlled. |
+| resolutionNote | optional string | Bounded and non-accusatory. |
+| occurredAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status_occurredAt, by_societyId_vehicleId, by_societyId_flatId.
+
+#### evChargingPoints
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| slotId | Id of parkingSlots | Charging location. |
+| connectorType | string | Society-configured connector label. |
+| active | boolean | Inactive point accepts no booking. |
+| rules | bounded array of strings | Usage and safety guidance. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_slotId, by_societyId_active.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| parking.vehicles.listMine | Query | Resident | List vehicles for currently authorized own flats. |
+| parking.vehicles.register | Mutation | Eligible resident | Register vehicle with society validation. |
+| parking.vehicles.updateMine | Mutation | Vehicle owner or society admin | Update permitted details or status. |
+| parking.guard.lookupVehicle | Query | Security guard or society admin | Return minimal current gate authorization result. |
+| parking.allocations.request | Mutation | Eligible resident | Request a slot or change. |
+| parking.allocations.review | Mutation | Society admin | Allocate or reject slot request and audit decision. |
+| parking.guestBookings.create | Mutation | Eligible resident | Reserve an eligible guest space. |
+| parking.guestBookings.checkIn | Mutation | Security guard or society admin | Validate active booking and record guest vehicle entry. |
+| parking.incidents.create | Mutation | Security guard, resident, or society admin | Create unknown vehicle or wrong-parking report. |
+| parking.incidents.resolve | Mutation | Society admin | Record outcome and close incident. |
+| parking.evSlots.list | Query | Society member | List available charging slots under current access. |
+| parking.evSlots.book | Mutation | Eligible resident | Reserve an EV slot through enabled amenity or parking workflow. |
+Every handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "parking"); EV bookings linked to amenities must also requireModule(ctx, societyId, "amenities") and must not bypass its capacity or billing rules.
+
+### Notifications triggered
+- Vehicle registration, allocation, sticker issue, or revocation: notify the linked household and responsible admins.
+- Guest parking confirmation, rejection, cancellation, or check-in: notify host household with limited details.
+- Unknown vehicle or wrong-parking case: notify authorized admins and only directly affected parties after review.
+- EV slot booking and reminder: notify booking household and permitted operations staff.
+- Never send full registration or incident photos in push previews.
+
+### Edge cases and rules
+- Registration uniqueness is society-scoped and handles normalized input without changing the display value unexpectedly.
+- A tag does not grant entry if its vehicle or allocation is expired, revoked, or disputed.
+- Slot allocations cannot overlap for the same slot and active period; mutation checks are atomic.
+- Guest parking booking intervals must not overlap in a way that exceeds slot capacity.
+- Unknown vehicle reports are observations, not proof of wrongdoing; admins record investigation and outcome.
+- Residents cannot see another flat's full vehicle registration or parking incident unless policy explicitly authorizes that disclosure.
+- EV charging bookings respect point availability, connector requirements, duration limits, and the enabled source module.
+- Images and registration data follow the society retention policy and are never indexed for cross-society search.
+
+### Done criteria
+- [ ] Residents manage vehicles and view only their authorized flats' allocations.
+- [ ] Admins allocate parking with effective dates and conflict prevention.
+- [ ] Guards can validate current authorization and guest parking without broad resident data access.
+- [ ] Unknown vehicle and wrong-parking reports are reviewable, auditable, and not automatic penalties.
+- [ ] EV slot booking respects capacity, module dependencies, and billing integrations.
+- [ ] Module disablement blocks searches, bookings, gate lookups, and writes server-side.
+
+# Guard patrol and shifts
+
+### Purpose
+- Help society administrators plan guard coverage and let guards document shift handovers and patrol checkpoints consistently.
+- Surface missed patrol points promptly while keeping attendance and location evidence proportionate and privacy-aware.
+
+### Features
+- Configure guard posts, shift templates, coverage dates, minimum staffing, and roster assignments by society.
+- Let authorized admins assign active guard memberships to shifts and record replacements, leave, and handover ownership.
+- Record attendance by a shift-specific code or optional selfie evidence stored in Convex File Storage; do not use facial recognition.
+- Add QR checkpoint identifiers to physical patrol points; guard scans a checkpoint and the server records its expected round, guard, shift, and time.
+- Define patrol routes with ordered checkpoints, acceptable time windows, and missed-point grace period.
+- Send a missed-point alert to on-duty supervisor or admin only after grace period and duplicate suppression.
+- Support guard handover notes with structured sections for open incidents, equipment, visitors, deliveries, and site conditions.
+- Record incident reports with category, narrative, optional media, urgency, and audience-controlled follow-up.
+- Allow a guard to review assigned shift and route, start and finish patrol, and see own attendance history.
+- Provide admins with shift calendar, staffing gaps, patrol completion summaries, correction workflow, and audit history.
+- Limit retention of selfie and location evidence; retain attendance facts according to society policy without continuous tracking.
+
+### Roles and access
+| Role | View own shift | Record attendance | Scan checkpoints | Create handover or incident | Assign shifts | View all patrol reports |
+|---|---|---|---|---|---|---|
+| Platform owner | No routine guard records | No | No | No | No | No |
+| Society admin | Yes | Correct with audit | Yes | Yes | Yes | Yes |
+| Admin read-only | Read-only schedule and summaries | No | No | No | No | Summary only |
+| Resident owner | No, except permitted incident status | No | No | Submit resident report via relevant module | No | No |
+| Resident tenant | No, except permitted incident status | No | No | Submit resident report via relevant module | No | No |
+| Resident family | No | No | No | Submit resident report via relevant module | No | No |
+| Security guard | Assigned shift only | Own shift only | Assigned route only | Yes for own shift | No | Own reports only |
+| Housekeeping supervisor | Assigned operational handovers if authorized | No | No | Limited assigned incident note | No | Assigned summary only |
+
+### User journeys
+1. An admin creates a shift template, assigns active guard memberships, selects a post, and attaches a route and checkpoint schedule.
+2. A guard opens the assigned shift, reviews handover notes, and records attendance using the permitted code or approved selfie flow.
+3. The guard scans a checkpoint QR during the configured time window; the server verifies shift assignment and records server time.
+4. If a checkpoint is not scanned by the end of the grace period, the supervisor receives one missed-point alert with a link to the route status.
+5. The guard records an incident or shift handover note, selecting a category and sharing only operationally relevant information.
+6. The incoming guard reviews the handover and acknowledges receipt, leaving the original note intact.
+7. An admin reviews coverage and patrol completion, corrects an error by adding a reasoned correction, and updates future roster assignments.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/guard/shifts | Security guards | Assigned shifts, attendance action, route, and handover queue |
+| /s/$societySlug/guard/patrol | Security guards | Current patrol route, checkpoint status, scan action, and incident shortcut |
+| /s/$societySlug/guard/handover | Security guards and assigned supervisor | Incoming/outgoing notes and acknowledgement |
+| /s/$societySlug/admin/security/shifts | Society admins | Roster calendar, staffing gaps, assignment and replacement tools |
+| /s/$societySlug/admin/security/patrol | Society admins | Checkpoint setup, patrol completion, missed-point alerts, corrections |
+| /s/$societySlug/admin/security/incidents | Society admins | Incident queue, attachments, restricted notes, and audit timeline |
+
+### Data tables
+#### guardShiftTemplates
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| name | string | Society-defined shift name. |
+| startsLocalTime, endsLocalTime | local clock strings | Interpret in society timezone; handle overnight shifts explicitly. |
+| timezone | string | IANA zone. |
+| postName | string | Gate or post location. |
+| active | boolean | Disabled templates cannot be assigned. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_active, by_societyId_name.
+
+#### guardShifts
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| templateId | Id of guardShiftTemplates | Parent template. |
+| guardMembershipId | Id of memberships | Assigned guard. |
+| startsAt, endsAt | ISO UTC strings | Specific scheduled shift instants. |
+| status | scheduled, active, completed, absent, cancelled | State machine. |
+| replacedByMembershipId | optional Id of memberships | Replacement assignment. |
+| createdByMembershipId | Id of memberships | Admin scheduler. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_guardMembershipId_startsAt, by_societyId_status_startsAt, by_societyId_templateId_startsAt.
+
+#### guardAttendance
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| shiftId | Id of guardShifts | Parent shift. |
+| guardMembershipId | Id of memberships | Assigned guard only. |
+| action | clockIn, clockOut | Attendance event. |
+| method | code, selfie | Selfie is optional and restricted. |
+| evidenceStorageId | optional Convex storage ID | Retention-limited selfie evidence. |
+| occurredAt | ISO UTC string | Server timestamp. |
+| correctionOf | optional Id of guardAttendance | Correction linkage. |
+Indexes: by_societyId_shiftId, by_societyId_guardMembershipId_occurredAt.
+
+#### patrolRoutes
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| name | string | Route label. |
+| checkpointIds | bounded ordered array of checkpoint IDs | Route size limited; child table can be used if route grows. |
+| expectedDurationMinutes | number | Positive bounded duration. |
+| active | boolean | Inactive route is not assigned. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_active, by_societyId_name.
+
+#### patrolCheckpoints
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| code | string | Random, non-guessable QR token identifier; no personal data. |
+| name, location | string | Physical checkpoint label and location. |
+| active | boolean | Deactivated checkpoints cannot satisfy patrol. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_code, by_societyId_active.
+
+#### patrolRounds
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| shiftId | Id of guardShifts | Assigned shift. |
+| routeId | Id of patrolRoutes | Route in same society. |
+| status | scheduled, inProgress, complete, missed, cancelled | Round state. |
+| windowStartsAt, windowEndsAt | ISO UTC strings | Allowed patrol period. |
+| startedAt, completedAt | optional ISO UTC strings | Actual round instants. |
+Indexes: by_societyId_shiftId_windowStartsAt, by_societyId_status_windowEndsAt.
+
+#### patrolScans
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| roundId | Id of patrolRounds | Round. |
+| checkpointId | Id of patrolCheckpoints | Valid active checkpoint. |
+| guardMembershipId | Id of memberships | Assigned guard. |
+| scannedAt | ISO UTC string | Server timestamp, not client time. |
+| note | optional string | Bounded optional exception note. |
+Indexes: by_societyId_roundId, by_societyId_checkpointId_scannedAt.
+
+#### guardHandovers
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| outgoingShiftId, incomingShiftId | Ids of guardShifts | Linked shift records. |
+| createdByMembershipId | Id of memberships | Outgoing guard. |
+| sections | bounded object | Structured operational fields; no unnecessary resident data. |
+| acknowledgedByMembershipId | optional Id of memberships | Incoming guard acknowledgement. |
+| createdAt, acknowledgedAt | ISO UTC strings | Server timestamps. |
+Indexes: by_societyId_outgoingShiftId, by_societyId_incomingShiftId, by_societyId_createdAt.
+
+#### securityIncidents
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| shiftId | optional Id of guardShifts | Related shift. |
+| reporterMembershipId | Id of memberships | Authorized reporter. |
+| category | string | Society-controlled incident category. |
+| narrative | string | Bounded factual description. |
+| urgency | low, normal, urgent | Urgent triggers controlled escalation. |
+| attachmentStorageIds | bounded array of Convex storage IDs | Validate each and apply retention. |
+| status | open, investigating, resolved, closed | Audited lifecycle. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status_createdAt, by_societyId_shiftId, by_societyId_reporterMembershipId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| security.shifts.listMine | Query | Security guard | List current and upcoming assigned shifts. |
+| security.shifts.listAdmin | Query | Society admin or admin read-only | Return roster with role-appropriate detail. |
+| security.shifts.assign | Mutation | Society admin | Assign guard to shift and check overlap. |
+| security.shifts.replace | Mutation | Society admin | Record replacement without deleting original assignment. |
+| security.attendance.record | Mutation | Assigned security guard | Clock in or out using allowed method. |
+| security.patrol.startRound | Mutation | Assigned security guard | Start assigned round within its window. |
+| security.patrol.scanCheckpoint | Mutation | Assigned security guard | Validate QR checkpoint and record server time. |
+| security.patrol.closeRound | Mutation | Assigned guard or controlled workflow | Complete or record missed route with reason. |
+| security.handovers.create | Mutation | Outgoing assigned guard | Save shift handover notes. |
+| security.handovers.acknowledge | Mutation | Incoming assigned guard | Acknowledge handover. |
+| security.incidents.create | Mutation | Security guard or society admin | Create incident with bounded evidence. |
+| security.incidents.update | Mutation | Society admin or assigned reviewer | Update status and add audit history. |
+Every handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "security"); scheduled missed-point checks must revalidate module state, assignment, round window, and prior alert status before sending a notification.
+
+### Notifications triggered
+- Shift assigned, changed, or replaced: notify affected guard and supervisor.
+- Shift start reminder: notify assigned guard only, within configured limits.
+- Missed checkpoint: alert assigned supervisor or admin once per checkpoint and round after grace period.
+- Handover awaiting acknowledgement: notify incoming guard; do not expose private resident details.
+- Incident marked urgent: alert authorized on-duty roles through the emergency policy, not broad society distribution.
+- Attendance correction: notify the affected guard and authorized administrator with reason.
+
+### Edge cases and rules
+- Guards can act only on shifts assigned to their current membership and society; client-supplied shift IDs are revalidated.
+- Shift overlap is checked atomically for the same guard, including overnight shifts and timezone conversion.
+- QR checkpoint codes are unguessable identifiers, revocable, and cannot be replayed to satisfy multiple routes unless policy permits.
+- Client clock values are ignored for attendance and patrol evidence; server timestamps are authoritative.
+- Selfie attendance is optional, never uses facial recognition, and requires stated purpose, consent, restricted access, and retention limits.
+- Missed-point alerts are suppressed after completion or cancellation and cannot continue once the module is disabled.
+- Handover notes should contain operational facts only and have role-restricted retention.
+- Incident corrections append history; original reports and attachments remain subject to policy rather than silent overwrite.
+
+### Done criteria
+- [ ] Admins can roster guards, prevent overlapping assignments, and record replacements.
+- [ ] Guards can record attendance and complete assigned QR patrol rounds with server timestamps.
+- [ ] Missed patrol alerts are delayed by grace period, deduplicated, and routed to authorized recipients.
+- [ ] Handovers require incoming acknowledgement and preserve the original note.
+- [ ] Incidents have bounded attachments, role-scoped visibility, and audited status changes.
+- [ ] Selfie evidence is optional, has no facial recognition, and follows explicit retention and access limits.
+
+# Emergency and SOS
+
+### Purpose
+- Let residents request urgent help from their society's authorized on-duty responders and track acknowledgement and escalation.
+- Make the system a coordination aid, not a substitute for local emergency services or a guaranteed dispatch channel.
+
+### Features
+- Provide a resident panic button with clearly labeled emergency types such as medical, fire, security, maintenance hazard, and other.
+- Before sending, show a concise confirmation screen explaining the alert audience and the minimum location information shared.
+- Capture the current flat and society location from the signed-in membership context; do not require geolocation permission for a flat-based SOS.
+- Allow optional location sharing only after an explicit explanation and user permission, with clear denial and unavailable states.
+- Send immediate in-app, push, and email alerts to configured on-duty guards and admins, using the emergency override policy and service status logging.
+- Show resident the alert state: sent, acknowledged, responder assigned, escalated, resolved, or unable to confirm delivery.
+- Let responders acknowledge, assign ownership, add factual status notes, request more information, and close the incident with a resolution.
+- Escalate unacknowledged alerts after a society-configured short interval to the next authorized responder tier; deduplicate repeated escalation attempts.
+- Provide resident emergency contacts and society emergency instructions with review dates and click-to-call links where supported by the device.
+- Maintain a drill log for scheduled practice tests, participant guidance, outcomes, and follow-up actions, clearly labeled as a drill.
+- Allow accidental alert cancellation through a controlled flow and preserve the reason and event trail.
+- Restrict emergency records and attachments to involved responders and authorized admins; do not expose them in the resident directory or forum.
+- Provide resilient loading and retry UI, while clearly communicating that notification delivery may be unavailable and users should use local emergency services when needed.
+
+### Roles and access
+| Role | Trigger SOS | View own alert | Acknowledge or respond | Manage escalation policy | Manage emergency contacts | View drill reports |
+|---|---|---|---|---|---|---|
+| Platform owner | No | No | No routine access | No society policy access | No | Platform support only if authorized |
+| Society admin | Only if also resident | Yes for own alert | Yes | Yes | Yes | Yes |
+| Admin read-only | No | No | No | No | Read-only contact list if permitted | Read-only summary |
+| Resident owner | Yes for own current society context | Own alert | No | No | View permitted contacts | Participate |
+| Resident tenant | Yes for own current society context | Own alert | No | No | View permitted contacts | Participate |
+| Resident family | Yes when membership is active | Own alert | No | No | View permitted contacts | Participate |
+| Security guard | No resident SOS on behalf of someone unless policy allows | Assigned response only | Yes when on duty | No | Minimum emergency contacts | Participate |
+| Housekeeping supervisor | No by default | Assigned response only if configured | Yes when assigned | No | No by default | Participate |
+
+### User journeys
+1. A resident opens SOS, selects the emergency type, sees the recipient and location disclosure, and confirms the alert.
+2. The server verifies active membership, society module state, and flat association, then creates one active alert with a stable idempotency key.
+3. The system immediately attempts allowed in-app, push, and email channels and shows the resident current delivery and acknowledgement state.
+4. An on-duty guard receives the alert, acknowledges it, and becomes the assigned responder; the resident sees acknowledgement and response status.
+5. If no authorized responder acknowledges within the escalation interval, the system alerts the next configured tier once and records the attempt.
+6. The responder records concise status updates and resolves or escalates the incident; authorized admins can review the full timeline.
+7. The resident can mark an alert accidental, provide a reason, and request cancellation; the responder or admin confirms the lifecycle change.
+8. An admin schedules a drill, labels all alerts and notifications as a drill, reviews outcomes, and records follow-up actions.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/sos | Residents | Emergency type selection, disclosure, confirmation, and current alert status |
+| /s/$societySlug/sos/$alertId | Alert creator and assigned responders | Response timeline, acknowledgement, status, and safe communication actions |
+| /s/$societySlug/guard/emergencies | On-duty guards | Active alerts, flat location, type, acknowledgement, assignment, and escalation state |
+| /s/$societySlug/admin/emergencies | Society admins | Active and recent incidents, responder configuration, access audit |
+| /s/$societySlug/emergency-contacts | Society members | Verified emergency contacts, instructions, review date, device call links |
+| /s/$societySlug/admin/emergency-drills | Society admins | Drill schedule, clearly labeled test alerts, outcome and action log |
+
+### Data tables
+#### emergencyAlerts
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| createdByMembershipId | Id of memberships | Resident who triggered alert. |
+| flatId | Id of flats | Derived from active membership, not client authority. |
+| emergencyType | medical, fire, security, hazard, other | Allowlisted category. |
+| summary | optional string | Bounded and avoid sensitive medical details. |
+| status | sent, acknowledged, assigned, escalated, resolved, cancelled, deliveryUnconfirmed | Lifecycle. |
+| isDrill | boolean | Test events are clearly separated from real emergencies. |
+| idempotencyKey | string | Prevent duplicate taps and retries. |
+| createdAt, acknowledgedAt, resolvedAt | ISO UTC strings | Server timestamps. |
+| assignedMembershipId | optional Id of memberships | Authorized responder. |
+| resolutionCode | optional string | Allowlisted outcome category. |
+Indexes: by_societyId_status_createdAt, by_societyId_createdByMembershipId_createdAt, by_societyId_assignedMembershipId_status, by_societyId_idempotencyKey.
+
+#### emergencyAlertEvents
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| alertId | Id of emergencyAlerts | Parent alert. |
+| actorMembershipId | optional Id of memberships | System event may have no human actor. |
+| eventType | string | Created, delivered, acknowledged, escalated, updated, cancelled, resolved. |
+| statusNote | optional string | Factual, bounded status update. |
+| occurredAt | ISO UTC string | Server timestamp. |
+Indexes: by_societyId_alertId, by_societyId_actorMembershipId_occurredAt.
+
+#### emergencyEscalationPolicies
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| emergencyType | string | Policy applies by type or all. |
+| tiers | bounded ordered array | Role groups, delay seconds, and channel policy. |
+| active | boolean | Disabled policy prevents escalation, but not resident alert creation. |
+| updatedByMembershipId | Id of memberships | Society admin. |
+| updatedAt | ISO UTC string | Policy change time. |
+Indexes: by_societyId_active, by_societyId_emergencyType.
+
+#### emergencyContacts
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| name, role, phone, email | strings | Only necessary, verified contact information. |
+| instructions | optional string | Approved society guidance, not professional medical advice. |
+| active | boolean | Inactive contacts are hidden. |
+| verifiedAt | optional ISO UTC string | Admin review. |
+| reviewDueOn | optional YYYY-MM-DD string | Society-local review day. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_active, by_societyId_reviewDueOn.
+
+#### emergencyDrills
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| title | string | Clearly labeled exercise name. |
+| scheduledAt | ISO UTC string | Drill time. |
+| scope | object | Participating areas and roles. |
+| status | scheduled, active, completed, cancelled | Lifecycle. |
+| outcomeSummary | optional string | Non-sensitive results. |
+| createdByMembershipId | Id of memberships | Admin coordinator. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status_scheduledAt, by_societyId_createdByMembershipId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| emergency.alerts.create | Mutation | Active resident membership | Create a real SOS alert using server-derived flat context. |
+| emergency.alerts.listMine | Query | Resident | List own emergency alerts only. |
+| emergency.alerts.get | Query | Creator, assigned responder, or society admin | Return scoped alert and authorized event timeline. |
+| emergency.alerts.acknowledge | Mutation | On-duty guard or society admin | Acknowledge and optionally take ownership. |
+| emergency.alerts.assign | Mutation | Society admin or authorized responder | Assign active responder and record event. |
+| emergency.alerts.updateStatus | Mutation | Assigned responder or society admin | Add factual status or resolve alert. |
+| emergency.alerts.cancel | Mutation | Alert creator or society admin | Request or confirm cancellation with reason and audit. |
+| emergency.escalation.process | Internal action or mutation | Controlled workflow only | Recheck pending alert, module state, policy, and prior tier before delivery. |
+| emergency.contacts.list | Query | Society member | Return approved active contacts and instructions. |
+| emergency.contacts.save | Mutation | Society admin | Add or update verified emergency contact. |
+| emergency.drills.create | Mutation | Society admin | Schedule a clearly labeled drill. |
+| emergency.drills.complete | Mutation | Society admin | Record outcomes and follow-up actions. |
+Every external handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "emergency"); emergency recipients and roles are resolved server-side from active shifts and policy, never from client-supplied recipient lists.
+
+### Notifications triggered
+- Real SOS created: immediate in-app, push, and email attempts to configured on-duty responders, plus safe confirmation to the resident.
+- Acknowledged or assigned: notify alert creator and next responder as policy requires.
+- Unacknowledged alert: escalate once per configured tier after its delay and record delivery results.
+- Status update, resolution, or cancellation: notify involved resident and assigned responders.
+- Drill: all communications carry an unmistakable drill label and are sent only to the drill scope.
+- Delivery failure: show the resident an honest unconfirmed state and prominently advise use of local emergency services when immediate help is needed.
+
+### Edge cases and rules
+- SOS is a safety-critical workflow; no UI may claim emergency services were contacted unless a verified integration actually performed that contact.
+- The resident's flat is derived from current membership and an explicit selected eligible flat; arbitrary flat IDs do not grant response coverage.
+- Prevent duplicate alerts from repeated taps through idempotency, but allow a new alert after the prior alert is resolved or cancelled.
+- Module disablement blocks new SOS function calls; any legally or operationally necessary active alert handling follows a documented fail-safe policy and must not silently strand an open alert.
+- A delivery attempt failure is visible as unconfirmed; do not display success merely because the alert record was saved.
+- Escalation jobs must be bounded, deduplicated, and re-check status, module state, responder availability, and policy at execution time.
+- Emergency records and attachments are not included in public directory, forum, or routine analytics.
+- Optional device location requires permission at point of use, provides manual flat-based fallback, and never tracks continuously.
+- Drill mode is tested separately and cannot accidentally trigger a real emergency escalation.
+- Contact details are reviewed periodically; expired contacts are flagged and not presented as verified.
+
+### Done criteria
+- [ ] Residents can trigger, view, and cancel their own SOS alerts with clear sharing and delivery status.
+- [ ] Responders can acknowledge, take ownership, update, resolve, and escalate alerts.
+- [ ] Escalation is role-based, deduplicated, bounded, and revalidated at execution time.
+- [ ] Emergency contact records and incident histories are restricted and auditable.
+- [ ] Drill alerts are unmistakably labeled and cannot trigger real emergency escalation.
+- [ ] Failure states never imply that help was dispatched; local emergency-services guidance is present.
+- [ ] Location permission is optional, requested at point of use, and has a flat-based fallback.
+
+# Blacklist and watchlist
+
+### Purpose
+- Let authorized society administrators manage narrowly defined, reviewable entry warnings for barred people, vehicles, and removed staff.
+- Give guards current operational guidance while preventing stale, unverified, or cross-society records from becoming a hidden denial-of-entry system.
+
+### Features
+- Create a society-scoped watch entry for a person, vehicle, or removed staff member with a category, factual reason, source record, effective period, and review date.
+- Distinguish barred access, caution-only, and verify-with-admin statuses; guards see the action guidance and confidence limits.
+- Require a documented decision reason, evidence references where appropriate, approving admin, effective date, expiry date, and appeal or correction contact route.
+- Support a second-admin review for barred status when society policy requires it; default to caution-only until approval is complete.
+- Link an entry to an existing visitor, vehicle, staff, or incident record only within the same society and only where the actor has permission.
+- For removed staff, automatically end gate authorization from the linked staff or membership association and create a watch record only when an authorized admin explicitly confirms the reason and scope.
+- Warn guards during visitor, vehicle, parcel, or daily-help workflows with the minimum necessary details and a controlled escalation path.
+- Let guards record a match, no-match, or inconclusive observation; do not automatically deny entry based solely on fuzzy name similarity.
+- Provide admin review queue, change history, expiry reminders, appeal status, and correction workflow.
+- Expire entries automatically at the end instant and stop guard warnings after expiry; preserve the audit trail under retention policy.
+- Allow residents or affected individuals to submit a correction request through an approved contact workflow, without exposing sensitive internal notes.
+- Keep watchlists strictly society-scoped; no cross-society matching, external law-enforcement database, public search, or inference from unrelated history.
+- Provide privacy and retention controls for photos or evidence, including restricted access and deletion schedule.
+
+### Roles and access
+| Role | View guard warning | Create watch entry | Approve barred status | Record match outcome | Review or correct entry |
+|---|---|---|---|---|---|
+| Platform owner | No routine person-level access | No | No | No | No, except documented support process |
+| Society admin | Full scoped entry | Yes | Yes, with second approval if policy requires | Yes | Yes, with audit |
+| Admin read-only | No sensitive detail by default | No | No | No | Read-only aggregate if allowed |
+| Resident owner | No watchlist search | No | No | No | Submit correction request through approved channel |
+| Resident tenant | No watchlist search | No | No | No | Submit correction request through approved channel |
+| Resident family | No watchlist search | No | No | No | Submit correction request through approved channel |
+| Security guard | Minimum warning and action guidance for a live gate event | No | No | Yes for current event | Report mismatch to admin |
+| Housekeeping supervisor | No by default | No | No | No | Report mismatch to admin |
+
+### User journeys
+1. An authorized admin reviews a verified society incident or removal record and chooses whether an entry is necessary and proportionate.
+2. The admin records subject type, factual reason, scope, status, start and expiry, evidence references, review date, and correction route.
+3. Where required, a second admin approves barred access; until then, the record is caution-only or pending and cannot cause a denial.
+4. A guard encounters a related visitor, vehicle, or staff event and receives a minimum-detail warning with explicit instructions to verify or contact an admin.
+5. The guard records match, no-match, or inconclusive outcome; the system never treats a name-only fuzzy match as conclusive.
+6. An admin reviews the report, records an action and reason, and can correct, suspend, or revoke the entry.
+7. The affected person or resident submits a correction request; an authorized admin reviews it and records outcome without exposing private internal notes.
+8. At expiry or revocation, the live warning is removed from operational lookups while the retained audit record follows policy.
+
+### Screens
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/admin/security/watchlist | Society admins | Entry list, create flow, approval queue, expiry, review, and correction requests |
+| /s/$societySlug/admin/security/watchlist/$entryId | Society admins | Restricted evidence, factual reason, audit history, approval, appeal, and action controls |
+| /s/$societySlug/guard/watchlist-check | Security guards | Minimal current warning surfaced only within an active gate workflow |
+| /s/$societySlug/guard/watchlist-check/$eventId | Security guards | Match outcome, action guidance, and restricted incident reporting |
+| /s/$societySlug/security/correction-request | Authorized resident or affected person | Privacy-safe correction request form and status |
+
+### Data tables
+#### watchlistEntries
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| subjectType | person, vehicle, staff | Allowlisted. |
+| subjectReference | optional string | Validated same-society source ID or masked identifier; do not use cross-society IDs. |
+| displayLabel | string | Minimum necessary guard-facing label. |
+| normalizedMatchKey | optional string | Society-scoped protected lookup key; avoid fuzzy auto-denial. |
+| status | pendingApproval, caution, verifyWithAdmin, barred, suspended, expired, revoked | Server-enforced lifecycle. |
+| reason | string | Factual, bounded, non-defamatory description. |
+| guardInstruction | string | Minimum necessary approved action guidance. |
+| startsAt, expiresAt | ISO UTC strings | Expiry required; start before expiry. |
+| reviewDueOn | YYYY-MM-DD string | Society-local review date. |
+| createdByMembershipId | Id of memberships | Admin creator. |
+| approvedByMembershipId | optional Id of memberships | Second approver when required. |
+| sourceIncidentId | optional Id of securityIncidents | Same-society source reference. |
+| createdAt, updatedAt | ISO UTC strings | Application timestamps. |
+Indexes: by_societyId_status_expiresAt, by_societyId_subjectType_status, by_societyId_reviewDueOn, by_societyId_normalizedMatchKey.
+
+#### watchlistEvidence
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| entryId | Id of watchlistEntries | Parent entry. |
+| storageId | optional Convex storage ID | Restricted evidence reference. |
+| sourceRecordType, sourceRecordId | optional strings | Same-society linked record only. |
+| note | optional string | Bounded factual explanation. |
+| addedByMembershipId | Id of memberships | Authorized admin. |
+| createdAt | ISO UTC string | Evidence link time. |
+Indexes: by_societyId_entryId, by_societyId_sourceRecordType_sourceRecordId.
+
+#### watchlistApprovals
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| entryId | Id of watchlistEntries | Parent. |
+| reviewerMembershipId | Id of memberships | Must differ from creator where dual approval required. |
+| decision | approved, rejected, changesRequested | Explicit outcome. |
+| reason | string | Bounded decision rationale. |
+| decidedAt | ISO UTC string | Server timestamp. |
+Indexes: by_societyId_entryId, by_societyId_reviewerMembershipId_decidedAt.
+
+#### watchlistObservations
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| entryId | Id of watchlistEntries | Matched warning. |
+| gateEventType | visitor, vehicle, dailyHelp, parcel | Source operational workflow. |
+| gateEventId | string | Same-society validated source record. |
+| guardMembershipId | Id of memberships | Active guard. |
+| outcome | match, noMatch, inconclusive | Guard-confirmed observation only. |
+| note | optional string | Bounded factual observation. |
+| occurredAt | ISO UTC string | Server time. |
+Indexes: by_societyId_entryId_occurredAt, by_societyId_guardMembershipId_occurredAt, by_societyId_gateEventType_gateEventId.
+
+#### watchlistCorrectionRequests
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id of societies | Required scope key. |
+| entryId | Id of watchlistEntries | Related entry, visible only to authorized reviewers. |
+| requesterMembershipId | Id of memberships | Requester in same society. |
+| reason | string | Bounded correction or appeal request. |
+| status | open, reviewing, resolved, rejected | Review lifecycle. |
+| reviewerMembershipId | optional Id of memberships | Authorized admin. |
+| resolution | optional string | User-safe outcome summary. |
+| createdAt, resolvedAt | ISO UTC strings | Audit timestamps. |
+Indexes: by_societyId_status_createdAt, by_societyId_entryId, by_societyId_requesterMembershipId.
+
+### API
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| security.watchlist.create | Mutation | Society admin | Create a bounded, expiring entry with reason and source validation. |
+| security.watchlist.update | Mutation | Society admin | Update status, expiry, instruction, and audit history. |
+| security.watchlist.approve | Mutation | Society admin other than creator when dual approval applies | Approve or reject barred status. |
+| security.watchlist.guardCheck | Query | Security guard during an active gate event | Return minimum live warning for validated same-society subject. |
+| security.watchlist.recordObservation | Mutation | Security guard | Record match, no-match, or inconclusive result for a live gate event. |
+| security.watchlist.revoke | Mutation | Society admin | Revoke entry immediately with reason and audit. |
+| security.watchlist.reviewDue | Query | Society admin | List bounded entries due for review or expiry. |
+| security.watchlist.correctionRequest | Mutation | Authorized resident or affected person | Submit a correction request without revealing restricted notes. |
+| security.watchlist.resolveCorrection | Mutation | Society admin | Resolve request, update or revoke entry, and provide a safe response. |
+| security.watchlist.expireEntries | Internal mutation | Controlled workflow only | Expire due entries in bounded batches after rechecking module state and time. |
+Every external handler calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "watchlist"); guard lookup requires an active gate event and returns only action guidance. It must not offer a bulk search or cross-society lookup.
+
+### Notifications triggered
+- New pending or approved entry: notify authorized admins and affected guard operations scope as required; do not notify broad society audience.
+- Review and expiry due: notify responsible admins before the review date.
+- Guard match or inconclusive outcome: notify on-duty admin with minimal subject data and gate event reference.
+- Correction request received or resolved: notify requester with safe status and summary.
+- Revocation, suspension, or expiry: update operational cache and notify affected admins; do not send unnecessary identifying details.
+
+### Edge cases and rules
+- Every entry has an expiry and review date; no indefinite barred status is permitted without a separately documented, reviewed exception policy.
+- Fuzzy matching may surface a possible warning for human verification but must never automatically deny entry.
+- A guard warning contains minimum data and explicit escalation instructions; detailed rationale and evidence remain admin-only.
+- A person or vehicle record in another society is inaccessible and cannot be linked by guessed IDs or normalized match keys.
+- A removed staff member's access is revoked immediately by the authoritative staff or membership workflow; watchlist creation is separate, explicit, and reviewable.
+- Dual approval prevents a creator from approving their own barred entry where policy requires independent review.
+- Correction and appeal requests are tracked even if the original entry is expired or revoked; resolved history follows retention policy.
+- Scheduled expiry must run in bounded batches, be idempotent, and stop when no eligible records remain; each run rechecks society module state.
+- Retained evidence is access-controlled and deleted or detached according to policy; ordinary guard lookup never returns evidence URLs.
+- A watch entry is an internal operational record, not a public accusation, criminal record, or guarantee of identity.
+
+### Done criteria
+- [ ] Society admins can create scoped, factual, expiring entries with review and approval controls.
+- [ ] Guards receive only minimal warnings within validated gate workflows and can record match quality.
+- [ ] No name-only or fuzzy match automatically denies entry.
+- [ ] Removed staff authorization is revoked independently of whether a watch entry exists.
+- [ ] Correction requests, dual approval, expiry, revocation, and audit history are supported.
+- [ ] No data can be searched across societies and no bulk guard-facing watchlist endpoint exists.
+- [ ] Disabled module blocks creation, lookup, observation, and scheduled expiry operations.

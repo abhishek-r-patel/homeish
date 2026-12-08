@@ -3,7 +3,7 @@ import { Brand } from '@/components/ui/brand';
 import { SiteFooter } from '@/components/website/site-footer';
 import Link from 'next/link';
 
-export const privacyEffectiveDate = '24 November 2026';
+export const privacyEffectiveDate = '8 December 2026';
 
 function sections(contactEmail: string | null): {
   title: string;
@@ -31,6 +31,7 @@ function sections(contactEmail: string | null): {
         'Visitor and delivery entries recorded at the gate, including visitor name, phone, vehicle and photo.',
         'Maintenance bills, payment records, receipts and payment screenshots you upload.',
         'Service requests, comments and attachments.',
+        'Homeish support tickets: your society, role, subject, description, technical screen details, and screenshots you choose to attach.',
         'Notification preferences and browser push subscriptions.',
         'Public enquiries: the name, optional society/city/flat count, email or phone, and message submitted through the Talk to us form.',
         'Technical logs needed to keep the service secure and reliable. Logs never contain sign-in codes, tokens, PINs, full phone numbers or screenshots.',
@@ -52,6 +53,7 @@ function sections(contactEmail: string | null): {
         'Vercel: website and application hosting.',
         'Vercel Web Analytics: cookie-free, aggregated page-use measurements on the Beta public Homeish and privacy pages only. Authenticated society screens and custom user events are excluded. Vercel may process the page path, referrer, broad location, browser and device type; URLs with query parameters are stripped before sending.',
         'Brevo: transactional email, such as sign-in codes and alerts.',
+        'Zoho Desk: Homeish support tickets, replies and screenshots. When you submit a ticket, Zoho receives your name, email, society name, role, the text and technical details shown before sending, and the screenshots you choose. Zoho may keep ticket history under its own retention rules.',
         'Sentry: error monitoring, with personal data removed before sending.',
         'Google Drive and GitHub Actions: encrypted off-site database backups, described below.',
       ],
@@ -62,6 +64,7 @@ function sections(contactEmail: string | null): {
       items: [
         'Visitor and delivery entries: personal details removed after 1 year.',
         'Service requests, comments and attachments: deleted 2 years after closing.',
+        'Homeish support screenshots: deleted 90 days after the ticket closes or after its last update if it remains open. Homeish support ticket records: deleted 2 years after the same point.',
         'Notifications: deleted after 180 days.',
         'Error logs and job records: deleted after 90 days. Audit logs: deleted after 2 years.',
         'Bills, payments and receipts: kept as financial records.',
@@ -72,7 +75,7 @@ function sections(contactEmail: string | null): {
     {
       title: 'Your choices',
       paragraphs: [
-        `You can ask your society administrator, or ${enquiryContact}, to see or correct your information or to delete your account. When an account is deleted, your name, contact details and photo are replaced with anonymous values and sign-in is removed. Financial and audit records the society must keep remain, but they no longer identify you.`,
+        `You can ask your society administrator, or ${enquiryContact}, to see or correct your information or to delete your account. When an account is deleted, your name, contact details and photo are replaced with anonymous values and sign-in is removed. Financial and audit records the society must keep remain, but they no longer identify you. Homeish anonymises its support tickets, deletes its support screenshots and asks Zoho Desk to delete the corresponding contact. Deleting the Zoho contact does not mean ticket replies or history already stored by Zoho are removed; contact Homeish if that history also needs a privacy review.`,
       ],
     },
     {

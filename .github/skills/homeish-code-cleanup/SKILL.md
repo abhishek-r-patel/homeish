@@ -46,7 +46,7 @@ List each `shortcut:` comment in scope (docs/AGENTS.md section 05) as `file:line
 ## 7. Verify and report
 
 - Re-run the baseline commands, then `npm run check`.
-- If database operations moved, run `npm run test:integration:local`. If screens or components moved, run `npm run e2e`.
+- If database operations moved, run `npm run test:integration:local -- <affected test files>`. If screens or components moved, run `npm run e2e -- <affected specs>`. The full suites run in CI's shards ([docs/DEPLOYMENT.md](../../../docs/DEPLOYMENT.md) Section 2).
 - Report:
   - what was removed or split;
   - what is waiting for approval;

@@ -29,6 +29,7 @@ import {
   type ProfileField,
   type SocietyType,
 } from '@/core/toolkit/profile-validation';
+import Link from 'next/link';
 import { useId, useState } from 'react';
 import { useToolkitDates } from './shared';
 
@@ -117,9 +118,13 @@ export function SocietyProfileScreen({
       </Card>
 
       <Banner tone="info">
-        {t(
-          'Name, address, city, official email and phone come from your society’s registered details. Contact Homeish support to change them.',
-        )}
+        <span>
+          Name, address, city, official email and phone come from your society’s
+          registered details.{' '}
+          <Link className="font-semibold underline" href="/support">
+            Contact Homeish support to change them.
+          </Link>
+        </span>
       </Banner>
       {!view.restricted_visible ? (
         <Banner tone="info">

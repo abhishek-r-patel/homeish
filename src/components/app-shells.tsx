@@ -129,6 +129,12 @@ export const DEVELOPER_NAVIGATION: readonly ShellNavigationItem[] = [
     section: 'Operations',
   },
   {
+    href: '/developer/support',
+    icon: 'S',
+    label: 'Support Tickets',
+    section: 'Operations',
+  },
+  {
     href: '/developer/audit',
     icon: 'A',
     label: 'Audit Logs',
@@ -199,6 +205,7 @@ const ROUTE_LABELS: Readonly<Record<string, string>> = {
   posts: 'Posts',
   print: 'Print',
   profile: 'Profile',
+  support: 'Support Tickets',
   pay: 'Pay',
   representatives: 'Representatives',
   reports: 'Reports',

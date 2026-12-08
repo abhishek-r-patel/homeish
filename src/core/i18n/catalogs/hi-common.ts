@@ -155,6 +155,7 @@ export const HI_COMMON: Readonly<Record<string, string>> = {
   Loading: 'लोड हो रहा है',
   More: 'और',
   'More, current section': 'और, मौजूदा अनुभाग',
+  'My support tickets': 'मेरे सहायता टिकट',
   Navigation: 'नेविगेशन',
   Profile: 'प्रोफ़ाइल',
   'Profile and Settings': 'प्रोफ़ाइल और सेटिंग',

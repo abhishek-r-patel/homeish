@@ -1,0 +1,148 @@
+
+  id: "roles",
+  group: "Foundation",
+  order: 2,
+  title: "Roles and permissions",
+  summary: "Nestora grants access through active society memberships, with each person receiving a role independently in every society.",
+  body: `## Permission model
+
+A login identifies a person; it does not grant access to every society. Access is derived from that person's active membership in the requested society, the membership role, any record ownership rules, and whether the relevant module is enabled.
+
+Every protected backend operation resolves the signed-in identity on the server, finds the matching membership, checks its status, checks the module gate where applicable, and then applies the action-level permission. Client-supplied user identifiers are never proof of identity or authorization.
+
+## Roles
+
+| Role | Scope and purpose | Typical access |
+| --- | --- | --- |
+| Platform owner | Product-wide operator responsible for onboarding, platform configuration, and enabling or disabling society modules | Manage society lifecycle and module availability; no implicit access to private society records |
+| Society admin | Trusted local administrator for one society | Configure society operations, invite members, manage enabled modules, and review operational records |
+| Admin read-only | Committee member, auditor, or reviewer who needs oversight without operational changes | Read permitted records and reports; cannot create, edit, approve, invite, or delete |
+| Resident | Owner, tenant, or family member linked to a flat | Use resident-facing services and access only records allowed by their membership and flat relationship |
+| Security guard | Gate operator for a society | Record visitor, delivery, and gate activity in enabled modules; no access to billing or private resident directory data by default |
+| Housekeeping supervisor | Supervisor of society housekeeping workflows when that module is enabled | View assigned operational work and coordinate staff; no access to financial records by default |
+
+Housekeeping supervisor is a later capability in the roadmap. Phase 1 does not require housekeeping supervisor screens or permissions beyond the future-ready role vocabulary.
+
+## Multiple societies and memberships
+
+A single Hercules Auth user may belong to many societies. Each membership is its own record and includes a society, role, status, and optional flat relationship. Never store one global role on the user and reuse it as the person's role everywhere.
+
+Examples:
+
+- A person can be a society admin in one community and a resident owner in another.
+- A facility manager may have separate admin memberships in each assigned society.
+- A tenant and an owner may both be occupants of the same flat with different resident types.
+- A family member may receive resident access without being recorded as the legal owner.
+
+Removed memberships remain historical records or are soft-removed; they must not continue to authorize requests.
+
+## Owners, tenants, and family members
+
+The resident role is the permission category. The residentType on the membership provides the relationship context: owner, tenant, or family. The flat association is optional until the society assigns or confirms the resident's home.
+
+- Owners may receive billing visibility and household-level controls if the society policy enables them.
+- Tenants may use visitor and helpdesk services and see notices, but ownership-sensitive billing or voting rights must not be assumed.
+- Family members can be associated with an owner or tenant household through flatOccupants and granted resident access according to society policy.
+- Do not treat an email invite alone as proof of ownership, tenancy, or household authority. A society administrator confirms the association.
+- Future polling and governance modules must define eligibility explicitly, including whether one vote is per flat or per eligible person.
+
+## Permission matrix
+
+This is the Phase 1 baseline. Own means the member can act only on records tied to their own membership, flat, or submitted request. View means read-only access within the stated society scope. Full remains subject to module enablement and backend validation.
+
+| Phase 1 action | Platform owner | Society admin | Admin read-only | Resident | Security guard | Housekeeping supervisor |
+| --- | --- | --- | --- | --- | --- | --- |
+| Create or approve a society | Full | None | None | None | None | None |
+| Set modules for a society | Full | None | None | None | None | None |
+| Manage society profile and towers | View | Full | View | None | None | None |
+| Invite, accept, or remove society membership | View | Full | None | Own: accept invite | None | None |
+| View member directory | None by default | Full | View | Own household only | None | None |
+| Create visitor or delivery entry | None | Full | View | Own: request or approve visitor | Full | None |
+| View gate activity | None by default | Full | View | Own household entries | Full, operational scope | None |
+| Create a helpdesk complaint | None | Full | View | Own | Own: report operational issue | None |
+| Assign and update complaints | None | Full | View | Own: add information or view own | View assigned gate-related items | None |
+| Create maintenance bill | None | Full | View | None | None | None |
+| Record manual payment and issue receipt | None | Full | View | Own: view receipt or balance | None | None |
+| View maintenance status | None | Full | View | Own household only | None | None |
+
+Platform owner visibility into sensitive society data must be separately authorized, purpose-limited, and audited. Platform ownership does not grant a casual cross-society data browsing permission.
+
+## Read-only administrator rules
+
+Admin read-only is a hard server-enforced permission set, not a visual-only restriction.
+
+- May read only the records and reports explicitly available to committee reviewers or auditors.
+- Cannot create, edit, delete, approve, invite, configure modules, or record payments.
+- Cannot use an alternate mutation, bulk import, export, or action to bypass the restriction.
+- Sensitive fields may be masked where the oversight task does not require them.
+- Every read-only access path must check membership status and society scope.
+- If a future review needs a narrow write action, add a named permission or workflow role rather than broadening read-only access.
+
+## Role assignment and invitation flow
+
+1. A society admin enters an email, intended role, and any optional flat association.
+2. The backend verifies the inviter has active admin membership and the relevant module is enabled if required.
+3. The system creates an expiring invite with a cryptographically unpredictable code and an invited membership record.
+4. Hercules Email delivers a link to the recipient. The message must not expose a usable secret beyond the invite code's intended purpose.
+5. The recipient signs in through Hercules Auth, accepts the invite, and is matched by verified account email according to the invite policy.
+6. The backend validates expiration, society, current status, and invite role; it activates the membership and consumes the invite.
+7. A society admin may later remove or change a membership. The action is audited, and removed access stops immediately.
+
+Self-signup creates a pending society request. The platform owner approves or rejects society creation. It does not automatically make the requester a platform owner; the requester receives the initial society-admin membership only after approval according to the onboarding flow.
+
+## Future roles
+
+- Accountant: a scoped finance role for reconciliation, ledgers, budgets, and vendor records. It should not inherit society-admin access to membership or security settings.
+- Housekeeping staff: assigned work execution, status updates, and limited asset or housekeeping details. Use assignment-based access and avoid resident directory exposure.
+- Committee member: use admin read-only as the Phase 1 baseline; later grant named governance actions such as agenda review or vote administration only where needed.
+- Additional staff roles should be added only with clear job duties, data scope, and tested permission cases.
+
+## Membership states and access behavior
+
+| Membership state | Access behavior |
+| --- | --- |
+| invited | No society workspace access until the invite is accepted |
+| pending | No operational access while a society or household association awaits review |
+| active | Access is evaluated using role, module, flat relationship, and record scope |
+| removed | Access stops immediately; retain only the history needed for audit and records policy |
+
+A society may choose to review resident associations before granting access. The UI must communicate whether a request is waiting for approval rather than appearing broken or signed out. A removed user may still have legal or historical associations with records, but must not retain access to the workspace.
+
+## Role change rules
+
+- A society admin cannot assign platform-owner authority through a society membership workflow.
+- Prevent the last active society admin from accidentally removing or demoting themselves unless another active admin is established.
+- A change to role or flat association takes effect on the backend before the interface reports success.
+- Re-check access on each request; do not rely on a long-lived client cache to preserve old permissions.
+- Notify affected users when a material access change is made, without exposing private administrator notes.
+- Log who initiated the change, what changed, and when.
+
+## Delegation boundaries
+
+The society admin is the local administrator but should not automatically gain platform-wide data access. The platform owner manages product access and onboarding, not routine society operations. The read-only role supports oversight but does not become a general staff role. Guards receive narrowly scoped operational actions and should not see payment status, resident contact details, or unrelated complaints merely because they work at the gate.
+
+For the Phase 1 permission matrix, housekeeping supervisor actions are not enabled until the relevant later module exists. When that role is introduced, begin with assigned operational records and explicit module access; do not infer permissions from the role name alone.
+
+## Permission change checklist
+
+- Confirm whether access is platform-wide, society-wide, flat-level, own-record, or assignment-based.
+- Specify whether the module must be enabled.
+- Update server checks before exposing a new control in the interface.
+- Test signed-out, wrong-society, pending, removed, read-only, and valid-role cases.
+- Record sensitive role changes in auditEvents with actor, target, society, and timestamp.
+
+## Access examples
+
+- A resident selecting another society from a copied URL receives no records unless they hold an active membership in that society.
+- A tenant with resident membership can submit a complaint tied to their own flat but cannot change the household's ownership record.
+- A read-only committee member can review a bill list but cannot call a payment mutation or use a bulk import to alter it.
+- A security guard can record a visitor entry but cannot use a visitor screen to obtain unrelated resident contact information.
+- A society admin can invite a resident, but cannot grant that person platform-owner authority.
+- A platform owner can enable a module for a society but does not automatically gain the society's private operational data.
+- A removed member cannot retain access through an already-open browser tab; protected backend calls re-check membership.
+
+## Sensitive permission areas
+
+Billing visibility, voting eligibility, resident contact data, emergency information, visitor history, and uploaded identity documents need explicit policy. Do not infer access just because a person has a flatId. Each module should identify the smallest role and relationship scope needed for every read and write operation.
+
+Where a workflow needs a cross-role handoff, record the action as a distinct transition. For example, a resident may request visitor access, while a guard records arrival and departure. The system should preserve which participant performed each step rather than treating all actions as interchangeable.
