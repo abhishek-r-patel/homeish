@@ -41,3 +41,22 @@ describe('live fresh install workflow', () => {
     expect(workflow).not.toContain('upload-artifact');
   });
 });
+
+describe('live migrate workflow', () => {
+  it('applies pending migrations only manually from beta or main against homeish-live', () => {
+    const workflow = readFileSync(
+      new URL('../../.github/workflows/live-migrate.yml', import.meta.url),
+      'utf8',
+    );
+
+    expect(workflow).not.toMatch(/^\s+(push|pull_request|schedule):/m);
+    expect(workflow).toContain(
+      "(github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/main') &&\n      inputs.confirm == 'migrate homeish-live'",
+    );
+    expect(workflow).toContain("expectedProjectRef = 'yhwadldjeyirkgbmoctb'");
+    expect(workflow).toContain('node scripts/db.mjs push --yes\n');
+    expect(workflow).toContain('HOMEISH_LIVE_INSTALL: migrate');
+    expect(workflow).not.toContain('fresh-install');
+    expect(workflow).not.toContain('upload-artifact');
+  });
+});

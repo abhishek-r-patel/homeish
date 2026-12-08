@@ -1,4 +1,4 @@
-// Run Supabase CLI database commands against the loaded profile's database (never a local stack; live only for the CI fresh install).
+// Run Supabase CLI database commands against the loaded profile's database (never a local stack; live only from the CI install and migrate workflows).
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isValidMigrationLabel, NAMING_HELP } from './migration-rules.mjs';
@@ -20,11 +20,11 @@ function redact(text) {
   return text.replace(/postgres(?:ql)?:\/\/[^\s"'`]+/g, '<database-url>');
 }
 
-// Only the manual Live Fresh Install workflow sets this flag (AD-14: live runs only from CI).
-function liveFreshInstallAllowed() {
+// Only the manual Live Fresh Install ('fresh-install') and Live Migrate ('migrate') workflows set this flag (AD-14: live runs only from CI).
+function liveAllowedFor(mode) {
   return (
     process.env.GITHUB_ACTIONS === 'true' &&
-    process.env.HOMEISH_LIVE_INSTALL === 'fresh-install'
+    process.env.HOMEISH_LIVE_INSTALL === mode
   );
 }
 
@@ -125,14 +125,25 @@ switch (action) {
   }
   case 'list':
     process.exit(
-      (await runCli(['migration', 'list', `--remote=${targetDatabaseUrl()}`]))
-        .code,
+      (
+        await runCli([
+          'migration',
+          'list',
+          `--remote=${targetDatabaseUrl({ allowLive: liveAllowedFor('migrate') })}`,
+        ])
+      ).code,
     );
     break;
   case 'push':
     process.exit(
-      (await runCli(['db', 'push', `--remote=${targetDatabaseUrl()}`, ...rest]))
-        .code,
+      (
+        await runCli([
+          'db',
+          'push',
+          `--remote=${targetDatabaseUrl({ allowLive: liveAllowedFor('migrate') })}`,
+          ...rest,
+        ])
+      ).code,
     );
     break;
   case 'types':
@@ -143,7 +154,7 @@ switch (action) {
       await import('./fresh-install.mjs');
     try {
       await runFreshInstall(rest, () =>
-        targetDatabaseUrl({ allowLive: liveFreshInstallAllowed() }),
+        targetDatabaseUrl({ allowLive: liveAllowedFor('fresh-install') }),
       );
     } catch (error) {
       fail(
