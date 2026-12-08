@@ -4,7 +4,7 @@
   "sections": [
     {
       "dir": "01-getting-started",
-      "name": "Getting started & your account",
+      "name": "Getting Started & Your Account",
       "description": "Sign in, set up your profile, install the app on your phone and get help. For everyone who uses Homeish.",
       "categoryId": "289403000000396001",
       "articles": [
@@ -194,86 +194,8 @@
       ]
     },
     {
-      "dir": "03-guards",
-      "name": "Guards & security staff",
-      "description": "Logging visitors and parcels, guest codes, staff entry, patrols and emergencies at the gate.",
-      "categoryId": "289403000000396868",
-      "articles": [
-        {
-          "file": "01-log-visitor-at-gate.html",
-          "articleId": "289403000000396872",
-          "hash": "a52431c23eda0c2a"
-        },
-        {
-          "file": "02-pre-approved-guest-code.html",
-          "articleId": "289403000000396892",
-          "hash": "ddfe578b12559682"
-        },
-        {
-          "file": "03-log-delivery-at-gate.html",
-          "articleId": "289403000000396915",
-          "hash": "9492782373c8aff7"
-        },
-        {
-          "file": "04-hand-over-uncollected-parcels.html",
-          "articleId": "289403000000396936",
-          "hash": "bf0225afb148cce7"
-        },
-        {
-          "file": "05-staff-entry-and-exit.html",
-          "articleId": "289403000000396957",
-          "hash": "7fe4c69fde6f3e3c"
-        },
-        {
-          "file": "06-start-shift-shared-gate-phone.html",
-          "articleId": "289403000000396978",
-          "hash": "837c0e357b9db4c2"
-        },
-        {
-          "file": "07-respond-to-sos-emergency.html",
-          "articleId": "289403000000399001",
-          "hash": "8b2bf6dfbf24b52f"
-        },
-        {
-          "file": "08-patrol-rounds-incidents-handover.html",
-          "articleId": "289403000000399022",
-          "hash": "35f7c6873eccc743"
-        },
-        {
-          "file": "09-daily-checks.html",
-          "articleId": "289403000000399046",
-          "hash": "731d1565f628c906"
-        },
-        {
-          "file": "10-parking-and-vehicle-lookup.html",
-          "articleId": "289403000000399069",
-          "hash": "4d20855daebc49da"
-        },
-        {
-          "file": "11-meter-readings.html",
-          "articleId": "289403000000399091",
-          "hash": "5e4153df4ccc7cdd"
-        },
-        {
-          "file": "12-moving-schedule.html",
-          "articleId": "289403000000399111",
-          "hash": "383b82e96a429304"
-        },
-        {
-          "file": "13-guard-troubleshooting.html",
-          "articleId": "289403000000399135",
-          "hash": "34cf21d95b39ad54"
-        },
-        {
-          "file": "14-guard-faq-shift-checklist.html",
-          "articleId": "289403000000399155",
-          "hash": "dc1a677153e18e25"
-        }
-      ]
-    },
-    {
       "dir": "04-admins-setup",
-      "name": "Society admins & committee: setup, people and communication",
+      "name": "Society Admins: Setup, People and Comms",
       "description": "Setting up your society, members, guards, gate, notices, community and records.",
       "categoryId": "289403000000399176",
       "articles": [
@@ -391,7 +313,7 @@
     },
     {
       "dir": "05-admins-money-operations",
-      "name": "Society admins & committee: money, operations and governance",
+      "name": "Society Admins: Money, Ops & Governance",
       "description": "Billing, payments, expenses, vendors, service requests, meetings, polls and reports.",
       "categoryId": "289403000000399643",
       "articles": [
@@ -508,8 +430,86 @@
       ]
     },
     {
+      "dir": "03-guards",
+      "name": "Guards",
+      "description": "Logging visitors and parcels, guest codes, staff entry, patrols and emergencies at the gate.",
+      "categoryId": "289403000000396868",
+      "articles": [
+        {
+          "file": "01-log-visitor-at-gate.html",
+          "articleId": "289403000000396872",
+          "hash": "a52431c23eda0c2a"
+        },
+        {
+          "file": "02-pre-approved-guest-code.html",
+          "articleId": "289403000000396892",
+          "hash": "ddfe578b12559682"
+        },
+        {
+          "file": "03-log-delivery-at-gate.html",
+          "articleId": "289403000000396915",
+          "hash": "9492782373c8aff7"
+        },
+        {
+          "file": "04-hand-over-uncollected-parcels.html",
+          "articleId": "289403000000396936",
+          "hash": "bf0225afb148cce7"
+        },
+        {
+          "file": "05-staff-entry-and-exit.html",
+          "articleId": "289403000000396957",
+          "hash": "7fe4c69fde6f3e3c"
+        },
+        {
+          "file": "06-start-shift-shared-gate-phone.html",
+          "articleId": "289403000000396978",
+          "hash": "837c0e357b9db4c2"
+        },
+        {
+          "file": "07-respond-to-sos-emergency.html",
+          "articleId": "289403000000399001",
+          "hash": "8b2bf6dfbf24b52f"
+        },
+        {
+          "file": "08-patrol-rounds-incidents-handover.html",
+          "articleId": "289403000000399022",
+          "hash": "35f7c6873eccc743"
+        },
+        {
+          "file": "09-daily-checks.html",
+          "articleId": "289403000000399046",
+          "hash": "731d1565f628c906"
+        },
+        {
+          "file": "10-parking-and-vehicle-lookup.html",
+          "articleId": "289403000000399069",
+          "hash": "4d20855daebc49da"
+        },
+        {
+          "file": "11-meter-readings.html",
+          "articleId": "289403000000399091",
+          "hash": "5e4153df4ccc7cdd"
+        },
+        {
+          "file": "12-moving-schedule.html",
+          "articleId": "289403000000399111",
+          "hash": "383b82e96a429304"
+        },
+        {
+          "file": "13-guard-troubleshooting.html",
+          "articleId": "289403000000399135",
+          "hash": "34cf21d95b39ad54"
+        },
+        {
+          "file": "14-guard-faq-shift-checklist.html",
+          "articleId": "289403000000399155",
+          "hash": "dc1a677153e18e25"
+        }
+      ]
+    },
+    {
       "dir": "06-housekeeping",
-      "name": "Housekeeping supervisors",
+      "name": "Housekeeping Supervisors",
       "description": "Stock, daily checks, requests to the office and petty cash for housekeeping supervisors.",
       "categoryId": "289403000000400127",
       "articles": [
