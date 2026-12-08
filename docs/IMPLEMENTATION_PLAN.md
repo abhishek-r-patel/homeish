@@ -265,7 +265,7 @@ Proposed totals: 126 tasks, about 241 blocks. Sizes and blocks are first estimat
 
 <a id="overview-redesign"></a><a id="overview-polish"></a><a id="overview-demo"></a><a id="overview-holo"></a><a id="overview-code-health"></a>
 
-### 1.3 Redesign, polish, demo and app quality (P54–P64)
+### 1.3 Redesign, polish, demo and app quality (P54–P65)
 
 These phases change how existing features look, are reached and are built; none adds a module key, and switching modules on or off stays with the developer (MOD-1, MOD-7). Each group was approved for planning separately:
 
@@ -275,6 +275,7 @@ These phases change how existing features look, are reached and are built; none 
 - **Working demo, UAT data and scheduled reset (P61):** [D-97](./PRD.md#d-97), ARCHITECTURE AD-15 and DESIGN DD-12. It builds the made-up data that UAT and the public demo share, one-click "Try as" sign-in, and a reset the developer schedules from the portal.
 - **Architecture and code health (P63):** the owner's decision on 2026-12-02. It does not block P62 review or P61.
 - **App interaction polish (P64):** [D-100: App interaction polish](./PRD.md#d-100) and [DD-16: App interaction patterns](./DESIGN.md#dd-16). Reuses the Holo controls for six independently verifiable UI slices, with Documents as the only dialog-form pilot. Does not wait for or change P61 UAT.
+- **Homeish support tickets (P65, in progress):** [D-103: Support tickets through Zoho Desk](./PRD.md#d-103), CORE-56 and [DD-17: Support tickets](./DESIGN.md#dd-17). A Core feature, not a module key: people report app problems or ask for how-to help and follow one ticket number. Approved for build 2026-12-08.
 
 ```mermaid
 flowchart TD
@@ -288,7 +289,7 @@ flowchart TD
   end
   subgraph R3[Look, demo and code health]
     direction LR
-    P62[P62 Holo look and quick wins] ~~~ P61[P61 Working demo<br/>after P62; then testdb UAT<br/>and the public demo] ~~~ P63[P63 Architecture and code health] ~~~ P64[P64 App interaction polish<br/>on beta/testdb; uses P62.14 controls]
+    P62[P62 Holo look and quick wins] ~~~ P61[P61 Working demo<br/>after P62; then testdb UAT<br/>and the public demo] ~~~ P63[P63 Architecture and code health] ~~~ P64[P64 App interaction polish<br/>on beta/testdb; uses P62.14 controls] ~~~ P65[P65 Support tickets<br/>planned]
   end
   R1 --> R2 --> R3
 ```
@@ -308,8 +309,9 @@ Arrows between groups are the order the groups were planned and built; "after Px
 | [P62](#p62) | Holo look and quick wins       | Core app shells and homes; `visitor`                        | [CORE-51–CORE-54](./PRD.md#prd-core); [VIS-11](./PRD.md#prd-visitor); [WEB-12](./PRD.md#prd-homepage); [D-98](./PRD.md#d-98)               | 1 S, 13 M, 4 L (+7) | 46     | [P54](#p54) shells and homes, [P5](#p5) visitor pre-approval, [P4E](#p4) gate settings                                                    | D-98, DD-13                  | ✅ Released    |
 | [P63](#p63) | Architecture and code health   | Whole app and shared Core                                   | Existing product, security and technical contracts                                                                                         | 5 S, 5 M, 3 L       | 24     | Current implementation and tests                                                                                                          | Owner request                | ✅ Released    |
 | [P64](#p64) | App Interaction Polish         | Core shared UI and `document` pilot                         | [CORE-55](./PRD.md#prd-core), [DOC-10](./PRD.md#prd-document), [D-100: App interaction polish](./PRD.md#d-100)                             | 2 S, 6 M, 1 L       | 17     | [P62.14](#p62-14) shared controls, [P19](#p19) Documents                                                                                  | D-100, DD-16                 | ✅ Released    |
+| [P65](#p65) | Homeish support tickets        | Core Help, notifications, daily job; developer portal       | [CORE-56](./PRD.md#prd-core); [D-103: Support tickets through Zoho Desk](./PRD.md#d-103)                                                   | 3 S, 4 M, 4 L       | 23     | [P4F](#p4) notifications, [P4G](#p4) files, [P4H](#p4) daily job, rate limiter, Help (`/help`), error Reference IDs                       | D-103, DD-17                 | 🔵 In progress |
 
-Totals (S = 1, M = 2, L = 3 blocks): P54–P56 29 tasks, about 60 blocks; P57 6 tasks, about 11 blocks; P58–P60 16 tasks, about 30 blocks; P61 12 tasks, about 21 blocks; P62 18 tasks, about 46 blocks; P63 13 tasks, about 24 blocks (P63.5, P63.6 and P63.12 were sized after the build on 2026-12-03); P64 9 tasks, about 17 blocks. Altogether 103 tasks, about 209 blocks, separate from the totals above. P54–P56 sizes were first estimates like Section 1.2's.
+Totals (S = 1, M = 2, L = 3 blocks): P54–P56 29 tasks, about 60 blocks; P57 6 tasks, about 11 blocks; P58–P60 16 tasks, about 30 blocks; P61 12 tasks, about 21 blocks; P62 18 tasks, about 46 blocks; P63 13 tasks, about 24 blocks (P63.5, P63.6 and P63.12 were sized after the build on 2026-12-03); P64 9 tasks, about 17 blocks; P65 (planned) 11 tasks, about 23 blocks. Altogether 114 tasks, about 232 blocks, separate from the totals above. P54–P56 sizes were first estimates like Section 1.2's.
 
 Status: P54–P60 and P62–P64 are on beta/testdb, with owner sign-off and the `main` release still separate. P57.6 is built with the P61 demo entry; the current source keeps society and role selection inside the demo picker. P61.9's approved PDF migration, quiet-window reset and hosted DOC1–DOC3 verification are complete; remaining module UAT and owner sign-off stay open. P62.17–P62.19 and P64 are on beta/testdb. Build order, branch and release rules are in Sections 2.7 (P54–P57), 2.8 (P58–P60), 2.9 (P61), 2.10 (P62) and the [P64 sequence](#p64).
 
@@ -4117,6 +4119,82 @@ Each area reviews files at about 300 lines, splits by separate jobs rather than 
 
 ---
 
+<a id="p65"></a>
+
+# Phase P65 — Homeish Support Tickets (Zoho Desk)
+
+[Back to phase overview](#overview-redesign)
+
+**Goal:** give people one clear way to report an app problem or ask how to do something, and follow it under one ticket number until it is closed. Building problems stay in Service Requests; access and settings questions inside a society stay with the society admin.
+
+**Source and approval:** [D-103: Support tickets through Zoho Desk](./PRD.md#d-103), CORE-56 and [DD-17: Support tickets](./DESIGN.md#dd-17). The owner answered the planning questions on 2026-12-07 and approved writing this plan. **Not approved for build:** coding, the migration, Zoho account changes, hosted settings and release each need the owner's go-ahead.
+
+**Prerequisites:** existing Help (`/help`), error Reference IDs, notifications with push, the private file upload flow, the rate limiter, the daily job, user erasure and the developer console. A Zoho Desk Free account in the India data centre (`desk.zoho.in`), which the owner already has. **Kickoff size:** 11 tasks, about 23 six-hour blocks (3 S, 4 M, 4 L).
+
+**Alternatives considered:** Zoho's embedded ASAP widget would be faster to
+install but would add a third-party browser script and split the user's ticket
+experience from Homeish. A Homeish-only ticket table would avoid Zoho but would
+need its own inbox, replies, routing and reports. The approved Homeish form plus
+a Zoho server adapter keeps control, privacy and the user experience in Homeish
+while reusing an established ticket system.
+
+## P65 planning decisions (owner, 2026-12-07)
+
+- **Who can raise a ticket:** residents, housekeeping supervisors, committee members and admins can raise their own. Guards cannot; the server refuses them, and their Help page tells them to ask the society admin.
+- **On behalf:** admins and committee members can raise a ticket for an active resident or housekeeping supervisor picked from the current society; the server re-checks the person. Both the person and the creator see it, the person receives the Zoho emails, and the person gets an in-app note plus a push alert. For a guard, the creator raises it as their own ticket marked **Raised for a guard**; no guard identity is stored as a structured field or sent to Zoho.
+- **Channel:** tickets only; no phone, WhatsApp or email shortcut. Replies happen by email from Zoho; the app shows ticket number, status, category, subject and what was sent (no in-app replies in this phase).
+- **Form:** categories Something is not working, How do I…?, Account or access, Suggestion, Other; subject; description; up to 3 JPEG/PNG screenshots of at most 5 MB each with a warning to hide personal details. Technical details are attached automatically and shown before sending: screen, module, app version, browser and the last Reference ID.
+- **Entry points:** Help page **Contact support**, **Report this problem** on error panels (pre-fills the Reference ID), **My support tickets** in the profile/More menu, and the society-profile "Contact Homeish support" banner.
+- **Admin and committee visibility, per society:** set only by the developer and audited. **Private** (default): an admin or committee member sees only tickets they raised or that are for them. **Summary:** they also see number, category, status, creation date and last update for the society's other tickets. **Full:** they also see everything typed. The form tells the person who can see the ticket.
+- **Data sent to Zoho:** name, email, society name, role, what was typed, the technical details and screenshots. Nothing else.
+- **If Zoho is unreachable:** the ticket is saved in Homeish and shown as **Not sent to support yet — we'll retry automatically**. For up to 72 hours, it is resent when someone who can see it opens that ticket (at most once every 10 minutes) and by the daily job; after 72 hours it shows **Couldn't send** and the developer is alerted. The My support tickets list never calls Zoho, even for unsent tickets. The developer can retry from the console. A claimed create retry searches Zoho by the Homeish ticket ID first, so a response lost after Zoho accepted the request does not create a duplicate.
+- **Status updates (owner, 2026-12-08: Free now, ready for Professional later):** Zoho Desk webhooks start at Professional (5 active); Free and Standard have none (Zoho's webhook documentation, rechecked 2026-12-08). On Free, the app keeps API calls low: My support tickets shows the saved status without calling Zoho; opening a ticket refreshes it at most once every 10 minutes; the daily job asks Zoho once for tickets changed since its last run instead of reading each ticket; closed tickets are never checked again; and the Zoho access token is reused until it expires. Status reading sits behind one adapter call, so webhooks can replace it later without changing screens or tables.
+- **API usage cap (owner, 2026-12-08):** Homeish counts its own Zoho calls per day. At 80% of the daily allowance it stops background and on-open refreshes (screens show the saved status with "Updated {time}") and alerts the developer once; creating tickets and screenshots always continues. Zoho lists 5,000 base credits for Free; P65.2 confirms the reset window and per-call credit cost on the account's API dashboard and sets the allowance from that.
+- **Professional upgrade (not in P65):** if the owner later upgrades, a small follow-up phase (about 2–3 blocks) adds a signed webhook endpoint (Zoho signs calls with a JWT and expects a reply within 5 seconds) and keeps the daily check as a safety net for missed events. No webhook code, switch or route is built in P65.
+- **Summary visibility:** the Summary level exposes the Zoho ticket number, Homeish status, category, creation date and last update only. Subject, description, context and screenshots stay hidden.
+- **Limits:** 5 new tickets per person and 20 per society per day. An on-behalf ticket counts against the person it was raised for, not the creator. A guard ticket counts against the creator because no guard identity is stored.
+- **Retention:** screenshots are deleted 90 days after a ticket closes, or 90 days after the last update if it remains open. The Homeish ticket row is deleted 2 years after close, or 2 years after the last update if it remains open. A later Zoho update renews the retention window.
+- **Erasure:** user erasure anonymises Homeish's ticket copy, deletes Homeish screenshots and asks Zoho to delete the person's contact. Homeish does not claim that contact deletion removes Zoho ticket history, replies or attachments already stored by Zoho; the privacy wording explains that limited scope.
+- **Placement and rollout:** a Core feature (no module key) with a developer switch that pauses new tickets everywhere. It starts paused so a migration cannot accept tickets before Zoho is configured; P65.2 verifies Zoho and then the developer explicitly resumes it. English only for now. Beta/testdb first; Zoho Free has one department, so beta tickets go to the same Zoho account with a **[BETA]** subject prefix. Live use waits for owner sign-off.
+- **Also built:** a Copy button on the error Reference ID and a copyable ID on Help, completing approved [DD-04](./DESIGN.md#115-developer-visible-diagnostics).
+- **Zoho setup:** the owner signs in to the existing Zoho account in the integrated browser, then creates the Self Client and handles the client secret and one-time grant code. Setting values stay in the ignored local environment file and are copied to Vercel only with separate approval. `node scripts/with-env.mjs testdb node scripts/zoho-refresh-token.mjs` exchanges the short-lived grant for a refresh token, prints no secret and removes the grant-code line. The Self Client uses the seven ticket, contact and search scopes documented in [API 11](./API.md#11-required-environment-variables); the guarded smoke script verifies the real contract while using a synthetic contact and ticket. Changing Vercel settings still needs the owner's go-ahead.
+
+**Scope boundaries:** no Zoho chat widget or third-party script in the app, no in-app replies, no guard access, no Hindi text yet, no change to Service Requests, no Zoho knowledge-base sync, no webhook endpoint and no paid Zoho features.
+
+| ID                        | Task                                                                                                                                                                                                                                         | Size | Depends on          | Sources                            | Status              |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------------------- | ---------------------------------- | ------------------- |
+| <a id="p65-1"></a>P65.1   | Finalise the contracts in PRD, DESIGN, API, DATABASE and ARCHITECTURE and the privacy page wording from these decisions; confirm open points with the owner                                                                                  | M    | None                | D-103, CORE-56, DD-17              | 🟡 Verified Locally |
+| <a id="p65-2"></a>P65.2   | After the owner signs in, set up the Zoho API client and department; run a guarded real smoke check for contact creation, ticket creation, attachments, read and contact deletion, then confirm credit cost per call and the allowance reset | S    | P65.1               | D-103, API 8, API 11               | 🟡 Verified Locally |
+| <a id="p65-3"></a>P65.3   | Add the support ticket and file tables, the per-society visibility setting and the pause switch with row rules, rate limits and retention, plus database tests                                                                               | L    | P65.1               | D-103, CORE-56, DATABASE 3.19–3.20 | 🟡 Verified Locally |
+| <a id="p65-4"></a>P65.4   | Build the Zoho Desk adapter (cached token refresh, create, attach, read one, list changed since, delete contact; timeout, one retry, safe logging) and a fake adapter for local work and tests                                               | L    | P65.1               | D-103, ARCHITECTURE 12, API 14.1   | 🟡 Verified Locally |
+| <a id="p65-5"></a>P65.5   | Build the server operations: create own or on-behalf ticket, list, detail with throttled refresh, retry queue, batched daily sync, the API usage cap, retention and erasure                                                                  | L    | P65.3, P65.4        | D-103, CORE-56, API 5.33           | 🟡 Built Locally    |
+| <a id="p65-6"></a>P65.6   | Build the Contact support form and My support tickets list and detail with every state (sending, not sent yet, couldn't send, open, on hold, closed)                                                                                         | L    | P65.5               | CORE-56, DD-17, DESIGN 12.26       | 🟡 Built Locally    |
+| <a id="p65-7"></a>P65.7   | Add the entry points, the Reference ID Copy button and Help copyable ID, and the guard Help text                                                                                                                                             | M    | P65.6               | CORE-56, DD-04, DD-17              | 🟡 Verified Locally |
+| <a id="p65-8"></a>P65.8   | Send the on-behalf in-app note and push, and the developer alert for tickets that couldn't be sent                                                                                                                                           | S    | P65.5               | CORE-56, D-103                     | 🟡 Built Locally    |
+| <a id="p65-9"></a>P65.9   | Add the developer console ticket list with Zoho links and Retry, the per-society visibility setting and the pause switch, all audited                                                                                                        | M    | P65.5               | D-103, DESIGN 12.5                 | 🟡 Built Locally    |
+| <a id="p65-10"></a>P65.10 | Add browser and accessibility tests for every role, on-behalf flow, visibility level, guard refusal and failure state                                                                                                                        | M    | P65.6, P65.7, P65.9 | CORE-56, DD-17                     | 🟡 Built Locally    |
+| <a id="p65-11"></a>P65.11 | Run on beta/testdb with real Zoho ([BETA] prefix), complete the owner walkthrough and record sign-off before any live use                                                                                                                    | S    | P65.2, P65.10       | D-103                              | ⬜ Planned          |
+
+**Status notes:** P65.1–P65.4 are verified locally; P65.5–P65.10 are built locally. Focused unit, database, browser, accessibility, type, repository-safety and production-build checks passed. The real P65.2 smoke created ticket #101, uploaded and read its attachment, verified the Homeish custom field, closed the ticket and deleted the synthetic contact; its nine requests used 16 observed Zoho request credits. P65.11 still needs hosted TestDB/Vercel setup and the owner walkthrough.
+
+**Build sequence:** P65.1 first. P65.2, P65.3 and P65.4 can then run side by side; the fake adapter lets P65.5–P65.10 proceed before the real Zoho client exists. P65.11 needs both the real setup and the finished tests.
+
+**Database and API changes:** one forward-only migration adding `support_tickets`, `support_ticket_files`, `societies.support_ticket_visibility`, the platform pause switch and a private daily Zoho call counter, with regenerated types. New Core operations in API 5.33; new server-only settings `ZOHO_DESK_*` and `ZOHO_ACCOUNTS_URL` (API 11); a new private bucket path for screenshots. No incoming webhook.
+
+**Implementation paths:** `supabase/migrations/20261228100000_core_p65_support_tickets.sql`; `src/core/config/env-schema.ts`; `src/core/support/schemas.ts`, `src/core/support/support-schemas.ts`, `src/core/support/types.ts`, `src/core/support/zoho-desk-http.ts`, `src/core/support/zoho-desk-fake.ts`, `src/core/support/zoho-desk.ts`, `src/core/support/queries.ts` and `src/core/support/operations.ts`; `src/core/jobs/daily.ts`; `src/core/privileged/index.ts`, `src/core/privileged/user-erasure.ts` and `src/core/privileged/support.ts`; `src/app/api/files/upload-url/upload-schemas.ts`, `src/app/api/files/upload-url/upload-operations.ts` and `src/app/api/files/upload-url/delete-operations.ts`; `src/app/api/files/url/route.ts`; `src/app/support/actions.ts`, `src/app/support/page.tsx`, `src/app/support/tickets/page.tsx` and `src/app/support/[id]/page.tsx`; `src/components/support/contact-form.tsx`, `src/components/support/screenshot-upload.tsx`, `src/components/support/ticket-list.tsx` and `src/components/support/ticket-detail.tsx`; `src/core/help/filter.ts` and `src/components/help/help-browser.tsx`; `src/components/app-shells.tsx`, `src/components/shell-navigation.tsx`, `src/components/shell-topbar.tsx`, `src/components/shell-views.tsx`, `src/components/ui/feedback.tsx`, `src/components/ui/data-display.tsx` and `src/components/toolkit/society-profile.tsx`; `src/app/error.tsx`; `src/core/developer/support-operations.ts`; `src/app/developer/support/page.tsx`, `src/app/developer/support/actions.ts` and `src/components/developer/support-controls.tsx`; `src/core/db/database.types.ts`; `src/app/fixtures/help/page.fixture.tsx` and `src/app/fixtures/support/page.fixture.tsx`; `tests/unit/support.test.ts`, `tests/unit/zoho-desk-support.test.ts`, `tests/unit/help.test.ts`, `tests/unit/daily-jobs.test.ts`, `tests/unit/user-erasure.test.ts`, `tests/unit/ui-controls.test.tsx` and `tests/unit/directory-page.test.tsx`; `tests/integration/database-support-tickets.test.ts`; `tests/e2e/help.spec.ts` and `tests/e2e/support.spec.ts`; `src/core/website/privacy-page.tsx`; and `docs/PRD.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md` and `docs/IMPLEMENTATION_PLAN.md`. Generated `database.types.ts` is produced from a locally applied migration, not hand-edited.
+
+**Tests:**
+
+- **Database:** guards refused; no cross-society access; the on-behalf person sees their ticket; admin and committee on-behalf creation is allowed for active residents and housekeeping supervisors; each visibility level shows exactly the agreed fields; rate limits; retention and erasure.
+- **Unit:** the adapter's timeout, retry, token refresh, error mapping and log scrubbing (no email, token or ticket text in logs); status mapping; the retry queue's 72-hour cut-off; refresh throttling; the list page making no Zoho call, even with unsent tickets; opening an unsent ticket resending it at most once every 10 minutes; one batched call per daily sync; closed tickets skipped; the usage cap stopping refreshes at 80% while creation continues, with one alert.
+- **Browser:** each role's entry points; the guard sees no Contact support; the admin picks a person; form validation and screenshot limits; sending, not sent yet and couldn't send states; Copy Reference ID; keyboard, axe, 360px and 1280px, and light and dark themes.
+
+All of these use the fake adapter and synthetic data; real Zoho is used only in P65.2 and P65.11 on beta.
+
+**Completion criteria:** every role can raise or follow tickets exactly as decided, guards are refused, admins see only what the society's visibility level allows, nothing beyond the agreed fields reaches Zoho or the logs, and an outage never loses a ticket. Owner sign-off on beta comes before any live use.
+
+---
+
 <a id="future-android-app"></a>
 
 # Future — Android App for Residents and Guards (reference only)
@@ -4499,6 +4577,7 @@ The audit is not build, hosted access or release approval and does not change ex
 
 # Current Next Steps
 
+- **Homeish support tickets — [P65](#p65):** 🔵 In progress under [D-103](./PRD.md#d-103) and [DD-17](./DESIGN.md#dd-17) as approved for build on 2026-12-08. P65.1–P65.4 passed local checks, including a real Zoho smoke test; P65.5–P65.10 are built locally. Hosted TestDB/Vercel setup and P65.11 beta walkthrough are next and need separate approval.
 - **App Interaction Polish — [P64](#p64):** ✅ Released under [D-100: App interaction polish](./PRD.md#d-100) and [DD-16: App interaction patterns](./DESIGN.md#dd-16). PR #13 passed checks, database, e2e, release-path and CodeQL, then merged; hosted beta health is 200. Owner acceptance remains separate. Other [browser-audit recommendations](#compact-ux-audit) and signed-in coverage beyond local fixtures remain separate. Released to `main` on 2026-12-06 through PR #19.
 - **Holo look rollout and competitor quick wins — [P62](#p62) (D-98, DD-13):** ✅ on Beta/TestDB: P62.1–P62.8 and P62.10–P62.12 from 2026-12-02, P62.13–P62.16 and [P62.17](#p62-17)–[P62.19](#p62-19) from 2026-12-03. The local gate, beta CI and CodeQL passed. Owner visual review and UAT remain open; Owner acceptance is separate. The child exit alert was removed from the plan (owner, 2026-11-26). In-app payment stays deferred and is revisited after the pilot. Released to `main` on 2026-12-06 through PR #19.
 - **Redesign P54–P56 (D-91–D-93, DD-10):** P54–P56 were released to `main` on 2026-12-06 through PR #19; owner UAT remains separate.
