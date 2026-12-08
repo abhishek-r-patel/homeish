@@ -26,7 +26,7 @@ const cleanupEntrySchema = z.object({
 export const demoSettingsSchema = z.object({
   scheduleEnabled: z.boolean(),
   scheduleWeekdays: z.array(z.number().int().min(1).max(7)).min(1),
-  lastRunAt: z.string().datetime().nullable(),
+  lastRunAt: z.iso.datetime({ offset: true }).nullable(),
   lastRunResult: z.enum(['succeeded', 'failed', 'stopped']).nullable(),
   lastRunMessage: z.string().nullable(),
 });

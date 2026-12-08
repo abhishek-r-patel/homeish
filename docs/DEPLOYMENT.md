@@ -6,18 +6,20 @@ and the checklist for the first live society. Day-to-day monitoring, backups,
 incidents and society onboarding are in [OPERATIONS.md](./OPERATIONS.md).
 Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 
-| Status | Beta live on `homeish-testdb`; production (`homeish-live`) paused until go-live (P10.5) |
-| ------ | --------------------------------------------------------------------------------------- |
+| Status | Production on `homeish-live` and the public demo on `homeish-demo` (both active since 2026-12-08); `homeish-testdb` paused, so beta and local development are down until it is resumed |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 ## 1. Environments
 
-| Environment | Vercel project                  | Git branch   | Supabase project                       | `NEXT_PUBLIC_APP_ENV` | `APP_DEPLOYMENT` | Data                         |
-| ----------- | ------------------------------- | ------------ | -------------------------------------- | --------------------- | ---------------- | ---------------------------- |
-| Local       | none                            | any          | `homeish-testdb` (`.env.testdb.local`) | `local`               | `shared`         | Synthetic                    |
-| Beta        | `beta-homeish`                  | `beta`       | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic only               |
-| Production  | `homeish`                       | `main`       | `homeish-live` (paused)                | `production`          | `shared`         | Real societies; never copied |
-| Beta demo   | `beta-homeish`                  | `beta`       | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
-| Public demo | `demo-homeish` (created, empty) | `main` (P61) | `homeish-demo` (paused)                | set in P61.10         | `demo`           | Synthetic, resettable        |
+| Environment | Vercel project | Git branch | Supabase project                       | `NEXT_PUBLIC_APP_ENV` | `APP_DEPLOYMENT` | Data                         |
+| ----------- | -------------- | ---------- | -------------------------------------- | --------------------- | ---------------- | ---------------------------- |
+| Local       | none           | any        | `homeish-testdb` (`.env.testdb.local`) | `local`               | `shared`         | Synthetic                    |
+| Beta        | `beta-homeish` | `beta`     | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic only               |
+| Production  | `homeish`      | `main`     | `homeish-live`                         | `production`          | `shared`         | Real societies; never copied |
+| Beta demo   | `beta-homeish` | `beta`     | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
+| Public demo | `demo-homeish` | `main`     | `homeish-demo`                         | `staging`             | `demo`           | Synthetic, resettable        |
+
+**Opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project. To free a slot on the free plan, `homeish-testdb` is paused: beta returns 503, local `.env.testdb.local` commands fail and the monthly TestDB integrity workflow fails until it is resumed. CI is unaffected because it uses its own PostgreSQL.
 
 **Planned 2026-11-25 (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
 
@@ -28,12 +30,12 @@ Merging to `beta` updates beta and the beta demo; merging to `main` updates the 
 
 **Addresses (checked 2026-11-25):** Vercel refuses new nested free addresses (`demo.homeish.vercel.app` and `beta.demo-homeish.vercel.app` were both refused, even on the owning project), so every address is a flat `-homeish.vercel.app` name until a custom domain exists. Societies get `<slug>-homeish.vercel.app`, claimed in the `homeish` project when the society is onboarded (OPERATIONS "Society onboarding"). Already claimed:
 
-- `demo-homeish.vercel.app` on `demo-homeish` (no deployment yet, so it returns 404);
+- `demo-homeish.vercel.app` on `demo-homeish`, serving the public demo since 2026-12-08;
 - `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment and serving the beta demo with health 200. Beta's own address is unchanged.
 
 The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is implemented; the address remains reserved until the matching public release and onboarding approval.
 
-Vercel's project settings currently show `iad1` for `homeish`, `beta-homeish` and `demo-homeish`. The owner approved Mumbai for all Homeish server-side functions; `vercel.json` now sets `regions: ["bom1"]`. Vercel requires a new deployment for this setting to take effect, so the existing deployments remain in `iad1` until redeployed. When `demo-homeish` is connected to Git (P61.10), it will use the shared region setting. Static assets remain on Vercel's global network. All three Supabase projects are already in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
+Vercel's project settings currently show `iad1` for `homeish`, `beta-homeish` and `demo-homeish`. The owner approved Mumbai for all Homeish server-side functions; `vercel.json` now sets `regions: ["bom1"]`. Vercel requires a new deployment for this setting to take effect, so the existing deployments remain in `iad1` until redeployed. `demo-homeish` is connected to Git and uses the shared region setting. Static assets remain on Vercel's global network. All three Supabase projects are already in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
 
 The free plan keeps only two databases running, so after go-live testdb and `homeish-demo` take turns until Supabase is upgraded (OPERATIONS "Demo data reset"). Upgrading to Supabase Pro is a billing change only: project addresses and keys stay the same, so no variable here changes.
 
@@ -335,7 +337,7 @@ traffic grows.
 | `ZOHO_DESK_ORG_ID`, `ZOHO_DESK_DEPARTMENT_ID`, `ZOHO_DESK_API_BASE`, `ZOHO_ACCOUNTS_URL`, `ZOHO_DESK_DAILY_CREDITS` | yes               | yes (shared)          | India data centre endpoints (API 11)                                                       |
 | `ZOHO_DESK_SUBJECT_PREFIX`                                                                                          | `[BETA]`          | not set               | Marks beta tickets in the shared Zoho account                                              |
 
-The `demo-homeish` project (P61) uses the same variable names with its own values: `homeish-demo` keys and its own random secrets. It never holds live or testdb values.
+The `demo-homeish` project (P61) uses the same variable names with its own values: `homeish-demo` keys and its own random secrets. It never holds live or testdb values. Its Sentry DSNs belong to the separate `demo-homeish` Sentry project, and it sets no Zoho values, so support stays paused there.
 
 The app validates configuration at start-up and fails fast if a value is missing
 or malformed (`src/core/config`). Changing a variable needs a redeploy
