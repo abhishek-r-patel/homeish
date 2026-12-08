@@ -1,0 +1,171 @@
+
+  id: "data-model",
+  group: "Foundation",
+  order: 4,
+  title: "Core data model",
+  summary: "Nestora's shared records separate platform identity from society membership and scope operational data to a society.",
+  body: `## Modeling conventions
+
+This is the shared foundation model. Each phase section defines its own module-specific tables. Society-scoped records include societyId directly unless they are children of a parent record whose society relationship is verified in every operation. Society-scoped indexes begin with societyId.
+
+Money is an integer count of paise and includes a currency code such as INR. Event timestamps are ISO 8601 strings in UTC. Calendar-day fields are YYYY-MM-DD in the society or resident's applicable local context. Convex supplies _id and _creationTime; they are not user-defined schema fields.
+
+## users
+
+Stores the app's local profile link to Hercules Auth. The auth callback maintains this record through the existing current-user synchronization flow.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| tokenIdentifier | string | Exact identity.tokenIdentifier value; unique lookup key for the signed-in person |
+| name | optional string | Display name synced or maintained for the app |
+| email | optional string | Email for display and communication; never use as the auth identity key |
+| platformOwner | optional boolean | True only for a designated platform operator; set through a protected owner process |
+
+Indexes: by_token on tokenIdentifier. Do not add societyId because a user may belong to many societies.
+
+## societies
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| name | string | Society's legal or commonly used name |
+| slug | string | Unique human-readable route identifier |
+| city | string | City or locality for administration and display |
+| address | string | Postal or physical address; access is limited to platform and society administration |
+| status | pending, active, suspended, rejected | Onboarding and operational lifecycle state |
+| source | self_signup, owner_created | How the society entered the platform |
+| plan | string | Current plan or bundle key; validate against the product plan registry |
+| createdByUserId | optional users ID | Requester or creating operator; not a substitute for membership authorization |
+| approvedAt | optional ISO timestamp | Set on approval |
+| approvedByUserId | optional users ID | Platform operator who approved it |
+
+Indexes: by_slug on slug; by_status on status; by_createdByUserId on createdByUserId. Slugs must be unique and validated server-side.
+
+## societyModules
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | societies ID | Tenant scope |
+| moduleKey | string | Key from the single shared module registry |
+| enabled | boolean | Whether this society may use the module |
+| enabledAt | optional ISO timestamp | When the current enabled state was applied |
+| changedByUserId | optional users ID | Platform operator or authorized actor responsible for the change |
+
+Indexes: by_societyId_and_moduleKey on societyId, moduleKey; by_societyId_and_enabled on societyId, enabled. Enforce one record per society and module key in mutations. The module registry remains the source of valid keys and dependencies.
+
+## memberships
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | societies ID | Tenant scope |
+| userId | users ID | User with access in this society |
+| role | platform_owner, society_admin, admin_read_only, resident, security_guard, housekeeping_supervisor | Role for this society only; future roles may be added as phases arrive |
+| status | invited, pending, active, removed | Only active memberships authorize normal access |
+| flatId | optional flats ID | Resident's home association; validate that the flat belongs to this society |
+| residentType | optional owner, tenant, family | Relationship context when role is resident |
+| invitedByUserId | optional users ID | Auditable inviter |
+| joinedAt | optional ISO timestamp | Set when accepted or activated |
+| removedAt | optional ISO timestamp | Preserve history after removal |
+
+Indexes: by_societyId_and_userId on societyId, userId; by_societyId_and_role on societyId, role; by_userId_and_status on userId, status; by_societyId_and_status on societyId, status. Permit multiple society memberships; define whether duplicate active membership per user and society is allowed, and prevent accidental duplicates in mutations.
+
+## invites
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | societies ID | Society being joined |
+| email | string | Normalized recipient address |
+| role | society role | Intended membership role; never accept platformOwner through a society invite |
+| codeHash | string | Store a verifier or hash rather than a reusable raw invite secret where feasible |
+| expiresAt | ISO timestamp | Expiration in UTC |
+| status | pending, accepted, revoked, expired | Single-use lifecycle |
+| createdByUserId | users ID | Active society admin who created the invite |
+| acceptedByUserId | optional users ID | User who accepted it |
+
+Indexes: by_societyId_and_email on societyId, email; by_codeHash on codeHash; by_societyId_and_status on societyId, status. Validate expiration and membership role server-side. The invite acceptance operation must consume the invite atomically with membership activation.
+
+## towers
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | societies ID | Tenant scope |
+| name | string | Display label such as Tower A |
+| code | optional string | Short internal identifier |
+| active | boolean | Whether new flat assignments are allowed |
+
+Indexes: by_societyId_and_name on societyId, name; by_societyId_and_code on societyId, code where codes are used. Prevent duplicate normalized names or codes within the society.
+
+## flats
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | societies ID | Tenant scope, duplicated for indexed access and validation |
+| towerId | towers ID | Parent tower; must belong to societyId |
+| number | string | Door or unit label, unique within its tower |
+| floor | number | Floor number; define treatment of ground and basement floors |
+| type | string | Unit type such as 2BHK; controlled vocabulary may be added later |
+| areaSqFt | optional number | Area in square feet; positive when present |
+| status | active, vacant, inactive | Occupancy and administrative status |
+
+Indexes: by_societyId_and_towerId on societyId, towerId; by_societyId_and_number on societyId, number; by_towerId_and_number on towerId, number. If duplicate flat numbers can exist across towers, use the tower-scoped uniqueness rule.
+
+## flatOccupants
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | societies ID | Tenant scope |
+| flatId | flats ID | Flat associated with the person |
+| userId | users ID | App user who is an occupant |
+| residentType | owner, tenant, family | Household relationship |
+| status | pending, active, ended | Current association state |
+| startDate | optional YYYY-MM-DD | Occupancy start date |
+| endDate | optional YYYY-MM-DD | Occupancy end date, when applicable |
+| addedByUserId | users ID | Admin or verified household member who added the association |
+
+Indexes: by_societyId_and_flatId on societyId, flatId; by_societyId_and_userId on societyId, userId; by_flatId_and_status on flatId, status. Membership and occupant records may be linked but are not interchangeable: occupants describe household association, memberships grant app access.
+
+## auditEvents
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | optional societies ID | Null only for platform-level activity without a society context |
+| actorUserId | optional users ID | Authenticated actor; null only for an explicitly documented system event |
+| action | string | Stable event key such as membership.role_changed |
+| targetType | string | Entity category affected |
+| targetId | optional string | Identifier of target record |
+| occurredAt | ISO timestamp | UTC event time |
+| summary | string | Minimal human-readable change summary; no secrets or unnecessary private data |
+| metadata | optional object | Small, allowlisted context fields; do not store tokens or full sensitive records |
+
+Indexes: by_societyId_and_occurredAt on societyId, occurredAt; by_actorUserId_and_occurredAt on actorUserId, occurredAt; by_action_and_occurredAt on action, occurredAt. Keep append-only and paginate reads. Define retention and export policy before broad production use.
+
+## notifications
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | societies ID | Tenant scope |
+| userId | users ID | Recipient |
+| type | string | Stable notification category |
+| title | string | Short, non-sensitive label |
+| body | string | Minimal contextual message; avoid sensitive billing or personal detail on lock screens |
+| targetPath | optional string | Internal route target validated against permitted destinations |
+| readAt | optional ISO timestamp | Null or absent until read |
+| createdAt | ISO timestamp | UTC creation time |
+| sourceType | optional string | Source record category |
+| sourceId | optional string | Source record reference |
+
+Indexes: by_societyId_and_userId_and_createdAt on societyId, userId, createdAt; by_userId_and_readAt on userId, readAt; by_societyId_and_createdAt on societyId, createdAt. Paginate notifications and ensure every query checks current membership and recipient identity.
+
+## Relationships
+
+- One user may have many memberships, each scoped to a different society.
+- One society has many memberships, towers, flats, module settings, audit events, notifications, and phase-specific records.
+- A tower belongs to one society and contains flats.
+- A flat may have multiple flatOccupants; each active occupant may have a corresponding resident membership.
+- A membership grants access; a flatOccupant describes the household relationship. Removing one should follow an explicit policy for the other.
+- An invite belongs to a society and may create or activate one membership after acceptance.
+- societyModules references a valid registry key and determines whether the associated feature is usable.
+- auditEvents and notifications may reference records owned by phase-specific modules; validate the referenced record's society before use.
+
+## Phase-specific tables
+
+Each phase owns its domain tables and indexes. Keep visitor, complaint, billing, and other operational data out of the shared core tables. Every growing table is paginated, and every society-scoped access path starts with societyId or proves the parent relationship before returning data.

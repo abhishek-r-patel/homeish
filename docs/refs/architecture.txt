@@ -1,0 +1,152 @@
+
+  id: "architecture",
+  group: "Foundation",
+  order: 3,
+  title: "Architecture",
+  summary: "Nestora uses a society-scoped TanStack and Convex architecture with shared server-side membership and module authorization.",
+  body: `## System overview
+
+- Web application: TanStack Start, TanStack Router, React 19, TypeScript, Tailwind CSS 4, and shadcn components built on Base UI.
+- Backend and database: Hercules Backend, powered by Convex queries, mutations, actions, and reactive subscriptions.
+- Authentication: Hercules Auth through the managed OIDC flow; no other identity provider or custom sign-in UI.
+- Email: Hercules Email for society invites and transactional notices after sender verification.
+- User uploads: Convex File Storage, with storage identifiers kept in society-scoped records and access checked by backend functions.
+- AI: Hercules AI Gateway for later opt-in AI modules, subject to per-society usage and data authorization.
+- Platform subscriptions: Hercules Commerce is reserved for Phase 7 and must be explicitly enabled before commerce implementation.
+
+Keep route components focused on presentation and interaction. Put authorization and business rules in Convex functions. Keep shared backend helpers within the Convex codebase and pure shared helpers in an appropriate shared folder when both backend functions need them.
+
+## Multi-tenancy and authorization
+
+Every society-scoped table includes societyId, directly or through an explicitly documented parent relation. Society-scoped indexes begin with societyId so common reads can constrain the tenant before any additional field. Query and mutation code uses those indexes instead of scanning a global table and filtering afterward.
+
+Every function that reads or changes society data must:
+
+1. Resolve the current identity using Hercules Auth on the server.
+2. Resolve an active membership for the requested society using the shared requireMember(ctx, societyId, allowedRoles) helper.
+3. Call requireModule(ctx, societyId, moduleKey) for every feature-owned operation.
+4. Validate that referenced records belong to the same society.
+5. Enforce record-level rules such as flat ownership or assignment where applicable.
+
+The societyId is a routing and filtering input, not proof of access. Helper names describe the intended shared policy; implement them with typed Convex contexts and consistent ConvexError codes.
+
+## Module registry
+
+Maintain one shared, typed constant registry of module keys, display names, phase, dependencies, and allowed role categories. Do not duplicate key strings across navigation, permission checks, and configuration screens. The per-society enabled state is stored in societyModules, one record per society and module key.
+
+| Module key | Display name | Phase | Initial dependency direction | Typical roles |
+| --- | --- | --- | --- | --- |
+| core | Core | 1 | None | Platform owner, society admin, read-only admin, resident |
+| visitors | Visitor and gate management | 1 | Core | Society admin, read-only admin, resident, security guard |
+| billing | Maintenance billing | 1 | Core | Society admin, read-only admin, resident owner |
+| helpdesk | Helpdesk and complaints | 1 | Core | Society admin, read-only admin, resident, security guard |
+| notices | Notices | 2 | Core | Society admin, read-only admin, resident |
+| polls | Polls and voting | 2 | Core | Society admin, read-only admin, eligible resident |
+| amenities | Amenity booking | 2 | Core | Society admin, resident |
+| events | Events and calendar | 2 | Core | Society admin, resident |
+| directory | Resident directory | 2 | Core | Society admin, resident |
+| forum | Forum and groups | 2 | Core | Society admin, resident |
+| notifications | Notifications center | 2 | Core | All active society roles, scoped by audience |
+| parcels | Parcels | 3 | Core, visitors | Society admin, resident, security guard |
+| daily-help | Daily help advanced | 3 | Core, visitors | Society admin, resident, security guard |
+| vehicles | Vehicles and parking | 3 | Core | Society admin, resident, security guard |
+| patrols | Guard patrols and shifts | 3 | Core, visitors | Society admin, security guard |
+| sos | Emergency SOS | 3 | Core, visitors | Resident, security guard, society admin |
+| blacklist | Blacklist | 3 | Core, visitors | Society admin, security guard |
+| accounting | Accounting | 4 | Core, billing | Society admin, accountant, read-only admin |
+| online-payments | Online payments | 4 | Core, billing | Society admin, resident owner |
+| budgets | Budgets and funds | 4 | Core, accounting | Society admin, accountant, read-only admin |
+| vendors | Vendors | 4 | Core, accounting | Society admin, accountant |
+| inventory | Purchase and inventory | 4 | Core, accounting | Society admin, accountant |
+| housekeeping | Housekeeping advanced | 5 | Core | Society admin, housekeeping supervisor, housekeeping staff |
+| assets | Assets and preventive maintenance | 5 | Core, helpdesk | Society admin, housekeeping supervisor, staff |
+| utilities | Utilities and meters | 5 | Core | Society admin, accountant, resident where appropriate |
+| move-management | Move-in and move-out | 5 | Core, visitors | Society admin, resident, security guard |
+| interior-permits | Interior work permits | 5 | Core, visitors | Society admin, resident, security guard |
+| meetings | Meetings and AGM | 6 | Core, notices | Society admin, read-only admin, eligible resident |
+| documents | Documents vault | 6 | Core | Society admin, read-only admin, permitted resident |
+| rentals | Tenant and rental | 6 | Core | Society admin, resident owner |
+| audit-log | Audit log | 6 | Core | Society admin, read-only admin, platform owner under controlled support access |
+| marketplace | Marketplace | 7 | Core | Society admin, resident |
+| lost-found | Lost and found | 7 | Core | Society admin, resident, security guard |
+| carpool | Car pool and sharing | 7 | Core | Resident |
+| analytics | Analytics | 7 | Relevant source modules | Society admin, read-only admin, platform owner aggregated |
+| white-label | White-label | 7 | Core | Platform owner |
+| developer-api | Developer API and webhooks | 7 | Core, audit-log | Platform owner, authorized society admin |
+| ai-assistants | AI assistants | 8 | Relevant source modules | Per-assistant allowlist |
+
+Enabling a module validates every dependency and plan entitlement. Disabling a module removes its navigation and rejects its backend operations. Preserve historical data unless a separate retention policy and explicit deletion workflow say otherwise. Re-enabling should restore access to retained records without silently changing them.
+
+## Route structure
+
+- / is the public landing page and product overview.
+- /register-society is public society self-signup; it creates a pending request.
+- /_app is the authenticated application shell and routes users to the relevant workspace without exposing private data during server rendering.
+- /owner/* is the platform owner console for approvals, module configuration, platform health, and future billing operations.
+- /s/$societySlug/* is the selected society workspace; every loader and backend call still verifies membership and society scope.
+
+Use file-based route definitions and typed links. Build navigation from the enabled module registry and current membership role. A hidden route is not a security boundary; the function must still reject unauthorized requests.
+
+## Real-time updates
+
+Use Convex reactive queries for small, indexed, society-scoped data sets where live updates improve the workflow, such as current gate activity and a member's helpdesk requests. Paginate long lists. Avoid reactive full-table scans, repeated polling, or changing query arguments merely to force refreshes.
+
+## Uploads and documents
+
+End-user uploads use Convex File Storage. Generate upload URLs through an authorized mutation, upload the file, then save the returned storage ID through a separate authorized mutation. Verify society membership, module availability, size/type policy, and record ownership before issuing the upload URL and before linking the file. Do not treat a file URL as permission.
+
+For receipt PDFs, create a controlled server-side document workflow from verified billing records. A receipt must show the source transaction and be accessible only to the relevant household and permitted finance roles.
+
+## Notifications
+
+Use in-app notifications for durable user-facing updates, scoped to the intended user and society. Use Hercules Email for invitations and approved transactional messages. Respect notification preferences, avoid sending sensitive detail in email previews, and record delivery outcomes where useful. Do not introduce recurring scheduled jobs without explicit approval because recurring jobs consume cloud resources and can accumulate cost.
+
+## Audit log approach
+
+Create append-only auditEvents for sensitive changes: society approval and suspension, module changes, membership and role changes, billing edits, manual payment records, and later governance or finance actions. Include societyId where applicable, actor, action, target type and identifier, timestamp, and a minimal change summary. Do not copy secrets, access tokens, or unnecessary personal data into the log. Restrict access and define retention before production use.
+
+## Security rules
+
+- Never trust a client-supplied identity, role, flat association, or society identifier without checking it against backend records.
+- Derive the current end user from ctx.auth.getUserIdentity and find the user through tokenIdentifier.
+- Enforce society membership, role, module, and record ownership on every protected operation.
+- Validate all inputs in Convex functions, including nonblank fields and business constraints.
+- Treat public registration and invite codes as untrusted inputs; expire and consume invite codes safely.
+- Do not expose platform-owner controls to society roles or private society records to platform staff by default.
+- Keep secrets out of client code, logs, returned data, and audit summaries.
+
+## Performance rules
+
+- Paginate every growing list and apply filters before pagination.
+- Use society-first indexes for society-scoped access patterns.
+- Bound queries with first, take, or paginate; never collect an unbounded set.
+- Avoid N+1 document reads and subscriptions to whole-table scans.
+- Add denormalized counters only when scale warrants them and update them transactionally with source writes.
+- Store money as integer paise with currency code INR. Store timestamps as ISO 8601 UTC strings and local calendar dates as YYYY-MM-DD.
+
+## Environments and release safety
+
+Use the Hercules-managed development and production deployments. Keep test data and production data separate. Secrets belong in Hercules Secrets, never in source files. Review data migrations for backwards compatibility, especially when adding required schema fields. Keep module defaults explicit for each plan and society onboarding path.
+
+## Testing strategy
+
+- Unit-test money conversion, rounding, bill totals, and paise arithmetic before finance release.
+- Unit-test access helpers for signed-out, missing membership, wrong society, inactive membership, wrong role, disabled module, and valid access.
+- Test module dependency checks and fail-closed behavior.
+- Test invite expiration, consumption, and role assignment.
+- Use unit tests with mocked external boundaries; do not write tests that require real email, AI, payment providers, or a live production database.
+- Run TypeScript checks and build checks for each phase before release.
+
+## Build and migration discipline
+
+Keep shared authorization helpers small and consistent so feature teams do not recreate membership logic. Add a new module key only once in the shared registry, then reference it from navigation, settings, server authorization, and tests. A module's display state and its server authorization state must come from the same society setting.
+
+When adding a table or changing a schema, keep existing records compatible. Introduce new fields as optional until records are backfilled, or use an explicit migration workflow with bounded batches. Avoid deleting records when a module is disabled; disabling is an access decision, not a data-erasure instruction.
+
+For high-impact updates, validate the existing state before writing. Examples include approving a society only once, accepting an invite only once, and recording a payment with a stable unique reference where the workflow provides one. Return clear conflict errors for repeated or stale requests.
+
+## Operational observability
+
+Capture actionable errors and function outcomes without storing credentials or unnecessary resident content. Separate platform health monitoring from society-visible operational metrics. For support access, use a documented, purpose-limited process with audit events rather than a permanent hidden bypass.
+
+The system should degrade gracefully when email or AI services are unavailable. Core gate and helpdesk workflows should not depend on an AI call. Keep external side effects out of database queries and make retries deliberate to prevent duplicate messages or charges.

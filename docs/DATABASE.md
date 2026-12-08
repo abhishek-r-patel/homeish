@@ -430,6 +430,41 @@ The P1 operational-table migrations enforce the documented API boundaries: audit
 
 RLS is enabled, with no user-facing grants. Only service-role functions create challenges, reserve an attempt, and record its outcome. A superseded challenge cannot complete a verification reserved against its prior ID; expired rows are cleaned during later challenge creation.
 
+### 3.19 `support_tickets` (P65, PRD CORE-56 / D-103; built locally)
+
+| Column                      | Type        | Null   | Notes                                                                                              |
+| --------------------------- | ----------- | ------ | -------------------------------------------------------------------------------------------------- |
+| id                          | uuid        | PK     | Also the Homeish reference shown while not sent                                                    |
+| society_id                  | uuid        | no     |                                                                                                    |
+| created_by                  | uuid        | no     | → `profiles`; never a guard session                                                                |
+| for_user_id                 | uuid        | yes    | → `profiles`; active resident or housekeeping supervisor in the same society; set only by an admin |
+| raised_for_guard            | boolean     | no     | Default false; admins only; no guard identity stored or sent                                       |
+| category                    | text        | no     | `bug`, `how_to`, `access`, `suggestion`, `other`                                                   |
+| subject, description        | text        | no     | ≤ 120 / ≤ 4,000                                                                                    |
+| context                     | jsonb       | no     | Allow-listed keys only: screen, module, app version, browser, Reference ID                         |
+| status                      | text        | no     | `sending`, `not_sent`, `failed`, `open`, `on_hold`, `closed`                                       |
+| zoho_ticket_id, zoho_number | text        | yes    | Unique when set                                                                                    |
+| send_attempts, last_error   | int, text   | no/yes | Error code only, never a response body; failed attempts are claimed and advanced atomically        |
+| last_synced_at, closed_at   | timestamptz | yes    |                                                                                                    |
+| client_request_id           | uuid        | no     | Unique per creator (idempotency)                                                                   |
+| created_at, updated_at      | timestamptz | no     |                                                                                                    |
+
+Read access: the creator, the `for_user_id` person, admins and committee members of the society as `societies.support_ticket_visibility` allows (`private` none, `summary` number/category/status/created/updated through a view, `full` all columns), and MFA-verified developers. No direct writes; functions create, update status and anonymise. Guard on-behalf attempts are refused in the function, not only in the screen. Admin and committee creation on behalf of an active resident or housekeeping supervisor is allowed. A rate-limit function enforces the cap atomically: on-behalf creation counts against `for_user_id`, and guard-marked creation against the creator.
+
+The Homeish UUID is copied into a Zoho custom field. Retrying an ambiguous
+create first searches that field; if it finds the ticket, Homeish links the row
+and uploads only screenshots whose Zoho attachment state is not recorded.
+
+### 3.20 `support_ticket_files` (P65; built locally)
+
+`id`, `ticket_id` (→ `support_tickets` cascade), `society_id`, `path` (in `support-files`), `content_type`, `size_bytes`, `deleted_at`, `created_at`. At most 3 per ticket. Same read rules as the full ticket.
+
+**Also planned:** `societies.support_ticket_visibility` (`private` default, `summary`, `full`; developer-only, audited) and a platform-level `support_tickets_paused` switch (developer-only, audited). A private daily Zoho credit counter, following the `email_daily_quota` pattern: one service-only function atomically adds the actual request weight (or a conservative minimum on failure), reports whether refreshes may continue and marks the first 80% crossing for one developer alert. A global sync cursor stores the last modified-time boundary and a short overlap time, while the job caps each run at 20 HTTP pages. Neither table is readable through API roles.
+
+Retention uses `closed_at` when present, otherwise `updated_at`: screenshots
+are removed after 90 days and ticket rows after 2 years. A received Zoho update
+renews `updated_at`.
+
 ---
 
 ## 4. Visitor Module Tables
@@ -1760,6 +1795,8 @@ P7A registers billing settings as developer-managed, validates the same closed s
 | Archived redevelopment proposals' consent records, consent-poll links, milestones and files (proposed P50, D-82)                                                   | 8 years after the proposal is archived                                                                            | Delete Storage objects, then rows (`major_works_retention_run`); the proposal row remains and one audit row per society records the counts |
 | Documents and versions, parking slots/passes/reports, SOS                                                                                                          | Kept                                                                                                              | None; documents and versions are archived, never deleted                                                                                   |
 | Push subscriptions                                                                                                                                                 | Until the push service reports them gone or the user removes them                                                 | Delete                                                                                                                                     |
+| Support ticket screenshots (planned P65)                                                                                                                           | 90 days after the ticket closes; unattached uploads 24 hours                                                      | Delete the Storage object, then set `deleted_at`                                                                                           |
+| Support tickets (planned P65)                                                                                                                                      | 2 years after closing                                                                                             | Delete; the Zoho copy is managed in Zoho                                                                                                   |
 
 All purges are performed by the daily job (idempotent, logged). It removes expired visitor, delivery and request files through the Supabase Storage API before changing or deleting their database rows. If Storage removal fails, the database purge is not attempted; if a file still has a Storage object row, its owning record is retained for a later retry. The audit entry reports unreferenced files by private bucket but does not delete them. Purging a pre-approval detaches any retained visitor entry from that approval while preserving the entry's `pre_approved` source. The retention function is service-role-only; its narrowly scoped append-only trigger exception is enabled only inside that function's transaction.
 
@@ -1768,6 +1805,8 @@ P38 recovery-action records follow the financial-record retention decision and a
 ### 11.4 User erasure
 
 A developer with a current MFA-verified session can request erasure. The process first replaces the profile's email, name, phone and photo with anonymous values, resets its language to English, marks it `anonymized`, deactivates memberships, disables linked guard access, and removes notifications and push subscriptions. It then deletes the Auth account through Supabase's Admin API and records completion. The profile tombstone remains so retained audit, error, visitor, delivery, service-request and financial records keep valid foreign keys; their content is preserved, and profile joins resolve to `Deleted user`. The operation is retry-safe if Auth deletion or completion logging fails, and self-erasure is refused.
+
+**P65, D-103 (built locally):** erasure also clears the subject, description and context of the person's Homeish support tickets, deletes Homeish screenshots and asks the Zoho adapter to delete their Zoho contact. A durable retry row keeps only the provider contact ID and a generic erasure action; a Zoho failure is retried by the daily job and never blocks or reverses the Homeish erasure. Contact deletion is not represented as deletion of the person's existing Zoho ticket history.
 
 ---
 

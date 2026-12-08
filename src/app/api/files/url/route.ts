@@ -24,8 +24,15 @@ import { authoriseHandoverFileView } from '@/modules/structure/server/handover-f
 import { handoverFilePathSchema } from '@/modules/structure/schemas/handover-validation';
 import { authoriseAmenityDepositEvidenceView } from '@/modules/amenity/server/deposit-files';
 import { amenityDepositEvidencePathSchema } from '@/modules/amenity/schemas/validation';
+import { invokeUntypedRpc } from '@/core/db/untyped-rpc';
 
 const viewSchema = z.discriminatedUnion('bucket', [
+  z
+    .object({
+      bucket: z.literal('support-files'),
+      path: z.string().max(500),
+    })
+    .strict(),
   z
     .object({
       bucket: z.literal('metering-photos'),
@@ -100,6 +107,13 @@ function parseBody(body: unknown) {
       societyId: parsed.data.path.split('/')[0] ?? '',
     };
   }
+  if (parsed.data.bucket === 'support-files') {
+    const societyId = parsed.data.path.split('/')[0] ?? '';
+    if (!z.uuid().safeParse(societyId).success) {
+      throw new ValidationError({ path: 'Choose a valid support screenshot.' });
+    }
+    return { ...parsed.data, societyId };
+  }
   if (parsed.data.bucket === 'delivery-photos') {
     const match = parsed.data.path.match(
       /^([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/deliveries\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png)$/i,
@@ -169,6 +183,13 @@ export async function POST(request: Request) {
       } else {
         await authoriseTransferDocumentView(context, input.path);
       }
+    } else if (input.bucket === 'support-files') {
+      const allowed = await invokeUntypedRpc<boolean>(
+        context.db,
+        'support_ticket_file_access',
+        { p_path: input.path },
+      );
+      if (!allowed) throw new AppError('NOT_FOUND');
     } else if (input.bucket === 'delivery-photos') {
       authorizeRequest(context, {
         moduleKey: 'delivery',

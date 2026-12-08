@@ -1,0 +1,1124 @@
+
+  id: "phase-5",
+  group: "Phases",
+  order: 15,
+  title: "Phase 5: Operations and facility management",
+  summary: "Coordinate housekeeping, assets, utilities, resident moves, and renovation work through accountable society operations workflows.",
+  body: `# Phase 5: Operations and facility management
+
+## Overview
+
+- Goals: make daily facility work measurable and repeatable, keep assets in service, account for utilities, coordinate safe resident moves, and control contractor work inside the society.
+- Module list: Housekeeping advanced; Assets and preventive maintenance; Utilities and meter readings; Move-in and move-out; Interior work permits.
+- Build order: add operational areas and housekeeping tasks; create the asset register and service schedules; add utility logs and meter readings with billing integration; implement move requests and gate validation; then add interior work permits with contractor passes and deposit accounting.
+- Dependencies on earlier phases: Phase 1 societies, memberships, towers, flats, visitor and gate workflows, maintenance bills, manual payments, receipts, and helpdesk tickets; Phase 2 notifications center; Phase 3 housekeeping supervisor role and any basic housekeeping workflows already delivered; Phase 4 accounting, vendors, purchase and inventory, funds, and payment/refund support where enabled; Convex File Storage for work photos and submitted documents.
+- Out of scope: payroll, biometric attendance devices, continuous GPS tracking, autonomous building controls, utility-company integrations, legal certification of permits, government identity verification, and guaranteeing regulatory compliance.
+- Cross-cutting rules: every society-scoped table includes societyId and every index begins with societyId; every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, moduleKey); disabled modules are hidden and blocked server-side with MODULE_DISABLED; timestamps are ISO UTC strings and calendar dates are YYYY-MM-DD; monetary values are integer paise INR; household-facing data is limited to linked flats; guards receive only the minimum information needed to validate an approved pass.
+- Role additions: housekeeping staff is introduced in this phase. Platform owner manages society module availability; society admin configures policy and approves exceptions; admin read-only can inspect allowed operational reports; accountant handles charges, deposits, and linked financial records; resident owner, tenant, and family can initiate their own eligible move and interior-work requests; security guard validates gate passes; housekeeping supervisor assigns work, records inspections, and manages operational task completion; housekeeping staff can see only assigned work and record completion evidence or attendance.
+- Authorization convention: every API function, including scheduled or callback-facing operations, applies membership and module checks against a resolved society scope. External gate scans and service callbacks cannot grant access by themselves; validate the associated pass, status, time window, location, and actor role server-side.
+
+## Housekeeping advanced
+
+### Purpose
+Turn routine cleaning and facility tasks into assigned, inspectable work with clear schedules, evidence, attendance, and service-quality reporting.
+
+### Features
+- Define operational areas such as lobbies, stairwells, gardens, club areas, and washrooms with tower, floor, or shared-space association.
+- Create reusable task templates with expected steps, frequency, time window, required skill, evidence requirements, and escalation rules.
+- Build checklists for recurring work with required and optional steps, notes, and completion state.
+- Schedule recurring tasks using society-local calendar dates and configured time windows; create only a bounded planning horizon and avoid duplicate tasks for one schedule occurrence.
+- Assign tasks to a named housekeeping staff member or a team, with supervisor reassignment and leave or absence handling.
+- Introduce housekeeping staff as a role limited to assigned tasks, attendance actions, assigned area details, and necessary safety guidance.
+- Record attendance with check-in and check-out times, source, supervisor correction reason, and explicit notice that it is not biometric proof.
+- Let staff complete checklists, record exceptions, and attach photo proof through Convex File Storage where required.
+- Allow supervisors to inspect completed work, score configured quality criteria, request rework, and add notes.
+- Provide operational reports for completion rate, overdue tasks, rework, inspections, attendance exceptions, and area-level recurring issues.
+- Support task cancellation, pause, reassignment, and schedule changes with actor and reason history.
+- Send staff and supervisor reminders through the notification center without exposing resident or finance data.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society and perform audited support review. |
+| Society admin | Configure areas, templates, schedules, evidence rules, staff permissions, and reporting access. |
+| Admin read-only | View operational task and inspection reports without changing assignments or attendance. |
+| Accountant | No default task access; may see operational cost data only through authorized accounting and vendor records. |
+| Resident owner | No access to staff attendance or internal task records; may submit a Phase 1 helpdesk ticket. |
+| Resident tenant | No access to staff attendance or internal task records. |
+| Resident family | No access to staff attendance or internal task records. |
+| Security guard | No housekeeping task access by default. |
+| Housekeeping supervisor | Manage areas, templates, assignments, schedules, attendance corrections, inspections, and reports. |
+| Housekeeping staff | View assigned tasks and minimum area details; record checklist completion, attendance, exceptions, and required evidence only. |
+
+### User journeys
+1. A society admin or supervisor configures a shared area and creates a task template with checklist items, frequency, timing, and evidence requirements.
+2. The supervisor publishes a recurring schedule for a limited planning window and assigns eligible staff or a team.
+3. Staff view their assigned shift and tasks, check in through the approved attendance flow, and open the next task without seeing other staff private records.
+4. Staff complete checklist steps, add an exception note if a task cannot be completed, and upload photo proof when required.
+5. The supervisor inspects completed work, scores quality, accepts it or requests rework, and records a reason for the decision.
+6. Reassigned or overdue work triggers a supervisor alert; the task retains its original assignment and subsequent reassignment history.
+7. The society admin reviews a period report showing completion, rework, inspections, and attendance exceptions by area and schedule.
+8. Staff can correct a missed check-in only through a supervisor-reviewed correction request with an audit reason.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/housekeeping | Supervisor, society admin, admin read-only | Daily task board, completion and overdue summary, area filters, inspection queue, and assignment actions. |
+| /s/$societySlug/housekeeping/my-tasks | Housekeeping staff | Assigned tasks, shift timing, checklist, safe area details, evidence upload, and completion state. |
+| /s/$societySlug/housekeeping/areas | Supervisor, society admin | Area tree by shared space, tower, floor, active status, and linked recurring tasks. |
+| /s/$societySlug/housekeeping/templates | Supervisor, society admin | Task templates, checklist steps, frequency, evidence requirements, and version history. |
+| /s/$societySlug/housekeeping/schedules | Supervisor, society admin | Recurrence setup, planning horizon, staff assignments, conflicts, and generated task preview. |
+| /s/$societySlug/housekeeping/attendance | Supervisor, society admin, admin read-only | Attendance events, exceptions, corrections, and approval history; staff see only their own events. |
+| /s/$societySlug/housekeeping/inspections | Supervisor, society admin, admin read-only | Inspection queue, score criteria, evidence, rework requests, and area trends. |
+| /s/$societySlug/housekeeping/reports | Supervisor, society admin, admin read-only | Completion, overdue, rework, quality, and attendance exception reports with date filters. |
+
+### Data tables
+
+#### operationalAreas
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| name | String | Society-visible operational area name. |
+| areaType | String enum | Shared, tower, floor, garden, amenity, or other. |
+| towerId | Optional Id<towers> | Same-society tower when applicable. |
+| parentAreaId | Optional Id<operationalAreas> | Same-society parent area. |
+| instructions | Optional string | Safety and task instructions; exclude private resident data. |
+| isActive | Boolean | Inactive areas retain work history. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_name; by_societyId_and_areaType; by_societyId_and_towerId; by_societyId_and_parentAreaId; by_societyId_and_isActive.
+
+#### housekeepingTaskTemplates
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| name | String | Reusable task name. |
+| areaType | Optional string enum | Default applicable area type. |
+| checklist | Array of objects | Bounded list of step identifiers, labels, required flag, and evidence requirement. |
+| estimatedMinutes | Optional integer number | Non-negative planning estimate. |
+| evidenceRequired | Boolean | Whether completion requires one or more photos or supervisor note. |
+| version | Integer number | Incremented when template changes; existing generated tasks retain template version. |
+| isActive | Boolean | Inactive template cannot generate new tasks. |
+| createdBy | Id<users> | Supervisor or admin creator. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_name; by_societyId_and_isActive; by_societyId_and_areaType.
+
+#### housekeepingSchedules
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| templateId | Id<housekeepingTaskTemplates> | Same-society template. |
+| areaId | Id<operationalAreas> | Same-society area. |
+| recurrenceRule | String | Restricted, validated recurrence definition; no unbounded generation. |
+| localStartDate | YYYY-MM-DD string | First society-local recurrence date. |
+| localEndDate | Optional YYYY-MM-DD string | Optional bounded end date. |
+| timeWindowStart | String | Local wall-clock time. |
+| timeWindowEnd | String | Local wall-clock time. |
+| assignedUserIds | Array of Id<users> | Bounded assigned staff list. |
+| status | String enum | Active, paused, or ended. |
+| createdBy | Id<users> | Supervisor creator. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_templateId; by_societyId_and_areaId; by_societyId_and_status; by_societyId_and_localStartDate.
+
+#### housekeepingTasks
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| scheduleId | Optional Id<housekeepingSchedules> | Source schedule when recurring. |
+| templateId | Id<housekeepingTaskTemplates> | Template version source. |
+| templateVersion | Integer number | Snapshot version used to create task. |
+| areaId | Id<operationalAreas> | Same-society operational area. |
+| assignedUserIds | Array of Id<users> | Bounded current assignees. |
+| localTaskDate | YYYY-MM-DD string | Society-local day. |
+| windowStart | ISO UTC string | Concrete scheduled start instant. |
+| windowEnd | ISO UTC string | Concrete scheduled end instant. |
+| checklistState | Array of objects | Bounded completion state for each template step. |
+| status | String enum | Assigned, in_progress, completed, overdue, rework, accepted, cancelled, or blocked. |
+| completedAt | Optional ISO UTC string | Completion instant. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_localTaskDate; by_societyId_and_status; by_societyId_and_areaId; by_societyId_and_scheduleId; by_societyId_and_windowStart.
+
+#### housekeepingAttendance
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| userId | Id<users> | Housekeeping staff member. |
+| localWorkDate | YYYY-MM-DD string | Society-local work day. |
+| checkInAt | Optional ISO UTC string | Recorded check-in instant. |
+| checkOutAt | Optional ISO UTC string | Recorded check-out instant. |
+| source | String enum | Staff_self_report, supervisor_recorded, or approved_correction. |
+| correctionReason | Optional string | Required for supervisor correction. |
+| approvedBy | Optional Id<users> | Supervisor or admin. |
+| createdAt | ISO UTC string | Record creation instant. |
+
+Indexes: by_societyId_and_userId; by_societyId_and_localWorkDate; by_societyId_and_checkInAt.
+
+#### housekeepingInspections
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| taskId | Id<housekeepingTasks> | Inspected task. |
+| inspectorUserId | Id<users> | Supervisor or admin. |
+| score | Integer number | Validated scale, for example 1 through 5. |
+| criteriaScores | Object | Bounded configured criterion scores. |
+| outcome | String enum | Accepted, rework_requested, or escalated. |
+| note | Optional string | Inspection note. |
+| inspectedAt | ISO UTC string | Inspection instant. |
+
+Indexes: by_societyId_and_taskId; by_societyId_and_inspectorUserId; by_societyId_and_outcome; by_societyId_and_inspectedAt.
+
+#### housekeepingEvidence
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| taskId | Id<housekeepingTasks> | Same-society task. |
+| storageId | Id<_storage> | Convex File Storage object. |
+| uploadedBy | Id<users> | Authorized staff or supervisor. |
+| evidenceType | String enum | Completion_photo, exception_photo, or inspection_photo. |
+| createdAt | ISO UTC string | Upload instant. |
+
+Indexes: by_societyId_and_taskId; by_societyId_and_uploadedBy; by_societyId_and_createdAt.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| housekeeping.areas.create | mutation | Society admin, housekeeping supervisor | Create an operational area after validating tower and parent scope. |
+| housekeeping.areas.update | mutation | Society admin, housekeeping supervisor | Update area details or deactivate without deleting history. |
+| housekeeping.templates.create | mutation | Society admin, housekeeping supervisor | Create a bounded checklist and evidence policy. |
+| housekeeping.templates.update | mutation | Society admin, housekeeping supervisor | Version a template while preserving generated task snapshots. |
+| housekeeping.schedules.create | mutation | Society admin, housekeeping supervisor | Create a validated recurring schedule with bounded generation horizon. |
+| housekeeping.schedules.pause | mutation | Society admin, housekeeping supervisor | Pause future task creation without deleting generated tasks. |
+| housekeeping.tasks.listAssigned | query | Housekeeping staff, supervisor | Return only caller-assigned or supervised tasks, paginated by date. |
+| housekeeping.tasks.assign | mutation | Society admin, housekeeping supervisor | Assign or reassign eligible staff and retain assignment history. |
+| housekeeping.tasks.start | mutation | Assigned housekeeping staff | Move an assigned task to in-progress after role and assignment validation. |
+| housekeeping.tasks.complete | mutation | Assigned housekeeping staff, supervisor | Save checklist state, exception notes, and evidence links. |
+| housekeeping.attendance.record | mutation | Housekeeping staff | Record own attendance event with server timestamp. |
+| housekeeping.attendance.correct | mutation | Housekeeping supervisor, society admin | Correct attendance with reason and audit history. |
+| housekeeping.inspections.create | mutation | Housekeeping supervisor, society admin | Score completed work and accept or request rework. |
+| housekeeping.reports.getSummary | query | Society admin, housekeeping supervisor, admin read-only | Return bounded operational metrics for selected date window. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "housekeepingAdvanced") before access. Staff queries and mutations additionally validate assignment ownership; storage access is authorized through its task record.
+
+### Notifications triggered
+- New task assignment or reassignment: assigned staff and responsible supervisor receive an in-app notification.
+- Task approaching its work window or overdue: assigned staff and supervisor receive deduplicated reminders.
+- Task blocked, exception reported, or rework requested: supervisor receives an operational alert and staff member receives the action required.
+- Inspection completed: assigned staff can receive a concise outcome; society admins see escalations only.
+- Attendance correction requested or decided: affected staff and supervisor receive status updates.
+- Recurring schedule changes: affected staff are notified before the effective date where possible.
+
+### Edge cases and rules
+- Recurrence generation is bounded to a defined planning horizon and de-duplicated by society, schedule, area, and occurrence date/time.
+- A schedule pause prevents future generation but does not delete or silently cancel already assigned tasks.
+- A template edit creates a new version; completed tasks retain the checklist they were assigned.
+- Staff may only open assigned tasks and cannot browse all society employees, resident lists, finance screens, or unassigned task evidence.
+- A supervisor cannot mark a task accepted without inspection if the configured policy requires inspection.
+- Reassignment and attendance correction require a reason and preserve the old value and actor in audit history.
+- Photos are stored in Convex File Storage, bounded in count and size per task, and access-checked through society and task roles.
+- Attendance records are operational records and are not represented as biometric or payroll-verified proof.
+- Use UTC instants for actual event timestamps and society-local dates for recurrence and workday grouping.
+- Reports must define how cancelled, blocked, overdue, and rework tasks affect completion rates.
+- Avoid exposing staff personal data in resident-facing notices or reports.
+
+### Done criteria
+- [ ] Supervisors can create areas, templates, checklists, bounded schedules, and assignments.
+- [ ] Staff can access only assigned work, record attendance, complete checklists, report exceptions, and upload authorized evidence.
+- [ ] Supervisors can inspect work, score configured criteria, and request rework with a reason.
+- [ ] Recurrence avoids duplicate tasks and safely handles pause, template changes, reassignment, and schedule conflicts.
+- [ ] Reports clearly distinguish completed, overdue, blocked, cancelled, and rework outcomes.
+- [ ] All evidence, attendance, and task APIs enforce role, assignment, society, and module access.
+
+## Assets and preventive maintenance
+
+### Purpose
+Create a reliable asset register and maintenance history that helps societies schedule service before failures and understand the cost and reliability of shared equipment.
+
+### Features
+- Maintain assets such as pumps, lifts, generators, fire equipment, access systems, and shared-area fixtures with name, category, make, model, serial reference, location, owner, and status.
+- Generate a unique society-scoped asset code and printable QR tag that resolves only to an authorized asset view after sign-in and membership checks.
+- Track purchase date, installation date, warranty start and end, warranty provider, purchase cost in integer paise when applicable, and asset documents.
+- Create preventive service schedules with recurrence, service checklist, vendor or internal owner, expected cost, and required evidence.
+- Auto-create helpdesk tickets or work orders when a service schedule becomes due; de-duplicate the generated work by schedule occurrence.
+- Track annual maintenance contracts with vendor, scope, validity, response expectations, included services, renewal dates, and linked documents.
+- Record breakdown incidents, severity, reported date, downtime, repair actions, parts used, vendor, expense, and resolution.
+- Show asset maintenance history and cost per asset based on linked posted expenses and inventory usage, with clear source links.
+- Support status transitions such as active, under_service, out_of_service, retired, and disposed with approval and history.
+- Send warranty and service renewal reminders, plus outage or safety updates to relevant operational roles.
+- Provide asset register reports, due-service queues, breakdown frequency, downtime summaries, warranty expiry, and cost trend views.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society and audited support review. |
+| Society admin | Create assets, approve status changes and retirement, configure schedules, and inspect all reports. |
+| Admin read-only | View asset register, service history, and operational reports. |
+| Accountant | View purchase cost and linked approved expenses; manage finance linkage through accounting. |
+| Resident owner | View only approved service notices or outages shared with residents; no full asset register access. |
+| Resident tenant | View only approved service notices or outages shared with residents. |
+| Resident family | View only approved notices where society policy allows. |
+| Security guard | View minimal asset outage or access-control safety instruction relevant to a gate shift. |
+| Housekeeping supervisor | View assets and service tasks relevant to assigned areas; create service requests or work orders as allowed. |
+| Housekeeping staff | View only assigned maintenance or area instructions where explicitly assigned; no asset cost or vendor contract access. |
+
+### User journeys
+1. A society admin creates an asset, selects its shared location, records identifiers and warranty dates, uploads documents, and prints a society-scoped QR tag.
+2. An authorized maintainer scans or enters the QR code, signs in if required, and sees only the asset fields their role may view.
+3. The supervisor creates a preventive schedule, selects a vendor or internal owner, defines recurrence and checklist, and previews due occurrences.
+4. When service is due, the system creates one linked helpdesk ticket or work order for that occurrence and alerts the responsible team.
+5. The assigned person records inspection, service evidence, parts used, downtime, and completion; the supervisor accepts or requests follow-up.
+6. If a breakdown occurs, an authorized user logs severity and symptoms; a helpdesk ticket tracks response and resolution with a link to asset history.
+7. The accountant links the vendor invoice or parts cost to accounting and the asset; cost per asset reports include only linked posted costs.
+8. A society admin retires or disposes an asset after documenting reason, date, approvals, and any inventory or financial treatment.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/assets | Society admin, accountant, admin read-only, operations supervisor | Asset register, category and location filters, service due status, warranty expiry, and asset cost summary by permitted role. |
+| /s/$societySlug/assets/$assetId | Authorized operations roles | Asset details, QR tag, documents, service schedule, helpdesk links, work orders, incidents, and history. |
+| /s/$societySlug/assets/new | Society admin, operations supervisor | Asset form, location, warranty, purchase details, initial documents, and QR generation. |
+| /s/$societySlug/assets/service | Society admin, operations supervisor, assigned staff | Due and upcoming service queue, assigned owner, checklist, work order, and completion evidence. |
+| /s/$societySlug/assets/amcs | Society admin, accountant, admin read-only | AMC list, vendor, scope, expiry, covered assets, renewal reminders, and linked documents. |
+| /s/$societySlug/assets/reports | Society admin, accountant, admin read-only | Service compliance, failures, downtime, warranty expiry, and source-linked cost per asset. |
+
+### Data tables
+
+#### assets
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| assetCode | String | Unique society-scoped code printed with QR tag. |
+| name | String | Asset display name. |
+| category | String | Approved asset category. |
+| locationId | Optional Id<operationalAreas> | Same-society shared area. |
+| make | Optional string | Manufacturer. |
+| model | Optional string | Model label. |
+| serialReference | Optional string | Sensitive serial value; mask if needed. |
+| purchaseDate | Optional YYYY-MM-DD string | Local calendar date. |
+| installationDate | Optional YYYY-MM-DD string | Local calendar date. |
+| purchaseCostPaise | Optional integer number | Integer paise, linked to accounting source where available. |
+| warrantyStart | Optional YYYY-MM-DD string | Local date. |
+| warrantyEnd | Optional YYYY-MM-DD string | Local date. |
+| status | String enum | Active, under_service, out_of_service, retired, or disposed. |
+| createdBy | Id<users> | Authenticated creator. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_assetCode; by_societyId_and_category; by_societyId_and_locationId; by_societyId_and_status; by_societyId_and_warrantyEnd.
+
+#### assetDocuments
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| assetId | Id<assets> | Same-society asset. |
+| storageId | Id<_storage> | Convex File Storage object. |
+| documentType | String enum | Manual, warranty, invoice, inspection, or other. |
+| visibility | String enum | Operations_only or finance_and_operations. |
+| uploadedBy | Id<users> | Authorized uploader. |
+| createdAt | ISO UTC string | Upload instant. |
+
+Indexes: by_societyId_and_assetId; by_societyId_and_documentType.
+
+#### assetServiceSchedules
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| assetId | Id<assets> | Same-society asset. |
+| recurrenceRule | String | Restricted, validated recurrence rule. |
+| nextDueDate | YYYY-MM-DD string | Society-local planned date. |
+| checklist | Array of objects | Bounded service checklist definition. |
+| vendorId | Optional Id<vendors> | Same-society active vendor. |
+| ownerUserId | Optional Id<users> | Assigned operations owner. |
+| createHelpdeskTicket | Boolean | Whether a due occurrence creates a linked ticket. |
+| createWorkOrder | Boolean | Whether a due occurrence creates a work order. |
+| status | String enum | Active, paused, or ended. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_assetId; by_societyId_and_nextDueDate; by_societyId_and_status; by_societyId_and_vendorId.
+
+#### assetServiceEvents
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| assetId | Id<assets> | Same-society asset. |
+| scheduleId | Optional Id<assetServiceSchedules> | Source schedule. |
+| occurrenceKey | Optional string | Unique per schedule occurrence to prevent duplicate generation. |
+| ticketId | Optional Id<tickets> | Phase 1 helpdesk linkage. |
+| workOrderId | Optional Id<workOrders> | Phase 4 vendor work linkage. |
+| serviceDate | YYYY-MM-DD string | Local service date. |
+| status | String enum | Due, assigned, in_progress, completed, skipped, or overdue. |
+| completedAt | Optional ISO UTC string | Completion instant. |
+| completedBy | Optional Id<users> | Authorized operator. |
+| evidenceIds | Array of Id<_storage> | Bounded evidence references. |
+| notes | Optional string | Service result. |
+
+Indexes: by_societyId_and_assetId; by_societyId_and_scheduleId; by_societyId_and_occurrenceKey; by_societyId_and_serviceDate; by_societyId_and_status.
+
+#### assetIncidents
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| assetId | Id<assets> | Same-society asset. |
+| ticketId | Optional Id<tickets> | Related helpdesk ticket. |
+| severity | String enum | Low, medium, high, or critical. |
+| reportedAt | ISO UTC string | Report instant. |
+| reportedBy | Id<users> | Authenticated reporter. |
+| downtimeStartAt | Optional ISO UTC string | Outage start instant. |
+| downtimeEndAt | Optional ISO UTC string | Restoration instant. |
+| resolutionSummary | Optional string | Resolution notes. |
+| expenseIds | Array of Id<expenses> | Bounded same-society expense references. |
+| status | String enum | Open, in_progress, resolved, or closed. |
+
+Indexes: by_societyId_and_assetId; by_societyId_and_status; by_societyId_and_severity; by_societyId_and_reportedAt.
+
+#### assetAmcs
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| vendorId | Id<vendors> | Same-society vendor. |
+| title | String | Contract label. |
+| scope | String | Coverage summary. |
+| startDate | YYYY-MM-DD string | Local start date. |
+| endDate | YYYY-MM-DD string | Local expiry date. |
+| coveredAssetIds | Array of Id<assets> | Bounded same-society asset list. |
+| amountPaise | Optional integer number | Contract value in integer paise. |
+| contractId | Optional Id<vendorContracts> | Phase 4 vendor contract. |
+| status | String enum | Draft, active, expired, terminated, or archived. |
+
+Indexes: by_societyId_and_vendorId; by_societyId_and_endDate; by_societyId_and_status.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| assets.create | mutation | Society admin, operations supervisor | Create an asset and assign a unique society-scoped asset code. |
+| assets.update | mutation | Society admin, operations supervisor | Update editable asset details with audit history. |
+| assets.list | query | Authorized operations and finance roles | Return paginated assets with role-filtered fields. |
+| assets.getByQrCode | query | Signed-in society member with asset access | Resolve QR code to a permitted asset summary after membership and module checks. |
+| assets.uploadDocument | mutation | Society admin, operations supervisor, accountant | Link an uploaded document to a same-society asset. |
+| assets.schedules.create | mutation | Society admin, operations supervisor | Create bounded preventive schedule. |
+| assets.schedules.update | mutation | Society admin, operations supervisor | Pause, edit, or end schedule while preserving generated events. |
+| assets.serviceEvents.generateDue | mutation | Authorized scheduled workflow | Generate only bounded due events, call required scope and module guards, and deduplicate each occurrence. |
+| assets.serviceEvents.complete | mutation | Assigned operator, operations supervisor | Complete service event with checklist and evidence. |
+| assets.incidents.create | mutation | Society admin, operations supervisor, security guard for a reported hazard | Record a breakdown and optionally create a linked helpdesk ticket. |
+| assets.incidents.resolve | mutation | Society admin, assigned operations supervisor | Record restoration and resolution details. |
+| assets.amcs.create | mutation | Society admin, accountant | Create an AMC and link vendor, covered assets, and contract. |
+| assets.reports.getCosts | query | Accountant, society admin, admin read-only | Return source-linked posted costs by asset and period. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "assetsMaintenance") before access. A QR code is an identifier, not an access token; all data references and evidence remain protected by role and society checks.
+
+### Notifications triggered
+- Preventive service due or overdue: assigned owner and supervisor receive a task alert.
+- Warranty or AMC approaching expiry: contract owner, society admin, and accountant receive configured reminders.
+- Critical incident or asset outage: society admin and relevant operations users receive an urgent alert; resident notice is separate and requires approval.
+- Service completed or rework required: assigned operator and supervisor receive the outcome.
+- Asset retired or disposed: accountant and society admin receive an audit notification.
+
+### Edge cases and rules
+- QR codes must not expose private data or bypass Hercules Auth; revoke or replace a tag if its asset is retired or the code is compromised.
+- Schedule generation is bounded, idempotent, and based on society-local due dates; an ended or paused schedule creates no new events.
+- Asset service events must not duplicate helpdesk tickets or work orders for the same schedule occurrence.
+- An asset's maintenance cost includes only posted linked expenses and documented stock usage; do not estimate missing cost as zero without labeling it.
+- Warranty end and service due dates are calendar dates; event creation and audit times are ISO UTC instants.
+- Retired or disposed assets retain historical service and financial records and cannot receive new recurring maintenance without reactivation approval.
+- A breakdown can create a helpdesk ticket only through the existing ticket workflow and must not bypass ownership or visibility rules.
+- Guards may report a safety incident but cannot view asset financial details, vendor contracts, or private documents.
+- A resident-facing outage notice contains only approved operational information and no sensitive equipment or security details.
+- Asset cost and sensitive serial details are role-restricted.
+
+### Done criteria
+- [ ] Authorized users can register, locate, QR-tag, and update society assets with controlled documents.
+- [ ] Preventive schedules generate one due service event and linked ticket or work order per occurrence.
+- [ ] Service and breakdown history records dates, actors, evidence, downtime, and linked expenses.
+- [ ] AMCs and warranties have scoped renewal reminders and support authorized asset linkage.
+- [ ] Cost-per-asset reports link to posted accounting expense and inventory records and identify excluded costs.
+- [ ] QR tags do not grant access without membership, role, and module checks.
+
+## Utilities and meter readings
+
+### Purpose
+Capture utility operations and validated meter readings so societies can monitor consumption and, when configured, create transparent usage-based flat charges.
+
+### Features
+- Record water tank levels or inspection readings, source type, reading time, operator, and abnormal observations.
+- Log borewell run periods and tanker deliveries with quantity, vendor, invoice or receipt reference, delivery evidence, and destination tank.
+- Record DG generator running hours, start and stop times, meter readings, diesel received, diesel consumed, and maintenance context.
+- Register utility meters by tower, flat, common area, meter type, unit, serial reference, installation date, and active state.
+- Enter per-flat water, electricity, or other approved readings with previous reading, current reading, usage, reading date, reader, and evidence.
+- Support manual entry and approved bulk import with row-level validation, duplicate detection, and a preview before save.
+- Calculate usage from current and previous reading with rollover or replacement handling only when explicitly configured.
+- Configure usage-based billing rules and preview charges before creating a linked Phase 1 maintenance bill line.
+- Show residents their own meter readings, usage, rate, calculation, and bill impact with dispute or correction request.
+- Flag unusual consumption using configurable absolute or historical thresholds; alerts require review and do not automatically alter bills.
+- Provide reports for water procurement, tank inspections, borewell and tanker activity, DG running hours and diesel, meter coverage, consumption, anomalies, and billed usage.
+- Link tanker, diesel, repair, and service expenses to Phase 4 accounting and vendors when enabled.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society and audited support review. |
+| Society admin | Configure utilities, rates, billing rules, reading periods, anomaly thresholds, and approvals. |
+| Admin read-only | View society-level utility logs, meter readings, reports, and anomalies. |
+| Accountant | Review utility charges, vendor invoices, tax, and accounting links; approve billing configuration where assigned. |
+| Resident owner | View readings, usage, and bill calculations for linked flats; raise a reading dispute. |
+| Resident tenant | View linked-flat readings and charges when household policy allows; may raise a dispute if delegated. |
+| Resident family | View household readings only when granted; no society-wide meter access. |
+| Security guard | Record or view only assigned tanker delivery or utility safety logs when specifically assigned. |
+| Housekeeping supervisor | Record tank inspections or assigned utility observations; no authority to change billing rates. |
+| Housekeeping staff | Record only explicitly assigned reading or inspection tasks; no billing settings access. |
+
+### User journeys
+1. A society admin sets up a utility meter, links it to a flat or common area, chooses a unit, and defines the reading cycle and billing policy.
+2. An authorized reader opens the due reading task, confirms the meter identity, enters the current reading and evidence, and submits it for validation.
+3. The system calculates usage from the prior approved reading, checks rollover or meter replacement policy, and flags missing, duplicate, or anomalous values.
+4. An accountant or authorized admin reviews flagged readings, approves or requests correction, and retains the previous reading history.
+5. The system previews each eligible flat charge using the configured rate and rounding rule; the society admin reviews the batch before bill lines are created.
+6. Residents see their own prior reading, current reading, usage, rate, charge, and dispute path on the bill detail screen.
+7. A resident disputes an unexpected reading; the assigned reviewer investigates evidence, records a correction decision, and creates an auditable adjustment rather than overwriting the original.
+8. An operations user logs a tanker delivery or DG run, attaches evidence, and links applicable vendor invoice or expense for finance review.
+9. A supervisor reviews water, diesel, and meter anomaly reports, then assigns an inspection or helpdesk follow-up where required.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/utilities | Society admin, accountant, operations supervisor, admin read-only | Utility dashboard, tank and tanker logs, DG activity, reading-cycle status, anomalies, and reports. |
+| /s/$societySlug/utilities/meters | Society admin, accountant, authorized operations roles | Meter directory, flat or area linkage, unit, reading schedule, and active status. |
+| /s/$societySlug/utilities/readings | Authorized readers, society admin, accountant, admin read-only | Reading tasks, import preview, validation status, anomalies, evidence, and approvals. |
+| /s/$societySlug/utilities/readings/$readingId | Authorized finance/operations roles; linked resident limited view | Reading history, submitted values, evidence, usage calculation, review, and correction audit. |
+| /s/$societySlug/utilities/billing | Society admin, accountant | Billing rule, rate, rounding policy, draft calculation preview, eligible flat count, and confirm action. |
+| /s/$societySlug/utilities/logs | Operations supervisor, society admin, accountant, admin read-only | Water tank, borewell, tanker, DG hours, diesel, and linked expense logs. |
+| /s/$societySlug/my-flat/utilities | Resident owner, tenant, or family with household permission | Own-flat reading history, usage, charge calculation, bill link, and dispute submission. |
+| /s/$societySlug/utilities/reports | Society admin, accountant, operations supervisor, admin read-only | Consumption trends, supplier delivery, diesel, anomaly, meter coverage, and charge summaries. |
+
+### Data tables
+
+#### utilityMeters
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| meterCode | String | Unique society-scoped identifier. |
+| meterType | String enum | Water, electricity, gas, or other approved utility. |
+| unit | String | Measurement unit, validated for meter type. |
+| flatId | Optional Id<flats> | Same-society flat for household meter. |
+| areaId | Optional Id<operationalAreas> | Same-society common area. |
+| serialReference | Optional string | Sensitive meter serial, masked as needed. |
+| installedOn | Optional YYYY-MM-DD string | Local installation date. |
+| status | String enum | Active, replaced, inactive, or removed. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_meterCode; by_societyId_and_meterType; by_societyId_and_flatId; by_societyId_and_areaId; by_societyId_and_status.
+
+#### utilityReadings
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| meterId | Id<utilityMeters> | Same-society meter. |
+| readingDate | YYYY-MM-DD string | Local reading date. |
+| previousReadingValue | Number | Validated non-negative meter value; numeric readings are measurements, not currency. |
+| currentReadingValue | Number | Validated non-negative meter value. |
+| usageValue | Number | Server-calculated non-negative usage in the configured unit. |
+| status | String enum | Draft, submitted, under_review, approved, disputed, corrected, or rejected. |
+| submittedBy | Id<users> | Authenticated reader. |
+| evidenceIds | Array of Id<_storage> | Bounded evidence list. |
+| reviewedBy | Optional Id<users> | Assigned reviewer. |
+| reviewedAt | Optional ISO UTC string | Review instant. |
+| createdAt | ISO UTC string | Record creation instant. |
+
+Indexes: by_societyId_and_meterId; by_societyId_and_readingDate; by_societyId_and_status; by_societyId_and_submittedBy.
+
+#### utilityBillingRules
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| meterType | String enum | Utility type covered. |
+| chargeHeadId | Id<chargeHeads> | Phase 1 same-society charge head. |
+| ratePaisePerUnit | Integer number | Integer paise per unit under the selected unit precision. |
+| unitScale | Integer number | Validated decimal precision represented without using floating-point money. |
+| roundingRule | String enum | Society-approved rounding behavior. |
+| effectiveFrom | YYYY-MM-DD string | Local effective date. |
+| effectiveTo | Optional YYYY-MM-DD string | Optional inclusive end date. |
+| status | String enum | Draft, active, or retired. |
+| approvedBy | Optional Id<users> | Authorized approver. |
+
+Indexes: by_societyId_and_meterType; by_societyId_and_chargeHeadId; by_societyId_and_effectiveFrom; by_societyId_and_status.
+
+#### utilityChargeRuns
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| ruleId | Id<utilityBillingRules> | Same-society active rule. |
+| periodStart | YYYY-MM-DD string | Local billing period start. |
+| periodEnd | YYYY-MM-DD string | Local billing period end. |
+| status | String enum | Preview, approved, posted, cancelled, or failed. |
+| createdBy | Id<users> | Accountant or admin. |
+| approvedBy | Optional Id<users> | Authorized society approver. |
+| createdAt | ISO UTC string | Creation instant. |
+| postedAt | Optional ISO UTC string | Bill posting instant. |
+
+Indexes: by_societyId_and_ruleId; by_societyId_and_periodStart; by_societyId_and_status.
+
+#### utilityChargeLines
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| chargeRunId | Id<utilityChargeRuns> | Parent run. |
+| readingId | Id<utilityReadings> | Approved source reading. |
+| flatId | Id<flats> | Same-society billed flat. |
+| billId | Optional Id<bills> | Phase 1 generated bill. |
+| usageValue | Number | Approved measurement quantity. |
+| amountPaise | Integer number | Server-calculated charge in integer paise. |
+| status | String enum | Preview, posted, adjusted, or cancelled. |
+
+Indexes: by_societyId_and_chargeRunId; by_societyId_and_readingId; by_societyId_and_flatId; by_societyId_and_billId.
+
+#### utilityOperationsLogs
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| logType | String enum | Tank, borewell, tanker, generator, or diesel. |
+| occurredAt | ISO UTC string | Event instant. |
+| localEventDate | YYYY-MM-DD string | Society-local event day. |
+| quantityValue | Optional number | Non-currency measured quantity with validated unit. |
+| unit | Optional string | Measurement unit. |
+| startMeterValue | Optional number | DG meter start reading where applicable. |
+| endMeterValue | Optional number | DG meter end reading where applicable. |
+| vendorId | Optional Id<vendors> | Same-society vendor. |
+| expenseId | Optional Id<expenses> | Phase 4 linked expense. |
+| storageIds | Array of Id<_storage> | Bounded receipt or photo evidence. |
+| recordedBy | Id<users> | Authenticated operator. |
+| notes | Optional string | Operational notes. |
+
+Indexes: by_societyId_and_logType; by_societyId_and_localEventDate; by_societyId_and_vendorId; by_societyId_and_expenseId; by_societyId_and_recordedBy.
+
+#### utilityReadingDisputes
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| readingId | Id<utilityReadings> | Same-society reading. |
+| flatId | Id<flats> | Same-society household. |
+| openedBy | Id<users> | Eligible linked resident. |
+| reason | String | Resident explanation. |
+| status | String enum | Open, under_review, accepted, rejected, or resolved. |
+| resolution | Optional string | Reviewer explanation. |
+| resolvedBy | Optional Id<users> | Authorized reviewer. |
+| resolvedAt | Optional ISO UTC string | Resolution instant. |
+
+Indexes: by_societyId_and_readingId; by_societyId_and_flatId; by_societyId_and_status.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| utilities.meters.create | mutation | Society admin, authorized accountant | Register a meter and validate same-society flat or area linkage. |
+| utilities.meters.update | mutation | Society admin | Update meter metadata or mark replacement with a new reading baseline. |
+| utilities.meters.list | query | Authorized operations roles, accountant, admin read-only | Return scoped meters with role-limited household fields. |
+| utilities.readings.submit | mutation | Assigned reader, housekeeping supervisor where assigned | Save reading evidence and server-calculate usage. |
+| utilities.readings.review | mutation | Society admin, accountant, assigned reviewer | Approve, reject, or request correction with reason. |
+| utilities.readings.importPreview | action | Accountant, society admin | Validate a file or bulk input and return row-level preview without posting. |
+| utilities.readings.importCommit | mutation | Accountant, society admin | Persist validated readings with duplicate and source checks. |
+| utilities.billingRules.create | mutation | Accountant, society admin | Draft an integer-paise usage billing rule. |
+| utilities.billingRules.approve | mutation | Society admin; accountant where delegated | Approve rate, effective dates, unit scale, and rounding rule. |
+| utilities.chargeRuns.preview | query | Accountant, society admin | Preview eligible readings and per-flat charge calculations. |
+| utilities.chargeRuns.post | mutation | Accountant; society admin approval | Create linked Phase 1 bill lines from approved readings. |
+| utilities.disputes.open | mutation | Eligible linked resident | Open a dispute for own flat reading and preserve original reading. |
+| utilities.disputes.resolve | mutation | Society admin, accountant, assigned reviewer | Record decision and create an auditable correction or bill adjustment. |
+| utilities.logs.create | mutation | Operations supervisor, society admin, assigned guard or staff | Record permitted tank, tanker, borewell, DG, or diesel event. |
+| utilities.reports.getConsumption | query | Society admin, accountant, operations supervisor, admin read-only | Return scoped, bounded usage reports and anomaly flags. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "utilitiesMeters") before access. Resident queries and disputes additionally validate the user's current link to the relevant flat. Utility usage is a measurement; all charges are calculated server-side in integer paise.
+
+### Notifications triggered
+- Reading assignment due or overdue: assigned reader and supervisor receive a reminder.
+- Reading submitted, rejected, or approved: reader receives status and next step.
+- Anomaly detected: operations supervisor and society admin receive a review task; no bill is changed automatically.
+- Charge run awaiting approval or posted: finance roles receive a summary and link to the run.
+- Resident bill generated from a meter: linked household receives the reading, usage, rate, amount, and bill link.
+- Dispute opened or resolved: assigned reviewer and eligible resident receive updates with the recorded decision.
+- Tanker delivery, DG anomaly, or low utility threshold: assigned operations roles receive configured alert.
+
+### Edge cases and rules
+- Usage is calculated only from approved readings. A negative difference is invalid unless an explicit meter rollover or replacement record explains it.
+- Reading values use a defined measurement precision and unit; never use floating-point calculations for money. Convert approved usage to integer paise with the selected deterministic rounding rule.
+- A utility charge run cannot post twice for the same reading, billing rule, and period.
+- Billing rules have effective dates and version history; changing a rate does not retroactively rewrite posted bills.
+- A resident can view only linked-flat readings and dispute only eligible records within the configured dispute window.
+- A correction creates a linked adjustment and preserves original reading, charge, reviewer, reason, and timestamps.
+- Bulk imports preserve row references, validate duplicates and meter-to-flat mapping, and require preview approval before commit.
+- Tanker and diesel quantities are measurements; linked invoices and their financial values remain separate integer-paise accounting records.
+- A guard may record a delivery only when assigned and sees no household meter values or charges.
+- Anomaly rules produce review flags only; they do not silently reject readings or bill residents.
+- Any generation of repeated operational reminders must be bounded and deduplicated; no unapproved recurring background job is introduced without explicit consent.
+
+### Done criteria
+- [ ] Society can register meters, utility sources, water operations, tanker deliveries, DG hours, and diesel logs.
+- [ ] Authorized readers submit readings with evidence, review, anomaly flags, and preserved history.
+- [ ] Usage-based charge rules have explicit effective dates, unit precision, and deterministic rounding.
+- [ ] Charge preview and approval create Phase 1 bill lines exactly once and do not rewrite prior bills.
+- [ ] Residents can see only their linked-flat reading and bill calculation and can open a traceable dispute.
+- [ ] CSV or bulk imports include preview, source row mapping, validation, and duplicate protection.
+- [ ] Utility costs can link to Phase 4 vendors and accounting while measurements remain distinct from money.
+
+## Move-in and move-out
+
+### Purpose
+Coordinate household moves with building access, lift availability, outstanding dues, tenant documentation, and a guard-verifiable goods pass.
+
+### Features
+- Let an eligible resident or society admin create a move-in or move-out request for a linked flat with preferred date, time window, move type, contact person, and service vehicle details.
+- Check membership and flat relationship before allowing a resident to submit or view a request.
+- Allow a society admin to review scheduling, resolve conflicts, approve, return, or reject requests with a recorded reason.
+- Reserve a service lift slot where the society has configured lift resources and booking rules; prevent overlapping approved reservations.
+- Run a no-dues check using current maintenance bills and payment records; show the check date and unresolved amount to authorized finance and society roles.
+- Make no-dues handling configurable as warning, approval-required, or block; preserve a recorded override reason when policy allows an exception.
+- For move-in, request tenant documents and agreement information required by society policy; store submitted files in Convex File Storage with restricted access and retention metadata.
+- Track document verification state and reviewer, but do not imply government identity verification unless a supported verified process exists.
+- Generate a unique, time-bounded goods gate pass only after move approval; bind it to the flat, move request, date, vehicle or contractor detail as applicable, and approved window.
+- Let security guard validate a pass by scanning or entering its code and confirm active status, allowed date/time, move type, and society without exposing private documents or financial data.
+- Record gate entry and exit events, actual timestamps, guard, vehicle reference, and exceptions; allow supervisor-reviewed correction rather than deletion.
+- Send resident updates, lift reservation details, document requests, reminders, and gate-pass instructions through the notification center and Hercules Email.
+- Provide move history for the flat with privacy and role-based access.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society and audited scoped support review. |
+| Society admin | Configure policy, review and decide requests, assign lift slots, approve no-dues exceptions, and see society move records. |
+| Admin read-only | View move request status and operational history with sensitive documents masked. |
+| Accountant | Verify bill balances and no-dues status; cannot access tenant identity documents unless separately authorized. |
+| Resident owner | Create requests for linked flats, submit permitted documents, view request and gate pass, and receive updates. |
+| Resident tenant | Create or manage requests only when current occupancy and society policy permit; submit tenant documents for own move. |
+| Resident family | View move details or submit a request only with household-delegated authority. |
+| Security guard | Validate approved pass, record goods entry/exit, and report exceptions; cannot view bills, no-dues details, or tenant documents. |
+| Housekeeping supervisor | View approved schedules relevant to shared-area readiness and lift protection; no access to private tenant documents. |
+| Housekeeping staff | No default access; may receive a limited assigned preparation task without resident or financial details. |
+
+### User journeys
+1. A resident opens the move request form for a linked flat, selects move-in or move-out, chooses a date and time window, and supplies only the requested operational details.
+2. The system checks household membership, lift availability, outstanding bill status, and required move-in document checklist, then shows whether the request is ready, needs review, or is blocked.
+3. The society admin reviews conflicts and documents, confirms the no-dues policy outcome, and approves or returns the request with a clear reason.
+4. On approval, a service lift slot is reserved and a time-limited goods gate pass is generated; the resident receives instructions and the pass reference.
+5. At the gate, the guard scans or enters the pass, sees only the permitted flat and move window details, validates the pass, and records entry.
+6. At completion, the guard records exit and any exception; the pass becomes completed or expired and cannot be reused.
+7. For move-out, the admin reviews final dues and any required inspection or key handover, then closes the request without deleting its history.
+8. A resident or admin can see the request status, but only specifically authorized reviewers can access uploaded tenant documents.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/moves | Society admin, accountant limited finance status, admin read-only, operations supervisor | Move request queue, schedule conflicts, lift reservations, no-dues status, and approval actions by role. |
+| /s/$societySlug/moves/new | Resident owner, eligible tenant, delegated family member | Move type, linked flat, preferred window, vehicle and contact details, and document checklist. |
+| /s/$societySlug/moves/$requestId | Resident linked to request; society roles with permissions | Request timeline, required docs, no-dues check status, lift slot, approval reason, and gate-pass status. |
+| /s/$societySlug/moves/lifts | Society admin, operations supervisor | Lift resources, reservation calendar, protection requirements, and conflicts. |
+| /s/$societySlug/moves/documents | Society admin, assigned document reviewer, submitting resident for own files | Document checklist, secure upload, verification state, and retention notice. |
+| /s/$societySlug/gate/move-pass | Security guard | Minimal pass validation result, approved time window, flat identifier, move type, and entry/exit controls. |
+| /s/$societySlug/my-flat/moves | Resident owner, eligible tenant, delegated family | Own linked-flat move requests, statuses, documents, and pass instructions. |
+
+### Data tables
+
+#### moveRequests
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| flatId | Id<flats> | Same-society flat. |
+| requestedBy | Id<users> | Authenticated resident or admin. |
+| moveType | String enum | Move_in or move_out. |
+| requestedStart | ISO UTC string | Requested instant. |
+| requestedEnd | ISO UTC string | Requested window end. |
+| localMoveDate | YYYY-MM-DD string | Society-local date for scheduling. |
+| vehicleDetails | Optional string | Minimum necessary operational description. |
+| contactName | Optional string | Contact for move coordination. |
+| noDuesStatus | String enum | Not_checked, clear, outstanding, override_approved, or blocked. |
+| status | String enum | Draft, submitted, under_review, approved, returned, rejected, completed, cancelled, or expired. |
+| decisionReason | Optional string | Required for return, reject, or override. |
+| decidedBy | Optional Id<users> | Authorized reviewer. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_flatId; by_societyId_and_status; by_societyId_and_localMoveDate; by_societyId_and_requestedBy; by_societyId_and_requestedStart.
+
+#### liftResources
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| name | String | Service lift label. |
+| location | Optional string | Shared operational location. |
+| slotDurationMinutes | Integer number | Validated positive slot length. |
+| bufferMinutes | Integer number | Validated cleaning and protection buffer. |
+| isActive | Boolean | Inactive lift cannot receive reservations. |
+
+Indexes: by_societyId_and_name; by_societyId_and_isActive.
+
+#### liftReservations
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| moveRequestId | Id<moveRequests> | Approved request. |
+| liftResourceId | Id<liftResources> | Same-society lift. |
+| startAt | ISO UTC string | Reservation start. |
+| endAt | ISO UTC string | Reservation end including policy buffer where appropriate. |
+| status | String enum | Reserved, completed, cancelled, or released. |
+| createdBy | Id<users> | Admin or workflow actor. |
+| createdAt | ISO UTC string | Reservation instant. |
+
+Indexes: by_societyId_and_moveRequestId; by_societyId_and_liftResourceId; by_societyId_and_startAt; by_societyId_and_status.
+
+#### moveDocuments
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| moveRequestId | Id<moveRequests> | Same-society request. |
+| flatId | Id<flats> | Same-society flat. |
+| storageId | Id<_storage> | Convex File Storage object. |
+| documentType | String | Society-configured document type. |
+| submittedBy | Id<users> | Resident or authorized admin. |
+| reviewStatus | String enum | Pending, verified, rejected, or expired. |
+| reviewedBy | Optional Id<users> | Assigned reviewer. |
+| reviewReason | Optional string | Required for rejection. |
+| retentionUntil | Optional YYYY-MM-DD string | Policy-driven retention date. |
+| createdAt | ISO UTC string | Upload instant. |
+
+Indexes: by_societyId_and_moveRequestId; by_societyId_and_flatId; by_societyId_and_reviewStatus; by_societyId_and_retentionUntil.
+
+#### moveGatePasses
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| moveRequestId | Id<moveRequests> | Approved same-society move. |
+| passCodeHash | String | Store a one-way or protected representation, not a reusable raw secret. |
+| validFrom | ISO UTC string | Start instant. |
+| validUntil | ISO UTC string | Expiry instant. |
+| status | String enum | Active, entered, exited, revoked, or expired. |
+| vehicleReference | Optional string | Minimum necessary vehicle reference. |
+| createdAt | ISO UTC string | Issuance instant. |
+
+Indexes: by_societyId_and_moveRequestId; by_societyId_and_status; by_societyId_and_validFrom; by_societyId_and_validUntil.
+
+#### moveGateEvents
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| gatePassId | Id<moveGatePasses> | Same-society pass. |
+| eventType | String enum | Validated, entry, exit, exception, or correction. |
+| guardUserId | Id<users> | Authenticated guard or authorized supervisor. |
+| occurredAt | ISO UTC string | Server or verified event instant. |
+| note | Optional string | Operational note, no sensitive identity data. |
+| correctionReason | Optional string | Required for corrected event. |
+
+Indexes: by_societyId_and_gatePassId; by_societyId_and_guardUserId; by_societyId_and_occurredAt.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| moves.createRequest | mutation | Linked resident, society admin | Create a move request after validating household relationship and policy. |
+| moves.getResidentRequests | query | Linked resident | Return only requests for flats the caller may access. |
+| moves.listAdmin | query | Society admin, accountant limited status, admin read-only, operations supervisor | Return paginated requests with role-filtered no-dues details. |
+| moves.reviewRequest | mutation | Society admin, assigned reviewer | Approve, return, or reject with conflict and policy checks. |
+| moves.checkNoDues | query | Accountant, society admin | Return minimal current bill balance summary for the request's flat. |
+| moves.overrideNoDues | mutation | Society admin with configured approval | Record permitted override with reason and approver. |
+| moves.reserveLift | mutation | Society admin, operations supervisor | Reserve an active lift slot and prevent overlapping approved reservations. |
+| moves.uploadDocument | mutation | Resident linked to move; authorized admin | Attach an allowed document to a request with ownership and file checks. |
+| moves.reviewDocument | mutation | Assigned society admin or reviewer | Verify or reject a document with reason. |
+| moves.issueGatePass | mutation | Society admin; approved workflow | Create a time-limited pass only for an approved request. |
+| moves.validateGatePass | query | Security guard | Validate pass status and time window while returning minimal permitted details. |
+| moves.recordGateEvent | mutation | Security guard, authorized supervisor | Record entry, exit, or exception and update pass state safely. |
+| moves.completeRequest | mutation | Society admin, operations supervisor | Complete a move after required gate and move-out checks. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "moveInOut") before access. The guard interface never returns no-dues amounts, resident documents, or unrelated household details. Pass validation requires an authenticated guard membership and current pass state.
+
+### Notifications triggered
+- Request submitted, returned, approved, rejected, or rescheduled: resident and assigned society reviewer receive status.
+- Missing move-in documents: submitting resident receives a checklist and due date.
+- Lift slot reserved or changed: resident and operations supervisor receive the schedule and preparation instructions.
+- Outstanding dues: resident receives a private bill link; finance roles receive the detailed status.
+- Gate pass issued, nearing expiry, revoked, or used: resident and relevant society operations roles receive the appropriate event.
+- Move completion or exception: request owner and assigned admin receive the outcome.
+- Guard receives pass instructions only for their relevant shift or validation task.
+
+### Edge cases and rules
+- Check flat membership at request creation and again at sensitive actions; former occupants cannot retain access after their membership changes.
+- No-dues state is a point-in-time check and must show its timestamp; recheck before approval or pass issuance if policy requires it.
+- Do not reveal a debt amount to a guard. Show only a pass validity outcome and minimum operational fields.
+- Lift reservations must prevent overlapping approved slots including configured buffer time; concurrent requests must not both win the same slot.
+- A pass is time-bound, tied to one approved request, single-use or explicitly multi-event as policy defines, and revocable by authorized society roles.
+- A valid pass code alone cannot bypass guard authentication, society membership, module enablement, or time checks.
+- Documents are private, retained only according to policy, and not represented as verified government identity unless a supported verification process exists.
+- Move-out does not delete the resident's historical bills, payment receipts, or move records. Access to private records follows current policy and retention rules.
+- A no-dues override requires a reason, approver, and audit record; it cannot mutate or waive the underlying bill silently.
+- Gate event timestamps are server-recorded where possible; correction is append-only with actor and reason.
+- Avoid collecting identity fields or document types beyond the society's stated operational policy.
+
+### Done criteria
+- [ ] Eligible residents can request move-in and move-out for linked flats and track their status.
+- [ ] Society roles can review requests, check dues, apply documented exceptions, and reserve non-overlapping service lift slots.
+- [ ] Move-in documents are access-controlled, reviewable, and have visible retention metadata.
+- [ ] Approved moves receive time-bound gate passes that an authenticated guard can validate with minimal disclosure.
+- [ ] Entry, exit, correction, and completion events are auditable and passes cannot be replayed outside policy.
+- [ ] Resident, finance, admin, and guard views expose only the data each role needs.
+
+## Interior work permits
+
+### Purpose
+Authorize renovation work inside flats while coordinating permitted hours, contractors and workers, gate access, refundable deposits, and post-work inspection.
+
+### Features
+- Let an eligible resident create an interior work request for a linked flat with work description, contractor, requested dates, work hours, expected duration, and supporting documents.
+- Configure society-specific allowed days and hours, blackout dates, noise rules, elevator protection, waste removal, and safety requirements.
+- Capture contractor and worker names and minimum contact or identification references required by society policy; avoid collecting unnecessary sensitive information.
+- Review requests for completeness, schedule conflicts, policy compliance, and linked flat eligibility; return with a clear action list or approve with conditions.
+- Collect a refundable deposit using an approved Phase 1 or Phase 4 payment route, recording integer paise, payer, receipt, and refundability terms.
+- Keep deposit funds distinguishable from income in accounting; link collection and refund to a designated liability or deposit account and preserve reconciliations.
+- Generate time-bounded contractor and worker gate passes only for approved work dates and approved persons; validate at the gate without exposing resident financial details.
+- Allow authorized staff to record contractor entry and exit, worker attendance at the gate, deliveries, and violations tied to the permit.
+- Support resident-requested schedule changes, extensions, and worker list changes with reapproval where material.
+- Require a final inspection or documented waiver before work closure and deposit release.
+- Record damage, rule violations, cleanup status, photos, and any proposed deposit deduction with evidence and resident notice.
+- Refund the full deposit or approved remainder through the originating payment method where supported; record failed refunds and manual resolution tasks.
+- Provide permit history, active-work dashboard, upcoming schedules, violations, deposits held, inspections, and refund status.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society and audited scoped support review. |
+| Society admin | Configure rules, review and approve permits, approve exceptions and deductions, and close work. |
+| Admin read-only | View permit status, schedule, inspection outcome, and deposit status without mutation rights. |
+| Accountant | Verify deposit collection and refund reconciliation, view linked accounting entries, and process approved finance tasks. |
+| Resident owner | Request a permit for linked flat, submit contractor details, pay deposit, view passes, and respond to inspection or deduction notice. |
+| Resident tenant | Request or manage work only when occupancy and owner authorization policy permits; view own permit and contractor passes. |
+| Resident family | Submit or view a request only with delegated household authority; no deposit approval by default. |
+| Security guard | Validate active contractor or worker pass, record gate events, and report violations; no deposit amount or resident documents. |
+| Housekeeping supervisor | View approved work schedule and common-area protection needs; inspect cleanup or shared-area damage when assigned. |
+| Housekeeping staff | View only assigned cleanup tasks and record completion evidence; no resident, contractor document, or deposit details. |
+
+### User journeys
+1. A resident opens an interior work request for a linked flat, describes the work, selects requested dates, adds contractor details, and reviews society rules before submitting.
+2. The system validates date and time policy, required documents, flat eligibility, worker list, and schedule conflicts; it calculates the required refundable deposit from society policy.
+3. A society admin reviews the request, approves it with conditions or returns it for correction, and records the decision and any required approval steps.
+4. The resident pays the deposit through the enabled payment method and receives a receipt that clearly labels the amount as refundable security deposit, not a maintenance bill payment.
+5. Once deposit settlement is confirmed, the system issues time-limited passes for the approved contractor and listed workers for the permitted dates and hours.
+6. A guard validates each pass at entry and exit, records events, and reports an unlisted worker or out-of-hours attempt without accessing deposit or identity documents.
+7. The assigned supervisor checks work completion, common-area protection, cleanup, and reported damage; the resident can respond to a proposed deduction with supporting information.
+8. An authorized admin approves full or partial deposit release, provides a reason for any deduction, and initiates refund through the original payment method where supported.
+9. The accountant reconciles the deposit liability, deduction if any, and refund result; the permit closes only after finance and inspection states are resolved.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/interior-work | Society admin, accountant limited deposit status, admin read-only, operations supervisor | Active permits, schedule calendar, approval queue, work status, inspections, and refund exceptions. |
+| /s/$societySlug/interior-work/new | Eligible resident owner or tenant | Work details, dates, permitted hours, contractor and worker list, documents, rule acknowledgment, and deposit estimate. |
+| /s/$societySlug/interior-work/$permitId | Linked resident; society roles with permissions | Permit timeline, conditions, schedule, worker passes, deposit state, inspection, violation, and refund details by role. |
+| /s/$societySlug/settings/interior-work | Society admin | Allowed days and hours, blackout dates, deposit policy, documents, safety rules, and approvers. |
+| /s/$societySlug/gate/contractor-pass | Security guard | Minimal contractor or worker pass validity, permit window, flat reference, and entry/exit controls. |
+| /s/$societySlug/interior-work/inspections | Society admin, operations supervisor, assigned housekeeping supervisor | Inspection checklist, photo evidence, cleanup, damage report, resident response, and decision status. |
+| /s/$societySlug/interior-work/deposits | Accountant, society admin, admin read-only | Deposit collected, held, approved deduction, refund request, provider status, and reconciliation reference. |
+
+### Data tables
+
+#### interiorWorkPermits
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| flatId | Id<flats> | Same-society flat. |
+| requestedBy | Id<users> | Authenticated linked resident. |
+| workDescription | String | Plain-language scope. |
+| requestedStartDate | YYYY-MM-DD string | Society-local date. |
+| requestedEndDate | YYYY-MM-DD string | Society-local date. |
+| allowedHoursSnapshot | Object | Snapshot of approved local work-hour policy for the permit. |
+| status | String enum | Draft, submitted, under_review, returned, approved, active, inspection_pending, refund_pending, completed, rejected, or cancelled. |
+| depositAmountPaise | Integer number | Required refundable deposit in integer paise. |
+| depositPaymentId | Optional Id<onlinePayments> | Phase 4 payment reference where online payments are enabled. |
+| depositReceiptId | Optional Id<paymentReceipts> | Payment receipt if available. |
+| approvedBy | Optional Id<users> | Authorized society approver. |
+| decisionReason | Optional string | Required for return, reject, or exception. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_flatId; by_societyId_and_status; by_societyId_and_requestedStartDate; by_societyId_and_requestedBy; by_societyId_and_depositPaymentId.
+
+#### interiorContractors
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| permitId | Id<interiorWorkPermits> | Same-society permit. |
+| name | String | Contractor display name. |
+| phone | Optional string | Minimum necessary contact number. |
+| vendorId | Optional Id<vendors> | Optional Phase 4 vendor directory link. |
+| documentStorageIds | Array of Id<_storage> | Bounded, access-controlled documents. |
+| verificationStatus | String enum | Pending, approved, rejected, or expired. |
+| reviewedBy | Optional Id<users> | Assigned reviewer. |
+| createdAt | ISO UTC string | Record creation instant. |
+
+Indexes: by_societyId_and_permitId; by_societyId_and_vendorId; by_societyId_and_verificationStatus.
+
+#### interiorWorkers
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| permitId | Id<interiorWorkPermits> | Same-society permit. |
+| contractorId | Id<interiorContractors> | Same-society contractor. |
+| displayName | String | Worker display name needed for gate verification. |
+| identityReference | Optional string | Minimized and masked reference if society policy requires it; never treat as verified identity by default. |
+| validFrom | ISO UTC string | Pass eligibility start. |
+| validUntil | ISO UTC string | Pass eligibility end. |
+| status | String enum | Pending, approved, rejected, or revoked. |
+
+Indexes: by_societyId_and_permitId; by_societyId_and_contractorId; by_societyId_and_status; by_societyId_and_validFrom.
+
+#### interiorWorkDeposits
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| permitId | Id<interiorWorkPermits> | Same-society permit. |
+| amountPaise | Integer number | Amount collected in integer paise. |
+| heldAmountPaise | Integer number | Remaining deposit liability in integer paise. |
+| deductionAmountPaise | Integer number | Approved non-refundable deduction, otherwise zero. |
+| currency | String | INR. |
+| paymentId | Optional Id<onlinePayments> | Linked verified collection. |
+| liabilityAccountId | Optional Id<chartOfAccounts> | Phase 4 deposit liability account. |
+| refundStatus | String enum | Not_collected, held, pending_approval, refund_pending, partially_refunded, refunded, failed, or disputed. |
+| refundProviderId | Optional string | Provider refund reference. |
+| collectedAt | Optional ISO UTC string | Verified collection time. |
+| releasedAt | Optional ISO UTC string | Final release time. |
+
+Indexes: by_societyId_and_permitId; by_societyId_and_refundStatus; by_societyId_and_paymentId; by_societyId_and_collectedAt.
+
+#### interiorWorkPasses
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| permitId | Id<interiorWorkPermits> | Approved permit. |
+| contractorId | Optional Id<interiorContractors> | Contractor pass if applicable. |
+| workerId | Optional Id<interiorWorkers> | Worker pass if applicable. |
+| passCodeHash | String | Protected code representation; do not store reusable raw secret. |
+| validFrom | ISO UTC string | Start instant. |
+| validUntil | ISO UTC string | End instant. |
+| status | String enum | Active, entered, exited, revoked, or expired. |
+| createdAt | ISO UTC string | Issuance instant. |
+
+Indexes: by_societyId_and_permitId; by_societyId_and_contractorId; by_societyId_and_workerId; by_societyId_and_status; by_societyId_and_validFrom.
+
+#### interiorWorkInspections
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| permitId | Id<interiorWorkPermits> | Same-society permit. |
+| inspectorUserId | Id<users> | Authorized supervisor or admin. |
+| outcome | String enum | Passed, rework_required, damage_reported, or waived. |
+| checklistResults | Array of objects | Bounded configured inspection items. |
+| evidenceIds | Array of Id<_storage> | Bounded inspection photos. |
+| proposedDeductionPaise | Integer number | Non-negative integer proposal, not final until approved. |
+| residentResponse | Optional string | Resident response to proposed deduction. |
+| inspectedAt | ISO UTC string | Inspection instant. |
+
+Indexes: by_societyId_and_permitId; by_societyId_and_inspectorUserId; by_societyId_and_outcome; by_societyId_and_inspectedAt.
+
+#### interiorWorkGateEvents
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| passId | Id<interiorWorkPasses> | Same-society pass. |
+| guardUserId | Id<users> | Authenticated security guard. |
+| eventType | String enum | Validated, entry, exit, denied, or exception. |
+| occurredAt | ISO UTC string | Event instant. |
+| reason | Optional string | Required for denied or exception events. |
+
+Indexes: by_societyId_and_passId; by_societyId_and_guardUserId; by_societyId_and_eventType; by_societyId_and_occurredAt.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| interiorWork.createPermit | mutation | Linked resident, eligible tenant, society admin | Create permit request and validate flat relationship, required fields, dates, and policy. |
+| interiorWork.getResidentPermits | query | Linked resident | Return only permits for flats and requests the caller may access. |
+| interiorWork.listPermits | query | Society admin, accountant limited deposit fields, admin read-only, operations supervisor | Return paginated permits with role-specific fields. |
+| interiorWork.reviewPermit | mutation | Society admin, assigned reviewer | Approve, return, or reject with scheduling and policy checks. |
+| interiorWork.updateWorkers | mutation | Requesting resident; society admin | Add or remove contractor workers, requiring reapproval when work is active. |
+| interiorWork.collectDeposit | mutation | Resident payment flow; accountant controlled recording | Collect or record a verified deposit and link the liability account. |
+| interiorWork.issuePasses | mutation | Society admin; approved workflow | Issue contractor and worker passes only after approval and deposit requirements. |
+| interiorWork.validatePass | query | Security guard | Validate an active pass and return minimal gate details. |
+| interiorWork.recordGateEvent | mutation | Security guard, authorized supervisor | Record pass entry, exit, denial, or exception with server time. |
+| interiorWork.createInspection | mutation | Society admin, assigned operations supervisor | Record final inspection, evidence, outcome, and proposed deduction. |
+| interiorWork.respondToInspection | mutation | Linked resident or delegated tenant | Record resident response to inspection or proposed deduction. |
+| interiorWork.approveDepositRelease | mutation | Society admin; accountant where delegated | Approve full or partial refundable amount and final deduction. |
+| interiorWork.refundDeposit | action | Accountant or approved payment workflow | Submit approved refund through the originating payment method where supported. |
+| interiorWork.processRefundEvent | httpAction | Verified payment provider callback only | Apply verified refund status idempotently and update linked accounting reconciliation. |
+| interiorWork.closePermit | mutation | Society admin, accountant workflow | Close only after required inspection, pass expiry, and deposit resolution. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "interiorWorkPermits") before access. Provider callbacks verify authenticity and deduplicate events before applying a scoped result. Guard-facing validation never returns deposit amounts, identity documents, or resident contact details beyond policy minimums.
+
+### Notifications triggered
+- Permit submitted, returned, approved, rejected, or changed: resident and assigned reviewer are notified.
+- Deposit required or confirmed: resident receives payment instructions and a receipt; finance roles receive the liability status.
+- Contractor or worker passes issued, changed, expired, or revoked: resident and security roles receive only necessary instructions.
+- Out-of-hours or unlisted worker attempt: security supervisor and society admin receive a gate exception alert.
+- Work end date approaching or extension requested: resident and assigned approver receive an action reminder.
+- Inspection passed, rework required, or deduction proposed: resident receives the inspection result and response path.
+- Deposit refund submitted, completed, failed, or disputed: resident, accountant, and society admin receive role-appropriate status.
+
+### Edge cases and rules
+- Work dates and hours must be checked against current policy and the approved policy snapshot; daylight-saving or timezone changes must not change the permitted local window unexpectedly.
+- A schedule change, extension, contractor swap, or worker addition after approval requires revalidation and may revoke and reissue affected passes.
+- Workers cannot use a contractor pass assigned to a different person; passes are individual, time-limited, revocable, and validated by an authenticated guard.
+- A deposit is a liability, not income. Collection and refund are linked to accounting and payment references; only an approved deduction may be recognized separately under society accounting policy.
+- Deposit amounts, deductions, and refunds use integer paise. A partial refund cannot exceed held deposit, and pending refunds reserve the amount against duplicate release.
+- Never deduct a deposit automatically from a report or photo. A society reviewer must document evidence, notify the resident, allow a response under policy, and approve the final amount.
+- Refund state is not final based on a browser redirect; provider confirmation or controlled accountant reconciliation is required.
+- If payment provider does not support a refund route, mark it for manual resolution and preserve references; do not claim that funds were returned.
+- Gate validation does not expose resident dues, deposit amount, submitted documents, or unrelated household details.
+- A completed inspection does not close the permit while passes remain active or deposit is unresolved, unless an explicit waiver is recorded.
+- Protect contractor and worker personal data with minimum collection, restricted access, retention rules, and deletion or archival policies.
+- A disabled module blocks permit creation, pass validation, and all backend mutations even if a route remains bookmarked.
+
+### Done criteria
+- [ ] Eligible residents can submit work requests, provide permitted contractor details, and view clear society rules.
+- [ ] Society admins can approve within allowed hours, record conditions, and resolve schedule conflicts.
+- [ ] Deposit collection is identified as refundable liability, recorded in integer paise, and linked to the payment and accounting trail.
+- [ ] Approved contractor and worker passes are time-bound, individually validated, and limited to minimum gate information.
+- [ ] Guard entry, exit, denied, and exception events are auditable and protected against pass reuse.
+- [ ] Inspection evidence, resident response, and approved deduction handling are traceable.
+- [ ] Refunds are confirmed by provider or controlled manual reconciliation, cannot exceed the held amount, and notify affected roles.
+- [ ] Permit closure requires all configured inspection, access, and deposit conditions or an audited authorized waiver.
+- [ ] All routes and functions enforce society membership, role permissions, module availability, flat relationship, and data minimization.

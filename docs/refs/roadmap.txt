@@ -1,0 +1,149 @@
+
+  id: "roadmap",
+  group: "Foundation",
+  order: 8,
+  title: "Roadmap and decision log",
+  summary: "Nestora ships in focused phases, with each release independently testable and governed by explicit product decisions.",
+  body: `## Roadmap
+
+| Phase | Theme | Modules and capabilities | Depends on |
+| --- | --- | --- | --- |
+| 1 | Core operations | Society setup, members and roles, platform owner console, public landing page; Visitor and gate management with basic deliveries and daily help entry; Maintenance billing with manual payment records, PDF receipts, and defaulters; Helpdesk and complaints | Core identity, society tenancy, modules, and role permissions |
+| 2 | Community | Notices, polls and voting, amenity booking, events and calendar, resident directory, forum and groups, notifications center | Phase 1 society membership and navigation |
+| 3 | Advanced security | Parcels, daily help advanced, vehicles and parking, guard patrols and shifts, emergency SOS, blacklist | Phase 1 gates and resident relationships; Phase 2 notifications where useful |
+| 4 | Finance | Online payments, accounting, budgets and funds, vendors, purchase and inventory | Phase 1 billing; online payment provider and compliance readiness |
+| 5 | Operations | Housekeeping advanced, assets and preventive maintenance, utilities and meters, move-in and move-out, interior work permits | Core, helpdesk, visitor workflows, and finance records where relevant |
+| 6 | Governance | Meetings and AGM, documents vault, tenant and rental, audit log | Core membership, notices, documents, and tested access policy |
+| 7 | Growth | Marketplace, lost and found, car pool and sharing, analytics, platform billing through Hercules Commerce, white-label, multi-language, developer API and webhooks | Stable core; dependencies vary by module and integration readiness |
+| 8 | AI | Resident help chatbot, complaint auto-sorting, admin insights, notice and minutes drafting, smart dues reminders, gate assistant for plate or ID reading, expense receipt reader | Relevant source modules, AI opt-in, permission boundaries, and usage controls |
+
+Phase ordering is a planning sequence, not a requirement that every capability launches simultaneously. Dependencies are checked per society and module. Modules remain off unless explicitly enabled for that society and available in its plan.
+
+## Build request convention
+
+Request a complete phase by name, for example: Build phase 2. For a narrower deliverable, specify the phase and exact module scope, for example: Build phase 2: notices only.
+
+A narrow request should deliver only the requested user-facing capability and any essential dependencies. Do not automatically implement every other module in that phase. If the request spans multiple substantial capabilities, break the work into independently testable milestones and pause between them unless the requester asks to build all at once.
+
+## Release checklist for every phase
+
+- Confirm the included scope and explicitly list excluded modules.
+- Confirm module dependencies and default state for each society.
+- Verify disabled modules are absent from navigation and rejected by server functions.
+- Verify active, pending, removed, and wrong-society membership behavior.
+- Check role-specific access, including read-only and resident boundaries.
+- Paginate growing lists and verify filters are applied before pagination.
+- Add unit tests for complex logic, money arithmetic, access checks, and data integrity.
+- Run TypeScript checks and the appropriate backend and frontend build checks.
+- Review mobile, tablet, desktop, light, and dark appearance for affected screens.
+- Verify loading, empty, error, and success states.
+- Check audit events for sensitive actions and ensure they omit secrets.
+- Confirm data retention, export, and support implications for new sensitive records.
+- Update the relevant blueprint API and data tables as the scope becomes concrete.
+
+## Phase-specific release focus
+
+### Phase 1
+
+- Verify society self-signup remains pending until owner approval.
+- Verify owner-created societies can receive a society-admin invite.
+- Test resident, guard, read-only admin, society admin, and platform owner permissions.
+- Confirm payment records are manual and receipts reflect only saved records.
+- Confirm visitor entry, deliveries, basic daily-help records, and complaints are society-scoped.
+
+### Later phases
+
+- Phase 2: test audience selection, voting eligibility, booking conflicts, and notification preferences.
+- Phase 3: test emergency escalation, gate workflows, vehicle-to-flat links, and restricted blacklist visibility.
+- Phase 4: test paise calculations, reconciliation, duplicate payment prevention, and approval controls before any online money movement.
+- Phase 5: test work assignment boundaries, occupancy changes, and maintenance histories.
+- Phase 6: test document access, rental relationships, meeting eligibility, and audit readability.
+- Phase 7: test Commerce entitlements at runtime, integration safety, language and white-label behavior, and webhook verification.
+- Phase 8: test data minimization, usage caps, human approvals, failure handling, and assistant output boundaries.
+
+## Decision log
+
+The entries below capture foundational product decisions as of 2026-12-06. Revisit them only when new evidence or an explicit product request justifies a change.
+
+| Date | Decision | Rationale and implications |
+| --- | --- | --- |
+| 2026-12-06 | Nestora is a multi-society residential management SaaS positioned as the operating system for a society | Serves independent communities and organizations operating multiple properties |
+| 2026-12-06 | Target customers include societies, facility management companies, and builders | Supports single-community onboarding and portfolio use cases |
+| 2026-12-06 | Platform owner controls which modules are on or off for each society | Provides product-level control while retaining a configurable society workspace |
+| 2026-12-06 | Disabled modules are hidden in menus and blocked server-side | Navigation visibility alone is not authorization |
+| 2026-12-06 | Users may belong to multiple societies with different roles | Role and permissions live on each membership, not globally on the user |
+| 2026-12-06 | Roles include platform owner, society admin, admin read-only, resident, security guard, and housekeeping supervisor | These cover platform, governance, resident, and frontline workflows; future roles remain scoped |
+| 2026-12-06 | Residents may be owners, tenants, or family members | Household relationship is separate from membership permission and may require confirmation |
+| 2026-12-06 | Societies may self-sign up for owner approval or be created by an owner with an admin invite | Both onboarding paths preserve a deliberate approval and first-admin process |
+| 2026-12-06 | Phase 1 is core setup, visitor and gate management, manual maintenance billing, and helpdesk | Establishes operational foundations before community and advanced finance capabilities |
+| 2026-12-06 | Maintenance payments are recorded manually in the first release | No online payment is implied before Phase 4 |
+| 2026-12-06 | Money uses integer paise and currency INR | Avoids floating-point errors and establishes a consistent currency representation |
+| 2026-12-06 | Timestamps use ISO 8601 UTC strings and calendar days use YYYY-MM-DD | Separates instants from local calendar dates |
+| 2026-12-06 | Hercules Auth is the only authentication provider | All user authentication follows the managed platform flow |
+| 2026-12-06 | Convex is the backend and database; Convex File Storage handles end-user uploads | Keeps data and file authorization in the supported application platform |
+| 2026-12-06 | Hercules Email supports invite and transactional email workflows | Email delivery requires a verified sender and purpose-specific content |
+| 2026-12-06 | Hercules AI Gateway powers the future AI phase | Uses the platform's managed AI boundary rather than client-side provider calls |
+| 2026-12-06 | Hercules Commerce is reserved for platform subscription billing in Phase 7 | Commerce is not part of the first release and must be opted into before implementation |
+| 2026-12-06 | Pricing is planned as Starter, Standard, Premium, and optional add-ons | Gives societies staged capability choices; proposed INR per-flat ranges are hypotheses only |
+| 2026-12-06 | Starter includes Core, Visitor, Notices, and Helpdesk | Establishes the entry bundle around essential operations and communication |
+| 2026-12-06 | Standard adds Billing, Amenities, Polls, Directory, and Daily help | Adds common resident services and financial visibility |
+| 2026-12-06 | Premium adds Accounting, Online payments, Assets, Housekeeping, Meetings, and Documents | Groups mature operational and governance capabilities |
+| 2026-12-06 | AI, White-label, Developer API, and Analytics are planned as add-ons | Keeps advanced or higher-cost capabilities optional |
+| 2026-12-06 | Read-only administration is enforced server-side | Committee oversight must not silently permit writes |
+| 2026-12-06 | AI is an opt-in module with human approval for consequential writes and sends | Prevents autonomous financial, access, or communication decisions |
+| 2026-12-06 | Brand direction is warm, trustworthy, calm, and premium | Differentiates a residential service from a generic administrative dashboard |
+
+## Open questions
+
+- What is the minimum society fee and flat-count basis for per-flat pricing: occupied flats, all registered flats, or a plan tier?
+- How should society self-signup establish the initial administrator and verify the society's authority?
+- Which society statuses are visible to the requester, and what information can rejection messages disclose?
+- What membership verification is required for owners, tenants, and family members?
+- Should the first release support multiple active residents for one flat with separate billing visibility rules?
+- What is the exact visitor approval model: resident pre-approval, guard-initiated entry, or both?
+- How are one-time and recurring maintenance bills structured, and who can correct a manually recorded payment?
+- What retention period applies to gate records, billing records, uploaded documents, and audit events?
+- What language is required at launch, and which roles need localized content first?
+- Which payment methods, reconciliation requirements, and regulatory checks must be satisfied before Phase 4 online payments?
+- What monthly AI allowance is appropriate for each bundle, and how will provider usage be translated into society-visible units?
+- What tenant isolation and support-access process should platform operators use when diagnosing a society issue?
+
+## Decision review process
+
+A change to a foundational decision should record the date, the new choice, the reason, and the parts of the blueprint or product behavior affected. Keep prior decisions understandable rather than silently rewriting why an earlier release was built a certain way.
+
+When evaluating a request, first identify the affected role, society, module, records, and existing phase dependency. Prefer a small end-user deliverable that can be tested independently. For changes to permissions or money, include the relevant failure cases and tests in the scope.
+
+## Phase readiness signals
+
+A phase is ready to begin when its user-facing outcomes are clear, its dependency modules exist or are explicitly included, and its data access boundaries can be described. A phase is ready to release when its acceptance criteria are met, affected roles have usable screens, disabled-module behavior is covered, and operational support knows how to handle failures.
+
+The team should avoid announcing a roadmap item as available merely because a screen exists. A module is complete only when the user can complete its intended workflow, the backend enforces the same access rules, and the resulting records can be reviewed or corrected through an authorized process.
+
+## Release communication
+
+For each release, summarize what changed in resident, guard, and administrator language. State whether the feature is available to every society or only when enabled. Explain any manual steps, limitations, or approval requirements plainly. Do not imply online payments, automated security decisions, or AI actions exist before those capabilities are implemented and enabled.
+
+## Phase ownership and scope
+
+Each phase should have one clear product outcome and an acceptance checklist that can be reviewed by a society representative. A capability can be delivered in a narrower slice when dependencies are ready, but the product should clearly distinguish a complete workflow from a preview or partial rollout.
+
+For a cross-phase request:
+
+- Identify the earliest dependency that blocks the requested user outcome.
+- Include only the prerequisite work required to make the requested workflow safe and usable.
+- Keep unrelated modules and later-phase capabilities out of the release.
+- Document any temporary limitation and the expected next step.
+- Confirm whether the capability is enabled by default or requires platform-owner selection per society.
+
+## Change control
+
+When scope changes during implementation, restate the user-visible impact and update the relevant acceptance criteria. If a change affects access, money, or sensitive data, review its permissions and retention consequences before adding it to the release. If a dependency cannot be completed safely, pause that capability rather than leaving a partially working backend path exposed.
+
+## Adoption review after release
+
+After a phase becomes available, review whether intended users completed the primary task, where they stopped, and which support questions recurred. Compare outcomes across society sizes and roles without exposing one society's private data to another. Use those observations to refine the next phase, but retain explicit user approval for any roadmap expansion beyond the requested scope.
+
+## Version notes
+
+The blueprint is a living product agreement. Keep phase names, bundle assumptions, API contracts, role definitions, and decision dates synchronized when a foundational change is approved. A roadmap entry is not a promise of availability until its release checklist is met.

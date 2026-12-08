@@ -3,6 +3,8 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FocusEvent, ReactNode } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { RiCloseLine } from '@remixicon/react';
 import { Button } from './button';
 import { useUiTranslator } from './language';
@@ -208,6 +210,31 @@ export function ErrorPanel({
 }: ErrorPanelProps) {
   const { translate } = useUiTranslator();
   const id = useId();
+  const pathname = usePathname();
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const canReport = Boolean(
+    pathname &&
+    pathname !== '/' &&
+    !pathname.startsWith('/guard') &&
+    !pathname.startsWith('/developer') &&
+    !pathname.startsWith('/login') &&
+    !pathname.startsWith('/register') &&
+    !pathname.startsWith('/privacy') &&
+    !pathname.startsWith('/fixtures'),
+  );
+
+  async function copyReferenceId() {
+    if (!referenceId) return;
+    try {
+      await navigator.clipboard.writeText(referenceId);
+      setCopied(true);
+      setCopyError(false);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+    }
+  }
 
   return (
     <section
@@ -220,12 +247,36 @@ export function ErrorPanel({
       </h2>
       <p className="text-body">{message}</p>
       {referenceId ? (
-        <p className="text-caption text-ink-muted">
-          {translate('Reference ID:')}{' '}
-          <code className="font-mono">{referenceId}</code>
-        </p>
+        <div className="flex flex-wrap items-center gap-space-2 text-caption text-ink-muted">
+          <span>
+            {translate('Reference ID:')}{' '}
+            <code className="font-mono">{referenceId}</code>
+          </span>
+          <Button onClick={() => void copyReferenceId()} variant="tertiary">
+            {translate('Copy')}
+          </Button>
+          {canReport ? (
+            <Link
+              className="inline-flex min-h-12 items-center text-brand underline"
+              href={`/support?reference=${encodeURIComponent(referenceId)}`}
+            >
+              Report this problem
+            </Link>
+          ) : null}
+        </div>
       ) : null}
       {action}
+      {copyError ? (
+        <p className="text-caption text-danger" role="alert">
+          {translate('Could not copy. Select and copy the code manually.')}
+        </p>
+      ) : null}
+      {copied ? (
+        <Toast
+          message={translate('Copied')}
+          onDismiss={() => setCopied(false)}
+        />
+      ) : null}
     </section>
   );
 }

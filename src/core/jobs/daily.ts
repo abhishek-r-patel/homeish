@@ -25,6 +25,7 @@ import {
   runDocumentExpiryRemindersPrivileged,
   runMajorWorksAuditRemindersPrivileged,
   runMajorWorksRetentionPrivileged,
+  runSupportDailyTaskPrivileged,
   type BillingDailyTask,
 } from '../privileged';
 import { createRequestId } from '../errors';
@@ -171,6 +172,13 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'notice.scheduled_publish',
     run: async (societyId: string, periodKey: string) => {
       await runNoticeScheduledPublishPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'support.tickets',
+    scope: 'global',
+    run: async (periodKey) => {
+      await runSupportDailyTaskPrivileged(periodKey);
     },
   },
   {

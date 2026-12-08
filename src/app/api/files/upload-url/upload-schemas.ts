@@ -11,6 +11,13 @@ import {
 export const issueSchema = z.discriminatedUnion('bucket', [
   z
     .object({
+      bucket: z.literal('support-files'),
+      contentType: z.enum(['image/jpeg', 'image/png']),
+      sizeBytes: z.number().int().positive().max(MAX_FILE_BYTES),
+    })
+    .strict(),
+  z
+    .object({
       bucket: z.literal('metering-photos'),
       contentType: z.enum(['image/jpeg', 'image/png']),
       sizeBytes: z.number().int().positive().max(MAX_FILE_BYTES),
@@ -171,6 +178,12 @@ export const issueSchema = z.discriminatedUnion('bucket', [
 ]);
 
 export const pathSchema = z.discriminatedUnion('bucket', [
+  z
+    .object({
+      bucket: z.literal('support-files'),
+      path: z.string().max(500),
+    })
+    .strict(),
   z
     .object({
       bucket: z.literal('society-assets'),

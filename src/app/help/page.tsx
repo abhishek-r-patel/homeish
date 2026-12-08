@@ -54,7 +54,7 @@ export default async function HelpPage() {
             'Short answers for the screens your society uses. Open a link to go straight to the screen.',
           )}
         </p>
-        <HelpBrowser view={view} />
+        <HelpBrowser requestId={context.requestId} view={view} />
       </main>
     </LanguageProvider>
   );

@@ -326,6 +326,14 @@ export function TopBar({
             >
               {translate('Profile')}
             </Link>
+            {role !== 'developer' && role !== 'guard' ? (
+              <Link
+                className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
+                href="/support/tickets"
+              >
+                {translate('My support tickets')}
+              </Link>
+            ) : null}
             {role === 'admin' || role === 'committee' ? (
               <Link
                 className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}

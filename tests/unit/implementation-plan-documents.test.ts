@@ -191,11 +191,11 @@ describe('implementation plan documentation', () => {
     ).toEqual(['61 does not link back to replacement 99']);
   });
 
-  it('shows P44 beta status separately from its blocked and deferred exceptions', () => {
+  it('shows P44 release status separately from its blocked and deferred exceptions', () => {
     const status = cellsForPhase(PLAN, 'P44')[8];
 
     expect(status.split('<br>')).toEqual([
-      '🟠 On Beta/TestDB',
+      '✅ Released',
       '🚧 Blocked: rule publication waits for legal review',
       '💤 Deferred: [P44.4](#p44-4)/[P44.7](#p44-7) (Pro)',
     ]);
@@ -208,7 +208,7 @@ describe('implementation plan documentation', () => {
     expect(cellsForPhase(PLAN, 'P51')[8]).toContain(
       '🚧 Blocked: legal review pending',
     );
-    expect(cellsForPhase(PLAN, 'P57')[8]).toContain('🟠 On Beta/TestDB');
+    expect(cellsForPhase(PLAN, 'P57')[8]).toContain('✅ Released');
     expect(cellsForPhase(PLAN, 'P61')[8]).toContain('🔵 In progress');
   });
 
@@ -256,7 +256,7 @@ describe('implementation plan documentation', () => {
       );
       expect(buildsOnCell, `${phase} prerequisites`).toMatch(/\]\(#p/);
       expect(status.split('<br>')[0], `${phase} status`).toMatch(
-        /^(🔵 In progress|🟠 On Beta\/TestDB|🟡 Verified Locally|⬜ Planned)$/,
+        /^(✅ Released|🔵 In progress|🟠 On Beta\/TestDB|🟡 Verified Locally|⬜ Planned)$/,
       );
 
       for (const [, anchor] of requirementCell.matchAll(

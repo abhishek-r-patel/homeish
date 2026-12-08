@@ -1,0 +1,171 @@
+
+  id: "vision",
+  group: "Foundation",
+  order: 1,
+  title: "Vision and positioning",
+  summary: "Nestora gives residential communities one calm, modular workspace for daily operations, resident services, and accountable governance.",
+  body: `## The vision
+
+Nestora is the operating system for your society: one dependable place for residents, guards, committee members, and property teams to coordinate the work of a residential community.
+
+The product should make everyday tasks feel clear rather than bureaucratic. Residents should know what is happening and what they need to do. On-site teams should be able to act quickly, even from a phone at the gate. Society administrators should see reliable records without reconciling disconnected spreadsheets and chat groups.
+
+Nestora serves multiple societies in one product while keeping each society's people, records, settings, and enabled capabilities separate.
+
+## The problem
+
+Residential operations are often spread across paper registers, messaging groups, spreadsheets, payment receipts, and separate apps. This creates recurring friction:
+
+- Gate teams lack consistent, searchable visitor and delivery records.
+- Residents do not know where to report a complaint or whether it is being handled.
+- Billing and payment status can be hard to reconcile or explain.
+- Committee decisions, notices, and community information are difficult to find later.
+- A society may pay for a broad product but use only a small part of it.
+- Property managers and builders need repeatable processes across multiple communities without erasing each community's autonomy.
+
+The result is avoidable administrative work, inconsistent service, weak visibility, and lower trust between residents and the people serving them.
+
+## Target customers
+
+| Customer | Primary need | Nestora value |
+| --- | --- | --- |
+| Apartment societies and resident welfare associations | Run daily operations with clear resident access and records | A configurable workspace for gates, billing, helpdesk, and community life |
+| Facility management companies | Operate consistently across a portfolio of properties | A multi-society view with society-level roles, modules, and operational records |
+| Builders and property operators | Establish usable operations during handover and occupancy growth | A structured path from setup and onboarding to mature society governance |
+
+Residents, committee members, guards, and on-site staff are the daily end users. The product must work for varying levels of digital confidence and for shared devices at gates.
+
+## Value proposition
+
+- One society workspace with role-appropriate screens for every participant.
+- Modules selected per society, so the product can start small and grow with actual needs.
+- Clear separation of identity, society membership, and permissions.
+- Fast mobile workflows for gate and resident use, with administrative depth on desktop.
+- Traceable records for requests, decisions, and financial operations.
+- A staged roadmap that adds community, security, finance, operations, governance, and AI capabilities without overwhelming the first release.
+
+## Positioning against established products
+
+This comparison is directional, based on broad market positioning. It is not a claim that a competitor lacks any listed capability; current feature sets and packaging should be verified before making external claims.
+
+| Product | Common market association | Nestora positioning |
+| --- | --- | --- |
+| MyGate | Residential community operations with a strong visitor and gate-management association | Compete on a broader configurable operating model, transparent per-society module choices, and consistent role-based workflows |
+| NoBrokerHood | Society management and resident services within the NoBroker ecosystem | Offer a focused, independent society workspace where enabled modules and permissions are explicit and adaptable |
+| ADDA | Society accounting, administration, and resident community management | Pair structured administration with a staged, modular experience and mobile-first gate workflows |
+| Nestora | Modular operating system for societies and property operators | Bring core operations together while allowing each society to enable only what it needs |
+
+## Differentiators
+
+### True modularity
+
+A module is not merely hidden navigation. If disabled for a society, it is absent from menus and its backend functions reject access. Each society can have a distinct enabled-module set.
+
+### Per-society selection
+
+One account may serve multiple societies. Each society has independent modules, plan, settings, records, and role assignments. A user can be an administrator in one society and a resident in another.
+
+### Clean, role-aware experience
+
+Residents see everyday actions first. Guards get large, high-contrast entry controls. Administrators get operational overview and structured lists. Platform owners manage the product and society lifecycle separately from society workspaces.
+
+### Trust through clear records
+
+Important changes should have an accountable actor, timestamp, society context, and useful history. Sensitive actions should be explainable to the people affected by them.
+
+## Pricing direction
+
+All figures below are early planning ranges in Indian rupees, not a published price list. Validate willingness to pay, support costs, property size, and competitor packaging before launch. Store money as integer paise and identify the currency as INR.
+
+| Bundle | Included capability direction | Indicative price idea |
+| --- | --- | --- |
+| Starter | Core, Visitor, Notices, Helpdesk | Rs 5 to Rs 10 per occupied flat per month, with a society minimum |
+| Standard | Starter plus Billing, Amenities, Polls, Directory, Daily help | Rs 10 to Rs 18 per occupied flat per month |
+| Premium | Standard plus Accounting, Online payments, Assets, Housekeeping, Meetings, Documents | Rs 18 to Rs 30 per occupied flat per month |
+| Add-ons | AI, White-label, Developer API, Analytics | Quoted as a fixed society fee, usage tier, or negotiated portfolio rate |
+
+Possible models to test:
+
+- Per occupied flat per month, with a minimum monthly society fee.
+- Tiered society plans based on flat count, with transparent module entitlements.
+- Portfolio pricing for facility managers or builders managing multiple societies.
+- Optional annual billing discount, without hiding the monthly equivalent.
+- Separate payment processing charges only when online payments are introduced and the actual cost is understood.
+
+Do not launch platform billing until the pricing, tax handling, invoicing, cancellation, and support policies are ready. Hercules Commerce is reserved for the later platform subscription milestone.
+
+## Success metrics
+
+### Activation and adoption
+
+- Time from society approval to first configured tower, flat, and active member.
+- Share of invited residents who accept and complete their profile.
+- Weekly active residents and active operational staff by society.
+- Percentage of active societies using at least two enabled modules.
+
+### Operational outcomes
+
+- Visitor entry completion time and percentage of entries with complete records.
+- Helpdesk acknowledgement and resolution time, split by category and priority.
+- Billing collection status and number of payment records reconciled without correction.
+- Notice reach and poll participation for societies that enable those modules.
+
+### Trust and service quality
+
+- Resident satisfaction after a complaint is resolved.
+- Reopened complaint rate and overdue service request rate.
+- Support requests per active society and product reliability.
+- Permission or data-isolation incidents; target is zero.
+
+Metrics should be defined consistently and shown only to users permitted to see that society's data. Platform-wide reporting should use appropriately aggregated information.
+
+## Product principles
+
+- Society administrators remain accountable for local configuration and membership.
+- Platform owners control product availability, not a society's private operational decisions.
+- Disabled modules fail closed on the server as well as disappear from the interface.
+- Manual payment recording is the first-release source of truth; no online collection is implied.
+- AI assists people but does not silently make consequential decisions.
+- Build the simplest reliable workflow first, then expand by explicit phase request.
+
+## Adoption and launch strategy
+
+Start with a small number of societies that represent different operating realities: a compact community, a larger multi-tower property, and a society supported by a facility management company. Onboarding should include data setup, role orientation, and a named person responsible for support.
+
+- Import tower, flat, and resident data only through a reviewed and validated workflow.
+- Make it easy to start with Core and add modules deliberately.
+- Give guards a short, practical orientation before relying on digital gate records.
+- Provide administrators with a clear migration path from existing registers and spreadsheets.
+- Capture operational feedback separately from requests for new modules.
+
+## Positioning guardrails
+
+Nestora should not promise that software alone solves community governance or guarantees security. Explain what a feature records, who can act on it, and which decisions remain with society members. Avoid describing competitor products with unverified claims. Public comparisons should focus on Nestora's own modular operating model and verified capabilities.
+
+The first release succeeds when a society can onboard its people, use its gate and helpdesk workflows, and maintain an understandable record of manual maintenance payments without needing a bundle of disconnected tools.
+
+## Go-to-market assumptions
+
+- Begin with direct onboarding for societies where committee members can sponsor the rollout.
+- Support facility management companies with a portfolio view only after society isolation and delegated access are proven.
+- Treat builders as a setup and transition channel, not as the owner of a society's long-term resident data.
+- Offer an onboarding checklist and sample import format, but review imports before they affect live records.
+- Use customer support feedback to identify confusing flows, not as a substitute for measuring actual workflow completion.
+
+## Pricing validation
+
+The initial INR ranges are hypotheses and should be tested with interviews and pilot proposals. Ask customers how they budget for current tools, which modules they need today, and what makes a per-flat fee predictable. Compare the value of occupied-flat pricing with a fixed society fee for small communities.
+
+A published offer should clearly state:
+
+- Whether the flat count includes vacant units and how often it is recalculated.
+- Which modules are included and which require an add-on.
+- Whether setup, training, data migration, or support has a separate fee.
+- How annual billing, taxes, refunds, cancellation, and plan changes work.
+- Whether online payment processing charges are separate from the platform subscription.
+
+Do not present an indicative planning range as a committed price or collect subscription payments before the relevant policy and billing workflow are available.
+
+## Launch readiness signals
+
+Before expanding beyond pilot societies, confirm that society administrators can independently complete setup, guards can record routine entries reliably, residents can understand and follow their requests, and administrators can reconcile manual payment records. Track support burden alongside adoption; a high signup count without successful operations is not product-market fit.

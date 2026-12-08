@@ -20,6 +20,30 @@ export async function deleteUploadedFile(
   context: RequestContext,
   input: FileDeleteInput,
 ) {
+  if (input.bucket === 'support-files') {
+    const match = input.path.match(
+      /^([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/support\/([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png)$/i,
+    );
+    if (
+      !match?.[1] ||
+      match[1] !== context.societyId ||
+      match[2] !== context.userId
+    ) {
+      throw new ValidationError({ path: 'Choose a valid support screenshot.' });
+    }
+    const { data, error } = await context.db.storage
+      .from(input.bucket)
+      .remove([input.path]);
+    if (error) {
+      throw new Error('Could not remove the unattached support screenshot.', {
+        cause: error,
+      });
+    }
+    if (!data?.some(({ name }) => name === input.path)) {
+      throw new ConflictError('invalid_state');
+    }
+    return {};
+  }
   if (input.bucket === 'staff-photos') {
     const match = input.path.match(
       /^([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/staff\/([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png)$/i,
