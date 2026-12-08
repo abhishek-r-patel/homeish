@@ -13206,6 +13206,36 @@ export type Database = {
           },
         ];
       };
+      platform_support_settings: {
+        Row: {
+          id: number;
+          tickets_paused: boolean;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: number;
+          tickets_paused?: boolean;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          id?: number;
+          tickets_paused?: boolean;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'platform_support_settings_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       platform_update_reads: {
         Row: {
           read_at: string;
@@ -16242,6 +16272,7 @@ export type Database = {
           plan: string | null;
           slug: string | null;
           status: string;
+          support_ticket_visibility: string;
           timezone: string;
           unit_label: string;
           updated_at: string;
@@ -16267,6 +16298,7 @@ export type Database = {
           plan?: string | null;
           slug?: string | null;
           status?: string;
+          support_ticket_visibility?: string;
           timezone?: string;
           unit_label?: string;
           updated_at?: string;
@@ -16291,6 +16323,7 @@ export type Database = {
           plan?: string | null;
           slug?: string | null;
           status?: string;
+          support_ticket_visibility?: string;
           timezone?: string;
           unit_label?: string;
           updated_at?: string;
@@ -17593,6 +17626,155 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'units';
             referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      support_ticket_files: {
+        Row: {
+          content_type: string;
+          created_at: string;
+          deleted_at: string | null;
+          id: string;
+          path: string;
+          size_bytes: number;
+          society_id: string;
+          ticket_id: string;
+          zoho_attachment_id: string | null;
+          zoho_uploaded_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          content_type: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          id?: string;
+          path: string;
+          size_bytes: number;
+          society_id: string;
+          ticket_id: string;
+          zoho_attachment_id?: string | null;
+          zoho_uploaded_at?: string | null;
+        };
+        Update: {
+          content_type?: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          id?: string;
+          path?: string;
+          size_bytes?: number;
+          society_id?: string;
+          ticket_id?: string;
+          zoho_attachment_id?: string | null;
+          zoho_uploaded_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'support_ticket_files_ticket_same_society_fkey';
+            columns: ['society_id', 'ticket_id'];
+            isOneToOne: false;
+            referencedRelation: 'support_tickets';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      support_tickets: {
+        Row: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          client_request_id: string;
+          closed_at?: string | null;
+          context?: NonNullable<Json>;
+          created_at?: string;
+          created_by: string;
+          description: string;
+          for_user_id?: string | null;
+          id?: string;
+          last_error?: string | null;
+          last_send_attempt_at?: string | null;
+          last_synced_at?: string | null;
+          raised_for_guard?: boolean;
+          send_attempts?: number;
+          send_claim_token?: string | null;
+          send_claimed_at?: string | null;
+          society_id: string;
+          status?: string;
+          subject: string;
+          updated_at?: string;
+          zoho_contact_id?: string | null;
+          zoho_number?: string | null;
+          zoho_ticket_id?: string | null;
+        };
+        Update: {
+          category?: string;
+          client_request_id?: string;
+          closed_at?: string | null;
+          context?: NonNullable<Json>;
+          created_at?: string;
+          created_by?: string;
+          description?: string;
+          for_user_id?: string | null;
+          id?: string;
+          last_error?: string | null;
+          last_send_attempt_at?: string | null;
+          last_synced_at?: string | null;
+          raised_for_guard?: boolean;
+          send_attempts?: number;
+          send_claim_token?: string | null;
+          send_claimed_at?: string | null;
+          society_id?: string;
+          status?: string;
+          subject?: string;
+          updated_at?: string;
+          zoho_contact_id?: string | null;
+          zoho_number?: string | null;
+          zoho_ticket_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'support_tickets_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'support_tickets_for_user_id_fkey';
+            columns: ['for_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'support_tickets_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -20971,7 +21153,42 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      support_ticket_society_summaries: {
+        Row: {
+          category: string;
+          created_at: string;
+          society_id: string;
+          status: string;
+          ticket_number: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category?: string | null;
+          created_at?: string | null;
+          society_id?: string | null;
+          status?: string | null;
+          ticket_number?: string | null;
+          updated_at?: string | null;
+        };
+        Update: {
+          category?: string | null;
+          created_at?: string | null;
+          society_id?: string | null;
+          status?: string | null;
+          ticket_number?: string | null;
+          updated_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'support_tickets_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Functions: {
       admin_add_guard: {
@@ -22856,6 +23073,7 @@ export type Database = {
           plan: string | null;
           slug: string | null;
           status: string;
+          support_ticket_visibility: string;
           timezone: string;
           unit_label: string;
           updated_at: string;
@@ -22889,6 +23107,7 @@ export type Database = {
           plan: string | null;
           slug: string | null;
           status: string;
+          support_ticket_visibility: string;
           timezone: string;
           unit_label: string;
           updated_at: string;
@@ -22904,6 +23123,98 @@ export type Database = {
       developer_society_onboarding_status: {
         Args: { p_name: string; p_slug: string };
         Returns: Json;
+      };
+      developer_support_paused_set: {
+        Args: { p_paused: boolean; p_request_id: string };
+        Returns: undefined;
+      };
+      developer_support_settings_get: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          tickets_paused: boolean;
+          updated_at: string;
+          updated_by: string;
+        }[];
+      };
+      developer_support_ticket_retry: {
+        Args: { p_request_id: string; p_ticket_id: string };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      developer_support_tickets_list: {
+        Args: { p_society_id?: string; p_status?: string };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      developer_support_visibility_get: {
+        Args: { p_society_id: string };
+        Returns: string;
+      };
+      developer_support_visibility_set: {
+        Args: {
+          p_request_id: string;
+          p_society_id: string;
+          p_visibility: string;
+        };
+        Returns: undefined;
       };
       developer_toggle_module: {
         Args: {
@@ -22984,6 +23295,7 @@ export type Database = {
           plan: string | null;
           slug: string | null;
           status: string;
+          support_ticket_visibility: string;
           timezone: string;
           unit_label: string;
           updated_at: string;
@@ -23021,6 +23333,7 @@ export type Database = {
           plan: string | null;
           slug: string | null;
           status: string;
+          support_ticket_visibility: string;
           timezone: string;
           unit_label: string;
           updated_at: string;
@@ -27488,6 +27801,530 @@ export type Database = {
           p_unit_id: string;
         };
         Returns: string;
+      };
+      support_erasure_claim: {
+        Args: { p_claim_token: string };
+        Returns: {
+          action: string;
+          id: string;
+          provider_contact_id: string;
+        }[];
+      };
+      support_erasure_complete: {
+        Args: { p_claim_token: string; p_retry_id: string };
+        Returns: undefined;
+      };
+      support_erasure_fail: {
+        Args: {
+          p_claim_token: string;
+          p_error_code: string;
+          p_retry_id: string;
+        };
+        Returns: undefined;
+      };
+      support_sync_cursor_advance: {
+        Args: {
+          p_complete: boolean;
+          p_modified_at: string;
+          p_next_from: number;
+        };
+        Returns: unknown;
+        SetofOptions: {
+          from: '*';
+          to: 'support_sync_cursor';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      support_sync_cursor_get: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          from_offset: number;
+          last_modified_at: string;
+          overlap_seconds: number;
+          page_limit: number;
+          query_from: string;
+          query_through_at: string;
+          updated_at: string;
+        }[];
+      };
+      support_ticket_beneficiaries: {
+        Args: { p_society_id: string };
+        Returns: {
+          full_name: string;
+          id: string;
+          role: string;
+          unit_label: string;
+        }[];
+      };
+      support_ticket_create: {
+        Args: {
+          p_category: string;
+          p_client_request_id: string;
+          p_context: Json;
+          p_description: string;
+          p_file_paths: string[];
+          p_for_user_id: string;
+          p_raise_for_guard: boolean;
+          p_society_id: string;
+          p_subject: string;
+        };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      support_ticket_delivery_get: {
+        Args: { p_claim_token: string; p_ticket_id: string };
+        Returns: Json;
+      };
+      support_ticket_erasure_contacts: {
+        Args: { p_user_id: string };
+        Returns: {
+          provider_contact_id: string;
+        }[];
+      };
+      support_ticket_erasure_files_complete: {
+        Args: { p_paths: string[] };
+        Returns: number;
+      };
+      support_ticket_erasure_files_list: {
+        Args: { p_user_id: string };
+        Returns: {
+          path: string;
+        }[];
+      };
+      support_ticket_erasure_prepare: {
+        Args: { p_provider_contact_id: string; p_user_id: string };
+        Returns: Json;
+      };
+      support_ticket_file_access: {
+        Args: { p_path: string };
+        Returns: boolean;
+      };
+      support_ticket_file_mark_uploaded: {
+        Args: {
+          p_path: string;
+          p_ticket_id: string;
+          p_zoho_attachment_id: string;
+        };
+        Returns: undefined;
+      };
+      support_ticket_files_list: {
+        Args: { p_society_id: string; p_ticket_id: string };
+        Returns: {
+          content_type: string;
+          created_at: string;
+          deleted_at: string | null;
+          id: string;
+          path: string;
+          size_bytes: number;
+          society_id: string;
+          ticket_id: string;
+          zoho_attachment_id: string | null;
+          zoho_uploaded_at: string | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'support_ticket_files';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      support_ticket_get: {
+        Args: { p_society_id: string; p_ticket_id: string };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      support_ticket_provider_get: {
+        Args: { p_ticket_id: string };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      support_ticket_retention_files_list: {
+        Args: { p_today: string };
+        Returns: {
+          bucket: string;
+          path: string;
+        }[];
+      };
+      support_ticket_retention_run: {
+        Args: { p_today: string };
+        Returns: Json;
+      };
+      support_ticket_send_claim: {
+        Args: { p_claim_token: string; p_force?: boolean; p_ticket_id: string };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      support_ticket_send_complete: {
+        Args: {
+          p_claim_token: string;
+          p_ticket_id: string;
+          p_zoho_contact_id: string;
+          p_zoho_number: string;
+          p_zoho_ticket_id: string;
+        };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      support_ticket_send_fail: {
+        Args: {
+          p_claim_token: string;
+          p_error_code: string;
+          p_ticket_id: string;
+        };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      support_ticket_sync_status: {
+        Args: { p_modified_at?: string; p_status: string; p_ticket_id: string };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      support_ticket_workspace: {
+        Args: { p_society_id: string };
+        Returns: {
+          can_raise_for: boolean;
+          email: string;
+          full_name: string;
+          support_ticket_visibility: string;
+          tickets_paused: boolean;
+        }[];
+      };
+      support_tickets_expire_failed: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      support_tickets_my_list: {
+        Args: { p_society_id: string };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      support_tickets_send_due: {
+        Args: { p_limit?: number };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      support_tickets_society_full: {
+        Args: { p_society_id: string };
+        Returns: {
+          category: string;
+          client_request_id: string;
+          closed_at: string | null;
+          context: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          description: string;
+          for_user_id: string | null;
+          id: string;
+          last_error: string | null;
+          last_send_attempt_at: string | null;
+          last_synced_at: string | null;
+          raised_for_guard: boolean;
+          send_attempts: number;
+          send_claim_token: string | null;
+          send_claimed_at: string | null;
+          society_id: string;
+          status: string;
+          subject: string;
+          updated_at: string;
+          zoho_contact_id: string | null;
+          zoho_number: string | null;
+          zoho_ticket_id: string | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'support_tickets';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      support_tickets_society_summary: {
+        Args: { p_society_id: string };
+        Returns: {
+          category: string;
+          created_at: string;
+          status: string;
+          ticket_number: string;
+          updated_at: string;
+        }[];
+      };
+      support_zoho_credit_record: {
+        Args: { p_credits: number; p_daily_limit: number };
+        Returns: {
+          may_refresh: boolean;
+          quota_date: string;
+          threshold_crossed: boolean;
+          used_credits: number;
+        }[];
+      };
+      support_zoho_credit_status: {
+        Args: { p_daily_limit: number };
+        Returns: {
+          may_refresh: boolean;
+          quota_date: string;
+          used_credits: number;
+        }[];
       };
       tenancy_agreement_metadata_save: {
         Args: {
