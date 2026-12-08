@@ -46,7 +46,7 @@ The personal guardrail also reads [.github/copilot-protected.txt](.github/copilo
 
 ## Commit and release workflow
 
-Never commit, push, merge or apply hosted Supabase migrations without the owner's explicit approval. The redesign is developed and checked on beta/testdb. Keep `main` on the existing app until the owner confirms the new design and its new phases are complete and separately approves promotion.
+Never commit, push, merge or apply hosted Supabase migrations without the owner's explicit approval. Continue to verify new work on beta/testdb and obtain separate owner approval before promoting it to `main`.
 
 Development and release flow is feature branch → pull request → `beta` → pull
 request → `main`. Do not commit or push directly to `beta` or `main`, and do
@@ -54,14 +54,11 @@ not open a pull request into `main` from anything except `beta`. The `beta` pull
 existing `feature-build-*` branches remain supported. Active GitHub rulesets
 require pull requests and CI/CodeQL checks on both protected branches, block
 force-pushes and deletion, and have no bypass actors. The `release-path` check
-is required on `beta`, together with checks, database, e2e and CodeQL. Beta's
+is required on `beta` and `main`, together with checks, database, e2e and CodeQL. Beta's
 required checks must be up to date with the target branch. Full CI runs on pull
 requests and on pushes to `main`, but not again on pushes to `beta`; CodeQL
 still runs on pull requests, pushes to both protected branches and its weekly
-schedule. For the first beta-to-main policy PR, manually verify the head is
-exactly `beta`; after it merges, make `release-path` required on `main`. Main's
-source restriction is therefore not remotely enforced until that first
-promotion; direct pushes are already blocked on both branches.
+schedule.
 
 When the owner explicitly asks to commit, push, or promote work:
 
@@ -71,5 +68,5 @@ When the owner explicitly asks to commit, push, or promote work:
 4. After confirmation, go one step at a time and only continue when the previous step is green:
    - commit to the feature branch, run the local gate on its head (`npm run check`, focused `npm run test:integration:local -- <files>` for the affected areas, `npm run build`, focused `npx playwright test <specs>` for the affected screens), push it, and open a pull request to `beta`; wait for checks, database, e2e, CodeQL and `release-path`. The full database and browser suites run in the four CI `database` and `e2e` shards (owner, 2026-12-05); until both are green on the latest PR commit, report them as pending, not verified. No hosted migration is applied before they are green. Run the full local suites instead when CI is unavailable or the change touches `scripts/test-integration-local.ps1` or `playwright.config.ts`;
    - merge the approved pull request to `beta` and wait for the beta deployment and checks to pass; then merge `origin/beta` back into the feature branch, push it, and confirm that `git merge-base --is-ancestor origin/beta origin/feature-build-2` (or the active feature branch) succeeds before starting more feature work;
-   - only after the owner confirms the redesign and its new phases are complete and separately approves promotion, open a pull request from `beta` to `main`; for the first policy promotion only, manually verify the head is exactly `beta` and wait for the existing CI, e2e and CodeQL checks, then make `release-path` required on `main`; later promotions must also pass `release-path`.
+   - only after the owner separately approves promotion, open a pull request from `beta` to `main` and wait for all required checks, including `release-path`.
 5. If any step fails, stop, report it and fix it on the feature branch with approval before continuing.

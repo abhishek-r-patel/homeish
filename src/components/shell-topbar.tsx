@@ -13,6 +13,7 @@ import { useEffect, useState, useTransition } from 'react';
 import type { ServerActionResult } from '../core/actions/server-action';
 import type { WorkspaceSearchResult } from '../core/home/workspace-discovery';
 import type { SocietyRole } from '../core/permissions';
+import { SignOutButton } from './auth/sign-out-button';
 import {
   WorkspaceTools,
   type WorkspaceQuickAction,
@@ -342,12 +343,11 @@ export function TopBar({
                 {translate("What's New")}
               </Link>
             ) : null}
-            <Link
-              className={`flex min-h-12 items-center rounded-sm px-space-3 py-space-2 ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
-              href="/login"
-            >
-              {translate('Sign Out')}
-            </Link>
+            <SignOutButton
+              className={`flex min-h-12 w-full items-center rounded-sm px-space-3 py-space-2 text-left ${dark ? 'hover:bg-surface/10' : 'hover:bg-brand-tint'}`}
+              label={translate('Sign Out')}
+              signInHref={role === 'developer' ? '/developer/login' : '/login'}
+            />
           </div>
         </details>
       </div>

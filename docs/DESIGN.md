@@ -1186,7 +1186,7 @@ The old browser-memory illustration is removed. The demo host now shows the conn
 
 Public marketing and enquiry copy uses customer-facing terms: **Homeish team** for platform operations, **features** for modules, **society administrator** for the society admin, and **the right view for each person** instead of role-based wording. Technical documents and authenticated platform screens may keep the internal terms.
 
-**Working demo (on beta/TestDB, PRD D-97, DEMO-1–DEMO-10, DD-12; P61):** this replaces the illustration and disabled demo state. Beta hosting, seed integrity and Admin/Resident smoke pass; full owner UAT and public-demo/main release remain separate.
+**Working demo (PRD D-97, DEMO-1–DEMO-10, DD-12; P61):** this replaces the illustration and disabled demo state. Beta seed integrity and Admin/Resident smoke checks passed before TestDB was paused. The public demo opened on 2026-12-08; full owner acceptance testing remains open.
 
 - **Beta website (DEMO-9):** the beta address shows the same marketing page as the live website, with a **Beta** chip next to the logo in the header (text, not colour alone). Its **Try demo** buttons open the beta demo. Everything else matches the live page.
 - **Homepage:** both **Try demo** buttons become links to the demo host, and the **Demo coming soon** note is removed. The demo host owns the society and six-role picker; the public website does not repeat role shortcuts. The FAQ answer about the demo says the data is made up and resets on a schedule.

@@ -37,6 +37,13 @@ export const HI_OPERATIONS: Readonly<Record<string, string>> = {
     'आपके परिवार से कोई सक्रिय यूनिट जुड़ी नहीं है।',
   'Describe the issue': 'समस्या बताएं',
   Priority: 'प्राथमिकता',
+  'Danger to people or property, or no water, power or lift.':
+    'लोगों या संपत्ति को खतरा है, या पानी, बिजली या लिफ्ट बंद है।',
+  'Stops normal use of the home or area; needs attention soon.':
+    'घर या क्षेत्र का सामान्य उपयोग रुक गया है; जल्द ध्यान देना ज़रूरी है।',
+  'A normal repair or upkeep job.': 'सामान्य मरम्मत या रखरखाव का काम।',
+  'Minor or cosmetic; it can wait.':
+    'छोटी समस्या या दिखावट का काम; इसके लिए इंतज़ार किया जा सकता है।',
   Normal: 'सामान्य',
   Urgent: 'तुरंत',
   'Photos (Optional, Up to 3)': 'फ़ोटो (वैकल्पिक, अधिकतम 3)',

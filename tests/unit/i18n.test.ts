@@ -15,6 +15,7 @@ import { ERROR_MESSAGES } from '../../src/core/errors';
 import { ANALYTICS_METRICS } from '../../src/modules/analytics/server/catalogue';
 import { translateAuthMessage } from '../../src/core/i18n/catalogs/hi-auth';
 import { INTAKE_SOURCE_LABELS } from '@/modules/service-requests/components/request-labels';
+import { PRIORITY_OPTIONS } from '@/modules/service-requests/components/priority-field';
 import {
   CATEGORY_LABELS,
   PRIORITY_LABELS,
@@ -133,9 +134,10 @@ describe('interface translations', () => {
     ]);
   });
 
-  it('translates shared service-request and major-works labels into Hindi', () => {
+  it('translates shared service-request labels, priority hints and major-works labels into Hindi', () => {
     const labels = [
       ...Object.values(INTAKE_SOURCE_LABELS),
+      ...PRIORITY_OPTIONS.flatMap(({ label, hint }) => [label, hint]),
       ...Object.values(CATEGORY_LABELS),
       ...Object.values(PRIORITY_LABELS),
       ...Object.values(STATUS_LABELS),

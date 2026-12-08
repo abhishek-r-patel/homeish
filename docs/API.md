@@ -53,6 +53,8 @@
 
 Normal sign-in uses **no magic links**: the email template contains only the six-digit code, which is typed in and expires after 10 minutes. The server keeps a private, hashed-email challenge with an atomic five-failure lockout; a new code starts a new challenge. No callback URL or open-redirect target is used. The separately isolated P61 Try-as flow exchanges a server-generated one-time token only inside the demo host and never exposes that token to the browser. For registration, the caller supplies an active society code; the response remains generic whether the code is valid or not. The verified challenge is bound to the code, and completing sign-in does not grant society access until an administrator approves the later registration request. Future methods (mobile OTP, passwords, Google) are added as extra `auth.*` operations without changing user data (PRD A-35).
 
+The shared `/notifications` page and its role-aware layout redirect to `/login` when the session is missing or expired, including after Sign Out. Other loading failures remain errors rather than being treated as signed-out sessions.
+
 For `signin`, the server checks `public.has_signin_access(email)` through the service-role boundary; that function returns only a boolean and is not callable by clients. After code verification, the authenticated session calls `public.claim_memberships()` to activate and link eligible invitations before loading the request context. Both eligible and ineligible addresses receive the same request-code response; provisioning or delivery failures are logged without changing that response. Malformed input and rate limits remain explicit errors.
 
 **P61 "Try as" demo sign-in — deployed on beta/TestDB and hosted-smoke verified (PRD D-97, DEMO-4):**
@@ -1149,7 +1151,7 @@ PRD MWK-1–MWK-8; database contract in DATABASE.md §9.24. Server Actions call 
 
 Routes are `/admin/major-works` (projects, summary), `/admin/major-works/projects/[id]` (details, budget, quotes and scoring, scenarios), `/admin/major-works/audits`, `/admin/major-works/redevelopment` and `/admin/major-works/redevelopment/[id]` (offers, consent, milestones) for admins and committee, and `/major-works` for residents.
 
-### 5.33 Support tickets (Core `support`, P65; D-103 approved for build 2026-12-08, built locally)
+### 5.33 Support tickets (Core `support`, P65; released, paused pending owner sign-off)
 
 PRD CORE-56; DESIGN 12.26; database contract in DATABASE §3.19–3.20. Core feature, no module key. Every operation refuses guard sessions and developer-paused submission (`FORBIDDEN` / `INTEGRATION_FAILED` with a paused message), checks an active membership in the current society, and is idempotent by `clientRequestId`. Zoho is called only from the server through the adapter (ARCHITECTURE 12).
 
@@ -1162,6 +1164,8 @@ PRD CORE-56; DESIGN 12.26; database contract in DATABASE §3.19–3.20. Core fea
 - **Erasure:** user erasure (DATABASE 11.4) anonymises the person's Homeish ticket rows, deletes Homeish screenshots and queues deletion of the Zoho contact. A Zoho failure is retried by the daily job and never blocks Homeish erasure. This does not promise deletion of Zoho ticket history.
 
 Routes are `/support` (form and my tickets) and `/support/[id]` for residents, housekeeping supervisors, committee and admins, and a support tickets page in the developer console.
+
+**Help centre articles (P66; D-104).** The production help centre in Zoho Desk is kept as HTML in `docs/help-centre/`, one folder per Zoho section. Each file starts with `<!-- title: -->`, `<!-- summary: -->` and `<!-- tags: -->` lines; the rest is the article body. `docs/help-centre/zoho-map.json` holds each section's Zoho category ID and each file's Zoho article ID plus a short fingerprint of the last pushed content. `npm run help-centre:sync` (`scripts/help-centre-sync.mjs`) is a laptop-only owner tool, not part of the app: it lists new and changed articles without calling Zoho, and `-- --apply` creates new articles (saving the returned ID) and updates changed ones by ID with `PATCH /api/v1/articles/{id}`, three seconds apart, saving the map after each one. It never deletes or unpublishes; files missing from disk are only reported. Zoho's public article API does not accept a summary, so the `summary` header is kept for reference only and Zoho keeps the summary set when the article was first published (change it in Zoho by hand). `-- --mark-synced` records the current files as matching Zoho without sending anything. It reuses the P65 Zoho variables from `.env.testdb.local`; the refresh token must also carry `Desk.articles.READ`, `Desk.articles.CREATE` and `Desk.articles.UPDATE`. New sections are created in Zoho first and added to the map by hand.
 
 ### 6.1 The daily job (`/api/jobs/daily`)
 
@@ -1269,7 +1273,7 @@ Data sent to each outside party is listed in Section 13.2.
 
 Bounced or blocked login emails are checked in the Brevo dashboard in MVP; automated bounce handling is added with a verified webhook only if it becomes a support burden.
 
-Planned support tickets (P65) add **no** incoming webhook: Zoho Desk webhooks start at the Professional edition, and the owner chose Free for now (2026-12-08). Ticket status is read from Zoho instead (Section 5.33). If the owner upgrades, a follow-up phase adds the webhook under the rules above; Zoho signs its webhook calls with a JWT and expects a reply within 5 seconds.
+Support tickets (P65) add **no** incoming webhook: Zoho Desk webhooks start at the Professional edition, and the owner chose Free for now (2026-12-08). Ticket status is read from Zoho instead (Section 5.33). If the owner upgrades, a separate follow-up phase would add the webhook under the rules above; Zoho signs its webhook calls with a JWT and expects a reply within 5 seconds.
 
 ---
 
