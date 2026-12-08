@@ -298,6 +298,7 @@ export function BottomNavigation({
 
 export function MoreMenu({
   activeSocietyId,
+  canUseSupport = false,
   dark = false,
   footer,
   items,
@@ -313,6 +314,7 @@ export function MoreMenu({
   translate,
 }: {
   activeSocietyId?: string;
+  canUseSupport?: boolean;
   dark?: boolean;
   footer?: ReactNode;
   items: readonly ShellNavigationItem[];
@@ -453,6 +455,17 @@ export function MoreMenu({
         ))}
         {showAccountActions ? (
           <>
+            {canUseSupport ? (
+              <li>
+                <Link
+                  className={`flex min-h-14 items-center rounded-md border px-space-4 text-body-strong focus-visible:outline-2 focus-visible:outline-focus ${menuItemStyle}`}
+                  href="/support/tickets"
+                  onClick={() => onOpenChange(false)}
+                >
+                  {translate('My support tickets')}
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link
                 className={`flex min-h-14 items-center rounded-md border px-space-4 text-body-strong focus-visible:outline-2 focus-visible:outline-focus ${menuItemStyle}`}

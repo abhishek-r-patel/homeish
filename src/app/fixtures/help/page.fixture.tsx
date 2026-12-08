@@ -49,7 +49,11 @@ export default function HelpFixturePage() {
         />
       </div>
       <h1 className="text-title font-semibold">Help</h1>
-      <HelpBrowser key={`${role}:${modules}`} view={view} />
+      <HelpBrowser
+        key={`${role}:${modules}`}
+        requestId="REQ-HELP-FIXTURE"
+        view={view}
+      />
     </main>
   );
 }

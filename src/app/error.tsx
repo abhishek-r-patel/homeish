@@ -2,8 +2,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { createRequestId } from '@/core/errors';
 import { useUiTranslator } from '@/components/ui/language';
+import { Toast } from '@/components/ui/feedback';
 
 function getReferenceId(value: unknown): string | null {
   if (typeof value !== 'object' || value === null || !('data' in value)) {
@@ -28,8 +31,17 @@ export default function AppErrorBoundary({
   retry: () => void;
 }) {
   const { translate: t } = useUiTranslator();
+  const pathname = usePathname();
   const reportedError = useRef<Error | null>(null);
   const [referenceId, setReferenceId] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const canReport =
+    pathname !== '/' &&
+    !pathname.startsWith('/privacy') &&
+    !pathname.startsWith('/login') &&
+    !pathname.startsWith('/guard') &&
+    !pathname.startsWith('/developer');
 
   useEffect(() => {
     if (reportedError.current === error) {
@@ -79,11 +91,44 @@ export default function AppErrorBoundary({
         {t('We could not complete that request. Please try again.')}
       </p>
       {referenceId && (
-        <p role="status" className="text-body">
-          {t('Reference ID: ')}
-          <code>{referenceId}</code>
-        </p>
+        <div className="flex flex-wrap items-center gap-space-2 text-body">
+          <p role="status">
+            {t('Reference ID: ')}
+            <code>{referenceId}</code>
+          </p>
+          <button
+            className="min-h-12 rounded-md border border-rule-strong px-space-3 text-body-strong"
+            onClick={() => {
+              void navigator.clipboard
+                .writeText(referenceId)
+                .then(() => {
+                  setCopyError(false);
+                  setCopied(true);
+                })
+                .catch(() => {
+                  setCopied(false);
+                  setCopyError(true);
+                });
+            }}
+            type="button"
+          >
+            {t('Copy')}
+          </button>
+          {canReport ? (
+            <Link
+              className="inline-flex min-h-12 items-center rounded-md border border-brand px-space-3 text-body-strong text-brand"
+              href={`/support?reference=${encodeURIComponent(referenceId)}`}
+            >
+              Report this problem
+            </Link>
+          ) : null}
+        </div>
       )}
+      {copyError ? (
+        <p className="text-caption text-danger" role="alert">
+          {t('Could not copy. Select and copy the code manually.')}
+        </p>
+      ) : null}
       <button
         className="min-h-12 rounded-md bg-brand px-space-4 text-white"
         onClick={() => retry()}
@@ -91,6 +136,9 @@ export default function AppErrorBoundary({
       >
         {t('Try Again')}
       </button>
+      {copied ? (
+        <Toast message={t('Copied')} onDismiss={() => setCopied(false)} />
+      ) : null}
     </main>
   );
 }

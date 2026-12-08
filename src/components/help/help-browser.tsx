@@ -3,7 +3,7 @@
 
 import { Accordion } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/feedback';
+import { EmptyState, Toast } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
@@ -24,9 +24,17 @@ const EMPTY_FILTERS: HelpFilters = {
   level: '',
 };
 
-export function HelpBrowser({ view }: { view: HelpView }) {
+export function HelpBrowser({
+  requestId,
+  view,
+}: {
+  requestId: string;
+  view: HelpView;
+}) {
   const { translate: t } = useUiTranslator();
   const [filters, setFilters] = useState<HelpFilters>(EMPTY_FILTERS);
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const results = useMemo(
     () => filterHelpArticles(view.articles, filters),
     [view.articles, filters],
@@ -44,9 +52,72 @@ export function HelpBrowser({ view }: { view: HelpView }) {
     }));
   };
   const allOption = { value: '', label: t('All') };
+  const canContactSupport = view.roles.some(({ value }) => value !== 'guard');
 
   return (
     <div className="grid min-w-0 gap-space-5">
+      <Card title="Homeish Support">
+        <div className="grid min-w-0 gap-space-3">
+          {canContactSupport ? (
+            <>
+              <p>
+                Report an app problem or ask how to do something. Replies stay
+                on one support ticket.
+              </p>
+              <p className="flex flex-wrap gap-space-3">
+                <Link
+                  className="inline-flex min-h-12 items-center rounded-md bg-brand px-space-4 text-body-strong text-on-brand"
+                  href="/support"
+                >
+                  Contact support
+                </Link>
+                <Link
+                  className="inline-flex min-h-12 items-center text-brand underline"
+                  href="/support/tickets"
+                >
+                  My support tickets
+                </Link>
+              </p>
+            </>
+          ) : (
+            <p>
+              Need help with the app? Ask your society admin or committee member
+              to raise a support ticket for you.
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-space-2 text-caption text-ink-muted">
+            <span>Request or session ID:</span>
+            <code className="rounded-sm bg-surface-sunken px-space-2 py-space-1 font-mono">
+              {requestId}
+            </code>
+            <Button
+              onClick={() => {
+                void navigator.clipboard
+                  .writeText(requestId)
+                  .then(() => {
+                    setCopyError(false);
+                    setCopied(true);
+                  })
+                  .catch(() => {
+                    setCopied(false);
+                    setCopyError(true);
+                  });
+              }}
+              variant="tertiary"
+            >
+              {t('Copy')}
+            </Button>
+          </div>
+          {copyError ? (
+            <p className="text-caption text-danger" role="alert">
+              {t('Could not copy. Select and copy the code manually.')}
+            </p>
+          ) : null}
+        </div>
+      </Card>
+      {copied ? (
+        <Toast message={t('Copied')} onDismiss={() => setCopied(false)} />
+      ) : null}
       {view.gettingStarted.map((path) => (
         <Card
           key={path.role}
