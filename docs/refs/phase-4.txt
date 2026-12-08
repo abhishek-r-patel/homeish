@@ -1,0 +1,1135 @@
+
+  id: "phase-4",
+  group: "Phases",
+  order: 14,
+  title: "Phase 4: Finance and accounting",
+  summary: "Give society committees and accountants a controlled, auditable way to collect, account for, budget, procure, and report society funds.",
+  body: `# Phase 4: Finance and accounting
+
+## Overview
+
+- Goals: support dependable online collections, complete double-entry accounting, transparent budgets and funds, organized vendor relationships, and accountable purchasing and stock control.
+- Module list: Online payments; Accounting; Budgets and funds; Vendor management; Purchase and inventory.
+- Build order: establish online payment intents and reconciliation references first; implement the chart of accounts and journal posting foundation; connect existing maintenance billing and payments to accounting; add budgets and fund tracking; add vendor records and contracts; then add purchasing and inventory workflows that post approved bills into accounting.
+- Dependencies on earlier phases: Phase 1 societies, memberships, towers, flats, charge heads, maintenance bills, manually recorded payments, receipts, and helpdesk tickets; Hercules Auth identity and role checks; Phase 2 notifications center and notices where available; Hercules Email for operational email; Hercules Commerce checkout if selected; Convex File Storage for financial evidence and vendor documents.
+- Out of scope: tax filing or direct submission to government portals; acting as a bank; guaranteed bank connectivity; payroll; automated statutory advice; arbitrary gateway integrations before the gateway decision is resolved; changing historical bills or payments without an auditable correction.
+- Cross-cutting rules: every society-scoped record carries societyId and every index starts with societyId; every callable function checks requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, moduleKey); a disabled module is hidden in navigation and rejected by the backend with MODULE_DISABLED; use integer paise for INR and never floating-point money; use ISO UTC timestamp strings for instants and YYYY-MM-DD for local financial dates; enforce idempotency for externally retried payment events; preserve immutable audit history for financial actions.
+- Role additions: accountant is introduced in this phase. Platform owner controls module availability and platform configuration; society admin manages society configuration and approvals; admin read-only can inspect permitted records and reports but cannot mutate; accountant performs assigned finance operations; resident owner, tenant, and family can view and pay eligible household bills; security guard and housekeeping supervisor have no finance access unless a narrowly defined workflow explicitly grants it; housekeeping staff is introduced in Phase 5 and has no finance access by default.
+- Authorization convention: API caller roles below are minimum role sets, not a replacement for row ownership checks or society membership. Every function checks membership and module status before reading or writing scoped data. A webhook must verify provider authenticity, resolve the society from a stored provider reference, enforce the same module gate and scoped authorization policy, and process only the event's society-owned payment intent.
+
+## Online payments
+
+### Purpose
+Enable residents to pay maintenance bills online using supported payment methods, while keeping payment status, receipts, refunds, and accounting reconciliation traceable to the original bill.
+
+### Features
+- Offer UPI, card, and netbanking through the selected provider. Hercules Commerce checkout is the preferred managed option when enabled; using a society's own payment gateway account remains an open product and compliance decision.
+- Present a payment summary with society, flat, bill, due amount, outstanding balance, optional convenience fee, and total payable before the resident leaves for checkout.
+- Support paying one bill or a permitted set of outstanding bills without losing the allocation of each received amount.
+- Support partial payments and advance payments, with the amount unapplied to a specific bill represented as resident credit until allocated under an explicit policy.
+- Create a server-side payment intent before checkout. Persist the expected currency, paise amount, bill allocation plan, idempotency key, provider, and expiry before handing off to the provider.
+- Do not trust browser return pages as proof of settlement. Confirm provider state through a verified webhook or server-side provider status check.
+- Provide automatic receipts after a verified successful payment, showing amount, transaction reference, payment date, bill allocation, convenience fee, and remaining balance.
+- Reconcile verified payments against bills, household credits, gateway fees, and accounting entries without posting the same provider event twice.
+- Support payment failure, cancellation, expiry, pending state, late success, duplicate webhook delivery, and provider reversal state without incorrectly marking a bill paid.
+- Configure whether a convenience fee is disabled, absorbed by the society, or charged to the resident, subject to provider capability and applicable rules. Show the fee before confirmation and preserve its calculation inputs.
+- Send due-date reminders and payment status updates through the Phase 2 notification center and Hercules Email, respecting society communication preferences.
+- Allow authorized finance roles to initiate full or partial refunds where the selected provider supports refunds; record the reason, amount, approver, provider refund reference, and final outcome.
+- Provide an accessible payment history and downloadable receipt for the household; expose only its own society and flat records to residents.
+- Keep gateway secrets out of society data, UI payloads, logs, and the codebase. Store provider credentials only through an approved secure integration configuration.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society; inspect scoped operational state for support; cannot silently alter a resident payment record. |
+| Society admin | Configure payment policy, fee presentation, reminders, view transactions, and approve refunds where society policy assigns approval. |
+| Admin read-only | View payment intents, settled payments, receipts, and reconciliation status; cannot create, refund, or reallocate payments. |
+| Accountant | Review payment outcomes, reconcile allocations, initiate permitted refunds, and export transaction records. |
+| Resident owner | Pay bills for linked flats, view household receipts and payment history, and request help with a failed payment. |
+| Resident tenant | Pay bills only when the society's household billing policy permits tenant payment; view records available to the linked household. |
+| Resident family | View household payment information only when granted by the household and society policy; payment permission is configurable and defaults to no payment authority. |
+| Security guard | No access. |
+| Housekeeping supervisor | No access. |
+
+### User journeys
+1. A resident opens a bill, reviews its outstanding paise amount and any disclosed fee, selects a supported payment method, and confirms the payment request.
+2. The server validates the resident's society membership, flat relationship, bill status, module availability, and amount before creating a payment intent and redirecting to checkout.
+3. The resident returns from checkout and sees a pending confirmation state until the provider reports an authenticated final outcome.
+4. The verified outcome updates the payment record once, allocates the amount to the bill or household advance balance, updates the bill balance, and creates an immutable receipt.
+5. The resident receives an in-app and email confirmation, can reopen the receipt, and sees the new balance without refreshing unrelated household data.
+6. An accountant reviews the daily settlement queue, compares provider settlement details with successful payment intents, resolves exceptions, and confirms reconciliation.
+7. A permitted finance role opens a settled payment, enters a refund amount and reason, reviews the bill impact, and submits the refund for any configured approval.
+8. The provider refund event updates the refund record idempotently; the system reverses or adjusts the original allocation with a linked journal entry and notifies the resident.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/payments | Society admin, accountant, admin read-only | Payment dashboard, status filters, date range, settlement totals, exceptions, export, and links to payment detail. |
+| /s/$societySlug/payments/$paymentId | Authorized finance roles; linked resident for own payment | Intent and provider references, bill allocations, events, receipt, fees, refund history, and audit trail with role-appropriate actions. |
+| /s/$societySlug/bills/$billId/pay | Resident with payment authority | Bill summary, outstanding balance, convenience fee disclosure, available methods, confirmation, pending and failure states. |
+| /s/$societySlug/payments/reconciliation | Accountant, society admin, admin read-only | Unmatched events, settlement batches, allocation status, provider fees, reconciliation actions, and export. |
+| /s/$societySlug/settings/payments | Society admin; platform owner for module control | Provider selection state, society policy, fee behavior, reminder rules, and setup readiness. Sensitive credentials are never rendered. |
+
+### Data tables
+
+#### paymentIntents
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required on every row; establishes tenant scope. |
+| residentUserId | Id<users> | Authenticated initiator; never accepted as proof of identity without server validation. |
+| flatId | Id<flats> | Flat associated with the bill or household advance. |
+| billAllocations | Array of objects | Bounded list of billId and amountPaise pairs; validate total and prevent duplicate bill allocation. |
+| amountPaise | Integer number | Total collected from resident in paise, including any resident-paid convenience fee only when policy says so. |
+| currency | String | Must be INR for this release. |
+| convenienceFeePaise | Integer number | Zero or a validated integer fee; keep separate from bill principal. |
+| provider | String enum | Hercules Commerce or an approved society gateway; allowed values are centrally controlled. |
+| providerIntentId | Optional string | Provider identifier, unique within provider and society. |
+| idempotencyKey | String | Unique request key scoped to society; prevents duplicate intent creation. |
+| status | String enum | Created, pending, succeeded, failed, cancelled, expired, partially_refunded, refunded, or review_required. |
+| expiresAt | ISO UTC string | Intent expiry instant. |
+| createdBy | Id<users> | Authenticated actor reference. |
+| createdAt | ISO UTC string | Server-created instant. |
+| updatedAt | ISO UTC string | Server-updated instant. |
+
+Indexes: by_societyId_and_status; by_societyId_and_createdAt; by_societyId_and_idempotencyKey; by_societyId_and_providerIntentId.
+
+#### onlinePayments
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| paymentIntentId | Id<paymentIntents> | Parent intent. |
+| providerPaymentId | Optional string | Provider payment reference. |
+| providerEventId | Optional string | Verified event identifier used for replay protection. |
+| amountPaise | Integer number | Settled amount, recorded in paise. |
+| currency | String | INR. |
+| providerFeePaise | Integer number | Provider fee reported or reconciled, not resident bill principal. |
+| status | String enum | Pending, succeeded, failed, reversed, partially_refunded, refunded, or review_required. |
+| settledAt | Optional ISO UTC string | Provider-confirmed settlement instant. |
+| receiptId | Optional Id<paymentReceipts> | Receipt generated after successful verification. |
+| createdAt | ISO UTC string | Server-created instant. |
+
+Indexes: by_societyId_and_status; by_societyId_and_paymentIntentId; by_societyId_and_providerEventId; by_societyId_and_providerPaymentId.
+
+#### paymentReceipts
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| paymentId | Id<onlinePayments> | Verified payment for which this receipt was issued. |
+| receiptNumber | String | Society-scoped immutable receipt number. |
+| residentUserId | Id<users> | Recipient; access still validated against linked flat membership. |
+| flatId | Id<flats> | Household context. |
+| amountPaise | Integer number | Total receipt amount in paise. |
+| allocationSummary | Array of objects | Bill allocations and any advance-credit portion. |
+| issuedAt | ISO UTC string | Issue instant. |
+| fileStorageId | Optional Id<_storage> | Optional generated receipt file; do not store a public arbitrary URL as authority. |
+
+Indexes: by_societyId_and_receiptNumber; by_societyId_and_paymentId; by_societyId_and_residentUserId; by_societyId_and_issuedAt.
+
+#### paymentRefunds
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| paymentId | Id<onlinePayments> | Original verified payment. |
+| amountPaise | Integer number | Refund amount in paise; cannot exceed refundable balance. |
+| reason | String | Required human-readable reason. |
+| status | String enum | Requested, pending_approval, submitted, succeeded, failed, or cancelled. |
+| requestedBy | Id<users> | Authenticated requester. |
+| approvedBy | Optional array of Id<users> | Committee approvers, according to configured policy. |
+| providerRefundId | Optional string | Provider refund reference. |
+| providerEventId | Optional string | Idempotency reference for provider refund events. |
+| createdAt | ISO UTC string | Request instant. |
+| completedAt | Optional ISO UTC string | Final provider-confirmed instant. |
+
+Indexes: by_societyId_and_paymentId; by_societyId_and_status; by_societyId_and_providerRefundId; by_societyId_and_providerEventId.
+
+#### paymentProviderEvents
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required scope after trusted provider reference resolution. |
+| provider | String enum | Approved payment provider. |
+| eventId | String | Provider event identifier; duplicate delivery must not duplicate effects. |
+| eventType | String | Provider event name, allow-listed and versioned. |
+| paymentIntentId | Optional Id<paymentIntents> | Resolved internal intent. |
+| processingStatus | String enum | Received, processed, ignored, or failed_retryable. |
+| receivedAt | ISO UTC string | Server receipt instant. |
+| processedAt | Optional ISO UTC string | Completion instant. |
+| failureCode | Optional string | Safe internal code; never store secrets or full sensitive payloads. |
+
+Indexes: by_societyId_and_eventId; by_societyId_and_processingStatus; by_societyId_and_receivedAt.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| payments.createIntent | mutation | Resident owner; tenant where policy allows | Validate bill access and balances, enforce module and member checks, calculate disclosed totals, and create an idempotent intent. |
+| payments.getCheckout | action | Initiating resident | Create or retrieve provider checkout details for the validated intent without returning provider secrets. |
+| payments.getResidentHistory | query | Linked resident | Return only the caller's household payments and receipts, with bounded pagination. |
+| payments.getFinancePayments | query | Society admin, accountant, admin read-only | Return society-scoped payment records and filters with bounded pagination. |
+| payments.processProviderEvent | httpAction | Verified provider callback only | Verify signature and event freshness, resolve society and intent, apply guards, deduplicate event, and process trusted event data. |
+| payments.refreshStatus | action | Initiating resident; accountant; society admin | Confirm a pending intent using the provider's status endpoint, subject to rate limits. |
+| payments.reconcileSettlement | mutation | Accountant; society admin | Match a verified settlement row to payments and record reconciliation status. |
+| payments.requestRefund | mutation | Accountant; society admin | Validate refund amount and reason, apply approval policy, and create a refund request. |
+| payments.submitRefund | action | Accountant or approved server workflow | Submit an authorized refund to the selected provider and persist its reference. |
+| payments.processRefundEvent | httpAction | Verified provider callback only | Apply a verified refund outcome idempotently and update linked allocation and accounting records. |
+| payments.issueReceipt | mutation | Internal authorized payment workflow; accountant for controlled reissue | Issue or reissue an immutable receipt without changing payment facts. |
+| payments.getSettings | query | Society admin; accountant read-only view | Return non-secret provider status and visible policy settings. |
+| payments.updateSettings | mutation | Society admin | Save allowed policy and fee preferences; provider account changes follow the approved setup path. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "onlinePayments") before accessing society data. Webhook handlers authenticate the provider before any effect, derive societyId from a stored provider reference, reject unresolved scope, then run the same scoped guards. Provider event idempotency is enforced in the mutation transaction.
+
+### Notifications triggered
+- Payment intent created: resident sees checkout handoff and a pending status; no success notice is sent yet.
+- Verified payment success: in-app and email receipt notification to eligible household members; optionally finance role digest.
+- Failure or expiry: resident gets an actionable retry message and bill remains outstanding.
+- Refund requested: assigned approver receives an approval notification.
+- Refund outcome: requester and eligible household recipients are notified after provider confirmation.
+- Reconciliation exception: accountant and society admin receive a notification with a link to the scoped exception, not payment secrets.
+- Reminders: due and overdue reminders follow configured society quiet hours, recipient permissions, and deduplication windows.
+
+### Edge cases and rules
+- A client return redirect is never authoritative for payment success.
+- A provider event may arrive before the browser return, multiple times, out of order, or after intent expiry; use verified event time and provider state, record all relevant state transitions, and never double allocate.
+- If a bill changes or is paid while checkout is open, reject or revalidate at confirmation; funds that cannot be allocated become an explicit unapplied credit or a review exception, never an invisible overpayment.
+- Split allocations must sum exactly to the bill principal portion. Fees are separately recorded and never inflate bill payment totals.
+- The amount and currency come from server-side bill data, not client-supplied amounts. Enforce positive paise integers and INR.
+- Partial refund totals cannot exceed settled amount less prior successful refunds. A pending refund reserves its amount to prevent concurrent over-refunds.
+- A refund does not erase the receipt or original payment. Issue a linked adjustment or credit note according to society policy.
+- Provider credential rotation, gateway unavailability, signature mismatch, unknown events, and unsupported refund methods must result in a safe failure or review queue, not an assumed success.
+- Do not expose raw provider payloads, signature headers, secret values, or payment credentials to residents or logs.
+- Multiple gateway accounts per society and gateway migration are open decisions; do not make provider account shape irreversible before product approval.
+- Validate resident authority from current society membership and flat relation. A user-supplied flatId is not authorization.
+- Keep any list query bounded or paginated and indexed by societyId. Do not subscribe clients to a whole society's unbounded payment history.
+
+### Done criteria
+- [ ] Resident can initiate UPI, card, or netbanking checkout through the selected provider integration without the browser deciding settlement.
+- [ ] The gateway choice between Hercules Commerce and society-owned gateway credentials is explicitly resolved before enabling live payments.
+- [ ] Partial payments, advance credits, allocations, fees, receipts, refunds, and remaining bill balances use integer paise and preserve an audit trail.
+- [ ] Duplicate, invalid-signature, delayed, and out-of-order provider events do not create duplicate payments, receipts, allocations, or refunds.
+- [ ] Each API operation applies society membership, role, module, row-ownership, and amount checks.
+- [ ] Payment settings and sensitive provider values are not exposed to unauthorized roles or client responses.
+- [ ] Resident and finance screens have loading, empty, pending, failure, and access-denied states.
+- [ ] Notifications are emitted only for verified transitions and respect configured delivery preferences.
+- [ ] Finance reconciliation can identify unmatched, partially matched, and matched settlement items.
+
+## Accounting
+
+### Purpose
+Provide society books that explain every income and expense through balanced, reviewable entries and produce usable financial statements and statutory summaries.
+
+### Features
+- Maintain a society chart of accounts with account code, name, account type, parent, active state, and optional fund or bank association.
+- Use double-entry journal entries; each posted entry must balance in paise and retain the source transaction, posting date, creator, approver, and audit trail.
+- Record expenses with category, vendor, invoice reference, amount, tax components, payment method, due date, attachments, and notes.
+- Capture bill photos and supporting documents in Convex File Storage with access controlled by society, role, and record linkage.
+- Support maker-checker approval by one or two designated committee members. The submitter cannot approve their own entry when separation of duties is enabled.
+- Automatically post income from maintenance billing and verified payments, with traceable links to bill, payment, advance credit, convenience fee, and gateway charges.
+- Maintain bank and cash accounts, opening balances, statement import history, and reconciliation status.
+- Import bank statement CSV files with field mapping, row validation, duplicate detection, source row references, and a reviewable preview before posting matches.
+- Reconcile bank statement lines to payments, expenses, deposits, transfers, and fees; allow manual match with reason and actor history.
+- Produce profit and loss, balance sheet, trial balance, cash flow, GST, and TDS reports for selected date ranges and financial years.
+- Support configurable financial year start, year-end closing workflow, retained earnings transfer, and period locking after close.
+- Allow correcting entries using reversal and replacement rather than editing a posted journal entry in place.
+- Provide exports for accountant review with a clear generated-at timestamp, selected society, period, and included filters.
+- Display reports using paise internally and formatted INR at the presentation boundary; never calculate with floating-point amounts.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Control module availability; support-level scoped visibility under audited access. |
+| Society admin | Configure accounting preferences, assign approvals, approve entries where assigned, and review reports. |
+| Admin read-only | View posted books, pending approvals, and reports; cannot submit, approve, import, or lock periods. |
+| Accountant | Maintain accounts, prepare expenses, import statements, reconcile, post entries, generate reports, and close periods when authorized. |
+| Resident owner | No access to society-wide ledger; may view household bills and receipts through Phase 1 and online payment history through the payment module. |
+| Resident tenant | No access to society-wide ledger. |
+| Resident family | No access to society-wide ledger. |
+| Security guard | No access. |
+| Housekeeping supervisor | No access. |
+
+### User journeys
+1. An accountant creates or reviews the chart of accounts, configures the financial year, and verifies that the required income, receivable, bank, expense, fund, and liability accounts exist.
+2. When a maintenance payment is verified, the system creates a balanced journal entry linked to the originating bill and payment; the accountant can inspect rather than re-enter it.
+3. An accountant enters an expense, attaches invoice photos, chooses the vendor and expense account, and submits it for one- or two-person committee approval.
+4. The assigned committee member checks evidence, amount, budget impact, and accounting classification, then approves or returns the expense with a reason.
+5. Once approved, the accounting workflow posts a balanced entry; later payment of the vendor bill records the bank movement without duplicating the expense.
+6. An accountant uploads a bank statement CSV, maps columns, reviews invalid or duplicate rows, and confirms import; source rows remain identifiable.
+7. The accountant matches statement lines to expected ledger items, resolves unmatched fees or transfers, and completes reconciliation for the statement period.
+8. A committee member reviews the trial balance and financial statements for a period, then an authorized accountant closes the financial year and locks the period.
+9. A correction after posting is entered as a linked reversal and replacement entry, preserving the original record and approver history.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/accounting | Accountant, society admin, admin read-only | Finance overview, account balances, pending approvals, reconciliation alerts, and report shortcuts. |
+| /s/$societySlug/accounting/accounts | Accountant; society admin for review | Chart of accounts hierarchy, create/edit inactive account actions, account type, and linked bank or fund. |
+| /s/$societySlug/accounting/journal | Accountant, society admin, admin read-only | Paginated journal with source links, date filters, status, balance check, and entry detail. |
+| /s/$societySlug/accounting/expenses | Accountant, society admin, admin read-only | Expense list, evidence status, approval stage, vendor, amount, due date, and export. |
+| /s/$societySlug/accounting/expenses/new | Accountant | Expense form, attachment upload, tax fields, category, vendor bill link, budget impact, and submit-for-approval action. |
+| /s/$societySlug/accounting/approvals | Assigned committee approvers, accountant read-only | Maker-checker queue, evidence preview, approval history, separation-of-duty indicators, and approve or return actions. |
+| /s/$societySlug/accounting/banks | Accountant, society admin, admin read-only | Bank and cash accounts, opening balance, statement periods, imports, and reconciliation status. |
+| /s/$societySlug/accounting/reconciliation | Accountant, society admin, admin read-only | Statement lines, suggested matches, manual matching, unresolved exceptions, and completion summary. |
+| /s/$societySlug/accounting/reports | Accountant, society admin, admin read-only | Profit and loss, balance sheet, trial balance, cash flow, GST and TDS summaries, filters, and export. |
+| /s/$societySlug/accounting/periods | Accountant; assigned society admin approver | Financial year configuration, open/locked periods, closing checklist, and close history. |
+
+### Data tables
+
+#### chartOfAccounts
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| code | String | Unique account code within society. |
+| name | String | Display name. |
+| accountType | String enum | Asset, liability, equity, income, or expense. |
+| parentAccountId | Optional Id<chartOfAccounts> | Optional same-society parent account. |
+| fundId | Optional Id<funds> | Optional Phase 4 fund association. |
+| bankAccountId | Optional Id<bankAccounts> | Optional linked cash or bank account. |
+| isSystem | Boolean | Protected system account cannot be deleted. |
+| isActive | Boolean | Inactive accounts remain available for history. |
+| createdBy | Id<users> | Authenticated actor. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_code; by_societyId_and_accountType; by_societyId_and_parentAccountId; by_societyId_and_isActive.
+
+#### journalEntries
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| entryNumber | String | Society-scoped unique immutable identifier. |
+| postingDate | YYYY-MM-DD string | Society-local financial date. |
+| description | String | Accounting narration. |
+| sourceType | String enum | Billing, payment, expense, refund, bank adjustment, transfer, opening balance, or closing. |
+| sourceId | Optional string | Validated source document reference; preserve typed linkage in source-specific details where needed. |
+| status | String enum | Draft, pending_approval, posted, reversed, or rejected. |
+| createdBy | Id<users> | Maker. |
+| approvedBy | Optional array of Id<users> | Required approver set by policy before posting. |
+| postedAt | Optional ISO UTC string | Posting instant. |
+| reversalOf | Optional Id<journalEntries> | Original entry reference for reversal. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_entryNumber; by_societyId_and_postingDate; by_societyId_and_status; by_societyId_and_sourceType; by_societyId_and_sourceId.
+
+#### journalLines
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope, matching the journal entry. |
+| journalEntryId | Id<journalEntries> | Parent entry. |
+| accountId | Id<chartOfAccounts> | Account in the same society. |
+| debitPaise | Integer number | Non-negative integer; mutually exclusive with creditPaise when positive. |
+| creditPaise | Integer number | Non-negative integer; mutually exclusive with debitPaise when positive. |
+| description | Optional string | Optional line narration. |
+| partyType | Optional string enum | Vendor, resident, bank, or other. |
+| partyId | Optional string | Reference validated against the selected party type. |
+
+Indexes: by_societyId_and_journalEntryId; by_societyId_and_accountId.
+
+#### expenses
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| expenseNumber | String | Society-scoped identifier. |
+| vendorId | Optional Id<vendors> | Optional vendor relationship. |
+| vendorBillId | Optional Id<vendorBills> | Optional Phase 4 vendor bill source. |
+| expenseAccountId | Id<chartOfAccounts> | Must be an active expense account in the society. |
+| amountPaise | Integer number | Gross amount in paise. |
+| taxableAmountPaise | Integer number | Taxable base in paise. |
+| gstPaise | Integer number | GST component in paise, zero if not applicable. |
+| tdsPaise | Integer number | TDS component in paise, zero if not applicable. |
+| invoiceNumber | Optional string | Vendor invoice reference. |
+| invoiceDate | Optional YYYY-MM-DD string | Vendor invoice local date. |
+| dueDate | Optional YYYY-MM-DD string | Payment due date. |
+| attachmentIds | Array of Id<_storage> | Bounded evidence attachments, access controlled. |
+| status | String enum | Draft, pending_approval, approved, returned, posted, paid, or cancelled. |
+| submittedBy | Id<users> | Expense maker. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_expenseNumber; by_societyId_and_status; by_societyId_and_vendorId; by_societyId_and_dueDate.
+
+#### expenseApprovals
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| expenseId | Id<expenses> | Expense under review. |
+| step | Integer number | One-based approval step. |
+| approverUserId | Id<users> | Assigned committee user. |
+| decision | String enum | Pending, approved, returned, or rejected. |
+| decisionReason | Optional string | Required for returned or rejected decisions. |
+| decidedAt | Optional ISO UTC string | Decision instant. |
+| createdAt | ISO UTC string | Assignment instant. |
+
+Indexes: by_societyId_and_expenseId; by_societyId_and_approverUserId; by_societyId_and_decision.
+
+#### bankAccounts
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| name | String | Society-facing account label. |
+| accountType | String enum | Bank, cash, or payment clearing. |
+| maskedReference | Optional string | Only masked account identifier; never store bank login credentials. |
+| ledgerAccountId | Id<chartOfAccounts> | Linked asset or clearing account. |
+| openingBalancePaise | Integer number | Opening balance in paise. |
+| openingDate | YYYY-MM-DD string | Local financial date for opening balance. |
+| isActive | Boolean | Inactive accounts preserve history. |
+
+Indexes: by_societyId_and_name; by_societyId_and_isActive; by_societyId_and_ledgerAccountId.
+
+#### bankStatementImports
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| bankAccountId | Id<bankAccounts> | Same-society account. |
+| storageId | Id<_storage> | Uploaded source file in Convex File Storage. |
+| fileName | String | Safe display name, not a local path. |
+| periodStart | YYYY-MM-DD string | Statement range start. |
+| periodEnd | YYYY-MM-DD string | Statement range end. |
+| status | String enum | Preview, imported, completed, or failed. |
+| rowCount | Integer number | Validated source row count. |
+| importedBy | Id<users> | Authenticated accountant. |
+| importedAt | ISO UTC string | Import instant. |
+
+Indexes: by_societyId_and_bankAccountId; by_societyId_and_status; by_societyId_and_importedAt.
+
+#### bankStatementLines
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| importId | Id<bankStatementImports> | Parent import. |
+| sourceRowNumber | Integer number | Original CSV row reference, retained through validation. |
+| transactionDate | YYYY-MM-DD string | Statement-local date. |
+| description | String | Sanitized bank narration. |
+| debitPaise | Integer number | Non-negative debit amount. |
+| creditPaise | Integer number | Non-negative credit amount. |
+| externalReference | Optional string | Bank reference when provided. |
+| matchedJournalEntryId | Optional Id<journalEntries> | Matched posted ledger entry. |
+| matchStatus | String enum | Unmatched, suggested, matched, or ignored. |
+| matchReason | Optional string | Actor explanation for manual match or ignore. |
+
+Indexes: by_societyId_and_importId; by_societyId_and_matchStatus; by_societyId_and_externalReference; by_societyId_and_transactionDate.
+
+#### accountingPeriods
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| financialYearLabel | String | Display label such as the society's selected year. |
+| startDate | YYYY-MM-DD string | Inclusive local financial date. |
+| endDate | YYYY-MM-DD string | Inclusive local financial date. |
+| status | String enum | Open, closing, or locked. |
+| lockedBy | Optional Id<users> | Actor who locked the period. |
+| lockedAt | Optional ISO UTC string | Lock instant. |
+| closeJournalEntryId | Optional Id<journalEntries> | Closing journal entry reference. |
+
+Indexes: by_societyId_and_startDate; by_societyId_and_status; by_societyId_and_financialYearLabel.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| accounting.accounts.list | query | Accountant, society admin, admin read-only | Return bounded chart-of-accounts records. |
+| accounting.accounts.create | mutation | Accountant, society admin | Create an account after validating code uniqueness, parent scope, and account type. |
+| accounting.accounts.update | mutation | Accountant, society admin | Update editable account metadata without rewriting posted history. |
+| accounting.journal.list | query | Accountant, society admin, admin read-only | Paginate society journal entries by period and status. |
+| accounting.journal.get | query | Accountant, society admin, admin read-only | Return an entry and its lines after same-society validation. |
+| accounting.expenses.create | mutation | Accountant | Create a draft expense with validated integer amounts and evidence references. |
+| accounting.expenses.submit | mutation | Accountant | Submit expense and create the configured approval steps. |
+| accounting.expenses.decide | mutation | Assigned society admin or committee approver | Approve, return, or reject an expense; enforce separation of duties. |
+| accounting.expenses.post | mutation | Accountant; approved workflow | Create balanced immutable journal entry after approval and period checks. |
+| accounting.expenses.recordPayment | mutation | Accountant | Record vendor payment against approved expense and bank account. |
+| accounting.bankAccounts.create | mutation | Accountant, society admin | Register a bank, cash, or clearing account and linked ledger account. |
+| accounting.statements.previewCsv | action | Accountant | Parse uploaded statement in a safe preview flow and return row-level validation results. |
+| accounting.statements.import | mutation | Accountant | Persist validated statement rows with source row references and duplicate checks. |
+| accounting.reconciliation.match | mutation | Accountant | Match or unmatch a bank line to a same-society journal entry with audit history. |
+| accounting.reports.getProfitAndLoss | query | Accountant, society admin, admin read-only | Return income and expense totals for a selected period. |
+| accounting.reports.getBalanceSheet | query | Accountant, society admin, admin read-only | Return asset, liability, and equity balances as of a selected date. |
+| accounting.reports.getTrialBalance | query | Accountant, society admin, admin read-only | Return debit and credit totals and surface imbalance rather than hiding it. |
+| accounting.reports.getCashFlow | query | Accountant, society admin, admin read-only | Summarize cash movement for a selected date range. |
+| accounting.reports.getTaxSummary | query | Accountant, society admin, admin read-only | Summarize GST and TDS entries with source references; not a tax filing. |
+| accounting.periods.close | mutation | Accountant with assigned approval; society admin where policy allows | Validate close checklist, post closing entries, and lock the period. |
+| accounting.journal.reverse | mutation | Accountant; approval as configured | Create a balanced reversal linked to original entry; never edit posted lines. |
+| accounting.reports.export | action | Accountant, society admin, admin read-only | Generate a scoped report export with filters and audit metadata. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "accounting") before access. Every linked record, account, approver, attachment, statement line, and financial period is revalidated as belonging to the same society. Report reads are bounded by date and pagination where relevant.
+
+### Notifications triggered
+- Expense submitted: assigned approvers receive an in-app notification with a secure link to the evidence.
+- Expense returned or rejected: maker receives the decision and required reason.
+- Expense approved or posted: finance roles receive a status update; the vendor is not notified unless a separate vendor communication flow is enabled.
+- Statement import completed or failed: initiating accountant receives row counts and a link to review exceptions.
+- Reconciliation exception: assigned accountant receives a task notification.
+- Period closing started, completed, or locked: accountants and society admins receive a record of the transition.
+- Approval reminders are deduplicated and limited to configured working hours.
+
+### Edge cases and rules
+- Debits must equal credits for every posted journal entry. Reject unbalanced entries server-side.
+- A journal line must reference an active same-society account; an inactive account remains readable for historical entries only.
+- Expense gross amount must reconcile to taxable base, GST, TDS, and other documented components according to the chosen accounting convention.
+- A maker cannot approve their own expense when maker-checker is enabled. Two-approver policy requires two distinct eligible committee users.
+- No update or delete can alter a posted journal entry. Corrections use linked reversal and replacement entries.
+- A period lock blocks new posting and changes to posted financial dates in that period; authorized correction requires an explicit reopen workflow and an audit reason if reopening is supported.
+- CSV imports must preserve original row numbers and surface parse or validation errors before import. Duplicate statements and repeated source references must not be silently imported twice.
+- Bank matching is many-to-one or one-to-many only if explicitly supported by a controlled allocation workflow; the first release should avoid ambiguous silent matching.
+- Do not infer a missing bank transaction amount, tax amount, date, or account. Require review.
+- Financial reports must use the society's configured financial year and clear inclusive/exclusive date boundaries.
+- GST and TDS summaries are informational operational reports, not professional tax advice or direct statutory filing.
+- Amounts are integer paise in storage and calculations. Format INR only for display or export.
+- File attachments are authorized through the parent expense and role checks; raw storage IDs alone do not grant access.
+- Every access, approval, post, reversal, reconciliation, export, and period close is auditable.
+
+### Done criteria
+- [ ] Chart of accounts supports hierarchical organization, account types, inactive history, and unique society-scoped codes.
+- [ ] Posted journals are immutable, balanced, and linked to originating bills, payments, expenses, refunds, or bank activity.
+- [ ] Expense entry supports bill photos, tax fields, vendor linkage, and one- or two-member maker-checker approval.
+- [ ] Bank statement CSV preview shows source row references, validation errors, and duplicate detection before import.
+- [ ] Reconciliation can match or explain exceptions without silently dropping unmatched statement rows.
+- [ ] Profit and loss, balance sheet, trial balance, cash flow, GST, and TDS reports return consistent society-scoped figures.
+- [ ] Financial year close and period lock prevent unauthorized backdated posting and preserve close history.
+- [ ] All accounting amounts use integer paise and all financial dates use YYYY-MM-DD.
+- [ ] Each function enforces membership, role, module status, same-society links, and auditable financial transitions.
+- [ ] Finance files and exports are available only to roles authorized for the underlying society records.
+
+## Budgets and funds
+
+### Purpose
+Help committees plan yearly spending, compare approved budgets with actuals, and track restricted or designated society funds transparently.
+
+### Features
+- Create a budget for a financial year, organized by one or more expense categories and linked to active expense accounts.
+- Set an approved budget amount in integer paise, budget owner, notes, and optional quarterly or monthly distribution.
+- Preserve draft, submitted, approved, active, and closed budget states with approver history.
+- Display budget versus actual using posted accounting journal lines, clearly distinguishing committed, approved-but-unpaid expenses from posted actuals.
+- Configure warning thresholds and prevent, warn, or require approval when proposed expenses exceed a budget line.
+- Create and track sinking funds, repair funds, emergency funds, and other society-designated funds with opening balance, contributions, transfers, utilization, and closing balance.
+- Link fund contributions from maintenance charge heads, special collections, bank activity, and approved accounting entries.
+- Create special collections with purpose, eligible flats, due date, amount per flat or rule-based amount, collection status, and linked bills from the billing module.
+- Show collection progress, outstanding amounts, collected amounts, and fund balance with role-appropriate privacy.
+- Support committee approval of transfers or fund utilization and require a reason plus source and destination fund accounts.
+- Prevent a fund from being spent beyond available balance unless an explicitly approved overdraft policy is introduced.
+- Export a budget and fund statement with the financial year, filters, generation timestamp, and source totals.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society and inspect scoped operational status for support. |
+| Society admin | Create budgets and funds, assign approvers, approve proposals, and view all society budget reports. |
+| Admin read-only | View approved budgets, actuals, fund movements, and special collection progress. |
+| Accountant | Prepare budgets, reconcile fund movements to journals, report variances, and close a financial year. |
+| Resident owner | View resident-facing special collection purpose, amount due, paid status, and any published fund summary approved by the society. |
+| Resident tenant | View eligible special collection bill details and payment status if the billing policy permits. |
+| Resident family | View only household-facing collection details when granted by the household policy. |
+| Security guard | No access. |
+| Housekeeping supervisor | No access. |
+
+### User journeys
+1. An accountant creates a draft budget for the next financial year, assigns amounts by expense category, and records assumptions.
+2. The society admin reviews the budget, requests edits or approves it; approval changes it to active and preserves the approved version.
+3. Finance users monitor budget versus actual and committed spend, filtering by category, quarter, and fund.
+4. When an expense is submitted, the system displays remaining budget and applies the society's warning, approval, or block policy.
+5. The committee creates a special collection with a stated purpose and flat-level billing rule, reviews the generated household amounts, and publishes it.
+6. Residents see the collection on their bills and pay through available methods; the collection progress updates from verified bill allocations.
+7. An accountant records an approved fund transfer or utilization, links it to a balanced journal entry, and reviews the resulting fund balance.
+8. At year end, finance reviews unused budget and fund balances, closes the budget period, and carries forward only funds allowed by society policy.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/budgets | Accountant, society admin, admin read-only | Year selector, approval status, budget versus actual, committed spend, and variance highlights. |
+| /s/$societySlug/budgets/$budgetId | Finance roles | Category lines, planned amounts, actuals, commitments, approval history, and version history. |
+| /s/$societySlug/funds | Accountant, society admin, admin read-only | Fund balances, contributions, utilization, transfers, and linked ledger entries. |
+| /s/$societySlug/funds/$fundId | Finance roles | Fund purpose, balance movement, allowed-use policy, approvals, and statement export. |
+| /s/$societySlug/special-collections | Finance roles; resident-facing summary for eligible households | Collection setup or resident view, purpose, amount, due date, status, and bill linkage. |
+| /s/$societySlug/settings/budgets | Society admin | Threshold policy, budget approvers, fund visibility, and year-end settings. |
+
+### Data tables
+
+#### budgets
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| financialYearLabel | String | Society-configured financial year. |
+| version | Integer number | Incremented on approved revisions. |
+| status | String enum | Draft, pending_approval, approved, active, or closed. |
+| title | String | Budget title. |
+| createdBy | Id<users> | Budget maker. |
+| approvedBy | Optional array of Id<users> | Distinct approvers per policy. |
+| createdAt | ISO UTC string | Creation instant. |
+| approvedAt | Optional ISO UTC string | Approval instant. |
+
+Indexes: by_societyId_and_financialYearLabel; by_societyId_and_status.
+
+#### budgetLines
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| budgetId | Id<budgets> | Parent budget. |
+| accountId | Id<chartOfAccounts> | Same-society expense account. |
+| fundId | Optional Id<funds> | Optional designated fund. |
+| amountPaise | Integer number | Approved annual amount in paise. |
+| periodAllocations | Optional array of objects | Bounded month or quarter allocations; sum cannot exceed annual amount. |
+| notes | Optional string | Assumption or explanation. |
+
+Indexes: by_societyId_and_budgetId; by_societyId_and_accountId; by_societyId_and_fundId.
+
+#### funds
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| name | String | Fund name. |
+| purpose | String | Stated permitted use. |
+| fundType | String enum | Sinking, repair, emergency, special_collection, or other. |
+| ledgerAccountId | Id<chartOfAccounts> | Same-society fund or liability account according to accounting policy. |
+| openingBalancePaise | Integer number | Opening balance in paise. |
+| visibility | String enum | Finance_only or published_summary. |
+| isActive | Boolean | Inactive funds preserve history. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_name; by_societyId_and_fundType; by_societyId_and_isActive.
+
+#### fundMovements
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| fundId | Id<funds> | Same-society fund. |
+| movementType | String enum | Contribution, utilization, transfer_in, transfer_out, or correction. |
+| amountPaise | Integer number | Positive integer amount; direction determined by movement type. |
+| postingDate | YYYY-MM-DD string | Society-local financial date. |
+| journalEntryId | Optional Id<journalEntries> | Required for posted movement. |
+| sourceType | Optional string | Special collection, charge, expense, or approved transfer. |
+| sourceId | Optional string | Validated linked record identifier. |
+| reason | String | Explanation for movement. |
+| createdBy | Id<users> | Actor. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_fundId; by_societyId_and_postingDate; by_societyId_and_journalEntryId.
+
+#### specialCollections
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| fundId | Optional Id<funds> | Designated receiving fund. |
+| title | String | Resident-facing collection title. |
+| purpose | String | Plain-language use of proceeds. |
+| amountRule | String enum | Fixed_per_flat or approved flat-specific schedule. |
+| totalTargetPaise | Integer number | Integer paise target, if applicable. |
+| dueDate | YYYY-MM-DD string | Local due date. |
+| status | String enum | Draft, pending_approval, published, closed, or cancelled. |
+| chargeHeadId | Optional Id<chargeHeads> | Phase 1 billing linkage. |
+| createdBy | Id<users> | Maker. |
+| approvedBy | Optional array of Id<users> | Required approvers. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_status; by_societyId_and_dueDate; by_societyId_and_fundId.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| budgets.create | mutation | Accountant, society admin | Create a draft yearly budget and category lines. |
+| budgets.submit | mutation | Accountant | Submit a budget for committee review. |
+| budgets.decide | mutation | Assigned society admin | Approve or return a budget with reason and version history. |
+| budgets.getVariance | query | Accountant, society admin, admin read-only | Compare approved budget, posted actuals, and approved commitments. |
+| budgets.close | mutation | Accountant; society admin approval where configured | Close a financial-year budget while preserving fund carry-forward rules. |
+| funds.create | mutation | Accountant, society admin | Create a designated fund and linked account. |
+| funds.getStatement | query | Accountant, society admin, admin read-only | Return bounded fund movements and balance summary. |
+| funds.transfer | mutation | Accountant; society admin approver | Record approved movement between funds with journal linkage. |
+| funds.recordUtilization | mutation | Accountant | Record approved use and enforce available balance. |
+| specialCollections.create | mutation | Accountant, society admin | Draft a collection with amount policy, due date, purpose, and fund linkage. |
+| specialCollections.publish | mutation | Society admin; assigned committee approval | Validate household schedule and create linked bill items under Phase 1 billing rules. |
+| specialCollections.getResidentView | query | Eligible resident | Return only that resident's linked household collection obligations and published summary. |
+| specialCollections.close | mutation | Accountant, society admin | Close a collection and reconcile target, paid, outstanding, and unused amount. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "budgetsFunds") before access. Budget actuals derive from posted accounting entries; resident endpoints return only household-authorized data.
+
+### Notifications triggered
+- Budget submitted, returned, or approved: assigned committee members and maker are notified.
+- Budget threshold crossed: finance roles receive an alert; residents do not see internal budget details.
+- Special collection published or due soon: eligible residents receive the purpose, amount, due date, and bill link.
+- Fund transfer or utilization awaiting approval: assigned approvers receive a notification.
+- Collection closed: finance roles receive a summary and eligible residents receive a final status only if their bill is affected.
+
+### Edge cases and rules
+- A budget revision never overwrites the approved historical version; retain revisions and approval history.
+- Budget actuals include only posted entries. Label pending or committed expenses separately to avoid misleading totals.
+- Ensure budget lines link to same-society active accounts and optional funds.
+- Fund balance is derived from opening balance and posted movements; no arbitrary client-provided balance updates.
+- A transfer must have balanced accounting treatment on both sides and a clear source and destination.
+- A special collection cannot be published until flat eligibility and amount schedules pass validation and the stated purpose is visible to residents.
+- Closing a collection does not erase unpaid household obligations; handle cancellation or write-off through explicit billing and accounting rules.
+- Changes to a published collection require an audit reason and may require new resident notice or approval.
+- Prevent over-utilization of a fund unless a future policy explicitly allows it.
+- Resident summary visibility is opt-in and approved; never reveal other flats' payment status.
+- All monetary amounts are positive integer paise values and are recalculated server-side.
+
+### Done criteria
+- [ ] Budgets can be drafted, approved, revised with history, compared with posted actuals, and closed by financial year.
+- [ ] Variance separates approved budget, posted actual, and commitments clearly.
+- [ ] Designated funds retain purpose, opening balance, movement history, journal linkage, and approval history.
+- [ ] Special collections publish only validated flat schedules and connect transparently to Phase 1 billing.
+- [ ] Household users see only eligible household collection details; society-wide financial visibility remains role-restricted.
+- [ ] All budget and fund operations enforce same-society relationships, module status, approval policy, and integer paise.
+
+## Vendor management
+
+### Purpose
+Maintain an accountable supplier directory and contract history so committees can evaluate vendors, track renewals, and connect work and invoices to finance.
+
+### Features
+- Store vendor legal or display name, service categories, contact details, address, tax identifiers when applicable, and active status.
+- Keep sensitive vendor information visible only to finance and authorized society roles; mask tax and bank details where full display is not required.
+- Upload vendor documents such as identity, insurance, licenses, quotations, and compliance documents to Convex File Storage with access control.
+- Track document type, issue date, expiry date, verification status, reviewer, and expiry reminders.
+- Create contracts with start and end dates, renewal terms, payment schedule references, scope summary, contract file, and responsible committee member.
+- Send renewal reminders before expiry using society-configured lead time and avoid duplicate reminders.
+- Create work orders with scope, location, target dates, vendor, approval status, linked helpdesk tickets, and completion evidence.
+- Link vendor bills to approved work orders and expenses so the bill is not entered or paid twice.
+- Record vendor ratings based on completed work, with structured criteria and optional private committee notes.
+- Provide vendor activity history across contracts, work orders, invoices, ratings, and document review events.
+- Support archive or deactivate rather than deletion where financial, contract, or work order history exists.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society and perform audited scoped support review. |
+| Society admin | Create and manage vendor profiles, approve contracts and work orders, assign reviewers, and view ratings. |
+| Admin read-only | View non-sensitive vendor directory, contract status, and work order history; sensitive fields masked. |
+| Accountant | View and manage financial vendor details, link bills and expenses, and review tax documents. |
+| Resident owner | No access to vendor private records; may see published work notices only if separately shared through notices. |
+| Resident tenant | No access to vendor records. |
+| Resident family | No access to vendor records. |
+| Security guard | View only work order details required for gate access if a permitted handoff is designed; no commercial or tax data. |
+| Housekeeping supervisor | View work orders relevant to assigned operational areas only, if granted by society admin. |
+
+### User journeys
+1. A society admin creates a vendor profile, selects service categories, adds contacts, and uploads required compliance documents.
+2. A reviewer checks documents, marks verification status, records an expiry date, and schedules renewal reminders.
+3. A committee member creates a contract, links its scope and supporting file, and submits it for approval before it becomes active.
+4. The system alerts the responsible user as a document or contract approaches expiry and shows outstanding renewals on the vendor dashboard.
+5. An authorized user opens a work order from a facilities need or helpdesk ticket, records scope and dates, and assigns the approved vendor.
+6. The vendor's work is reviewed with evidence, completion status, and rating criteria; any vendor invoice links to the work order and an accounting expense.
+7. The accountant verifies vendor invoice references and prevents duplicate expense entry before recording payment.
+8. A society admin archives an inactive vendor while preserving contracts, bills, documents, and ratings for audit.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/vendors | Society admin, accountant, admin read-only | Vendor directory, category filters, active status, compliance alerts, and masked sensitive fields. |
+| /s/$societySlug/vendors/$vendorId | Authorized vendor roles | Profile, documents, contracts, work orders, vendor bills, ratings, and audit history. |
+| /s/$societySlug/vendors/new | Society admin, accountant | Vendor creation form, category, contacts, tax fields, and initial document upload. |
+| /s/$societySlug/contracts | Society admin, accountant, admin read-only | Contract list by status, renewal calendar, responsible member, and expiration reminders. |
+| /s/$societySlug/work-orders | Society admin, accountant, housekeeping supervisor for assigned work | Work order board, scope, area, vendor, schedule, approvals, completion evidence, and expense links. |
+| /s/$societySlug/vendor-bills | Accountant, society admin, admin read-only | Vendor bills, duplicate checks, linked work orders, approval state, due dates, and expense status. |
+
+### Data tables
+
+#### vendors
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| name | String | Legal or display name. |
+| serviceCategories | Array of strings | Bounded approved category list. |
+| contactName | Optional string | Primary contact. |
+| email | Optional string | Validated contact email. |
+| phone | Optional string | Normalized contact number. |
+| address | Optional string | Vendor address. |
+| taxIdentifier | Optional string | Sensitive; encrypted or otherwise protected according to platform capability and masked in UI. |
+| status | String enum | Pending_review, active, suspended, or archived. |
+| createdBy | Id<users> | Authenticated creator. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_name; by_societyId_and_status; by_societyId_and_createdAt.
+
+#### vendorDocuments
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| vendorId | Id<vendors> | Same-society vendor. |
+| documentType | String | Approved document category. |
+| storageId | Id<_storage> | Convex File Storage object. |
+| issuedOn | Optional YYYY-MM-DD string | Local calendar date. |
+| expiresOn | Optional YYYY-MM-DD string | Local calendar date. |
+| verificationStatus | String enum | Pending, verified, rejected, or expired. |
+| reviewedBy | Optional Id<users> | Authorized reviewer. |
+| reviewedAt | Optional ISO UTC string | Review instant. |
+| createdAt | ISO UTC string | Upload instant. |
+
+Indexes: by_societyId_and_vendorId; by_societyId_and_expiresOn; by_societyId_and_verificationStatus.
+
+#### vendorContracts
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| vendorId | Id<vendors> | Same-society vendor. |
+| title | String | Contract title. |
+| scopeSummary | String | Plain-language scope. |
+| startDate | YYYY-MM-DD string | Local contract start date. |
+| endDate | YYYY-MM-DD string | Local contract end date. |
+| renewalNoticeDays | Integer number | Validated reminder lead time. |
+| autoRenewal | Boolean | Indicates contract terms; does not auto-renew the contract. |
+| storageId | Optional Id<_storage> | Contract file. |
+| status | String enum | Draft, pending_approval, active, expired, terminated, or archived. |
+| ownerUserId | Id<users> | Responsible society member. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_vendorId; by_societyId_and_endDate; by_societyId_and_status; by_societyId_and_ownerUserId.
+
+#### workOrders
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| vendorId | Optional Id<vendors> | Same-society assigned vendor. |
+| contractId | Optional Id<vendorContracts> | Relevant active contract. |
+| ticketId | Optional Id<tickets> | Phase 1 helpdesk ticket linkage. |
+| title | String | Work order title. |
+| scope | String | Approved task scope. |
+| location | Optional string | Society location or area. |
+| scheduledStart | Optional ISO UTC string | Scheduled start instant. |
+| scheduledEnd | Optional ISO UTC string | Scheduled end instant. |
+| status | String enum | Draft, pending_approval, approved, in_progress, completed, cancelled, or rejected. |
+| createdBy | Id<users> | Creator. |
+| approvedBy | Optional Id<users> | Assigned approver. |
+| completionEvidenceIds | Array of Id<_storage> | Bounded evidence files. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_status; by_societyId_and_vendorId; by_societyId_and_ticketId; by_societyId_and_scheduledStart.
+
+#### vendorBills
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| vendorId | Id<vendors> | Same-society vendor. |
+| workOrderId | Optional Id<workOrders> | Related approved work. |
+| expenseId | Optional Id<expenses> | Linked accounting expense. |
+| invoiceNumber | String | Vendor invoice reference. |
+| invoiceDate | YYYY-MM-DD string | Invoice local date. |
+| dueDate | Optional YYYY-MM-DD string | Payment due local date. |
+| amountPaise | Integer number | Gross invoice amount in paise. |
+| status | String enum | Received, under_review, approved, linked, paid, disputed, or rejected. |
+| storageId | Optional Id<_storage> | Invoice evidence. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_vendorId; by_societyId_and_invoiceNumber; by_societyId_and_dueDate; by_societyId_and_status.
+
+#### vendorRatings
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| vendorId | Id<vendors> | Same-society vendor. |
+| workOrderId | Optional Id<workOrders> | Related work. |
+| score | Integer number | Validated bounded score, for example 1 through 5. |
+| criteria | Object | Bounded structured ratings such as quality, timeliness, and communication. |
+| note | Optional string | Committee-only note. |
+| createdBy | Id<users> | Reviewer. |
+| createdAt | ISO UTC string | Rating instant. |
+
+Indexes: by_societyId_and_vendorId; by_societyId_and_workOrderId; by_societyId_and_createdAt.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| vendors.create | mutation | Society admin, accountant | Create a vendor profile with normalized, validated contact data. |
+| vendors.update | mutation | Society admin, accountant | Update authorized fields and preserve field-level audit history. |
+| vendors.list | query | Society admin, accountant, admin read-only | Paginate vendor list with masked sensitive values. |
+| vendors.get | query | Authorized society roles | Return vendor and linked records within society access policy. |
+| vendors.uploadDocument | mutation | Society admin, accountant | Link a Convex File Storage object to a vendor after validating its ownership and type. |
+| vendors.reviewDocument | mutation | Society admin; assigned reviewer | Mark a document verified or rejected with reason. |
+| vendors.createContract | mutation | Society admin, accountant | Create a draft or approval-ready contract. |
+| vendors.decideContract | mutation | Assigned society admin | Approve, return, or reject a contract. |
+| vendors.createWorkOrder | mutation | Society admin, accountant, assigned operations supervisor | Create a work order linked to a vendor, ticket, or location. |
+| vendors.updateWorkOrderStatus | mutation | Assigned supervisor, society admin | Advance work order state with evidence and audit trail. |
+| vendors.createBill | mutation | Accountant | Record an invoice and check duplicate vendor invoice reference. |
+| vendors.linkBillToExpense | mutation | Accountant | Link invoice and expense one-to-one where applicable, preventing duplicate posting. |
+| vendors.rateWork | mutation | Society admin, assigned supervisor | Record an authorized, bounded rating after completion. |
+| vendors.getRenewals | query | Society admin, accountant, admin read-only | Return upcoming contract and document expiries. |
+| vendors.archive | mutation | Society admin | Archive a vendor while preserving financial and operational history. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "vendorManagement") before access. Attachments and all related records must be verified as same-society records; read-only roles receive masked private fields.
+
+### Notifications triggered
+- Vendor document nearing expiry: vendor owner and society admin receive a reminder.
+- Contract renewal approaching: named contract owner and society admin receive staged reminders.
+- Contract awaiting approval: assigned approver receives a review task.
+- Work order assigned, scheduled, overdue, completed, or returned: only involved finance and operations roles receive updates.
+- Vendor bill submitted or disputed: accountant and assigned society admin receive a notification.
+- Rating requests are sent only to authorized reviewers after a work order is marked complete.
+
+### Edge cases and rules
+- A vendor name is not a unique identity; prevent duplicate invoice references within vendor and society while allowing legitimate similarly named vendors.
+- Expiry reminders must be idempotent and respect current contract status and reminder settings.
+- Vendor archive is blocked if active contracts or open bills exist, unless the admin first resolves them through an explicit workflow.
+- Contract renewal reminders do not automatically renew or extend a contract.
+- A work order linked to a helpdesk ticket must not change resident ticket visibility unless the ticket flow explicitly allows it.
+- Vendor documents and contracts are private by default; signed storage links must be short-lived and issued only after authorization.
+- A vendor bill can link to only one expense in the initial design; duplicate invoice checks must be server-side and case-normalized where appropriate.
+- Do not expose supplier tax IDs, bank references, or private committee ratings to residents or guards.
+- Housekeeping supervisors see only assigned operational work and no vendor financial terms.
+- All linked vendor, work order, contract, ticket, expense, and storage references are validated against societyId.
+
+### Done criteria
+- [ ] Society users can maintain a vendor directory with appropriate masking and archive behavior.
+- [ ] Vendor documents and contracts support controlled uploads, review status, expiry dates, and renewal reminders.
+- [ ] Work orders can link to vendors and Phase 1 helpdesk tickets without bypassing ticket permissions.
+- [ ] Vendor bills are duplicate-checked and link to accounting expenses without double posting.
+- [ ] Ratings are structured, bounded, private by default, and tied to completed work where appropriate.
+- [ ] Vendor data, documents, reports, and notifications enforce role and society boundaries.
+
+## Purchase and inventory
+
+### Purpose
+Control requests, approvals, orders, stock balances, and usage so society purchases are authorized and operational supplies remain visible.
+
+### Features
+- Maintain an item catalog with item code, name, unit, category, reorder threshold, preferred vendor, and active state.
+- Track stock by society and optional storage location using immutable stock movements rather than manually overwritten quantities.
+- Show on-hand, reserved, and available stock with low-stock alerts based on approved reorder thresholds.
+- Allow authorized operations users to submit purchase requests with item quantities, reason, urgency, desired date, and optional vendor quotation.
+- Route requests through configurable committee or finance approval thresholds; separate requester and approver where policy requires it.
+- Convert approved requests into purchase orders with vendor, line items, price in paise, delivery expectations, taxes, and terms.
+- Track order states from draft and approval through sent, partially received, received, cancelled, or disputed.
+- Receive all or part of an order against delivery evidence and update stock through a receiving movement.
+- Record usage or issue of stock to a permitted area, work order, or operational task with staff actor and quantity.
+- Support stock adjustment only through a reasoned, approved movement with actor and audit history.
+- Link vendor invoices to vendor bills and accounting expenses; preserve order, receipt, invoice, and payment relationships.
+- Provide inventory valuation as a clearly labeled estimate using a documented costing method; do not claim accounting-grade valuation until method is approved.
+
+### Roles and access
+
+| Role | Access |
+|---|---|
+| Platform owner | Enable or disable the module per society and audited scoped support review. |
+| Society admin | Configure approval thresholds, approve requests and adjustments, and review purchases and stock. |
+| Admin read-only | View item catalog, stock, requests, purchase orders, receipts, and reports. |
+| Accountant | Review budgets, approve or validate purchase spend where assigned, link vendor bills and expenses, and export records. |
+| Resident owner | No access. |
+| Resident tenant | No access. |
+| Resident family | No access. |
+| Security guard | No access by default; may view a purchase delivery pass only if a future gate flow explicitly grants the minimum fields. |
+| Housekeeping supervisor | Create requests and record permitted stock usage for assigned teams; cannot approve own request where maker-checker applies. |
+
+### User journeys
+1. An authorized supervisor checks the item catalog and current available quantity, then creates a purchase request with quantity, reason, date, and quotation if required.
+2. The system validates active items, available budget, approval threshold, and requester role, then routes the request to assigned approvers.
+3. A committee approver reviews the request, cost, budget, and vendor options, then approves, returns, or rejects it with a reason.
+4. An accountant or authorized buyer converts the approved request into a purchase order with vendor and integer-paise line totals.
+5. On delivery, an authorized receiver records full or partial quantities and evidence; stock movements update availability without replacing previous records.
+6. The accountant links the vendor invoice to the purchase order and accounting expense, checks amount and duplicate invoice status, and records the payment through accounting.
+7. A housekeeping supervisor issues inventory to an area or task, recording quantity, usage reason, and optional work order; stock alerts recalculate.
+8. A periodic count identifies a discrepancy; an authorized reviewer approves a reasoned adjustment that remains visible in movement history.
+
+### Screens
+
+| Route | Who | Contents |
+|---|---|---|
+| /s/$societySlug/inventory | Society admin, accountant, admin read-only, housekeeping supervisor | Stock summary, low-stock alerts, filters by category and location, item details, and movement history. |
+| /s/$societySlug/inventory/items | Authorized operations and finance roles | Item catalog, unit, reorder threshold, preferred vendor, and active state. |
+| /s/$societySlug/purchase-requests | Society admin, accountant, admin read-only, housekeeping supervisor | Request list, approval stage, urgency, budget status, requested items, and actions allowed by role. |
+| /s/$societySlug/purchase-orders | Society admin, accountant, admin read-only | Order list, vendor, expected delivery, receipt progress, invoice link, and status. |
+| /s/$societySlug/purchase-orders/$orderId | Society admin, accountant, assigned receiver | Order lines, approval trail, receipt quantities, evidence, vendor bill, and payment linkage. |
+| /s/$societySlug/inventory/usage | Housekeeping supervisor, society admin, accountant, admin read-only | Stock issue form and usage history by area, task, or work order. |
+| /s/$societySlug/inventory/reports | Accountant, society admin, admin read-only | On-hand stock, movement report, reorder needs, and labeled valuation estimate. |
+
+### Data tables
+
+#### inventoryItems
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| itemCode | String | Unique code within society. |
+| name | String | Item name. |
+| category | String | Approved item category. |
+| unit | String | Unit such as piece, litre, or pack. |
+| reorderLevel | Integer number | Non-negative threshold in base units. |
+| preferredVendorId | Optional Id<vendors> | Same-society vendor. |
+| costingMethod | String enum | Not_valued or approved method; do not imply unsupported precision. |
+| isActive | Boolean | Inactive items preserve movement history. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_itemCode; by_societyId_and_name; by_societyId_and_category; by_societyId_and_isActive.
+
+#### stockLocations
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| name | String | Storage area name. |
+| description | Optional string | Safe operational description. |
+| isActive | Boolean | Inactive locations retain prior stock history. |
+
+Indexes: by_societyId_and_name; by_societyId_and_isActive.
+
+#### purchaseRequests
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| requestNumber | String | Society-scoped unique reference. |
+| requestedBy | Id<users> | Authenticated requester. |
+| reason | String | Required purchase justification. |
+| requestedDate | YYYY-MM-DD string | Society-local date. |
+| neededBy | Optional YYYY-MM-DD string | Desired delivery date. |
+| status | String enum | Draft, pending_approval, approved, returned, rejected, ordered, or cancelled. |
+| budgetId | Optional Id<budgets> | Same-society approved budget. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_requestNumber; by_societyId_and_status; by_societyId_and_requestedBy; by_societyId_and_neededBy.
+
+#### purchaseRequestLines
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| requestId | Id<purchaseRequests> | Parent request. |
+| itemId | Id<inventoryItems> | Same-society item. |
+| quantity | Integer number | Positive requested quantity in item's base unit. |
+| estimatedUnitPricePaise | Optional integer number | Non-negative integer estimate. |
+| preferredVendorId | Optional Id<vendors> | Same-society vendor. |
+| notes | Optional string | Bounded line notes. |
+
+Indexes: by_societyId_and_requestId; by_societyId_and_itemId.
+
+#### purchaseApprovals
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| requestId | Id<purchaseRequests> | Request under review. |
+| approverUserId | Id<users> | Assigned eligible approver. |
+| step | Integer number | Approval order. |
+| decision | String enum | Pending, approved, returned, or rejected. |
+| reason | Optional string | Required for return or rejection. |
+| decidedAt | Optional ISO UTC string | Decision instant. |
+
+Indexes: by_societyId_and_requestId; by_societyId_and_approverUserId; by_societyId_and_decision.
+
+#### purchaseOrders
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| orderNumber | String | Society-scoped unique reference. |
+| requestId | Id<purchaseRequests> | Approved source request. |
+| vendorId | Id<vendors> | Same-society active vendor. |
+| status | String enum | Draft, pending_approval, approved, sent, partially_received, received, cancelled, or disputed. |
+| currency | String | INR. |
+| subtotalPaise | Integer number | Integer paise. |
+| taxPaise | Integer number | Integer paise. |
+| totalPaise | Integer number | Recomputed server-side from lines. |
+| expectedDate | Optional YYYY-MM-DD string | Expected local delivery date. |
+| createdBy | Id<users> | Buyer. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_orderNumber; by_societyId_and_requestId; by_societyId_and_vendorId; by_societyId_and_status; by_societyId_and_expectedDate.
+
+#### purchaseOrderLines
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| orderId | Id<purchaseOrders> | Parent order. |
+| itemId | Id<inventoryItems> | Same-society item. |
+| orderedQuantity | Integer number | Positive quantity. |
+| receivedQuantity | Integer number | Non-negative quantity, updated through receipts only. |
+| unitPricePaise | Integer number | Non-negative unit price in paise. |
+| taxPaise | Integer number | Integer tax component. |
+
+Indexes: by_societyId_and_orderId; by_societyId_and_itemId.
+
+#### stockMovements
+
+| Field | Type | Notes |
+|---|---|---|
+| societyId | Id<societies> | Required tenant scope. |
+| itemId | Id<inventoryItems> | Same-society item. |
+| locationId | Id<stockLocations> | Same-society location. |
+| movementType | String enum | Receipt, issue, transfer_in, transfer_out, adjustment_in, or adjustment_out. |
+| quantity | Integer number | Positive quantity; movement type determines direction. |
+| purchaseOrderId | Optional Id<purchaseOrders> | Receiving source when applicable. |
+| workOrderId | Optional Id<workOrders> | Usage source when applicable. |
+| reason | String | Required movement explanation. |
+| actorUserId | Id<users> | Authenticated actor. |
+| createdAt | ISO UTC string | Immutable movement instant. |
+
+Indexes: by_societyId_and_itemId; by_societyId_and_locationId; by_societyId_and_purchaseOrderId; by_societyId_and_workOrderId; by_societyId_and_createdAt.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+|---|---|---|---|
+| inventory.items.create | mutation | Society admin, accountant | Create an item and validate unique code and unit. |
+| inventory.items.update | mutation | Society admin, accountant | Update descriptive fields and reorder threshold without rewriting movements. |
+| inventory.items.list | query | Finance and operations roles | Paginate item catalog and computed bounded stock summary. |
+| inventory.requests.create | mutation | Housekeeping supervisor, society admin, accountant | Create a purchase request and validate item, budget, and quantity scope. |
+| inventory.requests.decide | mutation | Assigned society admin, accountant approver | Approve, return, or reject request with maker-checker enforcement. |
+| inventory.orders.create | mutation | Accountant, society admin | Create a purchase order from an approved request. |
+| inventory.orders.approve | mutation | Assigned society admin | Approve order according to threshold rules. |
+| inventory.orders.receive | mutation | Assigned receiver, society admin | Record full or partial receipt and create stock movements transactionally. |
+| inventory.usage.issue | mutation | Housekeeping supervisor, society admin | Issue stock to an authorized location, task, or work order. |
+| inventory.adjustments.request | mutation | Housekeeping supervisor, accountant | Request a stock correction with reason and counted quantity. |
+| inventory.adjustments.approve | mutation | Society admin, accountant approver | Approve adjustment and append stock movement. |
+| inventory.getMovements | query | Society admin, accountant, admin read-only, assigned supervisor | Return society-scoped paginated movement history. |
+| inventory.getLowStock | query | Society admin, accountant, admin read-only, housekeeping supervisor | Return items below threshold with bounded calculation. |
+| inventory.linkInvoice | mutation | Accountant | Link received order to vendor bill and accounting expense. |
+
+Every function calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "purchaseInventory") before access. Stock quantity changes are created only as movements, and all related item, vendor, request, order, location, work order, budget, and invoice records are checked for matching societyId.
+
+### Notifications triggered
+- Purchase request submitted: assigned approvers are notified with budget and amount context.
+- Request approved, returned, or rejected: requester receives the decision and reason.
+- Purchase order approved, sent, overdue, partially received, or disputed: assigned buyer and accountant receive status updates.
+- Low stock: assigned operations supervisor and buyer receive a deduplicated alert.
+- Stock adjustment awaiting approval: assigned society admin or accountant receives a review task.
+- Invoice mismatch or duplicate: accountant receives an exception alert.
+
+### Edge cases and rules
+- Stock on hand is derived from immutable stock movements; never accept a client-set balance as source of truth.
+- Prevent receiving more than ordered quantity unless an authorized variance flow records a reason and approval.
+- A partial receipt updates only received quantities and creates movements for the quantities actually received.
+- A purchase order must originate from an approved request or an explicitly authorized direct-buy policy with audit reason.
+- Line totals, tax totals, and order total are calculated server-side using integer paise and checked for overflow and non-negative values.
+- A requester cannot approve their own request when maker-checker is enabled; configured approval thresholds determine required approvers.
+- Low-stock alerts use a stable threshold and deduplicate until stock returns above threshold or the alert is resolved.
+- Issues cannot make available stock negative unless an explicitly approved backorder policy exists.
+- Transfers require paired source and destination movements in one transaction and both locations must be in the same society.
+- Inventory valuation is labeled as a non-statutory estimate until a costing method is formally selected and implemented.
+- Item deactivation is blocked when unresolved stock exists unless the stock is transferred or adjusted through approved movement.
+- A duplicate vendor invoice is blocked or routed to review; do not silently create another expense.
+
+### Done criteria
+- [ ] Society can maintain items, units, locations, and reorder thresholds.
+- [ ] Purchase requests support role-based approvals and budget awareness.
+- [ ] Approved requests can become purchase orders with server-calculated integer-paise totals.
+- [ ] Full and partial receipts create auditable stock movements and cannot silently exceed order quantity.
+- [ ] Supervisors can record authorized usage and finance users can review movement history.
+- [ ] Low-stock alerts and stock adjustment approvals behave predictably without duplicate notification spam.
+- [ ] Vendor bills and accounting expenses link to purchase orders without double posting.
+- [ ] All APIs enforce society membership, roles, enabled module, same-society relationships, and immutable movement history.

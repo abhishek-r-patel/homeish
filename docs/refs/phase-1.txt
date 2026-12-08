@@ -1,0 +1,1331 @@
+
+  id: "phase-1",
+  group: "Phases",
+  order: 11,
+  title: "Phase 1: First release",
+  summary:
+    "Deliver Nestora's launch foundation: society onboarding and administration, resident and staff membership, gate operations, manually managed maintenance billing, and a complete helpdesk workflow.",
+  body: `## Overview
+
+Phase 1 establishes the first usable release of Nestora, the operating system for residential societies. It supports a platform owner operating multiple societies, society teams managing buildings and people, residents using society services, gate staff processing entries, and service teams resolving complaints. The release must be safe for multiple independent societies from the first record onward: society ownership is checked on the server, module access is enforced on every backend operation, and society-scoped records cannot be read or changed across society boundaries.
+
+### Goals
+
+- Give a platform owner a controlled way to onboard, configure, monitor, suspend, and reactivate societies.
+- Let each society establish its residential structure and invite the people who live or work there.
+- Make everyday gate entry visible to residents and auditable by society administrators.
+- Replace informal maintenance collection with clear, traceable monthly bills and manually recorded receipts.
+- Give residents and society teams one trackable channel for complaints, service requests, and resolution feedback.
+- Build responsive, role-aware workspace screens for mobile guards and residents as well as desktop administrators.
+- Preserve data integrity, financial history, consent, and auditability without automating payments in this release.
+
+### Module list
+
+- A. Landing page and public society onboarding entry points.
+- B. Platform owner console for approvals, setup, module controls, and society lifecycle.
+- C. Society setup and members for buildings, flats, invites, join approvals, profiles, and switching societies.
+- D. Visitor and gate management for visitor approval, passes, deliveries, daily help, check-out, logs, and emergency alerts.
+- E. Maintenance billing for charges, billing cycles, bill generation, manual receipts, dues, and exports.
+- F. Helpdesk and complaints for resident tickets, assignments, service-level tracking, comments, ratings, and dashboards.
+
+### Build order
+
+1. Landing page and public routes: establish the Nestora identity and the two supported society onboarding paths.
+2. Platform owner console: society creation and approval, because the rest of the workspace depends on an active society and its module settings.
+3. Society setup and members: create towers, flats, memberships, and invitations before staff and residents can use operational modules.
+4. Visitor and gate management: deliver the first daily-use workflow after guards, residents, and flats are available.
+5. Maintenance billing: configure charge heads and flat details, then establish cycles and manual settlement records.
+6. Helpdesk and complaints: use the same society structure, memberships, notifications, and assignment roles for service operations.
+
+### Dependencies
+
+- Hercules Auth is the only sign-in system. The app does not build a custom credential form.
+- The core tables defined elsewhere are users, societies, societyModules, memberships, invites, towers, flats, flatOccupants, auditEvents, and notifications.
+- Society workspace routes use the society slug. Resolve the slug to a society, then authorize using the resolved society ID on the server.
+- Society-scoped tables include societyId and indexes begin with societyId. Every query, mutation, and action that operates in a society checks membership and role with requireMember(ctx, societyId, roles), and checks enabled module access with requireModule(ctx, societyId, moduleKey).
+- Platform console operations use a server-side platform-owner authorization check. A society administrator cannot grant themselves platform-owner access.
+- Module switches remain hidden in the workspace when disabled and are blocked in backend functions even if a client calls an endpoint directly.
+- Cross-module links, such as a visitor record linking to a flat or a complaint linking to a flat, must validate that both records belong to the same society.
+- Email invitations and notices use Hercules Email after sender verification. In-app notifications are stored in the existing notifications table.
+- Resident-uploaded photos and generated receipt documents use Convex File Storage. Store storage IDs and resolve URLs through the supported file-storage flow.
+- Payment records are entered by authorized people manually. Phase 1 does not initiate, capture, refund, or reconcile online payments.
+- Store monetary values as integer paise in INR. Store instants as ISO 8601 UTC strings and calendar dates as YYYY-MM-DD.
+- Public form submissions are untrusted. Validate and normalize input in the mutation or action that writes the record, regardless of client-side checks.
+
+### Out of scope
+
+- Online payment gateway, automated bank reconciliation, payment collection links, and automatic refunds.
+- Accounting exports, GST filings, statutory ledgers, or claims of accounting compliance.
+- Intercom, facial recognition, vehicle number-plate recognition, biometric attendance, or automated identity verification.
+- Native mobile applications. The first release is a responsive web application.
+- Vendor marketplace, procurement, asset inventory, facility booking, polls, events, chat, and amenity reservations.
+- Automated recurring billing rules that execute without an administrator reviewing the cycle, beyond the configured bill generation workflow.
+- Automatic gate hardware integrations, turnstiles, QR scanners, and third-party visitor management integrations.
+- Advanced staff payroll, shift scheduling, attendance summaries, and task routing for housekeeping.
+- Multi-currency billing. Society dues are represented in INR paise.
+- Deleting historical financial, visitor, access, and audit records as a normal administrative action.
+
+### Shared product and engineering rules
+
+- Roles are platform owner, society admin, admin read-only, resident owner, resident tenant, resident family, security guard, and housekeeping supervisor. Resident relationship subtype is stored as membership or flat-occupancy context and does not replace the resident role.
+- A user may have memberships in multiple societies. Every society workspace action uses the currently selected society, but authorization is evaluated from the server-side membership for that exact society.
+- Role-based navigation is presentation only. The backend applies authorization on every operation and verifies the requested record belongs to the authorized society.
+- Module access is checked for reads as well as writes. Disabled means hidden in navigation and denied by backend functions with MODULE_DISABLED.
+- Use UNAUTHENTICATED when there is no valid Hercules Auth identity; FORBIDDEN when identity exists but lacks permission; NOT_FOUND for missing or out-of-scope resources; BAD_REQUEST for invalid input; CONFLICT for duplicate or incompatible state; MODULE_DISABLED when a feature is turned off.
+- Avoid returning sensitive resident or visitor information to users who do not need it. Collect only the information required for the specific workflow, and limit phone/photo exposure by role and purpose.
+- Record consequential administrative changes in auditEvents, including actor, society, action, subject, timestamp, and concise reason or relevant change summary.
+- Use explicit pending, empty, success, and error states. A user must be able to tell whether a request was sent, an approval is pending, a bill was generated, or a visitor was denied.
+- All lists are bounded or paginated. Search and filters are applied in the backend before pagination.
+- Avoid relying on browser clocks for authorization, pass validity, timeout, or billing-cycle boundaries. The server validates time-sensitive actions against UTC instants.
+
+## A. Landing page
+
+### Purpose
+
+Introduce Nestora to society decision-makers, explain the product in plain language, and route prospective societies to the correct onboarding path. The landing page is public and remains accessible whether or not a visitor has signed in.
+
+### Features
+
+- Present the Nestora name and promise: one operating workspace for society administration, residents, gate teams, maintenance billing, and helpdesk operations.
+- Explain the launch capabilities without implying that online payments or hardware integrations are available.
+- Provide a primary call to action for registering a society and a secondary sign-in or workspace action for existing users.
+- Route a prospective society to the self-signup form, which creates a pending request rather than an active society.
+- Explain the owner-created onboarding path for societies that received an invitation from the Nestora team.
+- Include a concise overview of security, staff access, visitor approval, billing transparency, and complaint tracking.
+- Include a contact path for questions about onboarding and a clear statement that society approval is required before workspace access.
+- Render meaningful page title and description, accessible landmarks, descriptive link text, and a responsive layout.
+- Do not expose society lists, member details, billing records, or private workspace content on public pages.
+
+### Roles and access
+
+| Role | Access |
+| --- | --- |
+| Public visitor | View landing content and submit the society registration form. |
+| Signed-in user | View the same public content and follow the route to their available workspace. |
+| Society admin | No extra landing-page access; use the society workspace. |
+| Platform owner | No extra landing-page access; use the platform console. |
+| Guard, supervisor, read-only admin, resident | No private data is rendered on this page. |
+
+### User journeys
+
+1. A society representative opens the public landing page.
+2. They review the product scope and select the society registration call to action.
+3. They provide society name, location, contact information, and requested onboarding details.
+4. The form confirms receipt and explains that an owner must approve the request.
+5. The representative receives an email acknowledgement when email delivery is configured and verified.
+6. A returning user selects sign in and is redirected through Hercules Auth before entering an authorized workspace.
+
+### Screens
+
+| Route path | Who sees it | What is on it |
+| --- | --- | --- |
+| / | Public visitors and signed-in users | Nestora value proposition, launch modules, registration CTA, sign-in/workspace CTA, onboarding explanation, and footer. |
+| /register-society | Public visitors and signed-in society representatives | Society application form, submission confirmation, validation errors, and pending-approval explanation. |
+
+### Data tables
+
+This module introduces no new tables. The public registration form writes to the society-onboarding request record defined in the platform console module. Do not create an active society or membership from an anonymous form submission.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+| --- | --- | --- | --- |
+| societies.onboarding.submitRequest | Mutation | Public visitor or signed-in representative | Validate and store a pending society application; rate-limit and normalize public input. |
+| societies.onboarding.getRequestStatus | Query | Signed-in applicant with matching verified contact or platform owner | Return only the minimal status for a request the caller is authorized to see. |
+
+### Notifications triggered
+
+- Send an acknowledgement to the applicant after a valid submission, if Hercules Email sender setup is available.
+- Notify platform owners of a new request through the platform console notification mechanism.
+- Do not send a message that implies approval until an owner approves the request.
+- If email delivery fails, retain the request and surface its pending state in the owner queue; do not lose the submitted form.
+
+### Edge cases and rules
+
+- Reject blank names, malformed email addresses, implausibly long fields, and invalid phone formats after server-side normalization.
+- Prevent repeated accidental submissions where a matching open application exists; return a clear already-submitted response without exposing another applicant's details.
+- Treat public email and phone fields as unverified claims until confirmed through the supported contact verification or owner review process.
+- Do not allow a public applicant to select modules, assign roles, activate a society, or set platform-level status.
+- Do not reveal whether an arbitrary email address already belongs to a Nestora user.
+- Keep the form usable on narrow screens and with keyboard navigation; associate labels and validation messages with fields.
+
+### Done criteria
+
+- [ ] The landing page is public, responsive, and has title and description metadata.
+- [ ] The registration action opens the pending society application form.
+- [ ] Invalid submissions receive specific, accessible validation feedback.
+- [ ] A successful request is persisted without creating an active society or membership.
+- [ ] The applicant receives a non-misleading confirmation and the owner queue receives the request.
+- [ ] No private society data is exposed from the public routes.
+
+## B. Platform owner console
+
+### Purpose
+
+Give authorized Nestora platform owners a central, auditable console to review society onboarding, create a society for an invited administrator, configure enabled modules, and manage society lifecycle. The console is platform-wide and is not accessible to society administrators.
+
+### Features
+
+- Show pending self-signup applications in an approval queue with submitted details, date received, review status, and reviewer notes.
+- Approve or reject an application with a required internal decision reason and a clear state transition.
+- On approval, create or activate a society, establish its slug, initialize module settings, and invite the initial society administrator.
+- Support a manual create flow for a platform owner who is onboarding a society directly; require a society name, unique slug, locality/city, and initial administrator email.
+- Send an administrator invite using the existing invites workflow, with role limited to society admin and scope limited to the selected society.
+- Display an indexed society list with name, slug, status, requested/active module summary, member count, flat count, pending join request count, and recent activity summary where available.
+- Allow module switches per society. Show dependencies and reject a change that would leave an enabled module without a required prerequisite.
+- Treat disabled modules as hidden from society navigation and inaccessible in every related backend function.
+- Allow an owner to suspend and reactivate a society with a required reason, an audit event, and clear workspace behavior for impacted users.
+- Show society profile and operational status, and provide direct links into a society only when the owner is authorized to inspect it.
+- Record all approval, rejection, module, status, and manual-creation operations in auditEvents or the platform audit mechanism.
+- Prevent deletion of a society with retained historical records. Use suspension or an explicit supported archival lifecycle instead.
+- Apply owner-only authorization in every query and mutation; never rely on hiding the console link.
+
+### Roles and access
+
+| Role | Access |
+| --- | --- |
+| Platform owner | Full platform console access, including request decisions, society setup, module settings, and lifecycle changes. |
+| Society admin | No platform console access. May manage permitted settings only within their society workspace. |
+| Admin read-only | No platform console access. |
+| Resident owner, resident tenant, resident family | No platform console access. |
+| Security guard | No platform console access. |
+| Housekeeping supervisor | No platform console access. |
+| Unauthenticated visitor | May submit a public society request but cannot view the owner queue or platform society list. |
+
+### User journeys
+
+1. A platform owner signs in through Hercules Auth and opens the platform console.
+2. The owner reviews pending society applications and opens one request.
+3. The owner approves or rejects the application and enters the required decision reason.
+4. On approval, the console creates the society with a unique slug and initial module settings, then sends an admin invitation.
+5. Alternatively, the owner opens manual creation, enters society and administrator details, selects initial modules, and confirms creation.
+6. The initial administrator accepts the invite through Hercules Auth and becomes a member only of the intended society.
+7. The owner opens the society list, inspects operational counts, and changes a module only after reviewing prerequisite checks.
+8. If required, the owner suspends the society with a reason; users see a clear unavailable state rather than being silently redirected or losing records.
+9. The owner reactivates the society after resolving the reason, preserving its history and module configuration.
+
+### Screens
+
+| Route path | Who sees it | What is on it |
+| --- | --- | --- |
+| /owner | Platform owner | Console overview, pending request count, society counts, recent owner actions, and quick links. |
+| /owner/requests | Platform owner | Paginated application queue with state filters, date, applicant, society name, and review actions. |
+| /owner/requests/:requestId | Platform owner | Application detail, review notes, approve/reject controls, and history. |
+| /owner/societies | Platform owner | Searchable society list with status, module summary, and operational stats. |
+| /owner/societies/create | Platform owner | Manual society creation form and initial admin invitation details. |
+| /owner/societies/:societyId | Platform owner | Society profile, status actions, module controls, stats, and audit history. |
+
+### Data tables
+
+#### New table: societyRequests
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies, optional | Set after approval and society creation; absent while request is pending or rejected. |
+| submittedByUserId | Id of users, optional | Set only when the applicant is signed in; do not treat as verified contact ownership by itself. |
+| societyName | String | Applicant-provided name, normalized and length-limited. |
+| requestedSlug | String, optional | A preference only; owner confirms a unique final slug. |
+| city | String | Applicant-provided locality. |
+| address | String, optional | Collect only what is needed for review and setup. |
+| contactName | String | Primary contact display name. |
+| contactEmail | String | Normalized email used for acknowledgement and review. |
+| contactPhone | String, optional | Normalized phone number; access restricted to owners. |
+| status | Pending, approved, rejected | Explicit lifecycle state. |
+| reviewReason | String, optional | Required for rejection and retained for auditability. |
+| reviewedByUserId | Id of users, optional | Platform owner who made the decision. |
+| reviewedAt | ISO UTC string, optional | Decision instant. |
+| createdAt | ISO UTC string | Submission instant. |
+| updatedAt | ISO UTC string | Last state change. |
+
+Indexes: by_status_and_createdAt on status and createdAt; by_contactEmail_and_status on normalized contactEmail and status; by_submittedByUserId on submittedByUserId when present; by_societyId on societyId when present. Society requests are platform-wide records rather than society-scoped records until approval. Access is owner-only except the minimal authorized applicant status query.
+
+#### New table: societyModuleSettings
+
+The existing societyModules core table is the canonical module toggle source. Do not create a duplicate table if the core schema already stores module key, enabled state, and societyId. Add the fields below to the existing table only if they are absent and compatible with the defined schema.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| moduleKey | String union | Stable key for a supported product module. |
+| enabled | Boolean | The authoritative feature-access state. |
+| updatedByUserId | Id of users | Platform owner who changed the setting. |
+| updatedAt | ISO UTC string | Last toggle instant. |
+
+Indexes: by_societyId_and_moduleKey for one module setting per society and key. Enforce uniqueness in the mutation by looking up the indexed pair before insert or patch. Module dependencies are validated server-side before writing.
+
+#### Additional core-table fields
+
+- societies: ensure status, slug, city, createdAt, updatedAt, suspendedAt, suspensionReason, and approvedAt are represented where needed. Use optional additions or a safe backfill if existing documents predate these fields.
+- invites: ensure societyId, email, assigned role, invite token hash or safe token reference, expiry, inviter, acceptedAt, and revocation state exist in the core schema. Never store a reusable plaintext invite secret.
+- auditEvents: ensure platform events can be recorded without a societyId only if the existing design supports platform-wide events; otherwise store platform-level events in the established audit mechanism.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+| --- | --- | --- | --- |
+| owner.requests.list | Query | Platform owner | Return a paginated request queue with approved filters. |
+| owner.requests.get | Query | Platform owner | Read one request and its review history. |
+| owner.requests.getApplicantStatus | Query | Applicant authorized by matching signed-in user or verified contact | Return only the caller's own request status. |
+| owner.requests.approve | Mutation | Platform owner | Atomically approve request, establish society, initialize modules, invite initial admin, and audit the action. |
+| owner.requests.reject | Mutation | Platform owner | Reject request with a required reason and audit the action. |
+| owner.societies.list | Query | Platform owner | Return a paginated society list with bounded operational stats. |
+| owner.societies.get | Query | Platform owner | Return society profile, module states, and summary information. |
+| owner.societies.create | Mutation | Platform owner | Create a society manually, initialize modules, create the initial admin invite, and audit. |
+| owner.societies.setModule | Mutation | Platform owner | Enable or disable a module after checking module dependency rules. |
+| owner.societies.suspend | Mutation | Platform owner | Suspend a society with a required reason and audit event. |
+| owner.societies.reactivate | Mutation | Platform owner | Reactivate a suspended society and audit the change. |
+| owner.societies.getStats | Query | Platform owner | Return bounded counts and last-activity summaries for a society. |
+
+All owner functions require a server-verified platform owner. Society-specific reads additionally resolve the target society and scope all stats by its ID. Owner permission is not inferred from a society membership role.
+
+### Notifications triggered
+
+- New society request: notify platform owners and acknowledge the applicant after successful persistence.
+- Approved request: send the initial society admin invite and notify the applicant of approval without including an invite token in the notification body.
+- Rejected request: send a concise decision notice that does not disclose internal reviewer notes.
+- Manual society creation: send the initial admin invite after the transaction creates the society and invite record.
+- Society suspension/reactivation: notify society admins and record the event in the society audit stream where available.
+- Module changes: notify society admins when a module is disabled or enabled, especially when the change affects visible workflows.
+- Failed email delivery does not roll back an approval or society creation; expose delivery state for retry and never claim an invite was delivered when it was not.
+
+### Edge cases and rules
+
+- Make society slugs unique after normalization. A requested slug collision must lead to an owner-selected alternative, not an ambiguous route.
+- An approval operation must be idempotent. Repeating the same decision must not create duplicate societies, duplicate admin invites, or duplicate module rows.
+- Rejecting an already approved request or approving a rejected request returns CONFLICT unless an explicit owner workflow reopens it.
+- Approval and society creation must not create the admin's user row directly; Hercules Auth synchronization owns user creation. Create an invite, and bind the membership when it is accepted.
+- Module dependencies are an explicit dependency graph. For example, a module that requires society flats cannot be enabled until the society structure prerequisite is met. Do not silently enable dependencies without owner confirmation and a recorded change.
+- Disabling a module blocks all associated server operations immediately but preserves historical records and audit logs.
+- Before disabling a module with unresolved workflows, show the owner the impact and require confirmation. Existing records remain read-only or inaccessible according to module rules, but must not be deleted.
+- Suspended societies cannot use society modules, even when the module toggles remain enabled. Owner console access remains available for reactivation and review.
+- Stats are computed from bounded, indexed queries or maintained summaries; do not full-scan unbounded memberships, flats, or audit history on each dashboard request.
+- Do not expose application contact details to other applicants or society members.
+- Only a platform owner can create or change platform-level settings. Frontend route protection is not a substitute for backend authorization.
+
+### Done criteria
+
+- [ ] Only a platform owner can call owner console functions or view owner routes.
+- [ ] Pending requests can be searched, inspected, approved, and rejected with auditable reasons.
+- [ ] Approval and manual creation establish one society and one initial admin invite without duplicate side effects.
+- [ ] Unique slugs are enforced and route-safe.
+- [ ] Module switches enforce dependency rules and immediately gate backend access.
+- [ ] Suspend and reactivate preserve society history and produce audit events.
+- [ ] Society list stats are society-scoped, bounded, and consistent with the underlying records.
+- [ ] Email failure is visible and does not falsely report successful delivery.
+
+## C. Society setup and members
+
+### Purpose
+
+Let each active society set up its residential structure and build a trustworthy directory of people who live or work there. The module establishes the common flat, membership, invite, and role context required by gate, billing, and helpdesk workflows.
+
+### Features
+
+- Create and manage towers or blocks, floors, and flats with stable labels and optional area in square feet.
+- Support bulk creation from a validated pattern, such as tower names, floor range, and flat numbering pattern; preview generated flats before committing.
+- Prevent duplicate tower names within a society and duplicate flat labels within a tower.
+- Track flat occupancy and resident relationship as owner, tenant, or family, including move-in and move-out dates.
+- Support multiple users per flat where appropriate, with an explicit primary owner or authorized occupant state rather than inferring authority from a name.
+- Invite society admins, read-only admins, residents, security guards, and housekeeping supervisors by email or a society join code.
+- Limit join code use to the society, role policy, expiry or revocation settings, and any required owner approval. Never allow a join code to grant platform-owner access.
+- Provide a join request queue for people using a join code or requested society access; admins approve or reject with a recorded reason.
+- Create and accept invitations through Hercules Auth. The invite links an authenticated email identity to a scoped membership after acceptance.
+- Give society admins tools to change a membership role or revoke access with audit history and clear impact on current sessions.
+- Give residents profile access to view their own profile and update permitted display/contact preferences without changing authorization identity.
+- Provide a society switcher for users with multiple memberships. The selected society only changes the active workspace context; backend checks still verify membership.
+- Show role-based navigation while keeping server authorization authoritative.
+- Provide safe defaults: least privilege, no public member directory, no invite acceptance by a different email unless explicitly verified and allowed.
+- Keep flat, occupant, membership, and invite changes auditable.
+
+### Roles and access
+
+| Role | Access |
+| --- | --- |
+| Platform owner | Manage the society through the owner console; may inspect setup only under explicit platform owner policy. |
+| Society admin | Create towers, floors, flats, bulk-add units, manage invites and join requests, assign permitted society roles, and manage occupancy records. |
+| Admin read-only | View authorized structure and member lists; cannot invite, approve, edit, move occupants, or change roles. |
+| Resident owner | View own flat and profile; manage own permitted household details or initiate an update request according to society policy. |
+| Resident tenant | View own flat and profile; cannot change owner authority or approve another person's membership. |
+| Resident family | View permitted own household and profile details; cannot administer society memberships. |
+| Security guard | View only the minimum resident/flat lookup information needed for gate operations; cannot browse full member records or change occupancy. |
+| Housekeeping supervisor | View assigned operational contact/flat information needed for service work; cannot manage memberships or society structure. |
+
+### User journeys
+
+1. A society admin opens setup and creates a tower or block with a display name.
+2. The admin adds floors and flats individually or chooses bulk generation.
+3. Bulk generation displays a preview of every proposed flat label and flags duplicates or invalid ranges before saving.
+4. The admin confirms the setup and the system creates the structure within the selected society.
+5. The admin invites residents or staff by email and chooses a permitted role and, for residents, a flat and relationship type.
+6. The invited person follows the invite, authenticates with Hercules Auth, confirms the invited email identity, and accepts the membership.
+7. A person with a society join code submits a request; an admin reviews the person's requested role and flat association before approval.
+8. A resident who moves in or out has the occupancy dates updated by an authorized admin, with a reason and audit event.
+9. A user with multiple society memberships chooses a society in the switcher and sees the correct society workspace and role-specific navigation.
+10. A user updates permitted profile information and sees confirmation; authorization identity remains managed by Hercules Auth.
+
+### Screens
+
+| Route path | Who sees it | What is on it |
+| --- | --- | --- |
+| /s/:societySlug/setup | Society admin; read-only view for admin read-only | Setup progress, tower/block list, completeness indicators, and relevant module prerequisites. |
+| /s/:societySlug/setup/towers | Society admin; read-only admin may view | Tower and floor management, creation form, and duplicate checks. |
+| /s/:societySlug/setup/flats | Society admin; read-only admin may view | Flat list with search and filters, individual add, bulk pattern builder, preview, and area field. |
+| /s/:societySlug/members | Society admin; read-only admin; restricted directory view for other roles | Member list, role/status filters, invites, join request counts, and permitted contact detail. |
+| /s/:societySlug/members/invites | Society admin | Invite form, pending/accepted/revoked invite list, resend/revoke actions, and join code management. |
+| /s/:societySlug/members/requests | Society admin; read-only admin may view | Paginated join request queue, requester details, requested role/flat, and approval/rejection actions. |
+| /s/:societySlug/members/:membershipId | Society admin; the member for their own record; read-only admin | Membership details, role, active state, occupancy association, and allowed management actions. |
+| /s/:societySlug/profile | Signed-in member of the society | Current user's profile and society-specific contact/notification preferences. |
+| /s/:societySlug/select | Signed-in user with multiple societies | Accessible society list and current role summary for switching workspace. |
+
+### Data tables
+
+#### New table: societyJoinRequests
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| requesterUserId | Id of users, optional | Set after Hercules Auth identifies a signed-in requester. |
+| requestedEmail | String | Normalized email for invite or join-code flow; restrict visibility. |
+| requestedRole | Supported membership role | Must be one of the society-level roles; never platform owner. |
+| requestedFlatId | Id of flats, optional | Validate same society and eligibility before approval. |
+| relationship | Owner, tenant, family, staff, optional | Resident relationship context; required for resident requests. |
+| joinCodeId | Id of societyJoinCodes, optional | Reference the code used, without storing submitted plaintext code. |
+| status | Pending, approved, rejected, cancelled | Explicit workflow state. |
+| decisionReason | String, optional | Required for rejection when configured; concise and safe to show requester. |
+| reviewedByUserId | Id of users, optional | Society admin who decided. |
+| reviewedAt | ISO UTC string, optional | Decision instant. |
+| createdAt | ISO UTC string | Request creation instant. |
+
+Indexes: by_societyId_and_status_and_createdAt; by_societyId_and_requesterUserId; by_societyId_and_requestedEmail; by_societyId_and_joinCodeId. Every query starts with societyId and applies status or requester constraints before pagination.
+
+#### New table: societyJoinCodes
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| codeHash | String | Store a one-way hash, not plaintext join code. |
+| allowedRole | Supported society role | Limit each code to the configured role category. |
+| expiresAt | ISO UTC string, optional | Server validates expiry at submission. |
+| maxUses | Number, optional | Optional cap; mutation updates usage atomically. |
+| useCount | Number | Increment only when a request is accepted or as documented by the code policy. |
+| requiresApproval | Boolean | Phase 1 default is approval required for resident access. |
+| active | Boolean | Revoked codes are rejected immediately. |
+| createdByUserId | Id of users | Society admin who created the code. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_active; by_societyId_and_codeHash. Never expose codeHash in a query response. Generate codes with secure server-side randomness and show the plaintext only once to an authorized admin.
+
+#### New table: membershipAuditEntries
+
+Use the existing auditEvents core table if its schema supports these events. Create this dedicated table only if the shared audit model cannot represent membership changes without weakening its required fields.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| actorUserId | Id of users | Authenticated actor. |
+| membershipId | Id of memberships | Membership affected. |
+| action | String union | Invite accepted, role changed, revoked, restored, or occupancy updated. |
+| reason | String, optional | Required for sensitive administrative changes where applicable. |
+| occurredAt | ISO UTC string | Event instant. |
+
+Indexes: by_societyId_and_membershipId_and_occurredAt; by_societyId_and_occurredAt.
+
+#### Existing core tables used
+
+- towers: societyId, name, optional floor count; indexes begin with societyId and enforce unique normalized name per society.
+- flats: societyId, towerId, label, floor, optional areaSqFt, and active state; all referenced towers must belong to the same society.
+- flatOccupants: societyId, flatId, userId or invited identity, relationship, move-in date, optional move-out date, and active state. Store calendar dates as YYYY-MM-DD.
+- memberships: societyId, userId, role, active state, invite/join context, and timestamps; index membership lookups by societyId and userId.
+- invites: societyId, normalized email, role, optional flat and relationship, expiry, status, inviter, and acceptance state.
+- users: globally synchronized by Hercules Auth; profile display fields are not authorization identifiers.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+| --- | --- | --- | --- |
+| societyStructure.towers.list | Query | Society admin, admin read-only; limited operational roles | List society towers with bounded floor summaries. |
+| societyStructure.towers.create | Mutation | Society admin | Create a tower after requireMember and structure module authorization. |
+| societyStructure.towers.update | Mutation | Society admin | Update permitted tower details with duplicate checks and audit. |
+| societyStructure.towers.archive | Mutation | Society admin | Archive only when no active flat dependency would be orphaned. |
+| societyStructure.flats.list | Query | Society admin, admin read-only; limited guard lookup where authorized | Paginated flat list with server-applied filters. |
+| societyStructure.flats.create | Mutation | Society admin | Create a single flat and validate tower and labels belong to society. |
+| societyStructure.flats.previewBulk | Query or mutation without writes | Society admin | Validate and return a bounded pattern preview; no records are created. |
+| societyStructure.flats.createBulk | Mutation | Society admin | Revalidate preview inputs and create flats atomically within safe batch limits. |
+| members.invites.create | Mutation | Society admin | Create a role-scoped email invite and dispatch the supported notification. |
+| members.invites.list | Query | Society admin, admin read-only | List invites by status with pagination and limited contact data. |
+| members.invites.revoke | Mutation | Society admin | Revoke a pending invite and audit the action. |
+| members.joinCodes.create | Mutation | Society admin | Create a society-scoped role-limited join code and return plaintext once. |
+| members.joinCodes.revoke | Mutation | Society admin | Deactivate a join code immediately. |
+| members.joinRequests.submit | Mutation | Signed-in user or eligible public join-code applicant | Submit a scoped membership request; validate code and requested role. |
+| members.joinRequests.list | Query | Society admin, admin read-only | List pending and historical requests with pagination. |
+| members.joinRequests.approve | Mutation | Society admin | Approve request, create or activate membership, and link eligible occupant record. |
+| members.joinRequests.reject | Mutation | Society admin | Reject request with an appropriate reason and notify requester. |
+| members.memberships.list | Query | Society admin, admin read-only | List society membership records with role/status filters. |
+| members.memberships.getCurrent | Query | Signed-in member | Return current caller's membership in the resolved society only. |
+| members.memberships.changeRole | Mutation | Society admin | Change a permitted society role; prevent privilege escalation and last-admin lockout. |
+| members.memberships.revoke | Mutation | Society admin | Revoke access while preserving history and required billing/occupancy records. |
+| members.occupancy.moveIn | Mutation | Society admin | Start occupancy with date, relationship, flat validation, and audit event. |
+| members.occupancy.moveOut | Mutation | Society admin | End active occupancy with calendar date and audit event. |
+| members.profile.get | Query | Signed-in member | Return the caller's allowed profile and society-specific preferences. |
+| members.profile.update | Mutation | Signed-in member | Update permitted self-service fields only; do not change role or user identity. |
+| members.societies.listMine | Query | Signed-in user | Return societies and roles the current user may access. |
+
+Every function except public or pre-auth join-code submission resolves the current Hercules Auth identity and checks the exact society membership. Structure functions use the core structure module key. Membership functions use the configured membership/administration module key or shared core policy. Never accept a caller-supplied user ID as proof of identity.
+
+### Notifications triggered
+
+- New email invite: send an invitation containing a single-use or expiring acceptance link; do not include sensitive member directory data.
+- Invite accepted: notify the inviter and society admins with the new member's display name and assigned role.
+- Join request submitted: notify society admins and show the request in the approval queue.
+- Join request approved or rejected: notify the requester, with minimal reason details and a link to the society workspace when approved.
+- Role changed or membership revoked: notify the affected member and record the actor and reason.
+- Move-in or move-out: notify affected flat occupants and relevant society administrators according to society notification preferences.
+- Join-code creation and revocation: confirmation to the creating admin; never send the plaintext code to broad member lists by default.
+- Email failures remain visible in invite delivery status and do not create phantom accepted memberships.
+
+### Edge cases and rules
+
+- Bulk flat generation must enforce a safe maximum per request and report invalid labels before writing. If a society needs more than one safe batch, provide a bounded continuation workflow rather than an oversized transaction.
+- Flat labels are unique within a tower; tower names are unique within a society after normalization. Preserve the originally entered display form where useful.
+- Reject cross-society tower, flat, user, invite, join-code, and membership references with NOT_FOUND or FORBIDDEN without disclosing foreign records.
+- A join code must be scoped to one society, role-limited, optionally use-limited, revocable, and checked for expiry on the server.
+- Join code use and max-use enforcement must be atomic to prevent concurrent requests exceeding the cap.
+- Email invites must expire, be revocable, and be accepted only by the matching verified email unless an explicit owner-approved exception is implemented.
+- A resident relationship is owner, tenant, or family; it does not itself confer admin permissions. Only the membership role grants society permissions.
+- Do not permit changing the final active society admin to a non-admin or revoking the final active admin without first establishing another active admin.
+- A resident cannot make themselves an owner of a flat through profile editing. Owner authority requires an authorized admin decision and auditable evidence or approval policy.
+- Do not erase an occupancy row on move-out. Close it with a calendar date and preserve prior history.
+- Profile updates cannot modify Hercules Auth identity, email verification state, role, membership status, or a different user's record.
+- A user without a membership sees an access-request or no-access state, not an empty society dashboard.
+- A society switcher only lists the current user's active memberships. Switching society does not carry permissions from the previously selected society.
+- Staff views should minimize resident personal information; guards see only data needed to locate and contact the relevant flat.
+
+### Done criteria
+
+- [ ] Society admins can set up towers, floors, and flats individually or with a validated bulk pattern.
+- [ ] Every structure query and write is scoped to the resolved society and prevents cross-society references.
+- [ ] Invites support the required society-level roles and verify the intended email at acceptance.
+- [ ] Join codes are hashed at rest, role-limited, revocable, and checked for expiry/use limits.
+- [ ] Join requests can be approved or rejected with notifications and audit history.
+- [ ] Memberships support multiple societies per user and the workspace switcher shows only authorized societies.
+- [ ] Owner, tenant, and family relationship context is distinct from authorization role.
+- [ ] Move-in and move-out preserve history and use local calendar dates.
+- [ ] Role-based navigation is paired with backend authorization and least-privilege staff data.
+- [ ] The last active society admin cannot be removed accidentally.
+
+## D. Visitor and gate management
+
+### Purpose
+
+Help security teams process visitors quickly while giving residents a clear approval choice and giving society administrators an auditable view of gate activity. The guard interface is optimized for a phone or tablet at an entrance, with a deliberate fallback when a resident does not respond.
+
+### Features
+
+- Guard landing screen shows an obvious visitor entry action, searchable flat selection, current pending approvals, and quick delivery/cab entry.
+- Log a visitor with name, phone, optional photo, purpose, flat, arrival time, and guard identity. Validate that the selected flat belongs to the active society.
+- Capture a visitor photo only after the guard has a clear operational reason and follows society privacy policy; store end-user uploads in Convex File Storage.
+- Send a live resident approval request to eligible occupants of the selected flat, with approve and deny actions and a server-validated response window.
+- Display pending, approved, denied, timed-out, and fallback-call states clearly to the guard.
+- After timeout, offer a documented call fallback: guard may call the resident using authorized contact data and record the call outcome. No response must not silently become an approval.
+- Permit a resident or authorized admin to pre-approve a guest pass with a six-digit code, intended flat, guest name or optional label, purpose, and validity window.
+- Validate guest pass code, society, flat, active state, and time window on the server. Avoid revealing pass validity to an unauthenticated person through a public endpoint.
+- Support frequent and recurring guests with explicit resident/admin creation, allowed time windows or days, revocation, and a current validity state.
+- Support quick entry for delivery and cab visitors, including classification, intended flat when known, and optional leave-at-gate handling.
+- Allow leave-at-gate for a delivery when society policy permits; record recipient/flat, item description, time, and the guard who accepted custody.
+- Track daily help entry and exit with person, employer/flat association where applicable, and simple attendance events; this is not payroll or biometric attendance.
+- Provide check-out for visitor records and clear duplicate-entry handling.
+- Show a visitor log with filters for date range, flat, visitor category, status, and guard; apply filters before pagination.
+- Provide a basic guard emergency alert with category, location/flat context, timestamp, and notification to configured society admins. Do not imply direct emergency-service dispatch.
+- Protect photo and phone access by role and retention policy. Provide audit history for approval decisions and sensitive record changes.
+
+### Roles and access
+
+| Role | Access |
+| --- | --- |
+| Platform owner | No routine visitor-log access through the owner console; access only under explicit support policy and audited operations. |
+| Society admin | View and filter all society visitor activity, configure policy and notification recipients, manage passes, and review emergency alerts. |
+| Admin read-only | View visitor logs and status without approving, editing, exporting sensitive photos, or changing policy unless explicitly granted. |
+| Resident owner | Approve/deny visitors for their authorized flat, create and revoke guest passes, and view activity for their household according to policy. |
+| Resident tenant | Approve/deny for the authorized occupied flat and create passes if society policy permits. |
+| Resident family | Approve/deny only when linked as an authorized occupant; create passes only when policy permits. |
+| Security guard | Create visitor and delivery entries, process gate workflow, perform fallback call, record check-out, and raise an emergency alert. Cannot self-approve. |
+| Housekeeping supervisor | No general visitor log access; may see only relevant daily-help entry information when assigned and authorized. |
+
+### User journeys
+
+1. A guard selects new visitor and enters the visitor's name, phone, purpose, and destination flat.
+2. The guard optionally captures a photo in line with society policy and confirms the entry.
+3. The system creates a pending entry and notifies eligible residents of that flat.
+4. A resident opens the request and approves or denies it; the guard screen updates with the decision.
+5. If no one responds within the configured timeout, the guard sees a timed-out state and can call an authorized resident contact.
+6. The guard records the call result. Access is allowed only when the configured approval policy is satisfied; timeout alone is not approval.
+7. When the visitor leaves, the guard or permitted staff marks the visit checked out.
+8. A resident creates a guest pass, chooses a validity window, and shares its six-digit code with the guest.
+9. The guard validates the code through the protected gate workflow, confirms the intended visit, and marks entry; the code is not accepted outside its window.
+10. A delivery arrives and the guard records a quick entry or selects leave-at-gate, then marks handoff when completed.
+11. A guard records a daily-help entry and exit using the person record or an authorized lookup.
+12. If an emergency occurs, the guard raises an alert and the relevant society admins receive an immediate notification.
+13. An admin reviews the filtered visitor log and exports only the permitted fields for a defined operational purpose.
+
+### Screens
+
+| Route path | Who sees it | What is on it |
+| --- | --- | --- |
+| /s/:societySlug/gate | Security guard; society admin | Mobile-first gate dashboard, pending work, new visitor, quick entry, and emergency action. |
+| /s/:societySlug/gate/entry | Security guard | Visitor details, flat lookup, optional photo, purpose, and submit state. |
+| /s/:societySlug/gate/entries/:entryId | Guard, authorized resident, society admin | Visitor detail, approval state, call fallback, check-out, and permitted audit information. |
+| /s/:societySlug/visitors | Society admin; admin read-only; resident household-filtered view | Paginated log with date, flat, category, status, and guard filters. |
+| /s/:societySlug/visitors/passes | Resident household; society admin | Guest passes, create form, six-digit code display once, validity, and revoke action. |
+| /s/:societySlug/visitors/passes/validate | Security guard | Protected code entry and minimal validity/flat confirmation result. |
+| /s/:societySlug/visitors/daily-help | Security guard; authorized supervisor/admin | Daily-help entry and exit list with current presence and authorized flat association. |
+| /s/:societySlug/visitors/emergencies | Security guard; society admin; admin read-only | Open and historical alerts, location, severity/category, response note, and status. |
+
+### Data tables
+
+#### New table: visitorEntries
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| flatId | Id of flats, optional | Required for resident visitor approval; optional only for approved quick-entry policy. |
+| entryType | Visitor, delivery, cab, daily_help | Classification controls required fields and workflow. |
+| visitorName | String, optional | Required for standard visitor; use a minimal label for quick entry when allowed. |
+| phone | String, optional | Normalize and restrict access; avoid retaining longer than society policy requires. |
+| purpose | String, optional | Length-limited; required for standard visitor workflow. |
+| photoStorageId | Storage ID, optional | Convex File Storage reference; only access through authorized URL resolution. |
+| status | Pending, approved, denied, timed_out, entered, checked_out, left_at_gate, cancelled | Explicit server-controlled lifecycle. |
+| approvalDeadline | ISO UTC string, optional | Server-calculated timeout instant. |
+| approvedByMembershipId | Id of memberships, optional | Validate same society and eligible flat occupancy. |
+| createdByMembershipId | Id of memberships | Guard or authorized actor. |
+| enteredAt | ISO UTC string, optional | Gate entry time. |
+| checkedOutAt | ISO UTC string, optional | Gate exit time. |
+| callOutcome | String union, optional | No answer, approved verbally, denied verbally, or other controlled result. |
+| leaveAtGate | Boolean | Marks delivery custody flow, not visitor admission. |
+| itemDescription | String, optional | Required only for leave-at-gate record. |
+| createdAt | ISO UTC string | Creation instant. |
+| updatedAt | ISO UTC string | Last state transition. |
+
+Indexes: by_societyId_and_createdAt; by_societyId_and_status_and_createdAt; by_societyId_and_flatId_and_createdAt; by_societyId_and_entryType_and_createdAt; by_societyId_and_phone_and_createdAt when phone lookup is needed. Filter and paginate within society.
+
+#### New table: visitorPasses
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| flatId | Id of flats | Destination flat; must belong to society. |
+| codeHash | String | Hash of the six-digit code; plaintext shown to creator once only. |
+| guestLabel | String, optional | Guest name or label; minimize personal data. |
+| purpose | String, optional | Visit purpose. |
+| validFrom | ISO UTC string | Inclusive start instant. |
+| validUntil | ISO UTC string | Exclusive end instant; must follow validFrom. |
+| recurrence | Object or optional rule fields | Only bounded recurring pattern supported in Phase 1; specify allowed days and time window, no arbitrary user code. |
+| status | Active, revoked, expired, exhausted | Server-controlled state. |
+| maxUses | Number, optional | Optional cap; updates must be atomic. |
+| useCount | Number | Count successful validations/entries under the documented policy. |
+| createdByMembershipId | Id of memberships | Authorized flat occupant or society admin. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_flatId_and_status; by_societyId_and_codeHash; by_societyId_and_validUntil_and_status.
+
+#### New table: visitorPassUses
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| passId | Id of visitorPasses | Validate same society. |
+| visitorEntryId | Id of visitorEntries, optional | Associated entry when a pass is used at gate. |
+| guardMembershipId | Id of memberships | Guard who validated the pass. |
+| usedAt | ISO UTC string | Server time of successful use. |
+| outcome | String union | Entered, denied, or validation-only as explicitly defined. |
+
+Indexes: by_societyId_and_passId_and_usedAt; by_societyId_and_guardMembershipId_and_usedAt.
+
+#### New table: dailyHelpVisits
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| flatId | Id of flats, optional | Associated flat when known and authorized. |
+| personName | String | Minimum name needed to distinguish the person. |
+| phone | String, optional | Restricted contact field. |
+| employerOrService | String, optional | Optional household/service context. |
+| entryAt | ISO UTC string | Entry instant. |
+| exitAt | ISO UTC string, optional | Exit instant. |
+| recordedByMembershipId | Id of memberships | Guard or authorized supervisor. |
+| status | Inside, exited, corrected | Explicit presence state. |
+
+Indexes: by_societyId_and_status_and_entryAt; by_societyId_and_flatId_and_entryAt; by_societyId_and_personName_and_entryAt.
+
+#### New table: gateEmergencyAlerts
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| category | String union | Medical, safety, fire, security, or other controlled category. |
+| description | String | Short operational detail; avoid unnecessary personal data. |
+| flatId | Id of flats, optional | Validate same society if provided. |
+| locationLabel | String, optional | Gate, tower, floor, or shared area. |
+| status | Open, acknowledged, resolved | Controlled state. |
+| createdByMembershipId | Id of memberships | Guard or authorized staff. |
+| acknowledgedByMembershipId | Id of memberships, optional | Admin or designated responder. |
+| resolutionNote | String, optional | Restricted operational note. |
+| createdAt | ISO UTC string | Alert instant. |
+| resolvedAt | ISO UTC string, optional | Resolution instant. |
+
+Indexes: by_societyId_and_status_and_createdAt; by_societyId_and_createdAt.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+| --- | --- | --- | --- |
+| visitors.entries.create | Mutation | Security guard; authorized admin | Create visitor, delivery, cab, or daily-help entry with society, flat, and field validation. |
+| visitors.entries.get | Query | Guard, relevant flat occupant, society admin, admin read-only | Return a record only when the caller's role and household scope permit it. |
+| visitors.entries.list | Query | Society admin, admin read-only; resident household subset; guard current-shift subset | Paginate society-scoped visitor history with server-side filters. |
+| visitors.entries.approve | Mutation | Eligible flat occupant; authorized society admin | Approve a pending visitor request and record actor. |
+| visitors.entries.deny | Mutation | Eligible flat occupant; authorized society admin | Deny a pending visitor request and record actor/reason if provided. |
+| visitors.entries.recordCallOutcome | Mutation | Security guard | Record fallback-call result without turning timeout or no-answer into approval. |
+| visitors.entries.markEntered | Mutation | Security guard; authorized admin | Record gate entry after policy-required approval. |
+| visitors.entries.checkOut | Mutation | Security guard; authorized admin | Mark visitor checked out and preserve prior state. |
+| visitors.entries.markLeaveAtGate | Mutation | Security guard | Record delivery custody without granting visitor access. |
+| visitors.passes.create | Mutation | Authorized flat occupant; society admin | Create a time-bounded or supported recurring guest pass. |
+| visitors.passes.revoke | Mutation | Pass creator in same household; society admin | Revoke an active pass immediately. |
+| visitors.passes.validate | Mutation | Security guard | Validate code and validity window without exposing code/pass enumeration data. |
+| visitors.passes.list | Query | Pass creator, authorized household, society admin | List passes with permitted scope and status filters. |
+| visitors.dailyHelp.recordEntry | Mutation | Security guard | Create a daily-help presence record. |
+| visitors.dailyHelp.recordExit | Mutation | Security guard; authorized supervisor | Close an active visit with server timestamp. |
+| visitors.dailyHelp.list | Query | Guard, authorized supervisor, society admin | Return only current or historical records permitted to that role. |
+| visitors.emergencies.create | Mutation | Security guard; authorized society admin | Raise an emergency alert and notify configured responders. |
+| visitors.emergencies.list | Query | Security guard, society admin, admin read-only | Return alerts with filters and role-limited sensitive detail. |
+| visitors.emergencies.acknowledge | Mutation | Society admin; designated responder | Record acknowledgement and actor. |
+| visitors.emergencies.resolve | Mutation | Society admin; designated responder | Resolve alert with note and timestamp. |
+
+All functions call requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "visitors") or the configured visitor/gate module key. Validate flat, pass, entry, and membership references against that society. Residents cannot act on another flat unless authorized as an occupant or explicitly delegated.
+
+### Notifications triggered
+
+- New visitor approval request: notify eligible flat occupants through in-app notifications and supported email preferences; do not include unnecessary visitor phone/photo data in email.
+- Resident approval or denial: update the guard's live view and notify the requesting guard interface.
+- Timeout: update status and show the call fallback; do not create an approval notification.
+- Pass created: show the six-digit code once to the creator; optional share action is user initiated. Notify household members only if policy requires it.
+- Pass revoked or used: notify the creator and optionally the household according to preferences.
+- Delivery left at gate: notify the intended flat occupants with item description and pickup location when provided.
+- Emergency alert: immediately notify configured society admins and designated responders; include location and category, not unnecessary personal profile data.
+- Emergency acknowledged/resolved: notify the alert creator and relevant responders.
+- Daily-help entry/exit: optional household alert controlled by society policy and resident preference.
+
+### Edge cases and rules
+
+- The server sets creation, approval, entry, check-out, use, and alert timestamps. Do not trust client time for ordering or validity.
+- Approval deadline expiration is enforced when reading or mutating; a stale pending state must not permit entry after the deadline.
+- A no-response timeout is not an approval. A guard's verbal-call outcome is recorded distinctly and may proceed only when society policy permits that explicit path.
+- A six-digit code has a small search space. Store only a hash, limit repeated failed attempts per guard/session, avoid revealing whether a code exists, and rate-limit validation.
+- Use enough server-side entropy and scoped lookup strategy to avoid accidental collisions within active society passes. Do not treat code as a globally unique identity.
+- Recurring passes are limited to explicit supported day/time rules and must have an end date. Reject unbounded recurring passes.
+- Prevent concurrent pass-use requests from exceeding maxUses. Record pass use and entry linkage atomically where possible.
+- The same visitor should not produce accidental duplicate pending entries for the same flat in a short window; offer a duplicate warning while preserving a guard's ability to create a legitimate separate visit.
+- A checked-out or denied entry cannot be approved or checked in again by reusing an old state. Create a new entry for a new visit.
+- A delivery marked leave-at-gate is not a visitor approval and must not be reported as a resident-approved entry.
+- Photo uploads must validate file type and size, use Convex File Storage, and avoid public URL exposure. Restrict access and apply configurable retention; do not automatically delete until a retention policy is defined.
+- Resident approval notifications are sent only to current authorized occupants for that flat. Former occupants and moved-out residents do not receive requests.
+- Guard data access is limited to active society and authorized operational scope; changing society or role invalidates access on subsequent backend calls.
+- Emergency alerts are not a substitute for emergency services. Show that alerts notify society responders only.
+- Disabled visitor module or suspended society blocks creation, approval, pass validation, and history access according to platform policy. Never allow a cached client screen to bypass the backend check.
+- Keep sensitive visitor contact and photo data out of broad exports by default. Exports require an authorized role and a defined set of permitted fields.
+
+### Done criteria
+
+- [ ] Guards can create all supported entry types using a mobile-friendly workflow.
+- [ ] Visitor approval reaches eligible residents and results update live for the guard.
+- [ ] Timeout and call fallback remain distinct from approval; no-answer never grants access by default.
+- [ ] Six-digit passes enforce society, flat, role, status, time window, and use limits server-side.
+- [ ] Recurring guests have bounded rules and revocation.
+- [ ] Delivery quick entry and leave-at-gate custody are represented separately from visitor admission.
+- [ ] Daily-help entry and exit have an auditable presence state.
+- [ ] Guards can check out visitors and authorized staff can filter and paginate logs.
+- [ ] Emergency alerts notify configured responders and support acknowledgement/resolution.
+- [ ] Phone/photo fields are protected by role and access rules, and no cross-society reads are possible.
+
+## E. Maintenance billing
+
+### Purpose
+
+Give society administrators a consistent way to define maintenance charges, prepare monthly bills per flat, record payments received outside Nestora, issue receipts, and show residents their balances. Phase 1 is a manual recordkeeping and dues-transparency workflow; Nestora does not move money.
+
+### Features
+
+- Create charge heads such as monthly maintenance, sinking fund, parking, water, or other society-defined items.
+- Configure billing rules by fixed amount per flat, area in square feet, or flat type. Store rates and calculated amounts as integer paise in INR.
+- Define billing cycles with period start/end dates, issue date, due date, and a clear cycle state.
+- Preview the calculated bill for a sample of flats and show the input basis before generation.
+- Generate monthly bills for eligible active flats with a unique bill number sequence scoped to the society and cycle policy.
+- Record charge line items and calculation snapshot on each bill so later rule changes do not rewrite historical bills.
+- Configure late fee rules, including fixed or percentage policy only where precision is defined, grace period, and maximum charge. Apply them transparently and avoid compounding unless explicitly configured.
+- Record manual payments by cash, bank transfer, cheque, or UPI reference. Capture received date, reference, notes, recorder, and amount in paise.
+- Support partial payments and allocate each payment across an outstanding bill or permitted resident credit balance.
+- Issue a receipt PDF for each recorded payment using a generated document stored through supported file storage. Receipts identify the society, bill, amount, method, reference, receipt number, and recorded date.
+- Maintain a resident credit balance when a payment exceeds the current due only after an authorized admin confirms the allocation policy.
+- Present resident dues, bill history, line items, payments, credits, due dates, and receipt downloads for the resident's authorized flat(s).
+- Provide a defaulter report for authorized admins with date/cycle filters and overdue balance; apply server-side calculations from recorded bills and allocations.
+- Export filtered bills, payment records, and defaulter rows to CSV with stable column names and appropriate privacy controls.
+- Allow cancel or adjustment of a bill only with a required reason, authorization, and audit event. Preserve the original record and adjustment trail.
+- Allow correction entries rather than destructive edits to settled financial records.
+- Prevent duplicate monthly bill generation for the same active flat and cycle; make generation idempotent.
+- Clearly label all payment entries as manually recorded, not processor-verified or automatically reconciled.
+
+### Roles and access
+
+| Role | Access |
+| --- | --- |
+| Platform owner | No routine society finance access through the owner console; platform support access only under explicit policy and audit. |
+| Society admin | Configure charge heads, rules, cycles, generate bills, record payments, issue receipts, view defaulters, export, and approve adjustments. |
+| Admin read-only | View bills, payment history, reports, and receipts; cannot edit, generate, cancel, record payments, or export unless explicitly granted. |
+| Resident owner | View bills and payments for authorized owner-linked flat(s), download receipts, and report an issue; cannot alter ledger records. |
+| Resident tenant | View bills assigned to their authorized occupancy according to society policy; cannot see unrelated flats or alter ledger records. |
+| Resident family | View billing details only if explicitly allowed by the flat's billing access policy; cannot record or edit payments. |
+| Security guard | No billing access. |
+| Housekeeping supervisor | No billing access. |
+
+### User journeys
+
+1. A society admin creates charge heads and chooses a billing basis for each item.
+2. The admin configures a cycle with period, issue date, due date, and late-fee policy.
+3. The admin previews charges for representative flats and checks area, flat type, and fixed amount inputs.
+4. The admin generates bills for the cycle; the server assigns bill numbers and creates one bill per eligible flat without duplicates.
+5. A resident opens dues, reviews line items and due date, and downloads a bill or prior receipt.
+6. A resident pays the society outside Nestora using an accepted method.
+7. An authorized admin verifies the payment against society records, enters amount, method, reference, and received date, and allocates it to the correct bill.
+8. The system recalculates outstanding balance and creates a receipt record; the resident can download the PDF.
+9. A partial payment leaves the remaining balance due. An overpayment follows the configured credit policy and is never silently discarded.
+10. An admin reviews the defaulter report, filters by cycle and overdue age, and exports permitted rows.
+11. If a bill is incorrect, the admin cancels or adjusts it with a reason and creates a traceable correction without erasing the original history.
+
+### Screens
+
+| Route path | Who sees it | What is on it |
+| --- | --- | --- |
+| /s/:societySlug/maintenance | Society admin; admin read-only | Billing overview, current cycle, outstanding summary, action shortcuts, and recent payment activity. |
+| /s/:societySlug/maintenance/charge-heads | Society admin; read-only admin | Charge head list, billing basis, status, and configuration forms. |
+| /s/:societySlug/maintenance/rules | Society admin; read-only admin | Fixed, area-based, and flat-type rules with validation and sample calculations. |
+| /s/:societySlug/maintenance/cycles | Society admin; read-only admin | Cycle list, schedule dates, generation status, and cycle detail links. |
+| /s/:societySlug/maintenance/cycles/:cycleId/generate | Society admin | Eligibility summary, preview, duplicate check, confirmation, progress, and result counts. |
+| /s/:societySlug/maintenance/bills | Society admin; admin read-only; resident household-filtered view | Searchable and paginated bills with role-appropriate filters and fields. |
+| /s/:societySlug/maintenance/bills/:billId | Society admin; read-only admin; authorized resident | Bill line items, balances, payment allocations, receipt links, and permitted actions. |
+| /s/:societySlug/maintenance/payments | Society admin; admin read-only | Manual payment ledger, filters, allocation details, and receipt actions. |
+| /s/:societySlug/maintenance/payments/record | Society admin | Payment capture form and bill/flat allocation preview. |
+| /s/:societySlug/maintenance/defaulters | Society admin; admin read-only | Overdue balances, selected cycle, filters, and CSV export. |
+| /s/:societySlug/dues | Authorized resident household | Resident bills, amount due, due dates, payment history, credits, and receipts. |
+
+### Data tables
+
+#### New table: maintenanceChargeHeads
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| name | String | Society-defined display name, unique among active heads after normalization. |
+| description | String, optional | Short explanation shown on bills. |
+| basis | FixedPerFlat, PerSquareFoot, FlatType | Calculation mode. |
+| amountPaise | Number, optional | Fixed amount or per-unit rate in integer paise. |
+| flatTypeRates | Array of bounded rate objects, optional | Use only a bounded configured flat-type list; each amount is integer paise. |
+| active | Boolean | Inactive heads cannot be applied to new cycles but remain on historical bills. |
+| createdByUserId | Id of users | Authorized admin. |
+| createdAt | ISO UTC string | Creation instant. |
+| updatedAt | ISO UTC string | Last change. |
+
+Indexes: by_societyId_and_active; by_societyId_and_name. Validate uniqueness and positive/nonnegative values based on charge policy.
+
+#### New table: maintenanceBillingRules
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| chargeHeadId | Id of maintenanceChargeHeads | Must belong to society. |
+| appliesToFlatType | String, optional | Used by flat-type rules. |
+| amountPaise | Number | Integer rate or fixed charge in INR paise. |
+| effectiveFrom | YYYY-MM-DD | Local society billing date. |
+| effectiveUntil | YYYY-MM-DD, optional | Inclusive or exclusive semantics must be fixed and documented; prefer exclusive. |
+| active | Boolean | Rule selected for a cycle only when active and effective. |
+| createdByUserId | Id of users | Admin who configured the rule. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_chargeHeadId_and_effectiveFrom; by_societyId_and_appliesToFlatType_and_effectiveFrom.
+
+#### New table: maintenanceBillingCycles
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| name | String | Human-readable cycle label. |
+| periodStart | YYYY-MM-DD | Local calendar start. |
+| periodEnd | YYYY-MM-DD | Local calendar end. |
+| issueDate | YYYY-MM-DD | Local calendar date. |
+| dueDate | YYYY-MM-DD | Must not precede issueDate unless policy explicitly allows it. |
+| status | Draft, ready, generating, generated, closed, cancelled | Controlled state; generation state prevents duplicate runs. |
+| billNumberPrefix | String, optional | Society-configured human-readable prefix. |
+| nextBillSequence | Number | Monotonic counter used under mutation transaction. |
+| lateFeeRule | Bounded rule object, optional | Fixed or defined percentage with grace period and cap. |
+| createdByUserId | Id of users | Admin who created the cycle. |
+| generatedAt | ISO UTC string, optional | Completion time. |
+| createdAt | ISO UTC string | Creation instant. |
+
+Indexes: by_societyId_and_periodStart; by_societyId_and_status_and_periodStart. Prevent overlapping or duplicate cycle keys according to society billing policy.
+
+#### New table: maintenanceBills
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| cycleId | Id of maintenanceBillingCycles | Must belong to society. |
+| flatId | Id of flats | Must belong to society and be eligible for the cycle. |
+| billNumber | String | Unique within society, assigned transactionally from cycle sequence. |
+| status | Issued, partially_paid, paid, overdue, cancelled, adjusted | Derived transitions are controlled by backend operations. |
+| subtotalPaise | Number | Sum of immutable line snapshots, integer paise. |
+| lateFeePaise | Number | Snapshot value; no floating point. |
+| totalPaise | Number | Subtotal plus applicable fee. |
+| allocatedPaise | Number | Amount allocated to this bill. |
+| balancePaise | Number | Nonnegative outstanding amount after eligible credits/allocations. |
+| dueDate | YYYY-MM-DD | Snapshot from cycle. |
+| adjustmentReason | String, optional | Required for adjustment/cancellation. |
+| createdByUserId | Id of users | Bill generation actor. |
+| issuedAt | ISO UTC string | Issue instant. |
+| createdAt | ISO UTC string | Record creation instant. |
+
+Indexes: by_societyId_and_cycleId_and_flatId; by_societyId_and_billNumber; by_societyId_and_flatId_and_dueDate; by_societyId_and_status_and_dueDate. Enforce one active bill per society/cycle/flat.
+
+#### New table: maintenanceBillLines
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| billId | Id of maintenanceBills | Must belong to society. |
+| chargeHeadId | Id of maintenanceChargeHeads, optional | May be absent only for an explicitly defined adjustment line. |
+| chargeNameSnapshot | String | Immutable name shown on historical bill. |
+| basisSnapshot | String | Fixed, per square foot, flat type, late fee, or adjustment. |
+| quantity | Number | Integer or precisely defined scaled quantity; area precision policy is explicit. |
+| ratePaise | Number | Integer paise rate. |
+| amountPaise | Number | Rounded once using documented INR paise rounding. |
+| description | String, optional | Immutable line description. |
+
+Indexes: by_societyId_and_billId; by_societyId_and_chargeHeadId_and_billId.
+
+#### New table: maintenancePayments
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| flatId | Id of flats | Payer account/flat; must belong to society. |
+| amountPaise | Number | Positive integer amount actually recorded as received. |
+| method | Cash, bank, cheque, UPI_reference | Manual method only. |
+| reference | String, optional | Bank, cheque, or UPI reference; never store credentials or full account details. |
+| receivedDate | YYYY-MM-DD | Calendar date recorded as received. |
+| recordedByUserId | Id of users | Society admin who entered payment. |
+| note | String, optional | Restricted and length-limited. |
+| status | Recorded, reversed, adjusted | Corrections preserve original payment and audit history. |
+| receiptNumber | String | Unique within society under a transactionally allocated sequence. |
+| receiptStorageId | Storage ID, optional | Generated receipt PDF in Convex File Storage. |
+| createdAt | ISO UTC string | Record instant. |
+
+Indexes: by_societyId_and_flatId_and_receivedDate; by_societyId_and_receiptNumber; by_societyId_and_status_and_receivedDate.
+
+#### New table: maintenanceAllocations
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| paymentId | Id of maintenancePayments | Payment must belong to society. |
+| billId | Id of maintenanceBills, optional | Null/absent when allocated to resident credit rather than a bill. |
+| flatId | Id of flats | Must match payment and bill flat under Phase 1 policy. |
+| amountPaise | Number | Positive integer allocation; total allocations cannot exceed payment amount. |
+| allocatedByUserId | Id of users | Authorized society admin. |
+| allocatedAt | ISO UTC string | Allocation instant. |
+
+Indexes: by_societyId_and_paymentId; by_societyId_and_billId; by_societyId_and_flatId_and_allocatedAt.
+
+#### New table: maintenanceAdjustments
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| billId | Id of maintenanceBills | Bill must belong to society. |
+| amountPaise | Number | Signed integer adjustment or explicit credit/debit direction; use one documented representation. |
+| reason | String | Required human-readable reason. |
+| createdByUserId | Id of users | Authorized admin. |
+| createdAt | ISO UTC string | Adjustment instant. |
+
+Indexes: by_societyId_and_billId_and_createdAt; by_societyId_and_createdAt.
+
+#### New table: maintenanceSequences
+
+Use only if a sequence counter is not already safely stored on a society or cycle document. It must be updated transactionally and scoped to the society.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| sequenceType | Bill or receipt | Counter category. |
+| currentValue | Number | Monotonic integer counter; never decrement or reuse. |
+| updatedAt | ISO UTC string | Last allocated time. |
+
+Indexes: by_societyId_and_sequenceType; enforce exactly one counter per society and sequence type.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+| --- | --- | --- | --- |
+| maintenance.chargeHeads.list | Query | Society admin, admin read-only | List configured charge heads. |
+| maintenance.chargeHeads.create | Mutation | Society admin | Create a charge head with valid basis and integer paise rates. |
+| maintenance.chargeHeads.update | Mutation | Society admin | Change future billing configuration without rewriting historical bill snapshots. |
+| maintenance.chargeHeads.archive | Mutation | Society admin | Disable head for future cycles while preserving prior records. |
+| maintenance.rules.list | Query | Society admin, admin read-only | List effective-dated billing rules. |
+| maintenance.rules.save | Mutation | Society admin | Create or update a future-effective rule with overlap validation. |
+| maintenance.cycles.list | Query | Society admin, admin read-only | Paginated cycle list. |
+| maintenance.cycles.create | Mutation | Society admin | Create cycle with validated dates, status, and fee policy. |
+| maintenance.cycles.preview | Query | Society admin, admin read-only | Calculate bounded preview values without writing bills. |
+| maintenance.cycles.generateBills | Mutation or bounded scheduled continuation only if approved | Society admin | Generate one bill per eligible flat using immutable snapshots and idempotent sequence allocation. |
+| maintenance.bills.list | Query | Society admin, admin read-only, authorized resident subset | Paginated bills with server-side scope and filters. |
+| maintenance.bills.get | Query | Society admin, admin read-only, authorized flat occupant | Read bill and line snapshots within authorized flat scope. |
+| maintenance.bills.cancel | Mutation | Society admin | Cancel an eligible bill with required reason and audit trail. |
+| maintenance.bills.adjust | Mutation | Society admin | Add a correction record/line with required reason; preserve original bill. |
+| maintenance.payments.record | Mutation | Society admin | Record a positive manual receipt and initial payment details. |
+| maintenance.payments.allocate | Mutation | Society admin | Allocate payment across bill(s) or permitted flat credit without exceeding amount. |
+| maintenance.payments.reverse | Mutation | Society admin | Reverse a mistaken payment with reason and compensating ledger entries. |
+| maintenance.payments.list | Query | Society admin, admin read-only, authorized resident subset | Paginated payment and receipt history. |
+| maintenance.receipts.generate | Action | Society admin; authorized resident for own receipt | Generate receipt PDF from authorized payment data and store it in Convex File Storage. |
+| maintenance.receipts.getDownloadUrl | Query or action | Society admin, admin read-only, authorized payer | Resolve a short-lived authorized download path without exposing storage IDs broadly. |
+| maintenance.dues.getMine | Query | Signed-in authorized resident | Return current caller's accessible flat dues, bills, credits, and payment history. |
+| maintenance.reports.defaulters | Query | Society admin, admin read-only | Paginated overdue balances filtered by cycle/date and role. |
+| maintenance.exports.csv | Action | Society admin; admin read-only only if granted | Build a bounded filtered CSV with permitted columns and audit export. |
+
+All billing functions call requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "maintenance_billing"). Validate that bills, payments, cycles, rules, charge heads, allocations, and flats belong to the same society. Resident reads are scoped from the authenticated user's active flat occupancy or explicit billing access, never from a client-supplied flat alone.
+
+### Notifications triggered
+
+- Cycle published and bills generated: notify occupants with their bill total, due date, and a secure workspace link.
+- Payment manually recorded: notify the authorized household and provide receipt access after receipt generation succeeds.
+- Partial payment: notify with amount received and remaining balance, without suggesting the balance is settled.
+- Late fee applied or bill becomes overdue: notify according to society-configured notice policy, with clear calculation and due date.
+- Bill cancelled or adjusted: notify affected occupants with reason and updated balance; do not send if the operation is rolled back.
+- Receipt generation failure: show a retryable state to the admin and do not claim a PDF is available.
+- Export completed: notify the requesting admin in-app and record the export action; never email an unprotected file link.
+
+### Edge cases and rules
+
+- All rupee values are integer paise. Reject non-integer or negative payment amounts and use a documented rounding rule for area-based calculations.
+- Fixed, area-based, and flat-type amounts are calculated from rule snapshots effective for the billing period. Changing a rule does not alter generated bills.
+- Decide and document the area precision policy, such as integer square feet or a fixed decimal scale, and convert the final charge to paise exactly once.
+- Bill numbering is unique and monotonic within the configured scope. Allocate numbers transactionally so concurrent generation cannot duplicate numbers.
+- Generation is idempotent for a society and cycle. A retry returns existing bills or continues bounded work, never duplicates a flat's bill.
+- If generation can exceed a safe mutation bound, use a bounded, resumable process with explicit status and continuation. Do not introduce unattended recurring cron work without user consent and resource/cost explanation.
+- A payment total is the sum of its allocations plus any remaining credit. An allocation cannot exceed payment amount or the target bill's outstanding balance unless an explicit advance-credit policy applies.
+- Partial payments preserve the remaining balance. Overpayments become a visible credit only with an explicit policy; do not silently discard, refund, or apply money to another flat.
+- Payment reversal or correction never deletes the original receipt/payment record; use a compensating entry and reason.
+- Late fee calculation uses cycle dates, grace period, cap, and one explicit compounding policy. Avoid duplicate fees on retries or repeated report reads.
+- Canceled bills are excluded from active dues and defaulter totals but remain visible to authorized admins with cancellation reason.
+- A bill adjustment must be a new traceable record. Editing historical line amounts in place is prohibited after issuance.
+- A receipt PDF must use the saved payment and allocation data, include a unique receipt number, and be accessible only to authorized users.
+- CSV exports are bounded, filtered, escaped to prevent spreadsheet formula injection, and limited to authorized fields. Large reports require pagination or a controlled background process rather than a single oversized response.
+- Date-only billing fields use YYYY-MM-DD local calendar dates. Timestamps for record events use ISO UTC. The user's local timezone is used only for display.
+- Residents see only bills and receipts for flats they are authorized to access. Tenant/family visibility follows the society's billing policy and must be explicit.
+- Payment method labels describe manual entry only. A UPI reference is a note/reference, not proof of settlement by Nestora.
+- Society suspension or module disablement blocks new billing operations while preserving authorized historic records according to platform policy.
+
+### Done criteria
+
+- [ ] Admins can create charge heads and configure fixed, per-square-foot, and flat-type rules.
+- [ ] Cycles validate dates, preview calculations, apply late-fee policy, and retain rule snapshots.
+- [ ] Bill generation is idempotent and assigns unique bill numbers without duplicates.
+- [ ] All money values are integer paise and all calculations follow documented rounding rules.
+- [ ] Admins can record cash, bank, cheque, and UPI-reference payments, including partial payments.
+- [ ] Allocations cannot exceed recorded funds or create an unexplained negative balance.
+- [ ] Receipts can be generated and downloaded only by authorized users.
+- [ ] Residents see only their permitted dues, payment history, credits, and receipts.
+- [ ] Defaulter reporting and CSV exports are filtered, paginated/bounded, and role-protected.
+- [ ] Bill cancellation, adjustment, and payment correction preserve the original record and require a reason.
+- [ ] The interface clearly states that payments are manually recorded and not processed by Nestora.
+
+## F. Helpdesk and complaints
+
+### Purpose
+
+Give residents a reliable way to report problems and give society teams a shared queue for assigning, tracking, and resolving them. Tickets include enough structure to route and measure work while preserving privacy for personal issues and avoiding unsupported service guarantees.
+
+### Features
+
+- Create society-defined categories with a default service-level target in hours and a default assignee role.
+- Create a ticket with title, description, category, optional photos, priority, personal or common-area scope, and optional flat/location.
+- Allow a resident to submit only for themselves or an authorized household/common area; prevent impersonation of another resident.
+- Assign tickets to a society admin or housekeeping supervisor based on category and authorized team membership.
+- Support statuses open, assigned, in_progress, on_hold, resolved, closed, and reopened with validated transition rules.
+- Store status history, assignment history, comments, and timestamps so the team can understand who changed what and when.
+- Allow comments from the ticket creator, authorized household participants, assigned staff, and society admins according to scope and role.
+- Keep personal tickets visible only to the requester, authorized household participants if policy permits, assignees, and society administrators; common-area tickets may be visible to residents only when the society explicitly enables that view.
+- Show SLA due time and highlight breached tickets. Calculate the due time server-side from the category target and creation timestamp; define how on_hold affects the clock.
+- Display dashboard counts for open, assigned, in-progress, on-hold, resolved, overdue, and unassigned tickets using bounded or maintained summaries where needed.
+- Let a resident rate a resolved ticket and optionally provide a short comment. One rating per ticket; edits are bounded and auditable.
+- Permit reopening within a defined policy window or by an authorized admin; retain prior resolution and rating history.
+- Support filtered, paginated ticket lists for residents, assigned staff, read-only admins, and administrators.
+- Use in-app notifications and email preferences for creation, assignment, comments, status changes, SLA breach, and resolution.
+- Do not claim a guaranteed resolution time; category SLA is an internal service target unless the society publishes otherwise.
+
+### Roles and access
+
+| Role | Access |
+| --- | --- |
+| Platform owner | No routine ticket content access; support access only under explicit platform policy and audit. |
+| Society admin | Configure categories and assignment policy, view all society tickets, assign/reassign, change permitted status, and manage SLA targets. |
+| Admin read-only | View tickets and dashboard within allowed privacy scope; cannot comment, assign, change status, or edit categories. |
+| Resident owner | Create tickets for own household or common areas, comment, follow status, and rate eligible resolved tickets. |
+| Resident tenant | Create tickets for own authorized occupancy or common areas, comment, follow status, and rate eligible resolved tickets. |
+| Resident family | Create/comment/rate only when enabled for the household; cannot view unrelated personal tickets. |
+| Security guard | No general helpdesk access unless a specific ticket is assigned or a society policy grants a narrowly scoped operational view. |
+| Housekeeping supervisor | View and work tickets assigned to them or to their permitted team; comment, update work status, and mark resolved when allowed. |
+
+### User journeys
+
+1. A society admin configures categories, response targets, default assignee roles, and common-area visibility policy.
+2. A resident opens helpdesk, chooses a category, marks the issue personal or common-area, and adds a title, description, location, and optional photos.
+3. The system validates resident access, creates an open ticket, calculates its SLA due time, and notifies the configured assignee role.
+4. An admin or supervisor opens the team queue and assigns the ticket to an authorized staff member.
+5. The assigned person moves the ticket to in_progress and posts a comment or work update.
+6. If work cannot continue, the assignee moves the ticket to on_hold with a reason; SLA pause behavior follows the configured policy and remains visible.
+7. When work is complete, the assignee marks the ticket resolved and provides a resolution note.
+8. The resident receives a resolution notice, reviews the outcome, and submits one rating and optional comment.
+9. The resident reopens an eligible ticket within policy or requests admin review when the issue remains unresolved.
+10. Society admins review the dashboard, filter SLA-breached tickets, and reassign or follow up without losing the status history.
+
+### Screens
+
+| Route path | Who sees it | What is on it |
+| --- | --- | --- |
+| /s/:societySlug/helpdesk | Society admin; admin read-only; authorized staff; residents see personal queue | Role-specific dashboard, ticket counts, create CTA, assigned work, and overdue highlights. |
+| /s/:societySlug/helpdesk/new | Resident, authorized household member, society admin | Ticket form with category, issue scope, location, priority, description, and photo upload. |
+| /s/:societySlug/helpdesk/tickets | Society admin, admin read-only, assigned supervisor, resident | Paginated ticket list scoped to role and household, with status/category/priority/SLA filters. |
+| /s/:societySlug/helpdesk/tickets/:ticketId | Ticket creator/authorized household, assigned staff, society admin, permitted read-only admin | Ticket detail, status timeline, comments, assignment, photos, and allowed actions. |
+| /s/:societySlug/helpdesk/categories | Society admin; admin read-only | Category management, target hours, default role, and visibility policy. |
+| /s/:societySlug/helpdesk/queue | Society admin; housekeeping supervisor | Team queue with unassigned, assigned, in-progress, on-hold, and SLA-breached views. |
+
+### Data tables
+
+#### New table: helpdeskCategories
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| name | String | Society-defined name, unique after normalization within society. |
+| description | String, optional | Short resident-facing explanation. |
+| slaHours | Number | Positive, bounded target hours; not a guarantee to residents. |
+| defaultAssigneeRole | Society admin or housekeeping supervisor | Only supported assignment roles. |
+| active | Boolean | Inactive categories remain on existing tickets but are unavailable for new tickets. |
+| allowCommonArea | Boolean | Whether the category can be used for common-area tickets. |
+| createdByUserId | Id of users | Admin who created category. |
+| createdAt | ISO UTC string | Creation instant. |
+| updatedAt | ISO UTC string | Last change. |
+
+Indexes: by_societyId_and_active; by_societyId_and_name.
+
+#### New table: helpdeskTickets
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| categoryId | Id of helpdeskCategories | Must belong to society. |
+| createdByMembershipId | Id of memberships | Current authorized requester. |
+| flatId | Id of flats, optional | Required for flat-specific personal issues; validate same society. |
+| scope | Personal, common_area | Determines visibility policy. |
+| title | String | Length-limited subject. |
+| description | String | User-provided text; render as text, never unsafe HTML. |
+| priority | Low, normal, high, urgent | Resident may request priority; server may constrain or adjust with audit. |
+| status | Open, assigned, in_progress, on_hold, resolved, closed, reopened | Explicit state machine. |
+| assignedToMembershipId | Id of memberships, optional | Assignee must have an allowed role and active society membership. |
+| assignedRole | Society admin or housekeeping supervisor, optional | Snapshot of routing/assignment role. |
+| slaDueAt | ISO UTC string | Server-calculated from category rule at creation. |
+| slaBreachedAt | ISO UTC string, optional | Set once when policy determines breach; do not repeatedly mutate on read. |
+| resolvedAt | ISO UTC string, optional | Latest resolution instant. |
+| closedAt | ISO UTC string, optional | Closure instant. |
+| reopenedAt | ISO UTC string, optional | Latest reopen instant. |
+| createdAt | ISO UTC string | Creation instant. |
+| updatedAt | ISO UTC string | Last state update. |
+
+Indexes: by_societyId_and_status_and_createdAt; by_societyId_and_assignedToMembershipId_and_status; by_societyId_and_categoryId_and_createdAt; by_societyId_and_flatId_and_createdAt; by_societyId_and_slaDueAt_and_status; by_societyId_and_createdByMembershipId_and_createdAt.
+
+#### New table: helpdeskComments
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| ticketId | Id of helpdeskTickets | Must belong to society. |
+| authorMembershipId | Id of memberships | Authenticated member who wrote the comment. |
+| body | String | Length-limited plain text or sanitized rich text representation. |
+| visibility | Resident_and_staff, staff_only | Staff-only comments are hidden from residents. |
+| createdAt | ISO UTC string | Comment instant. |
+| editedAt | ISO UTC string, optional | Preserve edit history or explicitly prohibit editing after submission. |
+
+Indexes: by_societyId_and_ticketId_and_createdAt; by_societyId_and_authorMembershipId_and_createdAt.
+
+#### New table: helpdeskTicketEvents
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| ticketId | Id of helpdeskTickets | Must belong to society. |
+| actorMembershipId | Id of memberships | Actor for assignment, status, priority, or policy change. |
+| eventType | String union | Created, assigned, reassigned, status_changed, priority_changed, sla_breached, reopened, or closed. |
+| fromValue | String, optional | Previous state/assignee where applicable. |
+| toValue | String, optional | New state/assignee where applicable. |
+| note | String, optional | Required for selected transitions such as on_hold or administrative override. |
+| occurredAt | ISO UTC string | Event instant. |
+
+Indexes: by_societyId_and_ticketId_and_occurredAt; by_societyId_and_actorMembershipId_and_occurredAt.
+
+#### New table: helpdeskAttachments
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| ticketId | Id of helpdeskTickets | Must belong to society. |
+| storageId | Convex storage ID | Private attachment reference; never expose without authorization. |
+| uploadedByMembershipId | Id of memberships | Actor who uploaded. |
+| fileName | String | Sanitized display name. |
+| contentType | String | Allowlisted image types for Phase 1. |
+| sizeBytes | Number | Enforce file-size limit before and after upload validation. |
+| createdAt | ISO UTC string | Upload instant. |
+
+Indexes: by_societyId_and_ticketId_and_createdAt; by_societyId_and_uploadedByMembershipId_and_createdAt.
+
+#### New table: helpdeskRatings
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | Id of societies | Required; every index begins with societyId. |
+| ticketId | Id of helpdeskTickets | One rating per ticket under Phase 1. |
+| ratedByMembershipId | Id of memberships | Must be requester or authorized household member. |
+| score | Number | Integer in a bounded documented range, such as 1 through 5. |
+| comment | String, optional | Length-limited feedback. |
+| createdAt | ISO UTC string | Rating instant. |
+| updatedAt | ISO UTC string, optional | Allowed edit instant within policy. |
+
+Indexes: by_societyId_and_ticketId; by_societyId_and_ratedByMembershipId_and_createdAt. Enforce one rating per ticket through an indexed lookup and mutation conflict safety.
+
+### API
+
+| Function | Type | Who can call | Purpose |
+| --- | --- | --- | --- |
+| helpdesk.categories.list | Query | Society admin, admin read-only, resident | List active resident categories or all categories for authorized administrators. |
+| helpdesk.categories.create | Mutation | Society admin | Create category and validate SLA, visibility, and default assignee role. |
+| helpdesk.categories.update | Mutation | Society admin | Update future ticket policy without rewriting existing SLA snapshots. |
+| helpdesk.categories.archive | Mutation | Society admin | Disable a category for new tickets while preserving history. |
+| helpdesk.tickets.create | Mutation | Authorized resident, society admin | Create ticket with role, household, category, scope, and attachment checks. |
+| helpdesk.tickets.list | Query | Society admin, admin read-only, assigned supervisor, resident | Return role-scoped paginated results with backend filters. |
+| helpdesk.tickets.get | Query | Requester/authorized household, assignee, society admin, permitted read-only admin | Read ticket details only within visibility policy. |
+| helpdesk.tickets.assign | Mutation | Society admin; permitted supervisor for delegated queue | Assign or reassign to an active authorized membership. |
+| helpdesk.tickets.changeStatus | Mutation | Assigned staff, society admin, requester for permitted reopen | Apply allowed state transition, record event, and update timestamps. |
+| helpdesk.tickets.changePriority | Mutation | Society admin; assigned staff if delegated | Change priority with reason and event history. |
+| helpdesk.comments.create | Mutation | Requester/authorized household, assigned staff, society admin | Add comment with visibility enforcement and notification. |
+| helpdesk.comments.list | Query | Same authorized ticket audience | Paginate comments while excluding staff-only content from residents. |
+| helpdesk.attachments.createUploadUrl | Mutation | Authorized ticket participant | Create an upload URL only after ticket visibility/permission check. |
+| helpdesk.attachments.save | Mutation | Authorized uploader | Validate storage result, file metadata, society, ticket, type, and size. |
+| helpdesk.attachments.getUrl | Query or action | Authorized ticket participant | Return an authorized file URL for an attachment. |
+| helpdesk.ratings.submit | Mutation | Authorized ticket requester/household member | Submit one bounded rating after ticket resolution. |
+| helpdesk.ratings.update | Mutation | Original rater within policy window | Edit own rating without changing ticket access. |
+| helpdesk.dashboard.summary | Query | Society admin, admin read-only, assigned supervisor | Return bounded role-scoped status and SLA summary. |
+| helpdesk.queue.list | Query | Society admin, assigned supervisor | Return paginated queue for eligible assignees and statuses. |
+
+Every API calls requireMember(ctx, societyId, roles) and requireModule(ctx, societyId, "helpdesk"). Ticket and attachment IDs are resolved within society scope. Assignment validates the target membership's active state and role. For personal tickets, visibility is checked at ticket and comment level, not only at the route.
+
+### Notifications triggered
+
+- Ticket created: notify default assignee role and requester with ticket reference and current status.
+- Ticket assigned or reassigned: notify the new assignee and requester; notify prior assignee only when useful and policy permits.
+- New resident-visible comment: notify ticket participants who have not muted the ticket; avoid notification storms for a multi-comment burst.
+- Staff-only comment: notify only authorized staff participants and never reveal its contents to residents.
+- Status change to in_progress, on_hold, resolved, closed, or reopened: notify requester and relevant assignee with a concise status update.
+- SLA breach: highlight in dashboard and notify configured administrators/assignee once per breach event, not on every query.
+- Ticket resolved: prompt the requester to rate the outcome; avoid repeated prompts after a rating is submitted.
+- Rating submitted: show confirmation to resident and optionally a summary notification to administrators without exposing unnecessary personal details.
+- Attachment upload failure: show an actionable retry state; do not create a broken attachment record.
+
+### Edge cases and rules
+
+- Ticket visibility must be applied in the backend for every query, comment, attachment URL, notification, and export. A guessed ticket ID must not disclose whether a personal ticket exists.
+- Default assignee role is a routing hint; it does not guarantee that an active assignee exists. Leave ticket visibly unassigned and notify an admin when no eligible member is available.
+- The requester-selected priority is a request, not a guaranteed service level. An authorized admin can adjust it with a recorded reason.
+- The SLA target is snapshotted at ticket creation. Later category changes do not rewrite an existing ticket's target.
+- Define SLA clock behavior on weekends/holidays and on_hold before promising calendar or business hours. Phase 1 should use elapsed hours unless a documented calendar policy is configured.
+- If on_hold pauses SLA, store pause start and accumulated duration with a bounded event history and resume correctly. Otherwise keep the clock running and state that policy in the UI.
+- SLA breach transitions should be computed deterministically and recorded once. Do not mutate ticket state from a read query.
+- Allowed transitions are explicit: open to assigned or in_progress; assigned to in_progress or on_hold; in_progress to on_hold or resolved; on_hold to assigned or in_progress; resolved to closed or reopened; closed to reopened only under policy. Admin override requires an event and reason.
+- A reopened ticket retains the prior resolution event and rating history. Define whether an existing rating remains visible or is marked superseded; do not silently delete it.
+- One rating per ticket. Validate score range, ticket status, requester relationship, and any permitted rating window server-side.
+- Photos use Convex File Storage, allowlisted image types, strict size limits, private URLs, and visibility checks. Do not use public permanent links for personal complaints.
+- Comments are plain text or safely rendered content. Never render untrusted HTML directly.
+- Common-area ticket visibility is an explicit society setting. A common-area label does not automatically make the description or photos public to all residents.
+- Ticket title, comments, and attachment names are user-generated content and must be escaped in the interface and exports.
+- Dashboard metrics must be scoped to society and role, bounded, and consistent about whether closed tickets are included. Avoid full-table counts on each reactive view.
+- When a category is archived, existing tickets continue to work with their stored category snapshot; a new ticket cannot select it.
+- Notify people only when they retain current membership and ticket visibility. A moved-out former resident must not continue receiving personal ticket data.
+- Disabled helpdesk module or suspended society blocks new and changed ticket operations; preserve historical data and apply the owner-defined read policy.
+
+### Done criteria
+
+- [ ] Society admins can configure categories, SLA targets, and default assignee roles.
+- [ ] Residents can create personal and common-area tickets with optional private photo attachments.
+- [ ] The server prevents unauthorized access to personal tickets, comments, and attachment URLs.
+- [ ] Admins and supervisors can assign, comment, and move tickets through validated statuses.
+- [ ] Status, assignment, and SLA events are recorded with actors and timestamps.
+- [ ] SLA due dates use a documented clock policy and breached tickets are highlighted once.
+- [ ] Residents can see their ticket progress and submit one eligible rating after resolution.
+- [ ] Dashboard counts and queues are filtered by role and society, with pagination for lists.
+- [ ] Notifications respect visibility and do not reveal staff-only comments.
+- [ ] Category changes do not rewrite existing ticket SLA or historical context.
+
+## Cross-module release checks
+
+### Security and authorization
+
+- [ ] Every society-scoped table has societyId and indexes whose leading field is societyId.
+- [ ] Every society-scoped function checks the resolved society membership and allowed roles on the server.
+- [ ] Every module function checks the module toggle on the server, including read, download, export, and file URL operations.
+- [ ] Platform owner operations use platform-owner authorization and cannot be reached by society admin role alone.
+- [ ] Cross-society references are rejected without revealing another society's data.
+- [ ] Client-provided user IDs, role values, timestamps, membership IDs, and module states are treated as untrusted.
+- [ ] Hercules Auth remains the only authentication system, and no custom sign-in form is introduced.
+- [ ] Private pages do not render another user's profile, household, visitor details, financial data, or ticket content in server output.
+
+### Data integrity and auditability
+
+- [ ] Money is stored as integer INR paise and has tests for rounding, partial payments, overpayment, allocation, and correction rules.
+- [ ] Instants are ISO 8601 UTC strings; date-only billing and occupancy values are YYYY-MM-DD.
+- [ ] Membership, module, society status, visitor approval, payment, bill adjustment, ticket assignment, and status changes are auditable.
+- [ ] Historical bills, receipts, visitor events, and ticket history are preserved through correction or revocation.
+- [ ] Writes validate uniqueness and state transitions in the backend, not only in forms.
+- [ ] Lists are paginated or bounded, and all user-visible filters apply before pagination.
+
+### Accessibility and usability
+
+- [ ] Public, resident, admin, guard, and supervisor routes work at phone, tablet, and desktop widths.
+- [ ] Guard entry tasks can be completed with large touch targets, clear pending states, and minimal required typing.
+- [ ] Forms have labels, keyboard access, readable validation errors, and success confirmations.
+- [ ] Important actions such as deny, revoke, suspend, cancel, and reverse require confirmation and clear consequences.
+- [ ] Empty, loading, unavailable-module, suspended-society, no-access, and error states are distinct and actionable.
+- [ ] Light and dark appearance maintain readable foreground/background contrast on all key workflows.
+
+### Operational readiness
+
+- [ ] Hercules Email sender verification and delivery failures are represented without losing business records.
+- [ ] Convex File Storage uploads validate type, size, ownership, and authorized download access.
+- [ ] Disabled modules and suspended societies are tested through direct backend calls, not only navigation visibility.
+- [ ] The app has a clear recovery path for invite delivery failures, failed receipt generation, and interrupted bounded bill generation.
+- [ ] Logs and error messages avoid sensitive visitor phone numbers, join-code plaintext, payment references, and attachment URLs.
+- [ ] Release copy clearly communicates that payments are recorded manually and emergency alerts notify society responders only.
+
+### Phase 1 release acceptance
+
+- [ ] A new society can submit a request, be reviewed by a platform owner, and receive an initial administrator invite.
+- [ ] An owner can also manually create a society, initialize module settings, and invite its administrator.
+- [ ] The first administrator can build the society structure, invite users, approve join requests, and manage occupancy.
+- [ ] A user can belong to multiple societies and switch without carrying access from one society to another.
+- [ ] A guard can process standard visitors, passes, deliveries, daily help, checkout, and emergency alerts using role-appropriate access.
+- [ ] An administrator can configure billing, generate bills, record manual payments, issue receipts, and review dues without online payment processing.
+- [ ] Residents and staff can open, route, discuss, resolve, and rate helpdesk tickets within privacy and SLA rules.
+- [ ] A disabled module is hidden in the interface and returns MODULE_DISABLED from protected backend operations.
+- [ ] Suspended societies cannot continue normal module operations, while platform owners retain a safe reactivation path.
+- [ ] No phase-one screen or notification claims functionality that is out of scope.

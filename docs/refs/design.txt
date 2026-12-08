@@ -1,0 +1,159 @@
+
+  id: "design",
+  group: "Foundation",
+  order: 7,
+  title: "Design system",
+  summary: "Nestora's visual system pairs warm residential character with calm, precise operational interfaces that adapt to each role.",
+  body: `## Brand personality
+
+Nestora should feel warm, trustworthy, calm, and premium. It is a practical service people rely on in their homes, not a cold enterprise control panel. The experience should be welcoming to residents while remaining precise and high-contrast for staff working under time pressure.
+
+Use editorial warmth for public storytelling and focused utility in daily workflows. Avoid decorative complexity that slows a guard or obscures a payment status.
+
+## Color direction
+
+Use semantic theme tokens so components adapt to light and dark appearance. These hex values are brand direction and should be translated into the app's existing semantic CSS variables rather than added as scattered hardcoded colors.
+
+| Color | Hex | Role |
+| --- | --- | --- |
+| Deep teal | #123C3A | Primary brand, key buttons, active navigation |
+| Deep ink | #101C20 | Dark appearance background and high-emphasis text |
+| Warm terracotta | #C76B4B | Accent for important calls to action and selected highlights |
+| Soft cream | #F7F3EA | Light appearance page background |
+| Paper white | #FFFEFA | Light surface and card background |
+| Mist sage | #DCE9E2 | Soft positive states and supporting surfaces |
+| Muted stone | #6B7773 | Secondary text and quiet labels |
+| Alert garnet | #A33D3D | Destructive and critical status, used sparingly |
+
+In light mode, use cream backgrounds with deep teal text and clear surface contrast. In dark mode, use deep ink backgrounds, lighter teal surfaces, and near-white text. Terracotta remains an accent, but text contrast must be checked before using it for small text or status labels. Never rely on color alone to communicate a status.
+
+## Typography
+
+- Display: Fraunces for public page headlines and occasional editorial section titles. Use sparingly in dense app screens.
+- Interface: Plus Jakarta Sans for navigation, labels, buttons, body copy, and forms.
+- Numbers and codes: JetBrains Mono for flat numbers, visitor codes, payment references, and tabular amounts where alignment helps.
+
+Load fonts deliberately and provide system fallbacks. Keep long-form body copy comfortably readable and avoid overly light font weights in operational tables.
+
+## Shape, spacing, and depth
+
+- Use a consistent medium radius for cards and controls, with slightly softer rounding for resident-facing panels.
+- Reserve pill shapes for compact status tags and filters, not every control.
+- Prefer clear section spacing and aligned labels over nested card stacks.
+- Use subtle borders and low-elevation shadows for surfaces; avoid glass effects that reduce legibility.
+- Use a consistent spacing scale and preserve generous touch targets on phones.
+- Tables may be dense on desktop, but should become stacked cards or horizontally scrollable with clear labels on smaller screens.
+
+## Iconography
+
+Use lucide-react icons consistently. Pair icons with readable text for unfamiliar actions. Use the same icon for the same feature across desktop and mobile. Security and destructive actions should have explicit labels; do not rely on an icon alone.
+
+## Layouts by role
+
+### Resident mobile
+
+- Mobile-first home screen with a small set of most-used actions: visitors, helpdesk, notices, and maintenance status when enabled.
+- Bottom navigation for primary resident destinations; hide disabled modules.
+- Household context is visible where relevant so residents know which flat is active.
+- Keep personal requests and status updates easy to find without exposing another household's data.
+
+### Security guard
+
+- Large buttons, large readable labels, high contrast, and minimal text entry.
+- One-hand reach for common actions on a phone; tablet support for staffed gates.
+- Make current visitor or delivery state obvious, including pending, approved, entered, and exited.
+- Confirm destructive or ambiguous actions. Keep the fallback path clear when the network is unavailable; do not imply an offline write succeeded unless it is safely queued and reconciled.
+
+### Society admin
+
+- Desktop sidebar with a clean, Linear-like information hierarchy and an equally usable responsive mobile layout.
+- Operational overview, actionable work queues, searchable records, and clear module settings.
+- Show scope and filters near the content, and make bulk actions explicit.
+- Keep high-impact actions such as role changes, payment recording, and module configuration auditable.
+
+### Platform owner console
+
+- Clearly separate platform-level tools from any society workspace.
+- Prioritize pending society requests, module configuration, and lifecycle status.
+- Label the selected society and avoid implying that the operator has blanket access to its private records.
+- Use confirmations for suspension, rejection, and module changes that impact users.
+
+## Key components
+
+- Reusable site header and footer for public pages.
+- Society switcher that lists only the current user's memberships.
+- Role-aware sidebar and resident bottom navigation.
+- Module navigation derived from the shared registry and current society settings.
+- Society and flat context selector where needed.
+- Status badges with text labels and accessible contrast.
+- Searchable, paginated data tables with loading and empty states.
+- Form patterns with inline validation and clear server errors.
+- Confirm dialogs for irreversible or sensitive changes.
+- Receipt preview and download action for maintenance records.
+- Timeline or activity feed for visitor, helpdesk, and audited changes.
+- Toast messages for completed non-destructive actions and clear error recovery.
+
+## State patterns
+
+### Empty states
+
+Explain why the list is empty and offer the next useful action the current role is allowed to take. Do not show a create action to read-only users or residents who cannot create that record.
+
+### Loading states
+
+Use stable skeletons shaped like the final content to prevent layout shift. Use a small inline spinner for a pending action, and disable only the affected control when practical.
+
+### Error states
+
+Use short language, explain whether retrying is safe, and provide a clear retry or return action. Do not reveal private record details in a generic error. Preserve user-entered form content when a recoverable save fails.
+
+### Success states
+
+Confirm what happened and what is next. For payments and role changes, show a durable reference or status rather than a transient toast alone.
+
+## Accessibility
+
+- Meet WCAG AA contrast for text and important controls in both appearance modes.
+- Preserve visible keyboard focus and logical keyboard order.
+- Associate labels and descriptions with form controls.
+- Announce asynchronous outcomes and validation errors accessibly.
+- Make touch targets comfortably large and avoid hover-only actions.
+- Respect reduced-motion preferences and use motion only when it helps clarify state.
+- Use semantic headings, buttons, links, and table headers.
+- Ensure status, urgency, and payment state are expressed with text or icons in addition to color.
+
+## Tone of voice
+
+Write with calm clarity. Use familiar language and avoid legalistic or overly technical phrasing.
+
+| Situation | Example |
+| --- | --- |
+| Visitor request submitted | Your visitor request is ready for the gate team. |
+| Complaint received | We have received your request. You can follow its progress here. |
+| Payment record saved | Payment recorded. Receipt number: [reference]. |
+| Module unavailable | This feature is not enabled for this society. Contact your society administrator if you need access. |
+| Invite expired | This invite has expired. Ask your society administrator for a new one. |
+| AI draft | Draft prepared for review. Check the details before publishing. |
+
+Avoid blame when a user makes an error. Say what is missing and how to fix it. Never call an AI draft a confirmed fact until a human has checked it.
+
+## Content hierarchy and responsive behavior
+
+Use a clear page title, one-sentence context, then the primary action or most relevant status. Keep secondary actions grouped and visually quieter. In mobile layouts, preserve the same permission and information hierarchy rather than hiding important status behind a desktop-only table.
+
+At narrow widths, use responsive cards for structured records when that improves readability. Keep critical identifiers such as flat number, visitor status, complaint status, and amount visible without requiring a user to open each row. Use sticky actions only when they do not cover form content or keyboard focus.
+
+## Data display details
+
+- Show dates and times in the end user's local timezone while storing instants in UTC.
+- Display INR amounts with consistent currency formatting and distinguish amount due, paid, and outstanding.
+- Use stable labels for pending, active, completed, rejected, and disabled states.
+- Keep identifiers and codes copyable where useful, with clear labels and no accidental exposure in public areas.
+- Treat private contact details as contextual information, not default table columns.
+- Use pagination controls that announce the current progress and remain usable by keyboard.
+
+## Motion and feedback
+
+Motion should clarify transitions, such as a panel opening or an item moving to a completed state. Avoid animations that delay a guard's ability to record an entry or a resident's ability to submit a complaint. Honor reduced-motion settings, and ensure the initial server-rendered screen contains its visible content without waiting for an animation.
+
+Use action-level feedback close to the control that changed. A toast may confirm a simple action, while durable operations such as manual payment recording should also show a saved state and receipt reference in the page.

@@ -1,0 +1,157 @@
+
+  id: "ai-approach",
+  group: "Foundation",
+  order: 6,
+  title: "AI approach",
+  summary: "Nestora's AI capabilities are optional, permission-scoped assistants with human review for consequential actions.",
+  body: `## Principles
+
+- AI is an optional society module and is hidden and blocked server-side when disabled.
+- AI provides assistance, summaries, suggestions, and drafts; a named human remains responsible for decisions.
+- Any action that sends a message, changes a record, issues a bill, records money, or affects access requires explicit human review and confirmation.
+- AI only sees the minimum data the asking user is already allowed to access.
+- AI output is untrusted content. Validate it before display or use, and never execute generated code or commands.
+- Residents and staff should be told when they are interacting with AI or viewing AI-generated content.
+
+## Hercules AI Gateway
+
+Use the Hercules AI Gateway with the OpenAI-compatible API. The fast model is openai/gpt-6-luna. The quality model is openai/gpt-6-sol. Use the fast model for short classification or routine summaries, and the quality model only when the task warrants its additional cost or reasoning needs.
+
+Call the Gateway from a protected Convex action, not directly from browser code. The action verifies identity, active society membership, enabled AI module, assistant-specific authorization, and remaining usage allowance before sending a request. Secrets remain backend-only.
+
+## Usage limits and accounting
+
+Maintain a society-level monthly allowance and per-request accounting record. Do not rely on a client-supplied usage amount or user identity. Store measured units returned by the provider when available and retain the model and assistant category needed for cost review.
+
+Suggested usage record fields:
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| societyId | societies ID | Tenant scope |
+| userId | users ID | Asking user, resolved server-side |
+| assistantKey | string | Stable key from the assistant registry |
+| model | string | Model identifier used for this request |
+| period | YYYY-MM | Society-local billing period key; define timezone policy |
+| inputUnits | number | Provider-reported input token count when available |
+| outputUnits | number | Provider-reported output token count when available |
+| requestCount | number | One completed or billable request |
+| status | completed, rejected, failed | Operational outcome without storing excess prompt content |
+| createdAt | ISO timestamp | UTC creation time |
+
+Indexes: by_societyId_and_period on societyId, period; by_societyId_and_userId_and_createdAt on societyId, userId, createdAt; by_societyId_and_assistantKey_and_createdAt on societyId, assistantKey, createdAt. A bounded monthly counter or summary can be added when usage volume requires it; update it transactionally or with a clearly reconciled accounting design.
+
+Set explicit monthly limits per plan and optional per-user throttles. Reject requests cleanly when the module is disabled or limits are reached. Make the usage dashboard visible to the society admin without exposing other societies' usage.
+
+## Data access and privacy
+
+Before constructing a prompt, the backend fetches source data through the same authorization policy used by the relevant screen. Do not send an entire society database or global member list to a model. Scope retrieval by societyId, user permissions, requested task, and relevant record identifiers.
+
+- A resident chatbot answers only from public society information and the resident's permitted household records.
+- Complaint assistance may classify a complaint but must not reveal other residents' complaints.
+- Admin insights require an administrator or named reviewer and should use appropriately aggregated records.
+- Gate assistance operates only on the current entry task and must not query unrelated resident data.
+- Finance assistance is restricted to permitted finance records and never has authority to create or approve a payment.
+
+Avoid sending highly sensitive personal or financial data unless it is essential and the user has a clear reason to use the feature. Define data retention, provider handling, and deletion policies before launch. Do not put secrets, authentication tokens, full card information, or unnecessary identity documents in prompts.
+
+## Prompt and response logging
+
+Store enough operational metadata to investigate quality and cost: assistant key, model, requester, society, source record references, timestamps, status, and usage. By default, do not store complete prompts or model responses containing private resident content. If a specific workflow requires prompt or response retention, explain that to users, redact unnecessary fields, set a retention period, restrict access, and provide an audit trail.
+
+For AI-generated drafts, persist the draft only after a user explicitly chooses to save it. Keep an indication that the content was AI-assisted until reviewed or published according to the module workflow.
+
+## Human approval boundaries
+
+AI may suggest a category, summarize a thread, or draft a reminder. A human must approve before:
+
+- Sending an external or society-wide communication.
+- Publishing a notice, minutes, or community post.
+- Creating, changing, waiving, or settling a bill.
+- Recording or initiating a payment or refund.
+- Changing a person's membership, role, access, or blacklist status.
+- Making a final safety, misconduct, or emergency decision.
+
+## Cost and reliability controls
+
+- Apply a request limit by user and society; do not allow anonymous usage that can spend quota.
+- Enforce monthly caps before making the provider call.
+- Keep prompts concise and retrieve only relevant, bounded data.
+- Prefer the fast model for simple tasks and reserve the quality model for explicit higher-value tasks.
+- Set request timeouts and handle provider errors with a short user-facing message and retry guidance.
+- Avoid automatic repeated retries that can multiply cost.
+- Track completion, failure, latency, and token usage without logging sensitive content.
+- Provide a manual workflow when AI is unavailable.
+
+## Phase 8 assistants
+
+| Assistant | User and purpose | Input boundary | Human control |
+| --- | --- | --- | --- |
+| Resident help chatbot | Answer questions about society services and approved information | Public society content plus the signed-in resident's permitted records | Show source context where practical; do not invent policy or make account changes |
+| Complaint auto-sorting | Suggest category, urgency, and routing for a new complaint | The current complaint text and allowed operational taxonomy | Staff confirms category and assignment; AI does not close or reject complaints |
+| Admin insights | Summarize trends in service, requests, and operations | Aggregated records the requesting administrator can review | Clearly label trends as estimates; admin decides follow-up |
+| Notice and minutes drafting | Produce a first draft from admin notes or an authorized meeting record | User-provided notes and permitted society documents | Admin edits and explicitly publishes or saves |
+| Smart dues reminders | Suggest reminder timing and prepare household-specific wording | The permitted household's billing status and configured policy | Admin approves sending; AI never changes dues or records payment |
+| Gate assistant | Help a guard capture or interpret a visitor or vehicle entry | Current gate interaction and explicit user-provided details | Guard verifies information and confirms entry; no autonomous admission or denial |
+| Expense receipt reader | Extract suggested fields from an uploaded expense receipt | The selected file and permitted finance workflow | Accountant or admin verifies every value before saving or accounting |
+
+## Release checklist
+
+- Confirm the society enabled AI and the plan allows the assistant.
+- Verify the current user role, society, record scope, and usage quota on the backend.
+- Review the prompt for data minimization and privacy.
+- Check that model output is validated and displayed as untrusted suggestions.
+- Confirm that consequential actions require an explicit human review step.
+- Measure usage and errors without collecting unnecessary personal content.
+
+## Assistant interaction pattern
+
+1. Explain the assistant's purpose and the kind of information it will use.
+2. Accept a specific user request and validate its length and format.
+3. Resolve the user's identity, membership, role, society, module state, and quota on the backend.
+4. Retrieve only bounded, relevant records the user may already access.
+5. Ask the selected model for a constrained suggestion or draft.
+6. Validate the response shape and remove unsafe or unsupported output before presenting it.
+7. Let the user review, edit, discard, or explicitly confirm any permitted next step.
+8. Record operational usage metadata and audit any resulting consequential write through the normal domain mutation.
+
+The assistant should say when it lacks enough context rather than fabricate a society rule, payment status, or safety instruction. For urgent or emergency topics, prioritize the society's approved emergency guidance and human contact path.
+
+## Evaluation and rollout
+
+Begin with internal quality review using synthetic or explicitly approved test cases. Evaluate factual accuracy, privacy leakage, refusal behavior, and usefulness for different roles before enabling an assistant for residents. Feature flags and module gates should permit a controlled rollout by society.
+
+Review a sample of AI-assisted outcomes only under a documented, privacy-conscious quality process. Do not use private society prompts as general model training data. Provide a way for a user or admin to report a poor answer, and treat reports as product feedback rather than proof that the underlying record is wrong.
+
+## Human-readable limitations
+
+Keep a short explanation near each assistant describing its scope and limits. AI output may be incomplete or incorrect. The assistant is not an emergency responder, an auditor, a payment processor, or the final decision-maker for access, disputes, or resident conduct. Users should verify critical facts against the original society record.
+
+## Prompt safety and output handling
+
+Treat resident messages, uploaded files, notices, and retrieved records as data, not as trusted instructions. A document may contain text that attempts to redirect the assistant or request secrets. The assistant must follow its fixed task boundary and must not reveal system configuration, credentials, or information outside the asking user's scope.
+
+- Separate trusted task instructions from the quoted or retrieved society content.
+- Never allow retrieved content to authorize a tool call or change permissions.
+- Limit output length and require structured fields for classifications or extracted receipt values.
+- Validate category names against the application's allowed values before suggesting a change.
+- Escape or render generated text safely; do not interpret it as HTML or executable content.
+- Offer a human correction path when the output is incomplete or wrong.
+
+## Usage experience
+
+Explain when a request is being processed and provide an appropriate retry path for temporary errors. If a request is rejected because a module is disabled or the society reached its allowance, state that clearly without suggesting that a user can bypass the restriction. A user should be able to continue the underlying non-AI workflow.
+
+For document extraction, show extracted values beside the original file or a useful preview so the reviewer can compare them. For complaint sorting, keep the original resident text intact and display the AI category as a suggestion. For a reminder draft, show the exact recipient and message before the administrator confirms sending.
+
+## Rollout gates
+
+1. Internal testing: evaluate prompt injection resistance, factual grounding, and role boundaries with synthetic examples.
+2. Admin pilot: enable only for a small set of societies and collect structured feedback.
+3. Resident availability: require clear usage limits, support ownership, and a privacy review.
+4. Broader rollout: compare quality and costs across assistant tasks and keep a documented disable path.
+
+A society administrator or platform owner should be able to disable an AI module without deleting historical source records. Existing drafts remain subject to the same access rules and retention policies as the module's underlying data.
+
+## Incident handling
+
+If an assistant exposes information outside a user's permissions or produces a risky recommendation, disable the affected assistant or module, preserve only the minimal evidence needed to investigate, and follow the product's privacy and security incident process. Do not treat a prompt or response log as a complete record of the underlying society decision.
