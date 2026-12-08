@@ -1,5 +1,7 @@
 // Render the signed-in user's notification inbox.
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { AppError } from '@/core/errors';
 import { NotificationRealtimeRefresh } from '@/components/notifications/notification-realtime-refresh';
 import { PushSubscriptionControl } from '@/components/notifications/push-subscription-control';
 import {
@@ -19,7 +21,18 @@ function notificationHref(entityType: string | null, entityId: string | null) {
 export default async function NotificationsPage() {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
-  const notifications = await listNotifications();
+  let notifications: Awaited<ReturnType<typeof listNotifications>>;
+  try {
+    notifications = await listNotifications();
+  } catch (error) {
+    if (
+      error instanceof AppError &&
+      ['UNAUTHENTICATED', 'SESSION_EXPIRED'].includes(error.code)
+    ) {
+      redirect('/login');
+    }
+    throw error;
+  }
   const indiaDay = (value: Date) =>
     new Intl.DateTimeFormat('en-CA', {
       day: '2-digit',

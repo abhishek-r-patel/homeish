@@ -224,6 +224,20 @@ test('returns an unauthenticated session to sign-in without an open redirect', a
   );
 });
 
+for (const width of [390, 1280]) {
+  test(`returns signed-out Notifications to sign-in at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/notifications');
+    await expect(page).toHaveURL('/login');
+    await expect(
+      page.getByRole('heading', { name: 'Welcome to Homeish' }),
+    ).toBeVisible();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  });
+}
+
 test('marketing reflows from phone to desktop and society-address errors stay explicit', async ({
   page,
 }) => {

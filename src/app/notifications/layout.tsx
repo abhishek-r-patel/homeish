@@ -2,14 +2,18 @@
 import { switchPlaceAction, switchSocietyAction } from '@/app/(auth)/actions';
 import { LanguageProvider } from '@/components/language-provider';
 import { SocietyShell } from '@/components/shell-views';
-import { createRequestId } from '@/core/errors';
+import { AppError, createRequestId } from '@/core/errors';
 import { getAllowedQuickActions } from '@/core/home/workspace-operations';
 import { getDemoShellNotice } from '@/core/demo/notice';
-import { buildRequestContext } from '@/core/tenancy/request-context';
+import {
+  buildRequestContext,
+  type RequestContext,
+} from '@/core/tenancy/request-context';
 import { getShellData } from '@/core/tenancy/shell-data';
 import { isPettyCashCustodian } from '@/modules/expense/server/reconciliation-operations';
 import { RouteLoading } from '@/components/ui/feedback';
 import { Suspense, type ReactNode } from 'react';
+import { redirect } from 'next/navigation';
 import { notificationShellRole } from './shell-role';
 
 export default function NotificationsLayout({
@@ -25,7 +29,18 @@ export default function NotificationsLayout({
 async function NotificationsLayoutContent({
   children,
 }: Readonly<{ children: ReactNode }>) {
-  const context = await buildRequestContext(createRequestId());
+  let context: RequestContext;
+  try {
+    context = await buildRequestContext(createRequestId());
+  } catch (error) {
+    if (
+      error instanceof AppError &&
+      ['UNAUTHENTICATED', 'SESSION_EXPIRED'].includes(error.code)
+    ) {
+      redirect('/login');
+    }
+    throw error;
+  }
   const role = notificationShellRole(context.roles);
   const showPettyCash =
     (role === 'resident' || role === 'hk_supervisor') &&

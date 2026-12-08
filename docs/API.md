@@ -53,6 +53,8 @@
 
 Normal sign-in uses **no magic links**: the email template contains only the six-digit code, which is typed in and expires after 10 minutes. The server keeps a private, hashed-email challenge with an atomic five-failure lockout; a new code starts a new challenge. No callback URL or open-redirect target is used. The separately isolated P61 Try-as flow exchanges a server-generated one-time token only inside the demo host and never exposes that token to the browser. For registration, the caller supplies an active society code; the response remains generic whether the code is valid or not. The verified challenge is bound to the code, and completing sign-in does not grant society access until an administrator approves the later registration request. Future methods (mobile OTP, passwords, Google) are added as extra `auth.*` operations without changing user data (PRD A-35).
 
+The shared `/notifications` page and its role-aware layout redirect to `/login` when the session is missing or expired, including after Sign Out. Other loading failures remain errors rather than being treated as signed-out sessions.
+
 For `signin`, the server checks `public.has_signin_access(email)` through the service-role boundary; that function returns only a boolean and is not callable by clients. After code verification, the authenticated session calls `public.claim_memberships()` to activate and link eligible invitations before loading the request context. Both eligible and ineligible addresses receive the same request-code response; provisioning or delivery failures are logged without changing that response. Malformed input and rate limits remain explicit errors.
 
 **P61 "Try as" demo sign-in — deployed on beta/TestDB and hosted-smoke verified (PRD D-97, DEMO-4):**
