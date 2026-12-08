@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { SupportTicketList } from '@/components/support/ticket-list';
 import { LanguageProvider } from '@/components/language-provider';
 import { Card } from '@/components/ui/record-display';
+import { ErrorPanel } from '@/components/ui/feedback';
+import { AppError } from '@/core/errors';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { getMySupportTickets } from '@/core/support/operations';
 
@@ -17,10 +19,26 @@ export default async function SupportTicketsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const locale = await getRequestLocale();
-  const [workspace, query] = await Promise.all([
-    getMySupportTickets(),
-    searchParams,
-  ]);
+  const query = await searchParams;
+  let workspace: Awaited<ReturnType<typeof getMySupportTickets>>;
+  try {
+    workspace = await getMySupportTickets();
+  } catch (error) {
+    if (
+      error instanceof AppError &&
+      ['UNAUTHENTICATED', 'SESSION_EXPIRED'].includes(error.code)
+    ) {
+      return (
+        <main className="mx-auto max-w-content-narrow p-space-5">
+          <ErrorPanel
+            message="Sign in to view your support tickets."
+            title="Support Tickets Unavailable"
+          />
+        </main>
+      );
+    }
+    throw error;
+  }
   const showSociety = query.view === 'society';
   const myTickets = workspace.mine.map((ticket) => ({
     id: ticket.id,
