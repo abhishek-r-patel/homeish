@@ -323,13 +323,15 @@ traffic grows.
 | `SUPABASE_DB_URL`                                                                                                   | GitHub/local only | operator session only | Never set in Vercel                                                                        |
 | `BREVO_API_KEY`, `BREVO_DAILY_EMAIL_QUOTA`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `DEVELOPER_ALERT_EMAIL`        | yes               | yes                   | Sender verified per environment                                                            |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`                                                | yes               | yes                   | Separate key pairs                                                                         |
-| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`                                                         | yes               | yes                   | Separate Sentry environments                                                               |
+| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`                                                         | yes               | yes                   | One Sentry project per Vercel project, same name: `beta-homeish`, `homeish`                |
 | `CRON_SECRET`, `GUARD_SESSION_SECRET`, `RATE_LIMIT_HASH_SALT`                                                       | yes               | yes                   | Random, at least 32 bytes each                                                             |
 | `ZOHO_DESK_CLIENT_ID`, `ZOHO_DESK_CLIENT_SECRET`, `ZOHO_DESK_REFRESH_TOKEN`                                         | yes               | yes (shared)          | Sensitive; same Zoho Self Client on beta and production (owner, 2026-12-08)                |
 | `ZOHO_DESK_ORG_ID`, `ZOHO_DESK_DEPARTMENT_ID`, `ZOHO_DESK_API_BASE`, `ZOHO_ACCOUNTS_URL`, `ZOHO_DESK_DAILY_CREDITS` | yes               | yes (shared)          | India data centre endpoints (API 11)                                                       |
 | `ZOHO_DESK_SUBJECT_PREFIX`                                                                                          | `[BETA]`          | not set               | Marks beta tickets in the shared Zoho account                                              |
 
 The `demo-homeish` project (P61) uses the same variable names with its own values: `homeish-demo` keys and its own random secrets. It never holds live or testdb values. Its Sentry DSNs belong to the separate `demo-homeish` Sentry project, and it sets no Zoho values, so support stays paused there.
+
+Each Vercel project reports to the Sentry project with the same name (owner, 2026-12-08), so the project shows where an error came from. The beta demo address is part of `beta-homeish`, so its errors land in that Sentry project and can be filtered by URL. Sentry DSNs are stored as Config values because the browser DSN is public. `NEXT_PUBLIC_SENTRY_DSN` is built into the client bundle, so a DSN change needs a redeploy.
 
 The app validates configuration at start-up and fails fast if a value is missing
 or malformed (`src/core/config`). Changing a variable needs a redeploy

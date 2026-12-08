@@ -810,7 +810,7 @@ Maplewood stays reserved and disabled. Its host (shared project only) renders a 
 | Demo (beta)    | UAT and beta demo (P61, D-97)                             | `homeish-testdb`, demo-labelled societies only; served by `beta-homeish` on `demo-beta-homeish.vercel.app` **[AD-15]**                             | Synthetic only, resettable |
 | Production     | Live societies                                            | `homeish-live` project, active; paid plan once a society pays **[AD-06, AD-14]**                                                                    | Real; never copied down    |
 
-Production uses `homeish-live`, the public demo uses `homeish-demo`, and connected local development, beta and beta demo use `homeish-testdb` when resumed (AD-13, AD-14). Email sender settings and Sentry environments are separate per environment. Each Vercel project holds one database's keys under the normal variable names: `homeish` live, `demo-homeish` `homeish-demo`, `beta-homeish` testdb. The beta demo shares beta's database and needs no new keys.
+Production uses `homeish-live`, the public demo uses `homeish-demo`, and connected local development, beta and beta demo use `homeish-testdb` when resumed (AD-13, AD-14). Email sender settings are separate per environment, and each Vercel project reports to the Sentry project of the same name. Each Vercel project holds one database's keys under the normal variable names: `homeish` live, `demo-homeish` `homeish-demo`, `beta-homeish` testdb. The beta demo shares beta's database and needs no new keys.
 
 ### 16.2 Configuration variables (names only; values live in the host secret store)
 
