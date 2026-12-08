@@ -1149,7 +1149,7 @@ PRD MWK-1–MWK-8; database contract in DATABASE.md §9.24. Server Actions call 
 
 Routes are `/admin/major-works` (projects, summary), `/admin/major-works/projects/[id]` (details, budget, quotes and scoring, scenarios), `/admin/major-works/audits`, `/admin/major-works/redevelopment` and `/admin/major-works/redevelopment/[id]` (offers, consent, milestones) for admins and committee, and `/major-works` for residents.
 
-### 5.33 Support tickets (Core `support`, P65; D-103 approved for build 2026-12-08, built locally)
+### 5.33 Support tickets (Core `support`, P65; released, paused pending owner sign-off)
 
 PRD CORE-56; DESIGN 12.26; database contract in DATABASE §3.19–3.20. Core feature, no module key. Every operation refuses guard sessions and developer-paused submission (`FORBIDDEN` / `INTEGRATION_FAILED` with a paused message), checks an active membership in the current society, and is idempotent by `clientRequestId`. Zoho is called only from the server through the adapter (ARCHITECTURE 12).
 
@@ -1271,7 +1271,7 @@ Data sent to each outside party is listed in Section 13.2.
 
 Bounced or blocked login emails are checked in the Brevo dashboard in MVP; automated bounce handling is added with a verified webhook only if it becomes a support burden.
 
-Planned support tickets (P65) add **no** incoming webhook: Zoho Desk webhooks start at the Professional edition, and the owner chose Free for now (2026-12-08). Ticket status is read from Zoho instead (Section 5.33). If the owner upgrades, a follow-up phase adds the webhook under the rules above; Zoho signs its webhook calls with a JWT and expects a reply within 5 seconds.
+Support tickets (P65) add **no** incoming webhook: Zoho Desk webhooks start at the Professional edition, and the owner chose Free for now (2026-12-08). Ticket status is read from Zoho instead (Section 5.33). If the owner upgrades, a separate follow-up phase would add the webhook under the rules above; Zoho signs its webhook calls with a JWT and expects a reply within 5 seconds.
 
 ---
 

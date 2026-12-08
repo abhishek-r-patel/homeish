@@ -151,7 +151,9 @@ Before real email testing, verify the sender domain in Brevo and configure its S
 
 ### Help centre articles
 
-The Zoho Desk help centre is edited in `docs/help-centre/` (format in API 5.33). After editing an article, run `npm run help-centre:sync` to see what would change, then `npm run help-centre:sync -- --apply` to publish it. This reads the Zoho variables from `.env.testdb.local`; the refresh token needs the `Desk.articles.READ`, `Desk.articles.CREATE` and `Desk.articles.UPDATE` scopes in addition to the support-ticket scopes. To add an article, add a new `.html` file to the right section folder; the first `--apply` creates it and saves its Zoho ID in `zoho-map.json`. Delete or move articles in Zoho by hand, then update the folder and map to match. The help centre uses Zoho's custom article order (Knowledge Base → Manage KB → Sort Articles), and Zoho's built-in "General" section cannot be deleted but stays hidden while empty; after adding an article, drag it into place there so FAQ and troubleshooting stay last.
+The Zoho Desk help centre is edited in `docs/help-centre/` (format in API 5.33). After editing an article, run `npm run help-centre:sync` to preview changes without network calls, then `npm run help-centre:sync -- --apply` to publish them. The publish command reads Zoho variables from `.env.testdb.local` but does not connect to Supabase. The refresh token needs `Desk.articles.READ`, `Desk.articles.CREATE` and `Desk.articles.UPDATE` in addition to the support-ticket scopes. Add new `.html` files to the right section folder; the first `--apply` creates the article and saves its Zoho ID in `zoho-map.json`. Delete or move articles in Zoho by hand, then update the folder and map to match.
+
+Rename or reorder sections in Zoho, check the public page, then mirror the labels and order in `zoho-map.json` without changing category or article IDs. The sync does not apply section changes. Article order is separate: use Knowledge Base → Manage KB → Sort Articles to keep FAQ and troubleshooting last. Zoho's built-in "General" section cannot be deleted but stays hidden publicly while empty.
 
 ### Folders
 
