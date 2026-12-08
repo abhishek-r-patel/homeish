@@ -54,6 +54,15 @@ const serverSchema = z.object({
   CRON_SECRET: z.string().min(1).optional(),
   GUARD_SESSION_SECRET: z.string().min(32),
   RATE_LIMIT_HASH_SALT: z.string().min(32),
+  ZOHO_DESK_CLIENT_ID: z.string().min(1).optional(),
+  ZOHO_DESK_CLIENT_SECRET: z.string().min(1).optional(),
+  ZOHO_DESK_REFRESH_TOKEN: z.string().min(1).optional(),
+  ZOHO_DESK_ORG_ID: z.string().min(1).optional(),
+  ZOHO_DESK_DEPARTMENT_ID: z.string().min(1).optional(),
+  ZOHO_DESK_API_BASE: z.string().url().optional(),
+  ZOHO_ACCOUNTS_URL: z.string().url().optional(),
+  ZOHO_DESK_SUBJECT_PREFIX: z.string().trim().min(1).max(40).optional(),
+  ZOHO_DESK_DAILY_CREDITS: z.coerce.number().int().positive().optional(),
 });
 
 const publicNames = [
@@ -79,6 +88,15 @@ const serverNames = [
   'CRON_SECRET',
   'GUARD_SESSION_SECRET',
   'RATE_LIMIT_HASH_SALT',
+  'ZOHO_DESK_CLIENT_ID',
+  'ZOHO_DESK_CLIENT_SECRET',
+  'ZOHO_DESK_REFRESH_TOKEN',
+  'ZOHO_DESK_ORG_ID',
+  'ZOHO_DESK_DEPARTMENT_ID',
+  'ZOHO_DESK_API_BASE',
+  'ZOHO_ACCOUNTS_URL',
+  'ZOHO_DESK_SUBJECT_PREFIX',
+  'ZOHO_DESK_DAILY_CREDITS',
 ] as const;
 
 function reportInvalidVariables(

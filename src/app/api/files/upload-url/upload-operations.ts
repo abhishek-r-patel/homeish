@@ -18,6 +18,37 @@ export async function issueFileUpload(
   context: RequestContext,
   input: FileIssueInput,
 ) {
+  if (input.bucket === 'support-files') {
+    if (
+      !context.societyId ||
+      !context.roles.some(
+        (role) =>
+          role === 'resident' ||
+          role === 'hk_supervisor' ||
+          role === 'committee' ||
+          role === 'admin',
+      ) ||
+      !['trial', 'active'].includes(context.societyStatus ?? '')
+    ) {
+      throw new AppError('FORBIDDEN');
+    }
+    await enforceRateLimit(
+      'fileUploadUserHourly',
+      context.userId,
+      context.requestId,
+    );
+    const extension = input.contentType === 'image/jpeg' ? 'jpg' : 'png';
+    const path = `${context.societyId}/support/${context.userId}/${crypto.randomUUID()}.${extension}`;
+    const { data, error } = await context.db.storage
+      .from('support-files')
+      .createSignedUploadUrl(path);
+    if (error || !data) {
+      throw new Error('Could not issue the support screenshot upload token.', {
+        cause: error,
+      });
+    }
+    return { path, signedUrl: data.signedUrl };
+  }
   if (isModuleFileIssueInput(input)) {
     return issueModuleFileUpload(context, input);
   }

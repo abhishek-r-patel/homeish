@@ -53,6 +53,12 @@ export {
   runOfficialCaseRemindersPrivileged,
 } from './compliance';
 export { runRetentionPrivileged } from './retention';
+export {
+  deliverSupportTicketPrivileged,
+  prepareSupportErasurePrivileged,
+  refreshSupportTicketPrivileged,
+  runSupportDailyTaskPrivileged,
+} from './support';
 export { runUserErasurePrivileged } from './user-erasure';
 export {
   runServiceRequestAutoClosePrivileged,

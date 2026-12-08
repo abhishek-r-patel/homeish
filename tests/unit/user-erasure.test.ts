@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   invokeUntypedRpc: vi.fn(),
   deleteUser: vi.fn(),
+  prepareSupportErasure: vi.fn(),
 }));
 
 vi.mock('server-only', () => ({}));
@@ -14,6 +15,9 @@ vi.mock('../../src/core/privileged/server-client', () => ({
   privilegedClient: {
     auth: { admin: { deleteUser: mocks.deleteUser } },
   },
+}));
+vi.mock('../../src/core/privileged/support', () => ({
+  prepareSupportErasurePrivileged: mocks.prepareSupportErasure,
 }));
 
 import { runUserErasurePrivileged } from '../../src/core/privileged/user-erasure';
@@ -28,6 +32,7 @@ describe('user erasure privileged task', () => {
         profileStatus: 'anonymized',
       });
     mocks.deleteUser.mockResolvedValue({ error: null });
+    mocks.prepareSupportErasure.mockResolvedValue(undefined);
   });
 
   it('deletes the auth account between database preparation and completion', async () => {
@@ -47,6 +52,8 @@ describe('user erasure privileged task', () => {
     );
     expect(mocks.deleteUser).toHaveBeenCalledOnce();
     expect(mocks.deleteUser).toHaveBeenCalledWith('target-user');
+    expect(mocks.prepareSupportErasure).toHaveBeenCalledWith('target-user');
+    expect(mocks.prepareSupportErasure).toHaveBeenCalledOnce();
     expect(mocks.invokeUntypedRpc).toHaveBeenNthCalledWith(
       2,
       expect.anything(),

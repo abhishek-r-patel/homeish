@@ -25,6 +25,7 @@ const mocks = vi.hoisted(() => ({
   runEventRemindersPrivileged: vi.fn(),
   runNoticeScheduledPublishPrivileged: vi.fn(),
   runDocumentExpiryRemindersPrivileged: vi.fn(),
+  runSupportDailyTaskPrivileged: vi.fn(),
 }));
 
 vi.mock('../../src/core/logging/error-logger', () => ({
@@ -59,6 +60,7 @@ vi.mock('../../src/core/privileged', () => ({
     mocks.runNoticeScheduledPublishPrivileged,
   runDocumentExpiryRemindersPrivileged:
     mocks.runDocumentExpiryRemindersPrivileged,
+  runSupportDailyTaskPrivileged: mocks.runSupportDailyTaskPrivileged,
 }));
 
 import {
@@ -239,6 +241,7 @@ describe('daily jobs', () => {
       'meeting.action_reminders',
       'event.reminders',
       'notice.scheduled_publish',
+      'support.tickets',
       'poll.retention',
       'housekeeping.retention',
     ]);
