@@ -42,7 +42,8 @@ Rules that never change:
 - Beta never connects to `homeish-live`, and production data is never copied to
   testdb, a laptop or a backup outside the approved off-site copy.
 - `scripts/with-env.mjs` refuses the `live` profile on a laptop. Production
-  commands run only from an approved operator session.
+  database changes run only through the manual Live Fresh Install and Live
+  Migrate GitHub workflows (Section 3).
 - Feature branches deploy nowhere. `vercel.json` enables only `main` and `beta`,
   and `scripts/vercel-ignore-build.mjs` makes each project build only its own
   branch.
@@ -170,13 +171,13 @@ after they reach a hosted project (DATABASE Section 14).
 The table below is for normal releases to a database that already holds the
 schema. An empty database is set up with the fresh install below instead.
 
-| Step | testdb (beta)                                                             | homeish-live (production)                                      |
-| ---- | ------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| 1    | The PR's `database` check is green on the latest commit (all four shards) | Same commit already applied to testdb and verified on beta     |
-| 2    | `npm run db:list` to see pending migrations                               | Take a fresh backup and confirm the last nightly off-site copy |
-| 3    | `npm run db:push` (add `-- --yes` only in agent mode, after approval)     | Apply from the approved operator session with the live profile |
-| 4    | Merge the approved pull request to `beta`                                 | Merge the approved pull request to `main`                      |
-| 5    | `npm run db:types:check` stays clean                                      | `npm run integrity:check` against live; check `/api/health`    |
+| Step | testdb (beta)                                                             | homeish-live (production)                                                                     |
+| ---- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 1    | The PR's `database` check is green on the latest commit (all four shards) | Same commit already applied to testdb and verified on beta                                    |
+| 2    | `npm run db:list` to see pending migrations                               | Take a fresh backup and confirm the last nightly off-site copy (once live holds society data) |
+| 3    | `npm run db:push` (add `-- --yes` only in agent mode, after approval)     | Run the **Live Migrate** workflow from `beta` (below)                                         |
+| 4    | Merge the approved pull request to `beta`                                 | Merge the approved `beta` → `main` pull request                                               |
+| 5    | `npm run db:types:check` stays clean                                      | The workflow's integrity checks pass; check `/api/health`                                     |
 
 Order matters: **migrate first, then deploy code.** Every migration must keep
 the previous app build working (expand/contract): add tables, columns and new
@@ -245,6 +246,19 @@ empty), then runs the read-only integrity checks. `db.mjs` accepts live only for
 `fresh-install`, only inside GitHub Actions and only when the workflow sets
 `HOMEISH_LIVE_INSTALL`; every other action still refuses live.
 
+**Live Migrate (owner approved 2026-12-08).** Later releases to the installed
+live database use the manual **Live Migrate** workflow
+(`.github/workflows/live-migrate.yml`). Run it from `beta` with the
+confirmation text `migrate homeish-live` after the migration is on testdb and
+verified on beta, and before promoting `beta` to `main`, so the database changes
+before the code that needs it deploys. It accepts `beta` or `main` only, checks
+the same `homeish-live` session pooler as the install, lists pending
+migrations, applies them with the Supabase CLI push, lists them again and runs
+the read-only integrity checks. `db.mjs` accepts live for `list` and `push` only
+inside GitHub Actions when the workflow sets `HOMEISH_LIVE_INSTALL=migrate`;
+`fresh-install` and `types` still refuse live in that mode, and the install flag
+never unlocks `push`. Live needs `homeish-live` to be resumed first.
+
 `--wipe-testdb` first empties testdb in its own transaction: it drops the app's
 tables, functions and `private` schema, storage policies and buckets, deletes
 every login account and the migration history, then installs. If the wipe
@@ -297,20 +311,29 @@ redesign build, and rollback never widens an `admin_only` folder.
 Values live only in the Vercel project's environment settings (Production
 target), GitHub Actions secrets, or ignored local profile files. Names are in
 `.env.example`; never commit values. Beta and production have **separate**
-values for every secret.
+values for every secret, except the Zoho Desk settings: the owner chose on
+2026-12-08 to share one Zoho Desk Free login, department and daily credit
+allowance between beta and production because beta tickets are rare. Beta
+tickets carry the `[BETA]` subject prefix, and each database counts its own
+calls against `ZOHO_DESK_DAILY_CREDITS`, so the combined use can reach Zoho's
+limit before either counter does. Give production its own Zoho login if beta
+traffic grows.
 
-| Variable                                                                                                     | Beta              | Production            | Notes                                                                                      |
-| ------------------------------------------------------------------------------------------------------------ | ----------------- | --------------------- | ------------------------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_APP_ENV`                                                                                        | `staging`         | `production`          | Controls secure cookies and production-only limits                                         |
-| `APP_DEPLOYMENT`, `APP_BASE_DOMAIN`                                                                          | yes               | yes                   | `beta` / `shared` / `demo`; parent host used to build flat `-homeish.vercel.app` addresses |
-| `NEXT_PUBLIC_APP_URL`, `APP_VERSION`                                                                         | yes               | yes                   |                                                                                            |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`                                                  | testdb            | live                  | Public                                                                                     |
-| `SUPABASE_SERVICE_ROLE_KEY`                                                                                  | testdb            | live                  | Server only; used by the strict privileged list (ARCHITECTURE 8.4)                         |
-| `SUPABASE_DB_URL`                                                                                            | GitHub/local only | operator session only | Never set in Vercel                                                                        |
-| `BREVO_API_KEY`, `BREVO_DAILY_EMAIL_QUOTA`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `DEVELOPER_ALERT_EMAIL` | yes               | yes                   | Sender verified per environment                                                            |
-| `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`                                         | yes               | yes                   | Separate key pairs                                                                         |
-| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`                                                  | yes               | yes                   | Separate Sentry environments                                                               |
-| `CRON_SECRET`, `GUARD_SESSION_SECRET`, `RATE_LIMIT_HASH_SALT`                                                | yes               | yes                   | Random, at least 32 bytes each                                                             |
+| Variable                                                                                                            | Beta              | Production            | Notes                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------- | ----------------- | --------------------- | ------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_APP_ENV`                                                                                               | `staging`         | `production`          | Controls secure cookies and production-only limits                                         |
+| `APP_DEPLOYMENT`, `APP_BASE_DOMAIN`                                                                                 | yes               | yes                   | `beta` / `shared` / `demo`; parent host used to build flat `-homeish.vercel.app` addresses |
+| `NEXT_PUBLIC_APP_URL`, `APP_VERSION`                                                                                | yes               | yes                   |                                                                                            |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`                                                         | testdb            | live                  | Public                                                                                     |
+| `SUPABASE_SERVICE_ROLE_KEY`                                                                                         | testdb            | live                  | Server only; used by the strict privileged list (ARCHITECTURE 8.4)                         |
+| `SUPABASE_DB_URL`                                                                                                   | GitHub/local only | operator session only | Never set in Vercel                                                                        |
+| `BREVO_API_KEY`, `BREVO_DAILY_EMAIL_QUOTA`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `DEVELOPER_ALERT_EMAIL`        | yes               | yes                   | Sender verified per environment                                                            |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`                                                | yes               | yes                   | Separate key pairs                                                                         |
+| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`                                                         | yes               | yes                   | Separate Sentry environments                                                               |
+| `CRON_SECRET`, `GUARD_SESSION_SECRET`, `RATE_LIMIT_HASH_SALT`                                                       | yes               | yes                   | Random, at least 32 bytes each                                                             |
+| `ZOHO_DESK_CLIENT_ID`, `ZOHO_DESK_CLIENT_SECRET`, `ZOHO_DESK_REFRESH_TOKEN`                                         | yes               | yes (shared)          | Sensitive; same Zoho Self Client on beta and production (owner, 2026-12-08)                |
+| `ZOHO_DESK_ORG_ID`, `ZOHO_DESK_DEPARTMENT_ID`, `ZOHO_DESK_API_BASE`, `ZOHO_ACCOUNTS_URL`, `ZOHO_DESK_DAILY_CREDITS` | yes               | yes (shared)          | India data centre endpoints (API 11)                                                       |
+| `ZOHO_DESK_SUBJECT_PREFIX`                                                                                          | `[BETA]`          | not set               | Marks beta tickets in the shared Zoho account                                              |
 
 The `demo-homeish` project (P61) uses the same variable names with its own values: `homeish-demo` keys and its own random secrets. It never holds live or testdb values.
 
@@ -355,13 +378,14 @@ Do these in order. Each needs the owner; nothing here is automated.
 - [ ] Resume `homeish-live` (PostgreSQL 17; confirm its region is India, and
       set the Vercel function region to match, API APA-04). Upgrade to the paid
       plan with daily backups once the first society pays.
-- [ ] Install the empty database with `fresh-install` (Section 3) from the
-      approved operator session; run `npm run integrity:check`.
+- [ ] Install the empty database with the **Live Fresh Install** workflow
+      (Section 3); it runs `npm run integrity:check`.
 - [ ] Configure Supabase Auth (Brevo SMTP sender, code settings, rate limits,
       site URL and redirect URLs for the production host).
 - [ ] Create the developer account and enrol its authenticator.
 - [ ] Set every production variable in the `homeish` Vercel project (Section 5).
-      Generate new random values; never reuse beta values.
+      Generate new random values; never reuse beta values (the shared Zoho Desk
+      settings are the one approved exception).
 - [ ] Vercel plan per the owner's decision (Hobby for the free pilot, Pro once a
       society pays). Domain: none yet; when one is bought, attach it and verify
       the email sender domain (SPF/DKIM) with Brevo.

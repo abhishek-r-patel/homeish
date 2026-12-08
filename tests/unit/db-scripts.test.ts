@@ -134,6 +134,59 @@ describe('db', () => {
       expect(result.stderr).toContain('Could not connect to the database');
       expect(result.stderr + result.stdout).not.toContain('secret-value');
     });
+
+    it('refuses push against live with the fresh-install flag', () => {
+      const result = run('db.mjs', ['push'], {
+        SUPABASE_DB_URL: unreachableLiveUrl,
+        GITHUB_ACTIONS: 'true',
+        HOMEISH_LIVE_INSTALL: 'fresh-install',
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('homeish-live');
+    });
+  });
+
+  describe('live migrate', () => {
+    const unreachableLiveUrl =
+      'postgresql://postgres.yhwadldjeyirkgbmoctb:secret-value@127.0.0.1:1/postgres';
+
+    it('still refuses live outside GitHub Actions even with the migrate flag', () => {
+      const result = run('db.mjs', ['push'], {
+        SUPABASE_DB_URL: unreachableLiveUrl,
+        GITHUB_ACTIONS: '',
+        HOMEISH_LIVE_INSTALL: 'migrate',
+      });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('homeish-live');
+    });
+
+    it.each(['types', 'fresh-install'])(
+      'still refuses %s against live inside the migrate workflow',
+      (action) => {
+        const result = run('db.mjs', [action], {
+          SUPABASE_DB_URL: unreachableLiveUrl,
+          GITHUB_ACTIONS: 'true',
+          HOMEISH_LIVE_INSTALL: 'migrate',
+        });
+        expect(result.status).toBe(1);
+        expect(result.stderr).toContain('homeish-live');
+      },
+    );
+
+    it.each(['list', 'push'])(
+      'lets the migrate workflow pass the live guard for %s',
+      (action) => {
+        const result = run('db.mjs', [action], {
+          SUPABASE_DB_URL: unreachableLiveUrl,
+          GITHUB_ACTIONS: 'true',
+          HOMEISH_LIVE_INSTALL: 'migrate',
+        });
+        expect(result.stderr).not.toContain(
+          'Refusing to run against homeish-live',
+        );
+        expect(result.stderr + result.stdout).not.toContain('secret-value');
+      },
+    );
   });
 
   it('refuses when the password placeholder is still present', () => {
