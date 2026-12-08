@@ -1,6 +1,7 @@
 // Show the guard's active visitor workflow and short, touch-friendly actions.
 import {
   checkInPreApprovedVisitorAction,
+  checkInVisitorAction,
   checkOutVisitorAction,
   createVisitorEntryAction,
   overrideVisitorAction,
@@ -42,6 +43,7 @@ export async function GuardVisitorsScreen() {
       getVisitorRealtimeSocietyId(),
       getVisitorSocietyTimezone(),
     ]);
+  const readyToCheckIn = today.filter((entry) => entry.status === 'approved');
   return (
     <section className="grid gap-space-5">
       <header className="grid gap-space-2">
@@ -239,6 +241,46 @@ export async function GuardVisitorsScreen() {
         ) : (
           <p className="text-body text-ink-muted">
             {t('No visitors are waiting.')}
+          </p>
+        )}
+      </Card>
+
+      <Card
+        description={t('Approved visitors who have not come in yet.')}
+        title={t('Ready to Check In')}
+      >
+        {readyToCheckIn.length ? (
+          <ul className="grid gap-space-3">
+            {readyToCheckIn.map((entry) => (
+              <li
+                className="flex flex-wrap items-center justify-between gap-space-3 rounded-md border border-rule p-space-3"
+                key={entry.id}
+              >
+                <div>
+                  <p className="text-body-strong">{entry.visitor_name}</p>
+                  <p className="text-caption text-ink-muted">
+                    {entry.purpose} ·{' '}
+                    {t('{count} people', { count: entry.people_count })}
+                  </p>
+                </div>
+                <VisitorActionForm
+                  action={checkInVisitorAction}
+                  protectUnsavedChanges={false}
+                >
+                  <input name="entryId" type="hidden" value={entry.id} />
+                  <button
+                    className="min-h-12 rounded-md bg-brand px-space-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-focus"
+                    type="submit"
+                  >
+                    {t('Check In')}
+                  </button>
+                </VisitorActionForm>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-body text-ink-muted">
+            {t('No approved visitors are waiting to come in.')}
           </p>
         )}
       </Card>
