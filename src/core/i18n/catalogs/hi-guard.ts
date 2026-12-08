@@ -33,6 +33,12 @@ export const HI_GUARD: Readonly<Record<string, string>> = {
   'Guard approval is disabled for this society.':
     'इस सोसाइटी में गार्ड द्वारा अनुमति देने की सुविधा बंद है।',
   'No visitors are waiting.': 'कोई आगंतुक प्रतीक्षा में नहीं है।',
+  'Approved visitors who have not come in yet.':
+    'स्वीकृत आगंतुक जो अभी अंदर नहीं आए हैं।',
+  'Ready to check in': 'प्रवेश के लिए तैयार',
+  'Check in': 'प्रवेश दर्ज करें',
+  'No approved visitors are waiting to come in.':
+    'कोई स्वीकृत आगंतुक अंदर आने की प्रतीक्षा में नहीं है।',
   'Check out visitors as they leave.': 'आगंतुकों के जाने पर उनकी निकासी दर्ज करें।',
   'Inside now': 'अभी अंदर',
   'Still inside · Overstay': 'अभी अंदर · तय समय से अधिक',

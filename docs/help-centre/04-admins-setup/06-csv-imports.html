@@ -1,0 +1,81 @@
+<!-- title: Importing units, residents, staff and vehicles from a CSV file -->
+<!-- summary: Add many flats, residents, staff or vehicles at once by uploading a spreadsheet saved as CSV, and fix any rows Homeish flags. -->
+<!-- tags: csv,import,bulk upload,spreadsheet,admin -->
+<h2>Who this is for</h2>
+<p>Society <strong>administrators</strong>. Committee members cannot import.</p>
+
+<h2>Where to find each import</h2>
+<table>
+<thead><tr><th>What you're adding</th><th>Screen</th><th>Template columns</th></tr></thead>
+<tbody>
+<tr><td>Flats (units)</td><td><strong>Structure</strong> → Import Units from CSV</td><td>block, number, floor, unit_type, area_sqft</td></tr>
+<tr><td>Residents</td><td><strong>People</strong></td><td>block, unit, email, relationship, primary, approver</td></tr>
+<tr><td>Staff</td><td><strong>Staff</strong> → Import Staff from CSV</td><td>staff_type, block, unit, full_name, phone, job_role, police_verified, id_type, id_last_four</td></tr>
+<tr><td>Vehicles</td><td><strong>Directory</strong></td><td>block, unit, email, vehicle_type, registration_number, tag_number</td></tr>
+</tbody>
+</table>
+<p>Import flats first, because residents, staff and vehicles must match flats that already exist.</p>
+
+<h2>Before you start</h2>
+<ul>
+<li>A file can be up to 512 KB and 2,000 rows.</li>
+<li>Use Excel or Google Sheets, then save or download as <em>CSV (comma separated)</em>.</li>
+<li>Block and flat names must match exactly what is in <strong>Structure</strong>.</li>
+</ul>
+
+<h2>Steps</h2>
+<ol>
+<li>Select <strong>Download CSV Template</strong>. Open it in your spreadsheet app.</li>
+<li>Fill in one row per item. Don't change or reorder the header row.</li>
+<li>Save it as CSV.</li>
+<li>Choose the file in the CSV file box and select <strong>Check Rows</strong>.</li>
+<li>Homeish shows a result such as "120 Rows Checked · 0 Issues". If there are issues, each one is listed as "Row 14, unit: Unit must match exactly one active unit." (up to 30 lines). Fix them in your spreadsheet and check again.</li>
+<li>When there are 0 issues, select <strong>Save All</strong>, then confirm with <strong>Save All Rows</strong> in "Confirm CSV Import".</li>
+<li>Select <strong>View Import Result</strong> to see what was saved.</li>
+</ol>
+
+<h2>What to put in each column</h2>
+<h3>Residents</h3>
+<ul>
+<li><strong>relationship</strong>: owner, tenant or family.</li>
+<li><strong>primary</strong> and <strong>approver</strong>: yes/no or true/false. A family member can't be primary.</li>
+<li>Each imported resident becomes an invitation. They are linked to their flat when they sign in with that email.</li>
+</ul>
+<h3>Staff</h3>
+<ul>
+<li><strong>staff_type</strong>: domestic or society. Domestic staff are linked to a flat (block and unit).</li>
+<li><strong>id_last_four</strong>: only the last four characters of the ID — never the full number.</li>
+</ul>
+<h3>Vehicles</h3>
+<ul>
+<li><strong>vehicle_type</strong>: car, two_wheeler or other.</li>
+<li><strong>registration_number</strong>: 4–16 letters and numbers, for example MH12AB1234.</li>
+<li><strong>email</strong>: must belong to an active resident of that flat.</li>
+</ul>
+
+<h2>What happens next</h2>
+<p>All rows are saved together, or none are. If even one row fails at the last moment (for example someone added the same flat in the meantime), the whole import is cancelled and nothing changes. Fix and try again.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>Templates and error messages are in English even if you use Homeish in Hindi.</li>
+<li>Importing is a good way to add data, but not to edit it. Change existing records on their own screens.</li>
+</ul>
+
+<h2>Having trouble?</h2>
+<table>
+<thead><tr><th>Message</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>CSV files must be 512 KB or smaller.</td><td>Split the file into two.</td></tr>
+<tr><td>Add a header and at least one data row.</td><td>The file is empty or has only the header.</td></tr>
+<tr><td>Use the template columns: …</td><td>Download the template again and copy your data into it.</td></tr>
+<tr><td>This row has a different number of columns.</td><td>A cell probably contains a comma. Remove it or check the row.</td></tr>
+<tr><td>Block must match an active block in this society.</td><td>Check spelling against Structure, or add the block first.</td></tr>
+<tr><td>Unit number already exists in this block.</td><td>Remove that row; the flat is already there.</td></tr>
+<tr><td>Floor must be a whole number.</td><td>Use 0 for ground, 1, 2 and so on.</td></tr>
+<tr><td>Area must be a positive number with up to 2 decimals.</td><td>Remove "sq ft" or commas from the number.</td></tr>
+<tr><td>Unit must match exactly one active unit.</td><td>Check the block and flat spelling.</td></tr>
+<tr><td>This email is already a member, invitation, or import row.</td><td>Remove the duplicate row or person already invited.</td></tr>
+<tr><td>Choose owner, tenant, or family.</td><td>Fix the relationship column.</td></tr>
+</tbody>
+</table>

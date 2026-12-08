@@ -17,6 +17,9 @@ vi.mock('../../src/components/language-provider', () => ({
 vi.mock('../../src/app/workspace-actions', () => ({
   searchWorkspaceAction: vi.fn(),
 }));
+vi.mock('../../src/app/(auth)/actions', () => ({
+  signOutAction: vi.fn(),
+}));
 vi.mock('../../src/core/config/public-env', () => ({
   publicEnvironment: {
     NEXT_PUBLIC_APP_ENV: 'local',
@@ -267,5 +270,19 @@ describe('application shells', () => {
     const brand = markup.indexOf('href="/admin"');
     expect(back).toBeGreaterThan(-1);
     expect(brand).toBeGreaterThan(back);
+  });
+
+  it('signs out with a real action instead of a link to the sign-in page', () => {
+    const markup = renderToStaticMarkup(
+      <TopBar
+        homeHref="/home"
+        pathname="/home"
+        role="resident"
+        translate={(source) => source}
+      />,
+    );
+
+    expect(markup).not.toContain('href="/login"');
+    expect(markup).toMatch(/<button[^>]*type="button"[^>]*>Sign Out<\/button>/);
   });
 });

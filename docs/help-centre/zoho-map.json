@@ -1,0 +1,564 @@
+{
+  "rootCategoryId": "289403000000369026",
+  "locale": "en",
+  "sections": [
+    {
+      "dir": "01-getting-started",
+      "name": "Getting Started & Your Account",
+      "description": "Sign in, set up your profile, install the app on your phone and get help. For everyone who uses Homeish.",
+      "categoryId": "289403000000396001",
+      "articles": [
+        {
+          "file": "01-what-is-homeish.html",
+          "articleId": "289403000000396005",
+          "hash": "58a30f97b207b4db"
+        },
+        {
+          "file": "02-sign-in-with-email-code.html",
+          "articleId": "289403000000396048",
+          "hash": "d8b2673b9b1c38d5"
+        },
+        {
+          "file": "03-first-time-invited.html",
+          "articleId": "289403000000396072",
+          "hash": "72c8491bc16bdbd4"
+        },
+        {
+          "file": "04-request-access-join-code.html",
+          "articleId": "289403000000396095",
+          "hash": "84aab6b99c2e3b9b"
+        },
+        {
+          "file": "05-choose-switch-society.html",
+          "articleId": "289403000000396119",
+          "hash": "80d94286dfaef6df"
+        },
+        {
+          "file": "06-session-expired-sign-out.html",
+          "articleId": "289403000000396142",
+          "hash": "02da37ce99beabf1"
+        },
+        {
+          "file": "07-update-profile-language.html",
+          "articleId": "289403000000396166",
+          "hash": "adbcd74578feeb01"
+        },
+        {
+          "file": "08-notifications-inbox.html",
+          "articleId": "289403000000396191",
+          "hash": "9fe9de3ae70f087c"
+        },
+        {
+          "file": "09-install-app-push-alerts.html",
+          "articleId": "289403000000396215",
+          "hash": "b1809cede9f3c227"
+        },
+        {
+          "file": "10-help-and-support-tickets.html",
+          "articleId": "289403000000396240",
+          "hash": "f982b55dfa1fb6fa"
+        },
+        {
+          "file": "11-privacy-your-data.html",
+          "articleId": "289403000000396264",
+          "hash": "dcffd8fb2147c2c5"
+        },
+        {
+          "file": "12-errors-not-available-offline.html",
+          "articleId": "289403000000396288",
+          "hash": "68720b4b4a91cfb1"
+        },
+        {
+          "file": "13-troubleshooting.html",
+          "articleId": "289403000000396313",
+          "hash": "80e95896b0f49e4d"
+        },
+        {
+          "file": "14-faq.html",
+          "articleId": "289403000000396335",
+          "hash": "0b47b8aebac07499"
+        }
+      ]
+    },
+    {
+      "dir": "02-residents",
+      "name": "Residents",
+      "description": "Visitors, bills and UPI payments, requests, deliveries, amenities and more, for flat owners, tenants and family members.",
+      "categoryId": "289403000000396357",
+      "articles": [
+        {
+          "file": "01-approve-visitors-at-gate.html",
+          "articleId": "289403000000396361",
+          "hash": "dffa16d105b4ee33"
+        },
+        {
+          "file": "02-pre-approve-guests-gate-code.html",
+          "articleId": "289403000000396385",
+          "hash": "1e017ac44fbbb0fa"
+        },
+        {
+          "file": "03-view-bills-ledger-receipts.html",
+          "articleId": "289403000000396409",
+          "hash": "44750da9d2f01241"
+        },
+        {
+          "file": "04-pay-maintenance-bill-upi.html",
+          "articleId": "289403000000396434",
+          "hash": "13c60cf9c89d982a"
+        },
+        {
+          "file": "05-raise-track-service-request.html",
+          "articleId": "289403000000396458",
+          "hash": "258f08b48c60e5de"
+        },
+        {
+          "file": "06-respond-to-deliveries.html",
+          "articleId": "289403000000396482",
+          "hash": "ca61603644a26d7c"
+        },
+        {
+          "file": "07-home-notices-notifications.html",
+          "articleId": "289403000000396506",
+          "hash": "d88d0f7b333817c1"
+        },
+        {
+          "file": "08-book-amenities.html",
+          "articleId": "289403000000396529",
+          "hash": "09fc743264024d67"
+        },
+        {
+          "file": "09-household-family-approvers.html",
+          "articleId": "289403000000396554",
+          "hash": "efc646e8ed0c3880"
+        },
+        {
+          "file": "10-domestic-staff-attendance.html",
+          "articleId": "289403000000396578",
+          "hash": "f7403fd22cd724be"
+        },
+        {
+          "file": "11-polls-elections-voting.html",
+          "articleId": "289403000000396603",
+          "hash": "cb1a91c33190b705"
+        },
+        {
+          "file": "12-community-groups-marketplace.html",
+          "articleId": "289403000000396628",
+          "hash": "668e2e02aabaed7d"
+        },
+        {
+          "file": "13-events-meetings-calendar.html",
+          "articleId": "289403000000396653",
+          "hash": "d280a80d2945d933"
+        },
+        {
+          "file": "14-directory-vehicles-emergency-contacts.html",
+          "articleId": "289403000000396678",
+          "hash": "89664c36625ec79e"
+        },
+        {
+          "file": "15-emergency-sos.html",
+          "articleId": "289403000000396702",
+          "hash": "4c0ba29996481c98"
+        },
+        {
+          "file": "16-parking-slots-visitor-passes.html",
+          "articleId": "289403000000396726",
+          "hash": "109069fc42e2d181"
+        },
+        {
+          "file": "17-tenant-move-in-move-out.html",
+          "articleId": "289403000000396751",
+          "hash": "f46b4397d84fa1a5"
+        },
+        {
+          "file": "18-documents-budget-major-works.html",
+          "articleId": "289403000000396775",
+          "hash": "a21a0d0b39483135"
+        },
+        {
+          "file": "19-meter-readings-home-services.html",
+          "articleId": "289403000000396799",
+          "hash": "9590a46e5fc508d0"
+        },
+        {
+          "file": "20-residents-troubleshooting.html",
+          "articleId": "289403000000396824",
+          "hash": "e598101784a23059"
+        },
+        {
+          "file": "21-residents-faq.html",
+          "articleId": "289403000000396845",
+          "hash": "5cefa91d60115f8c"
+        }
+      ]
+    },
+    {
+      "dir": "04-admins-setup",
+      "name": "Society Admins: Setup, People and Comms",
+      "description": "Setting up your society, members, guards, gate, notices, community and records.",
+      "categoryId": "289403000000399176",
+      "articles": [
+        {
+          "file": "01-first-steps-checklist.html",
+          "articleId": "289403000000399180",
+          "hash": "29fe7cb8918bf967"
+        },
+        {
+          "file": "02-dashboard-quick-actions.html",
+          "articleId": "289403000000399202",
+          "hash": "8686fc363832dd47"
+        },
+        {
+          "file": "03-society-settings-join-code.html",
+          "articleId": "289403000000399223",
+          "hash": "78e28666dae742e3"
+        },
+        {
+          "file": "04-society-profile-features-adoption.html",
+          "articleId": "289403000000399244",
+          "hash": "bda1fa9225de2b44"
+        },
+        {
+          "file": "05-structure-blocks-units-layout.html",
+          "articleId": "289403000000399266",
+          "hash": "27b09bdfdff6b202"
+        },
+        {
+          "file": "06-csv-imports.html",
+          "articleId": "289403000000399290",
+          "hash": "726adffb6142f1c6"
+        },
+        {
+          "file": "07-people-invite-approve-roles.html",
+          "articleId": "289403000000399313",
+          "hash": "b7dd08313e6a7296"
+        },
+        {
+          "file": "08-gate-and-guards.html",
+          "articleId": "289403000000399334",
+          "hash": "1de020ca9d3718cf"
+        },
+        {
+          "file": "09-staff.html",
+          "articleId": "289403000000399355",
+          "hash": "20cc6c62c0370936"
+        },
+        {
+          "file": "10-directory-vehicles-parking.html",
+          "articleId": "289403000000399375",
+          "hash": "60e243d33022ad1a"
+        },
+        {
+          "file": "11-visitors-deliveries.html",
+          "articleId": "289403000000399394",
+          "hash": "aa8771c7e6d68552"
+        },
+        {
+          "file": "12-sos-and-patrol.html",
+          "articleId": "289403000000399414",
+          "hash": "a14803e49fb075ca"
+        },
+        {
+          "file": "13-move-in-move-out.html",
+          "articleId": "289403000000399434",
+          "hash": "ae0028cb0c3cae36"
+        },
+        {
+          "file": "14-meters-home-services.html",
+          "articleId": "289403000000399455",
+          "hash": "87f905cd7fe945b8"
+        },
+        {
+          "file": "15-notices.html",
+          "articleId": "289403000000399476",
+          "hash": "e909b636b9e30af8"
+        },
+        {
+          "file": "16-communication-contact-log.html",
+          "articleId": "289403000000399497",
+          "hash": "d3ecb4feebc23a37"
+        },
+        {
+          "file": "17-community-moderation.html",
+          "articleId": "289403000000399519",
+          "hash": "10df59f018a1044f"
+        },
+        {
+          "file": "18-events-amenities.html",
+          "articleId": "289403000000399541",
+          "hash": "077c4e8fb534d46f"
+        },
+        {
+          "file": "19-documents-letters-compliance-calendar.html",
+          "articleId": "289403000000399560",
+          "hash": "00dee4d17e2cbaf1"
+        },
+        {
+          "file": "20-change-history-undo-role-preview.html",
+          "articleId": "289403000000399581",
+          "hash": "86a3b2d2348dcc83"
+        },
+        {
+          "file": "21-admin-troubleshooting.html",
+          "articleId": "289403000000399605",
+          "hash": "d0c13903cc032b46"
+        },
+        {
+          "file": "22-admin-faq.html",
+          "articleId": "289403000000399624",
+          "hash": "cfddbdb8a722bf59"
+        }
+      ]
+    },
+    {
+      "dir": "05-admins-money-operations",
+      "name": "Society Admins: Money, Ops & Governance",
+      "description": "Billing, payments, expenses, vendors, service requests, meetings, polls and reports.",
+      "categoryId": "289403000000399643",
+      "articles": [
+        {
+          "file": "01-billing-overview-admin-vs-committee.html",
+          "articleId": "289403000000399647",
+          "hash": "6db93e2598000ed8"
+        },
+        {
+          "file": "02-set-up-charge-types-and-billing-preferences.html",
+          "articleId": "289403000000399668",
+          "hash": "e185d22c83a0c898"
+        },
+        {
+          "file": "03-set-up-society-upi-payment-details.html",
+          "articleId": "289403000000399690",
+          "hash": "e15cddbf7950c74e"
+        },
+        {
+          "file": "04-generate-monthly-bills.html",
+          "articleId": "289403000000399711",
+          "hash": "b0262b9fbd66ac11"
+        },
+        {
+          "file": "05-bills-list-waive-cancel-and-unit-ledger.html",
+          "articleId": "289403000000399733",
+          "hash": "22e977d4e4d219a3"
+        },
+        {
+          "file": "06-confirm-or-reject-upi-payments.html",
+          "articleId": "289403000000399755",
+          "hash": "33497f1e97e4e1dc"
+        },
+        {
+          "file": "07-record-offline-payment-and-receipts.html",
+          "articleId": "289403000000399775",
+          "hash": "7c7bb87a9b0512ac"
+        },
+        {
+          "file": "08-fines-late-fees-and-interest.html",
+          "articleId": "289403000000399797",
+          "hash": "b6cad3e0fd29458d"
+        },
+        {
+          "file": "09-billing-reports-and-collection.html",
+          "articleId": "289403000000399819",
+          "hash": "459f004c786e0794"
+        },
+        {
+          "file": "10-dues-follow-up-payment-plans-and-estimate.html",
+          "articleId": "289403000000399841",
+          "hash": "69070241d3ddd1a8"
+        },
+        {
+          "file": "11-record-expenses-and-approvals.html",
+          "articleId": "289403000000399864",
+          "hash": "34828e5ebc262d96"
+        },
+        {
+          "file": "12-accounts-setup-budget-funds-and-petty-cash.html",
+          "articleId": "289403000000399887",
+          "hash": "cbc73914b78a1255"
+        },
+        {
+          "file": "13-reconciliation-statements-audit-and-agm-draft.html",
+          "articleId": "289403000000399909",
+          "hash": "316e685b048582ce"
+        },
+        {
+          "file": "14-vendors-purchase-requests-and-work-orders.html",
+          "articleId": "289403000000399931",
+          "hash": "43f1d5b17ab5a83f"
+        },
+        {
+          "file": "15-manage-service-requests.html",
+          "articleId": "289403000000399955",
+          "hash": "cbe0c66258ad9a4e"
+        },
+        {
+          "file": "16-amc-assets-and-housekeeping-stock.html",
+          "articleId": "289403000000399978",
+          "hash": "e00dfca2be865c38"
+        },
+        {
+          "file": "17-major-works-and-redevelopment.html",
+          "articleId": "289403000000400002",
+          "hash": "c81a813c085d22ea"
+        },
+        {
+          "file": "18-meetings-agm-and-minutes.html",
+          "articleId": "289403000000400023",
+          "hash": "6dc3b0a3ae5feba8"
+        },
+        {
+          "file": "19-polls-and-official-elections.html",
+          "articleId": "289403000000400045",
+          "hash": "9cf0212832763278"
+        },
+        {
+          "file": "20-reports-analytics-menu-groups-and-jobs.html",
+          "articleId": "289403000000400066",
+          "hash": "ca2da4a103c8c3eb"
+        },
+        {
+          "file": "21-admin-money-troubleshooting.html",
+          "articleId": "289403000000400087",
+          "hash": "785798d38b9fa747"
+        },
+        {
+          "file": "22-admin-committee-money-and-operations-faq.html",
+          "articleId": "289403000000400107",
+          "hash": "77093e3838d1d026"
+        }
+      ]
+    },
+    {
+      "dir": "03-guards",
+      "name": "Guards",
+      "description": "Logging visitors and parcels, guest codes, staff entry, patrols and emergencies at the gate.",
+      "categoryId": "289403000000396868",
+      "articles": [
+        {
+          "file": "01-log-visitor-at-gate.html",
+          "articleId": "289403000000396872",
+          "hash": "a52431c23eda0c2a"
+        },
+        {
+          "file": "02-pre-approved-guest-code.html",
+          "articleId": "289403000000396892",
+          "hash": "ddfe578b12559682"
+        },
+        {
+          "file": "03-log-delivery-at-gate.html",
+          "articleId": "289403000000396915",
+          "hash": "9492782373c8aff7"
+        },
+        {
+          "file": "04-hand-over-uncollected-parcels.html",
+          "articleId": "289403000000396936",
+          "hash": "bf0225afb148cce7"
+        },
+        {
+          "file": "05-staff-entry-and-exit.html",
+          "articleId": "289403000000396957",
+          "hash": "7fe4c69fde6f3e3c"
+        },
+        {
+          "file": "06-start-shift-shared-gate-phone.html",
+          "articleId": "289403000000396978",
+          "hash": "837c0e357b9db4c2"
+        },
+        {
+          "file": "07-respond-to-sos-emergency.html",
+          "articleId": "289403000000399001",
+          "hash": "8b2bf6dfbf24b52f"
+        },
+        {
+          "file": "08-patrol-rounds-incidents-handover.html",
+          "articleId": "289403000000399022",
+          "hash": "35f7c6873eccc743"
+        },
+        {
+          "file": "09-daily-checks.html",
+          "articleId": "289403000000399046",
+          "hash": "731d1565f628c906"
+        },
+        {
+          "file": "10-parking-and-vehicle-lookup.html",
+          "articleId": "289403000000399069",
+          "hash": "4d20855daebc49da"
+        },
+        {
+          "file": "11-meter-readings.html",
+          "articleId": "289403000000399091",
+          "hash": "5e4153df4ccc7cdd"
+        },
+        {
+          "file": "12-moving-schedule.html",
+          "articleId": "289403000000399111",
+          "hash": "383b82e96a429304"
+        },
+        {
+          "file": "13-guard-troubleshooting.html",
+          "articleId": "289403000000399135",
+          "hash": "34cf21d95b39ad54"
+        },
+        {
+          "file": "14-guard-faq-shift-checklist.html",
+          "articleId": "289403000000399155",
+          "hash": "dc1a677153e18e25"
+        }
+      ]
+    },
+    {
+      "dir": "06-housekeeping",
+      "name": "Housekeeping Supervisors",
+      "description": "Stock, daily checks, requests to the office and petty cash for housekeeping supervisors.",
+      "categoryId": "289403000000400127",
+      "articles": [
+        {
+          "file": "01-getting-started-housekeeping.html",
+          "articleId": "289403000000400131",
+          "hash": "50e41cb7dd040ab4"
+        },
+        {
+          "file": "02-add-edit-stock-items.html",
+          "articleId": "289403000000400151",
+          "hash": "0d088d553bf2f3ff"
+        },
+        {
+          "file": "03-record-stock-in-out-adjust.html",
+          "articleId": "289403000000400173",
+          "hash": "e7730bed9a34d333"
+        },
+        {
+          "file": "04-stock-reports-downloads.html",
+          "articleId": "289403000000400196",
+          "hash": "8319f09ce5ae6ffd"
+        },
+        {
+          "file": "05-daily-checks.html",
+          "articleId": "289403000000400217",
+          "hash": "cd250f551eced988"
+        },
+        {
+          "file": "06-log-a-request.html",
+          "articleId": "289403000000400236",
+          "hash": "48ee81dfbb5f5ceb"
+        },
+        {
+          "file": "07-petty-cash-count.html",
+          "articleId": "289403000000400258",
+          "hash": "62cd36205deac167"
+        },
+        {
+          "file": "08-housekeeping-troubleshooting.html",
+          "articleId": "289403000000400280",
+          "hash": "4c8516b6dc104798"
+        },
+        {
+          "file": "09-faq-daily-routine.html",
+          "articleId": "289403000000400300",
+          "hash": "440485907c95aee3"
+        }
+      ]
+    }
+  ]
+}

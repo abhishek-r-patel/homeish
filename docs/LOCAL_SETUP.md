@@ -149,6 +149,12 @@ The script creates a temporary server on `127.0.0.1:54329`, runs the tests, then
 
 Before real email testing, verify the sender domain in Brevo and configure its SMTP credentials in the `homeish-testdb` dashboard. Hosted Auth settings have not been changed; automated tests mock delivery. A test recipient only needs to be an inbox the tester controls. Do not configure production email or share SMTP credentials in source.
 
+### Help centre articles
+
+The Zoho Desk help centre is edited in `docs/help-centre/` (format in API 5.33). After editing an article, run `npm run help-centre:sync` to preview changes without network calls, then `npm run help-centre:sync -- --apply` to publish them. The publish command reads Zoho variables from `.env.testdb.local` but does not connect to Supabase. The refresh token needs `Desk.articles.READ`, `Desk.articles.CREATE` and `Desk.articles.UPDATE` in addition to the support-ticket scopes. Add new `.html` files to the right section folder; the first `--apply` creates the article and saves its Zoho ID in `zoho-map.json`. Delete or move articles in Zoho by hand, then update the folder and map to match.
+
+Rename or reorder sections in Zoho, check the public page, then mirror the labels and order in `zoho-map.json` without changing category or article IDs. The sync does not apply section changes. Article order is separate: use Knowledge Base → Manage KB → Sort Articles to keep FAQ and troubleshooting last. Zoho's built-in "General" section cannot be deleted but stays hidden publicly while empty.
+
 ### Folders
 
 - `supabase/migrations/`: forward-only SQL.

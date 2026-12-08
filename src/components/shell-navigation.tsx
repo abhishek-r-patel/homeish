@@ -11,6 +11,7 @@ import {
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useId, useState, type ReactNode } from 'react';
+import { SignOutButton } from './auth/sign-out-button';
 import { Dialog } from './ui/dialog';
 
 import {
@@ -476,13 +477,11 @@ export function MoreMenu({
               </Link>
             </li>
             <li>
-              <Link
-                className={`flex min-h-14 items-center rounded-md border px-space-4 text-body-strong focus-visible:outline-2 focus-visible:outline-focus ${menuItemStyle}`}
-                href="/login"
-                onClick={() => onOpenChange(false)}
-              >
-                {translate('Sign Out')}
-              </Link>
+              <SignOutButton
+                className={`flex min-h-14 w-full items-center rounded-md border px-space-4 text-left text-body-strong focus-visible:outline-2 focus-visible:outline-focus ${menuItemStyle}`}
+                label={translate('Sign Out')}
+                onSignedOut={() => onOpenChange(false)}
+              />
             </li>
           </>
         ) : null}

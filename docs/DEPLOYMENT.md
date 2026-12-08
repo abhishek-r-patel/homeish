@@ -21,9 +21,9 @@ Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 
 **Opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project. To free a slot on the free plan, `homeish-testdb` is paused: beta returns 503, local `.env.testdb.local` commands fail and the monthly TestDB integrity workflow fails until it is resumed. CI is unaffected because it uses its own PostgreSQL.
 
-**Planned 2026-11-25 (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
+**Demo setup (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
 
-- **Public demo:** the `demo-homeish` project builds `main` against `homeish-demo` and serves `demo-homeish.vercel.app`. It shows what live societies have. It opens only with the redesign promotion to `main`.
+- **Public demo:** the `demo-homeish` project builds `main` against `homeish-demo` and serves `demo-homeish.vercel.app`. It shows the released app using synthetic records.
 - **Beta demo:** the `beta-homeish` project also serves `demo-beta-homeish.vercel.app`, using the demo-labelled societies in `homeish-testdb`. It shows new features to existing societies before release and needs no new keys.
 
 Merging to `beta` updates beta and the beta demo; merging to `main` updates the website, live societies and the public demo. Both demos are seeded by the same scripts, so they match whenever the branches match.
@@ -31,11 +31,11 @@ Merging to `beta` updates beta and the beta demo; merging to `main` updates the 
 **Addresses (checked 2026-11-25):** Vercel refuses new nested free addresses (`demo.homeish.vercel.app` and `beta.demo-homeish.vercel.app` were both refused, even on the owning project), so every address is a flat `-homeish.vercel.app` name until a custom domain exists. Societies get `<slug>-homeish.vercel.app`, claimed in the `homeish` project when the society is onboarded (OPERATIONS "Society onboarding"). Already claimed:
 
 - `demo-homeish.vercel.app` on `demo-homeish`, serving the public demo since 2026-12-08;
-- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment and serving the beta demo with health 200. Beta's own address is unchanged.
+- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment. It passed the hosted health check before TestDB was paused. Beta's own address is unchanged.
 
-The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is implemented; the address remains reserved until the matching public release and onboarding approval.
+The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is released, but the address remains disabled until onboarding is separately approved.
 
-Vercel's project settings currently show `iad1` for `homeish`, `beta-homeish` and `demo-homeish`. The owner approved Mumbai for all Homeish server-side functions; `vercel.json` now sets `regions: ["bom1"]`. Vercel requires a new deployment for this setting to take effect, so the existing deployments remain in `iad1` until redeployed. `demo-homeish` is connected to Git and uses the shared region setting. Static assets remain on Vercel's global network. All three Supabase projects are already in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
+The owner approved Mumbai for all Homeish server-side functions; `vercel.json` sets `regions: ["bom1"]`. Vercel applies this setting on deployment; verify the function region in Vercel if diagnosing a region issue. Static assets remain on Vercel's global network. All three Supabase projects are in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
 
 The free plan keeps only two databases running, so after go-live testdb and `homeish-demo` take turns until Supabase is upgraded (OPERATIONS "Demo data reset"). Upgrading to Supabase Pro is a billing change only: project addresses and keys stay the same, so no variable here changes.
 
@@ -59,17 +59,13 @@ request from a feature branch.
 
 Active GitHub rulesets on both branches require pull requests and the existing
 CI and CodeQL checks; they block force-pushes and deletion and have no bypass
-actors. `release-path` is now required on `beta` with checks, database, e2e and
+actors. `release-path` is required on `beta` and `main` with checks, database, e2e and
 CodeQL. Beta requires its PR checks to be up to date with the target branch.
 Full CI runs on pull requests and on pushes to `main`, but not again on pushes
 to `beta`; CodeQL still runs on pull requests, pushes to both protected
 branches and its weekly schedule. CI splits database and browser tests into
 four parallel shards each; the `database` and `e2e` summary checks pass only
-when every shard passes. For the first beta-to-main policy pull
-request, manually verify the head is exactly `beta` and wait for the existing
-checks; after it merges, make `release-path` required on `main`. Main's source
-restriction is not remotely enforced until that first promotion; direct pushes
-are already blocked.
+when every shard passes.
 
 1. **Feature branch.** Work happens on a feature branch. Before pushing, run the
    local gate on its head:
@@ -112,13 +108,9 @@ are already blocked.
 3. **Database changes for beta** are applied to `homeish-testdb` before or with
    the beta push (Section 3).
 4. **Production.** After the owner separately approves promotion, open a pull
-   request from verified `beta` to `main`. For the first policy promotion,
-   manually verify the head is exactly `beta` and wait for CI, e2e and CodeQL;
-   after it merges, make `release-path` required on `main`. Later promotions
-   must also pass `release-path`. Vercel builds `homeish`. Production
-   migrations are applied first (Section 3). For the current redesign, keep
-   `main` on the existing app until the owner confirms the new design and its
-   new phases are complete and separately approves promotion from beta.
+   request from verified `beta` to `main`. Wait for all required checks,
+   including `release-path`. Vercel builds `homeish` and `demo-homeish`.
+   Production migrations are applied first (Section 3).
 5. Nothing is committed, pushed or merged, and no hosted migration is applied,
    without the owner's approval (AGENTS.md).
 
@@ -331,13 +323,15 @@ traffic grows.
 | `SUPABASE_DB_URL`                                                                                                   | GitHub/local only | operator session only | Never set in Vercel                                                                        |
 | `BREVO_API_KEY`, `BREVO_DAILY_EMAIL_QUOTA`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME`, `DEVELOPER_ALERT_EMAIL`        | yes               | yes                   | Sender verified per environment                                                            |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`                                                | yes               | yes                   | Separate key pairs                                                                         |
-| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`                                                         | yes               | yes                   | Separate Sentry environments                                                               |
+| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`                                                         | yes               | yes                   | One Sentry project per Vercel project, same name: `beta-homeish`, `homeish`                |
 | `CRON_SECRET`, `GUARD_SESSION_SECRET`, `RATE_LIMIT_HASH_SALT`                                                       | yes               | yes                   | Random, at least 32 bytes each                                                             |
 | `ZOHO_DESK_CLIENT_ID`, `ZOHO_DESK_CLIENT_SECRET`, `ZOHO_DESK_REFRESH_TOKEN`                                         | yes               | yes (shared)          | Sensitive; same Zoho Self Client on beta and production (owner, 2026-12-08)                |
 | `ZOHO_DESK_ORG_ID`, `ZOHO_DESK_DEPARTMENT_ID`, `ZOHO_DESK_API_BASE`, `ZOHO_ACCOUNTS_URL`, `ZOHO_DESK_DAILY_CREDITS` | yes               | yes (shared)          | India data centre endpoints (API 11)                                                       |
 | `ZOHO_DESK_SUBJECT_PREFIX`                                                                                          | `[BETA]`          | not set               | Marks beta tickets in the shared Zoho account                                              |
 
 The `demo-homeish` project (P61) uses the same variable names with its own values: `homeish-demo` keys and its own random secrets. It never holds live or testdb values. Its Sentry DSNs belong to the separate `demo-homeish` Sentry project, and it sets no Zoho values, so support stays paused there.
+
+Each Vercel project reports to the Sentry project with the same name (owner, 2026-12-08), so the project shows where an error came from. The beta demo address is part of `beta-homeish`, so its errors land in that Sentry project and can be filtered by URL. Sentry DSNs are stored as Config values because the browser DSN is public. `NEXT_PUBLIC_SENTRY_DSN` is built into the client bundle, so a DSN change needs a redeploy.
 
 The app validates configuration at start-up and fails fast if a value is missing
 or malformed (`src/core/config`). Changing a variable needs a redeploy

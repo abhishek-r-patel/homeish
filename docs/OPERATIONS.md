@@ -122,9 +122,9 @@ Beta email, 2026-11-11:
    escalation is not lost. Escalation email uses the same transactional email
    setup as the other alerts.
 
-### Demo data reset (on beta/TestDB 2026-12-04, PRD D-97; IMPLEMENTATION_PLAN P61)
+### Demo data reset
 
-The seed, transactional database reset, durable file cleanup, daily scheduler, developer card and safe command-line tooling are deployed on the beta demo. TestDB backup, one-time cleanup, P61 migrations and the 80-flat seed are complete; all integrity checks pass, and hosted Admin, Resident and all six Auth-role link checks pass. Full owner UAT and the public-demo/main release remain open.
+The public demo opened on 2026-12-08 (PRD D-97; [P61](./IMPLEMENTATION_PLAN.md#p61)). Both demos use the same seed, transactional reset, file cleanup, scheduler and developer controls, with separate databases. The TestDB backup, cleanup, migrations and 80-flat seed were completed, and integrity and hosted role sign-in checks passed before TestDB was paused. Full owner acceptance testing remains open.
 
 The owner-approved one-time TestDB transition used
 `scripts/testdb-backup.mjs` and `scripts/testdb-cleanup.mjs`. The backup

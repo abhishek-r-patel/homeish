@@ -4,6 +4,7 @@ import { QuickActionTiles } from '@/components/home/dashboard-sections';
 import { ModuleIconTile } from '@/components/ui/module-icon';
 import { createRequestId } from '@/core/errors';
 import { getComingUp } from '@/core/home/dashboard-reads';
+import { hasPermission } from '@/core/permissions';
 import {
   getAllowedQuickActions,
   getConfiguredQuickActions,
@@ -25,6 +26,10 @@ export default async function HousekeepingPage({
   searchParams: Promise<InventorySearch>;
 }) {
   const context = await buildRequestContext(createRequestId());
+  // The layout also admits supervisors who only have Service Requests on.
+  const showInventory =
+    context.enabledModules.has('housekeeping') &&
+    hasPermission(context.roles, 'housekeeping', 'stock:list');
   const [quickActions, allQuickActions, comingUp, search, gateContacts] =
     await Promise.all([
       getConfiguredQuickActions(context, 'hk_supervisor'),
@@ -55,7 +60,7 @@ export default async function HousekeepingPage({
         firstFourOnPhone
       />
       <ComingUp items={comingUp} timezone="Asia/Kolkata" />
-      <InventoryWorkspace search={search} />
+      {showInventory ? <InventoryWorkspace search={search} /> : null}
     </section>
   );
 }

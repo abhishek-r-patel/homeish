@@ -25,6 +25,7 @@
     "society:create": "node scripts/with-env.mjs testdb node scripts/create-society.mjs",
     "developer:create": "node scripts/developer-account.mjs create",
     "developer:delete": "node scripts/developer-account.mjs delete",
+    "help-centre:sync": "node scripts/with-env.mjs testdb node --use-system-ca scripts/help-centre-sync.mjs",
     "backup:drive:check": "node scripts/backup-google-drive.mjs check",
     "backup:drive:database": "node scripts/backup-google-drive.mjs upload-database",
     "backup:drive:download": "node scripts/backup-google-drive.mjs download-database",
