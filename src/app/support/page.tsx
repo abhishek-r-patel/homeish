@@ -34,6 +34,19 @@ export default async function SupportPage({
   try {
     workspace = await getSupportWorkspace();
   } catch (error) {
+    if (
+      error instanceof AppError &&
+      ['UNAUTHENTICATED', 'SESSION_EXPIRED'].includes(error.code)
+    ) {
+      return (
+        <main className="mx-auto max-w-content-narrow p-space-5">
+          <ErrorPanel
+            message="Sign in to contact Homeish support."
+            title="Contact Support Is Unavailable"
+          />
+        </main>
+      );
+    }
     if (error instanceof AppError && error.code === 'FORBIDDEN') {
       return (
         <main className="mx-auto max-w-content-narrow p-space-5">

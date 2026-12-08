@@ -35,6 +35,21 @@ test('support list communicates open and failure states', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('support pages ask signed-out visitors to sign in', async ({ page }) => {
+  for (const [path, message] of [
+    ['/support', 'Sign in to contact Homeish support.'],
+    ['/support/tickets', 'Sign in to view your support tickets.'],
+    [
+      '/support/00000000-0000-4000-8000-000000000000',
+      'Sign in to view your support tickets.',
+    ],
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    await expect(page.getByText(message)).toBeVisible();
+  }
+});
+
 test('support fixture is accessible at phone and desktop widths', async ({
   page,
 }) => {

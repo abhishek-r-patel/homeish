@@ -23,6 +23,19 @@ export default async function SupportTicketPage({
   } catch (error) {
     if (
       error instanceof AppError &&
+      ['UNAUTHENTICATED', 'SESSION_EXPIRED'].includes(error.code)
+    ) {
+      return (
+        <main className="mx-auto max-w-content-narrow p-space-5">
+          <ErrorPanel
+            message="Sign in to view your support tickets."
+            title="Support Ticket Unavailable"
+          />
+        </main>
+      );
+    }
+    if (
+      error instanceof AppError &&
       ['FORBIDDEN', 'NOT_FOUND'].includes(error.code)
     ) {
       return (
