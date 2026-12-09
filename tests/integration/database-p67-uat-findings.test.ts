@@ -159,6 +159,44 @@ describe.skipIf(!hasDatabase)('database P67 UAT findings', () => {
         new Date(firstLink.rows[0]!.decidedAt).toISOString(),
       );
 
+      await database.asSuperuser((client) =>
+        client.query(`
+          do $$
+          declare
+            demo_society jsonb;
+          begin
+            select pg_catalog.jsonb_build_object(
+              'societyId', society.id,
+              'slug', society.slug
+            )
+            into demo_society
+            from public.societies as society
+            where society.is_demo and society.slug = 'green-meadows';
+
+            perform pg_catalog.set_config('poll.lifecycle_write', 'on', true);
+            perform pg_catalog.set_config('poll.deadline_extension', 'on', true);
+            update public.poll_votes as vote
+            set closes_at = current_date,
+                completed_at = current_date,
+                status = 'completed',
+                completion_mode = 'deadline',
+                completion_reason = null,
+                final_eligible_count = 1,
+                final_submitted_count = 0
+            where vote.society_id = (demo_society ->> 'societyId')::uuid
+              and vote.title = 'Demo poll active';
+            perform pg_catalog.set_config('poll.lifecycle_write', 'off', true);
+            perform pg_catalog.set_config('poll.deadline_extension', 'off', true);
+
+            perform private.demo_repair_complete_uat_records(
+              demo_society,
+              current_date
+            );
+          end;
+          $$;
+        `),
+      );
+
       const completeUatSeed = await database.asSuperuser((client) =>
         client.query<{
           vendorPathValid: boolean;
