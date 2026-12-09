@@ -535,6 +535,8 @@ export const HI_OPERATIONS: Readonly<Record<string, string>> = {
     'यह अनुरोध दूसरे सत्र में बदला गया है। पृष्ठ ताज़ा करके फिर कोशिश करें।',
   'This request can no longer be changed in its current state.':
     'इस अनुरोध को इसकी मौजूदा स्थिति में अब नहीं बदला जा सकता।',
+  'The confirmation window has ended. This request will close automatically.':
+    'पुष्टि की अवधि समाप्त हो गई है। यह अनुरोध अपने आप बंद हो जाएगा।',
   'Check the request details and try again.':
     'अनुरोध की जानकारी जांचकर फिर कोशिश करें।',
   'Reload this category before saving changes.':

@@ -321,7 +321,7 @@ export async function ServiceRequestAdminScreen({
                 >
                   <Link
                     className="grid gap-space-3 focus-visible:outline-2 focus-visible:outline-focus"
-                    href={`/requests/${request.id}`}
+                    href={`/admin/requests/${request.id}`}
                   >
                     <span className="flex flex-wrap items-center justify-between gap-space-2">
                       <span className="text-subheading font-semibold">
