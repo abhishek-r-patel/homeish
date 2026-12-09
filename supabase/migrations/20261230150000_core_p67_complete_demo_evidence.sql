@@ -600,7 +600,7 @@ BEGIN
   LOOP
     PERFORM private.demo_repair_complete_uat_records(
       demo_society.value,
-      pg_catalog.current_date
+      current_date
     );
   END LOOP;
 END;
