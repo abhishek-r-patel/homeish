@@ -338,12 +338,16 @@ describe('billing money and setup validation', () => {
         amountRupees: '1.001',
       }).success,
     ).toBe(false);
-    expect(
-      billingPaymentSubmitInputSchema.safeParse({
-        ...request,
-        reference: 'bad ref',
-      }).success,
-    ).toBe(false);
+    const invalidReference = billingPaymentSubmitInputSchema.safeParse({
+      ...request,
+      reference: 'bad ref',
+    });
+    expect(invalidReference.success).toBe(false);
+    if (!invalidReference.success) {
+      expect(invalidReference.error.issues[0]?.message).toBe(
+        'Enter 6 to 30 letters or numbers.',
+      );
+    }
     expect(
       billingPaymentSubmitInputSchema.safeParse({
         ...request,

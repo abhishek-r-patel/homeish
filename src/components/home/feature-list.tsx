@@ -9,6 +9,7 @@ import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { Card } from '@/components/ui/record-display';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
 import type { getFeatureList } from '@/core/home/feature-requests';
+import { PLAN_NAMES } from '@/core/modules/plans';
 import { useState } from 'react';
 
 type FeatureData = Awaited<ReturnType<typeof getFeatureList>>;
@@ -24,6 +25,11 @@ export function FeatureList({ data }: { data: FeatureData }) {
           {t(
             'Review what is available for this society. Asking for a feature never switches it on.',
           )}
+        </p>
+        <p className="text-body-strong">
+          {data.planKey
+            ? t('Your plan: {plan}', { plan: PLAN_NAMES[data.planKey] })
+            : t('Your plan has not been set yet.')}
         </p>
       </header>
       <ul className="grid gap-space-3">
@@ -44,6 +50,13 @@ export function FeatureList({ data }: { data: FeatureData }) {
                     ? t('Available to permitted roles in this society.')
                     : t('Not switched on for this society.')}
                 </p>
+                {feature.key !== 'core' && feature.inPlan !== null ? (
+                  <p className="text-caption">
+                    {feature.inPlan
+                      ? t('In your plan.')
+                      : t('Add-on: not in your plan.')}
+                  </p>
+                ) : null}
                 {feature.request ? (
                   <p className="text-caption text-ink-muted">
                     {t('Latest request: {status}', {

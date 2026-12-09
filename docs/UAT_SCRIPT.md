@@ -25,9 +25,16 @@ entry smoke pass; the full owner UAT remains open.
 4. **Roles.** Start on the demo picker and choose Admin, Committee member,
    Resident (owner), Tenant, Guard or Housekeeping supervisor. Use a
    separate browser profile or sign out before changing roles.
-5. **Evidence.** Put screenshots in the local `docs/uat-screenshots/` folder
-   and update the Pass / Fail / Not run table at the end. Failures need a
-   reference ID or screenshot name.
+5. **Evidence (owner, 2026-12-09).** For each module, capture the key moments
+   of each role's journey (about 4–8 screenshots): the starting screen for
+   each role that uses the module, the form or action screen, the result, one
+   empty or error state where the module has one, and every failure. Capture
+   Resident, Tenant, Guard and Housekeeping screens at phone width and Admin
+   and Committee screens at desktop width. Save them in
+   `docs/uat-screenshots/p67/<module-key>/`, numbered in journey order (for
+   example `01-resident-list.png`), and link the folder from the module
+   progress tracker. Screenshots support the written results but do not
+   replace them.
 
 ### Seeded role and record index
 
@@ -289,6 +296,68 @@ entry smoke pass; the full owner UAT remains open.
 | N4  | Developer | Health after the 18:30 UTC daily run                                                                       | Daily job fresh; no new critical errors                                                                                              |
 | N5  | Any       | Open a broken link such as `/requests/00000000-0000-0000-0000-000000000000`                                | Friendly page with a reference ID                                                                                                    |
 
+<a id="p67-everyday-uat--2026-12-09"></a>
+
+## Everyday module UAT and hosted retest — 2026-12-09
+
+The assistant ran the agreed everyday workflows on the beta demo using
+synthetic records and the Admin, Committee, Resident, Guard and Housekeeping
+roles. No real UPI payment was launched. Five functional findings were fixed
+through PR #31, and the affected paths were retested on beta after deployment
+and the approved TestDB migration.
+
+| Module           | Assistant functional result                                                                                                                                                                                                                                                                                                                    | Hosted retest evidence                                            |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Visitors         | **Pass.** Resident pre-approval, QR/manual code, frequent-visitor save/pre-approve/remove, cancellation, allow and deny passed. Guard creation, code validation, check-in and check-out passed. Admin search/filter, blacklist add/remove and settings save passed; Committee stayed read-only.                                                | [Visitor journey](./uat-screenshots/p67/visitor/)                 |
+| Deliveries       | **Pass.** Resident preferences, expected delivery create/cancel, allow, leave at gate, deny and collect passed. Guard logging and timeout override passed. Admin search/filter and settings save passed; Committee stayed read-only.                                                                                                           | [Delivery journey](./uat-screenshots/p67/delivery/)               |
+| Billing          | **Pass.** Resident bill, ledger, PDF, share and payment-reference validation passed; no real payment was made. Admin rejection, partial waiver and ledger audit passed; Committee stayed read-only. After the fix, waiver-only bills stayed Due, Cancel remained available, and one synthetic Maintenance bill was generated.                  | [Billing journey](./uat-screenshots/p67/billing/)                 |
+| Service requests | **Partial.** Resident create-with-photo, filters, upvote/remove-upvote and comments passed. Housekeeping logged unit and common-area requests. Admin detail and lifecycle actions passed, and Committee stayed read-only. The Housekeeping form's Back control led to a missing page; that navigation is fixed locally and awaits beta retest. | [Service request journey](./uat-screenshots/p67/service-request/) |
+
+**Findings resolved:** the admin request link now stays inside the admin shell; expired requester actions are hidden; waiver-only balances no longer count as payments; overdue resident delivery responses are no longer actionable; and demo resets restore an active synthetic Maintenance charge type. The original issue descriptions, local regression checks, GitHub gates and hosted retest results are recorded in the session's UAT checklist and the P67 status notes in IMPLEMENTATION_PLAN.md.
+
+**Follow-up findings from journey evidence:** A future-starting visitor pass
+said "expired" before its start time; the code now says "not valid yet". Billing
+blocked an invalid UPI reference but exposed the validation pattern; it now
+uses plain language. Those fixes are covered by focused unit tests. The
+Housekeeping Service Requests Back control led to `/housekeeping/requests`,
+which has no page. The shell now sends that control and breadcrumb to
+`/housekeeping`, also with a regression test. All three message/navigation fixes
+are local only; hosted beta retest is still required.
+
+The P67 folders contain 7–8 journey screenshots per module across the relevant
+phone and desktop roles. They are synthetic evidence, not proof that every
+possible interaction has been tested; the written role-by-role outcomes remain
+the functional record.
+
+<a id="p67-core-operations-batch--2026-12-09"></a>
+
+## Core, staff, housekeeping, notice and amenity UAT — 2026-12-09
+
+The assistant ran the next P67 batch on the beta demo with synthetic data. The
+developer-only MFA checks were excluded. Module switches and destructive
+publishing actions were not used when the demo exposed no safe control or warned
+that they would notify users.
+
+| Module       | Assistant functional result                                                                                                                                                                                                                                                                                                                                                                                                                                  | Journey evidence                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| Core         | **Partial.** Household showed only A-01A; the font preference persisted and was restored; public Light/Dark persisted through reload; the role gallery enlarged and closed; all five comparison sliders were usable; the enquiry form showed one "(required)" marker. A Resident opening `/admin/billing` still saw generic React `#441`, not a no-access page. Demo Admin could not disable/re-enable a module, and Profile had no session-ID copy control. | [Core journey and error](./uat-screenshots/p67/core/)       |
+| Staff        | **Partial.** Admin showed the seeded active, pending-review and blocked society staff states. Guard loaded the staff gate workflow, but neither A-01A nor the seeded A-01B link exposed `Demo Maintenance Worker`, so gate-only details and check-in were not exercised. Committee Staff failed with React `#441` instead of showing a read-only page. Attendance controls were not exposed on the current Staff page.                                       | [Staff journey](./uat-screenshots/p67/staff/)               |
+| Housekeeping | **Partial.** Green Meadows showed the current 13-litre cleaner stock, the retired 0-piece mop, and the append-only -1-litre adjustment; inactive-item editing remained available to authorized roles. Gulmohar correctly omitted stock while keeping Service Requests and Daily Checks. The expected stock-in/out history was not present, so the running balance could not be reconciled from a full transaction history.                                   | [Housekeeping journey](./uat-screenshots/p67/housekeeping/) |
+| Notices      | **Partial.** Admin showed the published English notice with audience/read count, the withdrawn Hindi notice with its Demo Block A audience, and the owner-only draft controls. Resident opened the published notice successfully. Read-state confirmation was not exposed to the Resident, and publish/withdraw was not executed because publishing sends notifications in the shared demo.                                                                  | [Notice journey](./uat-screenshots/p67/notice/)             |
+| Amenities    | **Partial.** Resident saw the confirmed A-01A Clubhouse booking with 12 guests and no fee. Admin saw the A-01B cancelled booking and reason. Committee had a read-only view. The cancelled row did not show cancellation actor/time, and the seeded calendar exposed no recurrence slots with which to attempt an overlapping booking.                                                                                                                       | [Amenity journey](./uat-screenshots/p67/amenity/)           |
+
+The P67 code fixes are now local: Admin routes render a deliberate no-access
+state for non-management roles; Committee Staff no longer calls the forbidden
+unit-list operation; cancelled amenity bookings include their actor and time;
+the demo seed adds an active Domestic `Demo Gate Helper` and aligns the
+Clubhouse recurrence with its bookings. Hosted retest is still pending.
+
+**Current outcome:** this batch adds fresh evidence for five more P67 rows but
+does not move any of them to Pass. Its two clearest functional findings are the
+generic Resident-to-Admin denial screen and the Committee Staff React error.
+The other gaps need either more complete seeded history, a surfaced audit field,
+or a safe test control before their script expectation can be completed.
+
 <a id="assistant-beta-retest--2026-12-05"></a>
 
 ## Assistant beta retest — 2026-12-05
@@ -471,31 +540,53 @@ and then canceled; no expected delivery remains.
 | N3: Admin previews a mixed-validity CSV import   | Partial | A synthetic units CSV with one valid row and one blank unit number showed the bad row and its reason, disabled **Save All**, and imported nothing, as required by CORE-43. The corrected-file save and its result link were not tested. |
 | ST2: Admin saves seeded attendance statuses      | Partial | The seeded `Demo Maintenance Worker` entries for 1, 2 and 3 Dec showed Leave, Absent and Present. Saving each returned “Society staff attendance saved”; the page showed no monthly count to verify.                                    |
 
-## Sign-off
+<a id="p67-module-progress"></a>
 
-| Module                | Result  | Date       | Notes                                                                                                                                              |
-| --------------------- | ------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core platform         | Partial | 2026-12-05 | C2 passed; C3 approval failed with “This item could not be found”; new-registration rejection remains untested.                                    |
-| Visitors              |         |            |                                                                                                                                                    |
-| Deliveries            |         |            |                                                                                                                                                    |
-| Billing               | Partial | 2026-12-05 | B1 setup was already present; B2 preview found all 50 units already billed; B6 was not run because fine/waiver writes dispatch push notifications. |
-| Service requests      |         |            |                                                                                                                                                    |
-| Staff                 | Partial | 2026-12-05 | ST2 statuses saved, but the monthly count is not displayed; other staff checks remain partial.                                                     |
-| Housekeeping          |         |            |                                                                                                                                                    |
-| AMC and assets        |         |            |                                                                                                                                                    |
-| Notices               |         |            |                                                                                                                                                    |
-| Amenities             |         |            |                                                                                                                                                    |
-| Directory             |         |            |                                                                                                                                                    |
-| Expenses              |         |            |                                                                                                                                                    |
-| Tenancy/documents     | Partial | 2026-12-05 | DOC1–DOC3 passed after reset; TEN1 partial and TEN2 failed; owner checks remain open                                                               |
-| Parking               |         |            |                                                                                                                                                    |
-| SOS                   |         |            |                                                                                                                                                    |
-| Vendors               |         |            |                                                                                                                                                    |
-| Patrol/metering       |         |            |                                                                                                                                                    |
-| Home services         |         |            |                                                                                                                                                    |
-| Polls/meetings/events |         |            |                                                                                                                                                    |
-| Community/language    |         |            |                                                                                                                                                    |
-| Major works           |         |            |                                                                                                                                                    |
+## P67 module progress tracker
 
-After sign-off, record the result in IMPLEMENTATION_PLAN.md (P10.7) and tick
-the UAT line in DEPLOYMENT.md's go-live checklist.
+This tracker has one row for each of the 27 keys in
+`src/core/modules/module-types.ts`. `Pass` means the documented first-pass
+functional slice succeeded; it does not mean every script row or possible
+interaction has been tested. `Partial` means some checks are recorded but the
+first-pass slice is unfinished; `Not run` means no assistant evidence is
+recorded. Owner review is separate: all rows remain **Pending** until the owner
+reviews the experience. Overall: **3 of 27 first-pass workflows passed, 24
+partial, 0 owner-accepted**.
+
+| ID     | Module                                    | Assistant functional UAT | Owner UI/UX review | Evidence                                                    |
+| ------ | ----------------------------------------- | ------------------------ | ------------------ | ----------------------------------------------------------- |
+| P67.1  | Core platform (`core`)                    | Partial                  | Pending            | [Core journey and error](./uat-screenshots/p67/core/)       |
+| P67.2  | Visitors (`visitor`)                      | Pass — 2026-12-09        | Pending            | [Visitor journey](./uat-screenshots/p67/visitor/)           |
+| P67.3  | Deliveries (`delivery`)                   | Pass — 2026-12-09        | Pending            | [Delivery journey](./uat-screenshots/p67/delivery/)         |
+| P67.4  | Billing (`billing`)                       | Pass — 2026-12-09        | Pending            | [Billing journey](./uat-screenshots/p67/billing/)           |
+| P67.5  | Service Requests (`service_request`)      | Partial                  | Pending            | [Journey and 404](./uat-screenshots/p67/service-request/)   |
+| P67.6  | Staff (`staff`)                           | Partial                  | Pending            | [Staff journey](./uat-screenshots/p67/staff/)               |
+| P67.7  | Housekeeping (`housekeeping`)             | Partial                  | Pending            | [Housekeeping journey](./uat-screenshots/p67/housekeeping/) |
+| P67.8  | AMC (`amc`)                               | Partial                  | Pending            | Earlier contract checks above                               |
+| P67.9  | Notices (`notice`)                        | Partial                  | Pending            | [Notice journey](./uat-screenshots/p67/notice/)             |
+| P67.10 | Amenities (`amenity`)                     | Partial                  | Pending            | [Amenity journey](./uat-screenshots/p67/amenity/)           |
+| P67.11 | Directory (`directory`)                   | Partial                  | Pending            | Earlier directory checks above                              |
+| P67.12 | Accounts and Expenses (`expense`)         | Partial                  | Pending            | Earlier expense checks above                                |
+| P67.13 | Tenancy (`tenancy`)                       | Partial                  | Pending            | Earlier tenant-move checks above                            |
+| P67.14 | Documents (`document`)                    | Partial                  | Pending            | Earlier DOC1–DOC3 checks above                              |
+| P67.15 | Parking (`parking`)                       | Partial                  | Pending            | Earlier parking checks above                                |
+| P67.16 | Emergency SOS (`sos`)                     | Partial                  | Pending            | Earlier alert checks above                                  |
+| P67.17 | Vendors (`vendor`)                        | Partial                  | Pending            | Earlier vendor checks above                                 |
+| P67.18 | Patrol (`patrol`)                         | Partial                  | Pending            | Earlier patrol checks above                                 |
+| P67.19 | Metering (`metering`)                     | Partial                  | Pending            | Earlier meter checks above                                  |
+| P67.20 | Assets (`asset`)                          | Partial                  | Pending            | Earlier asset checks above                                  |
+| P67.21 | Home Services (`home_services`)           | Partial                  | Pending            | Earlier home-service checks above                           |
+| P67.22 | Polls (`poll`)                            | Partial                  | Pending            | Earlier poll checks above                                   |
+| P67.23 | Meetings (`meeting`)                      | Partial                  | Pending            | Earlier meeting checks above                                |
+| P67.24 | Events (`event`)                          | Partial                  | Pending            | Earlier event checks above                                  |
+| P67.25 | Community (`community`)                   | Partial                  | Pending            | Earlier community checks above                              |
+| P67.26 | Language Support (`language`)             | Partial                  | Pending            | Earlier Hindi checks above                                  |
+| P67.27 | Major Works (`major_works`)               | Partial                  | Pending            | Earlier major-work checks above                             |
+| P67.28 | Developer portal (MFA-only; not a module) | Not run                  | Pending            | Schedule a separate MFA session                             |
+| P67.29 | Owner UI/UX acceptance (all modules)      | Not run                  | Pending            | Owner records each module review above                      |
+
+Update a module's assistant result only after its current UAT script is run
+and evidence is recorded. Record owner UI/UX review separately; do not mark a
+module accepted based on assistant checks. Once required owner acceptance is
+complete, update P10.7 in IMPLEMENTATION_PLAN.md and the UAT line in
+DEPLOYMENT.md's go-live checklist.

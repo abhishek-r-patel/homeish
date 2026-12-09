@@ -341,6 +341,44 @@ Supabase Auth settings are not in code: email-code sign-in through Brevo SMTP,
 code length 6, 10-minute expiry, and production sign-in rate limits. Record
 them per project when they change.
 
+### Zoho Help Centre configuration
+
+The following settings describe the existing Enterprise trial portal, not a Free-tier setup. [D-106](./PRD.md#d-106) moves the public articles to Homeish without changing this portal, app ticketing or email replies.
+
+Under **Setup → Channels → Help Center → Homeish → Access Settings**, turn on
+**Customers must sign in to your Help Center to submit Tickets**. Keep
+**Customers must register to access Help Center**, public sign-up and automatic
+invitations off. Keep the portal's **Users** list empty: inviting a customer
+would give them a way to submit a ticket outside Homeish. Keep the department
+public; making it private also hid the public articles when tested. This
+setting is separate from the Homeish ticket API and email replies.
+
+The live **Elegant** theme's custom CSS hides the ticket prompt and the home
+page's instruction to submit a ticket. The styling only removes the prompts;
+the sign-in requirement blocks access to the form.
+
+```css
+.Footer__footerBg:has(a[href*='/newticket']),
+.Header__description {
+  display: none;
+}
+```
+
+Verified on 2026-12-09 during the Enterprise trial: the category and an
+article opened signed out, the ticket button was hidden, and both direct
+ticket URLs (with and without the department parameter) went to sign-in with
+no ticket form. The portal had zero users and invitations. Repeat these checks
+after any plan, theme or access change. [Zoho's plan comparison](https://www.zoho.com/desk/pricing-comparison.html)
+lists public articles from Standard and custom CSS from Professional, not
+Free. Before any separately approved account switch, verify that the new Homeish
+Help Centre opens signed out from the public site and that an article deep link
+and enquiry link work. Check the beta website and app entry points first. The
+deployed Help Centre routes must bundle the tracked article files; verify a
+direct article, not just the index. Old Zoho links may stop working on Free.
+After cutover, fix article issues on Homeish rather than pointing public links
+back to Zoho. Do not switch the account until the Free ticket integration and
+portal intake restrictions are verified; no upgrade or switch has been approved.
+
 ## 6. Checks after every deploy
 
 Beta (`https://beta-homeish.vercel.app`) or production:

@@ -71,12 +71,28 @@ describe.skipIf(!hasDatabase)('P57 website database contracts', () => {
                  120,
                  'sender@example.test',
                  '+919876543210',
-                 'Please contact our committee.'
+                 'Please contact our committee.',
+                 'pro'
                ) as id`,
             ),
           { commit: true },
         )
       ).rows[0]!.id;
+
+      expect(
+        (
+          await dbError(
+            database.asRole('anon', null, (client) =>
+              client.query(
+                `select public.website_enquiry_create(
+                   'p68-bad-plan', 'Synthetic Sender', null, null, null,
+                   'sender@example.test', null, null, 'enterprise'
+                 )`,
+              ),
+            ),
+          )
+        ).code,
+      ).toBe('22023');
 
       expect(
         (
@@ -141,6 +157,7 @@ describe.skipIf(!hasDatabase)('P57 website database contracts', () => {
           ),
       );
       expect(enquiries.rows).toHaveLength(1);
+      expect(enquiries.rows[0]).toMatchObject({ interested_plan: 'pro' });
       await database.asRole(
         'authenticated',
         developerClaims,

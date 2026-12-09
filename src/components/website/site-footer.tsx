@@ -1,4 +1,6 @@
 // Share the public Homeish footer across every website and society entry page.
+import { HelpCentreLink } from '@/components/help/help-centre-link';
+
 const CREDIT = 'Homeish by Abhishek Patel';
 const linkClass =
   'inline-flex min-h-12 items-center underline underline-offset-4';
@@ -8,11 +10,13 @@ export function SiteFooter({
   showSignIn = false,
   demoHref,
   linkToWebsiteOrigin = false,
+  helpCentreOnWebsite = false,
 }: {
   websiteOrigin: string;
   showSignIn?: boolean;
   demoHref?: string;
   linkToWebsiteOrigin?: boolean;
+  helpCentreOnWebsite?: boolean;
 }) {
   const privacyHref = linkToWebsiteOrigin
     ? new URL('/privacy', websiteOrigin).href
@@ -37,6 +41,14 @@ export function SiteFooter({
             <a className={linkClass} href={contactHref}>
               Contact
             </a>
+          </li>
+          <li>
+            <HelpCentreLink
+              className={linkClass}
+              websiteOrigin={helpCentreOnWebsite ? websiteOrigin : undefined}
+            >
+              Help Centre
+            </HelpCentreLink>
           </li>
           {showSignIn ? (
             <li>

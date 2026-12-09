@@ -8,6 +8,7 @@ import { useUiTranslator } from '@/components/ui/language';
 import { Card } from '@/components/ui/record-display';
 import { SelectInput } from '@/components/ui/select-input';
 import { SearchInput } from '@/components/ui/specialized-inputs';
+import { HelpCentreLink } from './help-centre-link';
 import {
   filterHelpArticles,
   type HelpFilters,
@@ -85,6 +86,11 @@ export function HelpBrowser({
               to raise a support ticket for you.
             </p>
           )}
+          <p>
+            <HelpCentreLink className="inline-flex min-h-12 items-center text-brand underline underline-offset-4">
+              {t('Help Centre')}
+            </HelpCentreLink>
+          </p>
           <div className="flex flex-wrap items-center gap-space-2 text-caption text-ink-muted">
             <span>Request or session ID:</span>
             <code className="rounded-sm bg-surface-sunken px-space-2 py-space-1 font-mono">

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { createSupportTicketAction } from './actions';
 import { SupportContactForm } from '@/components/support/contact-form';
+import { HelpCentreLink } from '@/components/help/help-centre-link';
 import { LanguageProvider } from '@/components/language-provider';
 import { Banner, ErrorPanel } from '@/components/ui/feedback';
 import { Card } from '@/components/ui/record-display';
@@ -22,11 +23,14 @@ export default async function SupportPage({
 }) {
   if (serverEnvironment.routing.APP_DEPLOYMENT === 'demo') {
     return (
-      <main className="mx-auto max-w-content-narrow p-space-5">
+      <main className="mx-auto grid max-w-content-narrow gap-space-4 p-space-5">
         <ErrorPanel
           message="Support tickets are not available in the public demo. Please use the Help articles."
           title="Demo Support Is Read-Only"
         />
+        <HelpCentreLink className="inline-flex min-h-12 items-center text-brand underline underline-offset-4">
+          Help Centre
+        </HelpCentreLink>
       </main>
     );
   }
@@ -39,21 +43,27 @@ export default async function SupportPage({
       ['UNAUTHENTICATED', 'SESSION_EXPIRED'].includes(error.code)
     ) {
       return (
-        <main className="mx-auto max-w-content-narrow p-space-5">
+        <main className="mx-auto grid max-w-content-narrow gap-space-4 p-space-5">
           <ErrorPanel
             message="Sign in to contact Homeish support."
             title="Contact Support Is Unavailable"
           />
+          <HelpCentreLink className="inline-flex min-h-12 items-center text-brand underline underline-offset-4">
+            Help Centre
+          </HelpCentreLink>
         </main>
       );
     }
     if (error instanceof AppError && error.code === 'FORBIDDEN') {
       return (
-        <main className="mx-auto max-w-content-narrow p-space-5">
+        <main className="mx-auto grid max-w-content-narrow gap-space-4 p-space-5">
           <ErrorPanel
             message="Guards cannot create support tickets. Ask your society admin or committee member to raise one for you."
             title="Contact Support Is Unavailable"
           />
+          <HelpCentreLink className="inline-flex min-h-12 items-center text-brand underline underline-offset-4">
+            Help Centre
+          </HelpCentreLink>
         </main>
       );
     }

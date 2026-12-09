@@ -15,6 +15,13 @@ import {
   getDeveloperWorkspaceControls,
 } from '@/core/developer/workspace-operations';
 import { INDIA_TIME_ZONE } from '@/lib/india-time';
+import type { ModuleKey } from '@/core/modules';
+import {
+  isModuleInPlan,
+  MODULE_PLAN,
+  parsePlanKey,
+  PLAN_NAMES,
+} from '@/core/modules/plans';
 import Link from 'next/link';
 
 export const metadata = {
@@ -118,6 +125,15 @@ export default async function DeveloperModulesPage({
     getDeveloperModules(societyId),
     getDeveloperWorkspaceControls(societyId),
   ]);
+  const planKey = parsePlanKey(society.plan);
+
+  function planLabel(moduleKey: Exclude<ModuleKey, 'core'>) {
+    const modulePlan = PLAN_NAMES[MODULE_PLAN[moduleKey]];
+    if (!planKey) return `Part of ${modulePlan}`;
+    return isModuleInPlan(moduleKey, planKey)
+      ? `Included in ${PLAN_NAMES[planKey]}`
+      : `Add-on (part of ${modulePlan})`;
+  }
 
   return (
     <section className="grid gap-space-5">
@@ -132,6 +148,10 @@ export default async function DeveloperModulesPage({
         <p className="text-body text-ink-muted">
           Turn modules on or off for {society.name}. Turning one off keeps all
           existing information.
+        </p>
+        <p className="text-body">
+          Plan: {planKey ? PLAN_NAMES[planKey] : 'Not set'}. The plan does not
+          switch modules on or off.
         </p>
       </header>
       <Card title="Core" description="The Core Platform is always on.">
@@ -167,6 +187,9 @@ export default async function DeveloperModulesPage({
                 >
                   <div className="grid gap-space-1">
                     <h2 className="text-body-strong">{module.name}</h2>
+                    {module.key !== 'core' ? (
+                      <p className="text-caption">{planLabel(module.key)}</p>
+                    ) : null}
                     <p className="text-caption text-ink-muted">
                       {module.updatedByName
                         ? `Last changed by ${module.updatedByName}${

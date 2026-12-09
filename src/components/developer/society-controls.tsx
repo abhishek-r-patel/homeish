@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { StatusOption } from '@/components/ui/data-display';
 import { ConfirmDialog } from '@/components/ui/dialog';
+import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
 import type { Database } from '@/core/db/database.types';
 import { type DeveloperActionResult } from '@/core/developer/schemas';
@@ -18,6 +19,7 @@ import {
   societyStatusSchema,
   type DeveloperSocietyStatus,
 } from '@/core/developer/status';
+import { parsePlanKey, PLAN_KEYS, PLAN_NAMES } from '@/core/modules/plans';
 import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { useState, useTransition } from 'react';
@@ -29,6 +31,14 @@ type SocietyRow = Omit<
   Database['public']['Tables']['societies']['Row'],
   'is_demo' | 'join_code' | 'slug' | 'support_ticket_visibility'
 >;
+
+const PLAN_OPTIONS = [
+  { label: 'Not Set', value: '' },
+  ...PLAN_KEYS.map((planKey) => ({
+    label: PLAN_NAMES[planKey],
+    value: planKey,
+  })),
+];
 
 const societyStatusDescriptions: Readonly<
   Record<DeveloperSocietyStatus, string>
@@ -194,12 +204,14 @@ export function SocietyForm({
         pattern="[\p{L} ]+"
         required
       />
-      <TextInput
-        defaultValue={initial?.plan ?? ''}
+      <SelectInput
+        // Unknown older free-text values fall back to Not set (owner, 2026-12-09).
+        defaultValue={parsePlanKey(initial?.plan) ?? ''}
+        helpText="Modules outside the plan are add-ons. Choosing a plan does not switch modules on or off."
         id="society-plan"
         label="Plan"
-        maxLength={120}
         name="plan"
+        options={PLAN_OPTIONS}
       />
       <div className="flex flex-col gap-space-2 medium:flex-row">
         <Button

@@ -210,6 +210,14 @@ export async function AmenityWorkspace({
                   </details>
                 ) : null}
                 {b.cancel_reason ? <p>{b.cancel_reason}</p> : null}
+                {b.cancelled_at && b.cancelled_by_name ? (
+                  <p className="text-caption text-ink-muted">
+                    {t('Cancelled by {name} on {time}', {
+                      name: b.cancelled_by_name,
+                      time: formatTime(b.cancelled_at),
+                    })}
+                  </p>
+                ) : null}
                 <AmenityDepositControls
                   accounts={w.expense_accounts}
                   admin={w.can_manage}

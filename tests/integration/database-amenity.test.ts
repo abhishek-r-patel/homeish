@@ -162,6 +162,8 @@ describe.skipIf(!hasDatabase)('database amenity booking', () => {
             fee_paise: number;
             rules_snapshot: string;
             can_cancel: boolean;
+            cancelled_at: string | null;
+            cancelled_by_name: string | null;
           }[];
         };
         const workspace = (user: string, date = f.date) =>
@@ -296,6 +298,13 @@ describe.skipIf(!hasDatabase)('database amenity booking', () => {
         const secondBooking = await book(winner, secondSlot);
         expect(await cancel(winner, secondBooking)).toBe(secondBooking);
         expect(await cancel(winner, secondBooking)).toBe(secondBooking);
+        const cancelled = (await workspace('admin')).bookings.find(
+          ({ id }) => id === secondBooking,
+        );
+        if (!throughMigration) {
+          expect(cancelled?.cancelled_at).toBeTruthy();
+          expect(cancelled?.cancelled_by_name).toBe(`Amenity ${winner}`);
+        }
         await save(
           amenityId,
           version,

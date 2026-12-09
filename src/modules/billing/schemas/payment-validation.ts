@@ -13,7 +13,7 @@ export const billingPaymentSubmitInputSchema = z
       .string()
       .trim()
       .toUpperCase()
-      .regex(/^[A-Z0-9]{6,30}$/),
+      .regex(/^[A-Z0-9]{6,30}$/, 'Enter 6 to 30 letters or numbers.'),
     paidOn: z.iso.date(),
     proofPath: z.string().max(500).nullable(),
     clientRequestId: z.uuid(),

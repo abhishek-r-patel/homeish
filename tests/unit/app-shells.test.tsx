@@ -272,6 +272,23 @@ describe('application shells', () => {
     expect(brand).toBeGreaterThan(back);
   });
 
+  it('returns housekeeping request logging to the housekeeping home', () => {
+    const markup = renderToStaticMarkup(
+      <TopBar
+        homeHref="/housekeeping"
+        pathname="/housekeeping/requests/new"
+        role="hk_supervisor"
+        translate={(source, values) =>
+          source.replace('{label}', String(values?.label))
+        }
+      />,
+    );
+
+    expect(markup).toContain('aria-label="Back to Housekeeping"');
+    expect(markup).toContain('href="/housekeeping"');
+    expect(markup).not.toContain('href="/housekeeping/requests"');
+  });
+
   it('signs out with a real action instead of a link to the sign-in page', () => {
     const markup = renderToStaticMarkup(
       <TopBar

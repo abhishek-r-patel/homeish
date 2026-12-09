@@ -16,6 +16,8 @@ export const RESERVED_SLUGS = [
 ];
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Mirrors PLAN_KEYS in src/core/modules/plans.ts (PRD D-105).
+const PLAN_KEYS = ['basic', 'standard', 'plus', 'pro', 'ultra'];
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -34,7 +36,7 @@ Optional:
   --timezone <zone>          Only Asia/Kolkata is supported (default)
   --currency <code>          Default INR
   --unit-label <label>       Default Unit (letters and spaces)
-  --plan <plan>              Free-text plan label
+  --plan <plan>              basic, standard, plus, pro or ultra
   --society-id <uuid>        Adopt an existing society that has no address yet
   --developer-email <email>  Developer account that signs in (needed with --apply)
 Mode:
@@ -144,8 +146,8 @@ export function parseOnboardingArgs(argv) {
   ) {
     errors.push('--unit-label must be 1-24 letters or spaces.');
   }
-  if (input.plan && input.plan.length > 120) {
-    errors.push('--plan must be at most 120 characters.');
+  if (input.plan && !PLAN_KEYS.includes(input.plan)) {
+    errors.push(`--plan must be one of: ${PLAN_KEYS.join(', ')}.`);
   }
   if (input.societyId && !UUID_PATTERN.test(input.societyId)) {
     errors.push('--society-id must be a society UUID.');

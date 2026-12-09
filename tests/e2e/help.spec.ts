@@ -3,6 +3,10 @@ import { expect, test } from './fixtures';
 
 test('help search narrows articles and can be cleared', async ({ page }) => {
   await page.goto('/fixtures/help');
+  await expect(page.getByRole('link', { name: 'Help Centre' })).toHaveAttribute(
+    'href',
+    '/help-centre',
+  );
   const articles = page.getByRole('region', { name: 'Help articles' });
   const bills = articles.getByRole('heading', {
     name: 'How do I create maintenance bills?',

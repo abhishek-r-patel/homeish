@@ -49,7 +49,9 @@ export async function getStaffWorkspace() {
   const societyId = context.societyId;
   const [staff, units, timezone] = await Promise.all([
     readStaff(context, societyId),
-    readStaffUnits(context, societyId),
+    isAdmin || isResident
+      ? readStaffUnits(context, societyId)
+      : Promise.resolve([]),
     readStaffTimezone(context, societyId),
   ]);
   const month = monthInTimezone(timezone);

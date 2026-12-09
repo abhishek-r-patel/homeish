@@ -39,6 +39,8 @@ export default function AppErrorBoundary({
   const canReport =
     pathname !== '/' &&
     !pathname.startsWith('/privacy') &&
+    pathname !== '/help-centre' &&
+    !pathname.startsWith('/help-centre/') &&
     !pathname.startsWith('/login') &&
     !pathname.startsWith('/guard') &&
     !pathname.startsWith('/developer');

@@ -151,9 +151,9 @@ Before real email testing, verify the sender domain in Brevo and configure its S
 
 ### Help centre articles
 
-The Zoho Desk help centre is edited in `docs/help-centre/` (format in API 5.33). After editing an article, run `npm run help-centre:sync` to preview changes without network calls, then `npm run help-centre:sync -- --apply` to publish them. The publish command reads Zoho variables from `.env.testdb.local` but does not connect to Supabase. The refresh token needs `Desk.articles.READ`, `Desk.articles.CREATE` and `Desk.articles.UPDATE` in addition to the support-ticket scopes. Add new `.html` files to the right section folder; the first `--apply` creates the article and saves its Zoho ID in `zoho-map.json`. Delete or move articles in Zoho by hand, then update the folder and map to match.
+Edit the `.html` sources under `docs/help-centre/` and preview `/help-centre` with `npm run dev`. For an addition, keep the title, summary and tags headers, use the existing attribute-free article markup, and add the filename to its section's `articles` list in `zoho-map.json`. The map order controls section and article order. Preserve the numbered folder and filename when editing an existing page so saved links keep working. Only add content suitable for anyone to read.
 
-Rename or reorder sections in Zoho, check the public page, then mirror the labels and order in `zoho-map.json` without changing category or article IDs. The sync does not apply section changes. Article order is separate: use Knowledge Base → Manage KB → Sort Articles to keep FAQ and troubleshooting last. Zoho's built-in "General" section cannot be deleted but stays hidden publicly while empty.
+Run `npm run test -- tests/unit/public-help-articles.test.ts` to check the full catalog. Articles publish with the approved Homeish deployment; there is no separate Zoho publication step. The older `help-centre:sync` command and provider fields in the map are historical. Do not run its write mode unless the owner separately approves a change to the trial portal.
 
 ### Folders
 
