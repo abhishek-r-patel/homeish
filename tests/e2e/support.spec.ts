@@ -6,6 +6,10 @@ test('support form follows role permissions and sends one persistent result', as
   page,
 }) => {
   await page.goto('/fixtures/support');
+  await expect(page.getByRole('link', { name: 'Help Centre' })).toHaveAttribute(
+    'href',
+    '/help-centre',
+  );
   await expect(page.getByLabel('Raise for')).toBeVisible();
   await expect(page.getByLabel('Raised for a guard')).toBeVisible();
 
@@ -37,6 +41,7 @@ test('support list communicates open and failure states', async ({ page }) => {
 
 test('support pages ask signed-out visitors to sign in', async ({ page }) => {
   for (const [path, message] of [
+    ['/help', 'Sign in to read help for your society.'],
     ['/support', 'Sign in to contact Homeish support.'],
     ['/support/tickets', 'Sign in to view your support tickets.'],
     [
@@ -47,6 +52,11 @@ test('support pages ask signed-out visitors to sign in', async ({ page }) => {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
     await expect(page.getByText(message)).toBeVisible();
+    if (path === '/help' || path === '/support') {
+      await expect(
+        page.getByRole('link', { name: 'Help Centre' }),
+      ).toHaveAttribute('href', '/help-centre');
+    }
   }
 });
 

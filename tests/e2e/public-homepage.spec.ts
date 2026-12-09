@@ -33,6 +33,9 @@ test('shows the refreshed homepage and saves a public enquiry accessibly', async
     }),
   ).toBeVisible();
   await expect(page.getByRole('main').getByRole('img')).toHaveCount(6);
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: 'Help Centre' }),
+  ).toHaveAttribute('href', '/help-centre');
   const hero = page.getByRole('region', {
     name: 'A clearer day for your committee. A calmer day for everyone.',
   });
@@ -57,6 +60,34 @@ test('shows the refreshed homepage and saves a public enquiry accessibly', async
     ).toBeVisible();
   }
 
+  const plans = page.getByRole('region', {
+    name: 'Plans That Grow With Your Society.',
+  });
+  for (const plan of ['Basic', 'Standard', 'Plus', 'Pro', 'Ultra']) {
+    await expect(
+      plans.getByRole('heading', { level: 3, name: plan, exact: true }),
+    ).toBeVisible();
+  }
+  await expect(plans.getByText('Everything in Pro, plus')).toBeVisible();
+  await expect(
+    plans.getByText('The committee runs governance in the app.'),
+  ).toBeVisible();
+  await plans.getByText('Compare Plans Feature by Feature').click();
+  const billingRow = plans.getByRole('row', {
+    name: /Maintenance, Fines & Payments/,
+  });
+  await expect(billingRow.getByText('Not included')).toHaveCount(1);
+  await expect(billingRow.getByText('Included', { exact: true })).toHaveCount(
+    4,
+  );
+  await expect(plans.getByText('₹')).toHaveCount(0);
+  await expect(
+    page.getByRole('link', { name: 'Plans', exact: true }),
+  ).toHaveAttribute('href', '#plans');
+  await page
+    .getByLabel('Plan You’re Interested In')
+    .selectOption({ label: 'Plus' });
+
   await page
     .getByLabel('Your Name (required)', { exact: true })
     .fill('Synthetic Sender');
@@ -72,6 +103,7 @@ test('shows the refreshed homepage and saves a public enquiry accessibly', async
     page.getByText('Thanks. Your enquiry was saved for the Homeish team.'),
   ).toBeVisible();
   await expect(page.getByLabel('Your Name (required)')).toHaveValue('');
+  await expect(page.getByLabel('Plan You’re Interested In')).toHaveValue('');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
@@ -186,6 +218,8 @@ test('lets the developer configure the website and manage private enquiries', as
   await page.getByRole('button', { name: 'Save Website Settings' }).click();
   await expect(page.getByText('Website settings saved.')).toBeVisible();
 
+  await expect(page.getByText('Plan:', { exact: true })).toBeVisible();
+  await expect(page.getByText('Plus', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Mark Handled' }).click();
   await expect(page.getByText('Handled', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Delete' }).click();

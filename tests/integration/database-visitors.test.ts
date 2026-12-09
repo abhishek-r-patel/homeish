@@ -471,6 +471,61 @@ describe.skipIf(!hasDatabase)('database visitors', () => {
       await database.asSuperuser((client) =>
         client.query(
           `update public.visitor_pre_approvals
+           set valid_from = clock_timestamp() + interval '1 hour',
+               valid_to = clock_timestamp() + interval '2 hours'
+           where id = $1`,
+          [preApproval.id],
+        ),
+      );
+      const futureCode = await database.asRole('service_role', null, (client) =>
+        client.query<{
+          reason: string;
+          valid_from: string;
+          valid_to: string;
+          visitor_name: string | null;
+          unit_id: string | null;
+          vehicle_no: string | null;
+          approval_id: string | null;
+        }>(
+          `select reason, valid_from, valid_to, visitor_name, unit_id,
+                  vehicle_no, approval_id
+             from public.visitor_pre_approval_validate(
+               $1, $2, $3, 'visitor-preapproval-future'
+             )`,
+          [fixture.guardId, fixture.societyId, preApproval.code],
+        ),
+      );
+      expect(futureCode.rows[0]).toMatchObject({
+        reason: 'expired',
+        visitor_name: null,
+        unit_id: null,
+        vehicle_no: null,
+        approval_id: null,
+      });
+      expect(
+        new Date(futureCode.rows[0]!.valid_from).getTime(),
+      ).toBeGreaterThan(Date.now());
+      expect(futureCode.rows[0]!.valid_to).toBeTruthy();
+      for (const role of ['anon', 'authenticated'] as const) {
+        const denied = await dbError(
+          database.asRole(
+            role,
+            role === 'authenticated' ? { sub: fixture.guardId } : null,
+            (client) =>
+              client.query(
+                `select public.visitor_pre_approval_validate(
+                $1, $2, $3, 'visitor-preapproval-timing-denied'
+              )`,
+                [fixture.guardId, fixture.societyId, preApproval.code],
+              ),
+          ),
+        );
+        expect(denied.code).toBe('42501');
+      }
+
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.visitor_pre_approvals
            set valid_from = clock_timestamp() - interval '2 hours',
                valid_to = clock_timestamp() - interval '1 hour'
            where id = $1`,
@@ -491,6 +546,37 @@ describe.skipIf(!hasDatabase)('database visitors', () => {
         ),
       );
       expect(expiredShare.code).toBe('42501');
+      const elapsedCode = await database.asRole(
+        'service_role',
+        null,
+        (client) =>
+          client.query<{
+            reason: string;
+            valid_from: string;
+            valid_to: string;
+            visitor_name: string | null;
+            unit_id: string | null;
+            vehicle_no: string | null;
+            approval_id: string | null;
+          }>(
+            `select reason, valid_from, valid_to, visitor_name, unit_id,
+                    vehicle_no, approval_id
+             from public.visitor_pre_approval_validate(
+               $1, $2, $3, 'visitor-preapproval-elapsed'
+             )`,
+            [fixture.guardId, fixture.societyId, preApproval.code],
+          ),
+      );
+      expect(elapsedCode.rows[0]).toMatchObject({
+        reason: 'expired',
+        visitor_name: null,
+        unit_id: null,
+        vehicle_no: null,
+        approval_id: null,
+      });
+      expect(new Date(elapsedCode.rows[0]!.valid_to).getTime()).toBeLessThan(
+        Date.now(),
+      );
 
       await database.asSuperuser((client) =>
         client.query(

@@ -221,6 +221,8 @@ export const amenityBookingSchema = z.object({
   rules_snapshot: z.string(),
   status: z.enum(['awaiting_deposit', 'confirmed', 'cancelled']),
   cancel_reason: z.string().nullable(),
+  cancelled_at: z.iso.datetime({ offset: true }).nullable(),
+  cancelled_by_name: z.string().nullable(),
   can_cancel: z.boolean(),
   deposit: z
     .object({

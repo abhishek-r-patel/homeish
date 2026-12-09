@@ -34,7 +34,11 @@ export function SocietyUnavailablePage({
           Back to the Homeish Website
         </a>
       </main>
-      <SiteFooter linkToWebsiteOrigin websiteOrigin={websiteOrigin} />
+      <SiteFooter
+        helpCentreOnWebsite
+        linkToWebsiteOrigin
+        websiteOrigin={websiteOrigin}
+      />
     </>
   );
 }

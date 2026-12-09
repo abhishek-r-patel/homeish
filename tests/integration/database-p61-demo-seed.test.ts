@@ -21,6 +21,16 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         requestTrace: 'p61-seed-test',
       });
 
+      const plans = await database.asSuperuser((client) =>
+        client.query<{ slug: string; plan: string | null }>(
+          `select slug, plan from public.societies where is_demo order by slug`,
+        ),
+      );
+      expect(plans.rows).toEqual([
+        { slug: 'green-meadows', plan: 'ultra' },
+        { slug: 'gulmohar', plan: 'basic' },
+      ]);
+
       const rejectedReading = await database.asSuperuser((client) =>
         client.query<{
           source: string;
@@ -317,6 +327,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
           visitorStatuses: string[];
           deliveryStatuses: string[];
           billStatuses: string[];
+          activeChargeTypes: number;
           paymentStatuses: string[];
           requestStatuses: string[];
         }>(`
@@ -331,6 +342,10 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
             (select array_agg(distinct bill.status order by bill.status)
              from public.billing_bills as bill
              where bill.society_id = society.id) as "billStatuses",
+            (select count(*)::integer
+             from public.billing_charge_types as charge
+             where charge.society_id = society.id
+               and charge.active) as "activeChargeTypes",
             (select array_agg(distinct payment.status order by payment.status)
              from public.billing_payments as payment
              where payment.society_id = society.id) as "paymentStatuses",
@@ -346,6 +361,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         expect(row.visitorStatuses).toHaveLength(6);
         expect(row.deliveryStatuses).toHaveLength(6);
         expect(row.billStatuses).toHaveLength(5);
+        expect(row.activeChargeTypes).toBeGreaterThan(0);
         expect(row.paymentStatuses).toHaveLength(3);
         expect(row.requestStatuses).toHaveLength(7);
       }

@@ -6,6 +6,7 @@ import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
+import { HelpCentreLink } from '@/components/help/help-centre-link';
 import { SupportScreenshotUpload } from './screenshot-upload';
 
 export type SupportPersonOption = {
@@ -68,6 +69,13 @@ export function SupportContactForm({
       <input name="screen" type="hidden" value={screen} />
       <input name="module" type="hidden" value={moduleName} />
       <input name="appVersion" type="hidden" value={appVersion} />
+      <p className="text-body text-ink-muted">
+        For step-by-step articles, visit the{' '}
+        <HelpCentreLink className="text-brand underline underline-offset-4">
+          Help Centre
+        </HelpCentreLink>
+        .
+      </p>
       {canRaiseFor ? (
         <div className="grid gap-space-3">
           <SelectInput

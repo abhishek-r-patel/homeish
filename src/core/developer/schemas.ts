@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { INDIA_TIME_ZONE } from '../../lib/india-time';
 import { MODULE_KEYS } from '../modules';
+import { PLAN_KEYS } from '../modules/plans';
 
 export const optionalText = (max: number) =>
   z
@@ -33,7 +34,9 @@ export const societyInputSchema = z
       .min(1)
       .max(24)
       .regex(/^[\p{L} ]+$/u),
-    plan: optionalText(120),
+    plan: z
+      .union([z.enum(PLAN_KEYS), z.literal('')])
+      .transform((value) => (value === '' ? null : value)),
   })
   .strict();
 

@@ -7,8 +7,18 @@ import type { FormEvent } from 'react';
 import { submitWebsiteEnquiryAction } from '@/app/website-actions';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import { Button } from '@/components/ui/button';
+import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
 import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import { PLAN_KEYS, PLAN_NAMES } from '@/core/modules/plans';
+
+const PLAN_OPTIONS = [
+  { label: 'Not Sure Yet', value: '' },
+  ...PLAN_KEYS.map((planKey) => ({
+    label: PLAN_NAMES[planKey],
+    value: planKey,
+  })),
+];
 
 export function WebsiteEnquiryForm({
   submitAction = submitWebsiteEnquiryAction,
@@ -80,6 +90,13 @@ export function WebsiteEnquiryForm({
           name="phone"
           pattern="^\+?[0-9]{10,15}$"
           type="tel"
+        />
+        <SelectInput
+          defaultValue=""
+          id="enquiry-plan"
+          label="Plan You’re Interested In"
+          name="interestedPlan"
+          options={PLAN_OPTIONS}
         />
       </div>
       <TextAreaInput

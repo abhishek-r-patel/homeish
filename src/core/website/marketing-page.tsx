@@ -17,6 +17,7 @@ import {
   MarketingScreenGallery,
 } from '@/components/website/marketing-gallery';
 import { MarketingProblemSlider } from '@/components/website/marketing-problems';
+import { MarketingPlans } from '@/components/website/marketing-plans';
 import type { ServerActionResult } from '@/core/actions/server-action';
 import type { ResolvedTheme } from '@/core/theme';
 import { websiteContent as copy } from './content';
@@ -353,6 +354,16 @@ export function MarketingPage({
             </ol>
           </div>
         </section>
+        <MarketingPlans
+          addOns={copy.addOns}
+          addOnsTitle={copy.addOnsTitle}
+          audienceLabel={copy.planAudienceLabel}
+          comparison={copy.planComparison}
+          comparisonTitle={copy.planComparisonTitle}
+          description={copy.plansDescription}
+          plans={copy.plans}
+          title={copy.plansTitle}
+        />
         <section
           aria-labelledby="right-for-you-title"
           className="mx-auto max-w-content-default px-space-5 py-space-8"

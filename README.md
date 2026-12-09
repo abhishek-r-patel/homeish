@@ -37,14 +37,14 @@ npm run env -- testdb <command...>     # any other command with that profile
 
 Approved hosting topology (PRD D-97 and ARCHITECTURE AD-15). The Vercel team is `arp-dev`. Vercel refuses new nested free addresses, so demo and society addresses use flat names.
 
-| Host                           | Vercel project | Git branch | Purpose                                                |
-| ------------------------------ | -------------- | ---------- | ------------------------------------------------------ |
-| `homeish.vercel.app`           | `homeish`      | `main`     | Public marketing website and live societies            |
-| `demo-homeish.vercel.app`      | `demo-homeish` | `main`     | Public demo (opened 2026-12-08)                         |
-| `beta-homeish.vercel.app`      | `beta-homeish` | `beta`     | Beta website and testing                               |
-| `demo-beta-homeish.vercel.app` | `beta-homeish` | `beta`     | Beta demo (smoke-tested before TestDB was paused)      |
-| `maplewood-homeish.vercel.app` | `homeish`      | `main`     | Reserved; disabled pending onboarding                  |
-| `<slug>-homeish.vercel.app`    | `homeish`      | `main`     | Future society addresses, claimed at onboarding        |
+| Host                           | Vercel project | Git branch | Purpose                                           |
+| ------------------------------ | -------------- | ---------- | ------------------------------------------------- |
+| `homeish.vercel.app`           | `homeish`      | `main`     | Public marketing website and live societies       |
+| `demo-homeish.vercel.app`      | `demo-homeish` | `main`     | Public demo (opened 2026-12-08)                   |
+| `beta-homeish.vercel.app`      | `beta-homeish` | `beta`     | Beta website and testing                          |
+| `demo-beta-homeish.vercel.app` | `beta-homeish` | `beta`     | Beta demo (smoke-tested before TestDB was paused) |
+| `maplewood-homeish.vercel.app` | `homeish`      | `main`     | Reserved; disabled pending onboarding             |
+| `<slug>-homeish.vercel.app`    | `homeish`      | `main`     | Future society addresses, claimed at onboarding   |
 
 Vercel refused nested free addresses, so P61 uses these flat names. Both demo addresses are attached to their projects. `maplewood-homeish.vercel.app` stays reserved and disabled until onboarding is approved. See [Deployment](docs/DEPLOYMENT.md#1-environments).
 
@@ -105,7 +105,7 @@ npm run build
 - `supabase/`: CLI config, migrations and synthetic seed data
 - `src/core/db/`: generated database types (`npm run db:types`)
 - `tests/`: unit, database integration and browser tests
-- `docs/`: project documents and help-centre article sources; see [the Zoho sync workflow](docs/LOCAL_SETUP.md#help-centre-articles)
+- `docs/`: project documents and public Help Centre article sources; see [how to edit and preview articles](docs/LOCAL_SETUP.md#help-centre-articles)
 
 ## Dependencies
 

@@ -552,6 +552,13 @@ describe.skipIf(!hasDatabase)('database billing invariants', () => {
           )`,
           [societyId, waiveBill],
         );
+        const waivedStatus = (
+          await client.query<{ status: string }>(
+            `select status from public.billing_bills where id = $1`,
+            [waiveBill],
+          )
+        ).rows[0]!.status;
+        expect(waivedStatus).toBe('due');
         await client.query(
           `select public.billing_fine_add(
             $1, $2, 1500, 'Parking violation', current_date, 'invariant-fine'

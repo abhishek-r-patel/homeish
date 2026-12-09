@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/record-display';
 import { Pagination, type PageSize } from '@/components/ui/table-controls';
 import { societyStatusSchema } from '@/core/developer/status';
 import { type getDeveloperSocieties } from '@/core/developer/workspace-operations';
+import { parsePlanKey, PLAN_NAMES } from '@/core/modules/plans';
 import { INDIA_TIME_ZONE } from '@/lib/india-time';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -71,7 +72,10 @@ export function SocietyList({ result }: { result: SocietyList }) {
     {
       header: 'Plan',
       id: 'plan',
-      render: (society) => society.plan ?? 'Not set',
+      render: (society) => {
+        const planKey = parsePlanKey(society.plan);
+        return planKey ? PLAN_NAMES[planKey] : 'Not set';
+      },
     },
     {
       header: 'Enabled Modules',

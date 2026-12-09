@@ -160,6 +160,13 @@ export function isActivePath(pathname: string, href: string) {
   return pathname === href || (!isRoleHome && pathname.startsWith(`${href}/`));
 }
 
+export function getShellPathSegments(pathname: string) {
+  if (pathname === '/housekeeping/requests/new') {
+    return ['housekeeping', 'new'];
+  }
+  return pathname.split('/').filter(Boolean);
+}
+
 const ROUTE_LABELS: Readonly<Record<string, string>> = {
   actions: 'Actions',
   admin: 'Dashboard',
@@ -298,7 +305,7 @@ export function Breadcrumbs({
   pathname: string;
   translate: Translate;
 }) {
-  const segments = pathname.split('/').filter(Boolean);
+  const segments = getShellPathSegments(pathname);
 
   if (segments.length <= 2) {
     return null;

@@ -29,6 +29,7 @@ export async function submitWebsiteEnquiryAction(formData: FormData) {
         email: formData.get('email') ?? '',
         phone: formData.get('phone') ?? '',
         message: formData.get('message') ?? '',
+        interestedPlan: formData.get('interestedPlan') ?? '',
         trap: formData.get('company') ?? '',
       },
       clientIpFromHeaders(requestHeaders),

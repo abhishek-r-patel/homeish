@@ -269,7 +269,9 @@ export async function ServiceRequestResidentDetailScreen({
       />
       <ServiceRequestDetailControls
         assignees={assignees}
+        canClose={detail.capabilities.canClose}
         canManage={detail.capabilities.canManage}
+        canReopen={detail.capabilities.canReopen}
         canUpdate={detail.capabilities.canUpdate}
         isRequester={detail.capabilities.isRequester}
         rated={request.rating !== null}

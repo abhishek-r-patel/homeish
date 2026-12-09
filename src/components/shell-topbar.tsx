@@ -23,6 +23,7 @@ import { Brand } from './ui/brand';
 
 import {
   Breadcrumbs,
+  getShellPathSegments,
   translateRouteLabel,
   type PlaceOption,
   type SocietyOption,
@@ -85,7 +86,7 @@ export function TopBar({
   const [switchError, setSwitchError] = useState('');
   const [announcement, setAnnouncement] = useState('');
   const [switchingSociety, startSocietySwitch] = useTransition();
-  const segments = pathname.split('/').filter(Boolean);
+  const segments = getShellPathSegments(pathname);
   const pageTitle = translateRouteLabel(segments.at(-1) ?? 'home', translate);
   const backHref =
     segments.length > 1 ? `/${segments.slice(0, -1).join('/')}` : homeHref;
