@@ -155,6 +155,8 @@ BEGIN
       closes_at = anchor + interval '7 days',
       activated_at = anchor,
       completed_at = NULL,
+      completion_mode = NULL,
+      completion_reason = NULL,
       status = 'active',
       final_eligible_count = NULL,
       final_submitted_count = NULL,
