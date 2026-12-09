@@ -10,6 +10,7 @@ import { useLanguage } from '@/components/language-provider';
 import { CodeInput } from '@/components/ui/specialized-inputs';
 import { QrScanner } from './qr-scanner';
 import type { VisitorFormAction } from './action-form';
+import { getVisitorCodeStatusSource } from '../visitor-code-status';
 
 function formatVisitorDateTime(
   value: string,
@@ -74,6 +75,7 @@ export function VisitorCodeControl({
     data && 'timezone' in data && typeof data.timezone === 'string'
       ? data.timezone
       : 'UTC';
+  const codeStatusSource = getVisitorCodeStatusSource(reason, validFrom);
 
   function validate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -145,13 +147,11 @@ export function VisitorCodeControl({
             ? t('Valid pre-approval for {visitor}.', {
                 visitor: visitorName ?? t('visitor'),
               })
-            : reason === 'expired'
-              ? t('This visitor code has expired.')
-              : reason === 'already_used'
-                ? t('This visitor code has already been used.')
-                : validation.ok
-                  ? t('This visitor code is invalid.')
-                  : `${t(validation.message)}${validation.referenceId ? ` ${t('Reference:')} ${validation.referenceId}` : ''}`}
+            : codeStatusSource
+              ? t(codeStatusSource)
+              : validation.ok
+                ? t('This visitor code is invalid.')
+                : `${t(validation.message)}${validation.referenceId ? ` ${t('Reference:')} ${validation.referenceId}` : ''}`}
         </p>
       ) : null}
       {validation?.ok && reason === 'valid' ? (

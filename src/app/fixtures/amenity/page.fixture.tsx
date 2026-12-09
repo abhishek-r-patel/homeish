@@ -101,6 +101,8 @@ export default function AmenityFixturePage() {
       rules_snapshot: amenity.rules,
       status: 'confirmed',
       cancel_reason: null,
+      cancelled_at: null,
+      cancelled_by_name: null,
       can_cancel: true,
       deposit: null,
     });
@@ -116,6 +118,8 @@ export default function AmenityFixturePage() {
         ...booking,
         status: 'cancelled',
         cancel_reason: v.reason ?? 'Cancelled by resident',
+        cancelled_at: '2026-12-15T03:30:00.000Z',
+        cancelled_by_name: 'Demo Resident 1',
         can_cancel: false,
       });
     }
