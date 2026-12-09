@@ -11,6 +11,9 @@ const pageExtensions =
 const nextConfig: NextConfig = {
   pageExtensions,
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    '/help-centre{,/**}': ['./docs/help-centre/*/*.html'],
+  },
   async headers() {
     return [{ source: '/:path*', headers: [...STATIC_SECURITY_HEADERS] }];
   },

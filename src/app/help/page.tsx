@@ -1,5 +1,6 @@
 // In-app help for every signed-in society role: articles and getting-started paths for enabled modules.
 import { HelpBrowser } from '@/components/help/help-browser';
+import { HelpCentreLink } from '@/components/help/help-centre-link';
 import { LanguageProvider } from '@/components/language-provider';
 import { ErrorPanel } from '@/components/ui/feedback';
 import { AppError, createRequestId } from '@/core/errors';
@@ -25,10 +26,15 @@ export default async function HelpPage() {
       ['UNAUTHENTICATED', 'SESSION_EXPIRED'].includes(error.code)
     ) {
       return (
-        <ErrorPanel
-          message="Sign in to read help for your society."
-          title="Help Unavailable"
-        />
+        <main className="mx-auto grid max-w-content-narrow gap-space-4 p-space-5">
+          <ErrorPanel
+            message="Sign in to read help for your society."
+            title="Help Unavailable"
+          />
+          <HelpCentreLink className="inline-flex min-h-12 items-center text-brand underline underline-offset-4">
+            Help Centre
+          </HelpCentreLink>
+        </main>
       );
     }
     throw error;
