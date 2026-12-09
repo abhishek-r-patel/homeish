@@ -21060,6 +21060,7 @@ export type Database = {
           handled_at: string | null;
           handled_by: string | null;
           id: string;
+          interested_plan: string | null;
           message: string | null;
           phone: string | null;
           request_id: string;
@@ -21076,6 +21077,7 @@ export type Database = {
           handled_at?: string | null;
           handled_by?: string | null;
           id?: string;
+          interested_plan?: string | null;
           message?: string | null;
           phone?: string | null;
           request_id: string;
@@ -21091,6 +21093,7 @@ export type Database = {
           handled_at?: string | null;
           handled_by?: string | null;
           id?: string;
+          interested_plan?: string | null;
           message?: string | null;
           phone?: string | null;
           request_id?: string;
@@ -21458,6 +21461,10 @@ export type Database = {
             Returns: string;
           };
       amenity_workspace: {
+        Args: { p_date: string; p_society_id: string };
+        Returns: Json;
+      };
+      amenity_workspace_before_p67: {
         Args: { p_date: string; p_society_id: string };
         Returns: Json;
       };
@@ -23359,6 +23366,7 @@ export type Database = {
           full_name: string;
           handled_at: string;
           id: string;
+          interested_plan: string;
           message: string;
           phone: string;
           society_name: string;
@@ -29740,6 +29748,7 @@ export type Database = {
           p_email: string;
           p_flat_count: number;
           p_full_name: string;
+          p_interested_plan: string;
           p_message: string;
           p_phone: string;
           p_request_id: string;
