@@ -13,6 +13,7 @@ import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
 import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
+import { isDeliveryAwaitingResidentResponse } from '@/modules/delivery/presentation';
 import {
   getDeliveryPreference,
   getDeliveryRealtimeSocietyId,
@@ -62,9 +63,7 @@ export async function ResidentDeliveriesScreen() {
   const approverUnitIds = new Set(
     units.filter((unit) => unit.canManagePreference).map((unit) => unit.id),
   );
-  const waiting = entries.filter(
-    (entry) => entry.status === 'pending_response',
-  );
+  const waiting = entries.filter(isDeliveryAwaitingResidentResponse);
   const responseOptions = [
     { decision: 'allowed', label: t('Send Inside') },
     ...(settings.leave_at_gate_enabled

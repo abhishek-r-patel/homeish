@@ -2,6 +2,7 @@
 import 'server-only';
 
 import { getRequestAmcLink } from '@/modules/amc/server/operations';
+import { canRequesterChangeResolvedRequest } from '@/modules/service-requests/lifecycle';
 import { getVendorWorkspace } from '../../vendor/server/operations';
 
 import {
@@ -10,6 +11,7 @@ import {
   readServiceRequestCategories,
   readServiceRequestDashboard,
   readServiceRequestEscalationSettings,
+  readServiceRequestSettings,
   readServiceRequests,
   ServiceRequestListFilters,
 } from './queries';
@@ -143,6 +145,13 @@ export async function getServiceRequestDetail(requestId: string) {
     canUpdate = assignment !== null;
   }
   const isCommittee = context.roles.includes('committee');
+  const settings = await readServiceRequestSettings(context, societyId);
+  const canRequesterChange = canRequesterChangeResolvedRequest({
+    status: detail.request.status,
+    resolvedAt: detail.request.resolved_at,
+    closedAt: detail.request.closed_at,
+    autoCloseDays: settings.auto_close_days ?? 3,
+  });
   const vendors =
     isAdmin && context.enabledModules.has('vendor')
       ? (await getVendorWorkspace()).vendors
@@ -168,6 +177,11 @@ export async function getServiceRequestDetail(requestId: string) {
       canSeeAdminWorkspace: context.roles.some((role) =>
         ['admin', 'committee'].includes(role),
       ),
+      canClose:
+        isRequester &&
+        detail.request.status === 'resolved' &&
+        canRequesterChange,
+      canReopen: isRequester && canRequesterChange,
       canUpdate,
       canUpvote:
         context.roles.includes('resident') &&

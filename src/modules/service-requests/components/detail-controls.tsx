@@ -43,7 +43,9 @@ const fieldClass =
 
 export function ServiceRequestDetailControls({
   assignees,
+  canClose,
   canManage,
+  canReopen,
   canUpdate,
   isRequester,
   requestId,
@@ -52,7 +54,9 @@ export function ServiceRequestDetailControls({
   vendors = null,
 }: {
   assignees: Assignee[];
+  canClose: boolean;
   canManage: boolean;
+  canReopen: boolean;
   canUpdate: boolean;
   isRequester: boolean;
   requestId: string;
@@ -261,39 +265,51 @@ export function ServiceRequestDetailControls({
       ) : null}
       {isRequester && status === 'resolved' ? (
         <Card className="min-w-0" title={t('Confirm Resolution')}>
-          <div className="flex flex-wrap gap-space-3">
-            <ServiceRequestActionForm
-              action={confirmServiceRequestCloseAction}
-              className="inline-grid"
-              input={() => ({ requestId })}
-              submitLabel={t('Close Request')}
-            >
-              {null}
-            </ServiceRequestActionForm>
-            <ServiceRequestActionForm
-              action={reopenServiceRequestAction}
-              input={(formData) => ({
-                requestId,
-                reason: String(formData.get('reason') ?? ''),
-              })}
-              submitLabel={t('Reopen Request')}
-            >
-              <label
-                className="grid gap-space-1"
-                htmlFor="request-reopen-resolved"
-              >
-                {t('Not Resolved? Tell Us Why')}
-                <textarea
-                  className={fieldClass}
-                  id="request-reopen-resolved"
-                  maxLength={500}
-                  minLength={2}
-                  name="reason"
-                  required
-                />
-              </label>
-            </ServiceRequestActionForm>
-          </div>
+          {canClose || canReopen ? (
+            <div className="flex flex-wrap gap-space-3">
+              {canClose ? (
+                <ServiceRequestActionForm
+                  action={confirmServiceRequestCloseAction}
+                  className="inline-grid"
+                  input={() => ({ requestId })}
+                  submitLabel={t('Close Request')}
+                >
+                  {null}
+                </ServiceRequestActionForm>
+              ) : null}
+              {canReopen ? (
+                <ServiceRequestActionForm
+                  action={reopenServiceRequestAction}
+                  input={(formData) => ({
+                    requestId,
+                    reason: String(formData.get('reason') ?? ''),
+                  })}
+                  submitLabel={t('Reopen Request')}
+                >
+                  <label
+                    className="grid gap-space-1"
+                    htmlFor="request-reopen-resolved"
+                  >
+                    {t('Not Resolved? Tell Us Why')}
+                    <textarea
+                      className={fieldClass}
+                      id="request-reopen-resolved"
+                      maxLength={500}
+                      minLength={2}
+                      name="reason"
+                      required
+                    />
+                  </label>
+                </ServiceRequestActionForm>
+              ) : null}
+            </div>
+          ) : (
+            <p className="text-body text-ink-muted">
+              {t(
+                'The confirmation window has ended. This request will close automatically.',
+              )}
+            </p>
+          )}
         </Card>
       ) : null}
       {isRequester && status === 'closed' ? (
@@ -380,31 +396,33 @@ export function ServiceRequestDetailControls({
               </ServiceRequestActionForm>
             </Card>
           ) : null}
-          <Card className="min-w-0" title={t('Reopen Request')}>
-            <ServiceRequestActionForm
-              action={reopenServiceRequestAction}
-              input={(formData) => ({
-                requestId,
-                reason: String(formData.get('reason') ?? ''),
-              })}
-              submitLabel={t('Reopen Request')}
-            >
-              <label
-                className="grid gap-space-1"
-                htmlFor="request-reopen-closed"
+          {canReopen ? (
+            <Card className="min-w-0" title={t('Reopen Request')}>
+              <ServiceRequestActionForm
+                action={reopenServiceRequestAction}
+                input={(formData) => ({
+                  requestId,
+                  reason: String(formData.get('reason') ?? ''),
+                })}
+                submitLabel={t('Reopen Request')}
               >
-                {t('Tell Us Why This Needs More Work')}
-                <textarea
-                  className={fieldClass}
-                  id="request-reopen-closed"
-                  maxLength={500}
-                  minLength={2}
-                  name="reason"
-                  required
-                />
-              </label>
-            </ServiceRequestActionForm>
-          </Card>
+                <label
+                  className="grid gap-space-1"
+                  htmlFor="request-reopen-closed"
+                >
+                  {t('Tell Us Why This Needs More Work')}
+                  <textarea
+                    className={fieldClass}
+                    id="request-reopen-closed"
+                    maxLength={500}
+                    minLength={2}
+                    name="reason"
+                    required
+                  />
+                </label>
+              </ServiceRequestActionForm>
+            </Card>
+          ) : null}
         </>
       ) : null}
       {canComment ? (
