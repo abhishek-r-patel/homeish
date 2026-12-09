@@ -208,6 +208,7 @@ describe.skipIf(!hasDatabase)('database P67 UAT findings', () => {
           completedProofs: number;
           completedConsents: number;
           sosTransitionEvents: number;
+          heldMeetingIsPast: boolean;
         }>(`
           select
             exists (
@@ -286,7 +287,19 @@ describe.skipIf(!hasDatabase)('database P67 UAT findings', () => {
                 on alert.society_id = event.society_id
                and alert.id = event.alert_id
               where alert.note like 'Synthetic%'
-            ) as "sosTransitionEvents"
+            ) as "sosTransitionEvents",
+            exists (
+              select 1
+              from public.meetings as meeting
+              join public.societies as society
+                on society.id = meeting.society_id
+              where society.is_demo
+                and society.slug = 'green-meadows'
+                and meeting.title = 'Demo meeting held'
+                and meeting.status = 'held'
+                and meeting.starts_at::date < current_date
+                and meeting.held_at < clock_timestamp()
+            ) as "heldMeetingIsPast"
         `),
       );
       const reportActor = await database.asSuperuser((client) =>
@@ -324,6 +337,7 @@ describe.skipIf(!hasDatabase)('database P67 UAT findings', () => {
         completedConsents: expect.any(Number),
         completedProofs: expect.any(Number),
         sosTransitionEvents: 8,
+        heldMeetingIsPast: true,
       });
       expect(report.rows[0]!.result.expense_paise).toBe(125000);
       const routeFixture = await database.asSuperuser((client) =>
@@ -459,6 +473,21 @@ describe.skipIf(!hasDatabase)('database P67 UAT findings', () => {
       expect(completeUatSeed.rows[0]!.completedProofs).toBe(
         completeUatSeed.rows[0]!.completedConsents,
       );
+      await expect(
+        database.asSuperuser((client) =>
+          client.query(`
+            do $$
+            begin
+              perform pg_catalog.set_config('homeish.demo_repair', 'on', true);
+              update public.meetings
+              set description = 'Unauthorized frozen change'
+              where title = 'Demo meeting held'
+                and client_request_id = 'demo-meeting-held';
+            end;
+            $$;
+          `),
+        ),
+      ).rejects.toThrow('frozen');
 
       await database.asSuperuser((client) =>
         client.query(`
