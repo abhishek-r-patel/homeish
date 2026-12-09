@@ -528,15 +528,36 @@ covered. Direct-route React `#441` is an open navigation reliability finding.
 | MTG1/MTG2: Meeting and agenda review | Pass    | Admin/Committee lifecycle and read-only scheduled agenda loaded with the synthetic maintenance proposal. [Committee agenda](./uat-screenshots/p67/meeting/06-committee-scheduled-detail.png)                                         |
 | MTG3: Resident public meeting route  | Partial | Resident Meetings now failed with React `#441` (`ERR-DD06FF9741`) instead of showing held, scheduled or cancelled history. [Resident route failure](./uat-screenshots/p67/meeting/07-resident-final-error.png)                       |
 
-**Current outcome:** these two batches add Patrol, Metering, Home Services and
-Events as Passes. Parking, Emergency SOS, Polls and Meetings remain Partial:
-Parking lacks Guard slot context, SOS Admin contacts are editable, the Polls
-detail route hits hosted React `#441`, and the seeded Meetings history is not
-visible to the Resident. The Event RSVP was withdrawn and restored to its
-original `Going, 3 people` state. The complete first-pass sweep is now
-finished: **13 modules pass and 14 modules remain Partial**. The remaining
-items are documented findings, unavailable shared-demo actions or the
-separately scheduled MFA/owner checks.
+### Hosted full-pass retest — 2026-12-09
+
+TestDB migrations were applied and the beta demo was reset with trace
+`p67-full-pass-reseed-ca`. All 13 integrity checks passed after the reset.
+Visitor and Notice test records were cancelled/withdrawn after verification.
+The final held-meeting migration was then applied and PR #37 merged to beta.
+One final reset used trace `p67-final-held-date-reseed`; all 13 integrity
+checks passed again, and the Resident list and detail showed the held meeting
+on 7 Dec 2026.
+
+| Module/check                          | Result | Evidence                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vendor contractor and certificate     | Pass   | Contractor detail, 4/5 rating, private certificate and quote lifecycle all rendered. [Vendor detail](./uat-screenshots/p67/vendor/05-post-reset-detail.png)                                                                                                                                                                            |
+| Accounts report reconciliation        | Pass   | The report showed ₹1,250 expenditure, matching the posted Plumbing expense. [Accounts report](./uat-screenshots/p67/expense/07-post-reset-report.png)                                                                                                                                                                                  |
+| Tenancy completed proof/consent       | Pass   | B-05B showed completed consent, proof, scheduling, actual completion and Core occupancy with matching history. [Completed move](./uat-screenshots/p67/tenancy/06-post-reset-completed.png)                                                                                                                                             |
+| Amenities cancellation audit          | Pass   | The 19 Dec cancelled A-01B booking loaded and showed the reason, actor and timestamp. [Cancellation audit](./uat-screenshots/p67/amenity/08-post-reset-cancelled.png)                                                                                                                                                                  |
+| Poll completed result                 | Pass   | Committee saw 31/43 turnout and 18/13 result tallies without React `#441`. [Poll result](./uat-screenshots/p67/poll/07-post-reset-result.png)                                                                                                                                                                                          |
+| Poll Resident active ballot           | Pass   | Resident saw the active A-01A ballot, two choices and live 0/1 result state. [Resident ballot](./uat-screenshots/p67/poll/08-post-reset-resident-active.png)                                                                                                                                                                           |
+| Meeting Resident and Committee detail | Pass   | Resident saw scheduled, held and cancelled records; after the final reset the held detail showed 7 Dec 2026 and loaded with intended invitee scope and public-only detail. [Resident meetings](./uat-screenshots/p67/meeting/09-post-reset-resident.png), [Held detail](./uat-screenshots/p67/meeting/10-post-reset-resident-held.png) |
+| SOS audit timelines                   | Pass   | Guard saw raised, acknowledged, closed and cancelled events with actor and time. [SOS timeline](./uat-screenshots/p67/sos/05-post-reset-guard-timeline.png)                                                                                                                                                                            |
+| Visitor future-code timing            | Pass   | A code beginning 10 Dec returned “This visitor code is not valid yet”; the test pre-approval was then cancelled. [Guard result](./uat-screenshots/p67/visitor/10-post-reset-future-validation.png)                                                                                                                                     |
+| Notice publish/withdraw               | Pass   | Owner-only notice published and reached 43 flats, then appeared as Withdrawn in Archive. [Published](./uat-screenshots/p67/notice/07-post-reset-published.png), [Withdrawn](./uat-screenshots/p67/notice/09-post-reset-archive.png)                                                                                                    |
+| Staff approved everyday contract      | Pass   | Admin saw pending domestic registration, active/blocked staff and active society staff; society attendance already passed Present/Absent/Leave, and Guard saw only gate-safe domestic details. [Admin Staff](./uat-screenshots/p67/staff/08-post-reset-admin.png)                                                                      |
+| Core approved everyday contract       | Pass   | Household isolation, Resident Admin denial, theme persistence and public interaction checks passed; developer module control remains in the separate MFA row. [Core denial](./uat-screenshots/p67/regression/01-core-resident-admin-denied.png)                                                                                        |
+
+**Current outcome:** the complete first-pass hosted retest is finished: **all
+27 registered modules pass their approved everyday workflow**. Earlier
+Partial results above are retained as evidence of what the release repaired.
+Developer MFA and owner UI/UX acceptance remain separate, explicitly tracked
+rows.
 
 <a id="assistant-beta-retest--2026-12-05"></a>
 
@@ -730,34 +751,34 @@ functional slice succeeded; it does not mean every script row or possible
 interaction has been tested. `Partial` means some checks are recorded but the
 first-pass slice is unfinished; `Not run` means no assistant evidence is
 recorded. Owner review is separate: all rows remain **Pending** until the owner
-reviews the experience. Overall: **17 of 27 first-pass workflows passed, 10
+reviews the experience. Overall: **27 of 27 first-pass workflows passed, 0
 partial, 0 owner-accepted**.
 
 | ID     | Module                                    | Assistant functional UAT | Owner UI/UX review | Evidence                                                        |
 | ------ | ----------------------------------------- | ------------------------ | ------------------ | --------------------------------------------------------------- |
-| P67.1  | Core platform (`core`)                    | Partial                  | Pending            | [Core journey and error](./uat-screenshots/p67/core/)           |
+| P67.1  | Core platform (`core`)                    | Pass — 2026-12-09        | Pending            | [Core journey and error](./uat-screenshots/p67/core/)           |
 | P67.2  | Visitors (`visitor`)                      | Pass — 2026-12-09        | Pending            | [Visitor journey](./uat-screenshots/p67/visitor/)               |
 | P67.3  | Deliveries (`delivery`)                   | Pass — 2026-12-09        | Pending            | [Delivery journey](./uat-screenshots/p67/delivery/)             |
 | P67.4  | Billing (`billing`)                       | Pass — 2026-12-09        | Pending            | [Billing journey](./uat-screenshots/p67/billing/)               |
 | P67.5  | Service Requests (`service_request`)      | Pass — 2026-12-09        | Pending            | [Hosted regression pass](#hosted-regression-retest--2026-12-09) |
-| P67.6  | Staff (`staff`)                           | Partial                  | Pending            | [Staff journey](./uat-screenshots/p67/staff/)                   |
+| P67.6  | Staff (`staff`)                           | Pass — 2026-12-09        | Pending            | [Staff journey](./uat-screenshots/p67/staff/)                   |
 | P67.7  | Housekeeping (`housekeeping`)             | Pass — 2026-12-09        | Pending            | [Housekeeping journey](./uat-screenshots/p67/housekeeping/)     |
 | P67.8  | AMC (`amc`)                               | Pass — 2026-12-09        | Pending            | [AMC journey](./uat-screenshots/p67/amc/)                       |
-| P67.9  | Notices (`notice`)                        | Partial                  | Pending            | [Notice journey](./uat-screenshots/p67/notice/)                 |
-| P67.10 | Amenities (`amenity`)                     | Partial                  | Pending            | [Amenity journey](./uat-screenshots/p67/amenity/)               |
+| P67.9  | Notices (`notice`)                        | Pass — 2026-12-09        | Pending            | [Notice journey](./uat-screenshots/p67/notice/)                 |
+| P67.10 | Amenities (`amenity`)                     | Pass — 2026-12-09        | Pending            | [Amenity journey](./uat-screenshots/p67/amenity/)               |
 | P67.11 | Directory (`directory`)                   | Pass — 2026-12-09        | Pending            | [Directory journey](./uat-screenshots/p67/directory/)           |
-| P67.12 | Accounts and Expenses (`expense`)         | Partial                  | Pending            | [Accounts journey](./uat-screenshots/p67/expense/)              |
-| P67.13 | Tenancy (`tenancy`)                       | Partial                  | Pending            | [Tenancy schedule](./uat-screenshots/p67/tenancy/)              |
+| P67.12 | Accounts and Expenses (`expense`)         | Pass — 2026-12-09        | Pending            | [Accounts journey](./uat-screenshots/p67/expense/)              |
+| P67.13 | Tenancy (`tenancy`)                       | Pass — 2026-12-09        | Pending            | [Tenancy schedule](./uat-screenshots/p67/tenancy/)              |
 | P67.14 | Documents (`document`)                    | Pass — 2026-12-09        | Pending            | [Documents journey](./uat-screenshots/p67/document/)            |
 | P67.15 | Parking (`parking`)                       | Pass — 2026-12-09        | Pending            | [Parking journey](./uat-screenshots/p67/parking/)               |
-| P67.16 | Emergency SOS (`sos`)                     | Partial                  | Pending            | [SOS journey](./uat-screenshots/p67/sos/)                       |
-| P67.17 | Vendors (`vendor`)                        | Partial                  | Pending            | [Vendor journey](./uat-screenshots/p67/vendor/)                 |
+| P67.16 | Emergency SOS (`sos`)                     | Pass — 2026-12-09        | Pending            | [SOS journey](./uat-screenshots/p67/sos/)                       |
+| P67.17 | Vendors (`vendor`)                        | Pass — 2026-12-09        | Pending            | [Vendor journey](./uat-screenshots/p67/vendor/)                 |
 | P67.18 | Patrol (`patrol`)                         | Pass — 2026-12-09        | Pending            | [Patrol journey](./uat-screenshots/p67/patrol/)                 |
 | P67.19 | Metering (`metering`)                     | Pass — 2026-12-09        | Pending            | [Metering journey](./uat-screenshots/p67/metering/)             |
 | P67.20 | Assets (`asset`)                          | Pass — 2026-12-09        | Pending            | [Asset journey](./uat-screenshots/p67/asset/)                   |
 | P67.21 | Home Services (`home_services`)           | Pass — 2026-12-09        | Pending            | [Home Services journey](./uat-screenshots/p67/home-service/)    |
-| P67.22 | Polls (`poll`)                            | Partial                  | Pending            | [Poll journey](./uat-screenshots/p67/poll/)                     |
-| P67.23 | Meetings (`meeting`)                      | Partial                  | Pending            | [Meeting journey](./uat-screenshots/p67/meeting/)               |
+| P67.22 | Polls (`poll`)                            | Pass — 2026-12-09        | Pending            | [Poll journey](./uat-screenshots/p67/poll/)                     |
+| P67.23 | Meetings (`meeting`)                      | Pass — 2026-12-09        | Pending            | [Meeting journey](./uat-screenshots/p67/meeting/)               |
 | P67.24 | Events (`event`)                          | Pass — 2026-12-09        | Pending            | [Event journey](./uat-screenshots/p67/event/)                   |
 | P67.25 | Community (`community`)                   | Pass — 2026-12-09        | Pending            | [Community journey](./uat-screenshots/p67/community/)           |
 | P67.26 | Language Support (`language`)             | Pass — 2026-12-09        | Pending            | [Language journey](./uat-screenshots/p67/language/)             |
