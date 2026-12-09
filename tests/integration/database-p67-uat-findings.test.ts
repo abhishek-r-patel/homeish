@@ -458,6 +458,30 @@ describe.skipIf(!hasDatabase)('database P67 UAT findings', () => {
       );
       expect(stableEvidence.rows[0]).toEqual({ entries: 1, events: 8 });
 
+      await database.asSuperuser((client) =>
+        client.query(`
+          do $$
+          declare
+            demo_society record;
+          begin
+            for demo_society in
+              select pg_catalog.jsonb_build_object(
+                'societyId', society.id,
+                'slug', society.slug
+              ) as value
+              from public.societies as society
+              where society.is_demo
+            loop
+              perform private.demo_repair_complete_uat_records(
+                demo_society.value,
+                current_date
+              );
+            end loop;
+          end;
+          $$;
+        `),
+      );
+
       const nonDemoSocietyId = await database.asSuperuser(async (client) => {
         const society = await client.query<{ id: string }>(
           `insert into public.societies (name, created_by)
