@@ -19,6 +19,7 @@ export default function P55Fixture() {
         <FeatureList
           data={{
             canRequest: true,
+            planKey: 'standard',
             features: [
               {
                 key: 'visitor',
@@ -26,6 +27,7 @@ export default function P55Fixture() {
                 description:
                   'Visitor Management tools and records for this society.',
                 enabled: true,
+                inPlan: true,
                 request: null,
               },
               {
@@ -34,6 +36,7 @@ export default function P55Fixture() {
                 description:
                   'Utility Metering tools and records for this society.',
                 enabled: false,
+                inPlan: false,
                 request: {
                   id: 'd1d55fc3-0751-4b79-86c1-5b3e25942392',
                   module_key: 'metering',

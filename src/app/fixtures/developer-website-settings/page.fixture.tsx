@@ -49,6 +49,7 @@ export default function P57DeveloperFixture() {
                   email: 'sender@example.test',
                   phone: '+919876543210',
                   message: 'Please contact our committee.',
+                  interested_plan: 'plus',
                   status: handled ? 'handled' : 'new',
                   submitted_at: '2026-11-24T00:00:00.000Z',
                   handled_at: handled ? '2026-11-24T01:00:00.000Z' : null,

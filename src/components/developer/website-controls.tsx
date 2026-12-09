@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { TextInput } from '@/components/ui/text-input';
 import { type DeveloperActionResult } from '@/core/developer/schemas';
+import { PLAN_NAMES } from '@/core/modules/plans';
 import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { useState, useTransition } from 'react';
@@ -130,6 +131,14 @@ export function WebsiteEnquiryRow({
         <div>
           <dt className="inline font-semibold">Flats: </dt>
           <dd className="inline">{enquiry.flat_count ?? 'Not supplied'}</dd>
+        </div>
+        <div>
+          <dt className="inline font-semibold">Plan: </dt>
+          <dd className="inline">
+            {enquiry.interested_plan
+              ? PLAN_NAMES[enquiry.interested_plan]
+              : 'Not sure yet'}
+          </dd>
         </div>
       </dl>
       {enquiry.message ? (

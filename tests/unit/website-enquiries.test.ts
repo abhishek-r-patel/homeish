@@ -112,4 +112,50 @@ describe('P57 website enquiries', () => {
     ).resolves.toBeUndefined();
     expect(mocks.invokeUntypedRpc).toHaveBeenCalledTimes(2);
   });
+
+  it('saves a chosen plan and treats "Not sure yet" or an omitted plan as none', async () => {
+    await submitWebsiteEnquiry(
+      { ...valid, interestedPlan: 'pro' },
+      '198.51.100.14',
+      'request-plan',
+    );
+    expect(mocks.invokeUntypedRpc).toHaveBeenNthCalledWith(
+      2,
+      mocks.client,
+      'website_enquiry_create',
+      expect.objectContaining({ p_interested_plan: 'pro' }),
+    );
+    expect(mocks.sendTransactionalEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        textContent: expect.stringContaining('Plan of interest: Pro'),
+      }),
+    );
+
+    for (const input of [{ ...valid, interestedPlan: '' }, valid]) {
+      vi.clearAllMocks();
+      mocks.invokeUntypedRpc
+        .mockResolvedValueOnce([
+          { contact_email: null, enquiry_hourly_limit: 7 },
+        ])
+        .mockResolvedValueOnce('a57ab6d1-0000-4000-8000-000000000002');
+      await submitWebsiteEnquiry(input, '198.51.100.15', 'request-no-plan');
+      expect(mocks.invokeUntypedRpc).toHaveBeenNthCalledWith(
+        2,
+        mocks.client,
+        'website_enquiry_create',
+        expect.objectContaining({ p_interested_plan: null }),
+      );
+    }
+  });
+
+  it('rejects a plan name that is not one of the five plans', async () => {
+    await expect(
+      submitWebsiteEnquiry(
+        { ...valid, interestedPlan: 'enterprise' },
+        '198.51.100.16',
+        'request-bad-plan',
+      ),
+    ).rejects.toBeInstanceOf(ValidationError);
+    expect(mocks.invokeUntypedRpc).not.toHaveBeenCalled();
+  });
 });

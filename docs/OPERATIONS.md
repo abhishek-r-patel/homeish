@@ -413,7 +413,8 @@ first-admin email.
 
    Optional flags: `--contact-email`, `--contact-phone`, `--timezone` (only
    `Asia/Kolkata`, also the default), `--currency` (default `INR`), `--unit-label` (default
-   `Unit`), `--plan` and `--society-id`. Run with `--help` to list them. Slugs
+   `Unit`), `--plan` (`basic`, `standard`, `plus`, `pro` or `ultra`; see
+   [D-105: Subscription plans](./PRD.md#d-105)) and `--society-id`. Run with `--help` to list them. Slugs
    are 1–63 lowercase letters, digits or hyphens. `www`, `demo`, `beta`,
    `admin` and `api` are reserved (P61.4 adds `demo-beta`, because flat
    addresses would make it the beta demo's address). A slug cannot be changed

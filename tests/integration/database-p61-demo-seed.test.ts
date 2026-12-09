@@ -21,6 +21,16 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         requestTrace: 'p61-seed-test',
       });
 
+      const plans = await database.asSuperuser((client) =>
+        client.query<{ slug: string; plan: string | null }>(
+          `select slug, plan from public.societies where is_demo order by slug`,
+        ),
+      );
+      expect(plans.rows).toEqual([
+        { slug: 'green-meadows', plan: 'ultra' },
+        { slug: 'gulmohar', plan: 'basic' },
+      ]);
+
       const rejectedReading = await database.asSuperuser((client) =>
         client.query<{
           source: string;

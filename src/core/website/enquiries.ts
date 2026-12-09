@@ -5,6 +5,7 @@ import { createUserSupabaseClient } from '../db/server-client';
 import { invokeUntypedRpc } from '../db/untyped-rpc';
 import { requireDeveloperContext } from '../developer/operation-context';
 import { AppError, ValidationError, createRequestId } from '../errors';
+import { PLAN_KEYS, PLAN_NAMES } from '../modules/plans';
 import { sendTransactionalEmail } from '../privileged';
 import { enforceRateLimit } from '../rate-limit';
 
@@ -52,6 +53,11 @@ const enquiryInputSchema = z
       .trim()
       .max(2000)
       .transform((value) => value || null),
+    interestedPlan: z
+      .union([z.enum(PLAN_KEYS), z.literal('')])
+      .optional()
+      .default('')
+      .transform((value) => value || null),
     trap: z.string().max(500).optional().default(''),
   })
   .strict()
@@ -81,6 +87,7 @@ const enquiryRowSchema = z.object({
   email: z.email().nullable(),
   phone: z.string().nullable(),
   message: z.string().nullable(),
+  interested_plan: z.enum(PLAN_KEYS).nullable(),
   status: z.enum(['new', 'handled']),
   submitted_at: z.iso.datetime({ offset: true }),
   handled_at: z.iso.datetime({ offset: true }).nullable(),
@@ -149,6 +156,7 @@ export async function submitWebsiteEnquiry(
     p_email: parsed.data.email,
     p_phone: parsed.data.phone,
     p_message: parsed.data.message,
+    p_interested_plan: parsed.data.interestedPlan,
   });
 
   if (!settings.contactEmail) return;
@@ -162,6 +170,7 @@ export async function submitWebsiteEnquiry(
       `Number of flats: ${parsed.data.flatCount ?? 'Not supplied'}`,
       `Email: ${parsed.data.email ?? 'Not supplied'}`,
       `Phone: ${parsed.data.phone ?? 'Not supplied'}`,
+      `Plan of interest: ${parsed.data.interestedPlan ? PLAN_NAMES[parsed.data.interestedPlan] : 'Not sure yet'}`,
       '',
       parsed.data.message ?? 'No message supplied.',
     ].join('\n'),

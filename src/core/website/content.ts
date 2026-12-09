@@ -26,6 +26,41 @@ import {
   MODULE_KEYS,
   MODULE_REGISTRY,
 } from '../modules';
+import {
+  getPlanAddedModules,
+  isModuleInPlan,
+  PLAN_AUDIENCE,
+  PLAN_FOCUS,
+  PLAN_KEYS,
+  PLAN_NAMES,
+  PLAN_STORY,
+} from '../modules/plans';
+
+// Hindi is listed once in the plans description rather than as a Basic feature.
+const plans = PLAN_KEYS.map((planKey, index) => {
+  const previous = PLAN_KEYS[index - 1];
+  return {
+    key: planKey,
+    name: PLAN_NAMES[planKey],
+    focus: PLAN_FOCUS[planKey],
+    audience: PLAN_AUDIENCE[planKey],
+    story: PLAN_STORY[planKey],
+    includes: previous ? `Everything in ${PLAN_NAMES[previous]}, plus` : null,
+    modules: getPlanAddedModules(planKey)
+      .filter((moduleKey) => moduleKey !== 'language')
+      .map((moduleKey) => ({
+        key: moduleKey,
+        name: MODULE_REGISTRY[moduleKey].name,
+      })),
+  };
+});
+
+const planComparison = plans.flatMap((plan) =>
+  plan.modules.map((module) => ({
+    ...module,
+    inPlans: PLAN_KEYS.map((planKey) => isModuleInPlan(module.key, planKey)),
+  })),
+);
 
 const moduleGroups = getRoleNavigationGroups(['admin'], MODULE_KEYS)
   .map((group) => ({
@@ -78,6 +113,7 @@ export const websiteContent = {
     { href: '#features', label: 'Features' },
     { href: '#roles', label: 'For Every Person' },
     { href: '#how-it-works', label: 'Setup' },
+    { href: '#plans', label: 'Plans' },
     { href: '#enquiry', label: 'Talk to Us' },
   ],
   labels: {
@@ -365,13 +401,29 @@ export const websiteContent = {
     {
       name: 'Switch on the Agreed Tools',
       description:
-        'Your committee and the Homeish team agree which features and settings are needed.',
+        'Your committee and the Homeish team agree a plan, any add-ons and the settings needed.',
     },
     {
       name: 'Complete the Administrator Checklist',
       description:
         'The society administrator follows the Getting started checklist for society details, people and payment setup.',
     },
+  ],
+  plansTitle: 'Plans That Grow With Your Society.',
+  plansDescription:
+    'Each plan includes everything in the plans before it, and Hindi comes with every plan. Talk to us about which plan suits your society.',
+  plans,
+  planAudienceLabel: 'Best for',
+  planComparisonTitle: 'Compare Plans Feature by Feature',
+  planComparison,
+  addOnsTitle: 'Add-ons for Any Plan',
+  addOns: [
+    'Any feature that is not in your plan',
+    'Moving your existing records into Homeish',
+    'Priority support',
+    'Your society’s own web address',
+    'Extra storage',
+    'Longer record keeping',
   ],
   rightForYouTitle: 'Is Homeish right for you?',
   rightForYou: [
@@ -404,7 +456,7 @@ export const websiteContent = {
     {
       question: 'Will every society get every feature?',
       answer:
-        'No. Each society chooses the features it needs, and people still see only the information and actions meant for them.',
+        'No. Each society chooses a plan (Basic, Standard, Plus, Pro or Ultra) and can add any other feature as an add-on. People still see only the information and actions meant for them.',
     },
     {
       question: 'Can our society change how a feature works?',
