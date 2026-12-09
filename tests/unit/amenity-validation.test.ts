@@ -6,6 +6,7 @@ import {
   amenityDepositEventInputSchema,
   amenityInputSchema,
   amenityBookingInputSchema,
+  amenityBookingSchema,
 } from '../../src/modules/amenity/schemas/validation';
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const amenity = {
@@ -139,6 +140,28 @@ describe('amenity validation', () => {
         identity: 'phone_and_email',
       }).success,
     ).toBe(false);
+  });
+
+  it('accepts offset cancellation timestamps from the amenity RPC', () => {
+    expect(
+      amenityBookingSchema.parse({
+        id,
+        amenity_id: id,
+        amenity_name: 'Demo Clubhouse',
+        unit_number: 'A-01B',
+        starts_at: '2026-12-17T12:30:00+00:00',
+        ends_at: '2026-12-17T14:30:00+00:00',
+        guest_count: 8,
+        fee_paise: 0,
+        rules_snapshot: 'Synthetic booking rules',
+        status: 'cancelled',
+        cancel_reason: 'Synthetic schedule change',
+        cancelled_at: '2026-12-06T18:30:00+00:00',
+        cancelled_by_name: 'Demo Resident 1',
+        can_cancel: false,
+        deposit: null,
+      }).cancelled_at,
+    ).toBe('2026-12-06T18:30:00+00:00');
   });
 
   it('requires a typed enabled source and bounded local facility event details', () => {
