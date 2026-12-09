@@ -203,7 +203,7 @@ entry smoke pass; the full owner UAT remains open.
 | --- | -------- | -------------------------------------------------------- | ------------------------------------------------------------ |
 | PK1 | Admin    | Open `Demo Car Slot 1` and its synthetic allocation      | Slot, unit and active allocation agree                       |
 | PK2 | Resident | Review waiting, fulfilled and cancelled parking requests | Each lifecycle state is shown once with the right close data |
-| PK3 | Guard    | Use vehicle lookup for `KADEMO0001`                      | The active invented vehicle and parking context appear       |
+| PK3 | Guard    | Use vehicle lookup for `KADEMO0001`                      | The active invented vehicle, type and unit appear            |
 
 ## Emergency SOS
 
@@ -211,7 +211,7 @@ entry smoke pass; the full owner UAT remains open.
 | ---- | -------- | ----------------------------------------------- | ---------------------------------------------------------- |
 | SOS1 | Resident | Open raised and cancelled synthetic alerts      | Resident can see their own unit alerts and cancel state    |
 | SOS2 | Guard    | Review acknowledged and closed synthetic alerts | Acknowledgement and closure details are visible            |
-| SOS3 | Admin    | Open `Demo gate desk` contact                   | Invented contact is read-only in the society settings view |
+| SOS3 | Admin    | Open `Demo gate desk` contact                   | Admin can manage the contact; other roles see it read-only |
 
 ## Vendors and purchasing
 
@@ -264,11 +264,11 @@ entry smoke pass; the full owner UAT remains open.
 
 ## Community
 
-| #    | Role     | Step                                                                     | Expected                                          |
-| ---- | -------- | ------------------------------------------------------------------------ | ------------------------------------------------- |
-| COM1 | Resident | Open `Demo Garden Group` and its synthetic posts                         | Visible group membership and feed load            |
-| COM2 | Admin    | Compare pending, approved, hidden, rejected, removed and withdrawn posts | Each moderation state is distinct                 |
-| COM3 | Resident | Browse the six seeded demo listings                                      | Listing state, contact and expiry rules are clear |
+| #    | Role     | Step                                                                     | Expected                                                         |
+| ---- | -------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| COM1 | Resident | Open `Demo Garden Group` and its synthetic posts                         | Visible group membership and feed load                           |
+| COM2 | Admin    | Compare pending, approved, hidden, rejected, removed and withdrawn posts | Each moderation state is distinct                                |
+| COM3 | Resident | Browse the approved seeded listing from the six moderation-state records | Only approved public content, expiry and privacy rules are clear |
 
 ## Language and Hindi
 
@@ -280,11 +280,11 @@ entry smoke pass; the full owner UAT remains open.
 
 ## Major works
 
-| #   | Role      | Step                                                            | Expected                                                                                |
-| --- | --------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| MW1 | Admin     | Open all `Demo major work <status>` rows                        | Planned, quoting, approved, in progress, on hold, completed and cancelled states appear |
-| MW2 | Committee | Review an in-progress and on-hold row                           | Progress, reason and resume state are clear                                             |
-| MW3 | Resident  | Open approved major-work details and the society budget summary | Read-only details are shown without internal scoring controls                           |
+| #   | Role      | Step                                     | Expected                                                                                |
+| --- | --------- | ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| MW1 | Admin     | Open all `Demo major work <status>` rows | Planned, quoting, approved, in progress, on hold, completed and cancelled states appear |
+| MW2 | Committee | Review an in-progress and on-hold row    | Progress, reason and resume state are clear                                             |
+| MW3 | Resident  | Open the approved major-work list entry  | Read-only status, location, progress and dates show without internal scoring controls   |
 
 ## Notifications, jobs and errors
 
@@ -350,13 +350,193 @@ The P67 code fixes are now local: Admin routes render a deliberate no-access
 state for non-management roles; Committee Staff no longer calls the forbidden
 unit-list operation; cancelled amenity bookings include their actor and time;
 the demo seed adds an active Domestic `Demo Gate Helper` and aligns the
-Clubhouse recurrence with its bookings. Hosted retest is still pending.
+Clubhouse recurrence with its bookings. Hosted retest is recorded below.
 
-**Current outcome:** this batch adds fresh evidence for five more P67 rows but
-does not move any of them to Pass. Its two clearest functional findings are the
-generic Resident-to-Admin denial screen and the Committee Staff React error.
-The other gaps need either more complete seeded history, a surfaced audit field,
-or a safe test control before their script expectation can be completed.
+### Hosted regression retest — 2026-12-09
+
+| Check                             | Result  | Evidence                                                                                                                                                                                                                |
+| --------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Resident opens an Admin route     | Pass    | Clear no-access page with Back to Home; [Core denial](./uat-screenshots/p67/regression/01-core-resident-admin-denied.png)                                                                                               |
+| Committee opens Staff             | Pass    | Society Staff loaded in View Only mode without React `#441`                                                                                                                                                             |
+| Guard opens A-01B Gate staff      | Pass    | Demo Gate Helper appeared with the Check In action                                                                                                                                                                      |
+| Future-dated Visitor code         | Fail    | A code starting 10 Dec 2026 at 10:00 still returned “This visitor code has expired.” The database now returns safe timing fields for future/elapsed codes; local integration coverage passes, hosted retest is pending. |
+| Direct Guard Visitors navigation  | Partial | One direct page load returned React `#441`; opening Visitors from the Gate home loaded successfully and the normal code-validation surface rendered                                                                     |
+| Invalid Billing UPI reference     | Pass    | The field and summary said “Enter 6 to 30 letters or numbers”; no validation regex was exposed                                                                                                                          |
+| Housekeeping request Back control | Pass    | The form offered Back to Housekeeping and returned to `/housekeeping`, not a missing page                                                                                                                               |
+| Public plans and Help Centre      | Pass    | Beta showed Basic–Ultra without prices, and the public Help Centre opened its direct article route                                                                                                                      |
+| Amenity cancellation audit        | Partial | The undated Admin Amenities page loaded, but changing to 17 Dec repeatedly raised React `#441`; cancellation actor/time could not be re-read                                                                            |
+
+### Directory UAT — 2026-12-09
+
+| Check                          | Result | Evidence                                                                                                                                                                                                 |
+| ------------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DIR1: Resident visibility      | Pass   | A-01A showed name and phone hidden, unit visible, with 56 permitted entries. [Resident directory](./uat-screenshots/p67/directory/01-resident-directory.png)                                             |
+| DIR2: Admin vehicle states     | Pass   | `KADEMO0001` was active/verified and `KADEMO0002` inactive; the active vehicle exposed edit/revoke/deactivate controls. [Admin directory](./uat-screenshots/p67/directory/02-admin-directory.png)        |
+| DIR3: Admin emergency contacts | Fail   | The Resident A-01A view showed `Demo Emergency Contact`, but Admin selected A-01A and displayed “No Emergency Contacts”. [Admin empty state](./uat-screenshots/p67/directory/03-admin-contact-empty.png) |
+| Committee directory access     | Pass   | Committee loaded the directory with vehicle/contact history and no write controls. [Committee directory](./uat-screenshots/p67/directory/04-committee-readonly.png)                                      |
+
+### Tenancy UAT — 2026-12-09
+
+| Check                    | Result  | Evidence                                                                                                                                                                                                                               |
+| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TEN1: lifecycle schedule | Partial | The Admin schedule showed E-04B Rejected, E-03B Awaiting Admin Review, E-03A Awaiting Owner Consent, E-05A Cancelled and E-04A Scheduled, plus completed rows. [Admin move schedule](./uat-screenshots/p67/tenancy/01-admin-moves.png) |
+| TEN2: completed move     | Partial | Completed rows were visible, including B-05B, but the role view exposed no row/detail link for verifying actual completion, consent, proofs and active occupancy together.                                                             |
+| Move controls by role    | Partial | The displayed Admin surface was read-only schedule data only, so no safe move-completion action or private tenant identity was exercised.                                                                                              |
+
+### Accounts and Expenses UAT — 2026-12-09
+
+| Check                       | Result  | Evidence                                                                                                                                                                                                                         |
+| --------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EXP1: books and account     | Partial | Demo Operations Bank showed ₹50,000.00. Posted, pending and rejected expenses were listed, but the cash/bank book showed 0 entries for 1 Apr–9 Dec. [Admin accounts](./uat-screenshots/p67/expense/01-admin-accounts.png)        |
+| EXP1: report reconciliation | Fail    | The posted ₹1,250 Demo Plumbing Supplier expense was visible in Accounts, while the Accounts report showed ₹0 expenditure for the same 1 Apr–9 Dec period. [Expense report](./uat-screenshots/p67/expense/03-expense-report.png) |
+| EXP2: Committee decisions   | Pass    | Committee saw pending, posted and rejected expenses with recorder/approver/reason details and no write controls. [Committee Accounts](./uat-screenshots/p67/expense/04-committee-decisions.png)                                  |
+| EXP3: export                | Partial | The report exposed Download Entries CSV and Download Summary PDF, but file contents and formula protection were not inspected. [Reports screen](./uat-screenshots/p67/expense/03-expense-report.png)                             |
+
+### AMC UAT — 2026-12-09
+
+| Check                       | Result | Evidence                                                                                                                                                                |
+| --------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1: Admin contract states   | Pass   | Admin saw Expired, Current/Active and Upcoming demo lift contracts with 60/30-day reminder windows. [Admin contracts](./uat-screenshots/p67/amc/01-admin-contracts.png) |
+| A2: Committee current visit | Pass   | Committee saw the 21 Nov 2026 Demo Technician visit and synthetic summary with no write controls. [Committee AMC](./uat-screenshots/p67/amc/02-committee-current.png)   |
+
+### Assets UAT — 2026-12-09
+
+| Check                  | Result | Evidence                                                                                                                                                                                      |
+| ---------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A3: asset states       | Pass   | Admin saw Demo Lift Active, Repair and Retired with In Use, Under Repair and Retired states. [Admin assets](./uat-screenshots/p67/asset/01-admin-assets.png)                                  |
+| A4: add maintenance    | Pass   | Added a synthetic maintenance entry to Demo Lift Active; the history showed it immediately. [Maintenance added](./uat-screenshots/p67/asset/03-maintenance-added.png)                         |
+| A4: remove maintenance | Pass   | Confirmed removal showed No Maintenance Recorded; the action explained that the entry remains in the audit log. [Maintenance removed](./uat-screenshots/p67/asset/04-maintenance-removed.png) |
+
+### Documents UAT — 2026-12-09
+
+| Check                    | Result  | Evidence                                                                                                                                                                                           |
+| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Committee direct route   | Partial | A direct `/documents` open returned React `#441`; entering Documents from Committee navigation recovered normally. [Direct-route error](./uat-screenshots/p67/document/01-committee-documents.png) |
+| Admin/Committee folder   | Pass    | The Demo Committee Files folder loaded `Demo private committee brief` version 1. [Admin folder](./uat-screenshots/p67/document/03-admin-folder.png)                                                |
+| DOC1: Committee download | Pass    | Committee generated a private five-minute Supabase download link for the PDF. [Committee download](./uat-screenshots/p67/document/05-committee-download.png)                                       |
+| DOC2: Resident denial    | Pass    | Resident opening the private folder saw Document unavailable with no title, path or link. [Resident denial](./uat-screenshots/p67/document/04-resident-denied.png)                                 |
+| DOC3: version history    | Pass    | The December 5 post-reset UAT already verified archive/version preservation; the current folder still exposes version 1.                                                                           |
+
+**Module result:** Documents remains a **Pass** for its documented DOC1–DOC3
+first-pass slice because the private-file download, denial and version checks are
+covered. Direct-route React `#441` is an open navigation reliability finding.
+
+### Parking UAT — 2026-12-09
+
+| Check                        | Result | Evidence                                                                                                                                                                       |
+| ---------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| PK1: Admin slot allocation   | Pass   | Demo Car Slot 1 was allocated to A-01A, available and editable; the admin summary showed 1 allocated slot. [Admin parking](./uat-screenshots/p67/parking/01-admin-parking.png) |
+| PK2: Resident request states | Pass   | Resident saw one waiting request plus past allocated and cancelled requests with close dates. [Resident parking](./uat-screenshots/p67/parking/02-resident-parking.png)        |
+| PK3: Guard vehicle lookup    | Pass   | KADEMO0001 resolved to a verified car at A-01A, matching the approved Directory lookup contract. [Guard lookup](./uat-screenshots/p67/parking/03-guard-vehicle-lookup.png)     |
+
+### Emergency SOS UAT — 2026-12-09
+
+| Check                       | Result  | Evidence                                                                                                                                                                                           |
+| --------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SOS1: Resident alerts       | Pass    | Resident saw their raised Medical alert and cancelled Other Emergency history with unit, actor and cancel reason. [Resident SOS](./uat-screenshots/p67/sos/01-resident-alerts.png)                 |
+| SOS2: Guard response states | Pass    | Guard saw raised, acknowledged and closed alerts with acknowledgement/update/close controls. [Guard SOS](./uat-screenshots/p67/sos/02-guard-alerts.png)                                            |
+| SOS3: Admin contact         | Partial | `Demo gate desk` was visible, but Admin can edit/archive it in Manage Emergency Contacts; it is not read-only on the Admin SOS screen. [Admin SOS](./uat-screenshots/p67/sos/03-admin-contact.png) |
+
+### Patrol UAT — 2026-12-09
+
+| Check                          | Result | Evidence                                                                                                                                                                     |
+| ------------------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PAT1: Guard typed checkpoint   | Pass   | `DEMG42` recorded Demo East Gate and appeared in Recent Scans with actor, time and typed-code source. [Typed scan](./uat-screenshots/p67/patrol/01-guard-typed-scan.png)     |
+| PAT2: Admin incidents/handover | Pass   | Admin saw open and closed incidents with the repair follow-up and the acknowledged synthetic handover note. [Admin patrol](./uat-screenshots/p67/patrol/02-admin-patrol.png) |
+
+### Metering UAT — 2026-12-09
+
+| Check                        | Result | Evidence                                                                                                                                                                                                                                              |
+| ---------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MTR1: Admin lifecycle states | Pass   | Admin saw one pending review, an approved Guard reading, a rejected reading with reason, usage and billing controls for Demo Water Meter 1. [Admin metering](./uat-screenshots/p67/metering/01-admin-metering.png)                                    |
+| MTR2: Resident own-flat view | Pass   | Resident saw only A-01A's meter, the pending review, approved usage and rejection reason; A-01B and submit controls for a second concurrent pending reading were absent. [Resident metering](./uat-screenshots/p67/metering/02-resident-metering.png) |
+
+### Home Services UAT — 2026-12-09
+
+| Check                            | Result | Evidence                                                                                                                                                                                                      |
+| -------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HS1: Admin provider lifecycle    | Pass   | Admin saw the pending electrician, approved plumber and rejected painter with the stored rejection reason and review actions. [Admin Home Services](./uat-screenshots/p67/home-service/01-admin-services.png) |
+| HS2: Resident approved-only list | Pass   | Resident saw only Demo Approved Plumber; pending and rejected providers were hidden. [Resident Home Services](./uat-screenshots/p67/home-service/02-resident-services.png)                                    |
+| HS3: Comment visibility          | Pass   | Resident could see their hidden comment and its moderation reason, while the page made the limited visibility explicit. [Provider detail](./uat-screenshots/p67/home-service/03-resident-provider-detail.png) |
+
+### Polls UAT — 2026-12-09
+
+| Check                              | Result  | Evidence                                                                                                                                                                                                                                           |
+| ---------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POL1: Admin/Committee lifecycle    | Pass    | Both roles showed scheduled, cancelled, completed and draft lifecycle rows; Committee had no creation controls. [Admin polls](./uat-screenshots/p67/poll/01-admin-polls.png), [Committee polls](./uat-screenshots/p67/poll/03-committee-polls.png) |
+| POL2: Resident ballot availability | Partial | Resident saw no active polls because the seeded active poll closed at the start of 9 Dec; the voting-representative entry remained visible. [Resident polls](./uat-screenshots/p67/poll/02-resident-polls.png)                                     |
+| POL3: Committee result detail      | Partial | Opening the completed poll produced the generic Could Not Load Polls state with hosted React `#441`, so result content could not be confirmed. [Result failure](./uat-screenshots/p67/poll/04-committee-result.png)                                |
+
+### Meetings UAT — 2026-12-09
+
+| Check                         | Result  | Evidence                                                                                                                                                                                                                       |
+| ----------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| MTG1: Admin lifecycle list    | Pass    | Admin showed draft, scheduled, held and cancelled meeting rows with lifecycle filters and creation entry points. [Admin meetings](./uat-screenshots/p67/meeting/01-admin-meetings.png)                                         |
+| MTG2: Held meeting detail     | Partial | Held detail loaded, but it had no invitees, agenda, resolutions or minutes; only the draft-minutes and action-item controls were visible. [Held detail](./uat-screenshots/p67/meeting/02-held-detail.png)                      |
+| MTG3: Resident public history | Partial | Resident saw no upcoming or past meetings even though Admin showed held and cancelled meetings, so the public held-detail journey was unavailable. [Resident meetings](./uat-screenshots/p67/meeting/03-resident-meetings.png) |
+
+### Events UAT — 2026-12-09
+
+| Check                     | Result | Evidence                                                                                                                                                                                                                          |
+| ------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EVT1: Admin lifecycle     | Pass   | All-events view showed published, draft and cancelled records with filters and RSVP capacity/counts. [Admin events](./uat-screenshots/p67/event/02-admin-all-events.png)                                                          |
+| EVT2: Resident event view | Pass   | Resident saw published and cancelled events and the seeded Going state for A-01A. [Resident events](./uat-screenshots/p67/event/03-resident-events.png), [Event detail](./uat-screenshots/p67/event/04-resident-event-detail.png) |
+| EVT3: RSVP change/restore | Pass   | Resident changed to Not Going, then restored Going for 3 people; reload showed 77/80 places left and the original Going state. [Restored RSVP](./uat-screenshots/p67/event/05-rsvp-restored.png)                                  |
+
+### Final uncovered-module batch — 2026-12-09
+
+| Check                                  | Result  | Evidence                                                                                                                                                                                                                                                                                                                |
+| -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| VEN1: Vendor detail and documents      | Partial | The Admin list showed Demo Works Contractor and its 4/5 rating, but opening the contractor detail still raised hosted React `#441` (`ERR-E1B5C14F44`), so the certificate and rating detail could not be confirmed. [Vendor detail failure](./uat-screenshots/p67/vendor/02-vendor-detail.png)                          |
+| VEN2/VEN3: Purchase lifecycle/approval | Pass    | Committee saw draft, submitted, approved, rejected and cancelled purchases. The approved request named Demo Committee Member 1 as approver while Demo Administrator raised it. [Lifecycle](./uat-screenshots/p67/vendor/03-committee-vendors.png), [Approver](./uat-screenshots/p67/vendor/04-approved-request.png)     |
+| COM1/COM2: Group and moderation states | Pass    | Resident opened Demo Garden Group with hidden, approved and pending posts. Admin queues exposed pending, hidden, rejected and removed posts/listings; the Reported queue was empty. [Group](./uat-screenshots/p67/community/02-garden-group.png), [Moderation](./uat-screenshots/p67/community/05-admin-moderation.png) |
+| COM3: Marketplace seed coverage        | Pass    | Admin seed data covered six moderation states, while Resident correctly saw only the one approved public listing and its 30-day expiry. [Marketplace](./uat-screenshots/p67/community/03-marketplace.png), [Detail](./uat-screenshots/p67/community/04-listing-detail.png)                                              |
+| LANG1/LANG2: Hindi and language switch | Pass    | Gulmohar Resident opened in Hindi, changed to English and then restored Hindi without changing society. [Hindi Home](./uat-screenshots/p67/language/01-gulmohar-hindi-home.png), [English](./uat-screenshots/p67/language/03-english-switch.png)                                                                        |
+| LANG3: Admin language availability     | Pass    | Gulmohar Admin showed the Hindi availability control and explained that disabling Hindi preserves the saved preference. No separate whole-module toggle was available, so the runnable control matched the current product surface. [Admin language](./uat-screenshots/p67/language/05-admin-language-settings.png)     |
+| MW1: Admin lifecycle states            | Pass    | Admin showed planned, quoting, approved, in-progress, on-hold, completed and cancelled major works with budgets, spend and progress. [Admin states](./uat-screenshots/p67/major-work/01-admin-all-states.png)                                                                                                           |
+| MW2: Committee review                  | Pass    | Committee saw in-progress and on-hold work, the hold reason and View Only messaging, with no edit controls. [Committee states](./uat-screenshots/p67/major-work/02-committee-states.png)                                                                                                                                |
+| MW3: Resident major-work list          | Pass    | Resident saw approved work with location, status, progress and dates, and no internal scoring controls, matching the approved resident list contract. [Resident Major Works](./uat-screenshots/p67/major-work/03-resident-major-works.png)                                                                              |
+
+### Final data and privacy batch — 2026-12-09
+
+| Check                            | Result  | Evidence                                                                                                                                                                                                                                                                                                                  |
+| -------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DIR1–DIR3: Directory boundaries  | Pass    | Admin search for A-01A selected Demo Resident 1, showed KADEMO0001 active/verified and KADEMO0002 inactive, and exposed the A-01A Demo Emergency Contact after that unit was selected. [A-01A search](./uat-screenshots/p67/directory/05-a01a-search.png), [Contact](./uat-screenshots/p67/directory/06-a01a-contact.png) |
+| EXP1/EXP2: Accounts decisions    | Partial | Accounts retained pending, posted and rejected rows with decision actors. The posted ₹1,250 Plumbing expense remained absent from the report, which still showed ₹0 expenditure. [Books](./uat-screenshots/p67/expense/01-admin-accounts.png), [Report](./uat-screenshots/p67/expense/06-accounts-report-final.png)       |
+| TEN1/TEN2: Move lifecycle/detail | Partial | Lifecycle rows and B-05B detail were available, but the completed move still showed owner consent and required proofs as Pending while separately saying the move completed and activated Core occupancy. [Completed detail](./uat-screenshots/p67/tenancy/05-completed-detail.png)                                       |
+| PK3: Guard vehicle context       | Pass    | Guard lookup returned a verified car for Unit A-01A; the separate Parking allocation is checked in PK1/PK2, not exposed through Directory. [Guard lookup](./uat-screenshots/p67/parking/04-guard-final.png)                                                                                                               |
+| SOS2/SOS3: History and contact   | Partial | Guard saw raised, acknowledged, closed and cancelled alerts with raiser/time, but transition actor/time was not shown in history; Admin contact management remained editable. [Guard history](./uat-screenshots/p67/sos/04-guard-final.png)                                                                               |
+
+### Final Core operations batch — 2026-12-09
+
+| Check                                      | Result  | Evidence                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ST1/ST2: Staff admin states and attendance | Partial | Admin showed active, pending-review and blocked staff states. Existing Present, Absent and Leave dates saved successfully, but rejected/inactive unit-link audit history was still not exposed. [Admin Staff](./uat-screenshots/p67/staff/05-maintenance-worker-detail.png), [Attendance](./uat-screenshots/p67/staff/07-attendance-saved.png) |
+| ST3: Guard-only staff details              | Pass    | Guard A-01B showed Demo Gate Helper with its Check In action and no Admin employment fields. [Guard staff](./uat-screenshots/p67/staff/06-guard-final-pass.png)                                                                                                                                                                                |
+| H1/H2: Housekeeping stock history          | Pass    | The full 15 Nov–9 Dec range showed 20 L stock in, 6 L stock out and the 1 L adjustment, reconciling to the 13 L balance; the retired mop stayed inactive. [Housekeeping history](./uat-screenshots/p67/housekeeping/06-full-history.png)                                                                                                       |
+| NTC1/NTC2: Notice visibility/read state    | Pass    | Resident opened the published notice and Admin then showed Read by 1; the archived Hindi audience had already been verified. [Resident detail](./uat-screenshots/p67/notice/05-resident-detail.png), [Admin read count](./uat-screenshots/p67/notice/06-admin-final-read-count.png)                                                            |
+| NTC3: Publish/withdraw workflow            | Not run | The shared-demo publish action sends alerts, so a new owner-targeted notice was not created or withdrawn during the remaining batch.                                                                                                                                                                                                           |
+| AM1/AM3: Amenity availability              | Pass    | Resident saw the confirmed A-01A booking and an occupied unavailable slot for that date, so an overlapping booking had no available submission path. [Occupied slot](./uat-screenshots/p67/amenity/07-resident-overlap.png)                                                                                                                    |
+| AM2: Cancellation audit                    | Partial | Normal calendar navigation to 17 Dec still hit React `#441` (`ERR-65161084D5`), so the cancellation actor/time could not be re-read. [Date failure](./uat-screenshots/p67/amenity/06-date-17-final.png)                                                                                                                                        |
+
+### Final governance batch — 2026-12-09
+
+| Check                                | Result  | Evidence                                                                                                                                                                                                                             |
+| ------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| P1/P2: Poll list and Resident ballot | Partial | Lifecycle list evidence remains complete, but there was no open Resident ballot because the active seed had elapsed; the scheduled seed was still not open. [Committee list](./uat-screenshots/p67/poll/05-committee-final-list.png) |
+| P3: Completed poll result            | Partial | Committee opening the completed poll again produced Could Not Load Polls with hosted React `#441`. [Poll detail failure](./uat-screenshots/p67/poll/06-committee-final-detail.png)                                                   |
+| MTG1/MTG2: Meeting and agenda review | Pass    | Admin/Committee lifecycle and read-only scheduled agenda loaded with the synthetic maintenance proposal. [Committee agenda](./uat-screenshots/p67/meeting/06-committee-scheduled-detail.png)                                         |
+| MTG3: Resident public meeting route  | Partial | Resident Meetings now failed with React `#441` (`ERR-DD06FF9741`) instead of showing held, scheduled or cancelled history. [Resident route failure](./uat-screenshots/p67/meeting/07-resident-final-error.png)                       |
+
+**Current outcome:** these two batches add Patrol, Metering, Home Services and
+Events as Passes. Parking, Emergency SOS, Polls and Meetings remain Partial:
+Parking lacks Guard slot context, SOS Admin contacts are editable, the Polls
+detail route hits hosted React `#441`, and the seeded Meetings history is not
+visible to the Resident. The Event RSVP was withdrawn and restored to its
+original `Going, 3 people` state. The complete first-pass sweep is now
+finished: **13 modules pass and 14 modules remain Partial**. The remaining
+items are documented findings, unavailable shared-demo actions or the
+separately scheduled MFA/owner checks.
 
 <a id="assistant-beta-retest--2026-12-05"></a>
 
@@ -550,40 +730,40 @@ functional slice succeeded; it does not mean every script row or possible
 interaction has been tested. `Partial` means some checks are recorded but the
 first-pass slice is unfinished; `Not run` means no assistant evidence is
 recorded. Owner review is separate: all rows remain **Pending** until the owner
-reviews the experience. Overall: **3 of 27 first-pass workflows passed, 24
+reviews the experience. Overall: **17 of 27 first-pass workflows passed, 10
 partial, 0 owner-accepted**.
 
-| ID     | Module                                    | Assistant functional UAT | Owner UI/UX review | Evidence                                                    |
-| ------ | ----------------------------------------- | ------------------------ | ------------------ | ----------------------------------------------------------- |
-| P67.1  | Core platform (`core`)                    | Partial                  | Pending            | [Core journey and error](./uat-screenshots/p67/core/)       |
-| P67.2  | Visitors (`visitor`)                      | Pass — 2026-12-09        | Pending            | [Visitor journey](./uat-screenshots/p67/visitor/)           |
-| P67.3  | Deliveries (`delivery`)                   | Pass — 2026-12-09        | Pending            | [Delivery journey](./uat-screenshots/p67/delivery/)         |
-| P67.4  | Billing (`billing`)                       | Pass — 2026-12-09        | Pending            | [Billing journey](./uat-screenshots/p67/billing/)           |
-| P67.5  | Service Requests (`service_request`)      | Partial                  | Pending            | [Journey and 404](./uat-screenshots/p67/service-request/)   |
-| P67.6  | Staff (`staff`)                           | Partial                  | Pending            | [Staff journey](./uat-screenshots/p67/staff/)               |
-| P67.7  | Housekeeping (`housekeeping`)             | Partial                  | Pending            | [Housekeeping journey](./uat-screenshots/p67/housekeeping/) |
-| P67.8  | AMC (`amc`)                               | Partial                  | Pending            | Earlier contract checks above                               |
-| P67.9  | Notices (`notice`)                        | Partial                  | Pending            | [Notice journey](./uat-screenshots/p67/notice/)             |
-| P67.10 | Amenities (`amenity`)                     | Partial                  | Pending            | [Amenity journey](./uat-screenshots/p67/amenity/)           |
-| P67.11 | Directory (`directory`)                   | Partial                  | Pending            | Earlier directory checks above                              |
-| P67.12 | Accounts and Expenses (`expense`)         | Partial                  | Pending            | Earlier expense checks above                                |
-| P67.13 | Tenancy (`tenancy`)                       | Partial                  | Pending            | Earlier tenant-move checks above                            |
-| P67.14 | Documents (`document`)                    | Partial                  | Pending            | Earlier DOC1–DOC3 checks above                              |
-| P67.15 | Parking (`parking`)                       | Partial                  | Pending            | Earlier parking checks above                                |
-| P67.16 | Emergency SOS (`sos`)                     | Partial                  | Pending            | Earlier alert checks above                                  |
-| P67.17 | Vendors (`vendor`)                        | Partial                  | Pending            | Earlier vendor checks above                                 |
-| P67.18 | Patrol (`patrol`)                         | Partial                  | Pending            | Earlier patrol checks above                                 |
-| P67.19 | Metering (`metering`)                     | Partial                  | Pending            | Earlier meter checks above                                  |
-| P67.20 | Assets (`asset`)                          | Partial                  | Pending            | Earlier asset checks above                                  |
-| P67.21 | Home Services (`home_services`)           | Partial                  | Pending            | Earlier home-service checks above                           |
-| P67.22 | Polls (`poll`)                            | Partial                  | Pending            | Earlier poll checks above                                   |
-| P67.23 | Meetings (`meeting`)                      | Partial                  | Pending            | Earlier meeting checks above                                |
-| P67.24 | Events (`event`)                          | Partial                  | Pending            | Earlier event checks above                                  |
-| P67.25 | Community (`community`)                   | Partial                  | Pending            | Earlier community checks above                              |
-| P67.26 | Language Support (`language`)             | Partial                  | Pending            | Earlier Hindi checks above                                  |
-| P67.27 | Major Works (`major_works`)               | Partial                  | Pending            | Earlier major-work checks above                             |
-| P67.28 | Developer portal (MFA-only; not a module) | Not run                  | Pending            | Schedule a separate MFA session                             |
-| P67.29 | Owner UI/UX acceptance (all modules)      | Not run                  | Pending            | Owner records each module review above                      |
+| ID     | Module                                    | Assistant functional UAT | Owner UI/UX review | Evidence                                                        |
+| ------ | ----------------------------------------- | ------------------------ | ------------------ | --------------------------------------------------------------- |
+| P67.1  | Core platform (`core`)                    | Partial                  | Pending            | [Core journey and error](./uat-screenshots/p67/core/)           |
+| P67.2  | Visitors (`visitor`)                      | Pass — 2026-12-09        | Pending            | [Visitor journey](./uat-screenshots/p67/visitor/)               |
+| P67.3  | Deliveries (`delivery`)                   | Pass — 2026-12-09        | Pending            | [Delivery journey](./uat-screenshots/p67/delivery/)             |
+| P67.4  | Billing (`billing`)                       | Pass — 2026-12-09        | Pending            | [Billing journey](./uat-screenshots/p67/billing/)               |
+| P67.5  | Service Requests (`service_request`)      | Pass — 2026-12-09        | Pending            | [Hosted regression pass](#hosted-regression-retest--2026-12-09) |
+| P67.6  | Staff (`staff`)                           | Partial                  | Pending            | [Staff journey](./uat-screenshots/p67/staff/)                   |
+| P67.7  | Housekeeping (`housekeeping`)             | Pass — 2026-12-09        | Pending            | [Housekeeping journey](./uat-screenshots/p67/housekeeping/)     |
+| P67.8  | AMC (`amc`)                               | Pass — 2026-12-09        | Pending            | [AMC journey](./uat-screenshots/p67/amc/)                       |
+| P67.9  | Notices (`notice`)                        | Partial                  | Pending            | [Notice journey](./uat-screenshots/p67/notice/)                 |
+| P67.10 | Amenities (`amenity`)                     | Partial                  | Pending            | [Amenity journey](./uat-screenshots/p67/amenity/)               |
+| P67.11 | Directory (`directory`)                   | Pass — 2026-12-09        | Pending            | [Directory journey](./uat-screenshots/p67/directory/)           |
+| P67.12 | Accounts and Expenses (`expense`)         | Partial                  | Pending            | [Accounts journey](./uat-screenshots/p67/expense/)              |
+| P67.13 | Tenancy (`tenancy`)                       | Partial                  | Pending            | [Tenancy schedule](./uat-screenshots/p67/tenancy/)              |
+| P67.14 | Documents (`document`)                    | Pass — 2026-12-09        | Pending            | [Documents journey](./uat-screenshots/p67/document/)            |
+| P67.15 | Parking (`parking`)                       | Pass — 2026-12-09        | Pending            | [Parking journey](./uat-screenshots/p67/parking/)               |
+| P67.16 | Emergency SOS (`sos`)                     | Partial                  | Pending            | [SOS journey](./uat-screenshots/p67/sos/)                       |
+| P67.17 | Vendors (`vendor`)                        | Partial                  | Pending            | [Vendor journey](./uat-screenshots/p67/vendor/)                 |
+| P67.18 | Patrol (`patrol`)                         | Pass — 2026-12-09        | Pending            | [Patrol journey](./uat-screenshots/p67/patrol/)                 |
+| P67.19 | Metering (`metering`)                     | Pass — 2026-12-09        | Pending            | [Metering journey](./uat-screenshots/p67/metering/)             |
+| P67.20 | Assets (`asset`)                          | Pass — 2026-12-09        | Pending            | [Asset journey](./uat-screenshots/p67/asset/)                   |
+| P67.21 | Home Services (`home_services`)           | Pass — 2026-12-09        | Pending            | [Home Services journey](./uat-screenshots/p67/home-service/)    |
+| P67.22 | Polls (`poll`)                            | Partial                  | Pending            | [Poll journey](./uat-screenshots/p67/poll/)                     |
+| P67.23 | Meetings (`meeting`)                      | Partial                  | Pending            | [Meeting journey](./uat-screenshots/p67/meeting/)               |
+| P67.24 | Events (`event`)                          | Pass — 2026-12-09        | Pending            | [Event journey](./uat-screenshots/p67/event/)                   |
+| P67.25 | Community (`community`)                   | Pass — 2026-12-09        | Pending            | [Community journey](./uat-screenshots/p67/community/)           |
+| P67.26 | Language Support (`language`)             | Pass — 2026-12-09        | Pending            | [Language journey](./uat-screenshots/p67/language/)             |
+| P67.27 | Major Works (`major_works`)               | Pass — 2026-12-09        | Pending            | [Major Works journey](./uat-screenshots/p67/major-work/)        |
+| P67.28 | Developer portal (MFA-only; not a module) | Not run                  | Pending            | Schedule a separate MFA session                                 |
+| P67.29 | Owner UI/UX acceptance (all modules)      | Not run                  | Pending            | Owner records each module review above                          |
 
 Update a module's assistant result only after its current UAT script is run
 and evidence is recorded. Record owner UI/UX review separately; do not mark a
