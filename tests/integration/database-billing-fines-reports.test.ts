@@ -249,7 +249,7 @@ describe.skipIf(!hasDatabase)(
       );
       expect(waived).toMatchObject({
         waived_paise: 4000,
-        status: 'partially_paid',
+        status: 'due',
         outstanding_paise: 6000,
       });
       const tooMuch = await dbError(
