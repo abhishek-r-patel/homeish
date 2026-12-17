@@ -4,6 +4,12 @@ _A little more like home._
 
 Homeish is a multi-tenant society-management web app. Its approved foundation is a single Next.js App Router application with TypeScript, Tailwind CSS and Supabase.
 
+## Product scope and roadmap
+
+The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) proposes P69–P86, starting with a Society Operations Calendar and connecting existing gate, maintenance, finance and handover workflows. These are ideas for review, not features available in the demo or included in a subscription plan.
+
+Homeish supports onboarding with its own CSV templates. [Migration tools for competing apps](docs/roadmap/deferred-features.md#competitor-migration) are deferred.
+
 ## Requirements
 
 - Node.js 26.13.1, as pinned in `.nvmrc` (npm 11.20.0 was used for this setup); `package.json` requires Node 26.x so Vercel uses the same major version

@@ -10,7 +10,7 @@ Review date: 2026-11-19. Owner-selected scope: housing only, all 22 available ho
 
 This is the persistent evidence and decision-summary report. [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md#toolkit-review-decisions) remains the single authoritative plan and decision register. No toolkit item is approved by its presence here. No application code, schema, migrations or tests will be changed in this review.
 
-Continue later module comparisons in this report. Approved plan previews below are historical records, not another active plan.
+Continue later toolkit comparisons in this report. Approved plan previews below are historical records, not another active plan. The separate [P69–P86 reference review](./IMPLEMENTATION_PLAN.md#overview-connected) uses SocietyOS work-card numbers, not toolkit module numbers. For example, SocietyOS M13 covers the duty and incident desk, while toolkit M13 covers budgets. The [new proposals and open decisions](./IMPLEMENTATION_PLAN.md#connected-decisions) do not reopen rejected or deferred toolkit choices.
 
 Toolkit-source links assume the purchased, read-only toolkit folder sits beside this repository; those files are not included here. Source line references describe the review snapshot and may move as files change.
 

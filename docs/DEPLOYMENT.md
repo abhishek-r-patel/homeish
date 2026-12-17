@@ -398,7 +398,7 @@ Beta (`https://beta-homeish.vercel.app`) or production:
 
 ## 7. Production go-live checklist (P10.5–P10.8)
 
-Do these in order. Each needs the owner; nothing here is automated.
+Do these in order. Each needs the owner; nothing here is automated. The [feature expansion roadmap](./IMPLEMENTATION_PLAN.md#overview-connected) can be reviewed with synthetic examples without a pilot. It does not waive the [live-readiness checks](./IMPLEMENTATION_PLAN.md#connected-readiness) or authorise enabling a module.
 
 **Before resuming production (done on testdb/beta):**
 
@@ -433,6 +433,7 @@ Do these in order. Each needs the owner; nothing here is automated.
       monitor on `/api/health`.
 - [ ] Enable and verify the nightly off-site backup for `homeish-live`, then run
       a restore drill from it (P10.6) before the first society.
+- [ ] Confirm the separate [Storage-file recovery plan](./DATABASE.md#15-backup-and-recovery) before enabling expansion modules. The database drill does not restore uploaded files.
 - [ ] Release `beta` to `main` and run the Section 6 checks on
       `https://homeish.vercel.app`.
 
