@@ -58,13 +58,13 @@
 
 # 1. What societies can buy
 
-| Package | Buyer and promise | Included at target maturity |
-|---|---|---|
-| Essential (E) | Small association moving off spreadsheets and chat groups | M01–08: register, notices, requests, documents, emergency contacts, controls and exports |
-| Operations (O) | Staffed community with gates and shared facilities | Essential plus M09–20: visitors, shifts, work orders, facilities and assets |
-| Complete (C) | Committee running finance and governance in-house | Operations plus M21–32: collections, books, procurement, audit and governance |
-| Portfolio (P) | Management company, builder or township | Complete plus M33–36: delegated sites, handover, enterprise identity and integrations |
-| Optional (+) | Any eligible plan | M37–44: separately contracted capabilities with explicit dependencies |
+| Package        | Buyer and promise                                         | Included at target maturity                                                              |
+| -------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Essential (E)  | Small association moving off spreadsheets and chat groups | M01–08: register, notices, requests, documents, emergency contacts, controls and exports |
+| Operations (O) | Staffed community with gates and shared facilities        | Essential plus M09–20: visitors, shifts, work orders, facilities and assets              |
+| Complete (C)   | Committee running finance and governance in-house         | Operations plus M21–32: collections, books, procurement, audit and governance            |
+| Portfolio (P)  | Management company, builder or township                   | Complete plus M33–36: delegated sites, handover, enterprise identity and integrations    |
+| Optional (+)   | Any eligible plan                                         | M37–44: separately contracted capabilities with explicit dependencies                    |
 
 **Flexible sales path.** Offer Gate (M09–13) and Finance (M21–29) separately on Essential. Gate includes a minimal duty roster. Finance includes manual consumption import, asset references and a supplier register. Do not force a hardware purchase or full Operations upgrade to collect dues.
 
@@ -76,16 +76,16 @@
 
 Every module has a stable ID for contracts, development and acceptance tests. The final column is a minimum observable outcome, not just a screen to build.
 
-| ID · module | Required workflow | Acceptance example |
-|---|---|---|
-| M01 Property register | Manager creates phases, towers, floors, villas, plots, units, areas and common spaces. Import a preview with row errors, duplicate checks and version history. | Re-importing the same file creates no duplicate units. Identical flat numbers in separate towers remain valid. |
-| M02 Membership | Verify invitations, ownership shares, joint owners, nonresident owners, tenants, dependants and delegates. Support multiple homes and dated occupancy. | Expiring a lease removes household access without removing the owner or deleting the former tenant’s receipts. |
-| M03 Directory and privacy | Members choose visible contact fields; allow mediated contact, blocks, corrections and language preferences. Keep visitor and employee information separate. | A hidden phone number is absent from search, notifications and exports. |
-| M04 Notices | Secretary drafts, schedules, translates and targets announcements by building or relationship. Track sent, delivered and acknowledged separately. | A tenant-only circular excludes nonresident owners; failed delivery remains visible. |
-| M05 Helpdesk | Resident submits private or common-area requests with evidence. Triage, assign, pause with reason, escalate by service hours, reopen and rate. | A missed due time notifies the supervisor once; reopening preserves the timeline. |
-| M06 Library and forms | Publish bylaws, circulars and minutes by audience; version forms, route applications and issue downloadable letters. | A superseded form stays linked to earlier submissions. Private evidence never appears in the shared library. |
-| M07 Emergency contacts | Publish verified on-duty contacts, public emergency numbers, accessible instructions and urgent notices. Cache only the approved public subset with timestamp. | No connection still shows contacts and freshness. The app never promises a response. |
-| M08 Controls and reports | Manage permission templates, review access, export scoped records, audit changes and process privacy requests. Show dues or gate widgets only where applicable. | A read-only committee member cannot invite people or access raw exports by default. |
+| ID · module               | Required workflow                                                                                                                                               | Acceptance example                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| M01 Property register     | Manager creates phases, towers, floors, villas, plots, units, areas and common spaces. Import a preview with row errors, duplicate checks and version history.  | Re-importing the same file creates no duplicate units. Identical flat numbers in separate towers remain valid. |
+| M02 Membership            | Verify invitations, ownership shares, joint owners, nonresident owners, tenants, dependants and delegates. Support multiple homes and dated occupancy.          | Expiring a lease removes household access without removing the owner or deleting the former tenant’s receipts. |
+| M03 Directory and privacy | Members choose visible contact fields; allow mediated contact, blocks, corrections and language preferences. Keep visitor and employee information separate.    | A hidden phone number is absent from search, notifications and exports.                                        |
+| M04 Notices               | Secretary drafts, schedules, translates and targets announcements by building or relationship. Track sent, delivered and acknowledged separately.               | A tenant-only circular excludes nonresident owners; failed delivery remains visible.                           |
+| M05 Helpdesk              | Resident submits private or common-area requests with evidence. Triage, assign, pause with reason, escalate by service hours, reopen and rate.                  | A missed due time notifies the supervisor once; reopening preserves the timeline.                              |
+| M06 Library and forms     | Publish bylaws, circulars and minutes by audience; version forms, route applications and issue downloadable letters.                                            | A superseded form stays linked to earlier submissions. Private evidence never appears in the shared library.   |
+| M07 Emergency contacts    | Publish verified on-duty contacts, public emergency numbers, accessible instructions and urgent notices. Cache only the approved public subset with timestamp.  | No connection still shows contacts and freshness. The app never promises a response.                           |
+| M08 Controls and reports  | Manage permission templates, review access, export scoped records, audit changes and process privacy requests. Show dues or gate widgets only where applicable. | A read-only committee member cannot invite people or access raw exports by default.                            |
 
 **Always on.** Identity, access enforcement, data protection, audit history, essential service notices, accessibility and exit export are platform obligations. Administrators may hide optional workflows, not disable these protections.
 
@@ -93,58 +93,58 @@ Every module has a stable ID for contracts, development and acceptance tests. Th
 
 # 3. Operations — Gate, staff and facilities
 
-| ID · module | Required workflow | Acceptance example |
-|---|---|---|
-| M09 Guests and deliveries | Resident invites a guest or responds to a walk-in, cab or delivery request. Guard sees destination and decision, logs entry/exit or refusal. | A timed-out request stays unresolved; it is never displayed as approved. |
-| M10 Parcel custody | Record parcel reference, flat, shelf, handoff and collection acknowledgement. Support returns and disputes. | Two shifts see one custody history and one final pickup. |
-| M11 Domestic help | Households sponsor helpers or drivers for defined dates; allow worker correction requests, attendance and optional arrival alerts. | Ending one household’s sponsorship leaves other valid assignments unchanged. |
-| M12 Parking and vehicles | Maintain slot ownership, rentals, vehicle changes, visitor capacity, exceptions and disputes. | Two active exclusive assignments cannot overlap on a slot. |
-| M13 Duty and incident desk | Guard shift log, handover, patrol tasks, incident escalation and SOS acknowledgement. Show delivery failures and telephone fallback. | A submitted alert is distinct from one acknowledged by a named responder. |
-| M14 Workforce | Supervisor manages contracted staff, shifts, leave, replacements, attendance disputes and approved timesheet exports. | Approved corrections retain original entries and reasons. |
-| M15 Housekeeping | Schedule zone checklists, consumables, inspections, missed rounds and rework. Provide local-language task cards. | Failed inspection generates a linked task; the supervisor signs off separately. |
-| M16 Work orders | Convert complaints into technician jobs with priority, visit windows, labour, parts, contractor assignment and completion evidence. | Resident sees progress, not internal staff notes or another home’s details. |
-| M17 Amenities | Configure capacity, slots, quotas, waitlists, blackout periods, guests and cancellation. Paid bookings require M21–23. | Concurrent requests never exceed capacity. Expired holds return inventory. |
-| M18 Assets and AMCs | Register lifts, pumps and other assets, warranty, annual maintenance contracts, service calendars and downtime. | One recurring service date produces one job, even after retries. |
-| M19 Inventory | Track stock by store, receipts, issue to jobs, returns, minimum levels and approved adjustments. | A repeated parts issue does not deduct stock twice. |
-| M20 Moves and permits | Coordinate move-in/out, lift reservations, fit-out permissions, contractor dates, inspection and clearance. | Physical move completion does not transfer title or automatically waive dues. |
+| ID · module                | Required workflow                                                                                                                            | Acceptance example                                                              |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| M09 Guests and deliveries  | Resident invites a guest or responds to a walk-in, cab or delivery request. Guard sees destination and decision, logs entry/exit or refusal. | A timed-out request stays unresolved; it is never displayed as approved.        |
+| M10 Parcel custody         | Record parcel reference, flat, shelf, handoff and collection acknowledgement. Support returns and disputes.                                  | Two shifts see one custody history and one final pickup.                        |
+| M11 Domestic help          | Households sponsor helpers or drivers for defined dates; allow worker correction requests, attendance and optional arrival alerts.           | Ending one household’s sponsorship leaves other valid assignments unchanged.    |
+| M12 Parking and vehicles   | Maintain slot ownership, rentals, vehicle changes, visitor capacity, exceptions and disputes.                                                | Two active exclusive assignments cannot overlap on a slot.                      |
+| M13 Duty and incident desk | Guard shift log, handover, patrol tasks, incident escalation and SOS acknowledgement. Show delivery failures and telephone fallback.         | A submitted alert is distinct from one acknowledged by a named responder.       |
+| M14 Workforce              | Supervisor manages contracted staff, shifts, leave, replacements, attendance disputes and approved timesheet exports.                        | Approved corrections retain original entries and reasons.                       |
+| M15 Housekeeping           | Schedule zone checklists, consumables, inspections, missed rounds and rework. Provide local-language task cards.                             | Failed inspection generates a linked task; the supervisor signs off separately. |
+| M16 Work orders            | Convert complaints into technician jobs with priority, visit windows, labour, parts, contractor assignment and completion evidence.          | Resident sees progress, not internal staff notes or another home’s details.     |
+| M17 Amenities              | Configure capacity, slots, quotas, waitlists, blackout periods, guests and cancellation. Paid bookings require M21–23.                       | Concurrent requests never exceed capacity. Expired holds return inventory.      |
+| M18 Assets and AMCs        | Register lifts, pumps and other assets, warranty, annual maintenance contracts, service calendars and downtime.                              | One recurring service date produces one job, even after retries.                |
+| M19 Inventory              | Track stock by store, receipts, issue to jobs, returns, minimum levels and approved adjustments.                                             | A repeated parts issue does not deduct stock twice.                             |
+| M20 Moves and permits      | Coordinate move-in/out, lift reservations, fit-out permissions, contractor dates, inspection and clearance.                                  | Physical move completion does not transfer title or automatically waive dues.   |
 
 <a id="section-4"></a>
 
 # 4. Complete — Finance and governance
 
-| ID · module | Required workflow | Acceptance example |
-|---|---|---|
-| M21 Billing | Effective-dated flat, area, unit type, tower, consumption, corpus, arrears, discount, interest and proration rules. Preview variances, approve, issue and credit. | A rerun never duplicates a period. A rule edit cannot rewrite issued invoices. |
-| M22 Collections | Support provider-hosted UPI, cards and net banking subject to provider approval; cash, cheque, bank transfer, part payments, advances and refunds. | Duplicate confirmation produces one receipt. Bounced cheque reverses allocation with evidence. |
-| M23 Books | Chart of accounts, funds, vouchers, journals, opening balances, accruals, fiscal close and controlled reversals. | Unbalanced entries and postings to locked periods fail. |
-| M24 Treasury | Import bank statements, suggest matches, review exceptions, track settlement fees, cash books and fixed deposit maturities. | Unmatched money stays in review rather than clearing the wrong flat. |
-| M25 Procurement | Supplier onboarding, quotations, bid comparison, purchase orders, goods receipt, bills, approval limits and payment evidence. | A requester cannot approve their own spend. Mismatches need recorded resolution. |
-| M26 Budgets and reserves | Plan annual budgets by fund, compare commitments to actuals and model sinking-fund projects. | Budget revisions preserve baseline and approval record. |
-| M27 Tax and exports | CA-configured GST and TDS applicability, invoice fields, withholding schedules, exception review and mapped Tally exports. | Export totals reconcile by period. No automatic statutory filing or universal rate assumptions. |
-| M28 Audit room | Trial balance, income and expenditure, balance sheet, receipts and payments, ageing, evidence links, queries and signed-off snapshots. | Auditor sees the assigned year only. Snapshot stays reproducible after later changes. |
-| M29 Metering | Record water, power and generator readings, replacements, estimates, slab tariffs and dispute adjustments. | Lower reading requires documented reset or correction before billing. |
-| M30 Meetings | Committee terms, agenda, attendance, quorum, resolutions, minutes, actions and handover. | Approved minutes change only through a recorded amendment. |
-| M31 Community rules | Track policy version, alleged violation, private notice, response, appeal, decision and authorised charge. | Disputed fines do not post automatically. No public defaulter list. |
-| M32 Participation | Advisory polls, clubs, events, RSVP, moderated discussions, albums, reporting and blocking. | Polls are labelled non-binding. Private reports are visible only to moderators. |
+| ID · module              | Required workflow                                                                                                                                                 | Acceptance example                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| M21 Billing              | Effective-dated flat, area, unit type, tower, consumption, corpus, arrears, discount, interest and proration rules. Preview variances, approve, issue and credit. | A rerun never duplicates a period. A rule edit cannot rewrite issued invoices.                  |
+| M22 Collections          | Support provider-hosted UPI, cards and net banking subject to provider approval; cash, cheque, bank transfer, part payments, advances and refunds.                | Duplicate confirmation produces one receipt. Bounced cheque reverses allocation with evidence.  |
+| M23 Books                | Chart of accounts, funds, vouchers, journals, opening balances, accruals, fiscal close and controlled reversals.                                                  | Unbalanced entries and postings to locked periods fail.                                         |
+| M24 Treasury             | Import bank statements, suggest matches, review exceptions, track settlement fees, cash books and fixed deposit maturities.                                       | Unmatched money stays in review rather than clearing the wrong flat.                            |
+| M25 Procurement          | Supplier onboarding, quotations, bid comparison, purchase orders, goods receipt, bills, approval limits and payment evidence.                                     | A requester cannot approve their own spend. Mismatches need recorded resolution.                |
+| M26 Budgets and reserves | Plan annual budgets by fund, compare commitments to actuals and model sinking-fund projects.                                                                      | Budget revisions preserve baseline and approval record.                                         |
+| M27 Tax and exports      | CA-configured GST and TDS applicability, invoice fields, withholding schedules, exception review and mapped Tally exports.                                        | Export totals reconcile by period. No automatic statutory filing or universal rate assumptions. |
+| M28 Audit room           | Trial balance, income and expenditure, balance sheet, receipts and payments, ageing, evidence links, queries and signed-off snapshots.                            | Auditor sees the assigned year only. Snapshot stays reproducible after later changes.           |
+| M29 Metering             | Record water, power and generator readings, replacements, estimates, slab tariffs and dispute adjustments.                                                        | Lower reading requires documented reset or correction before billing.                           |
+| M30 Meetings             | Committee terms, agenda, attendance, quorum, resolutions, minutes, actions and handover.                                                                          | Approved minutes change only through a recorded amendment.                                      |
+| M31 Community rules      | Track policy version, alleged violation, private notice, response, appeal, decision and authorised charge.                                                        | Disputed fines do not post automatically. No public defaulter list.                             |
+| M32 Participation        | Advisory polls, clubs, events, RSVP, moderated discussions, albums, reporting and blocking.                                                                       | Polls are labelled non-binding. Private reports are visible only to moderators.                 |
 
 <a id="section-5"></a>
 
 # 5. Portfolio and optional modules
 
-| ID · module | Scope and dependency | Minimum acceptance |
-|---|---|---|
-| M33 Portfolio console | Explicit site grants, cross-site service and finance summaries, currency and period filters, site drill-down. | Revoked site disappears from totals, drill-down and scheduled reports. |
-| M34 Builder handover | Snag lists, unit acceptance, warranties, inventories, document manifest, opening balances and association sign-off. | Handover ends builder privileges without losing evidence. |
-| M35 Enterprise controls | Single sign-on, directory provisioning, delegated administration, branded portals, service commitments and site templates. | A disabled employee loses assigned access; site-specific restrictions survive template updates. |
-| M36 Integration hub | Scoped API clients, event subscriptions, delivery history, replay, sandbox and versioned connectors. | Replay does not duplicate a business operation. |
-| M37 Neighbour exchange | E: buy, sell, rent, donate, lost and found, opt-in contact, expiry, moderation and abuse reports. | Expired listings disappear. No platform custody of purchase funds. |
-| M38 Service partners | E: opt-in home repair, cleaning, movers and rental assistance, quotes, appointments, reviews and complaints. | Provider gets contact details only for the chosen request. Disclose referral fees. |
-| M39 Device bridge | Gate: supported parking, intercom and attendance vendor adapters, health status and compatibility register. | A provider outage is visible and leaves the staffed procedure available. Biometrics excluded by default. |
-| M40 Resource monitoring | M29: meter feeds, consumption trends, abnormal usage, water deliveries, solar production and waste logs. | Missing data is visibly different from zero use. |
-| M41 EV charging | M12, M21–23: charger booking, session readings, tariffs, billing and dispute evidence. | Repeated session import produces one charge. |
-| M42 Formal elections | M30: independently reviewed eligibility roll, secret ballot provider, challenge window and certified results where permitted. | Block launch until legal and independent process review. Never expose voter-to-choice links. |
-| M43 Payroll connector | M14: approved attendance, overtime, contractor invoices and payroll export to a chosen provider. | Rejected shifts cannot enter the approved export. No statutory payroll engine assumed. |
-| M44 Assisted operations | E plus relevant module: optional translation, ticket routing, document search and finance exception suggestions. | Show sources, require human confirmation and respect source permissions. Never decide entry, money or eligibility. |
+| ID · module             | Scope and dependency                                                                                                          | Minimum acceptance                                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| M33 Portfolio console   | Explicit site grants, cross-site service and finance summaries, currency and period filters, site drill-down.                 | Revoked site disappears from totals, drill-down and scheduled reports.                                             |
+| M34 Builder handover    | Snag lists, unit acceptance, warranties, inventories, document manifest, opening balances and association sign-off.           | Handover ends builder privileges without losing evidence.                                                          |
+| M35 Enterprise controls | Single sign-on, directory provisioning, delegated administration, branded portals, service commitments and site templates.    | A disabled employee loses assigned access; site-specific restrictions survive template updates.                    |
+| M36 Integration hub     | Scoped API clients, event subscriptions, delivery history, replay, sandbox and versioned connectors.                          | Replay does not duplicate a business operation.                                                                    |
+| M37 Neighbour exchange  | E: buy, sell, rent, donate, lost and found, opt-in contact, expiry, moderation and abuse reports.                             | Expired listings disappear. No platform custody of purchase funds.                                                 |
+| M38 Service partners    | E: opt-in home repair, cleaning, movers and rental assistance, quotes, appointments, reviews and complaints.                  | Provider gets contact details only for the chosen request. Disclose referral fees.                                 |
+| M39 Device bridge       | Gate: supported parking, intercom and attendance vendor adapters, health status and compatibility register.                   | A provider outage is visible and leaves the staffed procedure available. Biometrics excluded by default.           |
+| M40 Resource monitoring | M29: meter feeds, consumption trends, abnormal usage, water deliveries, solar production and waste logs.                      | Missing data is visibly different from zero use.                                                                   |
+| M41 EV charging         | M12, M21–23: charger booking, session readings, tariffs, billing and dispute evidence.                                        | Repeated session import produces one charge.                                                                       |
+| M42 Formal elections    | M30: independently reviewed eligibility roll, secret ballot provider, challenge window and certified results where permitted. | Block launch until legal and independent process review. Never expose voter-to-choice links.                       |
+| M43 Payroll connector   | M14: approved attendance, overtime, contractor invoices and payroll export to a chosen provider.                              | Rejected shifts cannot enter the approved export. No statutory payroll engine assumed.                             |
+| M44 Assisted operations | E plus relevant module: optional translation, ticket routing, document search and finance exception suggestions.              | Show sources, require human confirmation and respect source permissions. Never decide entry, money or eligibility. |
 
 <a id="section-6"></a>
 
@@ -162,13 +162,13 @@ Every module has a stable ID for contracts, development and acceptance tests. Th
 
 ## Services sold alongside software
 
-| Service | Deliverable and completion criterion |
-|---|---|
-| Implementation and migration | Data mapping, duplicate review, opening-balance reconciliation, dry run, committee approval and cutover report. |
-| Training and adoption | Role-based training, shift coverage, printed quick guides, accessible webinars, resident invitation campaign and adoption report. |
-| Managed finance | Optional bookkeeping by named, contracted professionals under limited mandates. Independent audit remains separate. |
-| Hardware and field support | Site survey, supported-device quote, installation partner, connectivity checks, warranty ownership and replacement process. |
-| Support and exit | Ticketing, incident hotline per contract, escalation owner, service review, machine-readable export, transition assistance and deletion record. |
+| Service                      | Deliverable and completion criterion                                                                                                            |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Implementation and migration | Data mapping, duplicate review, opening-balance reconciliation, dry run, committee approval and cutover report.                                 |
+| Training and adoption        | Role-based training, shift coverage, printed quick guides, accessible webinars, resident invitation campaign and adoption report.               |
+| Managed finance              | Optional bookkeeping by named, contracted professionals under limited mandates. Independent audit remains separate.                             |
+| Hardware and field support   | Site survey, supported-device quote, installation partner, connectivity checks, warranty ownership and replacement process.                     |
+| Support and exit             | Ticketing, incident hotline per contract, escalation owner, service review, machine-readable export, transition assistance and deletion record. |
 
 **Cost controls.** Meter outbound messages, storage, integrations and assisted processing separately. Notify at 80% and 100% of contracted quotas. Do not silently drop urgent messages; disclose fallback and delivery status. Never put privacy rights behind a paid upgrade.
 
@@ -178,23 +178,23 @@ Every module has a stable ID for contracts, development and acceptance tests. Th
 
 Use permission templates plus scope: organisation, society, tower, unit, household, assigned job, shift, financial year and validity dates. One person may hold several roles; show the active context prominently. Explicit restrictions and separation of duties override combined grants.
 
-| Actor | Permitted by default | Restricted by default |
-|---|---|---|
-| Owner or joint owner | Owned-unit statements, property documents, tenancy requests, eligible participation | Tenant visitor history, other owners’ private files, automatic extra votes |
-| Tenant or resident | Active household, allocated bills, guests, requests and bookings | Ownership transfer, earlier occupants’ data, owner-only resolutions |
-| Family member or caregiver | Explicitly delegated household actions with expiry | Financial records, delegation to others, voting |
-| Secretary or society admin | Member verification, notices, settings and operational assignments | Unilateral money release, changing posted books, unrestricted sensitive exports |
-| Committee observer | Approved summaries, minutes and permitted read views | Writes, approvals, bulk download and hidden contact fields |
-| Chair and treasurer | Independent approval queues, budgets, reconciliations and signed reports | Approving own requests or changing beneficiary and approving payment together |
-| Facility manager | Work queues, contractor schedules, assets, service performance | Household finances and unrestricted identity records |
-| Guard or shift supervisor | Assigned site and shift, visitor desk, parcels, incidents and handover | Dues, lease documents, bulk resident directory |
-| Housekeeping supervisor | Zone schedules, replacements, inspections and rework | Household activity and accounting |
-| Cleaner or technician | Own assignments, checklists, parts and completion notes | Unassigned homes, complaints or employment records |
-| Accountant or CA | Assigned books, draft entries, tax schedules and authorised exports | Payment release by default; independent audit of own work |
-| Independent auditor | Time-limited period evidence, scoped exports and separate query thread | Posting, editing evidence or administering access |
-| Helper, vendor or contractor | Own attendance, appointments, orders or invoices | Other workers, competing quotes and unrelated resident contacts |
-| Builder or portfolio operator | Contracted handover or explicitly granted sites | Automatic access to all sites or post-handover privileges |
-| SaaS support | Subscription health, service metadata and redacted diagnostics | Standing access to resident records; exceptional access requires approval, reason and expiry |
+| Actor                         | Permitted by default                                                                | Restricted by default                                                                        |
+| ----------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Owner or joint owner          | Owned-unit statements, property documents, tenancy requests, eligible participation | Tenant visitor history, other owners’ private files, automatic extra votes                   |
+| Tenant or resident            | Active household, allocated bills, guests, requests and bookings                    | Ownership transfer, earlier occupants’ data, owner-only resolutions                          |
+| Family member or caregiver    | Explicitly delegated household actions with expiry                                  | Financial records, delegation to others, voting                                              |
+| Secretary or society admin    | Member verification, notices, settings and operational assignments                  | Unilateral money release, changing posted books, unrestricted sensitive exports              |
+| Committee observer            | Approved summaries, minutes and permitted read views                                | Writes, approvals, bulk download and hidden contact fields                                   |
+| Chair and treasurer           | Independent approval queues, budgets, reconciliations and signed reports            | Approving own requests or changing beneficiary and approving payment together                |
+| Facility manager              | Work queues, contractor schedules, assets, service performance                      | Household finances and unrestricted identity records                                         |
+| Guard or shift supervisor     | Assigned site and shift, visitor desk, parcels, incidents and handover              | Dues, lease documents, bulk resident directory                                               |
+| Housekeeping supervisor       | Zone schedules, replacements, inspections and rework                                | Household activity and accounting                                                            |
+| Cleaner or technician         | Own assignments, checklists, parts and completion notes                             | Unassigned homes, complaints or employment records                                           |
+| Accountant or CA              | Assigned books, draft entries, tax schedules and authorised exports                 | Payment release by default; independent audit of own work                                    |
+| Independent auditor           | Time-limited period evidence, scoped exports and separate query thread              | Posting, editing evidence or administering access                                            |
+| Helper, vendor or contractor  | Own attendance, appointments, orders or invoices                                    | Other workers, competing quotes and unrelated resident contacts                              |
+| Builder or portfolio operator | Contracted handover or explicitly granted sites                                     | Automatic access to all sites or post-handover privileges                                    |
+| SaaS support                  | Subscription health, service metadata and redacted diagnostics                      | Standing access to resident records; exceptional access requires approval, reason and expiry |
 
 <a id="section-8"></a>
 
@@ -204,14 +204,14 @@ Use permission templates plus scope: organisation, society, tower, unit, househo
 
 ## Platform modules
 
-| ID | Requirements |
-|---|---|
-| S01 Sales and onboarding | Lead source and consent, contact owner, demo appointment, qualification, quote versions, agreement, organisation verification and named authorised administrator. |
-| S02 Subscription lifecycle | Draft, trial, active, past due, grace, restricted and terminated states. Support monthly or annual renewal, tax invoices, credits, cancellations, dunning, manual contracts and verified provider events. |
-| S03 Catalogue and usage | Plan versions, pack dependencies, contracted prices, renewal dates, usage records, feature preview, approved exceptions and change history. Grandfather existing contracts. |
-| S04 Customer success | Launch checklist, adoption funnel, account contacts, service cases, escalation, knowledge base, status page and post-incident review. Avoid raw resident content in product analytics. |
-| S05 Platform administration | Separate billing, support, infrastructure and compliance roles. Approve time-bound support access, export logs, handle privacy requests, manage vendors and review access periodically. |
-| S06 Localisation and delivery | Language packs, per-channel preferences, approved templates, retries, bounce handling, quiet hours and searchable delivery status. Start with English, Hindi and one pilot-state language. |
+| ID                            | Requirements                                                                                                                                                                                              |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S01 Sales and onboarding      | Lead source and consent, contact owner, demo appointment, qualification, quote versions, agreement, organisation verification and named authorised administrator.                                         |
+| S02 Subscription lifecycle    | Draft, trial, active, past due, grace, restricted and terminated states. Support monthly or annual renewal, tax invoices, credits, cancellations, dunning, manual contracts and verified provider events. |
+| S03 Catalogue and usage       | Plan versions, pack dependencies, contracted prices, renewal dates, usage records, feature preview, approved exceptions and change history. Grandfather existing contracts.                               |
+| S04 Customer success          | Launch checklist, adoption funnel, account contacts, service cases, escalation, knowledge base, status page and post-incident review. Avoid raw resident content in product analytics.                    |
+| S05 Platform administration   | Separate billing, support, infrastructure and compliance roles. Approve time-bound support access, export logs, handle privacy requests, manage vendors and review access periodically.                   |
+| S06 Localisation and delivery | Language packs, per-channel preferences, approved templates, retries, bounce handling, quiet hours and searchable delivery status. Start with English, Hindi and one pilot-state language.                |
 
 ## First society launch sequence
 
@@ -237,13 +237,13 @@ Use permission templates plus scope: organisation, society, tower, unit, househo
 
 Use a fictional two-tower community with 120 units, one rented flat, joint owners, an overdue invoice, a broken pump, a pending parcel and a booked hall. Start without a sales form. Offer guided tours, free exploration, language selection, role and plan switching, reset and an optional sales handoff.
 
-| Tour | End-to-end outcome |
-|---|---|
-| Tenant → guard → tenant | Invite a visitor, view the decision at the desk, record arrival, then collect a parcel. Show delayed delivery state. |
-| Resident → housekeeping → manager | Report a spill, assign a cleaner, fail the first inspection, complete rework and reopen from the resident view. |
+| Tour                                     | End-to-end outcome                                                                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Tenant → guard → tenant                  | Invite a visitor, view the decision at the desk, record arrival, then collect a parcel. Show delayed delivery state.   |
+| Resident → housekeeping → manager        | Report a spill, assign a cleaner, fail the first inspection, complete rework and reopen from the resident view.        |
 | Accountant → treasurer → owner → auditor | Preview maintenance, approve, simulate a part payment, reconcile and inspect the linked voucher and remaining balance. |
-| Secretary → observer | Publish a targeted notice, check acknowledgement and demonstrate the observer’s read-only view. |
-| Portfolio buyer | Compare two sites, enable an eligible module, preview downgrade impact and carry selections into a quote. |
+| Secretary → observer                     | Publish a targeted notice, check acknowledgement and demonstrate the observer’s read-only view.                        |
+| Portfolio buyer                          | Compare two sites, enable an eligible module, preview downgrade impact and carry selections into a quote.              |
 
 **Isolation.** Separate deployment with no live credentials, database, file store or queues. Generate synthetic records in memory per session; reset after 30 minutes of inactivity or on reload. Use no demo server storage. No real messages, money, device calls or uploads. Only the separate opt-in lead form uses the live sales service. Every released module needs a resettable scenario; mark future tours as planned. Demo role switching must not exist in production.
 
@@ -287,16 +287,16 @@ Use a static Next.js web client, a separate synthetic demo build and a modular S
 
 **Model.** A user has many memberships; a society has many sites, buildings and units. Units have many dated ownership and occupancy links. A household groups occupants, not every person ever linked to the unit. A society can have several management organisations via explicit grants.
 
-| Domain | Principal tables and important fields |
-|---|---|
-| SaaS | organizations, societies, management_grants, plans, plan_versions, modules, dependencies, subscriptions, subscription_items, overrides, usage_events, saas_invoices, leads, quotes |
-| Access | users, memberships(user_id, society_id, status), roles, permissions, role_grants(scope, starts_at, ends_at), devices, support_grants, privacy_requests, consent_records |
-| Property | sites, buildings, units(building_id, code, area, type), ownerships(unit_id, party_id, share, dates), households, occupancies, delegates, moves, vehicles, parking_slots, assignments |
-| Community | notices, audiences, acknowledgements, documents, versions, applications, events, posts, moderation_cases, meetings, resolutions, polls, eligibility_snapshots |
-| Gate | desks, shifts, visits(unit_id, state, expires_at), decisions, visit_events, parcels, custody_events, helpers, sponsorships, incidents, acknowledgments |
-| Operations | staff, assignments by job, attendance, zones, checklist_runs, tickets, ticket_events, work_orders, assets, contracts, stock_movements, facilities, slots, bookings, meters, readings |
-| Finance | parties, charge_rules, runs, invoices, invoice_lines, payments, allocations, receipts, refunds, settlements, bank_lines, matches, suppliers, orders, bills, budgets, funds, fiscal_periods, accounts, journals, journal_lines |
-| Platform | audit_events, idempotency_records, provider_events, outbox, deliveries, import_batches, export_jobs, retention_rules, legal_holds |
+| Domain     | Principal tables and important fields                                                                                                                                                                                         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SaaS       | organizations, societies, management_grants, plans, plan_versions, modules, dependencies, subscriptions, subscription_items, overrides, usage_events, saas_invoices, leads, quotes                                            |
+| Access     | users, memberships(user_id, society_id, status), roles, permissions, role_grants(scope, starts_at, ends_at), devices, support_grants, privacy_requests, consent_records                                                       |
+| Property   | sites, buildings, units(building_id, code, area, type), ownerships(unit_id, party_id, share, dates), households, occupancies, delegates, moves, vehicles, parking_slots, assignments                                          |
+| Community  | notices, audiences, acknowledgements, documents, versions, applications, events, posts, moderation_cases, meetings, resolutions, polls, eligibility_snapshots                                                                 |
+| Gate       | desks, shifts, visits(unit_id, state, expires_at), decisions, visit_events, parcels, custody_events, helpers, sponsorships, incidents, acknowledgments                                                                        |
+| Operations | staff, assignments by job, attendance, zones, checklist_runs, tickets, ticket_events, work_orders, assets, contracts, stock_movements, facilities, slots, bookings, meters, readings                                          |
+| Finance    | parties, charge_rules, runs, invoices, invoice_lines, payments, allocations, receipts, refunds, settlements, bank_lines, matches, suppliers, orders, bills, budgets, funds, fiscal_periods, accounts, journals, journal_lines |
+| Platform   | audit_events, idempotency_records, provider_events, outbox, deliveries, import_batches, export_jobs, retention_rules, legal_holds                                                                                             |
 
 ## Integrity requirements
 
@@ -311,24 +311,24 @@ Use a static Next.js web client, a separate synthetic demo build and a modular S
 
 Base path **/api/v1**. Below, **S** means **/societies/{societyId}**. The path selects context, not authority. Publish OpenAPI contracts, generated clients, sample payloads, permission requirements and failure cases with each release.
 
-| Method and route | Actor, behaviour and invariant |
-|---|---|
-| POST /leads · POST /quotes | Public validated enquiry or estimate. Rate limit and calculate pricing from the server catalogue. |
-| POST /demo/sessions | Demo host only. New isolated fixture; reset affects this session only. |
-| GET /me/contexts · GET S/capabilities | Return current assignments and permitted actions, never other societies’ records. |
-| POST S/imports · POST S/imports/{id}/commit | Admin previews row errors and commits a reviewed batch once. |
-| POST S/occupancies · POST S/occupancies/{id}/end | Approved manager; date and permission checks with change history. |
-| POST S/notices · POST S/notices/{id}/ack | Secretary publishes; targeted member acknowledges only for self. |
-| POST S/visits · POST S/visits/{id}/decisions | Guard submits a request; eligible active household records a decision before expiry. |
-| POST S/parcels/{id}/handoffs · POST S/incidents | Assigned staff record custody or incident. Notify through outbox. |
-| POST S/tickets · PATCH S/tickets/{id} | Resident creates; assigned team updates allowable fields with version check. |
-| POST S/work-orders · POST S/inspections | Supervisor assigns; authorised reviewer accepts or requests rework. |
-| POST S/bookings · POST S/bookings/{id}/cancel | Eligible user; hold capacity or apply the stored cancellation policy. |
-| POST S/billing-runs · POST S/billing-runs/{id}/issue | Accountant previews; independent approver confirms immutable calculation version. |
-| POST S/payment-intents · POST /webhooks/payments/{provider} | Payer selects invoices; derive amount limits and merchant server-side. Verify provider event before allocation. |
-| POST S/journals/{id}/post · POST S/reconciliations | Finance permission, open period, balanced lines and reviewed matches. |
-| GET S/reports/trial-balance · POST S/exports | Scope by year and role. Large exports become audited expiring downloads. |
-| POST /organizations/{id}/subscription-previews · POST /organizations/{id}/changes | Subscriber reviews and confirms a priced, versioned offer; provider state governs paid activation. |
+| Method and route                                                                  | Actor, behaviour and invariant                                                                                  |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| POST /leads · POST /quotes                                                        | Public validated enquiry or estimate. Rate limit and calculate pricing from the server catalogue.               |
+| POST /demo/sessions                                                               | Demo host only. New isolated fixture; reset affects this session only.                                          |
+| GET /me/contexts · GET S/capabilities                                             | Return current assignments and permitted actions, never other societies’ records.                               |
+| POST S/imports · POST S/imports/{id}/commit                                       | Admin previews row errors and commits a reviewed batch once.                                                    |
+| POST S/occupancies · POST S/occupancies/{id}/end                                  | Approved manager; date and permission checks with change history.                                               |
+| POST S/notices · POST S/notices/{id}/ack                                          | Secretary publishes; targeted member acknowledges only for self.                                                |
+| POST S/visits · POST S/visits/{id}/decisions                                      | Guard submits a request; eligible active household records a decision before expiry.                            |
+| POST S/parcels/{id}/handoffs · POST S/incidents                                   | Assigned staff record custody or incident. Notify through outbox.                                               |
+| POST S/tickets · PATCH S/tickets/{id}                                             | Resident creates; assigned team updates allowable fields with version check.                                    |
+| POST S/work-orders · POST S/inspections                                           | Supervisor assigns; authorised reviewer accepts or requests rework.                                             |
+| POST S/bookings · POST S/bookings/{id}/cancel                                     | Eligible user; hold capacity or apply the stored cancellation policy.                                           |
+| POST S/billing-runs · POST S/billing-runs/{id}/issue                              | Accountant previews; independent approver confirms immutable calculation version.                               |
+| POST S/payment-intents · POST /webhooks/payments/{provider}                       | Payer selects invoices; derive amount limits and merchant server-side. Verify provider event before allocation. |
+| POST S/journals/{id}/post · POST S/reconciliations                                | Finance permission, open period, balanced lines and reviewed matches.                                           |
+| GET S/reports/trial-balance · POST S/exports                                      | Scope by year and role. Large exports become audited expiring downloads.                                        |
+| POST /organizations/{id}/subscription-previews · POST /organizations/{id}/changes | Subscriber reviews and confirms a priced, versioned offer; provider state governs paid activation.              |
 
 Endpoints are representative contracts, not the complete OpenAPI specification. Use the same policy layer for internal jobs, mobile and partner clients.
 
@@ -341,15 +341,20 @@ Endpoints are representative contracts, not the complete OpenAPI specification. 
 ```http
 POST /api/v1/societies/s_42/tickets
 Content-Type: application/json
-Idempotency-Key: 7ef3bda2-52ba-48a9-a854-7a639a0ca681
+Idempotency-Key: <generated-request-id>
 
 {"unitId":"u_17","category":"plumbing","area":"kitchen",
  "summary":"Kitchen tap leaking","visibility":"private"}
 ```
 
 ```json
-{"id":"t_812","state":"new","version":1,
- "dueAt":"2027-01-12T11:30:00Z","requestId":"req_89"}
+{
+  "id": "t_812",
+  "state": "new",
+  "version": 1,
+  "dueAt": "2027-01-12T11:30:00Z",
+  "requestId": "req_89"
+}
 ```
 
 Return **201** for creation. Derive reporter, society, service deadline and assignment from verified context. Reject unrecognised writable fields. A repeated key with the same actor, society, route and payload returns the original response; conflicting reuse returns **409**. Recheck access before returning stored responses.
@@ -381,14 +386,14 @@ Persist the intended operation before contacting the provider. Verify event auth
 
 ## Long-term production targets — not free-tier commitments
 
-| Quality | Target and verification |
-|---|---|
-| Availability | 99.9% monthly for core API; measure duty desk separately and assess 99.95% before offering a higher SLA. Track provider delivery independently. |
+| Quality        | Target and verification                                                                                                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Availability   | 99.9% monthly for core API; measure duty desk separately and assess 99.95% before offering a higher SLA. Track provider delivery independently.                                          |
 | Responsiveness | At agreed production test load, p95 server reads under 400 ms and writes under 800 ms excluding external completion. Queue large exports. Measure on low-cost Android and slow networks. |
-| Capacity | Future controlled test: 50 societies, 25,000 units, 100 concurrent staff and a 5,000-unit billing run. Add a 5× arrival burst and simultaneous booking test. Report measured limits. |
-| Recovery | Target maximum 15 minutes of lost data and four-hour service restoration. Test database and file restoration quarterly, including access policies and payment reconciliation. |
-| Accessibility | WCAG 2.2 AA target. Test keyboard, screen reader, text enlargement, non-colour status, large touch targets and local-language layouts. Provide assisted and printed alternatives. |
-| Observability | Track latency, failed notifications, unsynced work, settlement exceptions, queue age and ledger balance. Assign escalation owners and publish service status. |
+| Capacity       | Future controlled test: 50 societies, 25,000 units, 100 concurrent staff and a 5,000-unit billing run. Add a 5× arrival burst and simultaneous booking test. Report measured limits.     |
+| Recovery       | Target maximum 15 minutes of lost data and four-hour service restoration. Test database and file restoration quarterly, including access policies and payment reconciliation.            |
+| Accessibility  | WCAG 2.2 AA target. Test keyboard, screen reader, text enlargement, non-colour status, large touch targets and local-language layouts. Provide assisted and printed alternatives.        |
+| Observability  | Track latency, failed notifications, unsynced work, settlement exceptions, queue age and ledger balance. Assign escalation owners and publish service status.                            |
 
 <a id="section-16"></a>
 
@@ -396,14 +401,14 @@ Persist the intended operation before contacting the provider. Verify event auth
 
 **Pilot hypothesis.** Begin in one state with three design partners: a small self-managed association, a staffed multi-tower society and one using an external CA. Capture current costs, billing effort, complaint closure and resident adoption before switching.
 
-| Stage | Deliverable | Exit gate |
-|---|---|---|
-| 0 · Discovery | Interview each role, shadow one shift and monthly close, classify competitor evidence, collect authorised redacted samples and choose providers. | Signed pilot charter, state legal review, scope, budget, success baseline and data-processing terms. |
-| 1 · Foundation | S01–06 essentials, M01–08, public site, initial tours, import preview, permission matrix, admin console and support runbook. | Two isolated test societies, accessible onboarding, role revocation, downgrade and export tests pass. |
-| 2 · Operational pilot | M09–17 and M20 core flows, offline fallback trials, duty escalation, role-based mobile experience and free facility bookings. | Live shift handover, connectivity loss, parcel dispute and concurrent booking scenarios accepted by staff. |
-| 3 · Finance pilot | M21–24 and M28 minimum books, CA-approved opening import, provider settlement, refunds, audit evidence and paid bookings. | Complete parallel billing cycle and month-end close with zero unexplained variance. |
-| 4 · Complete release | M18–19, M25–27, M29–32, extended reports and remaining tier workflows. | Each released module has buyer documentation, demo, acceptance tests, migration path and trained support. |
-| 5 · Expansion | M33–36 and M37–44 by contracted demand. Separate market, device, legal and vendor gates. | Prove delegation and isolation across sites. Launch add-ons individually only after readiness review. |
+| Stage                 | Deliverable                                                                                                                                      | Exit gate                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| 0 · Discovery         | Interview each role, shadow one shift and monthly close, classify competitor evidence, collect authorised redacted samples and choose providers. | Signed pilot charter, state legal review, scope, budget, success baseline and data-processing terms.       |
+| 1 · Foundation        | S01–06 essentials, M01–08, public site, initial tours, import preview, permission matrix, admin console and support runbook.                     | Two isolated test societies, accessible onboarding, role revocation, downgrade and export tests pass.      |
+| 2 · Operational pilot | M09–17 and M20 core flows, offline fallback trials, duty escalation, role-based mobile experience and free facility bookings.                    | Live shift handover, connectivity loss, parcel dispute and concurrent booking scenarios accepted by staff. |
+| 3 · Finance pilot     | M21–24 and M28 minimum books, CA-approved opening import, provider settlement, refunds, audit evidence and paid bookings.                        | Complete parallel billing cycle and month-end close with zero unexplained variance.                        |
+| 4 · Complete release  | M18–19, M25–27, M29–32, extended reports and remaining tier workflows.                                                                           | Each released module has buyer documentation, demo, acceptance tests, migration path and trained support.  |
+| 5 · Expansion         | M33–36 and M37–44 by contracted demand. Separate market, device, legal and vendor gates.                                                         | Prove delegation and isolation across sites. Launch add-ons individually only after readiness review.      |
 
 **Staffing proposal.** Product lead, product designer/researcher, technical lead, two full-stack engineers, mobile engineer, QA automation engineer and implementation lead. Budget fractional infrastructure, privacy counsel, practising CA, accessibility and field-training specialists. Add dedicated finance engineering before parallel close.
 
@@ -417,17 +422,17 @@ Persist the intended operation before contacting the provider. Verify event auth
 
 ## Non-negotiable release tests
 
-| Test | Expected outcome |
-|---|---|
-| AT01 Cross-society isolation | A user in two societies sees only the selected context in search, attachments, exports, jobs and notifications. No unintended record crosses boundaries. |
-| AT02 Role expiry | A tenant, former officer or auditor loses affected access at expiry even with an existing session. Personal receipts remain available under policy. |
-| AT03 Separation of duties | A person with two roles cannot approve their own expenditure. An observer cannot mutate data. |
-| AT04 Commercial changes | Simulate plan upgrade, trial expiry, failed renewal, duplicate confirmation and downgrade with open work. No duplicate charge, lost evidence or unauthorised activation. |
-| AT05 Accounting | Check area, proration, vacancy, rounding, credits, cheque bounce, partial payment, refund, locked periods and replay. Trial balance and bank reconciliation tie to independently prepared fixtures. |
-| AT06 Operations | Two users compete for the final booking, a shift changes during parcel handoff and a future offline task syncs twice. Capacity, custody and task counts stay correct. |
-| AT07 Privacy and exit | Correct a directory entry, honour a withdrawal, expire a visitor record, preserve a legal hold and restore an authorised export. |
-| AT08 Demo isolation | Two buyers can reset independently. Simulated payments, notifications and role selection never touch production. |
-| AT09 Continuity | Restore a backup, replay pending deliveries and confirm balances and permissions. Verify emergency contact access during network interruption. |
+| Test                         | Expected outcome                                                                                                                                                                                    |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AT01 Cross-society isolation | A user in two societies sees only the selected context in search, attachments, exports, jobs and notifications. No unintended record crosses boundaries.                                            |
+| AT02 Role expiry             | A tenant, former officer or auditor loses affected access at expiry even with an existing session. Personal receipts remain available under policy.                                                 |
+| AT03 Separation of duties    | A person with two roles cannot approve their own expenditure. An observer cannot mutate data.                                                                                                       |
+| AT04 Commercial changes      | Simulate plan upgrade, trial expiry, failed renewal, duplicate confirmation and downgrade with open work. No duplicate charge, lost evidence or unauthorised activation.                            |
+| AT05 Accounting              | Check area, proration, vacancy, rounding, credits, cheque bounce, partial payment, refund, locked periods and replay. Trial balance and bank reconciliation tie to independently prepared fixtures. |
+| AT06 Operations              | Two users compete for the final booking, a shift changes during parcel handoff and a future offline task syncs twice. Capacity, custody and task counts stay correct.                               |
+| AT07 Privacy and exit        | Correct a directory entry, honour a withdrawal, expire a visitor record, preserve a legal hold and restore an authorised export.                                                                    |
+| AT08 Demo isolation          | Two buyers can reset independently. Simulated payments, notifications and role selection never touch production.                                                                                    |
+| AT09 Continuity              | Restore a backup, replay pending deliveries and confirm balances and permissions. Verify emergency contact access during network interruption.                                                      |
 
 ## Pilot scorecard
 
@@ -446,11 +451,11 @@ Proposed targets: 70% of occupied units activate within 30 days; 90% of eligible
 
 Public vendor pages reviewed on 13 December 2026. “ADDA” is the assumed third competitor. The examples below describe public positioning, not independent product tests, exact tier inclusion or proof of exhaustive parity.
 
-| Vendor | Advertised examples | Proposed coverage and verification |
-|---|---|---|
-| [Mygate](https://mygate.com/) | Member app, visitor approvals, facilities, helpdesk, configurable maintenance, journal vouchers, reconciliation, tax workflows, Tally and portfolio management. | M01–09, M17–18, M21–29, M33. Compare formula edge cases, export mapping, settlement handling and actual multi-site permissions. |
-| [NoBrokerHood](https://www.nobrokerhood.com/) | Visitors, cabs, deliveries, domestic help attendance and ratings, utility payments, communication, SOS, complaints, multilingual staff experience and training. | M04–05, M09–15, M21–23, M29, S06. Validate language depth, assisted procedures, service discovery and training. Public worker ratings deliberately deferred pending fairness review. |
-| [ADDA](https://adda.io/) | Ad-free community, private network, marketplace, forms, helpdesk assistance, Gatekeeper, moves, device integrations, Books, fixed deposits, assets and enterprise management. | M03–06, M09–13, M17–29, M32–39, M44. Verify exact report inventory, supported hardware, moderation and management-company workflows. |
+| Vendor                                        | Advertised examples                                                                                                                                                           | Proposed coverage and verification                                                                                                                                                   |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Mygate](https://mygate.com/)                 | Member app, visitor approvals, facilities, helpdesk, configurable maintenance, journal vouchers, reconciliation, tax workflows, Tally and portfolio management.               | M01–09, M17–18, M21–29, M33. Compare formula edge cases, export mapping, settlement handling and actual multi-site permissions.                                                      |
+| [NoBrokerHood](https://www.nobrokerhood.com/) | Visitors, cabs, deliveries, domestic help attendance and ratings, utility payments, communication, SOS, complaints, multilingual staff experience and training.               | M04–05, M09–15, M21–23, M29, S06. Validate language depth, assisted procedures, service discovery and training. Public worker ratings deliberately deferred pending fairness review. |
+| [ADDA](https://adda.io/)                      | Ad-free community, private network, marketplace, forms, helpdesk assistance, Gatekeeper, moves, device integrations, Books, fixed deposits, assets and enterprise management. | M03–06, M09–13, M17–29, M32–39, M44. Verify exact report inventory, supported hardware, moderation and management-company workflows.                                                 |
 
 ## How to establish real parity
 
@@ -470,33 +475,33 @@ Ask each vendor to demonstrate joint ownership with a departing tenant, disputed
 
 **Z02. One implementation, three modes.** The public site and guided sandbox work independently of all cloud services. Local development uses the Supabase CLI, an available compatible local container runtime and the local mail inbox. The hosted pilot uses one Supabase Free project if available. Do not create accounts to evade caps. No customer data in preview branches. Production is a later go/no-go decision, not a configuration flag that turns the demo into a live product.
 
-| Need | Selected default | Free boundary and behaviour when unavailable |
-|---|---|---|
-| Public site and installable web app | Next.js App Router with static export, React, strict TypeScript, Tailwind and accessible shadcn primitives. Cloudflare Pages Free, provider subdomain. | Static hosting only; target under 500 builds/month, 20,000 files, 25 MiB per file. No Pages Functions, server actions, server-only routes, middleware, runtime SSR or server image optimizer in the exported app. Publish production only on accepted merges. |
-| Vercel | Optional deployment of same static export for eligible use only. | Do not rely on Hobby for commercial SaaS, customer pilots, business demos or marketing unless the applicable terms expressly permit the intended use. General examples of fair use are not a licence. If Vercel becomes mandatory, resolve terms and budget first. |
-| Data and accounts | Supabase Free PostgreSQL, Auth, RLS, Storage, Edge Functions. Supabase CLI migrations, generated TS types, no ORM. | Planning ceilings: 500 MB database/project, 1 GB files, 5 GB uncached egress, 50,000 monthly active users, 500,000 function invocations/month. Check org-wide usage, cached traffic and rate limits separately. Inactive projects may pause after a week. Never generate artificial keep-alive traffic. |
-| Updates and background work | SWR on-demand revalidation. Supabase Realtime only for scoped duty updates if quota allows. Database outbox plus bounded SQL jobs via pg_cron where available; approved operator dispatch otherwise. | Plan for at most 2 million realtime messages/month and 200 peak connections before lower local caps. No constant polling or idle subscriptions. On failure show stale timestamp and manual refresh. No external queue subscription. |
-| Auth mail and notices | Brevo Free transactional SMTP for Supabase Auth, Brevo transactional API for opted-in notices via server function only. In-app inbox is primary. | Combined limit assumption 300 recipients/day. Auth sender verification and project limits are separate. Without a suitable verified sender, keep hosted signup closed and use local inbox for testing. Default Supabase SMTP is not general-user delivery. |
-| Monitoring | Sentry Developer Free, one named maintainer, errors only, disabled by default until privacy review. Local structured logs and release smoke checks always. | Assume up to 5,000 errors/month. Set internal limit 2,000. Disable session replay, attachments, tracing and personal data. App remains functional without DSN. Never share a seat. |
-| Source and checks | Git, existing private repository or GitHub Free; pnpm lockfile, TypeScript, ESLint, Vitest, Testing Library, Playwright, axe-core and pgTAP. | Run locally first. Optional Linux CI within remaining included minutes and storage; no paid runners, paid visual testing or hosted build dependency. |
-| Content, design and languages | Repository-reviewed Markdown public content, static translations, Lucide, system fonts or self-hosted licensed fonts, CSS print styles. | No paid CMS, CDN fonts, design subscription or PDF API. Restrict Markdown rendering to trusted content and safe links. |
-| Files and reports | Society-controlled Drive under §36; private Supabase Storage is optional only after approval. Plain text, CSV and printable HTML first. Local encrypted backup archive with approved owner-held storage. | No file uploads in first slice. No external scanner, OCR, document signing or cloud backup purchase. Stop uploads when limits approach. Do not treat an untested export as recovery. |
-| Communications and collections | Inbox, contact directory, manual bank file/receipt review and manual SaaS contract approval. | SMS, WhatsApp, calls, native push providers, live gateway, embedded maps, hardware APIs, enterprise federation, AI and recurring debits are off. Do not collect card details or imply manual records move money. |
+| Need                                | Selected default                                                                                                                                                                                         | Free boundary and behaviour when unavailable                                                                                                                                                                                                                                                            |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public site and installable web app | Next.js App Router with static export, React, strict TypeScript, Tailwind and accessible shadcn primitives. Cloudflare Pages Free, provider subdomain.                                                   | Static hosting only; target under 500 builds/month, 20,000 files, 25 MiB per file. No Pages Functions, server actions, server-only routes, middleware, runtime SSR or server image optimizer in the exported app. Publish production only on accepted merges.                                           |
+| Vercel                              | Optional deployment of same static export for eligible use only.                                                                                                                                         | Do not rely on Hobby for commercial SaaS, customer pilots, business demos or marketing unless the applicable terms expressly permit the intended use. General examples of fair use are not a licence. If Vercel becomes mandatory, resolve terms and budget first.                                      |
+| Data and accounts                   | Supabase Free PostgreSQL, Auth, RLS, Storage, Edge Functions. Supabase CLI migrations, generated TS types, no ORM.                                                                                       | Planning ceilings: 500 MB database/project, 1 GB files, 5 GB uncached egress, 50,000 monthly active users, 500,000 function invocations/month. Check org-wide usage, cached traffic and rate limits separately. Inactive projects may pause after a week. Never generate artificial keep-alive traffic. |
+| Updates and background work         | SWR on-demand revalidation. Supabase Realtime only for scoped duty updates if quota allows. Database outbox plus bounded SQL jobs via pg_cron where available; approved operator dispatch otherwise.     | Plan for at most 2 million realtime messages/month and 200 peak connections before lower local caps. No constant polling or idle subscriptions. On failure show stale timestamp and manual refresh. No external queue subscription.                                                                     |
+| Auth mail and notices               | Brevo Free transactional SMTP for Supabase Auth, Brevo transactional API for opted-in notices via server function only. In-app inbox is primary.                                                         | Combined limit assumption 300 recipients/day. Auth sender verification and project limits are separate. Without a suitable verified sender, keep hosted signup closed and use local inbox for testing. Default Supabase SMTP is not general-user delivery.                                              |
+| Monitoring                          | Sentry Developer Free, one named maintainer, errors only, disabled by default until privacy review. Local structured logs and release smoke checks always.                                               | Assume up to 5,000 errors/month. Set internal limit 2,000. Disable session replay, attachments, tracing and personal data. App remains functional without DSN. Never share a seat.                                                                                                                      |
+| Source and checks                   | Git, existing private repository or GitHub Free; pnpm lockfile, TypeScript, ESLint, Vitest, Testing Library, Playwright, axe-core and pgTAP.                                                             | Run locally first. Optional Linux CI within remaining included minutes and storage; no paid runners, paid visual testing or hosted build dependency.                                                                                                                                                    |
+| Content, design and languages       | Repository-reviewed Markdown public content, static translations, Lucide, system fonts or self-hosted licensed fonts, CSS print styles.                                                                  | No paid CMS, CDN fonts, design subscription or PDF API. Restrict Markdown rendering to trusted content and safe links.                                                                                                                                                                                  |
+| Files and reports                   | Society-controlled Drive under §36; private Supabase Storage is optional only after approval. Plain text, CSV and printable HTML first. Local encrypted backup archive with approved owner-held storage. | No file uploads in first slice. No external scanner, OCR, document signing or cloud backup purchase. Stop uploads when limits approach. Do not treat an untested export as recovery.                                                                                                                    |
+| Communications and collections      | Inbox, contact directory, manual bank file/receipt review and manual SaaS contract approval.                                                                                                             | SMS, WhatsApp, calls, native push providers, live gateway, embedded maps, hardware APIs, enterprise federation, AI and recurring debits are off. Do not collect card details or imply manual records move money.                                                                                        |
 
 ## Z03. Quota ledger and operating thresholds
 
 Start with **one invited society, at most 50 units, 100 active accounts and ten simultaneous duty clients**. The public demo's 120 synthetic units and the eventual 25,000-unit load model are not hosted pilot allowances. Use the lower of these internal thresholds and remaining provider allowance across all projects. Provider dashboard is authoritative. Record date, plan, owner, quota unit, reset timezone, current use, forecast and corrective action at least weekly and before bulk operations.
 
-| Meter | Warn / internal stop | Action at stop |
-|---|---|---|
-| PostgreSQL | 250 / 350 MB | Block imports, nonessential analytics and new onboarding. Preserve headroom for completing work and export. Escalate before loss of writes. |
-| Optional Supabase files only | 400 / 650 MB | Reject new files with size explanation. Retain text-only requests and authorised downloads. |
-| Uncached transfer | 2 / 3.5 GB per month | Stop bulk previews and repeated reports. Paginate and coordinate required exports manually. |
-| Edge invocations | 200k / 350k per month | Suspend optional dispatch and new public intake; preserve active pilot capacity. |
-| Realtime | 50 / 100 connections or 1M messages | Turn off subscriptions; keep explicit refresh. Track provider rejection independently. |
-| Brevo | 150 / 180 optional sends per provider day | Reserve 120 for identity and transactional use. This is an internal target, not provider-enforced reservation. Defer optional mail when combined consumption is uncertain. |
-| Builds | 250 / 400 monthly | Disable branch previews and batch releases. Keep emergency capacity. |
-| Sentry | 1,000 / 2,000 events monthly | Suppress repeated fingerprints; pause optional reporting. Retain redacted local diagnostics. |
+| Meter                        | Warn / internal stop                      | Action at stop                                                                                                                                                             |
+| ---------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL                   | 250 / 350 MB                              | Block imports, nonessential analytics and new onboarding. Preserve headroom for completing work and export. Escalate before loss of writes.                                |
+| Optional Supabase files only | 400 / 650 MB                              | Reject new files with size explanation. Retain text-only requests and authorised downloads.                                                                                |
+| Uncached transfer            | 2 / 3.5 GB per month                      | Stop bulk previews and repeated reports. Paginate and coordinate required exports manually.                                                                                |
+| Edge invocations             | 200k / 350k per month                     | Suspend optional dispatch and new public intake; preserve active pilot capacity.                                                                                           |
+| Realtime                     | 50 / 100 connections or 1M messages       | Turn off subscriptions; keep explicit refresh. Track provider rejection independently.                                                                                     |
+| Brevo                        | 150 / 180 optional sends per provider day | Reserve 120 for identity and transactional use. This is an internal target, not provider-enforced reservation. Defer optional mail when combined consumption is uncertain. |
+| Builds                       | 250 / 400 monthly                         | Disable branch previews and batch releases. Keep emergency capacity.                                                                                                       |
+| Sentry                       | 1,000 / 2,000 events monthly              | Suppress repeated fingerprints; pause optional reporting. Retain redacted local diagnostics.                                                                               |
 
 **Sizing example.** 100 accounts making 20 API reads each day for 30 days at 25 KB per response consume about 1.5 GB before files, retries and overhead. Just 100 people downloading a 2 MB file ten times adds 2 GB. Prefer summary lists, pagination, compression and explicit downloads. Two email notices to 100 people exceed the optional daily mail budget; deliver both in-app and send one digest, not two broadcasts.
 
@@ -533,13 +538,13 @@ Build the demo and pilot from shared components but separate entry points, deplo
 
 **Interfaces.** Generate database types. Expose typed clients for `Identity`, `Access`, `Directory`, `Work`, `Communications`, `Commerce`, `Finance`, `Files`, `Delivery` and `Telemetry`. Demo and real clients must pass the same business fixture suite where applicable; do not silently return synthetic results in real mode. Keep calculations in pure tested functions, authoritative enforcement in SQL or server code, and formatting in components. Use one migration history, not manual dashboard-only schema edits.
 
-| Suggested area | Responsibility |
-|---|---|
-| `app/(public)`, `app/demo`, `app/app`, `app/ops` | Exportable route shells, public content, demo navigation, pilot workspace and restricted console; build inclusion controlled by target. |
-| `features/{domain}` | Screens, forms, schemas, permission-aware commands and translations. No direct provider calls in presentational components. |
-| `lib/contracts`, `lib/adapters`, `lib/policy` | DTOs, errors, generated client types, mode selection and display capabilities. Never embed privileged policy secrets. |
-| `supabase/migrations`, `supabase/functions`, `supabase/tests` | Schema, RLS, functions, grants, queues, privileged commands and database tests. |
-| `fixtures`, `tests/e2e`, `docs/decisions` | Synthetic scenarios, deterministic clock, role journeys and approved architecture exceptions. |
+| Suggested area                                                | Responsibility                                                                                                                          |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/(public)`, `app/demo`, `app/app`, `app/ops`              | Exportable route shells, public content, demo navigation, pilot workspace and restricted console; build inclusion controlled by target. |
+| `features/{domain}`                                           | Screens, forms, schemas, permission-aware commands and translations. No direct provider calls in presentational components.             |
+| `lib/contracts`, `lib/adapters`, `lib/policy`                 | DTOs, errors, generated client types, mode selection and display capabilities. Never embed privileged policy secrets.                   |
+| `supabase/migrations`, `supabase/functions`, `supabase/tests` | Schema, RLS, functions, grants, queues, privileged commands and database tests.                                                         |
+| `fixtures`, `tests/e2e`, `docs/decisions`                     | Synthetic scenarios, deterministic clock, role journeys and approved architecture exceptions.                                           |
 
 **Configuration.** Client allowlist: build target, public origin, pilot Supabase URL and publishable key, optional public Sentry DSN and release ID. Service credentials, Brevo key, SMTP password and deployment tokens remain in the appropriate backend secret manager. Use separate deploy environments and exact allowed origins. Validate presence per capability. Missing database configuration closes the pilot; missing mail disables mail; missing telemetry is harmless. Do not request secrets in chat or expose privileged keys in the static build.
 
@@ -557,20 +562,20 @@ Build the demo and pilot from shared components but separate entry points, deplo
 
 **UX01. Shared shell.** Show society, role, active home or shift, current language, inbox, help, sign-out and freshness. Use bottom navigation with at most five destinations on mobile and a grouped sidebar on desktop. One primary action per work screen. Distinguish unavailable, not purchased and not permitted; show upgrade links to buyers only. Never flash inaccessible details while resolving permissions.
 
-| Route group | Audience | Required content and actions |
-|---|---|---|
-| `/`, `/solutions/`, `/modules/`, `/pricing/` | Public | Plain value statement, role-specific outcomes, module and release filter, pack comparison, inclusion rules, unknown rates labelled quote required, clear try-demo action. No fabricated customer logos or savings. |
-| `/trust/`, `/services/`, `/support/`, `/contact/` | Public | Actual data handling, support availability, implementation steps, accessibility, privacy, terms, contact purpose and opt-in. No unsupported certificates. |
-| `/demo/` | Buyer | Scenario picker, sticky fictional-data label, actor and tier selector, progress, previous action, restart, reset all and return to product. Explain a denied action without changing permission. |
-| `/app/`, `/app/select/` | Member | Identity confirmation, available contexts, pending membership, no-access recovery and account settings. Force explicit selection for multiple societies. |
-| `/app/home/` | Owner or tenant | Due amount only when authorised, household notices, open requests, bookings and recent activity; separate owner and occupant tabs only when both apply. |
-| `/app/manage/` | Secretary | Pending reviews, unassigned tickets, overdue actions, expiring terms, unit occupancy and notice reach. Each count opens the same filtered list. |
-| `/app/desk/` | Guard | On-shift identity, pending decisions, arrivals, parcels, incidents and handover. Large labelled controls and visible connection status. No finance widgets. |
-| `/app/tasks/` | Staff | Today, overdue, grouped zones, task instructions, report issue, submit proof where allowed and inspection feedback. Supervisor adds team calendar and rework. |
-| `/app/books/` | Finance | Period lock indicator, draft runs, variance list, allocations, bank exceptions, approval queue, tax export and drill-through to source records. |
-| `/app/audit/` | Auditor or observer | Scoped year selector, evidence manifest, report filters, query history, expiry and explicit export permission. No edit affordances. |
-| `/app/portfolio/` | Delegated operator | Granted sites, data completeness, period filters, comparable totals and drill-down with explicit context switch. |
-| `/ops/` | Platform employee | Leads, contracts, usage, service status, privacy cases and support grants. Separate operator policy; no resident impersonation. |
+| Route group                                       | Audience            | Required content and actions                                                                                                                                                                                       |
+| ------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`, `/solutions/`, `/modules/`, `/pricing/`      | Public              | Plain value statement, role-specific outcomes, module and release filter, pack comparison, inclusion rules, unknown rates labelled quote required, clear try-demo action. No fabricated customer logos or savings. |
+| `/trust/`, `/services/`, `/support/`, `/contact/` | Public              | Actual data handling, support availability, implementation steps, accessibility, privacy, terms, contact purpose and opt-in. No unsupported certificates.                                                          |
+| `/demo/`                                          | Buyer               | Scenario picker, sticky fictional-data label, actor and tier selector, progress, previous action, restart, reset all and return to product. Explain a denied action without changing permission.                   |
+| `/app/`, `/app/select/`                           | Member              | Identity confirmation, available contexts, pending membership, no-access recovery and account settings. Force explicit selection for multiple societies.                                                           |
+| `/app/home/`                                      | Owner or tenant     | Due amount only when authorised, household notices, open requests, bookings and recent activity; separate owner and occupant tabs only when both apply.                                                            |
+| `/app/manage/`                                    | Secretary           | Pending reviews, unassigned tickets, overdue actions, expiring terms, unit occupancy and notice reach. Each count opens the same filtered list.                                                                    |
+| `/app/desk/`                                      | Guard               | On-shift identity, pending decisions, arrivals, parcels, incidents and handover. Large labelled controls and visible connection status. No finance widgets.                                                        |
+| `/app/tasks/`                                     | Staff               | Today, overdue, grouped zones, task instructions, report issue, submit proof where allowed and inspection feedback. Supervisor adds team calendar and rework.                                                      |
+| `/app/books/`                                     | Finance             | Period lock indicator, draft runs, variance list, allocations, bank exceptions, approval queue, tax export and drill-through to source records.                                                                    |
+| `/app/audit/`                                     | Auditor or observer | Scoped year selector, evidence manifest, report filters, query history, expiry and explicit export permission. No edit affordances.                                                                                |
+| `/app/portfolio/`                                 | Delegated operator  | Granted sites, data completeness, period filters, comparable totals and drill-down with explicit context switch.                                                                                                   |
+| `/ops/`                                           | Platform employee   | Leads, contracts, usage, service status, privacy cases and support grants. Separate operator policy; no resident impersonation.                                                                                    |
 
 **UX02. Universal state checklist.** Design loading, empty with permitted next action, populated, filtered-zero, validation, saving, success, duplicate submission, conflict, quota reached, offline, stale, unauthorised, expired and error with reference. Preserve non-sensitive input during recoverable errors. Confirm destructive actions with concrete impact. A successful notification never substitutes for the persisted state. On narrow layouts replace dense tables with labelled rows or an accessible scroll region.
 
@@ -584,19 +589,19 @@ Build the demo and pilot from shared components but separate entry points, deplo
 
 This is a design contract, not SQL to run. Use UUID primary keys, `timestamptz` instants, `date` for business days, positive integer versions, `created_at`, `created_by` and explicit state. Society-owned tables require `society_id` and unique `(society_id,id)` for composite references. Global account records and payer contracts have separate policies. Never copy contact data into unit rows. Dates and booking ranges use inclusive start and exclusive end. Avoid hard deletes of referenced business facts.
 
-| Migration group | Tables and minimum columns beyond shared fields | Checks and query paths |
-|---|---|---|
-| D01 Tenancy | organizations(name, status), societies(name, timezone, currency, fiscal_start_month), mandates(org_id, society_id, starts_at, ends_at, rights) | One active payer agreement per society at a time; multiple constrained management mandates possible. Index org and end date. |
-| D02 Identity | profiles(auth_user_id, display_name, locale), memberships(user_id, state, starts_at, ends_at), roles(code), permissions(action), role_permissions, grants(membership_id, role_id, scope_type, scope_id, valid_range, approved_by) | Profile linked to auth.users. Unique membership per user and society with term history. Scope must reference same society. No grant outside issuer authority. Index user, society and active state. |
-| D03 Plans | modules(code, status), module_edges(parent, required), plan_versions(code, version, effective_date), inclusions, contracts(org_id, plan_version, starts_at, ends_at, status), contract_sites, packs, overrides, module_settings, quotas | Unique module code and plan version. Prevent dependency cycles. Contract allocation lists sites explicitly; snapshots not overwritten. |
-| D04 Property | sites(name), buildings(site_id, code), units(building_id, code, normalized_code, area, area_unit, type, state), parties(kind, profile_id), households(unit_id, valid_range), ownerships(unit_id, party_id, share_bps, valid_range), occupancies(household_id, party_id, relationship, valid_range) | Unique building and normalized unit code. Shares total ≤10,000 basis points at any time; incomplete register marked provisional. Lock unit to approve changes. Support joint occupancy; exclusive lease conflicts need review. |
-| D05 Invitations | invitations(contact_ref, unit_id, proposed_relationship, expires_at, state), membership_reviews(invitation_id, decision, reviewed_by, reviewed_at, reason), preferences(member_id, purpose, visible_fields, delivery_choices) | Verified contact and independent approval required. One accepted outcome per invitation. Never store reusable invitation secrets in application logs. |
-| D06 Platform records | audit_events(actor_id, action, entity, entity_id, outcome, reason_code, request_id, recorded_at), idempotency(actor_id, route, key, payload_hash, result_ref), outbox(event_type, record_ref, dedupe_key, available_at, lease_until, attempts, state), deliveries(event_id, recipient_id, channel, status, provider_ref) | Append-only audit for application roles. Unique scoped operation key, event dedupe key and delivery tuple. Partial index pending jobs by available_at. Keep minimal metadata, not full private payloads. |
-| D07 Resident workflows | notices(title, body, audience_rule, revision, publish_at, expires_at), recipients(notice_id, member_id, acknowledged_at), tickets(reporter_id, unit_id, location, category, summary, visibility, status, assignee_id, due_at), ticket_events(ticket_id, event_type, audience, note), contacts(service, number, verified_at) | Unique notice revision/recipient. Index active ticket by assignee and due date. Do not expose internal notes through resident joins. |
-| D08 Operations | desks, shifts(desk_id, staff_id, range), visits(unit_id, expires_at, status), visit_events(visit_id, type, at), parcels(unit_id, state), custody_events(parcel_id, from_ref, to_ref), jobs(ticket_id, worker_id, due_at, status), inspections(job_id, revision, result), bookings(facility_id, range, seats, state, hold_until) | Index current desk, open parcel and worker/date. Single valid transition per version. Use exclusion for exclusive reservations and a locked capacity row for shared slots. |
-| D09 Finance | periods(start, end, status), accounts(code, class), funds(code), rules(version, basis, effective_range), runs(period_id, input_hash, state), invoices(unit_id, liable_party_id, number, total_paise), lines(invoice_id, rule_version, base_paise, tax_paise), payments(amount_paise, source_ref, state), allocations(payment_id, invoice_id, amount_paise) | Bigint paise, never floating-point money. Independent payer and liable party. Store tax and calculation snapshots. Lock payment and invoices in consistent order. Check totals at commit. |
-| D10 Ledger | journals(period_id, source_type, source_id, action, reverses_id, approved_by, posted_at), journal_lines(journal_id, account_id, fund_id, debit_paise, credit_paise), bank_lines(account_id, import_id, row_id, amount_paise), matches, receipts, advances, refund_requests | One source/action posting, one permitted reversal, balanced by currency and fund. Enforce immutability with transaction routines and database protections. Store bank import row identity independently of value. |
-| D11 Operations support | leads(contact_ref, source, consent_version, status), support_cases(org_id, severity, state), privacy_requests(subject_ref, due_at, status), exports(requester_id, filter_hash, expires_at, status), holds(record_ref, reason, review_at) | No anonymous select on leads. Revalidate export scope at generation and download. No raw contacts in analytics. |
+| Migration group        | Tables and minimum columns beyond shared fields                                                                                                                                                                                                                                                                                                            | Checks and query paths                                                                                                                                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| D01 Tenancy            | organizations(name, status), societies(name, timezone, currency, fiscal_start_month), mandates(org_id, society_id, starts_at, ends_at, rights)                                                                                                                                                                                                             | One active payer agreement per society at a time; multiple constrained management mandates possible. Index org and end date.                                                                                                   |
+| D02 Identity           | profiles(auth_user_id, display_name, locale), memberships(user_id, state, starts_at, ends_at), roles(code), permissions(action), role_permissions, grants(membership_id, role_id, scope_type, scope_id, valid_range, approved_by)                                                                                                                          | Profile linked to auth.users. Unique membership per user and society with term history. Scope must reference same society. No grant outside issuer authority. Index user, society and active state.                            |
+| D03 Plans              | modules(code, status), module_edges(parent, required), plan_versions(code, version, effective_date), inclusions, contracts(org_id, plan_version, starts_at, ends_at, status), contract_sites, packs, overrides, module_settings, quotas                                                                                                                    | Unique module code and plan version. Prevent dependency cycles. Contract allocation lists sites explicitly; snapshots not overwritten.                                                                                         |
+| D04 Property           | sites(name), buildings(site_id, code), units(building_id, code, normalized_code, area, area_unit, type, state), parties(kind, profile_id), households(unit_id, valid_range), ownerships(unit_id, party_id, share_bps, valid_range), occupancies(household_id, party_id, relationship, valid_range)                                                         | Unique building and normalized unit code. Shares total ≤10,000 basis points at any time; incomplete register marked provisional. Lock unit to approve changes. Support joint occupancy; exclusive lease conflicts need review. |
+| D05 Invitations        | invitations(contact_ref, unit_id, proposed_relationship, expires_at, state), membership_reviews(invitation_id, decision, reviewed_by, reviewed_at, reason), preferences(member_id, purpose, visible_fields, delivery_choices)                                                                                                                              | Verified contact and independent approval required. One accepted outcome per invitation. Never store reusable invitation secrets in application logs.                                                                          |
+| D06 Platform records   | audit_events(actor_id, action, entity, entity_id, outcome, reason_code, request_id, recorded_at), idempotency(actor_id, route, key, payload_hash, result_ref), outbox(event_type, record_ref, dedupe_key, available_at, lease_until, attempts, state), deliveries(event_id, recipient_id, channel, status, provider_ref)                                   | Append-only audit for application roles. Unique scoped operation key, event dedupe key and delivery tuple. Partial index pending jobs by available_at. Keep minimal metadata, not full private payloads.                       |
+| D07 Resident workflows | notices(title, body, audience_rule, revision, publish_at, expires_at), recipients(notice_id, member_id, acknowledged_at), tickets(reporter_id, unit_id, location, category, summary, visibility, status, assignee_id, due_at), ticket_events(ticket_id, event_type, audience, note), contacts(service, number, verified_at)                                | Unique notice revision/recipient. Index active ticket by assignee and due date. Do not expose internal notes through resident joins.                                                                                           |
+| D08 Operations         | desks, shifts(desk_id, staff_id, range), visits(unit_id, expires_at, status), visit_events(visit_id, type, at), parcels(unit_id, state), custody_events(parcel_id, from_ref, to_ref), jobs(ticket_id, worker_id, due_at, status), inspections(job_id, revision, result), bookings(facility_id, range, seats, state, hold_until)                            | Index current desk, open parcel and worker/date. Single valid transition per version. Use exclusion for exclusive reservations and a locked capacity row for shared slots.                                                     |
+| D09 Finance            | periods(start, end, status), accounts(code, class), funds(code), rules(version, basis, effective_range), runs(period_id, input_hash, state), invoices(unit_id, liable_party_id, number, total_paise), lines(invoice_id, rule_version, base_paise, tax_paise), payments(amount_paise, source_ref, state), allocations(payment_id, invoice_id, amount_paise) | Bigint paise, never floating-point money. Independent payer and liable party. Store tax and calculation snapshots. Lock payment and invoices in consistent order. Check totals at commit.                                      |
+| D10 Ledger             | journals(period_id, source_type, source_id, action, reverses_id, approved_by, posted_at), journal_lines(journal_id, account_id, fund_id, debit_paise, credit_paise), bank_lines(account_id, import_id, row_id, amount_paise), matches, receipts, advances, refund_requests                                                                                 | One source/action posting, one permitted reversal, balanced by currency and fund. Enforce immutability with transaction routines and database protections. Store bank import row identity independently of value.              |
+| D11 Operations support | leads(contact_ref, source, consent_version, status), support_cases(org_id, severity, state), privacy_requests(subject_ref, due_at, status), exports(requester_id, filter_hash, expires_at, status), holds(record_ref, reason, review_at)                                                                                                                   | No anonymous select on leads. Revalidate export scope at generation and download. No raw contacts in analytics.                                                                                                                |
 
 **Migration gate.** Apply each group to a clean local database and a prior-version fixture. Run constraint, scope and rollback tests. Use expand → migrate → reconcile → switch readers → retire old fields in a separate approved change. Keep grants and policies in the same migration that exposes a table. Never run destructive migrations or production seeds automatically. D08–11 are logical groups, not an instruction to build all at once; introduce D11 lead and privacy tables when required by the active task.
 
@@ -604,24 +609,24 @@ This is a design contract, not SQL to run. Use UUID primary keys, `timestamptz` 
 
 Default deny. A row lists candidate roles, **not** blanket access. For each allow test include wrong site, expired grant, unrelated record, disabled feature, missing second approval where applicable, and direct API invocation. Test every associated list, count, report, search and download, not just the detail view.
 
-| Permission | Candidate | Required scope and conditions |
-|---|---|---|
-| `membership.approve` | Secretary | Own society; verified claim; cannot self-elevate; privileged changes require independent reviewer. |
-| `directory.read` | Member | Same society, active relationship, opt-in visible fields only. |
-| `notice.publish` | Secretary | Authorised audience, current term, released workflow. |
-| `ticket.read` | Requester, assigned staff, scoped manager | Requester or assigned queue; exclude private internal notes for requester. |
-| `ticket.assign` | Manager | Valid assignee at site; explicit assignment privilege. |
-| `visit.decide` | Current occupant or delegate | Same active household, unexpired pending decision. Ownership alone insufficient. |
-| `parcel.handoff` | On-duty guard | Assigned desk, eligible recipient, expected custody version. |
-| `inspection.sign` | Supervisor | Assigned zone, not performer of inspected work. |
-| `invoice.read` | Liable party, permitted payer, scoped finance role | Party on invoice at issuance or valid finance mandate; no entire tenant history by unit alone. |
-| `invoice.issue` | Finance approver | Not preparer; same frozen inputs and open period. |
-| `payment.confirm` | Treasurer | Independent statement evidence and distinct recorder; no client-supplied paid status. |
-| `journal.post` | Authorised finance approver | Balanced draft, open year, not maker or current independent auditor. |
-| `audit.query` | Auditor | Assigned period and separate query scope; does not grant source edit. |
-| `report.export` | Explicit export grantee | Purpose and field allowlist, expiry and recheck. Observer has no default export. |
-| `contract.change` | Authorised buyer | Current payer organisation and approved commercial version. Not implied by society admin. |
-| `support.access` | Named operator | Approved case, time limit, allowed fields, reason, notification and audit. No global impersonation. |
+| Permission           | Candidate                                          | Required scope and conditions                                                                       |
+| -------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `membership.approve` | Secretary                                          | Own society; verified claim; cannot self-elevate; privileged changes require independent reviewer.  |
+| `directory.read`     | Member                                             | Same society, active relationship, opt-in visible fields only.                                      |
+| `notice.publish`     | Secretary                                          | Authorised audience, current term, released workflow.                                               |
+| `ticket.read`        | Requester, assigned staff, scoped manager          | Requester or assigned queue; exclude private internal notes for requester.                          |
+| `ticket.assign`      | Manager                                            | Valid assignee at site; explicit assignment privilege.                                              |
+| `visit.decide`       | Current occupant or delegate                       | Same active household, unexpired pending decision. Ownership alone insufficient.                    |
+| `parcel.handoff`     | On-duty guard                                      | Assigned desk, eligible recipient, expected custody version.                                        |
+| `inspection.sign`    | Supervisor                                         | Assigned zone, not performer of inspected work.                                                     |
+| `invoice.read`       | Liable party, permitted payer, scoped finance role | Party on invoice at issuance or valid finance mandate; no entire tenant history by unit alone.      |
+| `invoice.issue`      | Finance approver                                   | Not preparer; same frozen inputs and open period.                                                   |
+| `payment.confirm`    | Treasurer                                          | Independent statement evidence and distinct recorder; no client-supplied paid status.               |
+| `journal.post`       | Authorised finance approver                        | Balanced draft, open year, not maker or current independent auditor.                                |
+| `audit.query`        | Auditor                                            | Assigned period and separate query scope; does not grant source edit.                               |
+| `report.export`      | Explicit export grantee                            | Purpose and field allowlist, expiry and recheck. Observer has no default export.                    |
+| `contract.change`    | Authorised buyer                                   | Current payer organisation and approved commercial version. Not implied by society admin.           |
+| `support.access`     | Named operator                                     | Approved case, time limit, allowed fields, reason, notification and audit. No global impersonation. |
 
 <a id="section-23"></a>
 
@@ -629,19 +634,19 @@ Default deny. A row lists candidate roles, **not** blanket access. For each allo
 
 Use `/functions/v1/api/v1` as the hosted Supabase Edge API prefix for external HTTP contracts; the logical versioned API in section 13 follows the `api` function name. Direct Supabase RPC calls may implement first-party commands without a second HTTP wrapper. Document one authoritative implementation and error mapping per action. The per-module resource names in section 27 are logical collections; do not generate public CRUD automatically.
 
-| Scenario | Input and authority | Expected result and persisted evidence |
-|---|---|---|
-| Register | Admin imports `A,101,850` twice with same import key, then a batch containing a duplicate and missing building. | First creates one unit; repeat returns same result; invalid preview returns row errors and no writes. Preserve batch counts and hash. |
-| Membership | Secretary ends tenant at 18:00 IST, with a future booking and unpaid tenant receipt. | Show impact, confirm effective time, revoke access at 18:00, resolve future booking per policy, retain own receipt only. |
-| Notices | Publish to 10 current members. One leaves before delayed dispatch, one opts out of email. | 10 original audience rows, nine still eligible for in-app access and at most eight optional emails. One acknowledgement per member. |
-| Helpdesk | Resident submits ticket as in section 14; manager assigns worker using version 1; stale second update uses version 1. | Create returns ID and due date. Assignment returns version 2. Stale write returns 409 and no second assignment. Notify assignee once. |
-| Household | A-101 owner lives elsewhere. Active tenant and owner both request a visitor decision. | Tenant may decide while pending; nonresident owner receives no authority by title alone. Only one terminal decision. |
-| Booking | Remaining capacity 2; concurrent requests for 2 and 1 seats. | At most two seats held. Unsuccessful request receives capacity conflict or waitlist, never an unconfirmed payment demand. |
-| Area charge | Approved 850 sq ft at ₹2.50 per sq ft plus ₹250 fixed, no tax in synthetic case. | Lines 212,500 and 25,000 paise; total 237,500 paise. Preserve unit, rate and basis snapshot. |
-| Proration | ₹3,000 fixed for 30-day month, 15 active days, policy actual calendar days. | ₹1,500 charge. Round per configured line rule; tests include leap February, zero days and vacancy rules. |
-| Settlement | ₹3,000 invoice; verified ₹2,000 received; provider later settles ₹1,980 net and ₹20 approved fee. | Open ₹1,000; debit bank ₹1,980 and fee ₹20, credit clearing ₹2,000. Repeated notification has no effect. This is a future-provider fixture, not a live call. |
-| Advance | ₹3,200 paid against ₹3,000 open balance. | Apply ₹3,000, recognise ₹200 separately as advance, no negative receivable. Refund or future allocation needs a linked decision. |
-| Downgrade | Complete changes to Essential while M17 booking and a payment remain open. | Preview dependencies, effective timestamp and resolution queue. No new paid booking after expiry; valid pending money can settle once. |
+| Scenario    | Input and authority                                                                                                   | Expected result and persisted evidence                                                                                                                       |
+| ----------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Register    | Admin imports `A,101,850` twice with same import key, then a batch containing a duplicate and missing building.       | First creates one unit; repeat returns same result; invalid preview returns row errors and no writes. Preserve batch counts and hash.                        |
+| Membership  | Secretary ends tenant at 18:00 IST, with a future booking and unpaid tenant receipt.                                  | Show impact, confirm effective time, revoke access at 18:00, resolve future booking per policy, retain own receipt only.                                     |
+| Notices     | Publish to 10 current members. One leaves before delayed dispatch, one opts out of email.                             | 10 original audience rows, nine still eligible for in-app access and at most eight optional emails. One acknowledgement per member.                          |
+| Helpdesk    | Resident submits ticket as in section 14; manager assigns worker using version 1; stale second update uses version 1. | Create returns ID and due date. Assignment returns version 2. Stale write returns 409 and no second assignment. Notify assignee once.                        |
+| Household   | A-101 owner lives elsewhere. Active tenant and owner both request a visitor decision.                                 | Tenant may decide while pending; nonresident owner receives no authority by title alone. Only one terminal decision.                                         |
+| Booking     | Remaining capacity 2; concurrent requests for 2 and 1 seats.                                                          | At most two seats held. Unsuccessful request receives capacity conflict or waitlist, never an unconfirmed payment demand.                                    |
+| Area charge | Approved 850 sq ft at ₹2.50 per sq ft plus ₹250 fixed, no tax in synthetic case.                                      | Lines 212,500 and 25,000 paise; total 237,500 paise. Preserve unit, rate and basis snapshot.                                                                 |
+| Proration   | ₹3,000 fixed for 30-day month, 15 active days, policy actual calendar days.                                           | ₹1,500 charge. Round per configured line rule; tests include leap February, zero days and vacancy rules.                                                     |
+| Settlement  | ₹3,000 invoice; verified ₹2,000 received; provider later settles ₹1,980 net and ₹20 approved fee.                     | Open ₹1,000; debit bank ₹1,980 and fee ₹20, credit clearing ₹2,000. Repeated notification has no effect. This is a future-provider fixture, not a live call. |
+| Advance     | ₹3,200 paid against ₹3,000 open balance.                                                                              | Apply ₹3,000, recognise ₹200 separately as advance, no negative receivable. Refund or future allocation needs a linked decision.                             |
+| Downgrade   | Complete changes to Essential while M17 booking and a payment remain open.                                            | Preview dependencies, effective timestamp and resolution queue. No new paid booking after expiry; valid pending money can settle once.                       |
 
 **Error envelope:** `{ "error": { "code": "STALE_VERSION", "message": "This record changed. Reload before saving.", "requestId": "req_92", "fields": {} } }`. Stable codes: `AUTH_REQUIRED`, `NOT_ALLOWED`, `NOT_FOUND`, `MODULE_DISABLED`, `DEPENDENCY_MISSING`, `STALE_VERSION`, `INVALID_TRANSITION`, `DUPLICATE_REFERENCE`, `PERIOD_LOCKED`, `LIMIT_REACHED`, `PROVIDER_UNAVAILABLE`. Include machine-readable retry timing where known. Never return private policy detail to unauthorised callers.
 
@@ -660,15 +665,15 @@ Use `/functions/v1/api/v1` as the hosted Supabase Edge API prefix for external H
 
 ## Retention and recovery decisions
 
-| Data | Proposed pilot default, pending legal approval | Owner and release condition |
-|---|---|---|
-| Demo | Browser memory only; discard at reset or reload. No personal data requested. | Product; confirm no network writes or tracking. |
-| Leads | Remove unconverted enquiries 90 days after last contact unless justified otherwise. Keep consent evidence per approved policy. | Sales and privacy lead; documented purpose and withdrawal. |
-| Import files | Discard raw staging within seven days after acceptance or rejection. Keep redacted outcome. | Implementation lead; source owner confirms handoff. |
-| Visitor and parcel metadata | Propose 30 days after closure, except approved incident holds. No identity scans. | Committee and counsel; agree purpose, notice, access and retention before use. |
-| Diagnostics | No raw payloads or identifiers. Target 14 days or shorter available retention. | Engineering; review provider processing location and settings. |
-| Finance, minutes, employment and audit evidence | No arbitrary automatic deletion. Determine legally required periods, hold policy, retrieval and deletion before real import. | CA and counsel must sign the schedule. |
-| Backups | Approved encrypted daily database export on active pilot days and before migrations; include private objects and configuration manifest separately. Limit access and document rotation. | Named custodian; prove restore on isolated environment before any personal data. |
+| Data                                            | Proposed pilot default, pending legal approval                                                                                                                                          | Owner and release condition                                                      |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Demo                                            | Browser memory only; discard at reset or reload. No personal data requested.                                                                                                            | Product; confirm no network writes or tracking.                                  |
+| Leads                                           | Remove unconverted enquiries 90 days after last contact unless justified otherwise. Keep consent evidence per approved policy.                                                          | Sales and privacy lead; documented purpose and withdrawal.                       |
+| Import files                                    | Discard raw staging within seven days after acceptance or rejection. Keep redacted outcome.                                                                                             | Implementation lead; source owner confirms handoff.                              |
+| Visitor and parcel metadata                     | Propose 30 days after closure, except approved incident holds. No identity scans.                                                                                                       | Committee and counsel; agree purpose, notice, access and retention before use.   |
+| Diagnostics                                     | No raw payloads or identifiers. Target 14 days or shorter available retention.                                                                                                          | Engineering; review provider processing location and settings.                   |
+| Finance, minutes, employment and audit evidence | No arbitrary automatic deletion. Determine legally required periods, hold policy, retrieval and deletion before real import.                                                            | CA and counsel must sign the schedule.                                           |
+| Backups                                         | Approved encrypted daily database export on active pilot days and before migrations; include private objects and configuration manifest separately. Limit access and document rotation. | Named custodian; prove restore on isolated environment before any personal data. |
 
 **Continuity.** The zero-cost pilot has no promised SLA or point-in-time recovery. Manual once-daily backup can lose up to a day or more if a run fails. Retain the prior system as authoritative, especially for emergencies and finance. Before a real cutover, independently verify recovery of database, users, object bytes, indexes, policies and provider configuration. Redo privacy deletions after restore, reconcile external outcomes and compare record counts, ledger totals and file hashes. If recovery cannot meet the contracted requirement, defer launch or obtain a separately approved budget.
 
@@ -680,19 +685,19 @@ Use `/functions/v1/api/v1` as the hosted Supabase Edge API prefix for external H
 
 Stages are gates, not schedules. The stage tag in section 27 indicates the first implementation slice, not full commercial readiness. A module may require further work before its entire section 2–8 scope is released. Planned dependencies do not implicitly ship. Work top-down by approved task, not by numerical module ID.
 
-| Task | Depends on | Deliverable | Evidence required before moving on |
-|---|---|---|---|
-| B00 Baseline | None | Inspect repository, record tool versions and current scripts, confirm no paid dependency, define mode boundaries, module registry and contract tests. | Clean local checks and explicit unavailable-provider states. No external provisioning. |
-| B01 Public and demo shell | B00 | Static home, features, plans, services, trust, demo shell, responsive navigation, language-ready labels, fake-data banner and local requirements brief. | Direct route reloads, no unsupported pricing claims, keyboard access and working reset. |
-| B02 First vertical slice | B01 | D-A/D-B fixtures. Tenant reports a spill, supervisor assigns, cleaner submits, supervisor rejects once then accepts, tenant verifies. Observer sees summary only. | State shared across actors, timeline and counts consistent, denied actions tested, no network mutations. **Stop for review here by default.** |
-| B03 Remaining demo | B02 approval | Implement remaining tours in section 9, tier and pack simulator, guest decision, simulated partial payment, audit and portfolio scope. Unbuilt modules clearly marked planned. | Replay every tour twice; reset deterministic; demo bundle independent of real project. |
-| B04 Real foundation | B03, approved Supabase setup | Local and hosted migrations D01–06 as needed, verified identity, MFA, invite approval, context switch, RLS, operator separation, catalogue and audit. | Two-site role tests through real user contexts, migration/restore evidence and verified sender before invitations. |
-| B05 Resident pilot | B04 | M01–05, M07–08 and minimum S01, S03, S05–06. Persist the B02 request workflow without pretending all housekeeping functionality is ready. | Import dry run, notice test, ticket timings, isolated membership expiry, privacy requests and verified no-charge budget. |
-| B06 Service administration | B05 | M06 text version, S02, S04, supported plan changes, quota dashboard, manual support and export. Add uploads only after storage approval. | Downgrade scenario, scoped export, disabled-provider behaviour and service escalation accepted. |
-| B07 Operations | B06 | Stage 2 modules, starting with duty roster and requests, then staff work and free bookings. Online only until offline design decision. | Staff usability trial, manual fallback, correct concurrency and incident status. |
-| B08 Books | B06, CA approval | M23 → M21 → M22 manual → M24 → M28. Run in shadow mode. | Reconciled opening balances, monthly parallel close, no unexplained differences, source evidence and exit test. |
-| B09 Complete | B07 and B08 | Stage 4 operational and finance expansions, governance and community. | Signed category-specific checks, updated fixtures and documentation for each newly available feature. |
-| B10 Optional growth | B09 and individual approval | One stage 5 module at a time. Confirm provider, legal, data and cost eligibility first. | Independent decision for every new paid service, device capability or regulated workflow. |
+| Task                       | Depends on                   | Deliverable                                                                                                                                                                    | Evidence required before moving on                                                                                                            |
+| -------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| B00 Baseline               | None                         | Inspect repository, record tool versions and current scripts, confirm no paid dependency, define mode boundaries, module registry and contract tests.                          | Clean local checks and explicit unavailable-provider states. No external provisioning.                                                        |
+| B01 Public and demo shell  | B00                          | Static home, features, plans, services, trust, demo shell, responsive navigation, language-ready labels, fake-data banner and local requirements brief.                        | Direct route reloads, no unsupported pricing claims, keyboard access and working reset.                                                       |
+| B02 First vertical slice   | B01                          | D-A/D-B fixtures. Tenant reports a spill, supervisor assigns, cleaner submits, supervisor rejects once then accepts, tenant verifies. Observer sees summary only.              | State shared across actors, timeline and counts consistent, denied actions tested, no network mutations. **Stop for review here by default.** |
+| B03 Remaining demo         | B02 approval                 | Implement remaining tours in section 9, tier and pack simulator, guest decision, simulated partial payment, audit and portfolio scope. Unbuilt modules clearly marked planned. | Replay every tour twice; reset deterministic; demo bundle independent of real project.                                                        |
+| B04 Real foundation        | B03, approved Supabase setup | Local and hosted migrations D01–06 as needed, verified identity, MFA, invite approval, context switch, RLS, operator separation, catalogue and audit.                          | Two-site role tests through real user contexts, migration/restore evidence and verified sender before invitations.                            |
+| B05 Resident pilot         | B04                          | M01–05, M07–08 and minimum S01, S03, S05–06. Persist the B02 request workflow without pretending all housekeeping functionality is ready.                                      | Import dry run, notice test, ticket timings, isolated membership expiry, privacy requests and verified no-charge budget.                      |
+| B06 Service administration | B05                          | M06 text version, S02, S04, supported plan changes, quota dashboard, manual support and export. Add uploads only after storage approval.                                       | Downgrade scenario, scoped export, disabled-provider behaviour and service escalation accepted.                                               |
+| B07 Operations             | B06                          | Stage 2 modules, starting with duty roster and requests, then staff work and free bookings. Online only until offline design decision.                                         | Staff usability trial, manual fallback, correct concurrency and incident status.                                                              |
+| B08 Books                  | B06, CA approval             | M23 → M21 → M22 manual → M24 → M28. Run in shadow mode.                                                                                                                        | Reconciled opening balances, monthly parallel close, no unexplained differences, source evidence and exit test.                               |
+| B09 Complete               | B07 and B08                  | Stage 4 operational and finance expansions, governance and community.                                                                                                          | Signed category-specific checks, updated fixtures and documentation for each newly available feature.                                         |
+| B10 Optional growth        | B09 and individual approval  | One stage 5 module at a time. Confirm provider, legal, data and cost eligibility first.                                                                                        | Independent decision for every new paid service, device capability or regulated workflow.                                                     |
 
 **Within-stage order.** Build shared scope and policy before domain UI. For Gate pack supply minimum shift identity without requiring full M14. For Finance pack require M23 posting core for M21 issuance and M22 allocations; use manually approved consumption inputs before M29. For paid facilities require M17, M21–23 and a separately approved payment procedure. M41 additionally requires M12. M42 needs M30. M44 never bypasses source permissions. An optional module remains hidden where prerequisites are not released.
 
@@ -719,7 +724,6 @@ Stages are gates, not schedules. The stage tag in section 27 indicates the first
 # 27. Detailed module work cards
 
 Each ID maps to the catalogue above. `REQ` is the business requirement, `AC1` the minimum outcome, `AC2` additional edge cases. Stage 1B follows 1. Route keys refer to logical resource collections, not unrestricted CRUD. Each event is a domain fact emitted only on its named transition. The actor is a principal user, not an exclusive permission grant. The unchanged global requirements in sections 6, 7, 19 and 22 apply even when not repeated.
-
 
 ## M01 — Property register
 
@@ -1295,15 +1299,15 @@ Build a planning workbook inside M48. Columns: last year budget, actual to date,
 
 Every head has a stable code, name, category, GL mapping, debit/credit treatment, recurrence, eligible pool, payer policy, allocation basis, inclusions, exemptions, effective dates, tax and withholding configuration, late-fee eligibility, cap, proration, rounding and evidence. New custom heads require mapping and review. **Possible does not mean permitted**: state law, society form, registered rules and valid resolutions govern what may be charged. Do not silently shift waived or legally unrecoverable amounts onto other homes.
 
-| Head family | Starter subheads; each independently configurable |
-|---|---|
-| Staff and administration | Manager, guards, housekeeping, gardening, supervisor, payroll contributions, relief staff, office rent, stationery, communication, software, bank charges, audit, accounting, legal and professional fees |
-| Common utilities | Common electricity, demand charges, backup power and diesel, water supplier, tanker, sewage, pumping, internet, solid waste, recycling, municipal costs where recoverable |
-| Regular upkeep | Cleaning supplies, pest control, landscaping, lift service, pumps, plumbing, electrical, gates, common lighting, painting, water treatment, CCTV maintenance, pool and gym service, insurance and AMC charges |
-| Funds and capital | Routine repair provision, major repair fund, sinking/replacement fund, approved corpus contribution, special assessment, project instalments, contingency, authorised deficit recovery |
-| Individual variable | Metered water, electricity, backup use, HVAC, EV charging, private service recharge, additional keys/cards, booked amenities, guest accommodation, locker or additional parking |
-| Policy-dependent | Non-occupancy, transfer or admission fees, moving, renovation, permitted commercial usage, late interest, damage recovery, formally approved penalties and certification fees. Never automatically assume a charge is legal. |
-| Offsets and other income | Approved use of interest, rent, licence income, advertising, rooftop space, trainer hire, scrap proceeds, eligible grants or prior surplus. Only unrestricted, approved amounts offset shared costs. |
+| Head family                    | Starter subheads; each independently configurable                                                                                                                                                                                        |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Staff and administration       | Manager, guards, housekeeping, gardening, supervisor, payroll contributions, relief staff, office rent, stationery, communication, software, bank charges, audit, accounting, legal and professional fees                                |
+| Common utilities               | Common electricity, demand charges, backup power and diesel, water supplier, tanker, sewage, pumping, internet, solid waste, recycling, municipal costs where recoverable                                                                |
+| Regular upkeep                 | Cleaning supplies, pest control, landscaping, lift service, pumps, plumbing, electrical, gates, common lighting, painting, water treatment, CCTV maintenance, pool and gym service, insurance and AMC charges                            |
+| Funds and capital              | Routine repair provision, major repair fund, sinking/replacement fund, approved corpus contribution, special assessment, project instalments, contingency, authorised deficit recovery                                                   |
+| Individual variable            | Metered water, electricity, backup use, HVAC, EV charging, private service recharge, additional keys/cards, booked amenities, guest accommodation, locker or additional parking                                                          |
+| Policy-dependent               | Non-occupancy, transfer or admission fees, moving, renovation, permitted commercial usage, late interest, damage recovery, formally approved penalties and certification fees. Never automatically assume a charge is legal.             |
+| Offsets and other income       | Approved use of interest, rent, licence income, advertising, rooftop space, trainer hire, scrap proceeds, eligible grants or prior surplus. Only unrestricted, approved amounts offset shared costs.                                     |
 | Separate from operating income | Advances, refundable deposits, earnest money, retained amounts, restricted event collections, donations, unallocated receipts, withholding, refunds and disputed sums. Record their actual accounting nature; never treat all as income. |
 
 ## 29.2 Calculation order
@@ -1322,12 +1326,12 @@ A 100-home society forecasts ₹30,00,000 annual operating cost: ₹12,00,000 st
 
 Approved hypothetical split: ₹18,00,000 equal across 100 homes and ₹14,40,000 by 1,00,000 total sq ft. Monthly equal share ₹1,500 per home plus ₹1.20 per sq ft.
 
-| Group | Homes | Area per home | Monthly per home | Annual per home | Monthly subtotal |
-|---|---:|---:|---:|---:|---:|
-| Small | 40 | 800 | ₹2,460 | ₹29,520 | ₹98,400 |
-| Medium | 40 | 1,000 | ₹2,700 | ₹32,400 | ₹1,08,000 |
-| Large | 20 | 1,400 | ₹3,180 | ₹38,160 | ₹63,600 |
-| Total | 100 | 1,00,000 aggregate | — | — | ₹2,70,000 |
+| Group  | Homes |      Area per home | Monthly per home | Annual per home | Monthly subtotal |
+| ------ | ----: | -----------------: | ---------------: | --------------: | ---------------: |
+| Small  |    40 |                800 |           ₹2,460 |         ₹29,520 |          ₹98,400 |
+| Medium |    40 |              1,000 |           ₹2,700 |         ₹32,400 |        ₹1,08,000 |
+| Large  |    20 |              1,400 |           ₹3,180 |         ₹38,160 |          ₹63,600 |
+| Total  |   100 | 1,00,000 aggregate |                — |               — |        ₹2,70,000 |
 
 A 1,000 sq ft home with ₹350 separately metered use, ₹400 previous unpaid principal and ₹500 advance applied owes ₹2,950. New charges are ₹3,050, not ₹2,950. A change of resident must not hide the original debtor. Annual actual-versus-budget difference is reported for approval, not automatically debited.
 
@@ -1361,15 +1365,15 @@ Support defect study, independent scope and bill of quantities, technical review
 
 All reports use society, local cutoff, period, basis, fund, building, cost centre, project, vendor and approval status where applicable. Display generation time, source version, currency, data completeness and applied filters. Export accessible HTML/print and authorised CSV. Committee sees approved summaries, accountant sees drill-down, independent auditor sees locked snapshots, resident sees own statement and published redacted summaries, supplier sees only its account. Never publish individual arrears.
 
-| Report | Minimum columns and reconciliation |
-|---|---|
-| Expense statement | Head, vendor, bill, service month, approved accrual, paid, unpaid, prior month, budget, variance, YTD. Tie recognised costs to expense ledger, not cash payments. |
-| Cash and bank | Opening, receipts, payments, transfers, reversals, closing, unmatched items. Internal transfers cancel in consolidated cash. |
+| Report                            | Minimum columns and reconciliation                                                                                                                                                                   |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Expense statement                 | Head, vendor, bill, service month, approved accrual, paid, unpaid, prior month, budget, variance, YTD. Tie recognised costs to expense ledger, not cash payments.                                    |
+| Cash and bank                     | Opening, receipts, payments, transfers, reversals, closing, unmatched items. Internal transfers cancel in consolidated cash.                                                                         |
 | Maintenance demand and collection | Opening arrears, new demand, credits, receipts applied, reversals, closing outstanding, unapplied advances, current versus historic collections, ageing. Show denominator for collection percentage. |
-| Payables | Opening obligations, approved bills, credit notes, payments applied, non-cash settlements, retentions, closing dues, next due date and exceptions. Reconcile subledger to controls. |
-| Budget and major works | Original, revisions, actual, remaining open orders, remaining budget, forecast cost, overrun, approvals and funding. |
-| Funds and deposits | Opening balance, contributions, restrictions, application, refunds, held deposits, maturity, closing. Separate event, trainer, contractor and resident balances. |
-| Governance and service | Pending NOCs, member changes, attendance, repairs, AMC due/missed, amenity occupancy, grievances, committee actions, compliance dates and response times. No personal detail in public extracts. |
+| Payables                          | Opening obligations, approved bills, credit notes, payments applied, non-cash settlements, retentions, closing dues, next due date and exceptions. Reconcile subledger to controls.                  |
+| Budget and major works            | Original, revisions, actual, remaining open orders, remaining budget, forecast cost, overrun, approvals and funding.                                                                                 |
+| Funds and deposits                | Opening balance, contributions, restrictions, application, refunds, held deposits, maturity, closing. Separate event, trainer, contractor and resident balances.                                     |
+| Governance and service            | Pending NOCs, member changes, attendance, repairs, AMC due/missed, amenity occupancy, grievances, committee actions, compliance dates and response times. No personal detail in public extracts.     |
 
 Close sequence: lock source cutoff → review unbilled work and readings → match bank and cash → verify advances, retentions and refunds → review tax, accruals and prepayments → reconcile subledgers and trial balance → approve exceptions → freeze report set → publish permitted summaries. A correction produces a linked new version; reports remain reproducible.
 
@@ -1379,13 +1383,13 @@ Close sequence: lock source cutoff → review unbilled work and readings → mat
 
 ## M51 relationship changes
 
-| Scenario | Before effective date | At and after effective date |
-|---|---|---|
-| New tenant or renewal | Verify owner authority, lease dates, household, permitted documents, move rules, meter baseline and society-held deposit. | Activate only approved household and dates. Renewal preserves history, not a second simultaneous bill. |
-| Tenant A → tenant B | Inspect, capture final reading, settle society deposits separately from private rental deposits, resolve future guests, bookings, helpers, parcels and vehicle tags. | End A's grants exactly at cutoff. B gets a fresh household and no previous chats, visits or bills. Owner relationship continues. Outstanding personal receipts remain separately accessible. |
-| Owner A → owner B | Verify transfer authority via authorised reviewers, date, shares, transfer checklist, dues statement, disputed liabilities, signed settlement and records to retain. | Close old ownership and open new shares atomically. Do not treat a move or NOC as proof of title. Existing tenancy is reviewed, not automatically evicted. Preserve prior liable party unless valid reassignment is recorded. |
-| Joint change, inheritance or disputed succession | Record restricted evidence and a reviewer. Do not infer title from nomination, kinship or payment. | Keep contested rights pending until authorised decision. Preserve uncontroversial rights and complete the dated share chain. |
-| Vacant, investor-held or unsold home | Record responsible party and vacancy dates. | Apply approved vacant-unit charge rules. No fictitious occupants, visitors or voting rights. |
+| Scenario                                         | Before effective date                                                                                                                                                | At and after effective date                                                                                                                                                                                                   |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New tenant or renewal                            | Verify owner authority, lease dates, household, permitted documents, move rules, meter baseline and society-held deposit.                                            | Activate only approved household and dates. Renewal preserves history, not a second simultaneous bill.                                                                                                                        |
+| Tenant A → tenant B                              | Inspect, capture final reading, settle society deposits separately from private rental deposits, resolve future guests, bookings, helpers, parcels and vehicle tags. | End A's grants exactly at cutoff. B gets a fresh household and no previous chats, visits or bills. Owner relationship continues. Outstanding personal receipts remain separately accessible.                                  |
+| Owner A → owner B                                | Verify transfer authority via authorised reviewers, date, shares, transfer checklist, dues statement, disputed liabilities, signed settlement and records to retain. | Close old ownership and open new shares atomically. Do not treat a move or NOC as proof of title. Existing tenancy is reviewed, not automatically evicted. Preserve prior liable party unless valid reassignment is recorded. |
+| Joint change, inheritance or disputed succession | Record restricted evidence and a reviewer. Do not infer title from nomination, kinship or payment.                                                                   | Keep contested rights pending until authorised decision. Preserve uncontroversial rights and complete the dated share chain.                                                                                                  |
+| Vacant, investor-held or unsold home             | Record responsible party and vacancy dates.                                                                                                                          | Apply approved vacant-unit charge rules. No fictitious occupants, visitors or voting rights.                                                                                                                                  |
 
 Move workflow: lift and loading slot, contractor and vehicle details, refundable deposit terms, condition checklist, damage evidence, keys and devices, last reading, forwarding contact permission, release or appeal. Schedule precisely one prorated total where policy allows. Test transfer on month-end, simultaneous owner/tenant changes, backdated corrections, cancelled move and overlapping claims.
 
@@ -1448,11 +1452,11 @@ Support clubhouse, party lawn, guest rooms, sports courts, pool, gym, co-working
 
 **Two distinct agreements are mandatory for the trainer model:**
 
-| Relationship | Creditor and payer | What the society system records |
-|---|---|---|
-| Yoga, dance, music, tuition or sports class | Trainer charges participating household directly | Terms, enrolment, optional trainer-recorded status with consent, attendance and cancellation. No society receivable, revenue, wallet or automatic maintenance recharge. |
-| Venue usage | Society invoices trainer or academy | Approved contract, actual or reserved sessions per policy, amount, tax profile, deposit, cancellation credit, verified settlement and outstanding balance. Commercial party need not own a flat. |
-| Optional society-sponsored activity | Trainer invoices society under a separate approved procurement contract | Supplier bill and approved funding source. Any participant fee needs separate authority, receipt and accounting. Never silently switch to this model. |
+| Relationship                                | Creditor and payer                                                      | What the society system records                                                                                                                                                                  |
+| ------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Yoga, dance, music, tuition or sports class | Trainer charges participating household directly                        | Terms, enrolment, optional trainer-recorded status with consent, attendance and cancellation. No society receivable, revenue, wallet or automatic maintenance recharge.                          |
+| Venue usage                                 | Society invoices trainer or academy                                     | Approved contract, actual or reserved sessions per policy, amount, tax profile, deposit, cancellation credit, verified settlement and outstanding balance. Commercial party need not own a flat. |
+| Optional society-sponsored activity         | Trainer invoices society under a separate approved procurement contract | Supplier bill and approved funding source. Any participant fee needs separate authority, receipt and accounting. Never silently switch to this model.                                            |
 
 Trainer applies → review credentials, insurance and supervision terms → sign agreement → reserve recurring series → resolve individual conflicts → invite eligible members → obtain guardian approval where needed → enrol, waitlist and record attendance → confirm sessions delivered or cancelled → generate trainer venue statement → settle, review and renew. Participant data limited to enrolled roster and necessary fields. Do not expose family details to other participants. Trial classes, drop-ins, substitutions, pauses and make-up sessions must respect capacity and access dates.
 
@@ -1475,129 +1479,129 @@ Each row is an editable obligation, not a fixed deadline. The companion CSV incl
 
 ## Shift
 
-| ID · modules | Trigger · owner | Work | Closure and exception |
-|---|---|---|---|
-| OP001 · M13 M14 | Start and end · Shift supervisor | Confirm roster, relief, device readiness and unresolved incidents | Signed handover with named receiver. Missing relief to duty manager. |
-| OP002 · M09 M20 M54 | Opening · Guard | Check pending guest requests and expected contractors, movers and group attendees | Current desk queue with expiry times. Expired permissions to host. |
-| OP003 · M09 M11 | Throughout · Guard | Record guests, cabs, delivery riders, scheduled workers and departures | Event log and outstanding departures. Unresolved requests to host or supervisor. |
-| OP004 · M10 | Each handoff · Guard | Accept permitted parcels, notify homes, hand over or return | Custody trail and acknowledgement. Mismatch or damage to incident desk. |
-| OP005 · M10 M12 M62 | Closing · Guard | Review unclaimed parcels, misplaced keys, lost property and open vehicle issues | Transfer inventory accepted by next shift. Discrepancy to supervisor. |
-| OP006 · M15 | Each round · Housekeeping lead | Assign zones, check common areas and restrooms, inspect and reopen failed work | Versioned checklist and inspection. Overdue round to manager. |
+| ID · modules        | Trigger · owner                  | Work                                                                              | Closure and exception                                                            |
+| ------------------- | -------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| OP001 · M13 M14     | Start and end · Shift supervisor | Confirm roster, relief, device readiness and unresolved incidents                 | Signed handover with named receiver. Missing relief to duty manager.             |
+| OP002 · M09 M20 M54 | Opening · Guard                  | Check pending guest requests and expected contractors, movers and group attendees | Current desk queue with expiry times. Expired permissions to host.               |
+| OP003 · M09 M11     | Throughout · Guard               | Record guests, cabs, delivery riders, scheduled workers and departures            | Event log and outstanding departures. Unresolved requests to host or supervisor. |
+| OP004 · M10         | Each handoff · Guard             | Accept permitted parcels, notify homes, hand over or return                       | Custody trail and acknowledgement. Mismatch or damage to incident desk.          |
+| OP005 · M10 M12 M62 | Closing · Guard                  | Review unclaimed parcels, misplaced keys, lost property and open vehicle issues   | Transfer inventory accepted by next shift. Discrepancy to supervisor.            |
+| OP006 · M15         | Each round · Housekeeping lead   | Assign zones, check common areas and restrooms, inspect and reopen failed work    | Versioned checklist and inspection. Overdue round to manager.                    |
 
 ## Daily
 
-| ID · modules | Trigger · owner | Work | Closure and exception |
-|---|---|---|---|
-| OP007 · M14 | Morning · Facility manager | Confirm attendance, absences, substitutes and critical staffing | Coverage exceptions resolved or assigned. Shortfall to contractor supervisor. |
-| OP008 · M29 M40 M60 | Morning and evening · Utility operator | Record water levels, supply interruptions, tanker deliveries and consumption | Source log, delivery proof and reading delta. Low supply or anomalous use to manager. |
-| OP009 · M18 M60 | Scheduled rounds · Facility supervisor | Review service status of lifts, pumps, lighting, generator and common equipment | Availability log and vendor tickets. Outage to qualified service provider. |
-| OP010 · M15 M60 | Collection windows · Housekeeping lead | Confirm waste segregation, collection, composting and missed pickups | Collection register. Missed pickup to contractor. |
-| OP011 · M17 M54 | Opening and closing · Amenity caretaker | Check clubhouse, gym, pool and shared rooms against reservations and condition | Opening status, attendance and closure checklist. Damage to inspection queue. |
-| OP012 · M05 M16 M49 | Business hours · Helpdesk manager | Triage private repairs and common-area complaints; assign plumber, electrician or other trade | Named assignee, liability and due time. Unassigned urgent items to manager. |
-| OP013 · M16 M19 | After each job · Technician | Record work performed, parts used, sign-off and remaining defects | Completion note and stock movement. Disputed outcome to independent reviewer. |
-| OP014 · M02 M55 | Afternoon · Secretary | Process pending occupancy reviews, NOC applications, resident questions and permit requests | Decision or dated deficiency request. Overdue item to alternate approver. |
-| OP015 · M22 M24 | Closing · Cashier | Record bank references, cheques, petty cash and counter collections | Numbered provisional entries and cash count. Difference to independent treasurer. |
-| OP016 · M22 M24 | Closing · Treasurer | Match verified collections, advances and bank movements; review exceptions | Daily reconciliation batch. Unidentified money to suspense. |
-| OP017 · M13 M45 | Closing · Operations manager | Review incidents, missed notifications, urgent repairs and outstanding commitments | Open actions with named next owner. P0 to committee contact. |
+| ID · modules        | Trigger · owner                         | Work                                                                                          | Closure and exception                                                                 |
+| ------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| OP007 · M14         | Morning · Facility manager              | Confirm attendance, absences, substitutes and critical staffing                               | Coverage exceptions resolved or assigned. Shortfall to contractor supervisor.         |
+| OP008 · M29 M40 M60 | Morning and evening · Utility operator  | Record water levels, supply interruptions, tanker deliveries and consumption                  | Source log, delivery proof and reading delta. Low supply or anomalous use to manager. |
+| OP009 · M18 M60     | Scheduled rounds · Facility supervisor  | Review service status of lifts, pumps, lighting, generator and common equipment               | Availability log and vendor tickets. Outage to qualified service provider.            |
+| OP010 · M15 M60     | Collection windows · Housekeeping lead  | Confirm waste segregation, collection, composting and missed pickups                          | Collection register. Missed pickup to contractor.                                     |
+| OP011 · M17 M54     | Opening and closing · Amenity caretaker | Check clubhouse, gym, pool and shared rooms against reservations and condition                | Opening status, attendance and closure checklist. Damage to inspection queue.         |
+| OP012 · M05 M16 M49 | Business hours · Helpdesk manager       | Triage private repairs and common-area complaints; assign plumber, electrician or other trade | Named assignee, liability and due time. Unassigned urgent items to manager.           |
+| OP013 · M16 M19     | After each job · Technician             | Record work performed, parts used, sign-off and remaining defects                             | Completion note and stock movement. Disputed outcome to independent reviewer.         |
+| OP014 · M02 M55     | Afternoon · Secretary                   | Process pending occupancy reviews, NOC applications, resident questions and permit requests   | Decision or dated deficiency request. Overdue item to alternate approver.             |
+| OP015 · M22 M24     | Closing · Cashier                       | Record bank references, cheques, petty cash and counter collections                           | Numbered provisional entries and cash count. Difference to independent treasurer.     |
+| OP016 · M22 M24     | Closing · Treasurer                     | Match verified collections, advances and bank movements; review exceptions                    | Daily reconciliation batch. Unidentified money to suspense.                           |
+| OP017 · M13 M45     | Closing · Operations manager            | Review incidents, missed notifications, urgent repairs and outstanding commitments            | Open actions with named next owner. P0 to committee contact.                          |
 
 ## Weekly
 
-| ID · modules | Trigger · owner | Work | Closure and exception |
-|---|---|---|---|
-| OP018 · M30 M31 M45 | First working day · Secretary | Review overdue decisions, committee actions, permits and grievance appeals | Ageing list and assignments. Stalled actions to chair. |
-| OP019 · M18 M46 | First working day · Facility manager | Plan upcoming preventive work, planned outages, vendors and resident communications | Approved maintenance calendar. Missed service to contract owner. |
-| OP020 · M14 | Roster cutoff · Staff supervisor | Publish shifts, replacements, weekly offs and holiday coverage | Acknowledged roster. Unfilled shifts to facility manager. |
-| OP021 · M19 M25 | Stock day · Storekeeper | Count consumables, reorder below minimum, reconcile parts and review expiry | Stock variance and requisitions. Unexplained loss to treasurer. |
-| OP022 · M21 M22 | Collections review · Accountant | Review aged receivables, disputed dues, payment plans and failed payments privately | Follow-up log and reminders. Unresolved hardship cases to authorised panel. |
-| OP023 · M17 M53 M54 | Booking review · Amenity coordinator | Review recurring classes, maintenance blocks, waitlists, event clashes and deposits | Upcoming confirmed calendar. Conflicts to venue manager. |
-| OP024 · M16 M46 M47 | Service review · Manager | Review repeat repairs, contractor SLA, housekeeping quality and resident feedback | Corrective actions by vendor. Persistent failure to procurement. |
-| OP025 · M16 M60 | Site inspection · Facilities lead | Record common-area hazards, blocked accessible routes, water leaks, pests and nuisance complaints | Defect register and assigned owner. Serious issue to qualified professional. |
-| OP026 · M08 S05 | Privacy review · Privacy lead | Review stale invitations, pending rights requests, expiring delegated access and holds | Exception register. Urgent deadlines to secretary. |
-| OP027 · M25 M47 | Procurement review · Treasurer | Review open quotations, partial receipts, pending certificates and unpaid suppliers | Purchasing exceptions. Blocked invoices to budget owner. |
+| ID · modules        | Trigger · owner                      | Work                                                                                              | Closure and exception                                                        |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| OP018 · M30 M31 M45 | First working day · Secretary        | Review overdue decisions, committee actions, permits and grievance appeals                        | Ageing list and assignments. Stalled actions to chair.                       |
+| OP019 · M18 M46     | First working day · Facility manager | Plan upcoming preventive work, planned outages, vendors and resident communications               | Approved maintenance calendar. Missed service to contract owner.             |
+| OP020 · M14         | Roster cutoff · Staff supervisor     | Publish shifts, replacements, weekly offs and holiday coverage                                    | Acknowledged roster. Unfilled shifts to facility manager.                    |
+| OP021 · M19 M25     | Stock day · Storekeeper              | Count consumables, reorder below minimum, reconcile parts and review expiry                       | Stock variance and requisitions. Unexplained loss to treasurer.              |
+| OP022 · M21 M22     | Collections review · Accountant      | Review aged receivables, disputed dues, payment plans and failed payments privately               | Follow-up log and reminders. Unresolved hardship cases to authorised panel.  |
+| OP023 · M17 M53 M54 | Booking review · Amenity coordinator | Review recurring classes, maintenance blocks, waitlists, event clashes and deposits               | Upcoming confirmed calendar. Conflicts to venue manager.                     |
+| OP024 · M16 M46 M47 | Service review · Manager             | Review repeat repairs, contractor SLA, housekeeping quality and resident feedback                 | Corrective actions by vendor. Persistent failure to procurement.             |
+| OP025 · M16 M60     | Site inspection · Facilities lead    | Record common-area hazards, blocked accessible routes, water leaks, pests and nuisance complaints | Defect register and assigned owner. Serious issue to qualified professional. |
+| OP026 · M08 S05     | Privacy review · Privacy lead        | Review stale invitations, pending rights requests, expiring delegated access and holds            | Exception register. Urgent deadlines to secretary.                           |
+| OP027 · M25 M47     | Procurement review · Treasurer       | Review open quotations, partial receipts, pending certificates and unpaid suppliers               | Purchasing exceptions. Blocked invoices to budget owner.                     |
 
 ## Monthly
 
-| ID · modules | Trigger · owner | Work | Closure and exception |
-|---|---|---|---|
-| OP028 · M29 | Before billing cutoff · Meter coordinator | Close readings, verify replacements and estimates, review abnormal consumption | Approved meter snapshot. Missing basis to finance reviewer. |
-| OP029 · M02 M12 M51 | Before billing cutoff · Secretary | Confirm ownership, tenancy, liable parties, slot changes and unit classifications | Dated register snapshot. Contested changes held for review. |
-| OP030 · M21 M48 | Billing day · Accountant | Generate maintenance preview, validate variable items, tax profile, credits and prior balances | Variance report against approved schedule. Material variance to independent approver. |
-| OP031 · M21 M23 | After approval · Treasurer | Issue invoices, publish statements and open payment window | Invoice register reconciled to ledger. Posting mismatch blocks issue. |
-| OP032 · M21 M22 M31 | Due date plus approved grace · Accountant | Review overdue accounts, bounced instruments, waivers, interest and notices | Reasoned adjustment and follow-up file. Contested charges to appeals reviewer. |
-| OP033 · M14 M43 | Timesheet cutoff · Supervisor | Approve attendance, overtime, substitutions and contractor service deficiencies | Locked timesheets. Disputes to HR or vendor lead. |
-| OP034 · M25 M47 | Supplier cutoff · Accounts payable clerk | Collect bills from security, cleaning, utilities, AMCs, repairs and other suppliers | Matched invoices and accrued missing bills. Duplicate or mismatch to procurement. |
-| OP035 · M24 M47 | Payment cycle · Treasurer | Review approved supplier obligations, due dates, withholding, retentions and advances | Authorised batch, verified payment evidence and remittances. Unverified payments remain outstanding. |
-| OP036 · M24 M53 | Final working day · Accountant | Reconcile bank, cash, settlements, advances, refundable deposits and restricted funds | Reconciliation statements and unmatched list. Unexplained balance to CA. |
-| OP037 · M23 M50 | Close plus review window · CA | Book approved accruals, prepayments, depreciation, reversals and provisions | Adjusted trial balance. Unbalanced journal blocks close. |
-| OP038 · M50 | After ledger review · Treasurer | Generate expenses by vendor, head, fund, cost centre, project and budget versus actual | Committee finance pack and resident-safe summary. Inconsistent report totals to CA. |
-| OP039 · M23 M28 M50 | After review · Independent approver | Approve close checklist and lock period | Immutable close version. Open exceptions require explicit disposition. |
-| OP040 · M30 | Committee meeting · Secretary | Prepare agenda, attendance, decisions, minutes and completion follow-up | Approved minutes and action register. No quorum to reschedule. |
-| OP041 · M46 M59 | Contract review · Manager | Review AMC visits, vendor penalties, renewals, insurance and permit deadlines | Forward obligation register. Lapse risk to committee. |
-| OP042 · M54 | Class cycle · Venue manager | Reconcile trainer room hours, cancellations, usage invoices and deposits | Trainer account statement separate from student fees. Disputed sessions to programme lead. |
-| OP043 · M53 | Event close review · Event treasurer | Reconcile donations, sponsorships, ticket sales, refunds and unused balances | Fund-specific summary. Restricted surplus to committee decision. |
-| OP044 · M50 M60 | Operations review · Manager | Publish anonymised ticket performance, downtime, utility trends and unresolved work | Monthly operations pack. Missed targets to responsible lead. |
-| OP045 · M27 M59 | Compliance calendar · CA | Review applicable filings, tax deposits, payroll obligations and evidence dates | Receipt or documented not-applicable decision. Due obligation to accountable officer. |
+| ID · modules        | Trigger · owner                           | Work                                                                                           | Closure and exception                                                                                |
+| ------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| OP028 · M29         | Before billing cutoff · Meter coordinator | Close readings, verify replacements and estimates, review abnormal consumption                 | Approved meter snapshot. Missing basis to finance reviewer.                                          |
+| OP029 · M02 M12 M51 | Before billing cutoff · Secretary         | Confirm ownership, tenancy, liable parties, slot changes and unit classifications              | Dated register snapshot. Contested changes held for review.                                          |
+| OP030 · M21 M48     | Billing day · Accountant                  | Generate maintenance preview, validate variable items, tax profile, credits and prior balances | Variance report against approved schedule. Material variance to independent approver.                |
+| OP031 · M21 M23     | After approval · Treasurer                | Issue invoices, publish statements and open payment window                                     | Invoice register reconciled to ledger. Posting mismatch blocks issue.                                |
+| OP032 · M21 M22 M31 | Due date plus approved grace · Accountant | Review overdue accounts, bounced instruments, waivers, interest and notices                    | Reasoned adjustment and follow-up file. Contested charges to appeals reviewer.                       |
+| OP033 · M14 M43     | Timesheet cutoff · Supervisor             | Approve attendance, overtime, substitutions and contractor service deficiencies                | Locked timesheets. Disputes to HR or vendor lead.                                                    |
+| OP034 · M25 M47     | Supplier cutoff · Accounts payable clerk  | Collect bills from security, cleaning, utilities, AMCs, repairs and other suppliers            | Matched invoices and accrued missing bills. Duplicate or mismatch to procurement.                    |
+| OP035 · M24 M47     | Payment cycle · Treasurer                 | Review approved supplier obligations, due dates, withholding, retentions and advances          | Authorised batch, verified payment evidence and remittances. Unverified payments remain outstanding. |
+| OP036 · M24 M53     | Final working day · Accountant            | Reconcile bank, cash, settlements, advances, refundable deposits and restricted funds          | Reconciliation statements and unmatched list. Unexplained balance to CA.                             |
+| OP037 · M23 M50     | Close plus review window · CA             | Book approved accruals, prepayments, depreciation, reversals and provisions                    | Adjusted trial balance. Unbalanced journal blocks close.                                             |
+| OP038 · M50         | After ledger review · Treasurer           | Generate expenses by vendor, head, fund, cost centre, project and budget versus actual         | Committee finance pack and resident-safe summary. Inconsistent report totals to CA.                  |
+| OP039 · M23 M28 M50 | After review · Independent approver       | Approve close checklist and lock period                                                        | Immutable close version. Open exceptions require explicit disposition.                               |
+| OP040 · M30         | Committee meeting · Secretary             | Prepare agenda, attendance, decisions, minutes and completion follow-up                        | Approved minutes and action register. No quorum to reschedule.                                       |
+| OP041 · M46 M59     | Contract review · Manager                 | Review AMC visits, vendor penalties, renewals, insurance and permit deadlines                  | Forward obligation register. Lapse risk to committee.                                                |
+| OP042 · M54         | Class cycle · Venue manager               | Reconcile trainer room hours, cancellations, usage invoices and deposits                       | Trainer account statement separate from student fees. Disputed sessions to programme lead.           |
+| OP043 · M53         | Event close review · Event treasurer      | Reconcile donations, sponsorships, ticket sales, refunds and unused balances                   | Fund-specific summary. Restricted surplus to committee decision.                                     |
+| OP044 · M50 M60     | Operations review · Manager               | Publish anonymised ticket performance, downtime, utility trends and unresolved work            | Monthly operations pack. Missed targets to responsible lead.                                         |
+| OP045 · M27 M59     | Compliance calendar · CA                  | Review applicable filings, tax deposits, payroll obligations and evidence dates                | Receipt or documented not-applicable decision. Due obligation to accountable officer.                |
 
 ## Quarterly
 
-| ID · modules | Trigger · owner | Work | Closure and exception |
-|---|---|---|---|
-| OP046 · M26 M48 | Quarter close · Committee | Compare actuals and commitments with annual plan; forecast remaining cash and reserve needs | Reforecast and variance decisions. Shortfall to approved revision process. |
-| OP047 · M46 M47 | Quarter close · Facility manager | Rate suppliers against delivery, quality, attendance and contract terms | Scorecard and corrective plan. Underperformance to renewal panel. |
-| OP048 · M18 M19 M62 | Quarter close · Inventory custodian | Verify physical assets, tools, keys and stock against register | Signed discrepancies and disposal requests. Missing items to independent review. |
-| OP049 · M08 S05 | Quarter close · Privacy lead | Review privileged users, leavers, audit exports, retention and backup restoration evidence | Access attestation and restore report. Unresolved access to responsible admin. |
-| OP050 · M59 | Review meeting · Chair | Review disputes, insurance claims, legal notices and counsel deadlines | Confidential action register. Deadline risk to counsel. |
-| OP051 · M24 M26 | Review meeting · Treasurer | Review reserve coverage, investment maturities and fixed-deposit interest | Investment and liquidity report. Maturity actions to authorised signers. |
+| ID · modules        | Trigger · owner                     | Work                                                                                        | Closure and exception                                                            |
+| ------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| OP046 · M26 M48     | Quarter close · Committee           | Compare actuals and commitments with annual plan; forecast remaining cash and reserve needs | Reforecast and variance decisions. Shortfall to approved revision process.       |
+| OP047 · M46 M47     | Quarter close · Facility manager    | Rate suppliers against delivery, quality, attendance and contract terms                     | Scorecard and corrective plan. Underperformance to renewal panel.                |
+| OP048 · M18 M19 M62 | Quarter close · Inventory custodian | Verify physical assets, tools, keys and stock against register                              | Signed discrepancies and disposal requests. Missing items to independent review. |
+| OP049 · M08 S05     | Quarter close · Privacy lead        | Review privileged users, leavers, audit exports, retention and backup restoration evidence  | Access attestation and restore report. Unresolved access to responsible admin.   |
+| OP050 · M59         | Review meeting · Chair              | Review disputes, insurance claims, legal notices and counsel deadlines                      | Confidential action register. Deadline risk to counsel.                          |
+| OP051 · M24 M26     | Review meeting · Treasurer          | Review reserve coverage, investment maturities and fixed-deposit interest                   | Investment and liquidity report. Maturity actions to authorised signers.         |
 
 ## Periodic
 
-| ID · modules | Trigger · owner | Work | Closure and exception |
-|---|---|---|---|
-| OP052 · M59 M60 | As prescribed · Compliance officer | Schedule applicable inspections and certifications for lifts, fire safety, electrical systems, water quality and waste facilities | Professional certificate and next due date. Expired certificate to committee. |
-| OP053 · M46 | Contract interval · Facility manager | Arrange tank cleaning, pest control, servicing and periodic professional inspections | Vendor service report and acceptance. Missing evidence to AMC owner. |
-| OP054 · M57 M60 | Before local monsoon · Facility lead | Coordinate drainage, waterproofing, roof and common-area inspections by qualified parties | Seasonal readiness checklist and defect plan. Required capital work to project review. |
-| OP055 · M60 | Before local summer · Manager | Forecast water, electricity, backup supply and cooling capacity requirements | Approved seasonal supply plan. Shortage risk to committee. |
-| OP056 · M07 M59 | Policy schedule · Secretary | Plan accessibility and emergency readiness reviews, contact verification and awareness sessions | Attendance and remediation tracker. Failed readiness to responsible professionals. |
-| OP057 · M61 | Rent or contract anniversary · Manager | Review common-space rentals, advertising rights, licences and escalation clauses | Revised billing instruction or expiry. Missing renewal to legal review. |
+| ID · modules    | Trigger · owner                        | Work                                                                                                                              | Closure and exception                                                                  |
+| --------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| OP052 · M59 M60 | As prescribed · Compliance officer     | Schedule applicable inspections and certifications for lifts, fire safety, electrical systems, water quality and waste facilities | Professional certificate and next due date. Expired certificate to committee.          |
+| OP053 · M46     | Contract interval · Facility manager   | Arrange tank cleaning, pest control, servicing and periodic professional inspections                                              | Vendor service report and acceptance. Missing evidence to AMC owner.                   |
+| OP054 · M57 M60 | Before local monsoon · Facility lead   | Coordinate drainage, waterproofing, roof and common-area inspections by qualified parties                                         | Seasonal readiness checklist and defect plan. Required capital work to project review. |
+| OP055 · M60     | Before local summer · Manager          | Forecast water, electricity, backup supply and cooling capacity requirements                                                      | Approved seasonal supply plan. Shortage risk to committee.                             |
+| OP056 · M07 M59 | Policy schedule · Secretary            | Plan accessibility and emergency readiness reviews, contact verification and awareness sessions                                   | Attendance and remediation tracker. Failed readiness to responsible professionals.     |
+| OP057 · M61     | Rent or contract anniversary · Manager | Review common-space rentals, advertising rights, licences and escalation clauses                                                  | Revised billing instruction or expiry. Missing renewal to legal review.                |
 
 ## Annual
 
-| ID · modules | Trigger · owner | Work | Closure and exception |
-|---|---|---|---|
-| OP058 · M48 | Before budget season · Treasurer | Collect prior actuals, forecast contracts, staffing, utilities, lifecycle works and other income | Proposed annual expense and funding model. Missing assumptions to department owners. |
-| OP059 · M26 M48 | Before fiscal start · Committee | Approve head-wise costs, reserve funding, allocation policies and collection frequency | Signed budget and unit schedule. No approval leaves draft only. |
-| OP060 · M23 M27 | Fiscal opening · Accountant | Check opening balances, invoice numbering, carry-forwards, tax profile and period calendar | Opening reconciliation signed. Variance blocks new-year close readiness. |
-| OP061 · M28 M50 | Year end · CA | Prepare financial statements, fund schedules, bank confirmations, ageing and audit evidence | Signed financial package. Audit qualifications to action register. |
-| OP062 · M30 M52 M59 | As required · Secretary | Arrange AGM, audited accounts circulation, nominations if due, resolutions and filings | Meeting evidence and submission receipts. Missed statutory deadline to counsel. |
-| OP063 · M55 | Policy anniversary · Committee | Review bylaws, fee policies, delegation limits, vendor thresholds and privacy notices | Versioned approved policy set. Unapproved changes remain drafts. |
-| OP064 · M46 M59 S02 | Renewal window · Manager | Review property insurance, contract renewals, certificates, subscriptions and supplier due diligence | Renewal decisions and coverage register. Coverage gap to chair. |
-| OP065 · M57 M26 | Asset planning · Engineer or consultant | Assess planned major repairs and reserve adequacy, compare repair versus replacement | Condition report and multiyear capital plan. Funding gap to committee. |
-| OP066 · M02 M52 M58 | Membership review · Secretary | Validate ownership, occupancy, parking, voting register and opt-in emergency contact records | Confirmed register with disputes separated. Contested entries to reviewer. |
+| ID · modules        | Trigger · owner                         | Work                                                                                                 | Closure and exception                                                                |
+| ------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| OP058 · M48         | Before budget season · Treasurer        | Collect prior actuals, forecast contracts, staffing, utilities, lifecycle works and other income     | Proposed annual expense and funding model. Missing assumptions to department owners. |
+| OP059 · M26 M48     | Before fiscal start · Committee         | Approve head-wise costs, reserve funding, allocation policies and collection frequency               | Signed budget and unit schedule. No approval leaves draft only.                      |
+| OP060 · M23 M27     | Fiscal opening · Accountant             | Check opening balances, invoice numbering, carry-forwards, tax profile and period calendar           | Opening reconciliation signed. Variance blocks new-year close readiness.             |
+| OP061 · M28 M50     | Year end · CA                           | Prepare financial statements, fund schedules, bank confirmations, ageing and audit evidence          | Signed financial package. Audit qualifications to action register.                   |
+| OP062 · M30 M52 M59 | As required · Secretary                 | Arrange AGM, audited accounts circulation, nominations if due, resolutions and filings               | Meeting evidence and submission receipts. Missed statutory deadline to counsel.      |
+| OP063 · M55         | Policy anniversary · Committee          | Review bylaws, fee policies, delegation limits, vendor thresholds and privacy notices                | Versioned approved policy set. Unapproved changes remain drafts.                     |
+| OP064 · M46 M59 S02 | Renewal window · Manager                | Review property insurance, contract renewals, certificates, subscriptions and supplier due diligence | Renewal decisions and coverage register. Coverage gap to chair.                      |
+| OP065 · M57 M26     | Asset planning · Engineer or consultant | Assess planned major repairs and reserve adequacy, compare repair versus replacement                 | Condition report and multiyear capital plan. Funding gap to committee.               |
+| OP066 · M02 M52 M58 | Membership review · Secretary           | Validate ownership, occupancy, parking, voting register and opt-in emergency contact records         | Confirmed register with disputes separated. Contested entries to reviewer.           |
 
 ## Ad hoc
 
-| ID · modules | Trigger · owner | Work | Closure and exception |
-|---|---|---|---|
-| OP067 · M20 M51 | New lease, renewal or exit · Manager | Verify tenant, coordinate moving slot, condition report, reading, dues and return of society deposits | Closed old relationship and new term. Overlapping claim to independent review. |
-| OP068 · M51 | Sale, gift, inheritance or joint change · Secretary | Verify authority and documents, review liabilities, approve title-record update and revise future billing | Dated ownership chain and handover receipt. Unresolved succession to legal review. |
-| OP069 · M42 M52 | Election or vacancy · Returning officer | Freeze electoral roll, manage nominations, objections, ballot, result and challenge window | Certified result and effective appointments. Disputed process to independent authority. |
-| OP070 · M56 | Committee term change · Outgoing and incoming officers | Transfer documents, bank mandates, assets, permissions, contracts, disputes and open decisions | Dual-signed handover manifest. Missing signatory to authorised escalation. |
-| OP071 · M32 M52 | Member consultation · Secretary | Run poll, collect suggestions, show permitted results and record committee response | Non-binding outcome and follow-up. Binding matter to proper resolution. |
-| OP072 · M53 | Event proposed · Event lead | Approve budget, venue, volunteers, contributions, vendors and settlement rules | Approved event plan and final accounts. Unfunded spend to sponsor. |
-| OP073 · M54 | Trainer applies · Programme coordinator | Approve credentials, venue terms, timetable, fees, cancellation and capacity | Signed programme and session schedule. Conflicting slots to venue review. |
-| OP074 · M17 M54 | Clubhouse request · Member | Reserve hall, select paid extras, record deposit and pre/post inspection | Final invoice, refund and release. Damage dispute to reviewer. |
-| OP075 · M49 | Private service call · Resident | Request trade service, approve estimate, track work and dispute or accept bill | Private service record and warranty. Common-property issue to manager. |
-| OP076 · M57 M47 | Common repair or major works · Project owner | Scope defect, approve cap, obtain bids, order work, certify milestones and release retention | Final cost and warranty record. Variation to independent approval. |
-| OP077 · M20 M55 | Interior renovation · Owner | Request permit, approve work hours, contractor roster, debris plan and refundable deposit | Closure inspection and deposit disposition. Breach to private case review. |
-| OP078 · M58 | Parking violation or new vehicle · Manager | Review slot entitlement, guest capacity, no-parking reports and objections | Reasoned outcome and updated allocation. Contested action to appeal. |
-| OP079 · M11 M58 | Helper joins or leaves · Household | Sponsor maid, cook, nanny, driver, nurse or replacement and close assignment | Dated relationship and attendance correction route. Identity dispute to supervisor. |
-| OP080 · M55 | NOC or certificate request · Secretary | Review purpose, evidence, applicable conditions, signatures, issue or explain refusal | Versioned certificate and receipt. Denied request to appeal. |
-| OP081 · M47 | New supplier or bank change · Procurement lead | Verify identity, tax profile, service areas, conflict declarations and payout instructions | Dual-approved supplier revision. Unverified change blocks payout. |
-| OP082 · M18 M57 M59 | Asset breakdown or damage · Manager | Assess service interruption, arrange qualified repair, document claim and notify affected people | Restoration sign-off and claim linkage. Major expense to budget owner. |
-| OP083 · M31 M62 | Loss, grievance or nuisance · Manager | Register lost item, noise, pet, garbage, encroachment or conduct complaint with private evidence | Return proof or reasoned case closure. Sensitive matter to authorised reviewer. |
-| OP084 · S05 | Data subject request · Privacy lead | Verify requester, locate permitted records, correct, export or apply approved erasure | Case outcome and evidence. Hold or dispute to counsel. |
-| OP085 · M34 M56 | Builder transition · Association lead | Compare promised assets, drawings, defects, funds, utilities and contract obligations | Accepted manifest with open defects. Unresolved obligations to counsel. |
-| OP086 · S02 S05 M08 | Society exits SaaS · Subscriber and platform lead | Freeze changes, reconcile open work, export records, verify receipt and apply retention | Exit manifest and deletion schedule. Unresolved legal hold to privacy lead. |
+| ID · modules        | Trigger · owner                                        | Work                                                                                                      | Closure and exception                                                                   |
+| ------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| OP067 · M20 M51     | New lease, renewal or exit · Manager                   | Verify tenant, coordinate moving slot, condition report, reading, dues and return of society deposits     | Closed old relationship and new term. Overlapping claim to independent review.          |
+| OP068 · M51         | Sale, gift, inheritance or joint change · Secretary    | Verify authority and documents, review liabilities, approve title-record update and revise future billing | Dated ownership chain and handover receipt. Unresolved succession to legal review.      |
+| OP069 · M42 M52     | Election or vacancy · Returning officer                | Freeze electoral roll, manage nominations, objections, ballot, result and challenge window                | Certified result and effective appointments. Disputed process to independent authority. |
+| OP070 · M56         | Committee term change · Outgoing and incoming officers | Transfer documents, bank mandates, assets, permissions, contracts, disputes and open decisions            | Dual-signed handover manifest. Missing signatory to authorised escalation.              |
+| OP071 · M32 M52     | Member consultation · Secretary                        | Run poll, collect suggestions, show permitted results and record committee response                       | Non-binding outcome and follow-up. Binding matter to proper resolution.                 |
+| OP072 · M53         | Event proposed · Event lead                            | Approve budget, venue, volunteers, contributions, vendors and settlement rules                            | Approved event plan and final accounts. Unfunded spend to sponsor.                      |
+| OP073 · M54         | Trainer applies · Programme coordinator                | Approve credentials, venue terms, timetable, fees, cancellation and capacity                              | Signed programme and session schedule. Conflicting slots to venue review.               |
+| OP074 · M17 M54     | Clubhouse request · Member                             | Reserve hall, select paid extras, record deposit and pre/post inspection                                  | Final invoice, refund and release. Damage dispute to reviewer.                          |
+| OP075 · M49         | Private service call · Resident                        | Request trade service, approve estimate, track work and dispute or accept bill                            | Private service record and warranty. Common-property issue to manager.                  |
+| OP076 · M57 M47     | Common repair or major works · Project owner           | Scope defect, approve cap, obtain bids, order work, certify milestones and release retention              | Final cost and warranty record. Variation to independent approval.                      |
+| OP077 · M20 M55     | Interior renovation · Owner                            | Request permit, approve work hours, contractor roster, debris plan and refundable deposit                 | Closure inspection and deposit disposition. Breach to private case review.              |
+| OP078 · M58         | Parking violation or new vehicle · Manager             | Review slot entitlement, guest capacity, no-parking reports and objections                                | Reasoned outcome and updated allocation. Contested action to appeal.                    |
+| OP079 · M11 M58     | Helper joins or leaves · Household                     | Sponsor maid, cook, nanny, driver, nurse or replacement and close assignment                              | Dated relationship and attendance correction route. Identity dispute to supervisor.     |
+| OP080 · M55         | NOC or certificate request · Secretary                 | Review purpose, evidence, applicable conditions, signatures, issue or explain refusal                     | Versioned certificate and receipt. Denied request to appeal.                            |
+| OP081 · M47         | New supplier or bank change · Procurement lead         | Verify identity, tax profile, service areas, conflict declarations and payout instructions                | Dual-approved supplier revision. Unverified change blocks payout.                       |
+| OP082 · M18 M57 M59 | Asset breakdown or damage · Manager                    | Assess service interruption, arrange qualified repair, document claim and notify affected people          | Restoration sign-off and claim linkage. Major expense to budget owner.                  |
+| OP083 · M31 M62     | Loss, grievance or nuisance · Manager                  | Register lost item, noise, pet, garbage, encroachment or conduct complaint with private evidence          | Return proof or reasoned case closure. Sensitive matter to authorised reviewer.         |
+| OP084 · S05         | Data subject request · Privacy lead                    | Verify requester, locate permitted records, correct, export or apply approved erasure                     | Case outcome and evidence. Hold or dispute to counsel.                                  |
+| OP085 · M34 M56     | Builder transition · Association lead                  | Compare promised assets, drawings, defects, funds, utilities and contract obligations                     | Accepted manifest with open defects. Unresolved obligations to counsel.                 |
+| OP086 · S02 S05 M08 | Society exits SaaS · Subscriber and platform lead      | Freeze changes, reconcile open work, export records, verify receipt and apply retention                   | Exit manifest and deletion schedule. Unresolved legal hold to privacy lead.             |
 
 <a id="section-35"></a>
 
@@ -1605,26 +1609,26 @@ Each row is an editable obligation, not a fixed deadline. The companion CSV incl
 
 New IDs extend existing domain objects, not parallel systems. For example M46 extends M18, M47 extends M25, M48 extends M26/M21 and M51 extends M02. Keep a single invoice, party, document, job, contract and journal source. Each B-task below indicates a parent phase, not authorisation to build all extensions at once.
 
-| Extension | Minimum package and phase | Lead | Required acceptance |
-|---|---|---|---|
-| M45 Operating calendar | Essential · B05 | Manager | Missed run backfills once. Waiver is not completion. |
-| M46 AMC lifecycle | Operations · B07 | Facilities lead | Three visits of four show 75%. Unaccepted visit cannot auto-authorise payment. |
-| M47 Supplier bills and remittance | Finance / Complete · B08 | Accountant | March expense is not duplicated in April. Changed payee requires independent review. |
-| M48 Annual maintenance planner | Finance / Complete · B08 | Treasurer | Section 29 totals match. Missing eligibility blocks publication. |
-| M49 Trade dispatch | Operations · B07 | Manager | Private work is not society spend. Recharge requires evidence and consent. |
-| M50 Monthly management accounts | Finance / Complete · B08 | CA | Payables tie to control accounts. Resident copy omits individual arrears. |
-| M51 Household and title transitions | Essential · B05 | Secretary | New tenant sees no previous household activity. Sale does not itself end tenancy. |
-| M52 Election administration | Complete · B09 | Returning officer | Unresolved challenge follows governing rules. Advisory vote creates no binding approval. |
-| M53 Events and voluntary funds | Complete · B09 | Event treasurer | Section 33 leaves ₹5,000. Pledges never appear in arrears. |
-| M54 Commercial venue and classes | Operations · B07/B08 | Venue lead | Society bills ₹3,500, not ₹18,000. One make-up produces one billable occurrence. |
-| M55 NOC and policy lifecycle | Essential · B06 | Secretary | Old version remains retrievable. Refusal includes reason and review path. |
-| M56 Committee succession | Essential · B06 | Chair | Outgoing access expires on time. Missing items remain open. |
-| M57 Capital works | Complete · B09 | Project owner | Section 30 variation is blocked. Retention does not release budget. |
-| M58 Parking and worker exceptions | Gate / Operations · B07 | Manager | Incident creates no automatic charge. Ending one sponsorship preserves others. |
-| M59 Obligations and insurance | Operations · B07 | Compliance lead | Non-applicability is evidenced. Policy expiry does not close a claim. |
-| M60 Utilities and seasonal operations | Operations · B07 | Facilities lead | Missing data remains unknown. Variance never auto-charges residents. |
-| M61 Other income | Finance / Complete · B08 | Treasurer | Deposits excluded from operating income. Offsets counted once. |
-| M62 Custody and special requests | Operations · B07 | Manager | One final return. No automatic disposal. |
+| Extension                             | Minimum package and phase | Lead              | Required acceptance                                                                      |
+| ------------------------------------- | ------------------------- | ----------------- | ---------------------------------------------------------------------------------------- |
+| M45 Operating calendar                | Essential · B05           | Manager           | Missed run backfills once. Waiver is not completion.                                     |
+| M46 AMC lifecycle                     | Operations · B07          | Facilities lead   | Three visits of four show 75%. Unaccepted visit cannot auto-authorise payment.           |
+| M47 Supplier bills and remittance     | Finance / Complete · B08  | Accountant        | March expense is not duplicated in April. Changed payee requires independent review.     |
+| M48 Annual maintenance planner        | Finance / Complete · B08  | Treasurer         | Section 29 totals match. Missing eligibility blocks publication.                         |
+| M49 Trade dispatch                    | Operations · B07          | Manager           | Private work is not society spend. Recharge requires evidence and consent.               |
+| M50 Monthly management accounts       | Finance / Complete · B08  | CA                | Payables tie to control accounts. Resident copy omits individual arrears.                |
+| M51 Household and title transitions   | Essential · B05           | Secretary         | New tenant sees no previous household activity. Sale does not itself end tenancy.        |
+| M52 Election administration           | Complete · B09            | Returning officer | Unresolved challenge follows governing rules. Advisory vote creates no binding approval. |
+| M53 Events and voluntary funds        | Complete · B09            | Event treasurer   | Section 33 leaves ₹5,000. Pledges never appear in arrears.                               |
+| M54 Commercial venue and classes      | Operations · B07/B08      | Venue lead        | Society bills ₹3,500, not ₹18,000. One make-up produces one billable occurrence.         |
+| M55 NOC and policy lifecycle          | Essential · B06           | Secretary         | Old version remains retrievable. Refusal includes reason and review path.                |
+| M56 Committee succession              | Essential · B06           | Chair             | Outgoing access expires on time. Missing items remain open.                              |
+| M57 Capital works                     | Complete · B09            | Project owner     | Section 30 variation is blocked. Retention does not release budget.                      |
+| M58 Parking and worker exceptions     | Gate / Operations · B07   | Manager           | Incident creates no automatic charge. Ending one sponsorship preserves others.           |
+| M59 Obligations and insurance         | Operations · B07          | Compliance lead   | Non-applicability is evidenced. Policy expiry does not close a claim.                    |
+| M60 Utilities and seasonal operations | Operations · B07          | Facilities lead   | Missing data remains unknown. Variance never auto-charges residents.                     |
+| M61 Other income                      | Finance / Complete · B08  | Treasurer         | Deposits excluded from operating income. Offsets counted once.                           |
+| M62 Custody and special requests      | Operations · B07          | Manager           | One final return. No automatic disposal.                                                 |
 
 ## Dependency and data rules
 
@@ -1636,7 +1640,6 @@ New IDs extend existing domain objects, not parallel systems. For example M46 ex
 ## Readiness exercise for a real society
 
 Before calling the coverage complete, compare the last 12 months of authorised, redacted records: meeting minutes, complaint categories, vendor and AMC list, general ledger heads, bank transaction types, approvals, property changes, notices, facility calendar, compliance register and seasonal incidents. Interview at least one person per active role, including night and relief staff. Map each observed responsibility to a register ID or create a custom template. For every unmapped item assign an owner and a decision: build, manual procedure, external professional or not applicable. Repeat after the first month close, first annual cycle and each committee transition. No statutory, financial or operational completeness claim until the responsible society accepts its own mapping.
-
 
 <a id="section-36"></a>
 
@@ -1653,13 +1656,13 @@ Before calling the coverage complete, compare the last 12 months of authorised, 
 
 ## 36.1 Ownership and cost boundaries
 
-| Location | Allowed | Not allowed |
-|---|---|---|
-| Developer Drive: common library | Blank NOC forms, sample bylaws, empty import templates, training guides, generic checklists and reviewed product assets. Publish sanitised releases as versioned static files. | Filled forms, private minutes, individual invoices, account secrets, backup decryption keys or general resident uploads. |
+| Location                                | Allowed                                                                                                                                                                                                                                                                | Not allowed                                                                                                                                                                 |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Developer Drive: common library         | Blank NOC forms, sample bylaws, empty import templates, training guides, generic checklists and reviewed product assets. Publish sanitised releases as versioned static files.                                                                                         | Filled forms, private minutes, individual invoices, account secrets, backup decryption keys or general resident uploads.                                                    |
 | Developer Drive: restricted backup area | Encrypted platform configuration archives and separately encrypted per-society data exports only under written processing terms, retention and recovery authority. Prefer a separate restricted backup account or offline medium over mixing this with common content. | Plaintext database dumps, shared backup links, credentials, production connection material, mixed-society exports visible to customers, or a sole copy of critical records. |
-| Society Drive | Approved society documents, signed minutes, vendor agreements, AMCs, published notices, certificates, handover packs and authorised supporting files. Completed copies of common templates belong here. | Files from other societies, public sharing by default, application database, secrets or records whose audience excludes the Drive owner. |
-| Supabase PostgreSQL | Relationships, balances, workflow status, permissions, document metadata, revisions, source references, checksums, retention actions, backup manifests and audit events. | Uploaded binaries, base64 documents, unrestricted URLs, OAuth secrets in application tables or file copies in logs. |
-| Approved independent recovery medium | Encrypted archive on an existing society-controlled offline disk or approved separate storage, with keys kept separately. | Treating the live Drive folder, its trash or a same-account copy as disaster recovery. |
+| Society Drive                           | Approved society documents, signed minutes, vendor agreements, AMCs, published notices, certificates, handover packs and authorised supporting files. Completed copies of common templates belong here.                                                                | Files from other societies, public sharing by default, application database, secrets or records whose audience excludes the Drive owner.                                    |
+| Supabase PostgreSQL                     | Relationships, balances, workflow status, permissions, document metadata, revisions, source references, checksums, retention actions, backup manifests and audit events.                                                                                               | Uploaded binaries, base64 documents, unrestricted URLs, OAuth secrets in application tables or file copies in logs.                                                         |
+| Approved independent recovery medium    | Encrypted archive on an existing society-controlled offline disk or approved separate storage, with keys kept separately.                                                                                                                                              | Treating the live Drive folder, its trash or a same-account copy as disaster recovery.                                                                                      |
 
 **Trust boundary:** A Drive owner or person with independent sharing rights can read, change, copy or delete accessible files outside SocietyOS. App roles cannot override Google permissions, revoke downloaded copies or provide a complete audit of off-platform access. Do not store confidential grievance evidence, employee files, identity scans, ballot material or records requiring stricter access in a broadly accessible society account. Use approved segregated storage, or disable the file category. This decision must be visible in onboarding, not hidden in terms.
 
@@ -1684,14 +1687,14 @@ For a consumer My Drive, create files under the society-authorised identity, not
 
 Suggested root: `SocietyOS/<opaque society ID>/` with Governance, Finance, Contracts, Assets, Meetings, ResidentRequests, Events, Handover and Archive. Use separate restricted roots when audiences differ. Never put resident names, phone numbers or flat numbers in filenames. Folder names are organisational, not permission controls.
 
-| Actor | Allowed action in SocietyOS |
-|---|---|
-| Society custodian | Configure approved storage, review external access, confirm migration and offboarding. Configuration authority does not confer unrestricted app records. |
-| Secretary | Publish approved circulars, rulebook and NOCs; target recipients. Cannot change backup destination alone. |
-| Accountant and auditor | Finance evidence for authorised periods; auditor read-only. Export requires separate explicit grant. |
-| Owner or tenant | Published documents and their authorised records only. No root folder link. Avoid manual links for access requiring immediate revocation. |
-| Vendor and staff | Only specifically assigned evidence. No general file browsing. Keep uploads disabled until controls pass. |
-| Platform support | Redacted connection health only. No automatic Drive content access. |
+| Actor                  | Allowed action in SocietyOS                                                                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Society custodian      | Configure approved storage, review external access, confirm migration and offboarding. Configuration authority does not confer unrestricted app records. |
+| Secretary              | Publish approved circulars, rulebook and NOCs; target recipients. Cannot change backup destination alone.                                                |
+| Accountant and auditor | Finance evidence for authorised periods; auditor read-only. Export requires separate explicit grant.                                                     |
+| Owner or tenant        | Published documents and their authorised records only. No root folder link. Avoid manual links for access requiring immediate revocation.                |
+| Vendor and staff       | Only specifically assigned evidence. No general file browsing. Keep uploads disabled until controls pass.                                                |
+| Platform support       | Redacted connection health only. No automatic Drive content access.                                                                                      |
 
 **Connected upload:** validate society, active membership, capability, record, file category, type and size. Pilot allowlist PDF/JPEG/PNG only, max 5 MB each, ten attachments per record, no executable, macro, archive or password-protected uploads. Require content validation, private quarantine and approved scanning before release. If safe processing cannot be provided for free, disable managed uploads. Stream without a permanent secondary copy. Generate opaque filenames. Confirm owner, file ID, bytes, checksum and expected permissions before marking available. Retry with the original operation ID and reconcile uncertain outcomes first. Clean up incomplete files through reviewed jobs.
 
@@ -1716,14 +1719,14 @@ A standard personal Google account typically includes **15 GB shared by Drive, G
 
 Internal defaults: warn at 70% total usage, escalate at 85%, stop optional managed uploads at 90% or less than 1 GB remaining, whichever comes first. Unknown usage requires custodian review before bulk jobs. Free-tier API limits and storage limits are distinct. Verify current Drive API terms, request allowance, OAuth publishing and provider quotas before automation. External OAuth testing grants for Drive may expire after seven days; do not rely on a testing grant for unattended backups. No paid billing tier, scanning subscription, connector purchase or storage upgrade without explicit approval.
 
-| Option | When suitable | Limitation |
-|---|---|---|
-| Society Drive with manual references | Default zero-integration pilot | Society manually maintains access and recovery. Not for strict in-app-only access. |
-| Connected society Drive | Automated placement and inventory after validation | Consent, ownership, API usage, revocation and transfer overhead. |
-| Existing society Workspace Shared Drive or existing approved OneDrive | Society already owns a suitable environment | Check actual entitlements and sharing; separate connector approval. Not universally free. |
-| Supabase Free private Storage | Explicitly approved small segregated files with tested RLS and processing | Shared quota, egress and recovery costs. Disabled by default; never silently used as overflow. |
-| Existing encrypted offline media | Independent backup without another cloud plan | Requires existing equipment, rotation, physical protection and restore checks. |
-| Metadata only with printed/offline originals | No eligible cloud storage, consent or scanning | No hosted binaries. Show who holds originals and how to request them. |
+| Option                                                                | When suitable                                                             | Limitation                                                                                     |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Society Drive with manual references                                  | Default zero-integration pilot                                            | Society manually maintains access and recovery. Not for strict in-app-only access.             |
+| Connected society Drive                                               | Automated placement and inventory after validation                        | Consent, ownership, API usage, revocation and transfer overhead.                               |
+| Existing society Workspace Shared Drive or existing approved OneDrive | Society already owns a suitable environment                               | Check actual entitlements and sharing; separate connector approval. Not universally free.      |
+| Supabase Free private Storage                                         | Explicitly approved small segregated files with tested RLS and processing | Shared quota, egress and recovery costs. Disabled by default; never silently used as overflow. |
+| Existing encrypted offline media                                      | Independent backup without another cloud plan                             | Requires existing equipment, rotation, physical protection and restore checks.                 |
+| Metadata only with printed/offline originals                          | No eligible cloud storage, consent or scanning                            | No hosted binaries. Show who holds originals and how to request them.                          |
 
 ## 36.7 Implementation contract and tests
 
@@ -1731,23 +1734,22 @@ Extend M06, M08, M56, S01, S04 and S05 without adding a paid module. Add `storag
 
 Scoped action proposals under section 13: `GET S/storage/status`, `POST S/storage/manual`, `POST S/storage/connect`, `POST S/storage/verify`, `POST S/storage/disconnect`, `POST S/documents/{id}/versions`, `GET S/documents/{id}/content`, `POST S/storage/migration-preview`, `POST S/backups/attest`, `POST S/restores/record`. Never accept arbitrary provider file IDs as proof of access. Scope all jobs by society, connection version, current permission and purpose. A disconnected grant stops pending jobs. Backups and exports require separate approval and audit.
 
-| Test | Pass condition |
-|---|---|
-| ST01 | Entering an email alone leaves storage unconnected. Declining Drive leaves text workflows available. |
-| ST02 | Two societies with identical folder names cannot read or bind each other's documents. Wrong account blocks activation. |
-| ST03 | A test upload belongs to the approved society identity, not the developer, resident or staff uploader. |
-| ST04 | Full account, expired consent or unavailable scanning does not create a false success, public share, automatic charge or copy elsewhere. |
-| ST05 | A moved, missing or modified signed document enters review. Repeating an upload does not duplicate bytes or metadata. |
+| Test | Pass condition                                                                                                                                   |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ST01 | Entering an email alone leaves storage unconnected. Declining Drive leaves text workflows available.                                             |
+| ST02 | Two societies with identical folder names cannot read or bind each other's documents. Wrong account blocks activation.                           |
+| ST03 | A test upload belongs to the approved society identity, not the developer, resident or staff uploader.                                           |
+| ST04 | Full account, expired consent or unavailable scanning does not create a false success, public share, automatic charge or copy elsewhere.         |
+| ST05 | A moved, missing or modified signed document enters review. Repeating an upload does not duplicate bytes or metadata.                            |
 | ST06 | An outgoing officer loses app access; independent Google access is separately removed and attested. Pending items remain visible until verified. |
-| ST07 | A backup can be recovered without the original Google account. Restored document bytes match the manifest. Cross-society access stays denied. |
-| ST08 | Disconnect leaves original society-owned files intact. Export and retention exceptions are recorded. |
-| ST09 | A restricted category unavailable under the owner trust model is blocked, even if the user has an eligible subscription. |
-| ST10 | A common blank template remains unchanged after a society creates and fills its own copy. No filled content reaches the common library. |
+| ST07 | A backup can be recovered without the original Google account. Restored document bytes match the manifest. Cross-society access stays denied.    |
+| ST08 | Disconnect leaves original society-owned files intact. Export and retention exceptions are recorded.                                             |
+| ST09 | A restricted category unavailable under the owner trust model is blocked, even if the user has an eligible subscription.                         |
+| ST10 | A common blank template remains unchanged after a society creates and fills its own copy. No filled content reaches the common library.          |
 
 **Build order:** B00–B02 remain synthetic and offline from Drive. B04 defines metadata, recovery ownership and policies. B05 captures the society email, named custodian and storage choice. B06 adds manual restricted references, health attestation and succession checklist. Connected automation is a separate approval gate after testing ownership, consent, scope, security, cost and recovery. No Google or storage connection is required to build the demo.
 
 **Official references:** [Google account storage](https://support.google.com/googleone/answer/9004014), [Drive scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), [file ownership](https://developers.google.com/workspace/drive/api/guides/transfer-file), [Drive API usage limits](https://developers.google.com/workspace/drive/api/guides/limits), [OAuth token expiration](https://developers.google.com/identity/protocols/oauth2#expiration), [Supabase backups](https://supabase.com/docs/guides/platform/backups). Revalidate at implementation and before live rollout.
-
 
 <a id="section-37"></a>
 
@@ -1759,10 +1761,10 @@ Settings → Documents & storage → **Change Google Drive**. Available after on
 
 ## Choose what happens to existing files
 
-| Choice | Best for | What happens |
-|---|---|---|
-| **New files only** | Old account is nearly full but will stay under society control | Send new uploads and new versions to the new Drive. Keep prior versions mapped to the old Drive. SocietyOS treats it as read-only; this does not restrict the Google owner. It frees no old space. |
-| **Move all managed files** | Replacing or retiring an account | Copy the registered files and retained versions to the new account, verify them and switch their references together. Do not delete originals. Unregistered personal Drive content is excluded. |
+| Choice                     | Best for                                                       | What happens                                                                                                                                                                                       |
+| -------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **New files only**         | Old account is nearly full but will stay under society control | Send new uploads and new versions to the new Drive. Keep prior versions mapped to the old Drive. SocietyOS treats it as read-only; this does not restrict the Google owner. It frees no old space. |
+| **Move all managed files** | Replacing or retiring an account                               | Copy the registered files and retained versions to the new account, verify them and switch their references together. Do not delete originals. Unregistered personal Drive content is excluded.    |
 
 Show the consequence before confirmation: **“You must keep the old account accessible while any documents still depend on it.”** Allow a later migration from each archive. One current write destination per society and category; multiple historical locations supported. Never switch accounts automatically on quota exhaustion. No silent use of the developer’s Drive.
 
@@ -1792,16 +1794,16 @@ Show the consequence before confirmation: **“You must keep the old account acc
 
 ## Acceptance scenarios
 
-| ID | Expected result |
-|---|---|
-| SW01 | Changing the contact email alone changes no storage location. Renaming the same confirmed account creates no duplicate documents. |
-| SW02 | A society with 800 prior versions switches new files only. All 800 remain mapped to A; version 801 goes to B. A cannot be marked retired. |
-| SW03 | After A → B → C, an authorised resident can still open permitted versions on each available Drive using the same SocietyOS links. |
-| SW04 | A failed copy, insufficient destination space or unresolved ownership blocks full cutover. Resume does not create duplicate versions. |
-| SW05 | An invoice added during staging is included before full cutover. An old worker cannot write to a retired destination. |
-| SW06 | A cross-society destination, self-approval or expired officer authority blocks activation. A copied confidential file is not made public. |
-| SW07 | Loss of A allows an approved future-only switch to B with a visible recovery case. Missing originals are not reported as recovered. |
+| ID   | Expected result                                                                                                                                 |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| SW01 | Changing the contact email alone changes no storage location. Renaming the same confirmed account creates no duplicate documents.               |
+| SW02 | A society with 800 prior versions switches new files only. All 800 remain mapped to A; version 801 goes to B. A cannot be marked retired.       |
+| SW03 | After A → B → C, an authorised resident can still open permitted versions on each available Drive using the same SocietyOS links.               |
+| SW04 | A failed copy, insufficient destination space or unresolved ownership blocks full cutover. Resume does not create duplicate versions.           |
+| SW05 | An invoice added during staging is included before full cutover. An old worker cannot write to a retired destination.                           |
+| SW06 | A cross-society destination, self-approval or expired officer authority blocks activation. A copied confidential file is not made public.       |
+| SW07 | Loss of A allows an approved future-only switch to B with a visible recovery case. Missing originals are not reported as recovered.             |
 | SW08 | Full migration preserves all approved versions and permissions. Source retirement deletes no originals. A reverse change retains later uploads. |
-| SW09 | Manual mapping with a missing version fails validation. Successful manual review is clearly distinguished from automated verification. |
+| SW09 | Manual mapping with a missing version fails validation. Successful manual review is clearly distinguished from automated verification.          |
 
 **Operating register extension · OP091 · Ad hoc · Secretary and storage custodian:** On capacity warning, account replacement or ownership change, review options, approve the destination, reconcile files, test access and record remaining dependencies. Evidence: signed switch report. Escalate missing documents or unresolved permissions to the committee recovery owner.
