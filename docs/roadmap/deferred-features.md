@@ -25,6 +25,14 @@ The approved expansion modules (PRD D-38, Section 5.10; IMPLEMENTATION_PLAN P16â
 
 ## Deferred product ideas
 
+<a id="competitor-migration"></a>
+
+### Migration from competing society apps
+
+**Status: deferred by the owner â€” [D-107: Competitor-specific migration](../PRD.md#d-107).** Do not schedule a switching wizard, ADDA, Mygate or NoBrokerHood import presets, vendor-specific column mapping, migration comparisons or batch rollback tooling. Reconsider only on an explicit owner request. The reference proposals (including Qwen IMP-01) are not build instructions.
+
+This does not change [P56's existing Homeish CSV templates](../IMPLEMENTATION_PLAN.md#p56-3), validation, previews, all-or-nothing imports or opening-dues lock. [P78 bank-statement entry assistance](../IMPLEMENTATION_PLAN.md#p78) is a separate proposal, not an existing import option. Ordinary onboarding, society exports, backup recovery and database migrations are separate concerns. See [the feature expansion overview](../IMPLEMENTATION_PLAN.md#overview-connected).
+
 ### Regional interface languages
 
 **Status:** deferred 2026-11-23 (PRD D-90). English and Hindi are the only implemented interface languages. Gujarati, Kannada, Tamil, Telugu and Bengali (Bangla) may be considered as possible future Pro languages if enough societies show interest and are willing to pay for them.

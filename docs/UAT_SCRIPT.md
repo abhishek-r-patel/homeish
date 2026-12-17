@@ -6,6 +6,8 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
+The [P69–P86 acceptance scenarios](./IMPLEMENTATION_PLAN.md#overview-connected) are proposals, not steps in this script or evidence from P67. Add each selected journey here only after its scope is approved and it is available to test. Keep prior results separate from new runs.
+
 ## Setup
 
 > Open `https://demo-beta-homeish.vercel.app`, choose a society and use

@@ -4,6 +4,12 @@ _A little more like home._
 
 Homeish is a multi-tenant society-management web app. Its approved foundation is a single Next.js App Router application with TypeScript, Tailwind CSS and Supabase.
 
+## Product scope and roadmap
+
+The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) proposes P69–P86, starting with a Society Operations Calendar and connecting existing gate, maintenance, finance and handover workflows. These are ideas for review, not features available in the demo or included in a subscription plan.
+
+Homeish supports onboarding with its own CSV templates. [Migration tools for competing apps](docs/roadmap/deferred-features.md#competitor-migration) are deferred.
+
 ## Requirements
 
 - Node.js 26.13.1, as pinned in `.nvmrc` (npm 11.20.0 was used for this setup); `package.json` requires Node 26.x so Vercel uses the same major version
@@ -17,7 +23,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000 for the public marketing page or http://demo.localhost:3000 for the local demo entry. The checked-in environment file contains placeholders only; authenticated workflows need configured Supabase credentials. Development and beta share the synthetic-only `homeish-testdb`. It was paused on 2026-12-08 when `homeish-demo` opened alongside `homeish-live`; see [Deployment](docs/DEPLOYMENT.md#1-environments) for the database state before starting hosted work. The public demo uses synthetic data; production schema changes reach `homeish-live` only through approved CI, never from a laptop. Automated database tests use disposable local PostgreSQL and refuse remote hosts. See [Local setup](docs/LOCAL_SETUP.md) for CLI sign-in, linking, migrations and type generation.
+Open http://localhost:3000 for the public marketing page or http://demo.localhost:3000 for the local demo entry. The checked-in environment file contains placeholders only; authenticated workflows need configured Supabase credentials. Development and beta share the synthetic-only `homeish-testdb`, which was resumed for the P67/P68 beta work and paused again after the 2026-12-09 main release; see [Deployment](docs/DEPLOYMENT.md#1-environments) before starting hosted work. The public demo uses synthetic data; production schema changes reach `homeish-live` only through approved CI, never from a laptop. Automated database tests use disposable local PostgreSQL and refuse remote hosts. See [Local setup](docs/LOCAL_SETUP.md) for CLI sign-in, linking, migrations and type generation.
 
 Line endings are normalised to LF by `.gitattributes`, so formatting checks behave the same on Windows and CI.
 
@@ -37,14 +43,14 @@ npm run env -- testdb <command...>     # any other command with that profile
 
 Approved hosting topology (PRD D-97 and ARCHITECTURE AD-15). The Vercel team is `arp-dev`. Vercel refuses new nested free addresses, so demo and society addresses use flat names.
 
-| Host                           | Vercel project | Git branch | Purpose                                           |
-| ------------------------------ | -------------- | ---------- | ------------------------------------------------- |
-| `homeish.vercel.app`           | `homeish`      | `main`     | Public marketing website and live societies       |
-| `demo-homeish.vercel.app`      | `demo-homeish` | `main`     | Public demo (opened 2026-12-08)                   |
-| `beta-homeish.vercel.app`      | `beta-homeish` | `beta`     | Beta website and testing                          |
-| `demo-beta-homeish.vercel.app` | `beta-homeish` | `beta`     | Beta demo (smoke-tested before TestDB was paused) |
-| `maplewood-homeish.vercel.app` | `homeish`      | `main`     | Reserved; disabled pending onboarding             |
-| `<slug>-homeish.vercel.app`    | `homeish`      | `main`     | Future society addresses, claimed at onboarding   |
+| Host                           | Vercel project | Git branch | Purpose                                         |
+| ------------------------------ | -------------- | ---------- | ----------------------------------------------- |
+| `homeish.vercel.app`           | `homeish`      | `main`     | Public marketing website and live societies     |
+| `demo-homeish.vercel.app`      | `demo-homeish` | `main`     | Public demo (opened 2026-12-08)                 |
+| `beta-homeish.vercel.app`      | `beta-homeish` | `beta`     | Beta website and testing                        |
+| `demo-beta-homeish.vercel.app` | `beta-homeish` | `beta`     | Beta demo (P67 functional UAT completed)        |
+| `maplewood-homeish.vercel.app` | `homeish`      | `main`     | Reserved; disabled pending onboarding           |
+| `<slug>-homeish.vercel.app`    | `homeish`      | `main`     | Future society addresses, claimed at onboarding |
 
 Vercel refused nested free addresses, so P61 uses these flat names. Both demo addresses are attached to their projects. `maplewood-homeish.vercel.app` stays reserved and disabled until onboarding is approved. See [Deployment](docs/DEPLOYMENT.md#1-environments).
 
@@ -109,7 +115,7 @@ npm run build
 
 ## Dependencies
 
-Runtime foundations: Next.js 16.4.6, React 19.3.1, Tailwind CSS 4.3.5, Supabase SSR 0.12.7, Supabase JS 2.119.0, Sentry 11.14.0, Zod 4.6.7, and self-hosted Manrope and Sora 5.3.0. Development foundations: TypeScript 7.0.2, ESLint 10.15.0, Prettier 3.10.1, Vitest 5.1.0, Playwright 1.65.1, axe 4.14.0 and Supabase CLI 3.2.0. `package-lock.json` records exact transitive versions.
+Runtime foundations: Next.js 16.4.6, React 19.3.1, Tailwind CSS 4.3.5, Supabase SSR 0.12.7, Supabase JS 2.119.0, Sentry 11.14.0, Zod 4.6.7, and self-hosted Nunito and Quicksand 5.3.0. Development foundations: TypeScript 7.0.2, ESLint 10.15.0, Prettier 3.10.1, Vitest 5.1.0, Playwright 1.65.1, axe 4.14.0 and Supabase CLI 3.2.0. `package-lock.json` records exact transitive versions.
 
 Use `package.json` and `package-lock.json` as the dependency source of truth, rather than the original foundation snapshot above. Core services, database schema and product modules are implemented; their local, released and acceptance status is recorded in [the implementation plan](docs/IMPLEMENTATION_PLAN.md).
 

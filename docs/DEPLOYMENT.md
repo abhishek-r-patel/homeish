@@ -6,8 +6,8 @@ and the checklist for the first live society. Day-to-day monitoring, backups,
 incidents and society onboarding are in [OPERATIONS.md](./OPERATIONS.md).
 Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 
-| Status | Production on `homeish-live` and the public demo on `homeish-demo` (both active since 2026-12-08); `homeish-testdb` paused, so beta and local development are down until it is resumed |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status | Production on `homeish-live` and the public demo on `homeish-demo`; `homeish-testdb` is paused after the 2026-12-09 P67/P68 beta and live-migration verification |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 ## 1. Environments
 
@@ -19,7 +19,7 @@ Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 | Beta demo   | `beta-homeish` | `beta`     | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
 | Public demo | `demo-homeish` | `main`     | `homeish-demo`                         | `staging`             | `demo`           | Synthetic, resettable        |
 
-**Opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project. To free a slot on the free plan, `homeish-testdb` is paused: beta returns 503, local `.env.testdb.local` commands fail and the monthly TestDB integrity workflow fails until it is resumed. CI is unaffected because it uses its own PostgreSQL.
+**Opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project. `homeish-testdb` was resumed on 2026-12-09 for P67/P68, then paused again after the live migration and main release; live and public demo remain active. CI is independent because it uses its own PostgreSQL.
 
 **Demo setup (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
 
@@ -31,13 +31,13 @@ Merging to `beta` updates beta and the beta demo; merging to `main` updates the 
 **Addresses (checked 2026-11-25):** Vercel refuses new nested free addresses (`demo.homeish.vercel.app` and `beta.demo-homeish.vercel.app` were both refused, even on the owning project), so every address is a flat `-homeish.vercel.app` name until a custom domain exists. Societies get `<slug>-homeish.vercel.app`, claimed in the `homeish` project when the society is onboarded (OPERATIONS "Society onboarding"). Already claimed:
 
 - `demo-homeish.vercel.app` on `demo-homeish`, serving the public demo since 2026-12-08;
-- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment. It passed the hosted health check before TestDB was paused. Beta's own address is unchanged.
+- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment. It passed hosted UAT before TestDB was paused; beta/demo pages need TestDB resumed before signed-in use. Beta's own address is unchanged.
 
 The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is released, but the address remains disabled until onboarding is separately approved.
 
 The owner approved Mumbai for all Homeish server-side functions; `vercel.json` sets `regions: ["bom1"]`. Vercel applies this setting on deployment; verify the function region in Vercel if diagnosing a region issue. Static assets remain on Vercel's global network. All three Supabase projects are in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
 
-The free plan keeps only two databases running, so after go-live testdb and `homeish-demo` take turns until Supabase is upgraded (OPERATIONS "Demo data reset"). Upgrading to Supabase Pro is a billing change only: project addresses and keys stay the same, so no variable here changes.
+If the organisation remains on a plan that permits only two active databases, use the rotation described in OPERATIONS and update this environment status whenever a project is paused or resumed. On 2026-12-09 the owner resumed live/demo for the main promotion and paused TestDB after verification. Upgrading to Supabase Pro is a billing decision; project addresses and keys do not otherwise change.
 
 Rules that never change:
 
@@ -225,8 +225,11 @@ hosted servers cap the shared lock table (about 3,800 locks on testdb) and the
 full install exceeds it. If a migration fails, it is rolled back but earlier
 migrations stay; on testdb, rerun with `--wipe-testdb`; on an empty live
 database, reset it or repair forward. The Supabase CLI push is not used for
-this because CLI 3.2.0 does not wrap each migration in a transaction, so the
-`LOCK TABLE` in `20261124110000_expense_vouchers_reconciliation.sql` fails.
+this for an empty-database install because CLI 3.2.0 does not wrap each
+migration in a transaction, so the `LOCK TABLE` in
+`20261124110000_expense_vouchers_reconciliation.sql` fails during a full
+fresh install. Incremental Live Migrate runs use the Supabase CLI push
+workflow below; they are not the same operation.
 
 **Live fresh install (owner approved 2026-12-06).** The laptop never connects to
 `homeish-live` (AD-14). The empty live database is installed only by the manual
@@ -395,7 +398,7 @@ Beta (`https://beta-homeish.vercel.app`) or production:
 
 ## 7. Production go-live checklist (P10.5–P10.8)
 
-Do these in order. Each needs the owner; nothing here is automated.
+Do these in order. Each needs the owner; nothing here is automated. The [feature expansion roadmap](./IMPLEMENTATION_PLAN.md#overview-connected) can be reviewed with synthetic examples without a pilot. It does not waive the [live-readiness checks](./IMPLEMENTATION_PLAN.md#connected-readiness) or authorise enabling a module.
 
 **Before resuming production (done on testdb/beta):**
 
@@ -404,7 +407,7 @@ Do these in order. Each needs the owner; nothing here is automated.
       VoiceOver checklist ([ACCESSIBILITY_CHECKLIST.md](ACCESSIBILITY_CHECKLIST.md)) is recorded.
 - [ ] P10.3 performance at 1,500 units within budget.
 - [ ] P10.4 failure drills recorded.
-- [ ] P10.6 restore drill passed with clean integrity checks.
+- [ ] TestDB restore rehearsal passed with clean integrity checks. This is not the P10.6 drill from the production backup below.
 - [ ] P10.7 UAT ([UAT_SCRIPT.md](UAT_SCRIPT.md)) passed on beta for each module to be enabled.
 
 **Production setup (P10.5):**
@@ -420,13 +423,17 @@ Do these in order. Each needs the owner; nothing here is automated.
 - [ ] Set every production variable in the `homeish` Vercel project (Section 5).
       Generate new random values; never reuse beta values (the shared Zoho Desk
       settings are the one approved exception).
-- [ ] Vercel plan per the owner's decision (Hobby for the free pilot, Pro once a
-      society pays). Domain: none yet; when one is bought, attach it and verify
-      the email sender domain (SPF/DKIM) with Brevo.
+- [ ] Confirm that the intended Vercel plan permits the proposed use. The
+      owner's preference is Hobby for the free pilot and Pro once a society
+      pays. A free pilot alone does not establish eligibility. If ineligible,
+      pause for an owner decision before proceeding. Domain: none yet; when
+      one is bought, attach it and verify the email sender domain (SPF/DKIM)
+      with Brevo.
 - [ ] Sentry production environment with the critical-error alert; uptime
       monitor on `/api/health`.
 - [ ] Enable and verify the nightly off-site backup for `homeish-live`, then run
       a restore drill from it (P10.6) before the first society.
+- [ ] Confirm the separate [Storage-file recovery plan](./DATABASE.md#15-backup-and-recovery) before enabling expansion modules. The database drill does not restore uploaded files.
 - [ ] Release `beta` to `main` and run the Section 6 checks on
       `https://homeish.vercel.app`.
 
