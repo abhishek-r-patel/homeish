@@ -1285,24 +1285,24 @@ Support tickets (P65) add **no** incoming webhook: Zoho Desk webhooks start at t
 
 Counters live in the database (`rate_limits`, ARCHITECTURE AD-05) with hashed keys (no raw emails or IPs). Fixed windows. Exceeding a limit returns `RATE_LIMITED` with `retryAfterSeconds`. The numbers below are starting values, kept as named constants in one place and adjustable without a schema change.
 
-| Operation                                   | Limit                                                   | Key                            |
-| ------------------------------------------- | ------------------------------------------------------- | ------------------------------ |
-| `auth.requestCode`                          | 1 per 30 s; 5 per hour                                  | Email + purpose                |
-| `auth.requestCode`                          | 20 per hour                                             | IP                             |
-| `auth.verifyCode`                           | 5 wrong tries per code (code then invalid); 10 per hour | Email; plus 30 per hour per IP |
-| `auth.developerSignIn` / MFA                | 5 attempts per 15 min                                   | Email + IP                     |
-| `demo.tryAs` (P61, verified locally)        | 30 per 10 min                                           | IP                             |
-| `guards.identify` (PIN)                     | 5 failures then 15-minute lock                          | Roster guard                   |
-| `visitor.preApproval.validate`              | 10 failures per 10 min; 30 per 10 min                   | Guard session; society         |
-| `registration.lookupSociety`                | 10 per hour; 30 per day                                 | IP                             |
-| `registration.submit`                       | 3 per day                                               | Signed-in account              |
-| `billing.submitPayment`                     | 10 per hour                                             | User                           |
-| `support.createTicket` (P65, built locally) | 5 per day; 20 per day                                   | User; society                  |
-| `/api/files/upload-url`                     | 30 per hour (guards 120)                                | User                           |
-| `/api/client-errors`                        | 20 per minute                                           | Session or IP                  |
-| `/api/push/subscriptions`                   | 10 per hour                                             | User                           |
-| Exports and reports                         | 5 per hour                                              | User                           |
-| Other write operations (soft guard)         | 120 per minute                                          | User                           |
+| Operation                              | Limit                                                   | Key                            |
+| -------------------------------------- | ------------------------------------------------------- | ------------------------------ |
+| `auth.requestCode`                     | 1 per 30 s; 5 per hour                                  | Email + purpose                |
+| `auth.requestCode`                     | 20 per hour                                             | IP                             |
+| `auth.verifyCode`                      | 5 wrong tries per code (code then invalid); 10 per hour | Email; plus 30 per hour per IP |
+| `auth.developerSignIn` / MFA           | 5 attempts per 15 min                                   | Email + IP                     |
+| `demo.tryAs` (P61, verified locally)   | 30 per 10 min                                           | IP                             |
+| `guards.identify` (PIN)                | 5 failures then 15-minute lock                          | Roster guard                   |
+| `visitor.preApproval.validate`         | 10 failures per 10 min; 30 per 10 min                   | Guard session; society         |
+| `registration.lookupSociety`           | 10 per hour; 30 per day                                 | IP                             |
+| `registration.submit`                  | 3 per day                                               | Signed-in account              |
+| `billing.submitPayment`                | 10 per hour                                             | User                           |
+| `support.createTicket` (P65, released) | 5 per day; 20 per day                                   | User; society                  |
+| `/api/files/upload-url`                | 30 per hour (guards 120)                                | User                           |
+| `/api/client-errors`                   | 20 per minute                                           | Session or IP                  |
+| `/api/push/subscriptions`              | 10 per hour                                             | User                           |
+| Exports and reports                    | 5 per hour                                              | User                           |
+| Other write operations (soft guard)    | 120 per minute                                          | User                           |
 
 - **Fail-safe behavior:** if the counter store is unavailable, security-sensitive limits (sign-in codes, PIN, code validation, society code lookup) **fail closed** (the action is refused with `INTEGRATION_FAILED`, "A connected service is temporarily unavailable", rather than a misleading "too many attempts"); the rest **fail open** and the failure is logged.
 - **Non-production sign-in limits:** when `NEXT_PUBLIC_APP_ENV` is not `production` (local, preview and staging/beta), the `auth.requestCode` and `auth.verifyCode` hourly and cooldown counters allow 50 per window so testers can sign in and out repeatedly. The per-code wrong-try lock and developer sign-in limits are unchanged, and production keeps the values above.
@@ -1403,15 +1403,15 @@ Notes:
 
 ### 13.2 What each outside party receives
 
-| Party                          | Receives                                                                                                                                                                                                    | Does not receive                                                      |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Brevo                          | Recipient email address, recipient first name, receipt number and amount (receipts only)                                                                                                                    | Phone numbers, UPI IDs, visitor data                                  |
-| Push services                  | Notification title and short body (end-to-end encrypted payload)                                                                                                                                            | Unit details beyond the text, personal contact data                   |
-| Sentry                         | Error message and stack (scrubbed), route, user ID, society ID, app version, browser type                                                                                                                   | Email, phone, names, request bodies, codes                            |
-| Zoho Desk (P65, built locally) | Ticket raiser's (or on-behalf person's) name and email, society name, role, category, subject, description, technical details (screen, module, app version, browser, Reference ID) and attached screenshots | Phone numbers, units, guard identities, other residents' data, tokens |
-| Supabase                       | All application data (it is the database host)                                                                                                                                                              | —                                                                     |
-| Vercel (host)                  | Request logs (paths, status, timing)                                                                                                                                                                        | Bodies; personal data is kept out of URLs                             |
-| Scheduler                      | Nothing beyond the secret-authenticated call                                                                                                                                                                | —                                                                     |
+| Party                     | Receives                                                                                                                                                                                                    | Does not receive                                                      |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Brevo                     | Recipient email address, recipient first name, receipt number and amount (receipts only)                                                                                                                    | Phone numbers, UPI IDs, visitor data                                  |
+| Push services             | Notification title and short body (end-to-end encrypted payload)                                                                                                                                            | Unit details beyond the text, personal contact data                   |
+| Sentry                    | Error message and stack (scrubbed), route, user ID, society ID, app version, browser type                                                                                                                   | Email, phone, names, request bodies, codes                            |
+| Zoho Desk (P65, released) | Ticket raiser's (or on-behalf person's) name and email, society name, role, category, subject, description, technical details (screen, module, app version, browser, Reference ID) and attached screenshots | Phone numbers, units, guard identities, other residents' data, tokens |
+| Supabase                  | All application data (it is the database host)                                                                                                                                                              | —                                                                     |
+| Vercel (host)             | Request logs (paths, status, timing)                                                                                                                                                                        | Bodies; personal data is kept out of URLs                             |
+| Scheduler                 | Nothing beyond the secret-authenticated call                                                                                                                                                                | —                                                                     |
 
 **[APA-04]** Choose the Supabase and Vercel regions closest to users (India if available) to support data-protection expectations; confirm availability when creating the projects.
 

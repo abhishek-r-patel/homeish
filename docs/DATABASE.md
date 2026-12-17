@@ -430,7 +430,7 @@ The P1 operational-table migrations enforce the documented API boundaries: audit
 
 RLS is enabled, with no user-facing grants. Only service-role functions create challenges, reserve an attempt, and record its outcome. A superseded challenge cannot complete a verification reserved against its prior ID; expired rows are cleaned during later challenge creation.
 
-### 3.19 `support_tickets` (P65, PRD CORE-56 / D-103; built locally)
+### 3.19 `support_tickets` (P65, PRD CORE-56 / D-103; released)
 
 | Column                      | Type        | Null   | Notes                                                                                              |
 | --------------------------- | ----------- | ------ | -------------------------------------------------------------------------------------------------- |
@@ -455,7 +455,7 @@ The Homeish UUID is copied into a Zoho custom field. Retrying an ambiguous
 create first searches that field; if it finds the ticket, Homeish links the row
 and uploads only screenshots whose Zoho attachment state is not recorded.
 
-### 3.20 `support_ticket_files` (P65; built locally)
+### 3.20 `support_ticket_files` (P65; released)
 
 `id`, `ticket_id` (→ `support_tickets` cascade), `society_id`, `path` (in `support-files`), `content_type`, `size_bytes`, `deleted_at`, `created_at`. At most 3 per ticket. Same read rules as the full ticket.
 
@@ -1806,7 +1806,7 @@ P38 recovery-action records follow the financial-record retention decision and a
 
 A developer with a current MFA-verified session can request erasure. The process first replaces the profile's email, name, phone and photo with anonymous values, resets its language to English, marks it `anonymized`, deactivates memberships, disables linked guard access, and removes notifications and push subscriptions. It then deletes the Auth account through Supabase's Admin API and records completion. The profile tombstone remains so retained audit, error, visitor, delivery, service-request and financial records keep valid foreign keys; their content is preserved, and profile joins resolve to `Deleted user`. The operation is retry-safe if Auth deletion or completion logging fails, and self-erasure is refused.
 
-**P65, D-103 (built locally):** erasure also clears the subject, description and context of the person's Homeish support tickets, deletes Homeish screenshots and asks the Zoho adapter to delete their Zoho contact. A durable retry row keeps only the provider contact ID and a generic erasure action; a Zoho failure is retried by the daily job and never blocks or reverses the Homeish erasure. Contact deletion is not represented as deletion of the person's existing Zoho ticket history.
+**P65, D-103 (released):** erasure also clears the subject, description and context of the person's Homeish support tickets, deletes Homeish screenshots and asks the Zoho adapter to delete their Zoho contact. A durable retry row keeps only the provider contact ID and a generic erasure action; a Zoho failure is retried by the daily job and never blocks or reverses the Homeish erasure. Contact deletion is not represented as deletion of the person's existing Zoho ticket history.
 
 ---
 
@@ -2003,7 +2003,7 @@ Database backups **do not include stored files** (photos, screenshots, logos). R
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Objectives                    | PRD NFR-10: RPO ≤ 24 h, RTO ≤ 4 h                                                                                                                                                                                                                                                                |
 | Production plan               | `homeish-live` (AD-14) starts on the free plan, paused until go-live, and moves to the Pro plan when the first society starts paying (ARCHITECTURE AD-06 as amended 2026-11-09). Until then there are no provider backups, so our own nightly off-site copy must run from the first live society |
-| Own off-site copy             | Google Drive selected on 2026-11-12, replacing disabled R2 support. OAuth setup, activation, first verified encrypted backup, and restore drill remain pending; see the Google Drive setup guide                                                                                                 |
+| Own off-site copy             | The [encrypted Google Drive backup and restore drill](./OPERATIONS.md#database-backups-and-restore) passed for TestDB only. Scheduled backups remain disabled. The live nightly copy and a restore drill from it are still required before the first society.                                    |
 | Files                         | Weekly copy of `payment-proofs` and `society-assets` remains planned; deferred until a least-privilege source-storage credential is approved. Visitor, delivery and request photos are not copied                                                                                                |
 | Before risky migrations       | Manual dump first                                                                                                                                                                                                                                                                                |
 | Restore drill                 | Before the first production society, and then every quarter: restore to a **new** project, run the integrity checks below, time it                                                                                                                                                               |
