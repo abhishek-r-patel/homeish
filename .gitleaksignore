@@ -3,3 +3,5 @@
 supabase/migrations/20261120110000_core_analytics_operations_metrics.sql:generic-api-key:504
 # Synthetic parking slot UUID introduced in a test fixture; no credential exists.
 a0bca4de02e59f5b22c04c5d0ad4dfc8dd8ef420:tests/unit/parking.test.ts:generic-api-key:18
+# Synthetic API idempotency example in planning reference; no credential exists.
+e6f05c07921def8520d2db560a8b7423da6db4cc:docs/refs/SocietyOS-v3.2/SocietyOS-v3.2.md:generic-api-key:344

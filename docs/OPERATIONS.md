@@ -210,6 +210,8 @@ cleanup completed once and will refuse a second run.
 
 ## Database backups and restore
 
+The [live-readiness checks](./IMPLEMENTATION_PLAN.md#connected-readiness) apply independently of feature expansion. This runbook covers the operator's encrypted database copies. Neither a society's proposed [P86 export](./IMPLEMENTATION_PLAN.md#p86) nor a possible society-managed Drive vault replaces a tested database restore and separate recovery of Storage files.
+
 Google Drive replaces the disabled R2 implementation. The encrypted
 homeish-testdb backup and disposable compatible restore drill passed in GitHub
 Actions run
