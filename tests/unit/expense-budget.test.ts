@@ -7,6 +7,7 @@ import {
 } from '@/modules/expense/schemas/budget-input-validation';
 import { expenseBudgetCsv } from '@/modules/expense/server/book-csv-exports';
 import { expenseBudgetPdf } from '@/modules/expense/server/business-pdf-exports';
+import { allocateLargestRemainder } from '@/modules/expense/schemas/scenario-validation';
 
 describe('expense budgets', () => {
   it('spreads whole rupees and puts the remainder in the last receiving month', () => {
@@ -76,6 +77,41 @@ describe('expense budgets', () => {
         toCategoryId: valid.categoryId,
       }).success,
     ).toBe(false);
+  });
+
+  it('balances scheduled pools by largest fractional remainder and stable id order', () => {
+    const integer = BigInt;
+    expect(
+      allocateLargestRemainder(
+        integer(1000),
+        [integer(1), integer(1), integer(1)],
+        integer(1),
+      ).amounts,
+    ).toEqual([integer(334), integer(333), integer(333)]);
+    expect(
+      allocateLargestRemainder(
+        integer(27000000),
+        [integer(80000), integer(100000), integer(140000)],
+        integer(100),
+      ).amounts,
+    ).toEqual([integer(6750000), integer(8437500), integer(11812500)]);
+    expect(
+      allocateLargestRemainder(
+        integer(1000000),
+        Array.from({ length: 9 }, () => integer(9)),
+        integer(100),
+      ).amounts.reduce((sum, amount) => sum + amount, integer(0)),
+    ).toBe(integer(1000000));
+    expect(() =>
+      allocateLargestRemainder(integer(150), [integer(1)], integer(100)),
+    ).toThrow(RangeError);
+    expect(() =>
+      allocateLargestRemainder(
+        integer(100),
+        [integer(0), integer(0)],
+        integer(100),
+      ),
+    ).toThrow(RangeError);
   });
 
   it('exports a formula-safe CSV and a readable PDF snapshot', async () => {

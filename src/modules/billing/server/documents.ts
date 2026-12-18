@@ -269,6 +269,24 @@ export async function renderBillPdf(
   if (bill.waived_paise > 0)
     field(writer, 'Waived', formatRupees(bill.waived_paise));
   field(writer, 'Outstanding', formatRupees(bill.outstanding_paise));
+  if (bill.maintenance_breakdown.length) {
+    writer.y -= 10;
+    text(writer, 'Adopted maintenance calculation', { bold: true });
+    writer.y -= 18;
+    for (const row of bill.maintenance_breakdown) {
+      const explanation = `${row.charge_name}: ${row.basis}, approval ${row.approval_reference}, rounding adjustment ${formatRupees(row.balancing_adjustment_paise)}`;
+      for (const line of wrap(
+        writer,
+        explanation,
+        9,
+        PAGE_WIDTH - 2 * MARGIN,
+      )) {
+        ensureSpace(document, writer, 14);
+        text(writer, line, { size: 9 });
+        writer.y -= 12;
+      }
+    }
+  }
   footer(writer, 'This is a computer-generated bill from Homeish.');
   return document.save();
 }

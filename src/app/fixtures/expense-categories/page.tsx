@@ -12,6 +12,8 @@ import {
 import { ExpenseBudgetSettingsForm } from '@/modules/expense/components/budget-governance-forms';
 import { ExpenseBudgetDraftForm } from '@/modules/expense/components/budget-draft-controls';
 import { ExpenseBudgetReportTable } from '@/modules/expense/components/budget-report-table';
+import { ScenarioComparison } from '@/modules/expense/components/scenario-comparison';
+import type { MaintenanceScenario } from '@/modules/expense/schemas/scenario-validation';
 import { ExpensePayeeMappingForm } from '@/modules/expense/components/vendor-spend-controls';
 import {
   expenseBudgetApproveInputSchema,
@@ -280,6 +282,61 @@ const budgetReport: ExpenseBudgetReport = {
   opening_money_paise: 0,
   accounts_added_opening_paise: 0,
 };
+const maintenanceComparison: MaintenanceScenario = {
+  financial_year: 2026,
+  budget_id: approvedBudget.budget!.id,
+  budget_version: approvedBudget.budget!.version,
+  rounding: 'paise',
+  scenarios: [
+    {
+      id: '00000000-0000-4000-8000-000000000130',
+      name: 'Equal maintenance',
+      revision: 1,
+      version_id: '00000000-0000-4000-8000-000000000131',
+      target_paise: '120000',
+      allocated_paise: '120000',
+      exemption_funding_paise: '0',
+      rounding_difference_paise: '0',
+      annual_difference_paise: '0',
+      approved_on: null,
+      approval_reference: null,
+      months: ['2027-01-01'],
+      charges: [
+        {
+          charge_type_id: '00000000-0000-4000-8000-000000000132',
+          charge_name: 'Maintenance',
+          method: 'equal',
+          target_paise: '120000',
+          allocated_paise: '120000',
+          gap_funding_paise: '0',
+        },
+      ],
+      rows: [],
+      budget_stale: false,
+    },
+  ],
+  charges: [
+    {
+      id: '00000000-0000-4000-8000-000000000132',
+      name: 'Maintenance',
+      method: 'fixed',
+      amount_paise: 60000,
+      eligibility: 'all',
+    },
+  ],
+  units: [
+    {
+      id: '00000000-0000-4000-8000-000000000133',
+      number: 'A-101',
+      area_sqft: '100.00',
+    },
+    {
+      id: '00000000-0000-4000-8000-000000000134',
+      number: 'A-102',
+      area_sqft: '100.00',
+    },
+  ],
+};
 
 function input(form: FormData): unknown {
   const value = form.get('input');
@@ -388,6 +445,15 @@ export default function ExpenseP42FixturePage() {
           )}
         />
         <ExpenseBudgetReportTable locale="en" report={budgetReport} />
+        <ScenarioComparison
+          action={async () => ({
+            ok: true,
+            message:
+              'Maintenance comparison saved. No charges or bills changed.',
+          })}
+          comparison={maintenanceComparison}
+          workspace={approvedBudget}
+        />
       </section>
     </main>
   );

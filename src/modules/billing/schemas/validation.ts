@@ -335,6 +335,34 @@ export const billingBillDetailsSchema = billingBillSchema.extend({
       amount_paise: moneyPaiseSchema,
     }),
   ),
+  maintenance_breakdown: z
+    .array(
+      z.object({
+        bill_line_id: z.uuid(),
+        charge_type_id: z.uuid(),
+        charge_name: z.string(),
+        month_start: z.iso.date(),
+        basis: z.enum([
+          'equal',
+          'area',
+          'mixed',
+          'custom',
+          'percent_of_charge',
+        ]),
+        amount_paise: z.string().regex(/^\d+$/),
+        area_sqft: z.string().nullable(),
+        exact_numerator: z.string().regex(/^\d+$/),
+        exact_denominator: z.string().regex(/^[1-9]\d*$/),
+        balancing_adjustment_paise: z.number().int(),
+        exempt: z.boolean(),
+        exemption_funding_paise: z.string().regex(/^\d+$/),
+        provisional: z.boolean(),
+        occupancy: z.enum(['owner', 'tenant', 'vacant']),
+        approval_reference: z.string(),
+        approval_on: z.iso.date(),
+      }),
+    )
+    .default([]),
 });
 
 export const billingLedgerEntrySchema = z.object({

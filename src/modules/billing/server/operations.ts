@@ -8,3 +8,4 @@ export * from './payment-trace';
 export * from './correction-operations';
 export * from './cheque-operations';
 export * from './waiver-operations';
+export * from './schedule-operations';

@@ -11,7 +11,13 @@ import type { FormEvent } from 'react';
 import { ActionResult, useBillingAction } from './action-state';
 import { billingMoney } from './presentation';
 
-export function BillingEstimatePanel({ charges }: { charges: ChargeType[] }) {
+export function BillingEstimatePanel({
+  charges,
+  units = [],
+}: {
+  charges: ChargeType[];
+  units?: { id: string; number: string; areaSqft: string }[];
+}) {
   const { translate: t, locale } = useUiTranslator();
   const estimate = useBillingAction(estimateBillingAction);
   const result = estimate.result?.ok ? estimate.result.data : undefined;
@@ -25,6 +31,10 @@ export function BillingEstimatePanel({ charges }: { charges: ChargeType[] }) {
         areaSqft: data.get('areaSqft'),
         occupancy: data.get('occupancy'),
         months: Number(data.get('months') ?? 1),
+        unitId: String(data.get('unitId') ?? '') || null,
+        periodStart: data.get('periodMonth')
+          ? `${data.get('periodMonth')}-01`
+          : null,
         customAmounts: custom.flatMap((charge) => {
           const amountRupees = data.get(charge.id);
           return typeof amountRupees === 'string' && amountRupees.trim()
@@ -49,6 +59,26 @@ export function BillingEstimatePanel({ charges }: { charges: ChargeType[] }) {
           onChange={estimate.reset}
         >
           <fieldset className="grid gap-space-4" disabled={estimate.pending}>
+            <label className="grid gap-space-1 text-body-strong">
+              {t('Adopted Rate Estimate (Optional)')}
+              <select
+                className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
+                name="unitId"
+              >
+                <option value="">{t('Use ordinary unsaved estimate')}</option>
+                {units.map((unit) => (
+                  <option key={unit.id} value={unit.id}>
+                    {unit.number}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <TextInput
+              id="billing-estimate-period"
+              label={t('Adopted Billing Month')}
+              name="periodMonth"
+              type="month"
+            />
             <TextInput
               id="billing-estimate-area"
               label={t('Area (Sq Ft)')}

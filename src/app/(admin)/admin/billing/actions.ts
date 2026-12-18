@@ -35,6 +35,9 @@ import {
   requestBillingBillWaiver,
   reviewBillingBillWaiver,
   withdrawBillingBillWaiver,
+  prepareBillingMaintenanceSchedule,
+  communicateBillingMaintenanceSchedule,
+  returnBillingMaintenanceToSetup,
 } from '@/modules/billing/server/operations';
 
 function value(formData: FormData, key: string): string {
@@ -288,6 +291,62 @@ export async function generateBillingBillsAction(formData: FormData) {
         result.generated_bill_count === 0
           ? 'No new bills were generated. The selected charges are already on bills for this period.'
           : `${result.generated_bill_count} bill${result.generated_bill_count === 1 ? '' : 's'} generated.`,
+    };
+  });
+}
+
+export async function prepareBillingMaintenanceScheduleAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.maintenance.prepare', async (requestId) => {
+    const result = await prepareBillingMaintenanceSchedule(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/admin/expenses/budget');
+    return {
+      data: result,
+      message:
+        'Future maintenance rates prepared. No bill or communication was created.',
+    };
+  });
+}
+
+export async function communicateBillingMaintenanceScheduleAction(
+  formData: FormData,
+) {
+  return runServerAction(
+    'billing.maintenance.communicate',
+    async (requestId) => {
+      const result = await communicateBillingMaintenanceSchedule(
+        jsonValue(formData, 'input'),
+        requestId,
+      );
+      revalidatePath('/admin/billing');
+      revalidatePath('/bills');
+      return {
+        data: result,
+        message: 'Full household communication coverage recorded.',
+      };
+    },
+  );
+}
+
+export async function returnBillingMaintenanceToSetupAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.maintenance.return', async (requestId) => {
+    const result = await returnBillingMaintenanceToSetup(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return {
+      data: result,
+      message:
+        'The current normal rate is restored after explicit confirmation.',
     };
   });
 }

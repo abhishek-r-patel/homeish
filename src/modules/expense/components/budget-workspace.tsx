@@ -1,5 +1,6 @@
 // Load and render the Society budget workspace from module-owned controls and data.
 import { StatusChip } from '@/components/ui/data-display';
+import { Banner } from '@/components/ui/feedback';
 import { Card } from '@/components/ui/record-display';
 import {
   formatLocalizedCurrency,
@@ -16,6 +17,7 @@ import {
 } from '@/modules/expense/components/budget-governance-forms';
 import { BudgetPlan } from '@/modules/expense/components/budget-plan';
 import { BudgetReportCards } from '@/modules/expense/components/budget-report-cards';
+import { ScenarioComparison } from '@/modules/expense/components/scenario-comparison';
 import { ExpenseNav } from '@/modules/expense/components/nav';
 import { EXPENSE_BUDGET_MONTHS } from '@/modules/expense/schemas/budget-common-validation';
 import { ExpenseBudget } from '@/modules/expense/schemas/budget-read-validation';
@@ -25,6 +27,7 @@ import {
   getExpenseBudgetCopyPreview,
   getExpenseBudgetReport,
 } from '@/modules/expense/server/budget-operations';
+import { getMaintenanceScenarios } from '@/modules/expense/server/scenario-operations';
 import { z } from 'zod';
 
 function financialYearFrom(today: string) {
@@ -93,6 +96,10 @@ export async function ExpenseBudgetWorkspace({
     workspace.budget?.status === 'approved' &&
     financialYear <= currentFinancialYear
       ? await getExpenseBudgetReport({ financialYear, asOf: reportAsOf })
+      : null;
+  const scenarios =
+    workspace.budget?.status === 'approved'
+      ? await getMaintenanceScenarios(financialYear)
       : null;
   const budgetExport = new URLSearchParams({
     report: 'budget',
@@ -163,6 +170,15 @@ export async function ExpenseBudgetWorkspace({
             />
           ) : null}
           <BudgetChangeHistory locale={locale} workspace={workspace} />
+          {scenarios ? (
+            <ScenarioComparison workspace={workspace} comparison={scenarios} />
+          ) : (
+            <Banner tone="info">
+              {t(
+                'Enable Billing to compare maintenance rates. The approved budget is unchanged.',
+              )}
+            </Banner>
+          )}
         </>
       ) : null}{' '}
     </section>

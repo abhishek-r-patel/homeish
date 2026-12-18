@@ -1687,6 +1687,7 @@ export type Database = {
           created_by: string | null;
           description: string;
           id: string;
+          maintenance_unit_amount_id: string | null;
           period_start: string;
           society_id: string;
           unit_id: string;
@@ -1700,6 +1701,7 @@ export type Database = {
           created_by?: string | null;
           description: string;
           id?: string;
+          maintenance_unit_amount_id?: string | null;
           period_start: string;
           society_id: string;
           unit_id: string;
@@ -1712,6 +1714,7 @@ export type Database = {
           created_by?: string | null;
           description?: string;
           id?: string;
+          maintenance_unit_amount_id?: string | null;
           period_start?: string;
           society_id?: string;
           unit_id?: string;
@@ -1737,6 +1740,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_bill_lines_maintenance_amount_fkey';
+            columns: ['society_id', 'maintenance_unit_amount_id'];
+            isOneToOne: false;
+            referencedRelation: 'maintenance_unit_amounts';
+            referencedColumns: ['society_id', 'id'];
           },
           {
             foreignKeyName: 'billing_bill_lines_society_id_fkey';
@@ -2499,6 +2509,242 @@ export type Database = {
             columns: ['society_id', 'unit_id'];
             isOneToOne: false;
             referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      billing_maintenance_communications: {
+        Row: {
+          affected_unit_count: number;
+          announced_on: string;
+          audience: NonNullable<Json>;
+          channel: string;
+          client_request_id: string;
+          confirmed_at: string;
+          confirmed_by: string;
+          external_reference: string | null;
+          household_count: number;
+          id: string;
+          invalidated_at: string | null;
+          invalidated_by: string | null;
+          invalidation_reason: string | null;
+          request_id: string;
+          scenario_version_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          affected_unit_count: number;
+          announced_on: string;
+          audience: NonNullable<Json>;
+          channel: string;
+          client_request_id: string;
+          confirmed_at?: string;
+          confirmed_by: string;
+          external_reference?: string | null;
+          household_count: number;
+          id?: string;
+          invalidated_at?: string | null;
+          invalidated_by?: string | null;
+          invalidation_reason?: string | null;
+          request_id: string;
+          scenario_version_id: string;
+          society_id: string;
+        };
+        Update: {
+          affected_unit_count?: number;
+          announced_on?: string;
+          audience?: NonNullable<Json>;
+          channel?: string;
+          client_request_id?: string;
+          confirmed_at?: string;
+          confirmed_by?: string;
+          external_reference?: string | null;
+          household_count?: number;
+          id?: string;
+          invalidated_at?: string | null;
+          invalidated_by?: string | null;
+          invalidation_reason?: string | null;
+          request_id?: string;
+          scenario_version_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_maintenance_communications_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_maintenance_communications_invalidated_by_fkey';
+            columns: ['invalidated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_maintenance_communications_version_fkey';
+            columns: ['society_id', 'scenario_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'maintenance_scenario_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      billing_maintenance_returns: {
+        Row: {
+          channel: string;
+          charge_type_id: string;
+          client_request_id: string;
+          communicated_on: string;
+          confirmed_at: string;
+          confirmed_by: string;
+          id: string;
+          normal_rate_snapshot: NonNullable<Json>;
+          reference: string;
+          request_id: string;
+          scenario_version_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          channel: string;
+          charge_type_id: string;
+          client_request_id: string;
+          communicated_on: string;
+          confirmed_at?: string;
+          confirmed_by: string;
+          id?: string;
+          normal_rate_snapshot: NonNullable<Json>;
+          reference: string;
+          request_id: string;
+          scenario_version_id: string;
+          society_id: string;
+        };
+        Update: {
+          channel?: string;
+          charge_type_id?: string;
+          client_request_id?: string;
+          communicated_on?: string;
+          confirmed_at?: string;
+          confirmed_by?: string;
+          id?: string;
+          normal_rate_snapshot?: NonNullable<Json>;
+          reference?: string;
+          request_id?: string;
+          scenario_version_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_maintenance_returns_charge_fkey';
+            columns: ['society_id', 'charge_type_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_charge_types';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_maintenance_returns_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_maintenance_returns_version_fkey';
+            columns: ['society_id', 'scenario_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'maintenance_scenario_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      billing_maintenance_schedules: {
+        Row: {
+          activated_at: string | null;
+          charge_type_id: string;
+          covered_months: string[];
+          id: string;
+          prepared_at: string;
+          prepared_by: string;
+          request_id: string;
+          return_request_id: string | null;
+          returned_at: string | null;
+          returned_by: string | null;
+          scenario_version_id: string;
+          society_id: string;
+          status: string;
+          superseded_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          activated_at?: string | null;
+          charge_type_id: string;
+          covered_months: string[];
+          id?: string;
+          prepared_at?: string;
+          prepared_by: string;
+          request_id: string;
+          return_request_id?: string | null;
+          returned_at?: string | null;
+          returned_by?: string | null;
+          scenario_version_id: string;
+          society_id: string;
+          status?: string;
+          superseded_by?: string | null;
+        };
+        Update: {
+          activated_at?: string | null;
+          charge_type_id?: string;
+          covered_months?: string[];
+          id?: string;
+          prepared_at?: string;
+          prepared_by?: string;
+          request_id?: string;
+          return_request_id?: string | null;
+          returned_at?: string | null;
+          returned_by?: string | null;
+          scenario_version_id?: string;
+          society_id?: string;
+          status?: string;
+          superseded_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_maintenance_schedules_charge_fkey';
+            columns: ['society_id', 'charge_type_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_charge_types';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_maintenance_schedules_prepared_by_fkey';
+            columns: ['prepared_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_maintenance_schedules_returned_by_fkey';
+            columns: ['returned_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_maintenance_schedules_superseded_fkey';
+            columns: ['society_id', 'superseded_by'];
+            isOneToOne: false;
+            referencedRelation: 'billing_maintenance_schedules';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_maintenance_schedules_version_fkey';
+            columns: ['society_id', 'scenario_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'maintenance_scenario_versions';
             referencedColumns: ['society_id', 'id'];
           },
         ];
@@ -11986,6 +12232,301 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'societies';
             referencedColumns: ['id'];
+          },
+        ];
+      };
+      maintenance_scenario_approvals: {
+        Row: {
+          approved_at: string;
+          approved_by: string;
+          client_request_id: string;
+          decision_on: string;
+          id: string;
+          reference: string;
+          request_id: string;
+          scenario_version_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          approved_at?: string;
+          approved_by: string;
+          client_request_id: string;
+          decision_on: string;
+          id?: string;
+          reference: string;
+          request_id: string;
+          scenario_version_id: string;
+          society_id: string;
+        };
+        Update: {
+          approved_at?: string;
+          approved_by?: string;
+          client_request_id?: string;
+          decision_on?: string;
+          id?: string;
+          reference?: string;
+          request_id?: string;
+          scenario_version_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'maintenance_scenario_approvals_approved_by_fkey';
+            columns: ['approved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'maintenance_scenario_approvals_version_fkey';
+            columns: ['society_id', 'scenario_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'maintenance_scenario_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      maintenance_scenario_versions: {
+        Row: {
+          allocated_paise: number;
+          already_provided_paise: number;
+          budget_id: string;
+          budget_version: number;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          exemption_funding_paise: number;
+          financial_year: number;
+          id: string;
+          input_hash: string;
+          inputs: NonNullable<Json>;
+          offset_paise: number;
+          recovery_paise: number;
+          request_id: string;
+          reserve_paise: number;
+          revision: number;
+          rounding_difference_paise: number;
+          scenario_id: string;
+          society_id: string;
+          surplus_paise: number;
+          target_paise: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          allocated_paise?: number;
+          already_provided_paise: number;
+          budget_id: string;
+          budget_version: number;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          exemption_funding_paise?: number;
+          financial_year: number;
+          id?: string;
+          input_hash: string;
+          inputs: NonNullable<Json>;
+          offset_paise: number;
+          recovery_paise: number;
+          request_id: string;
+          reserve_paise: number;
+          revision: number;
+          rounding_difference_paise?: number;
+          scenario_id: string;
+          society_id: string;
+          surplus_paise: number;
+          target_paise: number;
+        };
+        Update: {
+          allocated_paise?: number;
+          already_provided_paise?: number;
+          budget_id?: string;
+          budget_version?: number;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          exemption_funding_paise?: number;
+          financial_year?: number;
+          id?: string;
+          input_hash?: string;
+          inputs?: NonNullable<Json>;
+          offset_paise?: number;
+          recovery_paise?: number;
+          request_id?: string;
+          reserve_paise?: number;
+          revision?: number;
+          rounding_difference_paise?: number;
+          scenario_id?: string;
+          society_id?: string;
+          surplus_paise?: number;
+          target_paise?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'maintenance_scenario_versions_budget_fkey';
+            columns: ['society_id', 'budget_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_budgets';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'maintenance_scenario_versions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'maintenance_scenario_versions_scenario_fkey';
+            columns: ['society_id', 'scenario_id'];
+            isOneToOne: false;
+            referencedRelation: 'maintenance_scenarios';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      maintenance_scenarios: {
+        Row: {
+          budget_id: string;
+          created_at: string;
+          created_by: string;
+          current_revision: number;
+          financial_year: number;
+          id: string;
+          name: string;
+          society_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          budget_id: string;
+          created_at?: string;
+          created_by: string;
+          current_revision?: number;
+          financial_year: number;
+          id?: string;
+          name: string;
+          society_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          budget_id?: string;
+          created_at?: string;
+          created_by?: string;
+          current_revision?: number;
+          financial_year?: number;
+          id?: string;
+          name?: string;
+          society_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'maintenance_scenarios_budget_fkey';
+            columns: ['society_id', 'budget_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_budgets';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'maintenance_scenarios_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'maintenance_scenarios_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      maintenance_unit_amounts: {
+        Row: {
+          amount_paise: number;
+          area_sqft: number | null;
+          balancing_adjustment_paise: number;
+          charge_type_id: string;
+          eligible: boolean;
+          exact_denominator: string;
+          exact_numerator: string;
+          exempt: boolean;
+          exemption_funding_paise: number;
+          fractional_rank: number | null;
+          id: string;
+          month_start: string;
+          occupancy: string;
+          provisional: boolean;
+          scenario_version_id: string;
+          society_id: string;
+          unit_id: string;
+          weight: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          area_sqft?: number | null;
+          balancing_adjustment_paise: number;
+          charge_type_id: string;
+          eligible: boolean;
+          exact_denominator: string;
+          exact_numerator: string;
+          exempt: boolean;
+          exemption_funding_paise?: number;
+          fractional_rank?: number | null;
+          id?: string;
+          month_start: string;
+          occupancy: string;
+          provisional: boolean;
+          scenario_version_id: string;
+          society_id: string;
+          unit_id: string;
+          weight: number;
+        };
+        Update: {
+          amount_paise?: number;
+          area_sqft?: number | null;
+          balancing_adjustment_paise?: number;
+          charge_type_id?: string;
+          eligible?: boolean;
+          exact_denominator?: string;
+          exact_numerator?: string;
+          exempt?: boolean;
+          exemption_funding_paise?: number;
+          fractional_rank?: number | null;
+          id?: string;
+          month_start?: string;
+          occupancy?: string;
+          provisional?: boolean;
+          scenario_version_id?: string;
+          society_id?: string;
+          unit_id?: string;
+          weight?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'maintenance_unit_amounts_charge_fkey';
+            columns: ['society_id', 'charge_type_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_charge_types';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'maintenance_unit_amounts_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'maintenance_unit_amounts_version_fkey';
+            columns: ['society_id', 'scenario_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'maintenance_scenario_versions';
+            referencedColumns: ['society_id', 'id'];
           },
         ];
       };
@@ -29498,6 +30039,18 @@ export type Database = {
         Args: { p_as_of_date: string; p_society_id: string };
         Returns: Json;
       };
+      billing_communicate_maintenance_schedule: {
+        Args: {
+          p_announced_on: string;
+          p_channel: string;
+          p_client_request_id: string;
+          p_external_reference: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_version_id: string;
+        };
+        Returns: string;
+      };
       billing_confirm_tenant_move_in: {
         Args: {
           p_move_in_on: string;
@@ -29577,6 +30130,23 @@ export type Database = {
       };
       billing_ledger_get: {
         Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      billing_maintenance_breakdown: {
+        Args: { p_bill_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      billing_maintenance_estimate: {
+        Args: {
+          p_custom_amounts: Json;
+          p_period_start: string;
+          p_society_id: string;
+          p_unit_id: string;
+        };
+        Returns: Json;
+      };
+      billing_maintenance_schedule_review: {
+        Args: { p_society_id: string };
         Returns: Json;
       };
       billing_monthly_collection: {
@@ -29727,6 +30297,15 @@ export type Database = {
         };
         Returns: Json;
       };
+      billing_prepare_maintenance_schedule: {
+        Args: {
+          p_mappings: Json;
+          p_request_id: string;
+          p_society_id: string;
+          p_version_id: string;
+        };
+        Returns: Json;
+      };
       billing_receipt_email_recipients: {
         Args: { p_payment_id: string; p_society_id: string };
         Returns: Json;
@@ -29776,6 +30355,19 @@ export type Database = {
       billing_resident_outstanding: {
         Args: { p_society_id: string };
         Returns: Json;
+      };
+      billing_return_maintenance_to_setup: {
+        Args: {
+          p_channel: string;
+          p_charge_type_id: string;
+          p_client_request_id: string;
+          p_communicated_on: string;
+          p_reference: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_version_id: string;
+        };
+        Returns: string;
       };
       billing_settings_update:
         | {
@@ -33078,6 +33670,10 @@ export type Database = {
         };
         Returns: string;
       };
+      expense_maintenance_approval_status: {
+        Args: { p_society_id: string; p_version_ids: string[] };
+        Returns: Json;
+      };
       expense_month_close: {
         Args: {
           p_month: string;
@@ -33161,6 +33757,17 @@ export type Database = {
           p_spent_on: string;
         };
         Returns: Json;
+      };
+      expense_record_maintenance_approval: {
+        Args: {
+          p_client_request_id: string;
+          p_decision_on: string;
+          p_reference: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_version_id: string;
+        };
+        Returns: string;
       };
       expense_repair_forecast_fund_set: {
         Args: {
@@ -33590,6 +34197,25 @@ export type Database = {
       };
       lookup_registration_society: {
         Args: { p_join_code: string };
+        Returns: Json;
+      };
+      maintenance_scenario_save: {
+        Args: {
+          p_client_request_id: string;
+          p_expected_revision: number;
+          p_financial_year: number;
+          p_input: Json;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      maintenance_scenarios_get: {
+        Args: {
+          p_financial_year: number;
+          p_society_id: string;
+          p_version_ids: string[];
+        };
         Returns: Json;
       };
       major_works_audit_reminders_run: {

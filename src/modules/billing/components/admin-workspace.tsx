@@ -26,6 +26,7 @@ import {
   getBillingCollectionEfficiency,
   getBillingSetup,
   listBillingEstimateCharges,
+  listBillingEstimateUnits,
   listBillingPaymentPlanBills,
   listBillingPaymentPlans,
   listBillingRecoveryActions,
@@ -127,9 +128,11 @@ export async function BillingAdminWorkspace({
       </Banner>
     );
   } else if (tab === 'estimate') {
-    content = (
-      <BillingEstimatePanel charges={await listBillingEstimateCharges()} />
-    );
+    const [charges, units] = await Promise.all([
+      listBillingEstimateCharges(),
+      listBillingEstimateUnits(),
+    ]);
+    content = <BillingEstimatePanel charges={charges} units={units} />;
   } else if (tab === 'payment-plans') {
     const [plans, bills] = await Promise.all([
       listBillingPaymentPlans(),
