@@ -21,6 +21,33 @@ check the Vercel function logs and developer health page after an alert. The
 daily run keys make a duplicate invocation safe. Verify the configured job
 after deployment with `vercel crons list --project beta-homeish --scope arp-dev`.
 
+`core.duties` is registered for every active society but is a no-op while
+Duties is off. When enabled, it recovers active dates, refreshes cover and the
+three optional sources, and sends one neutral IST-day summary per eligible
+person. A failed run keeps the durable cursor for continuation. Global
+retention removes expired `duty-files` before marking metadata deleted and
+separately purges expired/consumed Duty access grants; a claim held longer than
+ten minutes may be retried. Do not bypass a Storage failure or re-open expired
+proof.
+
+`delivery.custody` is registered for active societies and is a no-op until
+Delivery custody is activated for that society. It sends at most one overdue
+notice per held entry and recipient, expires helper windows and relies on the
+database version check for each later mutation. Global retention removes
+unattached or 30-day-expired `delivery-damage` objects before marking their
+metadata removed, then clears pickup names/details after one year. A Storage
+failure must leave the metadata retryable; never delete the metadata first.
+
+`staff.followup` is registered for every active society and runs independently
+of Duties. It is implemented locally with P71A but remains default-off behind
+the existing Staff module rollout. While Staff is enabled it extends the
+five-week schedule, expires ended helper arrangements, and sends deduplicated
+verification, coverage and workforce notices. Its retention branch still runs
+when Staff is disabled: it removes closed one-year helper facts, keeps
+open gate visits, and reduces signed attendance details to anonymous totals
+after two years. A failed run preserves its data for the next daily attempt;
+do not edit or replay the notices by hand.
+
 The health endpoint does not itself send alerts. Configure the external monitor
 to notify the on-call contact. Investigate a failure in the hosting logs and the
 developer health page; do not expose internal health details through the public
@@ -581,6 +608,21 @@ npx vitest run --config vitest.integration.config.ts --silent=false tests/integr
 
 Without `PERF_SCALE=1` the file is skipped, so `npm run test:integration:local`
 stays fast. Rerun it after changing a list, dashboard or report function.
+
+## P71B inspection follow-up
+
+Daily Checks owns the source history. A failed initial point/day becomes one
+open issue; later Same Unresolved observations only append to that root. A
+missed expected time is an alert, not a failed result. Admins and housekeeping
+supervisors record rechecks; a failed recheck returns linked Duty work and a
+pass either closes a submitted simple Duty or unlocks the named reviewer.
+
+The existing daily runner calls `service_request_inspection_daily` after
+Staff follow-up. It sends one catch-up notice per missed point/day or waiting
+recheck and deduplicates retries. Inbox delivery is independent of personal
+push switches. Disabling Service Requests hides the source and pauses its Duty
+connection without closing an open issue or Duty. Re-enable and reconcile
+before editing linked work; never mark a waived or cancelled Duty as repaired.
 
 ## Security re-check (P10.1)
 

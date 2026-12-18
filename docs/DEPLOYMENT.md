@@ -162,6 +162,22 @@ passed; full suite pending in CI", not as verified.
 Migrations live in `supabase/migrations`, are forward-only, and are never edited
 after they reach a hosted project (DATABASE Section 14).
 
+P70's custody migrations are additive and default off. Applying them to a
+database does not clear legacy desk stock or activate custody. A named admin
+must pass the per-society zero-stock/open-case preflight; hosted migration,
+activation, demo refresh and production reset remain separate approved actions.
+
+P71A's migrations are additive within the existing Staff and Vendor areas.
+Applying them creates no new module and does not change the current daily
+attendance writer; the society-local first-of-next-month cutoff is recorded
+only during the separately approved rollout. P71B's
+`20270101110000_service_request_rechecks.sql` and
+`20270101111000_core_duty_reinspection.sql` are additive: they retain the
+existing point/day records, create unresolved-issue and recheck history, and
+gate only inspection-linked Duties. No hosted P71 migration, demo refresh,
+Staff changeover or inspection connection enablement is authorised by the
+local build.
+
 The table below is for normal releases to a database that already holds the
 schema. An empty database is set up with the fresh install below instead.
 
