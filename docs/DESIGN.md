@@ -1162,7 +1162,7 @@ P42.5's draft, approval and change screens and P41.3's comparison, cash-flow, do
 
 <a id="design-bank-close"></a>
 
-### 12.36 Bank entry and month close (planned, [D-118](./PRD.md#d-118))
+### 12.36 Bank entry and month close (verified locally, [D-118](./PRD.md#d-118))
 
 - **Accounts → Reconciliation.** Choose one bank account and saved layout or map columns. Keep manual entry available. Show CSV sample, text-PDF limits and a local-only password field with retry and cancel. Do not echo a password. Show page/line, original and corrected fields, separate money in/out, balances and the exact fields to be saved. Explain encrypted, scan-only, oversized, incomplete or inconsistent files and recovery. Before allowing selection show the entire PDF's control totals. Show valid, excluded, duplicate, previously confirmed and pending counts with known amounts. Confirmation says “Added to statement”, never “Paid” or “Reconciled”.
 - **Match.** Compare selected bank lines with book entries. Show original, allocated and remaining amounts on both sides. Label suggestions, competing candidates, partial amounts and age. Require explicit confirmation and explain blocked differences. Show reasoned undo, later links and separate shortcuts to existing forms. Never preselect a household for an unidentified credit.

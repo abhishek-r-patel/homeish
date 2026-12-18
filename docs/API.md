@@ -1327,11 +1327,11 @@ Use existing pages and Server Actions, no new public endpoint. See [slice gates]
 
 <a id="api-close-transition"></a>
 
-### 5.43–5.45 Bank close, household changes and permits (planned, not callable yet)
+### 5.43–5.45 Bank close, household changes and permits (P78 verified locally; P79–P80 planned)
 
 Use existing pages, actions, export endpoint and private file flow. Apply [data boundaries](./DATABASE.md#db-close-transition), authenticated context, live society/module/role and source checks, and writable state for changes. Validate on the server, recompute amounts and recheck versions under lock. Mutations take a stable request ID; exact retries return the saved outcome. No direct access to raw drafts, file paths or private decisions from a wider role.
 
-**5.43 [D-118: Bank close](./PRD.md#d-118)**
+**5.43 [D-118: Bank close](./PRD.md#d-118) (implemented locally)**
 
 - Admin `expense:manage`: `expense.saveStatementLayout`, `expense.previewStatementRows` and `expense.confirmStatementRows` accept one enabled bank account, reviewed columns, source and row fingerprints, control figures, candidate fields and exclusion counts, never a PDF, CSV file or password. Read and compare source lines locally. Validate exact paise, valid dates, direction, limits and account scope. Reject unbalanced PDF controls before selection. Preview returns conflicts, existing row identities, locks and totals. Review is not authentication of a bank document.
 - Keep drafts in the browser. Stage only the current reviewed selection in memory for a bounded request. If it exceeds the existing request limit, explain how to confirm smaller explicit selections without losing the original control checks. Never auto-commit separate chunks. Confirm all selected rows or none, returning the batch, included and excluded totals and remaining rows. The register accepts no direct payment or book writes.

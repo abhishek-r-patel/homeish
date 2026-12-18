@@ -1830,11 +1830,11 @@ The P72–P74 additive records are implemented in forward migrations and verifie
 
 <a id="db-close-transition"></a>
 
-### 9.29 Bank review, household transitions and permits (P78–P80, proposed only)
+### 9.29 Bank review, household transitions and permits (P78 verified locally; P79–P80 proposed)
 
 See [forward build order](./IMPLEMENTATION_PLAN.md#p78-build-boundaries). No schema applied by planning. Use same-society UUID keys and composite references, checked states, integer paise, local dates for business periods and timestamped actor history. Index source IDs, outstanding work and due dates within each society. Enable row-level security, revoke direct mutation, restrict private reads and use caller-authorised functions. Bind retries to actor, operation and input, locking all affected versions in deterministic order. No free text, passwords, personal evidence or payment references in general logs.
 
-**[D-118: Bank entry and close](./PRD.md#d-118)**
+**[D-118: Bank entry and close](./PRD.md#d-118)** P78 migrations `20270108090000_expense_statement_imports`, `20270108091000_expense_statement_allocations`, `20270108092000_expense_close_reviews` and `20270108093000_expense_review_releases` are implemented for disposable local verification, not hosted.
 
 - `expense_statement_layouts`: bank account, format, column selectors, date and amount conventions, version; no raw sample data. `expense_statement_batches`: account, file fingerprint, layout version, format, row and page counts, signed control figures, selected/excluded counts and sums, actor/time and request ID. Multiple selections may refer to the same file. No raw bytes, names of files, passwords, full narration or rejected row payloads.
 - Extend `expense_statement_items` with optional batch, source page/row, signed running balance in paise and non-readable fingerprints for row and verified transaction identity. Unique confirmed source position within society/account/file, independent of corrections, plus unique verified transaction identity within account. Never treat a generic reference, amount or cheque number as globally unique. Check manual and differently formatted duplicates by date, direction, paise, reference and available balance; require reason on a genuine similar row. Retain financial evidence and cancellation history. Do not reserve excluded rows. Lock account and affected periods before confirming, with no partial register writes on failure.
