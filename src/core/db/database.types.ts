@@ -3217,6 +3217,49 @@ export type Database = {
           },
         ];
       };
+      core_work_areas: {
+        Row: {
+          active: boolean;
+          created_at: string;
+          created_by: string;
+          id: string;
+          label: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          label: string;
+          society_id: string;
+        };
+        Update: {
+          active?: boolean;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          label?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'core_work_areas_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'core_work_areas_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       data_cleanup_rules: {
         Row: {
           enabled: boolean;
@@ -13867,6 +13910,59 @@ export type Database = {
           },
         ];
       };
+      notification_topic_preferences: {
+        Row: {
+          created_at: string;
+          id: string;
+          push_enabled: boolean;
+          society_id: string;
+          topic: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          push_enabled: boolean;
+          society_id: string;
+          topic: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          push_enabled?: boolean;
+          society_id?: string;
+          topic?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notification_topic_preferences_membership_fkey';
+            columns: ['society_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'user_id'];
+          },
+          {
+            foreignKeyName: 'notification_topic_preferences_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notification_topic_preferences_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       notifications: {
         Row: {
           body: string;
@@ -18960,6 +19056,70 @@ export type Database = {
           },
         ];
       };
+      staff_account_links: {
+        Row: {
+          active: boolean;
+          linked_at: string;
+          linked_by: string;
+          society_id: string;
+          staff_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          linked_at?: string;
+          linked_by: string;
+          society_id: string;
+          staff_id: string;
+          user_id: string;
+        };
+        Update: {
+          active?: boolean;
+          linked_at?: string;
+          linked_by?: string;
+          society_id?: string;
+          staff_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_account_links_linked_by_fkey';
+            columns: ['linked_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_account_links_membership_fkey';
+            columns: ['society_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'user_id'];
+          },
+          {
+            foreignKeyName: 'staff_account_links_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_account_links_staff_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: true;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_account_links_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       staff_attendance: {
         Row: {
           check_in_guard_id: string;
@@ -19050,6 +19210,232 @@ export type Database = {
           },
         ];
       };
+      staff_attendance_queries: {
+        Row: {
+          created_at: string;
+          id: string;
+          raised_by: string;
+          reason: string;
+          resolution: string | null;
+          resolved_at: string | null;
+          resolved_by: string | null;
+          shift_mark_id: string;
+          society_id: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          raised_by: string;
+          reason: string;
+          resolution?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          shift_mark_id: string;
+          society_id: string;
+          status?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          raised_by?: string;
+          reason?: string;
+          resolution?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          shift_mark_id?: string;
+          society_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_attendance_queries_mark_fkey';
+            columns: ['society_id', 'shift_mark_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_shift_marks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_attendance_queries_raised_by_fkey';
+            columns: ['raised_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_attendance_queries_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_attendance_queries_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_cover_links: {
+        Row: {
+          confirmed_at: string | null;
+          confirmed_by: string | null;
+          cover_span: unknown;
+          created_at: string;
+          ends_at: string;
+          id: string;
+          original_shift_id: string;
+          proposed_by: string;
+          reason: string;
+          replacement_staff_id: string;
+          society_id: string;
+          starts_at: string;
+          state: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
+          cover_span?: never;
+          created_at?: string;
+          ends_at: string;
+          id?: string;
+          original_shift_id: string;
+          proposed_by: string;
+          reason: string;
+          replacement_staff_id: string;
+          society_id: string;
+          starts_at: string;
+          state?: string;
+        };
+        Update: {
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
+          cover_span?: never;
+          created_at?: string;
+          ends_at?: string;
+          id?: string;
+          original_shift_id?: string;
+          proposed_by?: string;
+          reason?: string;
+          replacement_staff_id?: string;
+          society_id?: string;
+          starts_at?: string;
+          state?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_cover_links_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_cover_links_proposed_by_fkey';
+            columns: ['proposed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_cover_links_shift_fkey';
+            columns: ['society_id', 'original_shift_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_shifts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_cover_links_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_cover_links_staff_fkey';
+            columns: ['society_id', 'replacement_staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_coverage_rules: {
+        Row: {
+          active: boolean;
+          area_id: string | null;
+          created_at: string;
+          created_by: string;
+          ends_at: string;
+          id: string;
+          minimum_people: number;
+          society_id: string;
+          starts_at: string;
+          team_id: string;
+          weekdays: number[];
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          area_id?: string | null;
+          created_at?: string;
+          created_by: string;
+          ends_at: string;
+          id?: string;
+          minimum_people: number;
+          society_id: string;
+          starts_at: string;
+          team_id: string;
+          weekdays?: number[];
+        };
+        Update: {
+          active?: boolean;
+          area_id?: string | null;
+          created_at?: string;
+          created_by?: string;
+          ends_at?: string;
+          id?: string;
+          minimum_people?: number;
+          society_id?: string;
+          starts_at?: string;
+          team_id?: string;
+          weekdays?: number[];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_coverage_rules_area_fkey';
+            columns: ['society_id', 'area_id'];
+            isOneToOne: false;
+            referencedRelation: 'core_work_areas';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_coverage_rules_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_coverage_rules_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_coverage_rules_team_fkey';
+            columns: ['society_id', 'team_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_teams';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
       staff_day_blocks: {
         Row: {
           block_date: string;
@@ -19104,6 +19490,157 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'units';
             referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_delegations: {
+        Row: {
+          active: boolean;
+          created_at: string;
+          created_by: string;
+          id: string;
+          membership_id: string;
+          scope: string;
+          society_id: string;
+          team_ids: string[];
+          title: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          membership_id: string;
+          scope?: string;
+          society_id: string;
+          team_ids?: string[];
+          title?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          active?: boolean;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          membership_id?: string;
+          scope?: string;
+          society_id?: string;
+          team_ids?: string[];
+          title?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_delegations_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_delegations_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_delegations_society_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: true;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_delegations_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_gate_queries: {
+        Row: {
+          attendance_id: string;
+          id: string;
+          period_id: string;
+          reason: string;
+          reported_at: string;
+          reported_by: string;
+          resolution_note: string | null;
+          resolved_at: string | null;
+          resolved_by: string | null;
+          society_id: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attendance_id: string;
+          id?: string;
+          period_id: string;
+          reason: string;
+          reported_at?: string;
+          reported_by: string;
+          resolution_note?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id: string;
+          status?: string;
+        };
+        Update: {
+          attendance_id?: string;
+          id?: string;
+          period_id?: string;
+          reason?: string;
+          reported_at?: string;
+          reported_by?: string;
+          resolution_note?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_gate_queries_attendance_fkey';
+            columns: ['society_id', 'attendance_id'];
+            isOneToOne: true;
+            referencedRelation: 'staff_attendance';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_gate_queries_period_fkey';
+            columns: ['society_id', 'period_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_unit_periods';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_gate_queries_reported_by_fkey';
+            columns: ['reported_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_gate_queries_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_gate_queries_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -19208,6 +19745,183 @@ export type Database = {
           },
         ];
       };
+      staff_month_versions: {
+        Row: {
+          anonymous_totals: Json | null;
+          created_at: string;
+          id: string;
+          month_start: string;
+          reopen_reason: string | null;
+          reopened_at: string | null;
+          reopened_by: string | null;
+          signed_at: string | null;
+          signed_by: string | null;
+          society_id: string;
+          status: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          anonymous_totals?: Json | null;
+          created_at?: string;
+          id?: string;
+          month_start: string;
+          reopen_reason?: string | null;
+          reopened_at?: string | null;
+          reopened_by?: string | null;
+          signed_at?: string | null;
+          signed_by?: string | null;
+          society_id: string;
+          status?: string;
+          version: number;
+        };
+        Update: {
+          anonymous_totals?: Json | null;
+          created_at?: string;
+          id?: string;
+          month_start?: string;
+          reopen_reason?: string | null;
+          reopened_at?: string | null;
+          reopened_by?: string | null;
+          signed_at?: string | null;
+          signed_by?: string | null;
+          society_id?: string;
+          status?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_month_versions_reopened_by_fkey';
+            columns: ['reopened_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_month_versions_signed_by_fkey';
+            columns: ['signed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_month_versions_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_no_work_expected: {
+        Row: {
+          created_at: string;
+          created_by: string;
+          id: string;
+          month_version_id: string | null;
+          reason: string;
+          society_id: string;
+          staff_id: string;
+          unconfigured_date: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          month_version_id?: string | null;
+          reason: string;
+          society_id: string;
+          staff_id: string;
+          unconfigured_date: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          month_version_id?: string | null;
+          reason?: string;
+          society_id?: string;
+          staff_id?: string;
+          unconfigured_date?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_no_work_expected_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_no_work_expected_month_fkey';
+            columns: ['society_id', 'month_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_month_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_no_work_expected_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_no_work_expected_staff_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_notice_keys: {
+        Row: {
+          created_at: string;
+          id: string;
+          recipient_id: string;
+          society_id: string;
+          source_id: string;
+          source_type: string;
+          topic: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          recipient_id: string;
+          society_id: string;
+          source_id: string;
+          source_type: string;
+          topic: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          recipient_id?: string;
+          society_id?: string;
+          source_id?: string;
+          source_type?: string;
+          topic?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_notice_keys_recipient_id_fkey';
+            columns: ['recipient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_notice_keys_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       staff_performance_notes: {
         Row: {
           action: string | null;
@@ -19289,6 +20003,325 @@ export type Database = {
           },
         ];
       };
+      staff_period_occupants: {
+        Row: {
+          continuously_eligible_from: string;
+          membership_id: string;
+          period_id: string;
+          revoked_at: string | null;
+          society_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          continuously_eligible_from?: string;
+          membership_id: string;
+          period_id: string;
+          revoked_at?: string | null;
+          society_id: string;
+          user_id: string;
+        };
+        Update: {
+          continuously_eligible_from?: string;
+          membership_id?: string;
+          period_id?: string;
+          revoked_at?: string | null;
+          society_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_period_occupants_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_period_occupants_period_fkey';
+            columns: ['society_id', 'period_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_unit_periods';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_period_occupants_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_period_occupants_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_period_pauses: {
+        Row: {
+          created_at: string;
+          created_by: string;
+          ended_at: string | null;
+          ended_by: string | null;
+          ends_on: string | null;
+          id: string;
+          pause_span: unknown;
+          period_id: string;
+          reason: string;
+          society_id: string;
+          starts_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by: string;
+          ended_at?: string | null;
+          ended_by?: string | null;
+          ends_on?: string | null;
+          id?: string;
+          pause_span?: never;
+          period_id: string;
+          reason: string;
+          society_id: string;
+          starts_on: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string;
+          ended_at?: string | null;
+          ended_by?: string | null;
+          ends_on?: string | null;
+          id?: string;
+          pause_span?: never;
+          period_id?: string;
+          reason?: string;
+          society_id?: string;
+          starts_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_period_pauses_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_period_pauses_ended_by_fkey';
+            columns: ['ended_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_period_pauses_period_fkey';
+            columns: ['society_id', 'period_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_unit_periods';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_period_pauses_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_rest_allocations: {
+        Row: {
+          allocated_at: string;
+          allocated_by: string;
+          expected_week: string;
+          id: string;
+          rest_date: string;
+          society_id: string;
+          source: string;
+          staff_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          allocated_at?: string;
+          allocated_by: string;
+          expected_week: string;
+          id?: string;
+          rest_date: string;
+          society_id: string;
+          source: string;
+          staff_id: string;
+        };
+        Update: {
+          allocated_at?: string;
+          allocated_by?: string;
+          expected_week?: string;
+          id?: string;
+          rest_date?: string;
+          society_id?: string;
+          source?: string;
+          staff_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_rest_allocations_allocated_by_fkey';
+            columns: ['allocated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_rest_allocations_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_rest_allocations_staff_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_rota_versions: {
+        Row: {
+          created_at: string;
+          created_by: string;
+          id: string;
+          published_at: string | null;
+          published_by: string | null;
+          shortage_reason: string | null;
+          society_id: string;
+          state: string;
+          team_id: string;
+          version: number;
+          week_start: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          published_at?: string | null;
+          published_by?: string | null;
+          shortage_reason?: string | null;
+          society_id: string;
+          state?: string;
+          team_id: string;
+          version?: number;
+          week_start: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          published_at?: string | null;
+          published_by?: string | null;
+          shortage_reason?: string | null;
+          society_id?: string;
+          state?: string;
+          team_id?: string;
+          version?: number;
+          week_start?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_rota_versions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_rota_versions_published_by_fkey';
+            columns: ['published_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_rota_versions_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_rota_versions_team_fkey';
+            columns: ['society_id', 'team_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_teams';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_service_days: {
+        Row: {
+          created_at: string;
+          id: string;
+          marked_by: string;
+          period_id: string;
+          service_date: string;
+          society_id: string;
+          source: string;
+          status: string;
+          updated_at: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          marked_by: string;
+          period_id: string;
+          service_date: string;
+          society_id: string;
+          source: string;
+          status: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          marked_by?: string;
+          period_id?: string;
+          service_date?: string;
+          society_id?: string;
+          source?: string;
+          status?: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_service_days_marked_by_fkey';
+            columns: ['marked_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_service_days_period_fkey';
+            columns: ['society_id', 'period_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_unit_periods';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_service_days_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       staff_shift_attendance: {
         Row: {
           attendance_date: string;
@@ -19332,6 +20365,632 @@ export type Database = {
           },
           {
             foreignKeyName: 'staff_shift_attendance_staff_same_society_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_shift_changes: {
+        Row: {
+          action: string;
+          actor_id: string;
+          actor_is_subject: boolean;
+          created_at: string;
+          id: string;
+          next_finished_at: string | null;
+          next_started_at: string | null;
+          next_status: string;
+          previous_finished_at: string | null;
+          previous_started_at: string | null;
+          previous_status: string | null;
+          reason: string;
+          shift_mark_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          actor_id: string;
+          actor_is_subject?: boolean;
+          created_at?: string;
+          id?: string;
+          next_finished_at?: string | null;
+          next_started_at?: string | null;
+          next_status: string;
+          previous_finished_at?: string | null;
+          previous_started_at?: string | null;
+          previous_status?: string | null;
+          reason: string;
+          shift_mark_id: string;
+          society_id: string;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string;
+          actor_is_subject?: boolean;
+          created_at?: string;
+          id?: string;
+          next_finished_at?: string | null;
+          next_started_at?: string | null;
+          next_status?: string;
+          previous_finished_at?: string | null;
+          previous_started_at?: string | null;
+          previous_status?: string | null;
+          reason?: string;
+          shift_mark_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_shift_changes_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_changes_mark_fkey';
+            columns: ['society_id', 'shift_mark_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_shift_marks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_changes_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_shift_marks: {
+        Row: {
+          actual_finished_at: string | null;
+          actual_started_at: string | null;
+          corrected_by: string | null;
+          created_at: string;
+          dispute_state: string;
+          id: string;
+          locked_month_version: string | null;
+          marked_by: string;
+          self_correction: boolean;
+          shift_id: string;
+          society_id: string;
+          status: string;
+          updated_at: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          actual_finished_at?: string | null;
+          actual_started_at?: string | null;
+          corrected_by?: string | null;
+          created_at?: string;
+          dispute_state?: string;
+          id?: string;
+          locked_month_version?: string | null;
+          marked_by: string;
+          self_correction?: boolean;
+          shift_id: string;
+          society_id: string;
+          status: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Update: {
+          actual_finished_at?: string | null;
+          actual_started_at?: string | null;
+          corrected_by?: string | null;
+          created_at?: string;
+          dispute_state?: string;
+          id?: string;
+          locked_month_version?: string | null;
+          marked_by?: string;
+          self_correction?: boolean;
+          shift_id?: string;
+          society_id?: string;
+          status?: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_shift_marks_corrected_by_fkey';
+            columns: ['corrected_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_marks_locked_month_fkey';
+            columns: ['society_id', 'locked_month_version'];
+            isOneToOne: false;
+            referencedRelation: 'staff_month_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_marks_marked_by_fkey';
+            columns: ['marked_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_marks_shift_fkey';
+            columns: ['society_id', 'shift_id'];
+            isOneToOne: true;
+            referencedRelation: 'staff_shifts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_marks_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_shift_patterns: {
+        Row: {
+          active: boolean;
+          area_id: string | null;
+          created_at: string;
+          created_by: string;
+          effective_from: string;
+          effective_through: string | null;
+          ends_at: string | null;
+          fixed_weekly_off: number | null;
+          flexible_weekly_off: boolean;
+          id: string;
+          mode: string;
+          society_id: string;
+          staff_id: string;
+          starts_at: string | null;
+          team_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          vendor_contract_id: string | null;
+          version: number;
+          weekdays: number[];
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          area_id?: string | null;
+          created_at?: string;
+          created_by: string;
+          effective_from: string;
+          effective_through?: string | null;
+          ends_at?: string | null;
+          fixed_weekly_off?: number | null;
+          flexible_weekly_off?: boolean;
+          id?: string;
+          mode?: string;
+          society_id: string;
+          staff_id: string;
+          starts_at?: string | null;
+          team_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          vendor_contract_id?: string | null;
+          version?: number;
+          weekdays?: number[];
+        };
+        Update: {
+          active?: boolean;
+          area_id?: string | null;
+          created_at?: string;
+          created_by?: string;
+          effective_from?: string;
+          effective_through?: string | null;
+          ends_at?: string | null;
+          fixed_weekly_off?: number | null;
+          flexible_weekly_off?: boolean;
+          id?: string;
+          mode?: string;
+          society_id?: string;
+          staff_id?: string;
+          starts_at?: string | null;
+          team_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          vendor_contract_id?: string | null;
+          version?: number;
+          weekdays?: number[];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_shift_patterns_area_fkey';
+            columns: ['society_id', 'area_id'];
+            isOneToOne: false;
+            referencedRelation: 'core_work_areas';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_patterns_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_patterns_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_patterns_staff_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_patterns_team_fkey';
+            columns: ['society_id', 'team_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_teams';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_patterns_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_shift_patterns_vendor_contract_fkey';
+            columns: ['society_id', 'vendor_contract_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_contracts';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_shifts: {
+        Row: {
+          added_reason: string | null;
+          area_id: string | null;
+          created_at: string;
+          created_by: string;
+          ends_at: string;
+          id: string;
+          no_shift_confirmed: boolean;
+          original_date: string;
+          pattern_id: string | null;
+          revision: number;
+          rota_version_id: string | null;
+          shift_span: unknown;
+          slot_key: string;
+          society_id: string;
+          source: string;
+          staff_id: string;
+          starts_at: string;
+          state: string;
+          team_id: string;
+          updated_at: string;
+          vendor_contract_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_reason?: string | null;
+          area_id?: string | null;
+          created_at?: string;
+          created_by: string;
+          ends_at: string;
+          id?: string;
+          no_shift_confirmed?: boolean;
+          original_date: string;
+          pattern_id?: string | null;
+          revision?: number;
+          rota_version_id?: string | null;
+          shift_span?: never;
+          slot_key: string;
+          society_id: string;
+          source: string;
+          staff_id: string;
+          starts_at: string;
+          state?: string;
+          team_id: string;
+          updated_at?: string;
+          vendor_contract_id?: string | null;
+        };
+        Update: {
+          added_reason?: string | null;
+          area_id?: string | null;
+          created_at?: string;
+          created_by?: string;
+          ends_at?: string;
+          id?: string;
+          no_shift_confirmed?: boolean;
+          original_date?: string;
+          pattern_id?: string | null;
+          revision?: number;
+          rota_version_id?: string | null;
+          shift_span?: never;
+          slot_key?: string;
+          society_id?: string;
+          source?: string;
+          staff_id?: string;
+          starts_at?: string;
+          state?: string;
+          team_id?: string;
+          updated_at?: string;
+          vendor_contract_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_shifts_area_fkey';
+            columns: ['society_id', 'area_id'];
+            isOneToOne: false;
+            referencedRelation: 'core_work_areas';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shifts_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_shifts_pattern_fkey';
+            columns: ['society_id', 'pattern_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_shift_patterns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shifts_rota_fkey';
+            columns: ['society_id', 'rota_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_rota_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shifts_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_shifts_staff_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shifts_team_fkey';
+            columns: ['society_id', 'team_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_teams';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_shifts_vendor_contract_fkey';
+            columns: ['society_id', 'vendor_contract_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_contracts';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_statement_lines: {
+        Row: {
+          actual_end: string | null;
+          actual_minutes: number | null;
+          actual_start: string | null;
+          area_name: string | null;
+          corrected: boolean;
+          cover_for_shift: string | null;
+          created_at: string;
+          id: string;
+          month_version_id: string;
+          planned_end: string;
+          planned_start: string;
+          shift_id: string;
+          society_id: string;
+          staff_code: string;
+          staff_id: string;
+          staff_name: string;
+          start_date: string;
+          status: string;
+          team_name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actual_end?: string | null;
+          actual_minutes?: number | null;
+          actual_start?: string | null;
+          area_name?: string | null;
+          corrected: boolean;
+          cover_for_shift?: string | null;
+          created_at?: string;
+          id?: string;
+          month_version_id: string;
+          planned_end: string;
+          planned_start: string;
+          shift_id: string;
+          society_id: string;
+          staff_code: string;
+          staff_id: string;
+          staff_name: string;
+          start_date: string;
+          status: string;
+          team_name: string;
+        };
+        Update: {
+          actual_end?: string | null;
+          actual_minutes?: number | null;
+          actual_start?: string | null;
+          area_name?: string | null;
+          corrected?: boolean;
+          cover_for_shift?: string | null;
+          created_at?: string;
+          id?: string;
+          month_version_id?: string;
+          planned_end?: string;
+          planned_start?: string;
+          shift_id?: string;
+          society_id?: string;
+          staff_code?: string;
+          staff_id?: string;
+          staff_name?: string;
+          start_date?: string;
+          status?: string;
+          team_name?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_statement_lines_shift_fkey';
+            columns: ['society_id', 'shift_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_shifts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_statement_lines_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_statement_lines_staff_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_statement_lines_version_fkey';
+            columns: ['society_id', 'month_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_month_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_teams: {
+        Row: {
+          active: boolean;
+          created_at: string;
+          created_by: string;
+          id: string;
+          name: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          name: string;
+          society_id: string;
+        };
+        Update: {
+          active?: boolean;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          name?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_teams_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_teams_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_time_off: {
+        Row: {
+          created_at: string;
+          decided_at: string | null;
+          decided_by: string | null;
+          ends_on: string;
+          id: string;
+          kind: string;
+          reason: string | null;
+          requested_by: string;
+          society_id: string;
+          staff_id: string;
+          starts_on: string;
+          state: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          ends_on: string;
+          id?: string;
+          kind: string;
+          reason?: string | null;
+          requested_by: string;
+          society_id: string;
+          staff_id: string;
+          starts_on: string;
+          state?: string;
+        };
+        Update: {
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          ends_on?: string;
+          id?: string;
+          kind?: string;
+          reason?: string | null;
+          requested_by?: string;
+          society_id?: string;
+          staff_id?: string;
+          starts_on?: string;
+          state?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_time_off_decided_by_fkey';
+            columns: ['decided_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_time_off_requested_by_fkey';
+            columns: ['requested_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_time_off_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_time_off_staff_fkey';
             columns: ['society_id', 'staff_id'];
             isOneToOne: false;
             referencedRelation: 'staff_members';
@@ -19412,6 +21071,248 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'units';
             referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_unit_periods: {
+        Row: {
+          arrangement: string;
+          created_at: string;
+          created_by: string;
+          end_date: string | null;
+          ended_at: string | null;
+          ends_at: string | null;
+          id: string;
+          link_id: string;
+          reason: string | null;
+          service_span: unknown;
+          society_id: string;
+          staff_id: string;
+          start_date: string;
+          starts_at: string | null;
+          status: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+          weekdays: number[];
+        };
+        ComputedFields: never;
+        Insert: {
+          arrangement?: string;
+          created_at?: string;
+          created_by: string;
+          end_date?: string | null;
+          ended_at?: string | null;
+          ends_at?: string | null;
+          id?: string;
+          link_id: string;
+          reason?: string | null;
+          service_span?: never;
+          society_id: string;
+          staff_id: string;
+          start_date: string;
+          starts_at?: string | null;
+          status?: string;
+          unit_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+          weekdays?: number[];
+        };
+        Update: {
+          arrangement?: string;
+          created_at?: string;
+          created_by?: string;
+          end_date?: string | null;
+          ended_at?: string | null;
+          ends_at?: string | null;
+          id?: string;
+          link_id?: string;
+          reason?: string | null;
+          service_span?: never;
+          society_id?: string;
+          staff_id?: string;
+          start_date?: string;
+          starts_at?: string | null;
+          status?: string;
+          unit_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+          weekdays?: number[];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_unit_periods_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_unit_periods_link_fkey';
+            columns: ['society_id', 'link_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_unit_links';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_unit_periods_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_unit_periods_staff_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_unit_periods_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_unit_periods_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      staff_verification_reviews: {
+        Row: {
+          created_at: string;
+          id: string;
+          next_review_on: string | null;
+          note: string | null;
+          reviewed_by: string;
+          reviewed_on: string;
+          society_id: string;
+          staff_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          next_review_on?: string | null;
+          note?: string | null;
+          reviewed_by: string;
+          reviewed_on: string;
+          society_id: string;
+          staff_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          next_review_on?: string | null;
+          note?: string | null;
+          reviewed_by?: string;
+          reviewed_on?: string;
+          society_id?: string;
+          staff_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_verification_reviews_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_verification_reviews_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_verification_reviews_staff_fkey';
+            columns: ['society_id', 'staff_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_members';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      staff_visit_audiences: {
+        Row: {
+          attendance_id: string;
+          checkout_eligible: boolean;
+          created_at: string;
+          entered_at: string;
+          id: string;
+          membership_id: string;
+          period_id: string;
+          society_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attendance_id: string;
+          checkout_eligible?: boolean;
+          created_at?: string;
+          entered_at: string;
+          id?: string;
+          membership_id: string;
+          period_id: string;
+          society_id: string;
+          user_id: string;
+        };
+        Update: {
+          attendance_id?: string;
+          checkout_eligible?: boolean;
+          created_at?: string;
+          entered_at?: string;
+          id?: string;
+          membership_id?: string;
+          period_id?: string;
+          society_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_visit_audiences_attendance_fkey';
+            columns: ['society_id', 'attendance_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_attendance';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_visit_audiences_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_visit_audiences_period_fkey';
+            columns: ['society_id', 'period_id'];
+            isOneToOne: false;
+            referencedRelation: 'staff_unit_periods';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'staff_visit_audiences_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'staff_visit_audiences_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -21652,6 +23553,7 @@ export type Database = {
       vendor_contracts: {
         Row: {
           annual_value_paise: number;
+          attendance_comparison_basis: string;
           auto_renew: boolean;
           client_request_id: string;
           created_at: string;
@@ -21682,6 +23584,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           annual_value_paise: number;
+          attendance_comparison_basis?: string;
           auto_renew?: boolean;
           client_request_id: string;
           created_at?: string;
@@ -21711,6 +23614,7 @@ export type Database = {
         };
         Update: {
           annual_value_paise?: number;
+          attendance_comparison_basis?: string;
           auto_renew?: boolean;
           client_request_id?: string;
           created_at?: string;
@@ -28402,6 +30306,23 @@ export type Database = {
         };
         Returns: Json;
       };
+      notifications_reset_staff_push: {
+        Args: { p_request_id: string; p_society_id: string };
+        Returns: number;
+      };
+      notifications_set_staff_push: {
+        Args: {
+          p_enabled: boolean;
+          p_request_id: string;
+          p_society_id: string;
+          p_topic: string;
+        };
+        Returns: undefined;
+      };
+      notifications_staff_topics: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
       parking_admin_workspace: {
         Args: { p_society_id: string };
         Returns: Json;
@@ -30227,6 +32148,16 @@ export type Database = {
         Args: { p_limit?: number; p_offset?: number; p_society_id: string };
         Returns: Json;
       };
+      staff_account_link: {
+        Args: {
+          p_active: boolean;
+          p_request_id: string;
+          p_society_id: string;
+          p_staff_id: string;
+          p_user_id: string;
+        };
+        Returns: undefined;
+      };
       staff_admin_save: {
         Args: {
           p_department?: string;
@@ -30252,11 +32183,31 @@ export type Database = {
         };
         Returns: string;
       };
+      staff_area_save: {
+        Args: {
+          p_active: boolean;
+          p_area_id: string;
+          p_label: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
       staff_attendance_list: {
         Args: { p_month: string; p_society_id: string; p_staff_id: string };
         Returns: Json;
       };
       staff_check_in: {
+        Args: {
+          p_guard_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_staff_code: string;
+          p_unit_id: string;
+        };
+        Returns: string;
+      };
+      staff_check_in_cover: {
         Args: {
           p_guard_id: string;
           p_request_id: string;
@@ -30275,11 +32226,174 @@ export type Database = {
         };
         Returns: undefined;
       };
+      staff_check_out_cover: {
+        Args: {
+          p_attendance_id: string;
+          p_guard_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      staff_cover_confirm: {
+        Args: {
+          p_cover_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      staff_cover_propose: {
+        Args: {
+          p_ends_at: string;
+          p_reason: string;
+          p_replacement_staff_id: string;
+          p_request_id: string;
+          p_shift_id: string;
+          p_society_id: string;
+          p_starts_at: string;
+        };
+        Returns: string;
+      };
+      staff_cover_settings_save: {
+        Args: {
+          p_delegation_enabled: boolean;
+          p_manager_title: string;
+          p_publication_policy: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_strict_overdue_clearance: boolean;
+        };
+        Returns: undefined;
+      };
+      staff_cover_workspace: { Args: { p_society_id: string }; Returns: Json };
+      staff_coverage: {
+        Args: { p_from: string; p_society_id: string; p_through: string };
+        Returns: Json;
+      };
+      staff_coverage_rule_save: {
+        Args: {
+          p_active: boolean;
+          p_area_id: string;
+          p_ends_at: string;
+          p_minimum_people: number;
+          p_request_id: string;
+          p_rule_id: string;
+          p_society_id: string;
+          p_starts_at: string;
+          p_team_id: string;
+          p_weekdays: number[];
+        };
+        Returns: string;
+      };
+      staff_daily_task: {
+        Args: { p_period_key: string; p_society_id: string };
+        Returns: Json;
+      };
+      staff_delegation_save: {
+        Args: {
+          p_active: boolean;
+          p_membership_id: string;
+          p_request_id: string;
+          p_scope: string;
+          p_society_id: string;
+          p_team_ids: string[];
+          p_title: string;
+        };
+        Returns: string;
+      };
+      staff_dispute_decide: {
+        Args: {
+          p_query_id: string;
+          p_request_id: string;
+          p_resolution: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      staff_dispute_raise: {
+        Args: {
+          p_reason: string;
+          p_request_id: string;
+          p_shift_mark_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      staff_gate_days_mark: {
+        Args: {
+          p_dates: string[];
+          p_month: string;
+          p_period_id: string;
+          p_preview_version: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: number;
+      };
+      staff_gate_days_preview: {
+        Args: { p_month: string; p_period_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      staff_gate_error_flag: {
+        Args: {
+          p_attendance_id: string;
+          p_period_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      staff_gate_error_resolve: {
+        Args: {
+          p_query_id: string;
+          p_request_id: string;
+          p_resolution_note: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
       staff_gate_list: {
         Args: { p_society_id: string; p_unit_id: string };
         Returns: Json;
       };
+      staff_gate_list_cover: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
       staff_list: { Args: { p_society_id: string }; Returns: Json };
+      staff_materialize_schedule: {
+        Args: { p_society_id: string; p_through: string };
+        Returns: number;
+      };
+      staff_month_reopen: {
+        Args: {
+          p_month_version_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      staff_month_review: {
+        Args: { p_month: string; p_society_id: string };
+        Returns: Json;
+      };
+      staff_month_sign: {
+        Args: { p_month: string; p_request_id: string; p_society_id: string };
+        Returns: string;
+      };
+      staff_no_work_expected_save: {
+        Args: {
+          p_dates: string[];
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_staff_id: string;
+        };
+        Returns: number;
+      };
       staff_note_delete: {
         Args: { p_note_id: string; p_request_id: string; p_society_id: string };
         Returns: undefined;
@@ -30302,6 +32416,89 @@ export type Database = {
           p_society_id: string;
           p_staff_id: string;
           p_status: string;
+        };
+        Returns: string;
+      };
+      staff_pattern_save: {
+        Args: {
+          p_area_id: string;
+          p_effective_from: string;
+          p_effective_through: string;
+          p_ends_at: string;
+          p_fixed_weekly_off: number;
+          p_flexible_weekly_off: boolean;
+          p_mode: string;
+          p_pattern_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_staff_id: string;
+          p_starts_at: string;
+          p_team_id: string;
+          p_vendor_contract_id: string;
+          p_weekdays: number[];
+        };
+        Returns: string;
+      };
+      staff_period_end: {
+        Args: {
+          p_end_date: string;
+          p_expected_version: number;
+          p_period_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      staff_period_list: { Args: { p_society_id: string }; Returns: Json };
+      staff_period_pause: {
+        Args: {
+          p_ends_on: string;
+          p_period_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_starts_on: string;
+        };
+        Returns: string;
+      };
+      staff_period_resume: {
+        Args: {
+          p_pause_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      staff_period_save: {
+        Args: {
+          p_arrangement: string;
+          p_end_date: string;
+          p_ends_at: string;
+          p_expected_version: number;
+          p_link_id: string;
+          p_period_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_start_date: string;
+          p_starts_at: string;
+          p_weekdays: number[];
+        };
+        Returns: string;
+      };
+      staff_push_allowed: {
+        Args: { p_notification_id: string };
+        Returns: boolean;
+      };
+      staff_relief_record: {
+        Args: {
+          p_area_id: string;
+          p_ends_at: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_staff_id: string;
+          p_starts_at: string;
+          p_team_id: string;
         };
         Returns: string;
       };
@@ -30330,6 +32527,15 @@ export type Database = {
         };
         Returns: Json;
       };
+      staff_rest_record: {
+        Args: {
+          p_request_id: string;
+          p_rest_date: string;
+          p_society_id: string;
+          p_staff_id: string;
+        };
+        Returns: string;
+      };
       staff_retention_run: {
         Args: { p_request_trace: string; p_today: string };
         Returns: Json;
@@ -30343,11 +32549,54 @@ export type Database = {
         };
         Returns: undefined;
       };
+      staff_rota_no_shifts: {
+        Args: {
+          p_dates: string[];
+          p_request_id: string;
+          p_society_id: string;
+          p_team_id: string;
+          p_week_start: string;
+        };
+        Returns: number;
+      };
+      staff_rota_publish: {
+        Args: {
+          p_request_id: string;
+          p_shortage_reason: string;
+          p_society_id: string;
+          p_team_id: string;
+          p_week_start: string;
+        };
+        Returns: string;
+      };
+      staff_service_day_set: {
+        Args: {
+          p_expected_version: number;
+          p_period_id: string;
+          p_request_id: string;
+          p_service_date: string;
+          p_society_id: string;
+          p_status: string;
+        };
+        Returns: string;
+      };
       staff_settings_update: {
         Args: {
           p_request_id: string;
           p_resident_approval_required: boolean;
           p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      staff_shift_correct: {
+        Args: {
+          p_actual_finished_at: string;
+          p_actual_started_at: string;
+          p_reason: string;
+          p_request_id: string;
+          p_shift_mark_id: string;
+          p_society_id: string;
+          p_status: string;
         };
         Returns: undefined;
       };
@@ -30365,7 +32614,73 @@ export type Database = {
         };
         Returns: undefined;
       };
+      staff_shift_mark_cover: {
+        Args: {
+          p_actual_finished_at: string;
+          p_actual_started_at: string;
+          p_reason: string;
+          p_request_id: string;
+          p_shift_id: string;
+          p_society_id: string;
+          p_status: string;
+        };
+        Returns: string;
+      };
+      staff_shift_register: {
+        Args: { p_society_id: string; p_week_start: string };
+        Returns: Json;
+      };
+      staff_statement_export_rows: {
+        Args: { p_month_version_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      staff_team_save: {
+        Args: {
+          p_active: boolean;
+          p_name: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_team_id: string;
+        };
+        Returns: string;
+      };
+      staff_time_off_save: {
+        Args: {
+          p_ends_on: string;
+          p_kind: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_staff_id: string;
+          p_starts_on: string;
+          p_state: string;
+        };
+        Returns: string;
+      };
       staff_units_list: { Args: { p_society_id: string }; Returns: Json };
+      staff_verification_review_save: {
+        Args: {
+          p_next_review_on: string;
+          p_note: string;
+          p_request_id: string;
+          p_reviewed_on: string;
+          p_society_id: string;
+          p_staff_id: string;
+        };
+        Returns: string;
+      };
+      staff_visit_month: {
+        Args: { p_month: string; p_period_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      staff_visits_export_rows: {
+        Args: { p_month: string; p_period_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      staff_week_preview: {
+        Args: { p_society_id: string; p_week_start: string };
+        Returns: Json;
+      };
       start_auth_code_challenge: {
         Args: { p_email_key: string };
         Returns: string;
@@ -31427,6 +33742,19 @@ export type Database = {
       };
       user_erasure_prepare: {
         Args: { p_actor_id: string; p_request_id: string; p_user_id: string };
+        Returns: Json;
+      };
+      vendor_attendance_basis_save: {
+        Args: {
+          p_basis: string;
+          p_contract_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      vendor_attendance_compare: {
+        Args: { p_contract_id: string; p_month: string; p_society_id: string };
         Returns: Json;
       };
       vendor_bill_cancel: {

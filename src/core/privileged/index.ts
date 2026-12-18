@@ -85,6 +85,7 @@ export { runPollReconcilePrivileged, runPollRetentionPrivileged } from './poll';
 export { runMeetingActionRemindersPrivileged } from './meeting';
 export { downloadDutyProofPrivileged } from './duty-files';
 export { runDutiesDailyTaskPrivileged } from './duties';
+export { runStaffFollowupDailyTaskPrivileged } from './staff-followup';
 export { runEventRemindersPrivileged } from './event';
 export { runNoticeScheduledPublishPrivileged } from './communication';
 export { runDocumentExpiryRemindersPrivileged } from './document';

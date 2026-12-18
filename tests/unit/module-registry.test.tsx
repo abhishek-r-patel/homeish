@@ -319,6 +319,10 @@ describe('module registry', () => {
     ).toThrow();
     expect(getModuleDefinition('staff').defaultSettings).toEqual({
       resident_approval_required: true,
+      delegation_enabled: false,
+      manager_title: 'Facility Manager',
+      publication_policy: 'manager',
+      strict_overdue_clearance: false,
     });
 
     expect(parseModuleSettings('visitor', {})).toEqual({});

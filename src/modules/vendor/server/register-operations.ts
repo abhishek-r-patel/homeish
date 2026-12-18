@@ -17,12 +17,15 @@ import {
   vendorWorkOrderCreateInputSchema,
   vendorWorkOrderStatusInputSchema,
   vendorWorkOrderUpdateInputSchema,
+  vendorAttendanceBasisInputSchema,
 } from '../schemas/register-inputs';
 import {
   vendorBillsSchema,
   vendorContractsSchema,
   vendorStaffDayChecksSchema,
   vendorSummarySchema,
+  vendorAttendanceComparisonSchema,
+  type VendorStaffDayCheck,
 } from '../schemas/register-read-models';
 import {
   getVendorContext,
@@ -49,6 +52,51 @@ export async function getVendorStaffDayChecks(scope: VendorRegisterScope = {}) {
     vendorRegisterArgs(societyId, scope),
     vendorStaffDayChecksSchema,
     'Could not load agency checks. Refresh and retry.',
+  );
+}
+
+export async function getVendorAttendanceComparisons(
+  checks: readonly VendorStaffDayCheck[],
+) {
+  const { context, societyId } = await getVendorContext('vendor:list');
+  return Promise.all(
+    checks.map((check) =>
+      callModuleRpc(
+        context,
+        'vendor_attendance_compare',
+        {
+          p_society_id: societyId,
+          p_contract_id: check.contract_id,
+          p_month: check.month,
+        },
+        vendorAttendanceComparisonSchema,
+        'Could not compare signed staff attendance with this agency check.',
+      ),
+    ),
+  );
+}
+
+export async function saveVendorAttendanceBasis(
+  input: unknown,
+  requestId: string,
+) {
+  const { context, societyId } = await getVendorContext(
+    'vendor:manage',
+    true,
+    requestId,
+  );
+  const values = parseModuleInput(vendorAttendanceBasisInputSchema, input);
+  await callModuleRpc(
+    context,
+    'vendor_attendance_basis_save',
+    {
+      p_society_id: societyId,
+      p_contract_id: values.contractId,
+      p_basis: values.basis,
+      p_request_id: context.requestId,
+    },
+    z.unknown(),
+    'Could not save the contract comparison measure.',
   );
 }
 

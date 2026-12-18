@@ -4,6 +4,7 @@ import type {
   VendorBills,
   VendorContracts,
   VendorStaffDayChecks,
+  VendorAttendanceComparison,
   VendorSummary,
   VendorWorkOrders,
 } from '@/modules/vendor/schemas/register-read-models';
@@ -20,6 +21,7 @@ export type VendorRegisterLoads = {
   checks: RegisterLoad<VendorStaffDayChecks>;
   workOrders: RegisterLoad<VendorWorkOrders>;
   bills: RegisterLoad<VendorBills>;
+  attendanceComparisons: RegisterLoad<VendorAttendanceComparison[]>;
 };
 
 export function VendorRegisters({
@@ -48,6 +50,7 @@ export function VendorRegisters({
         load={registers.checks}
         contracts={contracts}
         actions={actions}
+        attendanceComparisons={registers.attendanceComparisons}
       />
       <WorkOrdersView
         load={registers.workOrders}

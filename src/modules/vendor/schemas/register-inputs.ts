@@ -9,6 +9,13 @@ import {
   optionalDate,
 } from './register-common';
 
+export const vendorAttendanceBasisInputSchema = z
+  .object({
+    contractId: z.uuid(),
+    basis: z.enum(['worker_day', 'attended_shift']),
+  })
+  .strict();
+
 export const vendorContractInputSchema = z
   .object({
     contractId: z.uuid().nullable(),

@@ -5,6 +5,7 @@ import { HI_COMMON } from './catalogs/hi-common';
 import { HI_COMMUNICATION } from './catalogs/hi-communication';
 import { HI_DUTIES } from './catalogs/hi-duties';
 import { HI_CUSTODY } from './catalogs/hi-custody';
+import { HI_STAFF_COVER } from './catalogs/hi-staff-cover';
 import { HI_COMPONENTS } from './catalogs/hi-components';
 import { HI_ENGAGEMENT } from './catalogs/hi-engagement';
 import { HI_GUARD } from './catalogs/hi-guard';
@@ -64,6 +65,7 @@ export const HINDI_MESSAGES: Readonly<Record<string, string>> = {
   ...HI_COMMUNICATION,
   ...HI_DUTIES,
   ...HI_CUSTODY,
+  ...HI_STAFF_COVER,
 };
 
 const CASE_INSENSITIVE_HINDI_MESSAGES = new Map(

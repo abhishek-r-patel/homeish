@@ -224,6 +224,7 @@ describe('daily jobs', () => {
     mocks.claimDailyJobRun.mockResolvedValue(true);
     mocks.runBillingDailyTaskPrivileged.mockResolvedValue(undefined);
     expect(dailyJobTasks.map(({ name }) => name)).toEqual([
+      'staff.followup',
       'delivery.custody',
       'core.duties',
       'billing.late_fees',

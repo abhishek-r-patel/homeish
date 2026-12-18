@@ -27,6 +27,7 @@ import {
   runMajorWorksRetentionPrivileged,
   runSupportDailyTaskPrivileged,
   runDutiesDailyTaskPrivileged,
+  runStaffFollowupDailyTaskPrivileged,
   runDeliveryCustodyDailyTaskPrivileged,
   type BillingDailyTask,
 } from '../privileged';
@@ -64,6 +65,12 @@ function billingTask(name: BillingDailyTask): DailySocietyJobTask {
 
 // Late fees run before reminders so reminder totals include the new charge.
 export const dailyJobTasks: readonly DailyJobTask[] = [
+  {
+    name: 'staff.followup',
+    run: async (societyId, periodKey) => {
+      await runStaffFollowupDailyTaskPrivileged(societyId, periodKey);
+    },
+  },
   {
     name: 'delivery.custody',
     run: async (societyId, periodKey) => {

@@ -3,11 +3,19 @@ import { z } from 'zod';
 
 export const DEFAULT_STAFF_SETTINGS = {
   resident_approval_required: true,
+  delegation_enabled: false,
+  manager_title: 'Facility Manager',
+  publication_policy: 'manager',
+  strict_overdue_clearance: false,
 } as const;
 
 export const staffSettingsSchema = z
   .object({
     resident_approval_required: z.boolean().optional(),
+    delegation_enabled: z.boolean().optional(),
+    manager_title: z.string().trim().min(1).max(80).optional(),
+    publication_policy: z.enum(['manager', 'team', 'admin']).optional(),
+    strict_overdue_clearance: z.boolean().optional(),
   })
   .strict();
 
@@ -266,6 +274,9 @@ export const staffGateItemSchema = z
     open_attendance_id: z.uuid().nullable(),
     blocked_today: z.boolean(),
     inside: z.boolean(),
+    entry_allowed: z.boolean(),
+    outside_usual_hours: z.boolean(),
+    clearance_required: z.boolean(),
   })
   .strict();
 

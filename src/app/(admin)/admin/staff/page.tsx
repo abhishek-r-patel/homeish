@@ -22,6 +22,22 @@ import {
   getStaffSettings,
   getStaffWorkspace,
 } from '@/modules/staff/server/management-operations';
+import {
+  StaffCoverSettings,
+  StaffVerificationReviewForm,
+} from '@/modules/staff/components/cover-settings';
+import { WeeklyRota } from '@/modules/staff/components/weekly-rota';
+import { ShiftRegister } from '@/modules/staff/components/shift-register';
+import { CoverageWorkspace } from '@/modules/staff/components/coverage';
+import { MonthReview } from '@/modules/staff/components/month-review';
+import {
+  getStaffCoverWorkspace,
+  readStaffCoverage,
+} from '@/modules/staff/server/schedule';
+import {
+  getStaffMonthReview,
+  getStaffShiftRegister,
+} from '@/modules/staff/server/statements';
 
 export const metadata = {
   title: 'Staff Management | Homeish',
@@ -50,14 +66,36 @@ export default async function AdminStaffPage() {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
   const workspace = await getStaffWorkspace();
+  const cover = await getStaffCoverWorkspace();
+  const coverageThrough = new Date(`${cover.weekStart}T00:00:00Z`);
+  coverageThrough.setUTCDate(coverageThrough.getUTCDate() + 6);
   const today = localDate(workspace.timezone);
   if (!workspace.canManage) {
-    return <CommitteeStaffView today={today} workspace={workspace} />;
+    return (
+      <CommitteeStaffView
+        today={today}
+        workspace={workspace}
+        staffSummary={{
+          shiftCount: cover.preview.shifts.length,
+          month: await getStaffMonthReview(
+            `${yearPart(today)}-${monthPart(today)}-01`,
+          ),
+        }}
+      />
+    );
   }
   const settings = await getStaffSettings();
   const [year, month] = today.split('-');
   const monthStart = `${year}-${month}-01`;
   const shifts = await getSocietyStaffAttendance(monthStart);
+  const [shiftRegister, coverage, monthReview] = await Promise.all([
+    getStaffShiftRegister(cover.weekStart),
+    readStaffCoverage(
+      cover.weekStart,
+      coverageThrough.toISOString().slice(0, 10),
+    ),
+    getStaffMonthReview(monthStart),
+  ]);
   const pendingLinks = workspace.staff.flatMap((staff) =>
     staff.unit_links
       .filter(({ status }) => status === 'pending')
@@ -184,6 +222,17 @@ export default async function AdminStaffPage() {
                       />
                     </>
                   ) : null}
+                  {staff.staff_type === 'domestic' ? (
+                    <div className="grid gap-space-2">
+                      <h2 className="text-body-strong">
+                        {t('Verification Review')}
+                      </h2>
+                      <StaffVerificationReviewForm
+                        staffId={staff.id}
+                        today={today}
+                      />
+                    </div>
+                  ) : null}
                 </div>
               </details>
             ))}
@@ -202,6 +251,20 @@ export default async function AdminStaffPage() {
           />
         </Card>
       ) : null}
+      <StaffCoverSettings workspace={cover} />
+      <WeeklyRota preview={cover.preview} workspace={cover} />
+      <CoverageWorkspace
+        coverage={coverage}
+        preview={cover.preview}
+        workspace={cover}
+        timeZone={cover.timeZone}
+      />
+      <ShiftRegister
+        canCorrect={cover.can_manage}
+        shifts={shiftRegister}
+        timeZone={cover.timeZone}
+      />
+      <MonthReview review={monthReview} />
     </section>
   );
 }
@@ -209,9 +272,14 @@ export default async function AdminStaffPage() {
 async function CommitteeStaffView({
   workspace,
   today,
+  staffSummary,
 }: {
   workspace: Awaited<ReturnType<typeof getStaffWorkspace>>;
   today: string;
+  staffSummary: {
+    shiftCount: number;
+    month: Awaited<ReturnType<typeof getStaffMonthReview>>;
+  };
 }) {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
@@ -226,6 +294,14 @@ async function CommitteeStaffView({
           {t('Committee members can read notes but cannot change them.')}
         </Banner>
       </header>
+      <Card title={t('Staff Attendance Summary')}>
+        <p className="text-body-strong">
+          {staffSummary.shiftCount} {t('planned shifts')} ·{' '}
+          {staffSummary.month.present_shifts} {t('present')} ·{' '}
+          {staffSummary.month.total_shifts - staffSummary.month.present_shifts}{' '}
+          {t('not present or unknown')}
+        </p>
+      </Card>
       {societyStaff.length ? (
         <div className="grid gap-space-4">
           {societyStaff.map((staff) => (
@@ -261,4 +337,12 @@ async function CommitteeStaffView({
       )}
     </section>
   );
+}
+
+function yearPart(value: string) {
+  return value.slice(0, 4);
+}
+
+function monthPart(value: string) {
+  return value.slice(5, 7);
 }

@@ -21,6 +21,7 @@ import {
   readStaffUnits,
   staffRpc,
 } from './queries';
+import { sendNotificationPushesForRequest } from '../../../core/privileged/notification-delivery';
 
 export async function blockStaffForToday(input: unknown, requestId: string) {
   const { context, societyId } = await getStaffOperationContext(
@@ -100,9 +101,9 @@ export async function checkInDomesticStaff(input: unknown, requestId: string) {
   );
   const parsed = parseStaffInput(staffCheckInSchema, input);
   const guard = await requireIdentifiedGuard();
-  return staffRpc(
+  const attendanceId = await staffRpc(
     context,
-    'staff_check_in',
+    'staff_check_in_cover',
     {
       p_society_id: societyId,
       p_unit_id: parsed.unitId,
@@ -113,6 +114,10 @@ export async function checkInDomesticStaff(input: unknown, requestId: string) {
     z.uuid(),
     'Could not record staff entry.',
   );
+  await sendNotificationPushesForRequest(context.requestId).catch(() => {
+    context.logger.warn('staff.push_dispatch_failed');
+  });
+  return attendanceId;
 }
 
 export async function checkOutDomesticStaff(input: unknown, requestId: string) {
@@ -125,7 +130,7 @@ export async function checkOutDomesticStaff(input: unknown, requestId: string) {
   const guard = await requireIdentifiedGuard();
   await staffRpc(
     context,
-    'staff_check_out',
+    'staff_check_out_cover',
     {
       p_society_id: societyId,
       p_attendance_id: parsed.attendanceId,
@@ -135,4 +140,7 @@ export async function checkOutDomesticStaff(input: unknown, requestId: string) {
     z.unknown(),
     'Could not record staff exit.',
   );
+  await sendNotificationPushesForRequest(context.requestId).catch(() => {
+    context.logger.warn('staff.push_dispatch_failed');
+  });
 }

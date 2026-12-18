@@ -13,6 +13,12 @@ import {
   UnitStaffDayBlockForm,
 } from '@/modules/staff/components/resident-controls';
 import { getStaffWorkspace } from '@/modules/staff/server/management-operations';
+import {
+  getHouseholdStaffPeriods,
+  previewStaffGateDays,
+  readStaffVisitMonth,
+} from '@/modules/staff/server/household';
+import { HouseholdHelperHistory } from '@/modules/staff/components/visit-month';
 
 export const metadata = {
   title: 'Domestic Staff | Homeish',
@@ -36,11 +42,32 @@ function attendanceMonth(value: string, locale: Locale) {
   });
 }
 
+function localDate(timeZone: string) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    day: '2-digit',
+    month: '2-digit',
+    timeZone,
+    year: 'numeric',
+  }).formatToParts(new Date());
+  const part = (type: 'year' | 'month' | 'day') =>
+    parts.find((value) => value.type === type)?.value;
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
 export default async function ResidentStaffPage() {
   const locale = await getRequestLocale();
   const t = (source: string, values?: MessageValues) =>
     translateMessage(locale, source, values);
   const workspace = await getStaffWorkspace();
+  const today = localDate(workspace.timezone);
+  const periods = await getHouseholdStaffPeriods();
+  const periodMonths = await Promise.all(
+    periods.map(async (period) => ({
+      period,
+      month: await readStaffVisitMonth(period.id, workspace.month),
+      preview: await previewStaffGateDays(period.id, workspace.month),
+    })),
+  );
   const visibleStaff = workspace.staff.filter(
     ({ staff_type }) => staff_type === 'domestic',
   );
@@ -199,6 +226,34 @@ export default async function ResidentStaffPage() {
           </p>
         )}
       </Card>
+
+      <section className="grid gap-space-5" aria-labelledby="helper-history">
+        <header className="grid gap-space-1">
+          <h2 className="text-title font-semibold" id="helper-history">
+            {t('Household Helper History')}
+          </h2>
+          <p className="text-body text-ink-muted">
+            {t(
+              'Gate activity records entry to the society, not proof of service inside your flat.',
+            )}
+          </p>
+        </header>
+        {periodMonths.length ? (
+          periodMonths.map(({ period, month, preview }) => (
+            <HouseholdHelperHistory
+              key={period.id}
+              month={month}
+              period={period}
+              preview={preview}
+              today={today}
+            />
+          ))
+        ) : (
+          <p className="text-body text-ink-muted">
+            {t('Helper arrangements will appear after registration approval.')}
+          </p>
+        )}
+      </section>
     </section>
   );
 }

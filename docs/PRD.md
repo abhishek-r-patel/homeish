@@ -1459,6 +1459,12 @@ How to read it:
 | `staff` | `staff:gate` | – | – | ✓ | – | – |
 | `staff` | `staff:notes:read` | ✓ | ✓ | – | – | – |
 | `staff` | `staff:notes:manage` | ✓ | – | – | – | – |
+| `staff` | `staff:summary` | ✓ | ✓ | – | ✓ | – |
+| `staff` | `staff:plan` | ✓ | – | – | ✓ | – |
+| `staff` | `staff:record` | ✓ | – | – | ✓ | – |
+| `staff` | `staff:sign` | ✓ | – | – | – | – |
+| `staff` | `staff:export` | ✓ | – | – | – | – |
+| `staff` | `staff:visits` | – | – | – | – | ✓ |
 | `housekeeping` | `stock:list` | ✓ | ✓ | – | ✓ | – |
 | `housekeeping` | `stock:manage` | ✓ | – | – | ✓ | – |
 | `amc` | `amc:list` | ✓ | ✓ | – | – | – |

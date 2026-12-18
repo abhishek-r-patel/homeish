@@ -16,7 +16,6 @@ import { type ModuleKey } from './module-types';
 import type { ModuleDefinition } from './registry-shared';
 import {
   deliverySettingsSchema,
-  emptySettingsAccess,
   visitorSettingsSchema,
 } from './registry-shared';
 
@@ -286,6 +285,13 @@ export const ResidentModules: Readonly<
           permission: 'staff:notes:read',
         },
       ],
+      hk_supervisor: [
+        {
+          href: '/housekeeping/staff',
+          label: 'Staff Rota',
+          permission: 'staff:summary',
+        },
+      ],
     },
     permissions: {
       'staff:list': ['admin', 'resident'],
@@ -298,8 +304,19 @@ export const ResidentModules: Readonly<
       'staff:gate': ['guard'],
       'staff:notes:read': ['admin', 'committee'],
       'staff:notes:manage': ['admin'],
+      'staff:summary': ['admin', 'committee', 'hk_supervisor'],
+      'staff:plan': ['admin', 'hk_supervisor'],
+      'staff:record': ['admin', 'hk_supervisor'],
+      'staff:sign': ['admin'],
+      'staff:export': ['admin'],
+      'staff:visits': ['resident'],
     },
-    settingsAccess: emptySettingsAccess,
+    settingsAccess: {
+      delegation_enabled: 'admin',
+      manager_title: 'admin',
+      publication_policy: 'admin',
+      strict_overdue_clearance: 'admin',
+    },
     settingsSchema: staffSettingsSchema,
   },
 };
