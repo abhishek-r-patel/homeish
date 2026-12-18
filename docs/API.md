@@ -1293,7 +1293,9 @@ Use existing Server Actions and authorised read operations; names below describe
 
 <a id="api-repair-finance"></a>
 
-### 5.40–5.42 Repairs and financial decisions (planned, not callable yet)
+### 5.40–5.42 Repairs and financial decisions
+
+P75's Section 5.40 operations are implemented locally and callable through existing Server Actions; no new public route exists. P76–P77 remain planned.
 
 Use existing pages and Server Actions, no new public endpoint. See [slice gates](./IMPLEMENTATION_PLAN.md#p75-build-boundaries) and [data rules](./DATABASE.md#db-repair-finance). Proposed permission keys below enter the registry only with their build. Recheck active membership, module, society, source access and writable state in the database. Never trust client totals, role or unit scope. Mutations require request ID, expected versions and the existing write limit. Return the saved state on exact retry, never replay a different payload.
 
@@ -1302,6 +1304,7 @@ Use existing pages and Server Actions, no new public endpoint. See [slice gates]
 - `request.triageRepair`, `request.linkReport`, `request.reviseEstimate`, `request.planStages`, `request.proposeVisit`, `request.submitStage` and `request.endUnverified` require admin `request:assign`. Validate source, responsibility, ordered checks and contact evidence. A revision pauses affected work until renewed agreement. No estimate creates a payment.
 - `request.repairDetail` filters through existing request access plus participant history limits. New resident `request:repair:participate` gates `request.inviteParticipant`, `request.setFamilyPermission`, `request.answerEstimate`, `request.confirmVisit` and private `request.checkStage`. Only continuing owners or tenants invite or grant. Check personal acceptance and family safeguards at submission. Recheck attachment and original request access independently. Return conflicts with the current permitted outcome, not another participant's private payload.
 - `request.checkStage` for common work uses new `request:repair:verify` for admin and housekeeping supervisor only, restricted to non-performing verifiers. Return only the necessary check and evidence to supervisors. A failed check requires defects and another submission. Never satisfy an inspection or Duty by implication.
+- `request.repairDetail` and `request.repairEvidence` use authorised null-or-record projections. A private repair is visible only through the existing request and participant boundary; invited household members start at their invitation event. `request.linkRepairEvidence` stores a P73 stop or P74 confirmed order line plus an optional current invoice allocation, never a copied financial balance. Disabled or changed sources return an unavailable/review state.
 - Use `visitor:preapproval:create` plus unit approver and confirmed window for an optional pass. Existing entry validation also rejects stale links. `stock:manage` authorises a linked society issue/return; `stock:list` still controls stock detail. P75B `request.repairEvidence` and `request.linkRepairEvidence` also require access to each enabled source, admin for linking. No general supervisor access to private requests or vendor money.
 
 **5.41 [D-115: Corrections, cheques and waivers](./PRD.md#d-115)**

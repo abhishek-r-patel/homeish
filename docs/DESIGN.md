@@ -1133,7 +1133,7 @@ P42.5's draft, approval and change screens and P41.3's comparison, cash-flow, do
 
 <a id="design-verified-repairs"></a>
 
-### 12.33 Complaint to verified repair (planned, [D-114](./PRD.md#d-114))
+### 12.33 Complaint to verified repair (implemented locally, [D-114](./PRD.md#d-114))
 
 - **Requests → Repair.** Admin sees related reports, current responsibility, quote revisions, work done and next required check. Keep shared report threads separate. Show a pause and the remaining work needing agreement on payer change. Show each labour, stock and invoice source with its date and net amount, “Unknown” or “Not checked”; never imply a private quote will appear on a society bill.
 - **Household timeline.** Show who can participate, who took the last step and what is next. Continuing owners and tenants can invite a new household member to future steps and separately grant or revoke family spending permission. Show the history boundary before inviting. Show changed amounts side by side, a personal responsibility confirmation and the extra adult declaration for family. On conflicting replies show the saved result and a way to report a problem.

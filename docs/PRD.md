@@ -2371,7 +2371,7 @@ Guard gate and SOS stay unchanged. Other form-dialog candidates, wide-screen sid
 
 **<a id="d-113"></a>D-113 — Order, receipt and invoice checks (planning approved 2026-12-18; implemented and verified locally).** [P74](./IMPLEMENTATION_PLAN.md#p74) selects [VEN-13–17 and MWK-9](#prd-order-checks). Include multi-order invoices. Match a recorded payment even with an open exception; require evidence to resolve the difference. On cancellation retain certified work in commitments and withhold the available balance if evidence is incomplete or conflicting. No new financial authority. D-112–113 do not authorise hosted changes or release.
 
-**<a id="d-114"></a>D-114 — Household repair handoffs (planning approved 2026-12-18).** [P75](./IMPLEMENTATION_PLAN.md#p75) selects [SRQ-23–28 and HKP-8](#prd-verified-repairs). Shared active participants replace a proposed single requester. Narrow linked private history to original and invited participants as specified, extend DBA-03 through warranty and follow-up, and require explicit checks before SRQ-3 closure. Keep ordinary requests, D-17 common threads and D-20 inventory boundaries.
+**<a id="d-114"></a>D-114 — Household repair handoffs (planning approved 2026-12-18; implemented and verified locally).** [P75](./IMPLEMENTATION_PLAN.md#p75) selects [SRQ-23–28 and HKP-8](#prd-verified-repairs). Shared active participants replace a proposed single requester. Narrow linked private history to original and invited participants as specified, extend DBA-03 through warranty and follow-up, and require explicit checks before SRQ-3 closure. Keep ordinary requests, D-17 common threads and D-20 inventory boundaries.
 
 **<a id="d-115"></a>D-115 — Payment evidence, not receipt edits (planning approved 2026-12-18).** [P76](./IMPLEMENTATION_PLAN.md#p76) selects [BIL-28–34](#prd-payment-corrections). P76C would replace BIL-7 immediate cheque confirmation only prospectively. Extend D-35 and [D-89](#d-89) with protection and separate adjustments, not recalculation of issued bills. **Replaced by [D-117](#d-117) in part:** the earlier professional review prerequisite for B/C and blanket return treatment. Committee alerts and waiver approval are independent, both off by default.
 
@@ -2394,3 +2394,6 @@ Guard gate and SOS stay unchanged. Other form-dialog candidates, wide-screen sid
 - **AMC**: Annual Maintenance Contract.
 - **Module**: independently enableable feature area.
 - **Reference ID**: code shown on an error to find its log entry.
+
+
+
