@@ -141,7 +141,6 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
     'housekeeping_retention_run',
     { p_today: today, p_request_trace: createRequestId() },
   );
-
   const staffResult = await invokeUntypedRpc<unknown>(
     privilegedClient,
     'staff_retention_run',
@@ -469,4 +468,9 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
   ) {
     throw new Error('Duty access retention returned an invalid response.');
   }
+  await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'request_repair_retention_run',
+    { p_today: today, p_request_trace: createRequestId() },
+  );
 }

@@ -12,6 +12,7 @@ import {
   runRetentionPrivileged,
   runServiceRequestAutoClosePrivileged,
   runServiceRequestEscalationPrivileged,
+  runServiceRequestRepairRemindersPrivileged,
   runVisitorExpirationPrivileged,
   runInventoryRemindersPrivileged,
   runAmcRemindersPrivileged,
@@ -128,6 +129,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'service_request.escalate',
     run: async (societyId: string, periodKey: string) => {
       await runServiceRequestEscalationPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'service_request.repair_reminders',
+    run: async (societyId: string, periodKey: string) => {
+      await runServiceRequestRepairRemindersPrivileged(societyId, periodKey);
     },
   },
   {

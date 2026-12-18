@@ -258,6 +258,8 @@ export const ResidentModules: Readonly<
       'request:rounds:manage': ['admin'],
       'request:recheck': ['admin', 'hk_supervisor'],
       'request:escalation:respond': ['admin', 'committee'],
+      'request:repair:participate': ['resident'],
+      'request:repair:verify': ['admin', 'hk_supervisor'],
     },
     settingsAccess: { auto_close_days: 'developer' },
     settingsSchema: serviceRequestSettingsSchema,

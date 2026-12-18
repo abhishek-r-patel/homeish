@@ -136,6 +136,7 @@ describe('retention privileged task', () => {
       'delivery_retention_run',
       'duties_file_retention_list',
       'duties_access_retention_run',
+      'request_repair_retention_run',
     ]);
   });
 

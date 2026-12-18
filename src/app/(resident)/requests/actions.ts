@@ -26,6 +26,22 @@ import {
   setServiceRequestFollowUp,
   setServiceRequestUpvote,
   updateServiceRequestStatus,
+  triageRepair,
+  linkRepairReport,
+  inviteRepairParticipant,
+  setRepairFamilyPermission,
+  reviseRepairEstimate,
+  answerRepairEstimate,
+  planRepairStages,
+  proposeRepairVisit,
+  confirmRepairVisit,
+  createRepairVisitPass,
+  submitRepairStage,
+  checkRepairStage,
+  recordRepairStock,
+  recordRepairCost,
+  endRepairUnverified,
+  linkRepairEvidence,
 } from '@/modules/service-requests/server/operations';
 
 function refreshRequestViews(requestId?: string) {
@@ -274,4 +290,160 @@ export async function recordServiceRequestInspectionRecheckAction(
     refreshRequestViews();
     return { data: result, message: 'The recheck was recorded.' };
   });
+}
+
+function repairResult(
+  name: string,
+  operation: (input: unknown, requestId: string) => Promise<unknown>,
+  message: string,
+  formData: FormData,
+) {
+  return runServerAction(name, async (requestId) => {
+    const input = parseInput(formData);
+    const data = await operation(input, requestId);
+    refreshRequestViews();
+    return { data, message };
+  });
+}
+
+export async function triageRepairAction(formData: FormData) {
+  return runServerAction('request.repair.triage', async (requestId) => {
+    const data = await triageRepair(parseInput(formData), requestId);
+    refreshRequestViews();
+    return { data, message: 'Repair triage saved.' };
+  });
+}
+
+export async function linkRepairReportAction(formData: FormData) {
+  return runServerAction('request.repair.report.link', async (requestId) => {
+    const data = await linkRepairReport(parseInput(formData), requestId);
+    refreshRequestViews();
+    return { data, message: 'The common report was linked.' };
+  });
+}
+
+export async function inviteRepairParticipantAction(formData: FormData) {
+  return repairResult(
+    'request.repair.participant.invite',
+    inviteRepairParticipant,
+    'The household member was invited to future repair steps.',
+    formData,
+  );
+}
+
+export async function setRepairFamilyPermissionAction(formData: FormData) {
+  return repairResult(
+    'request.repair.family.permission',
+    setRepairFamilyPermission,
+    'The family spending permission was updated.',
+    formData,
+  );
+}
+
+export async function reviseRepairEstimateAction(formData: FormData) {
+  return repairResult(
+    'request.repair.estimate.revise',
+    reviseRepairEstimate,
+    'The revised repair estimate was saved.',
+    formData,
+  );
+}
+
+export async function answerRepairEstimateAction(formData: FormData) {
+  return repairResult(
+    'request.repair.estimate.answer',
+    answerRepairEstimate,
+    'Your personal repair answer was saved.',
+    formData,
+  );
+}
+
+export async function planRepairStagesAction(formData: FormData) {
+  return repairResult(
+    'request.repair.stages.plan',
+    planRepairStages,
+    'The repair stages and checks were saved.',
+    formData,
+  );
+}
+
+export async function proposeRepairVisitAction(formData: FormData) {
+  return repairResult(
+    'request.repair.visit.propose',
+    proposeRepairVisit,
+    'The repair visit window was proposed.',
+    formData,
+  );
+}
+
+export async function confirmRepairVisitAction(formData: FormData) {
+  return repairResult(
+    'request.repair.visit.confirm',
+    confirmRepairVisit,
+    'The repair visit window was confirmed.',
+    formData,
+  );
+}
+
+export async function createRepairVisitPassAction(formData: FormData) {
+  return repairResult(
+    'request.repair.visit.pass',
+    createRepairVisitPass,
+    'The one-use visitor pass was created for the confirmed window.',
+    formData,
+  );
+}
+
+export async function submitRepairStageAction(formData: FormData) {
+  return repairResult(
+    'request.repair.stage.submit',
+    submitRepairStage,
+    'The repair work was submitted for its independent check.',
+    formData,
+  );
+}
+
+export async function checkRepairStageAction(formData: FormData) {
+  return repairResult(
+    'request.repair.stage.check',
+    checkRepairStage,
+    'The repair check was recorded.',
+    formData,
+  );
+}
+
+export async function recordRepairStockAction(formData: FormData) {
+  return repairResult(
+    'request.repair.stock.record',
+    recordRepairStock,
+    'The stock entry was linked to the repair.',
+    formData,
+  );
+}
+
+export async function recordRepairCostAction(formData: FormData) {
+  return repairResult(
+    'request.repair.cost.record',
+    recordRepairCost,
+    'The actual repair cost evidence was recorded.',
+    formData,
+  );
+}
+
+export async function endRepairUnverifiedAction(formData: FormData) {
+  return repairResult(
+    'request.repair.end.unverified',
+    endRepairUnverified,
+    'The repair ended unverified without being counted as accepted.',
+    formData,
+  );
+}
+
+export async function linkRepairEvidenceAction(formData: FormData) {
+  return repairResult(
+    'request.repair.source.link',
+    linkRepairEvidence,
+    'The permitted source evidence was linked.',
+    formData,
+  );
 }

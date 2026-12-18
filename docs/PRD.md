@@ -1566,6 +1566,8 @@ How to read it:
 | `service_request` | `request:rounds:manage` | ✓ | – | – | – | – |
 | `service_request` | `request:recheck` | ✓ | – | – | ✓ | – |
 | `service_request` | `request:escalation:respond` | ✓ | ✓ | – | – | – |
+| `service_request` | `request:repair:participate` | – | – | – | – | ✓ |
+| `service_request` | `request:repair:verify` | ✓ | – | – | ✓ | – |
 | `staff` | `staff:list` | ✓ | – | – | – | ✓ |
 | `staff` | `staff:manage` | ✓ | – | – | – | – |
 | `staff` | `staff:review` | ✓ | – | – | – | – |

@@ -55,3 +55,18 @@ export async function runServiceRequestEscalationPrivileged(
   }
   return { admin: result.admin, committee: result.committee, email };
 }
+
+export async function runServiceRequestRepairRemindersPrivileged(
+  societyId: string,
+  today: string,
+): Promise<number> {
+  return invokeUntypedRpc<number>(
+    privilegedClient,
+    'request_repair_daily_run',
+    {
+      p_society_id: societyId,
+      p_today: today,
+      p_request_trace: createRequestId(),
+    },
+  );
+}

@@ -71,6 +71,7 @@ export { runUserErasurePrivileged } from './user-erasure';
 export {
   runServiceRequestAutoClosePrivileged,
   runServiceRequestEscalationPrivileged,
+  runServiceRequestRepairRemindersPrivileged,
 } from './service-requests';
 export { runInventoryRemindersPrivileged } from './housekeeping';
 export type { TransactionalEmail } from '../notifications/email';

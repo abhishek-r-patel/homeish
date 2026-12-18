@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
   runVisitorExpirationPrivileged: vi.fn(),
   runServiceRequestAutoClosePrivileged: vi.fn(),
   runServiceRequestEscalationPrivileged: vi.fn(),
+  runServiceRequestRepairRemindersPrivileged: vi.fn(),
   runInventoryRemindersPrivileged: vi.fn(),
   runAmcRemindersPrivileged: vi.fn(),
   runVendorContractRemindersPrivileged: vi.fn(),
@@ -48,6 +49,8 @@ vi.mock('../../src/core/privileged', () => ({
     mocks.runServiceRequestAutoClosePrivileged,
   runServiceRequestEscalationPrivileged:
     mocks.runServiceRequestEscalationPrivileged,
+  runServiceRequestRepairRemindersPrivileged:
+    mocks.runServiceRequestRepairRemindersPrivileged,
   runInventoryRemindersPrivileged: mocks.runInventoryRemindersPrivileged,
   runAmcRemindersPrivileged: mocks.runAmcRemindersPrivileged,
   runVendorContractRemindersPrivileged:
@@ -238,6 +241,7 @@ describe('daily jobs', () => {
       'visitor.expire',
       'service_request.auto_close',
       'service_request.escalate',
+      'service_request.repair_reminders',
       'housekeeping.low_stock',
       'amc.reminders',
       'vendor.contract_reminders',
@@ -275,6 +279,12 @@ describe('daily jobs', () => {
       ['society-1', '2026-11-10'],
       ['society-2', '2026-11-10'],
     ]);
+    expect(mocks.runServiceRequestRepairRemindersPrivileged.mock.calls).toEqual(
+      [
+        ['society-1', '2026-11-10'],
+        ['society-2', '2026-11-10'],
+      ],
+    );
     expect(mocks.runVisitorExpirationPrivileged.mock.calls).toEqual([
       ['society-1'],
       ['society-2'],
