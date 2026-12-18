@@ -104,7 +104,7 @@ export async function readGateStaff(
 ) {
   return staffRpc(
     context,
-    'staff_gate_list',
+    'staff_gate_list_cover',
     { p_society_id: societyId, p_unit_id: unitId },
     staffGateListSchema,
     'Could not load registered staff for the gate.',

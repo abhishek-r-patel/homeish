@@ -46,6 +46,7 @@ async function HousekeepingLayoutContent({
     inventory,
     { moduleKey: 'service_request', permission: 'request:log' },
     { moduleKey: 'service_request', permission: 'request:rounds' },
+    { moduleKey: 'staff', permission: 'staff:summary' },
   ];
   const allowed = requirements.some((requirement) => {
     try {

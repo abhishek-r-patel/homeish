@@ -16,6 +16,9 @@ import { buildRequestContext } from '@/core/tenancy/request-context';
 import { isPettyCashCustodian } from '@/modules/expense/server/reconciliation-operations';
 import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
 import Link from 'next/link';
+import { getDutyWorkspace } from '@/core/duties/operations';
+import { getGateShiftBriefing } from '@/core/home/gate-briefing';
+import { GateBriefing } from '@/components/home/gate-briefing';
 
 export default async function GuardHomePage() {
   const locale = await getRequestLocale();
@@ -36,6 +39,7 @@ export default async function GuardHomePage() {
     (item) =>
       item.moduleKey === 'visitor' ||
       item.moduleKey === 'delivery' ||
+      item.moduleKey === 'patrol' ||
       item.moduleKey === 'tenancy' ||
       item.moduleKey === 'service_request',
   );
@@ -45,6 +49,16 @@ export default async function GuardHomePage() {
     getAllowedQuickActions(context, 'guard'),
     getComingUp(context),
   ]);
+  const dutyWorkspace = await getDutyWorkspace('my_shift');
+  let briefing: Awaited<ReturnType<typeof getGateShiftBriefing>> = null;
+  let briefingUnavailable = false;
+  if (guard && context.enabledModules.has('delivery')) {
+    try {
+      briefing = await getGateShiftBriefing();
+    } catch {
+      briefingUnavailable = true;
+    }
+  }
   return (
     <section className="grid gap-space-4">
       <header className="flex items-center gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card">
@@ -73,6 +87,16 @@ export default async function GuardHomePage() {
           </p>
         </Banner>
       )}
+      {briefing ? <GateBriefing briefing={briefing} locale={locale} /> : null}
+      {briefingUnavailable ? (
+        <Banner tone="warning">
+          <p>
+            {t(
+              'Shift briefing is unavailable. Other gate actions still work; refresh to retry.',
+            )}
+          </p>
+        </Banner>
+      ) : null}
       {gateLinks.length ? (
         <nav aria-label={t('Gate activity')} className="grid gap-space-3">
           {gateLinks.map((item) => (
@@ -100,6 +124,15 @@ export default async function GuardHomePage() {
         >
           <ModuleIconTile moduleKey="expense" size="sm" />
           {t('Petty Cash')}
+        </Link>
+      ) : null}
+      {dutyWorkspace.settings.enabled ? (
+        <Link
+          className="flex min-h-16 items-center gap-space-3 rounded-lg border border-rule bg-surface px-space-4 text-body-strong shadow-card focus-visible:outline-2 focus-visible:outline-focus"
+          href="/guard/duties"
+        >
+          <ModuleIconTile moduleKey="core" size="sm" />
+          {t('Duties')}
         </Link>
       ) : null}
       <QuickActionTiles

@@ -18,6 +18,7 @@ import {
 } from '@/modules/service-requests/components/report';
 import {
   ServiceRequestInspectionPointManager,
+  ServiceRequestInspectionRechecks,
   ServiceRequestRoundsChecklist,
 } from '@/modules/service-requests/components/rounds';
 import { serviceRequestStatusSchema } from '@/modules/service-requests/schemas/validation';
@@ -163,12 +164,18 @@ export async function ServiceRequestAdminScreen({
                   options={rounds.options}
                   today={rounds.today}
                 />
+                {rounds.canRecheck ? (
+                  <ServiceRequestInspectionRechecks
+                    inspections={rounds.unresolved}
+                  />
+                ) : null}
               </section>
               <section className="grid min-w-0 gap-space-3">
                 <h2 className="text-heading font-semibold">
                   {t('Check Points')}
                 </h2>
                 <ServiceRequestInspectionPointManager
+                  areas={rounds.today.areas}
                   points={rounds.today.points}
                 />
               </section>

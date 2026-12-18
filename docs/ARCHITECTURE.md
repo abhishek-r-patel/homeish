@@ -583,11 +583,11 @@ Stored in `module_configs` (PRD ModuleConfig): `society_id`, `module_key`, `enab
 
 <a id="architecture-duties"></a>
 
-### 9.3 Duties (P69, proposed only)
+### 9.3 Duties (P69, implemented locally, default off)
 
 [D-108: Duties planning choices](./PRD.md#d-108) selects a Core capability, not a new module, subscription tier, job endpoint or provider. The [delivery map](./IMPLEMENTATION_PLAN.md#p69) lists the proposed files. No change to existing gate identification, action plans, resident calendar, Staff attendance, source ownership or billing.
 
-**Data flow:** role page → typed action and current society session → Core permission and input checks → caller-scoped database function → lock and recheck assignment, source and version → update one occurrence, append event and create in-app notice in the same transaction → return the authorised view. No direct writes from the browser. Home entries and the separate calendar overlay use the same eligibility check. Failed reads show unavailable, not zero. Keep optional links out of the public navigation catalogue.
+**Data flow:** role page → typed action and current society session → Core permission and input checks → caller-scoped database function → lock and recheck assignment, source and version → update one occurrence, append event and create in-app notice in the same transaction → return the authorised view. No direct writes from the browser. Home entries and the separate calendar overlay use the same eligibility check. Failed reads show unavailable, not zero. Optional role-home links render only while Duties is enabled; the settings link remains available to administrators.
 
 - The Core registry would add `duties:manage` and `duties:export` (admin), `duties:overview` and `duties:review` (admin, committee), `duties:work` (admin, committee, guard, housekeeping supervisor). These are outer checks, not permission to access every row. Current society, named worker/reviewer, individual guard or current PIN roster identity and source visibility are checked again in the database. Keep existing membership and module checks for other pages. Admit a supervisor to their own enabled Duties even when inventory and requests are both off.
 - Reuse the existing duty identity on the gate page, **not** the long-lived gate cookie as proof of a recent PIN. The guard route supplies the active roster identity; Core does not import a domain module. A fresh database-verified PIN unlocks only this user's current society, login session and roster assignment for Duties. No second credential store. A different guard, PIN reset, roster removal, role loss or mode change invalidates the unlock. Shared guard content is loaded only after unlock, never cached in a page payload.
@@ -597,9 +597,9 @@ Stored in `module_configs` (PRD ModuleConfig): `society_id`, `module_key`, `enab
 
 <a id="architecture-custody"></a>
 
-### 9.4 Gate and parcel custody (P70, proposed only)
+### 9.4 Gate and parcel custody (P70, implemented locally)
 
-[D-109: Gate and parcel planning choices](./PRD.md#d-109) extends Delivery. No Duties dependency, new entitlement, provider or scheduled endpoint. See the [file map and rollout](./IMPLEMENTATION_PLAN.md#p70). The only new route folders are private damage-file and export handlers under `src/app/api/deliveries/` and a local `src/app/fixtures/delivery/` browser fixture. Reuse existing role pages.
+[D-109: Gate and parcel planning choices](./PRD.md#d-109) extends Delivery. No Duties dependency, new entitlement, provider or scheduled endpoint. See the [file map and rollout](./IMPLEMENTATION_PLAN.md#p70). The new private damage-file and aggregate export handlers are under `src/app/api/deliveries/`; the focused browser fixture is `src/app/fixtures/delivery/`. Existing role pages remain the entry points.
 
 **Flow:** role screen → validated server action → current session, society, module and permission checks → database locks and live eligibility checks → delivery plus custody event, audit and notification in one transaction → role-specific result → refresh. Push is best effort after commit. Realtime is a refresh hint, not confirmation or a carrier for private fields. Use one receipt path for all decision sources. An update to a package, member, desk or helper can invalidate an in-flight pickup.
 
@@ -610,16 +610,18 @@ Stored in `module_configs` (PRD ModuleConfig): `society_id`, `module_key`, `enab
 
 - Use separate household and verified guard actions for requested food/grocery disposal; no privileged shortcut or automatic outcome. Keep pre-cutover history in existing Home and analytics with the original actor meaning. Only versioned custody events feed the new reports. Rehearse repeatable examples on disposable local resources; the [P70 rollout](./IMPLEMENTATION_PLAN.md#p70) separates selected synthetic TestDB refresh from the public demo and forbids live reset.
 
+**Implemented local boundaries:** public migrations add locations, custody events, household snapshots, pickup checks, cases, damage metadata, counts and versioned reporting. Guard mutations stay behind the narrow verified-guard privileged adapter. Normal browser clients never receive a service key, storage object path grant or direct table write. Daily `delivery.custody` work handles one threshold reminder and helper expiry; global retention deletes verified damage objects before private metadata.
+
 <a id="architecture-staff-cover"></a>
 
-### 9.5 Staff cover and inspection follow-up (P71, proposed only)
+### 9.5 Staff cover and inspection follow-up (P71 implemented locally)
 
 [D-110: Staff cover planning choices](./PRD.md#d-110) extends existing modules. See the [P71 delivery map](./IMPLEMENTATION_PLAN.md#p71). New route folders: scoped `/housekeeping/staff`, private `/api/staff/visits` and `/api/staff/statement` exports. No role, provider, module or scheduled endpoint. No P70 or Away Mode dependency.
 
 **Flow:** role screen → typed server operation → current session, active society, source visibility and permission → caller-scoped database operation → recheck current link, team, version, month lock and related sources → write facts, audit and eligible inbox events atomically → return restricted result. Push follows commit and never decides success. Keep privileged additions to the existing daily runner, retention and notification dispatch; no privileged staff decisions.
 
 - Staff owns helper arrangements, employee shifts, cover, actuals and signed statements. Reuse staff registration, gate identity, review and profile access; no new administrator powers for a title. Proposed outer permissions `staff:summary` (admin, committee, supervisor), `staff:plan` and `staff:record` (admin, supervisor), `staff:sign` and `staff:export` (admin), `staff:visits` (resident). Check delegation and exact teams again on the server. Admit supervisors to this scoped page even when inventory and requests are disabled. Do not grant supervisor access to general staff records or notes. Keep existing committee rights separate from new summaries.
-- P71A ships independently with Staff, agency comparison and Staff notices. Use one schedule calculation for profile, rota preview, coverage and close. Save stable occurrences for the current week and next four on effective schedule writes. Extend and catch up via the daily runner; reads never write. Reconcile missing intervals before recording or signing. Never infer hours from gate visits. Staff-to-account links use explicit stable identifiers, never names.
+- P71A ships independently with Staff, agency comparison and Staff notices and is implemented locally. One database schedule path backs profile, rota preview, coverage and close. Effective writes materialise the current week and next four; the existing daily runner extends and catches up. Reads never write. Missing intervals are reconciled before signing. Gate visits never infer hours. Staff-to-account links use explicit stable identifiers, never names.
 - P71B follows A and P69.10. Only B adds inspections, their alert topic and the neutral admin prompt to record P69 unavailability separately. No automatic assignment changes. Derive Awaiting Recheck from the duty submission and its matching attempt. Snapshot the next working day at submission time using the P69 calendar. Track checker delay separately from the final accepted submission's punctuality.
 - Service Requests owns zones, points and inspection attempts independently of Staff. Core coordinates optional area references and the P69 connection through same-society projections, not cross-module imports. Reuse `request:rounds` for first checks; proposed `request:recheck` only for admins and supervisors. One unresolved issue maps to its first check. Duties never grants source access. Only a live passed recheck unlocks acceptance of a submitted linked duty. Preserve P69's independent review and proof rules.
 - Vendor owns each contract's comparison unit. Only authorised administrators with both sources enabled may compare attendance; no fallback copy or automatic financial change. Missing modules show unavailable, never a shortage of zero. Notifications owns per-user, per-society P71 push choices. Device permission remains independent. Same inbox events and unread counts, even when push is off. Shared gate accounts receive no personal household or staff alerts.

@@ -346,4 +346,117 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
   if (!z.number().int().nonnegative().safeParse(vacancyResult).success) {
     throw new Error('Vacancy retention returned an invalid response.');
   }
+
+  const deliveryFiles = await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'delivery_damage_retention_files_list',
+    { p_today: today },
+  );
+  const deliveryFileRows = z
+    .array(z.object({ id: z.uuid(), path: z.string().min(1) }).strict())
+    .parse(deliveryFiles);
+  const deliveryPaths = [...new Set(deliveryFileRows.map((file) => file.path))];
+  for (let offset = 0; offset < deliveryPaths.length; offset += 100) {
+    const { error } = await privilegedClient.storage
+      .from('delivery-damage')
+      .remove(deliveryPaths.slice(offset, offset + 100));
+    if (error) {
+      throw new Error('Could not remove expired delivery damage files.', {
+        cause: error,
+      });
+    }
+  }
+  if (deliveryFileRows.length) {
+    await invokeUntypedRpc(
+      privilegedClient,
+      'delivery_damage_retention_complete',
+      {
+        p_file_ids: deliveryFileRows.map((file) => file.id),
+        p_claim: crypto.randomUUID(),
+      },
+    );
+  }
+  await invokeUntypedRpc(privilegedClient, 'delivery_retention_run', {
+    p_today: today,
+  });
+
+  const dutyFiles = await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'duties_file_retention_list',
+    { p_today: today },
+  );
+  if (
+    !Array.isArray(dutyFiles) ||
+    !dutyFiles.every(
+      (file) =>
+        typeof file === 'object' &&
+        file !== null &&
+        typeof Reflect.get(file, 'id') === 'string' &&
+        typeof Reflect.get(file, 'path') === 'string',
+    )
+  ) {
+    throw new Error('Duty proof retention returned an invalid response.');
+  }
+  const fileIds = dutyFiles.map((file) => Reflect.get(file, 'id') as string);
+  if (fileIds.length > 0) {
+    const claim = await invokeUntypedRpc<unknown>(
+      privilegedClient,
+      'duties_file_retention_claim',
+      { p_file_ids: fileIds },
+    );
+    const claimed = z
+      .object({
+        claim: z.uuid(),
+        files: z.array(
+          z.object({ id: z.uuid(), path: z.string().min(1) }).strict(),
+        ),
+      })
+      .strict()
+      .parse(claim);
+    if (claimed.files.length > 0) {
+      const claimedIds = claimed.files.map(({ id }) => id);
+      const filePaths = [...new Set(claimed.files.map(({ path }) => path))];
+      if (claimedIds.some((id) => !fileIds.includes(id))) {
+        throw new Error('Duty proof retention returned an unrelated file.');
+      }
+      for (let offset = 0; offset < filePaths.length; offset += 100) {
+        const { error } = await privilegedClient.storage
+          .from('duty-files')
+          .remove(filePaths.slice(offset, offset + 100));
+        if (error) {
+          throw new Error('Could not remove expired Duty proof files.', {
+            cause: error,
+          });
+        }
+      }
+      const removed = await invokeUntypedRpc<unknown>(
+        privilegedClient,
+        'duties_file_retention_complete',
+        { p_claim: claimed.claim, p_file_ids: claimedIds },
+      );
+      if (
+        typeof removed !== 'number' ||
+        !Number.isInteger(removed) ||
+        removed < 0
+      ) {
+        throw new Error('Duty proof retention returned an invalid count.');
+      }
+    }
+  }
+  const dutyAccessResult = await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'duties_access_retention_run',
+    {},
+  );
+  if (
+    !z
+      .object({
+        access_deleted: z.number().int().nonnegative(),
+        read_deleted: z.number().int().nonnegative(),
+      })
+      .strict()
+      .safeParse(dutyAccessResult).success
+  ) {
+    throw new Error('Duty access retention returned an invalid response.');
+  }
 }

@@ -133,6 +133,42 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     links: [{ href: '/admin/letters', label: 'Letters' }],
   },
   {
+    id: 'staff-helper-arrangement',
+    category: 'operations',
+    level: 'beginner',
+    roles: ['resident'],
+    modules: ['staff'],
+    title: 'How do I manage and review my household helper?',
+    answer:
+      'Open Staff, choose the approved helper and set the active dates, usual weekdays or temporary pause. Gate Activity means entry to the society only; record Visited or Did Not Visit separately for your own flat. Ended arrangements keep eligible history within retention but no call or entry action.',
+    links: [{ href: '/staff', label: 'Staff' }],
+  },
+  {
+    id: 'staff-rota-cover',
+    category: 'operations',
+    level: 'intermediate',
+    roles: ['admin', 'hk_supervisor'],
+    modules: ['staff'],
+    title: 'How do Staff rota, cover and actual attendance work?',
+    answer:
+      'Open Staff Rota. Review the usual pattern and this week plus four more weeks, then propose cover or record an actual absence or relief shift in scope. Only the configured publisher can make a week or replacement official. Record actual start and finish together; otherwise hours stay unknown.',
+    links: [
+      { href: '/admin/staff', label: 'Admin Staff' },
+      { href: '/housekeeping/staff', label: 'Supervisor Staff Rota' },
+    ],
+  },
+  {
+    id: 'staff-month-close',
+    category: 'operations',
+    level: 'intermediate',
+    roles: ['admin', 'committee'],
+    modules: ['staff'],
+    title: 'How do I review or sign a monthly staff statement?',
+    answer:
+      'Open the Monthly Staff Statement. Resolve missing shifts, discrepancies and unconfigured dates, then sign only after month-end and overnight finishes. The signed CSV is detailed for administrators; committee sees totals only. Reopening requires a reason and never changes an earlier version.',
+    links: [{ href: '/admin/staff', label: 'Staff' }],
+  },
+  {
     id: 'billing-generate',
     category: 'money',
     level: 'intermediate',
@@ -208,7 +244,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     modules: ['delivery'],
     title: 'How do I record a parcel left at the gate?',
     answer:
-      'Open Deliveries, record the parcel against the flat and mark it collected when the resident picks it up.',
+      'Open Deliveries. After custody is activated, confirm the physical reference and desk receipt, then verify the household number before recording one handoff.',
     links: [{ href: '/guard/deliveries', label: 'Deliveries' }],
   },
   {
@@ -219,7 +255,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     modules: ['delivery'],
     title: 'Where do I see parcels kept for me?',
     answer:
-      'Open Deliveries to see parcels the gate has recorded for your flat.',
+      'Open Deliveries for the desk, reference and shared pickup number. Residents never mark a custody parcel collected; the verified guard records the handoff.',
     links: [{ href: '/deliveries', label: 'Deliveries' }],
   },
   {

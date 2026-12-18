@@ -18,6 +18,7 @@ const ENTITY_PATHS: Readonly<Record<string, string>> = {
 };
 
 const FIXED_PATHS: Readonly<Record<string, string>> = {
+  delivery_entry: '/deliveries',
   amenity_booking: '/amenities',
   amc: '/admin/amc',
   vendor_contract: '/admin/vendors',
@@ -26,6 +27,7 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   billing_payment: '/bills?tab=payments',
   billing_payment_details: '/admin/billing?tab=payment-settings',
   billing_payment_review: '/admin/billing?tab=payments',
+  staff_arrangement: '/staff',
   tenancy_schedule: '/guard/tenancy',
   parking: '/parking',
   parking_admin: '/admin/parking',
@@ -42,6 +44,11 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   document_admin: '/admin/documents',
   home_services_admin: '/admin/home-services',
   meeting_action: '/meetings/actions',
+  duty_admin: '/admin/duties',
+  duty_guard: '/guard/duties',
+  duty_supervisor: '/housekeeping/duties',
+  inspection_admin: '/admin/requests?tab=rounds',
+  inspection_supervisor: '/housekeeping/rounds',
   meeting_action_admin: '/admin/meetings/actions',
   community_admin: '/admin/community',
   committee_action_plan: '/action-plans',

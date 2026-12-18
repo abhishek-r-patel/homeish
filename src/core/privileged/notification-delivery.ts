@@ -8,6 +8,7 @@ import {
   deliverPushToSubscriptions,
 } from '../notifications/push';
 import { privilegedClient } from './server-client';
+import { invokeUntypedRpc } from '../db/untyped-rpc';
 
 const notificationDatabase = privilegedClient;
 
@@ -64,6 +65,20 @@ export async function sendNotificationPush(notificationId: string) {
   if (deliveryCheck.data !== true) {
     return { failed: 0, pruned: 0, sent: 0 };
   }
+  let staffPushAllowed = false;
+  try {
+    staffPushAllowed = await invokeUntypedRpc<boolean>(
+      notificationDatabase,
+      'staff_push_allowed',
+      { p_notification_id: notificationId },
+    );
+  } catch {
+    console.warn('Homeish Staff push preference could not be checked.', {
+      reason: 'database_read_failed',
+    });
+    return { failed: 1, pruned: 0, sent: 0 };
+  }
+  if (!staffPushAllowed) return { failed: 0, pruned: 0, sent: 0 };
 
   const subscriptionsResult = await loadSubscriptions(notification.user_id);
   if (!subscriptionsResult) {

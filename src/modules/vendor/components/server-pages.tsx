@@ -6,6 +6,7 @@ import {
   getVendorBills,
   getVendorContracts,
   getVendorStaffDayChecks,
+  getVendorAttendanceComparisons,
   getVendorSummary,
 } from '../server/register-operations';
 import { getVendorDetail } from '../server/vendor-operations';
@@ -75,7 +76,20 @@ async function loadRegisters(
     loadRegister(() => getVendorWorkOrders(scope)),
     loadRegister(() => getVendorBills(scope)),
   ]);
-  return { summary, contracts, checks, workOrders, bills };
+  const attendanceComparisons =
+    checks.ok && checks.data.can_manage
+      ? await loadRegister(() =>
+          getVendorAttendanceComparisons(checks.data.checks),
+        )
+      : { ok: false as const, message: 'Administrator access is required.' };
+  return {
+    summary,
+    contracts,
+    checks,
+    workOrders,
+    bills,
+    attendanceComparisons,
+  };
 }
 
 export async function VendorIndexPage() {

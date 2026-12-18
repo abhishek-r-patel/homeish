@@ -13,6 +13,7 @@ import {
   vendorContractRenewInputSchema,
   vendorContractTerminateInputSchema,
   vendorStaffDayCheckInputSchema,
+  vendorAttendanceBasisInputSchema,
   vendorWorkOrderCreateInputSchema,
   vendorWorkOrderStatusInputSchema,
   vendorWorkOrderUpdateInputSchema,
@@ -547,6 +548,27 @@ function registers(
             ],
       },
     },
+    attendanceComparisons: {
+      ok: true,
+      data: empty
+        ? []
+        : [
+            {
+              contract_id: GUARD_CONTRACT,
+              contract_scope: 'Security staff, 4 guards',
+              month: '2026-10-01',
+              comparison_basis: 'worker_day',
+              worker_days: 24,
+              attended_shifts: 30,
+              selected_actual: 24,
+              known_actual_hours: 192,
+              unknown_hour_shifts: 2,
+              agency_check_id: 'c7d55fc3-0751-4b79-86c1-5b3e25942392',
+              agency_actual_days: 24,
+              comparison_only: true,
+            },
+          ],
+    },
     workOrders: {
       ok: true,
       data: {
@@ -799,6 +821,10 @@ const ACTIONS: VendorActions = {
   saveStaffDayCheck: stub(
     vendorStaffDayCheckInputSchema,
     'Agency check saved. No bill or payment was created.',
+  ),
+  saveAttendanceBasis: stub(
+    vendorAttendanceBasisInputSchema,
+    'Agency attendance comparison measure saved.',
   ),
   createWorkOrder: stub(vendorWorkOrderCreateInputSchema, 'Work order issued.'),
   updateWorkOrder: stub(vendorWorkOrderUpdateInputSchema, 'Work order saved.'),

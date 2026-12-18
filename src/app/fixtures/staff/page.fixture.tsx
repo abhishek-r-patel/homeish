@@ -22,6 +22,16 @@ import type {
   StaffWorkspaceMember,
 } from '@/modules/staff/server/operation-context';
 import type { StaffNote, StaffUnit } from '@/modules/staff/schemas/validation';
+import { HouseholdHelperHistory } from '@/modules/staff/components/visit-month';
+import { WeeklyRota } from '@/modules/staff/components/weekly-rota';
+import { ShiftRegister } from '@/modules/staff/components/shift-register';
+import { MonthReview } from '@/modules/staff/components/month-review';
+import { StaffAlerts } from '@/components/notifications/staff-alerts';
+import {
+  LanguageContext,
+  type LanguageContextValue,
+} from '@/components/language-context';
+import { translateMessage } from '@/core/i18n/messages';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const residentId = '8a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -73,6 +83,83 @@ const initialNote: StaffNote = {
   can_edit: true,
 };
 
+const coverWorkspace = {
+  can_manage: true,
+  can_plan: true,
+  settings: {
+    delegation_enabled: true,
+    manager_title: 'Facility Manager',
+    publication_policy: 'team' as const,
+    strict_overdue_clearance: false,
+  },
+  teams: [{ id: staffId, name: 'General', active: true }],
+  areas: [],
+  delegations: [],
+  supervisors: [],
+  accounts: [],
+  staff: [
+    {
+      id: staffId,
+      staff_code: 'AB12CD34EF',
+      name: 'Fixture Society Staff',
+      employment_status: 'active' as const,
+      team_id: staffId,
+      team_name: 'General',
+    },
+  ],
+  cover_proposals: [],
+  gate_queries: [],
+};
+const weekPreview = {
+  week_start: today,
+  cutover_date: '2027-01-01',
+  shifts: [
+    {
+      id: attendanceId,
+      staff_id: staffId,
+      staff_name: 'Fixture Society Staff',
+      team_id: staffId,
+      team_name: 'General',
+      area_id: null,
+      area: 'Lobby',
+      source: 'pattern' as const,
+      original_date: today,
+      starts_at: `${today}T08:00:00+05:30`,
+      ends_at: `${today}T16:00:00+05:30`,
+      state: 'planned' as const,
+      rota_version_id: null,
+      added_reason: null,
+    },
+  ],
+};
+const monthReview = {
+  month: `${today.slice(0, 7)}-01`,
+  version: null,
+  total_shifts: 1,
+  present_shifts: 0,
+  missing_shifts: [
+    {
+      shift_id: attendanceId,
+      staff_id: staffId,
+      staff_name: 'Fixture Society Staff',
+      starts_at: `${today}T08:00:00+05:30`,
+      ends_at: `${today}T16:00:00+05:30`,
+    },
+  ],
+  open_disputes: [],
+  outstanding_rest: [],
+  unconfigured_dates: [],
+  can_sign: false,
+  month_ended: false,
+};
+const hindi: LanguageContextValue = {
+  locale: 'hi',
+  hindiAvailable: true,
+  pending: false,
+  changeLocale: async () => ({ status: 'saved' }),
+  translate: (source, values) => translateMessage('hi', source, values),
+};
+
 function readInput(formData: FormData) {
   const value = formData.get('input');
   if (typeof value !== 'string') throw new Error('Missing fixture form input.');
@@ -107,6 +194,9 @@ export default function StaffFixturePage() {
     open_attendance_id: inside ? attendanceId : null,
     blocked_today: false,
     inside,
+    entry_allowed: true,
+    outside_usual_hours: false,
+    clearance_required: false,
     photoUrl: null,
   };
 
@@ -231,6 +321,98 @@ export default function StaffFixturePage() {
           )}
           staff={[{ ...gateStaff, unitId }]}
         />
+      </section>
+
+      <section aria-label="P71A household helpers" className="grid gap-space-4">
+        <h2 className="text-heading font-semibold">P71A household helpers</h2>
+        <HouseholdHelperHistory
+          month={{
+            month: `${today.slice(0, 7)}-01`,
+            visits: [
+              {
+                id: attendanceId,
+                entry_at: `${today}T08:00:00+05:30`,
+                exit_at: null,
+                guard_in: 'Fixture Guard',
+                guard_out: null,
+              },
+            ],
+            service_days: [],
+          }}
+          period={{
+            id: linkId,
+            staff_id: staffId,
+            staff_name: 'Fixture Household Helper',
+            staff_phone: '+911234567890',
+            link_id: linkId,
+            unit_id: unitId,
+            unit_label: 'A · A-101',
+            arrangement: 'regular',
+            start_date: today,
+            end_date: null,
+            weekdays: [1, 2, 3, 4, 5],
+            starts_at: '08:00:00',
+            ends_at: '16:00:00',
+            status: 'active',
+            version: 1,
+          }}
+          preview={{
+            month: `${today.slice(0, 7)}-01`,
+            version: 'fixture-preview',
+            days: [
+              {
+                date: today,
+                entry_count: 1,
+                already_recorded: false,
+                recorded_status: null,
+              },
+            ],
+          }}
+          today={today}
+        />
+      </section>
+
+      <section aria-label="P71A workforce" className="grid gap-space-4">
+        <h2 className="text-heading font-semibold">P71A workforce</h2>
+        <WeeklyRota preview={weekPreview} workspace={coverWorkspace} />
+        <ShiftRegister
+          canCorrect
+          shifts={[
+            {
+              shift_id: attendanceId,
+              staff_id: staffId,
+              staff_name: 'Fixture Society Staff',
+              team_id: staffId,
+              team_name: 'General',
+              area: 'Lobby',
+              starts_at: `${today}T08:00:00+05:30`,
+              ends_at: `${today}T16:00:00+05:30`,
+              original_date: today,
+              mark_id: null,
+              status: null,
+              actual_started_at: null,
+              actual_finished_at: null,
+              dispute_state: 'none',
+              self_correction: false,
+            },
+          ]}
+          timeZone="Asia/Kolkata"
+        />
+        <MonthReview review={monthReview} />
+      </section>
+
+      <section aria-label="P71A Hindi alerts" className="grid gap-space-4">
+        <LanguageContext.Provider value={hindi}>
+          <StaffAlerts
+            topics={[
+              { topic: 'staff_helper_visit', push_enabled: true },
+              {
+                topic: 'staff_attendance_review',
+                push_enabled: false,
+              },
+            ]}
+          />
+        </LanguageContext.Provider>
       </section>
     </main>
   );

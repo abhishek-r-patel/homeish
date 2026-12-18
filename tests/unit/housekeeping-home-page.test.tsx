@@ -31,6 +31,11 @@ vi.mock('../../src/modules/guards/components/call-gate', () => ({
 vi.mock('../../src/modules/housekeeping/components/workspace', () => ({
   InventoryWorkspace: () => <p>Inventory workspace</p>,
 }));
+vi.mock('../../src/core/duties/operations', () => ({
+  getDutyWorkspace: async () => ({
+    settings: { enabled: false },
+  }),
+}));
 
 import HousekeepingPage from '../../src/app/(housekeeping)/housekeeping/page';
 

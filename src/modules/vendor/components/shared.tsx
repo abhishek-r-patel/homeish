@@ -25,6 +25,7 @@ import {
   saveVendorRatingAction,
   saveVendorSettingsAction,
   saveVendorStaffDayCheckAction,
+  saveVendorAttendanceBasisAction,
   selectPurchaseQuoteAction,
   setVendorActiveAction,
   setVendorBlacklistedAction,
@@ -78,6 +79,7 @@ export type VendorActions = {
   renewContract: ModuleFormAction;
   terminateContract: ModuleFormAction;
   saveStaffDayCheck: ModuleFormAction;
+  saveAttendanceBasis: ModuleFormAction;
   createWorkOrder: ModuleFormAction;
   updateWorkOrder: ModuleFormAction;
   setWorkOrderStatus: ModuleFormAction;
@@ -114,6 +116,7 @@ export const VENDOR_ACTIONS: VendorActions = {
   renewContract: renewVendorContractAction,
   terminateContract: terminateVendorContractAction,
   saveStaffDayCheck: saveVendorStaffDayCheckAction,
+  saveAttendanceBasis: saveVendorAttendanceBasisAction,
   createWorkOrder: createVendorWorkOrderAction,
   updateWorkOrder: updateVendorWorkOrderAction,
   setWorkOrderStatus: setVendorWorkOrderStatusAction,

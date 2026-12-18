@@ -16,7 +16,6 @@ import { type ModuleKey } from './module-types';
 import type { ModuleDefinition } from './registry-shared';
 import {
   deliverySettingsSchema,
-  emptySettingsAccess,
   visitorSettingsSchema,
 } from './registry-shared';
 
@@ -82,6 +81,8 @@ export const ResidentModules: Readonly<
       response_timeout_minutes: 3,
       uncollected_days: 3,
       leave_at_gate_enabled: true,
+      multiple_desks_enabled: false,
+      later_damage_photo_enabled: false,
     },
     key: 'delivery',
     name: 'Delivery Management',
@@ -120,13 +121,22 @@ export const ResidentModules: Readonly<
       'delivery:create': ['admin', 'guard'],
       'delivery:respond': ['resident'],
       'delivery:override': ['guard'],
-      'delivery:collect': ['guard', 'resident'],
+      'delivery:collect': ['guard'],
+      'delivery:household': ['resident'],
+      'delivery:desk': ['guard'],
+      'delivery:cases': ['admin'],
+      'delivery:export': ['admin'],
+      'delivery:summary': ['admin', 'committee'],
       'delivery:preference:read': ['admin', 'committee', 'resident'],
       'delivery:preference:manage': ['resident'],
       'delivery:announce': ['resident'],
       'delivery:settings:manage': ['admin'],
     },
-    settingsAccess: { delivery: 'admin' },
+    settingsAccess: {
+      delivery: 'admin',
+      multiple_desks_enabled: 'admin',
+      later_damage_photo_enabled: 'admin',
+    },
     settingsSchema: deliverySettingsSchema,
   },
   billing: {
@@ -246,6 +256,7 @@ export const ResidentModules: Readonly<
       'request:priority': ['admin'],
       'request:rounds': ['admin', 'hk_supervisor', 'guard'],
       'request:rounds:manage': ['admin'],
+      'request:recheck': ['admin', 'hk_supervisor'],
       'request:escalation:respond': ['admin', 'committee'],
     },
     settingsAccess: { auto_close_days: 'developer' },
@@ -275,6 +286,13 @@ export const ResidentModules: Readonly<
           permission: 'staff:notes:read',
         },
       ],
+      hk_supervisor: [
+        {
+          href: '/housekeeping/staff',
+          label: 'Staff Rota',
+          permission: 'staff:summary',
+        },
+      ],
     },
     permissions: {
       'staff:list': ['admin', 'resident'],
@@ -287,8 +305,19 @@ export const ResidentModules: Readonly<
       'staff:gate': ['guard'],
       'staff:notes:read': ['admin', 'committee'],
       'staff:notes:manage': ['admin'],
+      'staff:summary': ['admin', 'committee', 'hk_supervisor'],
+      'staff:plan': ['admin', 'hk_supervisor'],
+      'staff:record': ['admin', 'hk_supervisor'],
+      'staff:sign': ['admin'],
+      'staff:export': ['admin'],
+      'staff:visits': ['resident'],
     },
-    settingsAccess: emptySettingsAccess,
+    settingsAccess: {
+      delegation_enabled: 'admin',
+      manager_title: 'admin',
+      publication_policy: 'admin',
+      strict_overdue_clearance: 'admin',
+    },
     settingsSchema: staffSettingsSchema,
   },
 };

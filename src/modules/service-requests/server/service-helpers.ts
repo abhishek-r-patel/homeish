@@ -27,6 +27,7 @@ type RequestPermission =
   | 'request:priority'
   | 'request:rounds'
   | 'request:rounds:manage'
+  | 'request:recheck'
   | 'request:escalation:respond';
 
 export async function getContext(

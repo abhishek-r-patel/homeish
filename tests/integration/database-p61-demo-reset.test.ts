@@ -242,6 +242,36 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
             [oldDemo.adminId],
           )
         ).rows[0]!.id;
+        const pointId = (
+          await client.query<{ id: string }>(
+            `insert into public.service_request_inspection_points (
+               society_id, name, sort_order, active, created_by, updated_by
+             ) values ($1, 'Demo inspection', 1, true, $2, $2)
+             returning id`,
+            [oldDemo.id, oldDemo.adminId],
+          )
+        ).rows[0]!.id;
+        const checkId = (
+          await client.query<{ id: string }>(
+            `insert into public.service_request_round_checks (
+               society_id, point_id, check_date, result, note,
+               checked_by, client_request_id
+             ) values (
+               $1, $2, (now() at time zone 'Asia/Kolkata')::date,
+               'issue', 'Demo inspection issue', $3, gen_random_uuid()
+             ) returning id`,
+            [oldDemo.id, pointId, oldDemo.adminId],
+          )
+        ).rows[0]!.id;
+        await client.query(
+          `insert into public.service_request_rechecks (
+             society_id, issue_id, sequence, result, due_at
+           )
+           select society_id, id, 1, 'pending', now() + interval '1 day'
+           from public.service_request_round_issues
+           where society_id = $1 and root_check_id = $2`,
+          [oldDemo.id, checkId],
+        );
         const realSession = (
           await client.query<{ id: string }>(
             'insert into auth.sessions (user_id) values ($1) returning id',

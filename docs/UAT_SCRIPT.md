@@ -8,6 +8,79 @@ entry smoke pass; the full owner UAT remains open.
 
 The [P69–P86 acceptance scenarios](./IMPLEMENTATION_PLAN.md#overview-connected) are proposals, not steps in this script or evidence from P67. Add each selected journey here only after its scope is approved and it is available to test. Keep prior results separate from new runs.
 
+## P71B local synthetic verification
+
+Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
+
+| Check       | Synthetic journey                                                                                                | Expected result                                                                                                     |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| P71B-LOCAL1 | Add a Lobby zone and expected time; miss one point; inspect Monday's failure and Tuesday's Same Unresolved Issue | The point is missed without becoming a failure, and two observations remain under one root issue with both checks   |
+| P71B-LOCAL2 | Record a failed standalone recheck, then a pass by an independent supervisor                                     | History keeps both attempts; a routine OK never passes the recheck; the issue becomes resolved only on the pass     |
+| P71B-LOCAL3 | Connect the issue to a simple Duty; submit it, fail a recheck, resubmit and pass                                 | Submission waits, failure returns the same work, the second pass closes attempt two and keeps the original due time |
+| P71B-LOCAL4 | Use a review Duty and try to accept before a pass, then accept after a pass                                      | Named review is unavailable before the pass and remains independently enforced afterwards                           |
+| P71B-LOCAL5 | Turn inspection push off/on, run catch-up twice, and check English/Hindi at 320px and desktop with axe           | Inbox remains intact, push follows the personal choice, reminders deduplicate, and both layouts pass axe            |
+
+Focused local unit, disposable PostgreSQL and Playwright/axe evidence is
+recorded in the P71 plan notes. No hosted migration, reset or owner acceptance
+is implied by this table.
+
+## P71A local synthetic verification
+
+Local implementation only, 2026-12-18; not owner acceptance or hosted
+evidence.
+
+| Check       | Synthetic journey                                                                                       | Expected result                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| P71A-LOCAL1 | Link one helper to A-101 and B-202, give different weekdays, then enter for B-202 on Sunday             | Only B-202 eligible occupants receive the neutral arrival; A block or pause never denies B                   |
+| P71A-LOCAL2 | Preview one month, select blank gate days, mark one manual service day and report one gate error        | No selected row is duplicated; the original gate fact stays unchanged and the flat CSV is scoped             |
+| P71A-LOCAL3 | Set a usual overnight shift and a Relief Only employee; save and preview the five-week window           | Hours route to start dates, cutoff and effective dates are visible, and no read writes a shift               |
+| P71A-LOCAL4 | Propose cover for part of an interval, reject an overlap, record actual absence and separate relief     | Original absence and replacement attendance remain separate; confirmed cover follows the publication policy  |
+| P71A-LOCAL5 | Record actual rest, mark Present with unknown times, raise and resolve a discrepancy, then sign a month | Oldest pending week is settled; unknown is not zero; signed detail locks and CSV matches the signed snapshot |
+| P71A-LOCAL6 | Compare one agency worker-day and two attended shifts without creating a bill or deduction              | Both counts are visible and only the selected contract basis feeds the comparison                            |
+| P71A-LOCAL7 | Turn one personal Staff push topic off, run English/Hindi at 320px and desktop with axe                 | Inbox still contains the update; unrelated topics and another user are unchanged; axe passes                 |
+
+Focused local unit, disposable PostgreSQL and Playwright/axe evidence is
+recorded in the P71A plan notes. No hosted migration, reset or owner acceptance
+is implied by this table.
+
+## P70 local synthetic verification
+
+Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
+
+| Check      | Synthetic journey                                                                   | Expected result                                                              |
+| ---------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| P70-LOCAL1 | Identify a name-only guard, then open Gate Home                                     | Counts show; no named visitor or delivery rows appear                        |
+| P70-LOCAL2 | Request desk handling, then receive one physical box with reference `REF-101`       | Instruction and receipt have separate versions; stock age starts at receipt  |
+| P70-LOCAL3 | Open 24-hour helper access, share `001 204`, verify at the correct desk and confirm | One named receipt appears; retry says Already recorded, not a second handoff |
+| P70-LOCAL4 | Start a count, mark one missing and add one unexpected reference, then sign         | Changed lines reconcile; missing/extra investigations exist                  |
+| P70-LOCAL5 | Record visible damage, Keep/Return, household return, food disposal and handback    | Pickup stays blocked until one permitted terminal outcome                    |
+| P70-LOCAL6 | Run at 320px in English and Hindi with keyboard/axe                                 | No accessibility violation; no number appears in Home, URL or push text      |
+
+Focused local unit, disposable PostgreSQL and Playwright/axe evidence is recorded in the P70 status notes; this checklist remains for a later owner walkthrough.
+
+## P69 local synthetic verification
+
+Run this only against disposable local PostgreSQL and fixture data. Confirm the
+admin enables Duties without enrolling any starter, creates a pump check and
+an evening shift, records an absence, and observes automatic cover. Recover a
+missed daily run twice without duplicate occurrences. Submit late, return once,
+submit the correction and accept it: the screen and CSV show one late result.
+Confirm another early submission remains on time when reviewed later. Exercise
+simple finish, waiver, cancellation and reopen separately from ordinary review.
+
+Verify each optional connection (inspection, AMC expiry and low stock) once,
+disable one and confirm the others continue. Re-enable it without reminder
+flood. Test a shared PIN guard: unlock, lock on hide/idle, reset the PIN,
+reject a name-only gate and require independence confirmation for unlinked
+work. Upload JPG, PNG and PDF proof within the limit; reject a fourth, wrong
+type, wrong bytes and expired file. Confirm admin, named reviewer and still
+assigned worker access, including a fresh PIN for the opt-in own-proof view.
+
+Complete English, Hindi, 320px, desktop, keyboard, dark theme, 200% text and
+automated accessibility passes. Check the role homes, calendar overlay, empty,
+off, denied, stale, error and retry states. Do not apply hosted migrations,
+enable a real society or remove synthetic files as part of this script.
+
 ## Setup
 
 > Open `https://demo-beta-homeish.vercel.app`, choose a society and use

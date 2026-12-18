@@ -13,14 +13,17 @@ import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
 import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
+import { HouseholdPackage } from '@/modules/delivery/components/household-package';
 import { isDeliveryAwaitingResidentResponse } from '@/modules/delivery/presentation';
 import {
   getDeliveryPreference,
+  getDeliveryCustodyState,
   getDeliveryRealtimeSocietyId,
   getDeliverySettings,
   getDeliverySocietyTimezone,
   listDeliveryEntries,
   listDeliveryPreAnnouncements,
+  listHouseholdPackages,
   listDeliveryUnits,
   requireDeliveryResident,
 } from '@/modules/delivery/server/operations';
@@ -64,6 +67,8 @@ export async function ResidentDeliveriesScreen() {
     units.filter((unit) => unit.canManagePreference).map((unit) => unit.id),
   );
   const waiting = entries.filter(isDeliveryAwaitingResidentResponse);
+  const custody = await getDeliveryCustodyState();
+  const packages = custody.cutoverAt ? await listHouseholdPackages() : [];
   const responseOptions = [
     { decision: 'allowed', label: t('Send Inside') },
     ...(settings.leave_at_gate_enabled
@@ -83,6 +88,34 @@ export async function ResidentDeliveriesScreen() {
         </p>
       </header>
       <DeliveryRealtimeRefresh societyId={societyId} />
+      {custody.cutoverAt ? (
+        <section
+          aria-labelledby="household-packages"
+          className="grid gap-space-4"
+        >
+          <h2 className="text-heading font-semibold" id="household-packages">
+            {t('Packages in Custody')}
+          </h2>
+          {packages.length ? (
+            packages.map((item) => (
+              <HouseholdPackage
+                item={item}
+                key={item.id}
+                unit={
+                  unitLabels.get(
+                    entries.find((entry) => entry.id === item.id)?.unit_id ??
+                      '',
+                  ) ?? t('Your unit')
+                }
+              />
+            ))
+          ) : (
+            <p className="text-body text-ink-muted">
+              {t('No packages are currently held at the desk.')}
+            </p>
+          )}
+        </section>
+      ) : null}
 
       <Card
         description={t(
@@ -386,7 +419,7 @@ export async function ResidentDeliveriesScreen() {
                     {dateTime(entry.created_at, timezone, locale)}
                   </time>
                 </div>
-                {entry.status === 'left_at_gate' ? (
+                {entry.status === 'left_at_gate' && !custody.cutoverAt ? (
                   <DeliveryActionForm
                     action={collectDeliveryAction}
                     className="w-fit"

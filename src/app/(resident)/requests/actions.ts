@@ -3,6 +3,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
+import { sendNotificationPushesForRequest } from '@/core/privileged';
 import {
   addServiceRequestComment,
   assignServiceRequest,
@@ -12,6 +13,7 @@ import {
   holdServiceRequest,
   logServiceRequest,
   rateServiceRequest,
+  recordServiceRequestInspectionRecheck,
   recordServiceRequestRoundCheck,
   rejectServiceRequest,
   releaseServiceRequest,
@@ -254,7 +256,22 @@ export async function recordServiceRequestRoundCheckAction(formData: FormData) {
       parseInput(formData),
       requestId,
     );
+    await sendNotificationPushesForRequest(requestId);
     refreshRequestViews(result.request_id ?? undefined);
     return { data: result, message: 'The check was recorded.' };
+  });
+}
+
+export async function recordServiceRequestInspectionRecheckAction(
+  formData: FormData,
+) {
+  return runServerAction('request.rounds.recheck', async (requestId) => {
+    const result = await recordServiceRequestInspectionRecheck(
+      parseInput(formData),
+      requestId,
+    );
+    await sendNotificationPushesForRequest(requestId);
+    refreshRequestViews();
+    return { data: result, message: 'The recheck was recorded.' };
   });
 }

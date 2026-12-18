@@ -2,6 +2,7 @@
 import {
   collectDeliveryAsGuardAction,
   createDeliveryEntryAction,
+  moveDeliveryAction,
   overrideDeliveryAction,
 } from '@/app/(guard)/guard/deliveries/actions';
 import { Card } from '@/components/ui/record-display';
@@ -11,12 +12,20 @@ import { getRequestLocale } from '@/core/i18n/request-locale';
 import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
 import { DeliveryPhotoUpload } from '@/modules/delivery/components/photo-upload';
 import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
+import { CollectPackage } from '@/modules/delivery/components/collect-package';
+import { DeskCount } from '@/modules/delivery/components/desk-count';
+import { GuardPackageCases } from '@/modules/delivery/components/package-case';
+import { CustodyDamageUpload } from '@/modules/delivery/components/custody-damage-upload';
+import { ReceivePackage } from '@/modules/delivery/components/receive-package';
 import {
   getDeliveryRealtimeSocietyId,
+  getDeliveryCustodyState,
   getDeliverySettings,
   getDeliverySocietyTimezone,
   listDeliveryEntries,
   listDeliveryPreAnnouncements,
+  getDeliveryGuardQueue,
+  listDeliveryLocations,
   listDeliveryUnits,
 } from '@/modules/delivery/server/operations';
 import { requireIdentifiedGuard } from '@/modules/guards/server/operations';
@@ -58,6 +67,15 @@ export async function GuardDeliveriesScreen() {
     getDeliverySocietyTimezone(),
     listDeliveryPreAnnouncements(),
   ]);
+  const custody = await getDeliveryCustodyState();
+  let locations: Awaited<ReturnType<typeof listDeliveryLocations>> = [];
+  let queue: Awaited<ReturnType<typeof getDeliveryGuardQueue>> | null = null;
+  if (custody.cutoverAt) {
+    [locations, queue] = await Promise.all([
+      listDeliveryLocations(),
+      getDeliveryGuardQueue(),
+    ]);
+  }
   const unitLabels = new Map(units.map((unit) => [unit.id, unitLabel(unit)]));
 
   return (
@@ -69,6 +87,101 @@ export async function GuardDeliveriesScreen() {
         <h1 className="text-title font-semibold">{t('Deliveries')}</h1>
       </header>
       <DeliveryRealtimeRefresh gate societyId={societyId} />
+      {custody.cutoverAt && queue ? (
+        <>
+          <ReceivePackage
+            locale={locale}
+            locations={locations}
+            packages={queue.requested}
+          />
+          <CollectPackage
+            locations={locations}
+            units={units.map((unit) => ({
+              id: unit.id,
+              label: unitLabel(unit),
+            }))}
+          />
+          <DeskCount
+            counts={queue.counts}
+            locale={locale}
+            locations={locations}
+          />
+          <GuardPackageCases cases={queue.resolutionCases} locale={locale} />
+          <Card
+            description={t(
+              'Move only after the package is physically at the destination.',
+            )}
+            title={t('Move and Current Stock')}
+          >
+            {queue.stock.length ? (
+              <ul className="grid gap-space-3">
+                {queue.stock.map((item) => (
+                  <li
+                    className="grid gap-space-2 rounded-md border border-rule p-space-3"
+                    key={item.id}
+                  >
+                    <p className="font-semibold">
+                      {item.reference} · {item.company} · {item.unit}
+                    </p>
+                    <p className="text-caption text-ink-muted">
+                      {item.desk} · {item.shelf}
+                    </p>
+                    <DeliveryActionForm
+                      action={moveDeliveryAction}
+                      className="flex flex-wrap items-end gap-space-2"
+                    >
+                      <input name="entryId" type="hidden" value={item.id} />
+                      <input
+                        name="expectedDeskId"
+                        type="hidden"
+                        value={item.deskId}
+                      />
+                      <input
+                        name="expectedVersion"
+                        type="hidden"
+                        value={item.version}
+                      />
+                      <label className="grid gap-space-1">
+                        {t('Destination Shelf')}
+                        <select
+                          className="min-h-12 rounded-md border border-rule bg-surface px-space-3"
+                          name="shelfId"
+                        >
+                          {locations.flatMap((desk) =>
+                            desk.shelves
+                              .filter((shelf) => shelf.id !== item.shelfId)
+                              .map((shelf) => (
+                                <option key={shelf.id} value={shelf.id}>
+                                  {desk.name} · {shelf.name}
+                                </option>
+                              )),
+                          )}
+                        </select>
+                      </label>
+                      <button
+                        className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold"
+                        type="submit"
+                      >
+                        {t('Move After Arrival')}
+                      </button>
+                    </DeliveryActionForm>
+                    {settings.later_damage_photo_enabled ? (
+                      <CustodyDamageUpload
+                        entryId={item.id}
+                        version={item.version}
+                      />
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-body text-ink-muted">
+                {t('No parcels are currently held at a desk.')}
+              </p>
+            )}
+          </Card>
+        </>
+      ) : null}
 
       <Card
         description={t(
@@ -321,19 +434,21 @@ export async function GuardDeliveriesScreen() {
                     })}
                   </time>
                 ) : null}
-                <DeliveryActionForm
-                  action={collectDeliveryAsGuardAction}
-                  className="w-fit"
-                  protectUnsavedChanges={false}
-                >
-                  <input name="entryId" type="hidden" value={entry.id} />
-                  <button
-                    className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
-                    type="submit"
+                {!custody.cutoverAt ? (
+                  <DeliveryActionForm
+                    action={collectDeliveryAsGuardAction}
+                    className="w-fit"
+                    protectUnsavedChanges={false}
                   >
-                    {t('Mark Collected')}
-                  </button>
-                </DeliveryActionForm>
+                    <input name="entryId" type="hidden" value={entry.id} />
+                    <button
+                      className="min-h-12 rounded-md border border-rule-strong px-space-4 font-semibold focus-visible:outline-2 focus-visible:outline-focus"
+                      type="submit"
+                    >
+                      {t('Mark Collected')}
+                    </button>
+                  </DeliveryActionForm>
+                ) : null}
               </li>
             ))}
           </ul>

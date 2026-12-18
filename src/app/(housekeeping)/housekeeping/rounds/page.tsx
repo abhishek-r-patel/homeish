@@ -1,5 +1,8 @@
 // Show today's daily common-area checks for housekeeping supervisors.
-import { ServiceRequestRoundsChecklist } from '@/modules/service-requests/components/rounds';
+import {
+  ServiceRequestInspectionRechecks,
+  ServiceRequestRoundsChecklist,
+} from '@/modules/service-requests/components/rounds';
 import { getServiceRequestRoundsWorkspace } from '@/modules/service-requests/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
@@ -27,6 +30,9 @@ export default async function HousekeepingRoundsPage() {
         options={workspace.options}
         today={workspace.today}
       />
+      {workspace.canRecheck ? (
+        <ServiceRequestInspectionRechecks inspections={workspace.unresolved} />
+      ) : null}
     </section>
   );
 }

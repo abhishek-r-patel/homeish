@@ -16,6 +16,9 @@ import {
   InventoryWorkspace,
   type InventorySearch,
 } from '@/modules/housekeeping/components/workspace';
+import { getDutyWorkspace } from '@/core/duties/operations';
+import Link from 'next/link';
+import { translateMessage } from '@/core/i18n/messages';
 export const metadata = {
   title: 'Housekeeping Inventory | Homeish',
   robots: { index: false, follow: false },
@@ -38,6 +41,10 @@ export default async function HousekeepingPage({
       searchParams,
       listGateContacts(),
     ]);
+  const duties = await getDutyWorkspace('my_shift');
+  const locale =
+    context.languagePreference === 'hi' && context.isHindiEnabled ? 'hi' : 'en';
+  const t = (source: string) => translateMessage(locale, source);
   return (
     <section className="grid gap-space-5">
       <header className="flex items-center gap-space-4 rounded-lg border border-rule bg-surface p-space-5 shadow-card">
@@ -60,6 +67,15 @@ export default async function HousekeepingPage({
         firstFourOnPhone
       />
       <ComingUp items={comingUp} timezone="Asia/Kolkata" />
+      {duties.settings.enabled ? (
+        <Link
+          className="flex min-h-16 items-center gap-space-3 rounded-lg border border-rule bg-surface px-space-4 text-body-strong shadow-card"
+          href="/housekeeping/duties"
+        >
+          <ModuleIconTile moduleKey="core" size="sm" />
+          {t('Duties')}
+        </Link>
+      ) : null}
       {showInventory ? <InventoryWorkspace search={search} /> : null}
     </section>
   );

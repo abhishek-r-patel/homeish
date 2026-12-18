@@ -102,6 +102,24 @@ export const vendorStaffDayChecksSchema = z.object({
 export type VendorStaffDayChecks = z.infer<typeof vendorStaffDayChecksSchema>;
 export type VendorStaffDayCheck = VendorStaffDayChecks['checks'][number];
 
+export const vendorAttendanceComparisonSchema = z.object({
+  contract_id: z.uuid(),
+  contract_scope: z.string(),
+  month: z.iso.date(),
+  comparison_basis: z.enum(['worker_day', 'attended_shift']),
+  worker_days: z.number().int().nonnegative(),
+  attended_shifts: z.number().int().nonnegative(),
+  selected_actual: z.number().int().nonnegative(),
+  known_actual_hours: z.number().nonnegative(),
+  unknown_hour_shifts: z.number().int().nonnegative(),
+  agency_check_id: z.uuid().nullable(),
+  agency_actual_days: z.number().int().nonnegative().nullable(),
+  comparison_only: z.literal(true),
+});
+export type VendorAttendanceComparison = z.infer<
+  typeof vendorAttendanceComparisonSchema
+>;
+
 export const vendorWorkOrdersSchema = z.object({
   today: z.iso.date(),
   can_manage: z.boolean(),

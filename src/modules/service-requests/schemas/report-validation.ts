@@ -96,9 +96,30 @@ export const serviceRequestInspectionPointSchema = z.object({
   sort_order: z.number().int(),
   active: z.boolean(),
   updated_at: timestamp,
+  area_id: uuid.nullable().optional(),
+  area_label: z.string().nullable().optional(),
+  expected_time: z.string().nullable().optional(),
+  self_recheck_allowed: z.boolean().optional().default(false),
+  version: z.number().int().positive().optional().default(1),
+  missed: z.boolean().optional().default(false),
+  open_issues: z
+    .array(
+      z.object({
+        id: uuid,
+        root_check_id: uuid,
+        check_date: z.iso.date(),
+        note: z.string().nullable(),
+      }),
+    )
+    .optional()
+    .default([]),
 });
 export const serviceRequestRoundsTodaySchema = z.object({
   check_date: z.iso.date(),
+  areas: z
+    .array(z.object({ id: uuid, label: z.string() }))
+    .optional()
+    .default([]),
   points: z.array(
     serviceRequestInspectionPointSchema.extend({
       check: z
@@ -156,8 +177,20 @@ export const serviceRequestInspectionPointInputSchema = z
     locationNote: z.string().trim().max(200).nullable(),
     sortOrder: z.number().int().min(0).max(9999),
     active: z.boolean(),
+    areaId: uuid.nullable().default(null),
+    expectedTime: z
+      .string()
+      .regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)
+      .nullable()
+      .default(null),
+    selfRecheckAllowed: z.boolean().default(false),
+    expectedVersion: z.number().int().positive().nullable().default(null),
   })
-  .strict();
+  .strict()
+  .refine((value) => (value.id === null) === (value.expectedVersion === null), {
+    message: 'Reload the check point before saving.',
+    path: ['form'],
+  });
 export const serviceRequestRoundCheckInputSchema = z
   .object({
     pointId: uuid,
@@ -168,6 +201,8 @@ export const serviceRequestRoundCheckInputSchema = z
     priority: serviceRequestPrioritySchema.nullable(),
     linkRequestId: uuid.nullable(),
     clientRequestId: uuid,
+    issueAction: z.enum(['new', 'same']).default('new'),
+    rootIssueId: uuid.nullable().default(null),
   })
   .strict()
   .superRefine((input, context) => {
@@ -188,7 +223,74 @@ export const serviceRequestRoundCheckInputSchema = z
     if (input.priority !== null && input.action !== 'raise') {
       issue('priority', 'Priority applies only to a raised request.');
     }
+    if (
+      input.result === 'issue' &&
+      (input.issueAction === 'same') !== (input.rootIssueId !== null)
+    ) {
+      issue('rootIssueId', 'Choose an unresolved issue or start a new one.');
+    }
+    if (input.result === 'ok' && input.rootIssueId !== null) {
+      issue('rootIssueId', 'Only an issue can reuse an unresolved problem.');
+    }
   });
+
+export const serviceRequestUnresolvedInspectionSchema = z.object({
+  issue_id: uuid,
+  status: z.enum(['open', 'resolved']),
+  root_check_id: uuid,
+  point_id: uuid,
+  point_name: z.string(),
+  area_label: z.string().nullable(),
+  check_date: z.iso.date(),
+  note: z.string().nullable(),
+  self_recheck_allowed: z.boolean(),
+  observations: z.number().int().nonnegative(),
+  pending_recheck: z
+    .object({
+      id: uuid,
+      due_at: timestamp.nullable(),
+      duty_occurrence_id: uuid.nullable(),
+      duty_attempt: z.number().int().nullable(),
+    })
+    .nullable(),
+  rechecks: z.array(
+    z.object({
+      id: uuid,
+      sequence: z.number().int().positive(),
+      result: z.enum(['pending', 'pass', 'fail']),
+      reason: z.string().nullable(),
+      fixer_description: z.string().nullable(),
+      checked_at: timestamp.nullable(),
+      due_at: timestamp.nullable(),
+      independence_mode: z.enum(['independent', 'self']),
+    }),
+  ),
+});
+
+export const serviceRequestUnresolvedInspectionsSchema = z.array(
+  serviceRequestUnresolvedInspectionSchema,
+);
+
+export const serviceRequestRecheckInputSchema = z
+  .object({
+    issueId: uuid,
+    recheckId: uuid.nullable(),
+    result: z.enum(['pass', 'fail']),
+    fixerDescription: z.string().trim().max(200).nullable(),
+    reason: z.string().trim().min(1).max(500),
+    independenceConfirmed: z.boolean(),
+    clientRequestId: uuid,
+  })
+  .strict();
+
+export const serviceRequestRecheckSchema = z.object({
+  id: uuid,
+  issue_id: uuid,
+  sequence: z.number().int().positive(),
+  result: z.enum(['pending', 'pass', 'fail']),
+  reason: z.string().nullable(),
+  checked_at: timestamp.nullable(),
+});
 
 export type ServiceRequestReport = z.infer<typeof serviceRequestReportSchema>;
 export type ServiceRequestRoundsToday = z.infer<
@@ -201,3 +303,6 @@ export type ServiceRequestIntakeOptions = z.infer<
   typeof serviceRequestIntakeOptionsSchema
 >;
 export type ServiceRequestTarget = z.infer<typeof serviceRequestTargetSchema>;
+export type ServiceRequestUnresolvedInspection = z.infer<
+  typeof serviceRequestUnresolvedInspectionSchema
+>;

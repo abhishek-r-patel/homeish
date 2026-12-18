@@ -39,6 +39,14 @@ export {
   collectDeliveryAsGuardPrivileged,
   createDeliveryEntryPrivileged,
   overrideDeliveryPrivileged,
+  downloadDeliveryDamagePrivileged,
+  issueDeliveryDamageUploadPrivileged,
+  runDeliveryCustodyPrivileged,
+  verifyDeliveryDamageUploadPrivileged,
+  completeDeliveryDamageRetention,
+  listDeliveryDamageRetentionFiles,
+  runDeliveryCustodyDailyTaskPrivileged,
+  runDeliveryRetentionPrivileged,
 } from './delivery';
 export {
   runBillingDailyTaskPrivileged,
@@ -75,6 +83,10 @@ export {
 } from './tenancy';
 export { runPollReconcilePrivileged, runPollRetentionPrivileged } from './poll';
 export { runMeetingActionRemindersPrivileged } from './meeting';
+export { downloadDutyProofPrivileged } from './duty-files';
+export { runDutiesDailyTaskPrivileged } from './duties';
+export { sendNotificationPushesForRequest } from './notification-delivery';
+export { runStaffFollowupDailyTaskPrivileged } from './staff-followup';
 export { runEventRemindersPrivileged } from './event';
 export { runNoticeScheduledPublishPrivileged } from './communication';
 export { runDocumentExpiryRemindersPrivileged } from './document';

@@ -41,6 +41,7 @@ import {
   terminateVendorContract,
   unlinkVendorBillPayment,
   updateVendorWorkOrder,
+  saveVendorAttendanceBasis,
 } from '@/modules/vendor/server/register-operations';
 import { VENDOR_EXPENSE_DRAFT_LABELS } from '@/modules/vendor/server/presentation';
 
@@ -239,6 +240,13 @@ export async function saveVendorStaffDayCheckAction(form: FormData) {
     data: await saveVendorStaffDayCheck(readModuleActionInput(form), requestId),
     message: 'Agency check saved. No bill or payment was created.',
   }));
+}
+
+export async function saveVendorAttendanceBasisAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => {
+    await saveVendorAttendanceBasis(readModuleActionInput(form), requestId);
+    return 'Agency attendance comparison measure saved.';
+  });
 }
 
 export async function createVendorWorkOrderAction(form: FormData) {
