@@ -22,6 +22,8 @@ import {
   saveBillingCharge,
   updateBillingSettings,
   updateBillingPaymentDetails,
+  correctBillingPayment,
+  previewBillingPaymentCorrection,
   waiveBillingBill,
 } from '@/modules/billing/server/operations';
 
@@ -47,6 +49,26 @@ export async function confirmBillingPaymentAction(formData: FormData) {
     revalidatePath('/admin/billing');
     revalidatePath('/bills');
     return { data: result, message: 'Payment confirmed and receipt issued.' };
+  });
+}
+
+export async function previewBillingPaymentCorrectionAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.payment.correction.preview', async () => ({
+    data: await previewBillingPaymentCorrection(jsonValue(formData, 'input')),
+  }));
+}
+
+export async function correctBillingPaymentAction(formData: FormData) {
+  return runServerAction('billing.payment.correct', async (requestId) => {
+    const result = await correctBillingPayment(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Linked payment correction recorded.' };
   });
 }
 

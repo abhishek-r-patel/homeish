@@ -4,6 +4,7 @@ import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { LedgerTable } from '@/modules/billing/components/tables';
 import { PaymentTracePanel } from '@/modules/billing/components/payment-trace';
+import { PaymentCorrection } from '@/modules/billing/components/payment-correction';
 import { TenantMoveInForm } from '@/modules/billing/components/tenant-move-in';
 import { isUuid, todayInTimeZone } from '@/modules/billing/server/format';
 import {
@@ -98,6 +99,18 @@ export default async function AdminUnitLedgerPage({
       >
         <PaymentTracePanel locale={locale} traces={traces} />
       </Card>
+      {admin.canManage
+        ? traces.map((trace) => (
+            <Card
+              key={trace.payment_id}
+              title={t('Correct Receipt {number}', {
+                number: trace.payment.receipt_no ?? t('not issued'),
+              })}
+            >
+              <PaymentCorrection today={today} trace={trace} units={units} />
+            </Card>
+          ))
+        : null}
     </section>
   );
 }
