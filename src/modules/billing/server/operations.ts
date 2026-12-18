@@ -4,3 +4,4 @@ export * from './generation-operations';
 export * from './payment-operations';
 export * from './recovery-operations';
 export * from './resident-operations';
+export * from './payment-trace';

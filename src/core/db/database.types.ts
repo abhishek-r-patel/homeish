@@ -1622,6 +1622,62 @@ export type Database = {
         };
         Relationships: [];
       };
+      billing_allocation_reversals: {
+        Row: {
+          amount_paise: number;
+          bill_id: string;
+          correction_id: string;
+          created_at: string;
+          id: string;
+          payment_id: string;
+          society_id: string;
+          unit_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          bill_id: string;
+          correction_id: string;
+          created_at?: string;
+          id?: string;
+          payment_id: string;
+          society_id: string;
+          unit_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          bill_id?: string;
+          correction_id?: string;
+          created_at?: string;
+          id?: string;
+          payment_id?: string;
+          society_id?: string;
+          unit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_allocation_reversals_allocation_fkey';
+            columns: ['payment_id', 'bill_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_payment_allocations';
+            referencedColumns: ['payment_id', 'bill_id'];
+          },
+          {
+            foreignKeyName: 'billing_allocation_reversals_correction_fkey';
+            columns: ['society_id', 'correction_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_payment_corrections';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_allocation_reversals_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
       billing_bill_lines: {
         Row: {
           amount_paise: number;
@@ -1788,6 +1844,97 @@ export type Database = {
           },
         ];
       };
+      billing_charge_reviews: {
+        Row: {
+          applied_bill_id: string | null;
+          basis: NonNullable<Json>;
+          bill_id: string;
+          charge_kind: string;
+          cheque_id: string;
+          client_request_id: string | null;
+          confirmed_at: string | null;
+          confirmed_by: string | null;
+          created_at: string;
+          id: string;
+          missed_amount_paise: number;
+          prior_amount_paise: number;
+          society_id: string;
+          source_period: string;
+          state: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          applied_bill_id?: string | null;
+          basis: NonNullable<Json>;
+          bill_id: string;
+          charge_kind: string;
+          cheque_id: string;
+          client_request_id?: string | null;
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
+          created_at?: string;
+          id?: string;
+          missed_amount_paise: number;
+          prior_amount_paise?: number;
+          society_id: string;
+          source_period: string;
+          state?: string;
+        };
+        Update: {
+          applied_bill_id?: string | null;
+          basis?: NonNullable<Json>;
+          bill_id?: string;
+          charge_kind?: string;
+          cheque_id?: string;
+          client_request_id?: string | null;
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
+          created_at?: string;
+          id?: string;
+          missed_amount_paise?: number;
+          prior_amount_paise?: number;
+          society_id?: string;
+          source_period?: string;
+          state?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_charge_reviews_applied_bill_fkey';
+            columns: ['society_id', 'applied_bill_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_bills';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_charge_reviews_bill_fkey';
+            columns: ['society_id', 'bill_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_bills';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_charge_reviews_cheque_fkey';
+            columns: ['society_id', 'cheque_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_cheques';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_charge_reviews_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_charge_reviews_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       billing_charge_types: {
         Row: {
           active: boolean;
@@ -1866,6 +2013,332 @@ export type Database = {
           },
         ];
       };
+      billing_cheque_coverage: {
+        Row: {
+          bill_id: string;
+          cheque_id: string;
+          created_at: string;
+          due_on: string;
+          eligible_limit_paise: number;
+          ended_at: string | null;
+          fee_rule: NonNullable<Json>;
+          follow_up_sent_at: string | null;
+          grace_days: number;
+          handover_on: string;
+          id: string;
+          protected_paise: number;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          bill_id: string;
+          cheque_id: string;
+          created_at?: string;
+          due_on: string;
+          eligible_limit_paise: number;
+          ended_at?: string | null;
+          fee_rule?: NonNullable<Json>;
+          follow_up_sent_at?: string | null;
+          grace_days: number;
+          handover_on: string;
+          id?: string;
+          protected_paise: number;
+          society_id: string;
+        };
+        Update: {
+          bill_id?: string;
+          cheque_id?: string;
+          created_at?: string;
+          due_on?: string;
+          eligible_limit_paise?: number;
+          ended_at?: string | null;
+          fee_rule?: NonNullable<Json>;
+          follow_up_sent_at?: string | null;
+          grace_days?: number;
+          handover_on?: string;
+          id?: string;
+          protected_paise?: number;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_cheque_coverage_bill_fkey';
+            columns: ['society_id', 'bill_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_bills';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_cheque_coverage_cheque_fkey';
+            columns: ['society_id', 'cheque_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_cheques';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_cheque_coverage_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      billing_cheque_events: {
+        Row: {
+          actor_id: string | null;
+          attempt_no: number | null;
+          bank_reason: string | null;
+          bank_reason_code: string | null;
+          bank_reference: string | null;
+          cheque_id: string;
+          client_request_id: string | null;
+          created_at: string;
+          event_on: string | null;
+          event_type: string;
+          evidence_reference: string | null;
+          id: string;
+          note: string | null;
+          previous_attempt_id: string | null;
+          responsibility: string | null;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_id?: string | null;
+          attempt_no?: number | null;
+          bank_reason?: string | null;
+          bank_reason_code?: string | null;
+          bank_reference?: string | null;
+          cheque_id: string;
+          client_request_id?: string | null;
+          created_at?: string;
+          event_on?: string | null;
+          event_type: string;
+          evidence_reference?: string | null;
+          id?: string;
+          note?: string | null;
+          previous_attempt_id?: string | null;
+          responsibility?: string | null;
+          society_id: string;
+        };
+        Update: {
+          actor_id?: string | null;
+          attempt_no?: number | null;
+          bank_reason?: string | null;
+          bank_reason_code?: string | null;
+          bank_reference?: string | null;
+          cheque_id?: string;
+          client_request_id?: string | null;
+          created_at?: string;
+          event_on?: string | null;
+          event_type?: string;
+          evidence_reference?: string | null;
+          id?: string;
+          note?: string | null;
+          previous_attempt_id?: string | null;
+          responsibility?: string | null;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_cheque_events_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_cheque_events_cheque_fkey';
+            columns: ['society_id', 'cheque_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_cheques';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_cheque_events_previous_attempt_fkey';
+            columns: ['society_id', 'previous_attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_cheque_events';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_cheque_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      billing_cheques: {
+        Row: {
+          amount_paise: number;
+          cheque_date: string;
+          cheque_number: string;
+          client_request_id: string;
+          created_at: string;
+          handover_on: string | null;
+          id: string;
+          outcome_evidence: string | null;
+          outcome_reason: string | null;
+          payment_id: string | null;
+          replacement_deadline: string | null;
+          replacement_notice_sent_at: string | null;
+          reported_by: string;
+          society_id: string;
+          state: string;
+          supersedes_id: string | null;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          cheque_date: string;
+          cheque_number: string;
+          client_request_id: string;
+          created_at?: string;
+          handover_on?: string | null;
+          id?: string;
+          outcome_evidence?: string | null;
+          outcome_reason?: string | null;
+          payment_id?: string | null;
+          replacement_deadline?: string | null;
+          replacement_notice_sent_at?: string | null;
+          reported_by: string;
+          society_id: string;
+          state?: string;
+          supersedes_id?: string | null;
+          unit_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          amount_paise?: number;
+          cheque_date?: string;
+          cheque_number?: string;
+          client_request_id?: string;
+          created_at?: string;
+          handover_on?: string | null;
+          id?: string;
+          outcome_evidence?: string | null;
+          outcome_reason?: string | null;
+          payment_id?: string | null;
+          replacement_deadline?: string | null;
+          replacement_notice_sent_at?: string | null;
+          reported_by?: string;
+          society_id?: string;
+          state?: string;
+          supersedes_id?: string | null;
+          unit_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_cheques_payment_fkey';
+            columns: ['society_id', 'payment_id'];
+            isOneToOne: true;
+            referencedRelation: 'billing_payments';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_cheques_reported_by_fkey';
+            columns: ['reported_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_cheques_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_cheques_supersedes_fkey';
+            columns: ['society_id', 'supersedes_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_cheques';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_cheques_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_cheques_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      billing_fee_rule_history: {
+        Row: {
+          created_at: string;
+          created_by: string;
+          effective_on: string;
+          grace_days: number;
+          id: string;
+          interest_rate_basis_points: number | null;
+          late_fee: Json | null;
+          mode: string;
+          society_decision_reference: string | null;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by: string;
+          effective_on: string;
+          grace_days: number;
+          id?: string;
+          interest_rate_basis_points?: number | null;
+          late_fee?: Json | null;
+          mode: string;
+          society_decision_reference?: string | null;
+          society_id: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string;
+          effective_on?: string;
+          grace_days?: number;
+          id?: string;
+          interest_rate_basis_points?: number | null;
+          late_fee?: Json | null;
+          mode?: string;
+          society_decision_reference?: string | null;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_fee_rule_history_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_fee_rule_history_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       billing_interest_acknowledgements: {
         Row: {
           acknowledged_at: string;
@@ -1915,6 +2388,7 @@ export type Database = {
           id: string;
           mode: string;
           rate_basis_points: number | null;
+          society_decision_reference: string | null;
           society_id: string;
         };
         ComputedFields: never;
@@ -1926,6 +2400,7 @@ export type Database = {
           id?: string;
           mode: string;
           rate_basis_points?: number | null;
+          society_decision_reference?: string | null;
           society_id: string;
         };
         Update: {
@@ -1936,6 +2411,7 @@ export type Database = {
           id?: string;
           mode?: string;
           rate_basis_points?: number | null;
+          society_decision_reference?: string | null;
           society_id?: string;
         };
         Relationships: [
@@ -2070,6 +2546,104 @@ export type Database = {
           },
         ];
       };
+      billing_payment_corrections: {
+        Row: {
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          effective_on: string;
+          evidence_reference: string;
+          id: string;
+          original_amount_paise: number;
+          original_payment_id: string;
+          original_unit_id: string;
+          payment_event_id: string;
+          preview_hash: string;
+          reason: string;
+          replacement_amount_paise: number;
+          replacement_payment_id: string | null;
+          replacement_unit_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          effective_on: string;
+          evidence_reference: string;
+          id?: string;
+          original_amount_paise: number;
+          original_payment_id: string;
+          original_unit_id: string;
+          payment_event_id: string;
+          preview_hash: string;
+          reason: string;
+          replacement_amount_paise: number;
+          replacement_payment_id?: string | null;
+          replacement_unit_id: string;
+          society_id: string;
+        };
+        Update: {
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          effective_on?: string;
+          evidence_reference?: string;
+          id?: string;
+          original_amount_paise?: number;
+          original_payment_id?: string;
+          original_unit_id?: string;
+          payment_event_id?: string;
+          preview_hash?: string;
+          reason?: string;
+          replacement_amount_paise?: number;
+          replacement_payment_id?: string | null;
+          replacement_unit_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_payment_corrections_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_payment_corrections_event_fkey';
+            columns: ['society_id', 'payment_event_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_payment_events';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_payment_corrections_original_fkey';
+            columns: ['society_id', 'original_payment_id', 'original_unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_payments';
+            referencedColumns: ['society_id', 'id', 'unit_id'];
+          },
+          {
+            foreignKeyName: 'billing_payment_corrections_replacement_fkey';
+            columns: [
+              'society_id',
+              'replacement_payment_id',
+              'replacement_unit_id',
+            ];
+            isOneToOne: false;
+            referencedRelation: 'billing_payments';
+            referencedColumns: ['society_id', 'id', 'unit_id'];
+          },
+          {
+            foreignKeyName: 'billing_payment_corrections_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       billing_payment_details: {
         Row: {
           payee_name: string;
@@ -2109,6 +2683,65 @@ export type Database = {
             columns: ['updated_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      billing_payment_events: {
+        Row: {
+          amount_paise: number;
+          created_at: string;
+          created_by: string;
+          id: string;
+          mode: string;
+          occurred_on: string;
+          original_payment_id: string;
+          reference: string | null;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          mode: string;
+          occurred_on: string;
+          original_payment_id: string;
+          reference?: string | null;
+          society_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          mode?: string;
+          occurred_on?: string;
+          original_payment_id?: string;
+          reference?: string | null;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_payment_events_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_payment_events_payment_fkey';
+            columns: ['society_id', 'original_payment_id'];
+            isOneToOne: true;
+            referencedRelation: 'billing_payments';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_payment_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
             referencedColumns: ['id'];
           },
         ];
@@ -2467,6 +3100,96 @@ export type Database = {
             columns: ['updated_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      billing_waiver_requests: {
+        Row: {
+          amount_paise: number;
+          applied_at: string | null;
+          bill_id: string;
+          client_request_id: string;
+          created_at: string;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_reason: string | null;
+          id: string;
+          kind: string;
+          outstanding_paise: number;
+          paid_paise: number;
+          proposer_id: string;
+          reason: string;
+          society_id: string;
+          state: string;
+          waived_paise: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          applied_at?: string | null;
+          bill_id: string;
+          client_request_id: string;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          decision_reason?: string | null;
+          id?: string;
+          kind: string;
+          outstanding_paise: number;
+          paid_paise: number;
+          proposer_id: string;
+          reason: string;
+          society_id: string;
+          state?: string;
+          waived_paise: number;
+        };
+        Update: {
+          amount_paise?: number;
+          applied_at?: string | null;
+          bill_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          decision_reason?: string | null;
+          id?: string;
+          kind?: string;
+          outstanding_paise?: number;
+          paid_paise?: number;
+          proposer_id?: string;
+          reason?: string;
+          society_id?: string;
+          state?: string;
+          waived_paise?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'billing_waiver_requests_bill_fkey';
+            columns: ['society_id', 'bill_id'];
+            isOneToOne: false;
+            referencedRelation: 'billing_bills';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'billing_waiver_requests_decided_by_fkey';
+            columns: ['decided_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_waiver_requests_proposer_id_fkey';
+            columns: ['proposer_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'billing_waiver_requests_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
             referencedColumns: ['id'];
           },
         ];
@@ -28640,6 +29363,137 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      billing_cheque_clear: {
+        Args: {
+          p_bank_credit_on: string;
+          p_cheque_id: string;
+          p_client_request_id: string;
+          p_evidence_reference: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_clearance_preview: {
+        Args: {
+          p_bank_credit_on: string;
+          p_cheque_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_confirm_missed_charge: {
+        Args: {
+          p_bill_id: string;
+          p_cheque_id: string;
+          p_client_request_id: string;
+          p_evidence_reference: string;
+          p_expected_amount_paise: number;
+          p_expected_period: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_follow_up_run: {
+        Args: { p_request_id: string; p_society_id: string; p_today: string };
+        Returns: Json;
+      };
+      billing_cheque_mark_not_received: {
+        Args: {
+          p_cheque_id: string;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_preview_missed_charges: {
+        Args: { p_cheque_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      billing_cheque_receive: {
+        Args: {
+          p_amount_paise: number;
+          p_cheque_date: string;
+          p_cheque_id: string;
+          p_cheque_number: string;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_handover_on: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_unit_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_record_deposit: {
+        Args: {
+          p_cheque_id: string;
+          p_client_request_id: string;
+          p_deposit_on: string;
+          p_expected_version: number;
+          p_previous_attempt_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_replacement_request: {
+        Args: {
+          p_cheque_id: string;
+          p_client_request_id: string;
+          p_deadline: string;
+          p_evidence_reference: string;
+          p_expected_version: number;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_report: {
+        Args: {
+          p_amount_paise: number;
+          p_cheque_date: string;
+          p_cheque_number: string;
+          p_client_request_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_unit_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_review_return: {
+        Args: {
+          p_admin_reason: string;
+          p_bank_reason: string;
+          p_bank_reason_code: string;
+          p_bank_reference: string;
+          p_bank_return_on: string;
+          p_cheque_id: string;
+          p_client_request_id: string;
+          p_evidence_reference: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_responsibility: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheque_withdraw: {
+        Args: {
+          p_cheque_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_cheques_list: { Args: { p_society_id: string }; Returns: Json };
       billing_collection_efficiency: {
         Args: { p_as_of_date: string; p_society_id: string };
         Returns: Json;
@@ -28685,17 +29539,30 @@ export type Database = {
         Args: { p_request_id: string; p_society_id: string };
         Returns: string;
       };
-      billing_interest_rate_save: {
-        Args: {
-          p_client_request_id: string;
-          p_effective_on: string;
-          p_mode: string;
-          p_rate_basis_points: number;
-          p_request_id: string;
-          p_society_id: string;
-        };
-        Returns: string;
-      };
+      billing_interest_rate_save:
+        | {
+            Args: {
+              p_client_request_id: string;
+              p_effective_on: string;
+              p_mode: string;
+              p_rate_basis_points: number;
+              p_request_id: string;
+              p_society_id: string;
+            };
+            Returns: string;
+          }
+        | {
+            Args: {
+              p_client_request_id: string;
+              p_effective_on: string;
+              p_mode: string;
+              p_rate_basis_points: number;
+              p_request_id: string;
+              p_society_decision_reference: string;
+              p_society_id: string;
+            };
+            Returns: string;
+          };
       billing_interest_run: {
         Args: { p_request_id: string; p_society_id: string; p_today: string };
         Returns: Json;
@@ -28734,6 +29601,31 @@ export type Database = {
           p_corrected_amount: number;
           p_payment_id: string;
           p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_payment_correct: {
+        Args: {
+          p_client_request_id: string;
+          p_effective_on: string;
+          p_evidence_reference: string;
+          p_payment_id: string;
+          p_preview_hash: string;
+          p_reason: string;
+          p_replacement_amount_paise: number;
+          p_replacement_unit_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_payment_correction_preview: {
+        Args: {
+          p_effective_on: string;
+          p_payment_id: string;
+          p_replacement_amount_paise: number;
+          p_replacement_unit_id: string;
           p_society_id: string;
         };
         Returns: Json;
@@ -28822,6 +29714,10 @@ export type Database = {
         };
         Returns: Json;
       };
+      billing_payment_trace: {
+        Args: { p_payment_id: string; p_society_id: string };
+        Returns: Json;
+      };
       billing_payments_list: {
         Args: {
           p_limit: number;
@@ -28885,6 +29781,19 @@ export type Database = {
         | {
             Args: {
               p_bill_email_on_publish: boolean;
+              p_correction_committee_alert: boolean;
+              p_due_day: string;
+              p_expected_updated_at: string;
+              p_request_id: string;
+              p_rounding: string;
+              p_society_id: string;
+              p_waiver_committee_approval: boolean;
+            };
+            Returns: Json;
+          }
+        | {
+            Args: {
+              p_bill_email_on_publish: boolean;
               p_due_day: string;
               p_expected_updated_at: string;
               p_request_id: string;
@@ -28909,6 +29818,43 @@ export type Database = {
       };
       billing_unconfirmed_tenant_moves: {
         Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      billing_waiver_request: {
+        Args: {
+          p_amount_paise: number;
+          p_bill_id: string;
+          p_cancel: boolean;
+          p_client_request_id: string;
+          p_expected_outstanding_paise: number;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_waiver_requests_list: {
+        Args: { p_bill_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      billing_waiver_review: {
+        Args: {
+          p_client_request_id: string;
+          p_decision: string;
+          p_reason: string;
+          p_request_id: string;
+          p_request_id_uuid: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      billing_waiver_withdraw: {
+        Args: {
+          p_reason: string;
+          p_request_id: string;
+          p_request_id_uuid: string;
+          p_society_id: string;
+        };
         Returns: Json;
       };
       building_layout_get: {

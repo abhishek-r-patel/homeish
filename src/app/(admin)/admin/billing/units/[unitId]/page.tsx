@@ -3,6 +3,7 @@ import { Card } from '@/components/ui/record-display';
 import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { LedgerTable } from '@/modules/billing/components/tables';
+import { PaymentTracePanel } from '@/modules/billing/components/payment-trace';
 import { TenantMoveInForm } from '@/modules/billing/components/tenant-move-in';
 import { isUuid, todayInTimeZone } from '@/modules/billing/server/format';
 import {
@@ -10,6 +11,7 @@ import {
   getBillingLedger,
   listBillingUnits,
   listUnconfirmedTenantMoves,
+  traceBillingPayment,
 } from '@/modules/billing/server/operations';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -40,6 +42,15 @@ export default async function AdminUnitLedgerPage({
     ? await listUnconfirmedTenantMoves(unitId)
     : [];
   const today = todayInTimeZone(admin.timezone);
+  const traces = await Promise.all(
+    [
+      ...new Set(
+        entries.flatMap((entry) =>
+          entry.payment_id ? [entry.payment_id] : [],
+        ),
+      ),
+    ].map(traceBillingPayment),
+  );
   return (
     <section className="grid gap-space-5">
       <Link className="text-body text-brand underline" href="/admin/billing">
@@ -78,6 +89,14 @@ export default async function AdminUnitLedgerPage({
           entries={entries}
           timeZone={admin.timezone}
         />
+      </Card>
+      <Card
+        title={t('Payment Investigation')}
+        description={t(
+          'Read-only evidence from the receipt, later credit use, Accounts and closed periods. This view does not approve a correction.',
+        )}
+      >
+        <PaymentTracePanel locale={locale} traces={traces} />
       </Card>
     </section>
   );
