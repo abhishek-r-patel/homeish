@@ -12,7 +12,7 @@ test('P71A staff cover surfaces fit phone and desktop without axe violations', a
   await expect(page.getByText('Monthly Staff Statement')).toBeVisible();
   await expect(page.getByText('Household Helper History')).toHaveCount(0);
   await expect(page.getByText('Download own-flat CSV')).toBeVisible();
-  await expect(page.getByText('स्टाफ़ अलर्ट · केवल पुश')).toBeVisible();
+  await expect(page.getByText('स्टाफ़ और निरीक्षण अलर्ट · केवल पुश')).toBeVisible();
   await expect(
     page.getByLabel('Household helper gate entry and exit'),
   ).toHaveCount(0);
