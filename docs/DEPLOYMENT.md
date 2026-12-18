@@ -6,8 +6,8 @@ and the checklist for the first live society. Day-to-day monitoring, backups,
 incidents and society onboarding are in [OPERATIONS.md](./OPERATIONS.md).
 Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 
-| Status | Production on `homeish-live` and the public demo on `homeish-demo`; `homeish-testdb` is paused after the 2026-12-09 P67/P68 beta and live-migration verification |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status | Production on `homeish-live`, the public demo on `homeish-demo`, and beta/TestDB active for P69–P71. PR #44 passed required checks; TestDB migrations, types and integrity checks passed and beta health returned 200 on 2026-12-18 |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 ## 1. Environments
 
@@ -19,7 +19,7 @@ Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 | Beta demo   | `beta-homeish` | `beta`     | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
 | Public demo | `demo-homeish` | `main`     | `homeish-demo`                         | `staging`             | `demo`           | Synthetic, resettable        |
 
-**Opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project. `homeish-testdb` was resumed on 2026-12-09 for P67/P68, then paused again after the live migration and main release; live and public demo remain active. CI is independent because it uses its own PostgreSQL.
+**Opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project. `homeish-testdb` was resumed for P69–P71 on 2026-12-18 after PR #44 passed all required checks. The 31 forward migrations applied successfully; types matched, integrity checks passed and beta health returned 200. Live and public demo remain active. CI is independent because it uses its own PostgreSQL.
 
 **Demo setup (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
 

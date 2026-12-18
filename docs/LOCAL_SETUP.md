@@ -52,11 +52,11 @@ or grant approval for hosted changes.
 
 ## 3. Supabase projects
 
-| Project          | Ref                    | Use                                                       | State                                                |
-| ---------------- | ---------------------- | --------------------------------------------------------- | ---------------------------------------------------- |
-| `homeish-testdb` | `oqyagsabodaueghtrocv` | Development, manual Auth checks, staging/beta (synthetic) | Paused after P67/P68 and the 2026-12-09 main release |
-| `homeish-demo`   | `iauusmylbymplqtheinp` | Synthetic showcase data only; public demo (P61)           | Active                                               |
-| `homeish-live`   | `yhwadldjeyirkgbmoctb` | All onboarded societies — real data; changes only via CI  | Active                                               |
+| Project          | Ref                    | Use                                                       | State                                           |
+| ---------------- | ---------------------- | --------------------------------------------------------- | ----------------------------------------------- |
+| `homeish-testdb` | `oqyagsabodaueghtrocv` | Development, manual Auth checks, staging/beta (synthetic) | Active for P69–P71 beta/TestDB as of 2026-12-18 |
+| `homeish-demo`   | `iauusmylbymplqtheinp` | Synthetic showcase data only; public demo (P61)           | Active                                          |
+| `homeish-live`   | `yhwadldjeyirkgbmoctb` | All onboarded societies — real data; changes only via CI  | Active                                          |
 
 All are in South Asia (Mumbai). If active-project rotation is needed, resume a paused project before 14 Dec 2027 (AD-14). Demo-profile database commands need Supabase's root certificate; pass `--ca-cert certificates\supabase-homeish-testdb.crt` (the same Supabase root serves every project) or set `SUPABASE_DB_CA_CERT` in `.env.demo.local`.
 
