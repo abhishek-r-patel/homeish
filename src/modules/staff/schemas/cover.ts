@@ -365,6 +365,7 @@ export const staffAlertInputSchema = z
       'staff_verification_review',
       'staff_rota_cover',
       'staff_attendance_review',
+      'inspection_recheck',
     ]),
     enabled: z.boolean(),
   })
@@ -377,6 +378,7 @@ export const staffTopicSchema = z.object({
     'staff_verification_review',
     'staff_rota_cover',
     'staff_attendance_review',
+    'inspection_recheck',
   ]),
   push_enabled: z.boolean(),
 });

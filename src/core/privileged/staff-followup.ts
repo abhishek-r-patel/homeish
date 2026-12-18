@@ -25,6 +25,17 @@ export async function runStaffFollowupDailyTaskPrivileged(
       p_period_key: periodKey,
     }),
   );
+  const inspection = z
+    .object({ notices: z.number().int().nonnegative() })
+    .strict()
+    .parse(
+      await invokeUntypedRpc<unknown>(
+        privilegedClient,
+        'service_request_inspection_daily',
+        { p_society_id: societyId, p_period_key: periodKey },
+      ),
+    );
   await sendNotificationPushesForRequest(`staff-daily-${periodKey}`);
-  return result;
+  await sendNotificationPushesForRequest(`inspection-daily-${periodKey}`);
+  return { ...result, reminders: result.reminders + inspection.notices };
 }

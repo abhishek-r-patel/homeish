@@ -23,6 +23,7 @@ import {
 import {
   serviceRequestIntakeOptionsSchema,
   serviceRequestReportSchema,
+  serviceRequestUnresolvedInspectionsSchema,
   serviceRequestRoundsReportSchema,
   serviceRequestRoundsTodaySchema,
 } from '../schemas/report-validation';
@@ -286,6 +287,23 @@ export async function readServiceRequestRoundsToday(
     'request_rounds_today',
     { p_society_id: societyId },
     serviceRequestRoundsTodaySchema,
+  );
+}
+
+export async function readServiceRequestUnresolvedInspections(
+  context: RequestContext,
+  societyId: string,
+) {
+  requireSociety(context, societyId);
+  authorizeRequest(context, {
+    moduleKey: 'service_request',
+    permission: 'request:recheck',
+  });
+  return serviceRequestRpc(
+    context,
+    'request_rounds_unresolved',
+    { p_society_id: societyId },
+    serviceRequestUnresolvedInspectionsSchema,
   );
 }
 

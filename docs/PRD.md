@@ -1448,6 +1448,7 @@ How to read it:
 | `service_request` | `request:priority` | ✓ | – | – | – | – |
 | `service_request` | `request:rounds` | ✓ | – | ✓ | ✓ | – |
 | `service_request` | `request:rounds:manage` | ✓ | – | – | – | – |
+| `service_request` | `request:recheck` | ✓ | – | – | ✓ | – |
 | `service_request` | `request:escalation:respond` | ✓ | ✓ | – | – | – |
 | `staff` | `staff:list` | ✓ | – | – | – | ✓ |
 | `staff` | `staff:manage` | ✓ | – | – | – | – |

@@ -18,6 +18,7 @@ const labels: Record<Topics[number]['topic'], string> = {
   staff_verification_review: 'Overdue helper verification reviews',
   staff_rota_cover: 'Rota, cover and uncovered staff periods',
   staff_attendance_review: 'Attendance discrepancies and month review',
+  inspection_recheck: 'Inspection issues and rechecks',
 };
 
 export function StaffAlerts({ topics }: { topics: Topics }) {
@@ -33,7 +34,7 @@ export function StaffAlerts({ topics }: { topics: Topics }) {
           className="text-body-strong font-semibold text-ink"
           id="staff-alerts-title"
         >
-          {t('Staff alerts · Push only')}
+          {t('Staff and inspection alerts · Push only')}
         </h2>
         <p className="mt-space-1 text-caption text-ink-muted">
           {t(
@@ -70,7 +71,7 @@ export function StaffAlerts({ topics }: { topics: Topics }) {
         action={resetStaffAlertsAction}
         className="inline-grid justify-items-start"
         confirmMessage={t(
-          'Reset only the Staff push topics for this society to their defaults?',
+          'Reset only the Staff and inspection push topics for this society to their defaults?',
         )}
         input={() => ({})}
         submitLabel={t('Reset Staff Push Defaults')}
@@ -78,7 +79,7 @@ export function StaffAlerts({ topics }: { topics: Topics }) {
       >
         <span className="text-caption text-ink-muted">
           {t(
-            'Resident topics default on; internal workforce topics default off.',
+            'Resident topics default on; internal workforce and inspection topics default off.',
           )}
         </span>
       </StaffActionForm>

@@ -24,6 +24,7 @@ import {
   reconcileDutySource,
   saveDutySourceRule,
   readDutySourceRules,
+  readDutyInspectionRechecks,
 } from './queries';
 import {
   dutyExceptionInputSchema,
@@ -245,19 +246,34 @@ export async function getDutyWorkspace(
   const through = new Date(`${today}T00:00:00Z`);
   through.setUTCDate(through.getUTCDate() + 29);
   const throughDay = through.toISOString().slice(0, 10);
-  const [settings, items, people, sourceRules] = await Promise.all([
-    readDutySettings(context),
-    readDutyQueue(context, queue, today, throughDay),
-    context.roles.includes('admin')
-      ? readDutyPeople(context)
-      : Promise.resolve([]),
-    context.roles.includes('admin')
-      ? readDutySourceRules(context)
-      : Promise.resolve([]),
-  ]);
-  const scopedItems = items.filter(
-    (item) => queue !== 'review' || item.can_review,
+  const [settings, items, people, sourceRules, inspectionRechecks] =
+    await Promise.all([
+      readDutySettings(context),
+      readDutyQueue(context, queue, today, throughDay),
+      context.roles.includes('admin')
+        ? readDutyPeople(context)
+        : Promise.resolve([]),
+      context.roles.includes('admin')
+        ? readDutySourceRules(context)
+        : Promise.resolve([]),
+      readDutyInspectionRechecks(context),
+    ]);
+  const rechecks = new Map(
+    inspectionRechecks.map((recheck) => [recheck.occurrence_id, recheck]),
   );
+  const scopedItems = items
+    .map((item) => {
+      const recheck = rechecks.get(item.id);
+      return recheck
+        ? {
+            ...item,
+            can_review:
+              item.can_review &&
+              (recheck.status === 'pass' || item.state !== 'submitted'),
+          }
+        : item;
+    })
+    .filter((item) => queue !== 'review' || item.can_review);
   return {
     settings,
     items: scopedItems,
@@ -283,7 +299,30 @@ export async function getDutyDetail(
     moduleKey: 'core',
     permission: 'duties:work',
   });
-  return readDutyDetail(context, occurrenceId);
+  const [detail, inspections] = await Promise.all([
+    readDutyDetail(context, occurrenceId),
+    readDutyInspectionRechecks(context),
+  ]);
+  const inspection = inspections.find(
+    (item) => item.occurrence_id === occurrenceId,
+  );
+  return {
+    ...detail,
+    can_review:
+      detail.can_review &&
+      (!inspection ||
+        inspection.status === 'pass' ||
+        detail.state !== 'submitted'),
+    inspection_recheck: inspection
+      ? {
+          status: inspection.status,
+          due_at: inspection.due_at,
+          late: inspection.late,
+          issue_id: inspection.issue_id,
+          linked_staff: inspection.linked_staff,
+        }
+      : null,
+  };
 }
 
 export async function getDutyCalendar(

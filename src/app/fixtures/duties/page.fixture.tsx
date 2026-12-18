@@ -81,6 +81,27 @@ export default async function DutiesFixture({
   const role = params.role === 'guard' ? 'guard' : 'admin';
   const locale = params.locale === 'hi' ? 'hi' : 'en';
   const enabled = params.state !== 'off';
+  const inspectionWaiting = params.inspection === 'waiting';
+  const selectedItem = inspectionWaiting
+    ? { ...item, source_kind: 'inspection' as const }
+    : item;
+  const selectedDetail = inspectionWaiting
+    ? {
+        ...detail,
+        can_review: false,
+        series: {
+          ...detail.series,
+          source_kind: 'inspection' as const,
+        },
+        inspection_recheck: {
+          status: 'pending' as const,
+          due_at: '2026-12-18T11:30:00.000Z',
+          late: false,
+          issue_id: '4f05ab7e-17d6-4d74-8a8b-3b37304c8706',
+          linked_staff: true,
+        },
+      }
+    : detail;
   return (
     <LanguageProvider initialLocale={locale} mode="device">
       <main className="mx-auto max-w-content-wide p-space-5">
@@ -105,7 +126,7 @@ export default async function DutiesFixture({
             shared_proof_view: false,
             version: 1,
           }}
-          items={enabled ? [item] : []}
+          items={enabled ? [selectedItem] : []}
           sourceAvailability={{
             inspection: true,
             contract: true,
@@ -120,7 +141,7 @@ export default async function DutiesFixture({
               }}
             />
           ) : (
-            <DutyReview canManage detail={detail} />
+            <DutyReview canManage detail={selectedDetail} />
           )}
         </DutyWorkspace>
       </main>

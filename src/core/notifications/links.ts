@@ -47,6 +47,8 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   duty_admin: '/admin/duties',
   duty_guard: '/guard/duties',
   duty_supervisor: '/housekeeping/duties',
+  inspection_admin: '/admin/requests?tab=rounds',
+  inspection_supervisor: '/housekeeping/rounds',
   meeting_action_admin: '/admin/meetings/actions',
   community_admin: '/admin/community',
   committee_action_plan: '/action-plans',

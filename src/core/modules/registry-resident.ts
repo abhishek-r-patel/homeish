@@ -256,6 +256,7 @@ export const ResidentModules: Readonly<
       'request:priority': ['admin'],
       'request:rounds': ['admin', 'hk_supervisor', 'guard'],
       'request:rounds:manage': ['admin'],
+      'request:recheck': ['admin', 'hk_supervisor'],
       'request:escalation:respond': ['admin', 'committee'],
     },
     settingsAccess: { auto_close_days: 'developer' },

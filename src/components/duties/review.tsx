@@ -9,6 +9,7 @@ import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
 import { dutyChangeInputSchema, type DutyDetail } from '@/core/duties/schemas';
 import { DutyProof } from './proof';
+import Link from 'next/link';
 
 function transitionForms(detail: DutyDetail, canManage: boolean) {
   const open = ['assigned', 'in_progress', 'blocked', 'rework'].includes(
@@ -78,6 +79,28 @@ export function DutyReview({
         <p className="whitespace-pre-wrap text-body">
           {detail.series.instructions}
         </p>
+        {detail.inspection_recheck?.status === 'pending' ? (
+          <div className="grid gap-space-2 rounded-md border border-warning bg-warning-tint p-space-3">
+            <strong className="text-body-strong">
+              {t('Awaiting Recheck')}
+            </strong>
+            <p className="text-caption text-ink-muted">
+              {t('Completion is waiting for an inspection recheck.')}
+              {detail.inspection_recheck.due_at
+                ? ` ${t('Due')} ${detail.inspection_recheck.due_at}`
+                : ''}
+              {detail.inspection_recheck.late ? ` · ${t('Overdue')}` : ''}
+            </p>
+            {canManage && detail.inspection_recheck.linked_staff ? (
+              <Link
+                className="text-body-strong text-brand underline-offset-4 hover:underline"
+                href="/admin/staff"
+              >
+                {t('Record a linked staff absence separately')}
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
         <div className="grid gap-space-4 large:grid-cols-2">
           {actions.map((action) => (
             <ModuleActionForm

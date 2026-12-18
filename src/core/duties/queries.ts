@@ -7,6 +7,7 @@ import type { RequestContext } from '../tenancy/request-context';
 import {
   dutyExceptionResultSchema,
   dutyGenerationResultSchema,
+  dutyInspectionRecheckSchema,
   dutyOccurrenceResultSchema,
   dutySourcePreviewSchema,
   dutySourceRuleResultSchema,
@@ -354,6 +355,16 @@ export function readDutyDetail(context: RequestContext, occurrenceId: string) {
     },
     dutyDetailSchema,
     'Could not load this Duty. Refresh and retry.',
+  );
+}
+
+export function readDutyInspectionRechecks(context: RequestContext) {
+  return callModuleRpc(
+    context,
+    'duties_inspection_rechecks',
+    { p_society_id: societyId(context) },
+    z.array(dutyInspectionRecheckSchema),
+    'Could not load inspection rechecks.',
   );
 }
 

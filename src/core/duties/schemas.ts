@@ -455,6 +455,17 @@ export const dutyFileViewSchema = z
   })
   .strict();
 
+export const dutyInspectionRecheckSchema = z
+  .object({
+    occurrence_id: z.string().uuid(),
+    status: z.enum(['pending', 'pass', 'fail']),
+    due_at: z.string().datetime({ offset: true }).nullable(),
+    late: z.boolean(),
+    issue_id: z.string().uuid(),
+    linked_staff: z.boolean(),
+  })
+  .strict();
+
 export const dutyDetailSchema = z
   .object({
     id: z.string().uuid(),
@@ -486,6 +497,10 @@ export const dutyDetailSchema = z
       .strict(),
     events: z.array(dutyEventSchema),
     files: z.array(dutyFileViewSchema),
+    inspection_recheck: dutyInspectionRecheckSchema
+      .omit({ occurrence_id: true })
+      .nullable()
+      .optional(),
   })
   .passthrough();
 

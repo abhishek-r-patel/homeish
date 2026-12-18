@@ -17746,42 +17746,61 @@ export type Database = {
       service_request_inspection_points: {
         Row: {
           active: boolean;
+          area_id: string | null;
           created_at: string;
           created_by: string | null;
+          expected_time: string | null;
           id: string;
           location_note: string | null;
           name: string;
+          self_recheck_allowed: boolean;
           society_id: string;
           sort_order: number;
           updated_at: string;
           updated_by: string | null;
+          version: number;
         };
         ComputedFields: never;
         Insert: {
           active?: boolean;
+          area_id?: string | null;
           created_at?: string;
           created_by?: string | null;
+          expected_time?: string | null;
           id?: string;
           location_note?: string | null;
           name: string;
+          self_recheck_allowed?: boolean;
           society_id: string;
           sort_order?: number;
           updated_at?: string;
           updated_by?: string | null;
+          version?: number;
         };
         Update: {
           active?: boolean;
+          area_id?: string | null;
           created_at?: string;
           created_by?: string | null;
+          expected_time?: string | null;
           id?: string;
           location_note?: string | null;
           name?: string;
+          self_recheck_allowed?: boolean;
           society_id?: string;
           sort_order?: number;
           updated_at?: string;
           updated_by?: string | null;
+          version?: number;
         };
         Relationships: [
+          {
+            foreignKeyName: 'service_request_inspection_points_area_fkey';
+            columns: ['society_id', 'area_id'];
+            isOneToOne: false;
+            referencedRelation: 'core_work_areas';
+            referencedColumns: ['society_id', 'id'];
+          },
           {
             foreignKeyName: 'service_request_inspection_points_created_by_fkey';
             columns: ['created_by'];
@@ -17868,6 +17887,133 @@ export type Database = {
           },
         ];
       };
+      service_request_rechecks: {
+        Row: {
+          checked_at: string | null;
+          checker_id: string | null;
+          checker_membership_id: string | null;
+          checker_roster_id: string | null;
+          client_request_id: string | null;
+          created_at: string;
+          due_at: string | null;
+          duty_attempt: number | null;
+          duty_occurrence_id: string | null;
+          fixer_description: string | null;
+          fixer_membership_id: string | null;
+          fixer_roster_id: string | null;
+          id: string;
+          independence_confirmed: boolean;
+          independence_mode: string;
+          issue_id: string;
+          reason: string | null;
+          result: string;
+          sequence: number;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          checked_at?: string | null;
+          checker_id?: string | null;
+          checker_membership_id?: string | null;
+          checker_roster_id?: string | null;
+          client_request_id?: string | null;
+          created_at?: string;
+          due_at?: string | null;
+          duty_attempt?: number | null;
+          duty_occurrence_id?: string | null;
+          fixer_description?: string | null;
+          fixer_membership_id?: string | null;
+          fixer_roster_id?: string | null;
+          id?: string;
+          independence_confirmed?: boolean;
+          independence_mode?: string;
+          issue_id: string;
+          reason?: string | null;
+          result?: string;
+          sequence?: number;
+          society_id: string;
+        };
+        Update: {
+          checked_at?: string | null;
+          checker_id?: string | null;
+          checker_membership_id?: string | null;
+          checker_roster_id?: string | null;
+          client_request_id?: string | null;
+          created_at?: string;
+          due_at?: string | null;
+          duty_attempt?: number | null;
+          duty_occurrence_id?: string | null;
+          fixer_description?: string | null;
+          fixer_membership_id?: string | null;
+          fixer_roster_id?: string | null;
+          id?: string;
+          independence_confirmed?: boolean;
+          independence_mode?: string;
+          issue_id?: string;
+          reason?: string | null;
+          result?: string;
+          sequence?: number;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_request_rechecks_checker_id_fkey';
+            columns: ['checker_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_request_rechecks_checker_membership_fkey';
+            columns: ['society_id', 'checker_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'service_request_rechecks_checker_roster_fkey';
+            columns: ['society_id', 'checker_roster_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'service_request_rechecks_duty_fkey';
+            columns: ['society_id', 'duty_occurrence_id'];
+            isOneToOne: false;
+            referencedRelation: 'duty_occurrences';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'service_request_rechecks_fixer_membership_fkey';
+            columns: ['society_id', 'fixer_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'service_request_rechecks_fixer_roster_fkey';
+            columns: ['society_id', 'fixer_roster_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'service_request_rechecks_issue_fkey';
+            columns: ['society_id', 'issue_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_request_round_issues';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'service_request_rechecks_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       service_request_round_checks: {
         Row: {
           check_date: string;
@@ -17875,6 +18021,7 @@ export type Database = {
           client_request_id: string;
           created_at: string;
           id: string;
+          issue_id: string | null;
           note: string | null;
           point_id: string;
           request_id: string | null;
@@ -17888,6 +18035,7 @@ export type Database = {
           client_request_id: string;
           created_at?: string;
           id?: string;
+          issue_id?: string | null;
           note?: string | null;
           point_id: string;
           request_id?: string | null;
@@ -17900,6 +18048,7 @@ export type Database = {
           client_request_id?: string;
           created_at?: string;
           id?: string;
+          issue_id?: string | null;
           note?: string | null;
           point_id?: string;
           request_id?: string | null;
@@ -17912,6 +18061,13 @@ export type Database = {
             columns: ['checked_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_request_round_checks_issue_fkey';
+            columns: ['issue_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_request_round_issues';
             referencedColumns: ['id'];
           },
           {
@@ -17930,6 +18086,62 @@ export type Database = {
           },
           {
             foreignKeyName: 'service_request_round_checks_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      service_request_round_issues: {
+        Row: {
+          id: string;
+          opened_at: string;
+          point_id: string;
+          resolved_at: string | null;
+          root_check_id: string;
+          society_id: string;
+          status: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          opened_at?: string;
+          point_id: string;
+          resolved_at?: string | null;
+          root_check_id: string;
+          society_id: string;
+          status?: string;
+          version?: number;
+        };
+        Update: {
+          id?: string;
+          opened_at?: string;
+          point_id?: string;
+          resolved_at?: string | null;
+          root_check_id?: string;
+          society_id?: string;
+          status?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_request_round_issues_point_fkey';
+            columns: ['society_id', 'point_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_request_inspection_points';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'service_request_round_issues_root_fkey';
+            columns: ['society_id', 'root_check_id'];
+            isOneToOne: true;
+            referencedRelation: 'service_request_round_checks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'service_request_round_issues_society_id_fkey';
             columns: ['society_id'];
             isOneToOne: false;
             referencedRelation: 'societies';
@@ -28146,6 +28358,10 @@ export type Database = {
         };
         Returns: Json;
       };
+      duties_inspection_rechecks: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
       duties_list: {
         Args: {
           p_from: string;
@@ -31590,6 +31806,22 @@ export type Database = {
         };
         Returns: Json;
       };
+      request_inspection_point_save_p71: {
+        Args: {
+          p_active: boolean;
+          p_area_id: string;
+          p_expected_time: string;
+          p_expected_version: number;
+          p_location_note: string;
+          p_name: string;
+          p_point_id: string;
+          p_request_id: string;
+          p_self_recheck_allowed: boolean;
+          p_society_id: string;
+          p_sort_order: number;
+        };
+        Returns: Json;
+      };
       request_intake_options: { Args: { p_society_id: string }; Returns: Json };
       request_list: {
         Args: {
@@ -31861,11 +32093,46 @@ export type Database = {
         };
         Returns: Json;
       };
+      request_round_check_record_p71: {
+        Args: {
+          p_action: string;
+          p_category_id: string;
+          p_client_request_id: string;
+          p_issue_action: string;
+          p_link_request_id: string;
+          p_note: string;
+          p_point_id: string;
+          p_priority: string;
+          p_request_trace: string;
+          p_result: string;
+          p_root_issue_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      request_round_recheck_record: {
+        Args: {
+          p_client_request_id: string;
+          p_fixer_description: string;
+          p_independence_confirmed: boolean;
+          p_issue_id: string;
+          p_reason: string;
+          p_recheck_id: string;
+          p_request_trace: string;
+          p_result: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
       request_rounds_report: {
         Args: { p_days?: number; p_society_id: string };
         Returns: Json;
       };
       request_rounds_today: { Args: { p_society_id: string }; Returns: Json };
+      request_rounds_unresolved: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
       request_update_status: {
         Args: {
           p_request_id: string;
@@ -31955,6 +32222,10 @@ export type Database = {
       rotate_society_join_code: {
         Args: { p_request_id: string; p_society_id: string };
         Returns: string;
+      };
+      service_request_inspection_daily: {
+        Args: { p_period_key: string; p_society_id: string };
+        Returns: Json;
       };
       session_developer_access: {
         Args: Record<PropertyKey, never>;
