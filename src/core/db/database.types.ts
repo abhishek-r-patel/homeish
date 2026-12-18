@@ -11454,6 +11454,93 @@ export type Database = {
           },
         ];
       };
+      major_works_commitment_events: {
+        Row: {
+          amount_paise: number;
+          client_request_id: string;
+          event_kind: string;
+          event_on: string | null;
+          evidence_reference: string | null;
+          id: string;
+          obligation: string | null;
+          order_link_id: string;
+          parent_event_id: string | null;
+          project_id: string;
+          reason: string | null;
+          recorded_at: string;
+          recorded_by: string;
+          society_id: string;
+          warranty_end_on: string | null;
+          work_order_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          client_request_id: string;
+          event_kind: string;
+          event_on?: string | null;
+          evidence_reference?: string | null;
+          id?: string;
+          obligation?: string | null;
+          order_link_id: string;
+          parent_event_id?: string | null;
+          project_id: string;
+          reason?: string | null;
+          recorded_at?: string;
+          recorded_by: string;
+          society_id: string;
+          warranty_end_on?: string | null;
+          work_order_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          client_request_id?: string;
+          event_kind?: string;
+          event_on?: string | null;
+          evidence_reference?: string | null;
+          id?: string;
+          obligation?: string | null;
+          order_link_id?: string;
+          parent_event_id?: string | null;
+          project_id?: string;
+          reason?: string | null;
+          recorded_at?: string;
+          recorded_by?: string;
+          society_id?: string;
+          warranty_end_on?: string | null;
+          work_order_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'major_works_commitment_events_link_same_society_fkey';
+            columns: ['society_id', 'order_link_id'];
+            isOneToOne: false;
+            referencedRelation: 'major_works_order_links';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'major_works_commitment_events_parent_same_society_fkey';
+            columns: ['society_id', 'parent_event_id'];
+            isOneToOne: false;
+            referencedRelation: 'major_works_commitment_events';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'major_works_commitment_events_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'major_works_commitment_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       major_works_consent_confirmations: {
         Row: {
           client_request_id: string;
@@ -11805,6 +11892,66 @@ export type Database = {
             columns: ['updated_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      major_works_order_links: {
+        Row: {
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          project_id: string;
+          society_id: string;
+          work_order_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          project_id: string;
+          society_id: string;
+          work_order_id: string;
+        };
+        Update: {
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          project_id?: string;
+          society_id?: string;
+          work_order_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'major_works_order_links_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'major_works_order_links_order_same_society_fkey';
+            columns: ['society_id', 'work_order_id'];
+            isOneToOne: true;
+            referencedRelation: 'vendor_work_orders';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'major_works_order_links_project_same_society_fkey';
+            columns: ['society_id', 'project_id'];
+            isOneToOne: false;
+            referencedRelation: 'major_works_projects';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'major_works_order_links_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
             referencedColumns: ['id'];
           },
         ];
@@ -25081,6 +25228,371 @@ export type Database = {
           },
         ];
       };
+      vendor_invoice_allocations: {
+        Row: {
+          amount_paise: number;
+          description: string;
+          expected_line_revision: number | null;
+          expected_order_version: number | null;
+          id: string;
+          kind: string;
+          line_id: string | null;
+          ordinal: number;
+          quantity_thousandths: number | null;
+          society_id: string;
+          split_set_id: string;
+          work_order_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          description: string;
+          expected_line_revision?: number | null;
+          expected_order_version?: number | null;
+          id?: string;
+          kind: string;
+          line_id?: string | null;
+          ordinal: number;
+          quantity_thousandths?: number | null;
+          society_id: string;
+          split_set_id: string;
+          work_order_id?: string | null;
+        };
+        Update: {
+          amount_paise?: number;
+          description?: string;
+          expected_line_revision?: number | null;
+          expected_order_version?: number | null;
+          id?: string;
+          kind?: string;
+          line_id?: string | null;
+          ordinal?: number;
+          quantity_thousandths?: number | null;
+          society_id?: string;
+          split_set_id?: string;
+          work_order_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'vendor_invoice_allocations_line_same_society_fkey';
+            columns: ['society_id', 'line_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_order_lines';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_allocations_order_same_society_fkey';
+            columns: ['society_id', 'work_order_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_work_orders';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_allocations_set_same_society_fkey';
+            columns: ['society_id', 'split_set_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_invoice_split_sets';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_allocations_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      vendor_invoice_match_reviews: {
+        Row: {
+          basis: NonNullable<Json>;
+          bill_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          evidence_reference: string;
+          id: string;
+          reason: string;
+          society_id: string;
+          split_set_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          basis: NonNullable<Json>;
+          bill_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          evidence_reference: string;
+          id?: string;
+          reason: string;
+          society_id: string;
+          split_set_id: string;
+        };
+        Update: {
+          basis?: NonNullable<Json>;
+          bill_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          evidence_reference?: string;
+          id?: string;
+          reason?: string;
+          society_id?: string;
+          split_set_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'vendor_invoice_match_reviews_bill_same_society_fkey';
+            columns: ['society_id', 'bill_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_bills';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_match_reviews_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_match_reviews_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_match_reviews_split_same_society_fkey';
+            columns: ['society_id', 'split_set_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_invoice_split_sets';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      vendor_invoice_split_sets: {
+        Row: {
+          allocations: NonNullable<Json>;
+          bill_id: string;
+          bill_version: number;
+          client_request_id: string;
+          comparison: NonNullable<Json>;
+          created_at: string;
+          created_by: string;
+          has_differences: boolean;
+          id: string;
+          replaced_at: string | null;
+          replaced_by: string | null;
+          replacement_id: string | null;
+          revision: number;
+          society_id: string;
+          state: string;
+          total_paise: number;
+          vendor_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          allocations: NonNullable<Json>;
+          bill_id: string;
+          bill_version: number;
+          client_request_id: string;
+          comparison: NonNullable<Json>;
+          created_at?: string;
+          created_by: string;
+          has_differences: boolean;
+          id?: string;
+          replaced_at?: string | null;
+          replaced_by?: string | null;
+          replacement_id?: string | null;
+          revision: number;
+          society_id: string;
+          state: string;
+          total_paise: number;
+          vendor_id: string;
+        };
+        Update: {
+          allocations?: NonNullable<Json>;
+          bill_id?: string;
+          bill_version?: number;
+          client_request_id?: string;
+          comparison?: NonNullable<Json>;
+          created_at?: string;
+          created_by?: string;
+          has_differences?: boolean;
+          id?: string;
+          replaced_at?: string | null;
+          replaced_by?: string | null;
+          replacement_id?: string | null;
+          revision?: number;
+          society_id?: string;
+          state?: string;
+          total_paise?: number;
+          vendor_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'vendor_invoice_split_sets_bill_same_society_fkey';
+            columns: ['society_id', 'bill_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_bills';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_split_sets_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_split_sets_replaced_by_fkey';
+            columns: ['replaced_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_split_sets_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_invoice_split_sets_vendor_same_society_fkey';
+            columns: ['society_id', 'vendor_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendors';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      vendor_order_line_sets: {
+        Row: {
+          client_request_id: string | null;
+          confirmed_at: string | null;
+          confirmed_by: string | null;
+          created_at: string;
+          created_by: string;
+          id: string;
+          itemisation_reason: string | null;
+          revision: number;
+          society_id: string;
+          state: string;
+          work_order_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id?: string | null;
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          itemisation_reason?: string | null;
+          revision: number;
+          society_id: string;
+          state: string;
+          work_order_id: string;
+        };
+        Update: {
+          client_request_id?: string | null;
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          itemisation_reason?: string | null;
+          revision?: number;
+          society_id?: string;
+          state?: string;
+          work_order_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'vendor_order_line_sets_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_order_line_sets_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_order_line_sets_order_same_society_fkey';
+            columns: ['society_id', 'work_order_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_work_orders';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_order_line_sets_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      vendor_order_lines: {
+        Row: {
+          amount_paise: number;
+          description: string;
+          id: string;
+          kind: string;
+          line_set_id: string;
+          ordinal: number;
+          quantity_thousandths: number;
+          society_id: string;
+          unit: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          description: string;
+          id?: string;
+          kind: string;
+          line_set_id: string;
+          ordinal: number;
+          quantity_thousandths: number;
+          society_id: string;
+          unit: string;
+        };
+        Update: {
+          amount_paise?: number;
+          description?: string;
+          id?: string;
+          kind?: string;
+          line_set_id?: string;
+          ordinal?: number;
+          quantity_thousandths?: number;
+          society_id?: string;
+          unit?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'vendor_order_lines_set_same_society_fkey';
+            columns: ['society_id', 'line_set_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_order_line_sets';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_order_lines_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       vendor_purchase_requests: {
         Row: {
           approvals_required: number | null;
@@ -25383,6 +25895,175 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'vendors';
             referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      vendor_receipt_events: {
+        Row: {
+          accepted_thousandths: number;
+          client_request_id: string;
+          delivered_thousandths: number;
+          event_kind: string;
+          evidence_reference: string | null;
+          id: string;
+          line_id: string;
+          parent_event_id: string | null;
+          reason: string | null;
+          recorded_at: string;
+          recorded_by: string;
+          rejected_thousandths: number;
+          returned_thousandths: number;
+          reversal_of_event_id: string | null;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_thousandths?: number;
+          client_request_id: string;
+          delivered_thousandths?: number;
+          event_kind: string;
+          evidence_reference?: string | null;
+          id?: string;
+          line_id: string;
+          parent_event_id?: string | null;
+          reason?: string | null;
+          recorded_at?: string;
+          recorded_by: string;
+          rejected_thousandths?: number;
+          returned_thousandths?: number;
+          reversal_of_event_id?: string | null;
+          society_id: string;
+        };
+        Update: {
+          accepted_thousandths?: number;
+          client_request_id?: string;
+          delivered_thousandths?: number;
+          event_kind?: string;
+          evidence_reference?: string | null;
+          id?: string;
+          line_id?: string;
+          parent_event_id?: string | null;
+          reason?: string | null;
+          recorded_at?: string;
+          recorded_by?: string;
+          rejected_thousandths?: number;
+          returned_thousandths?: number;
+          reversal_of_event_id?: string | null;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'vendor_receipt_events_line_same_society_fkey';
+            columns: ['society_id', 'line_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_order_lines';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_receipt_events_parent_same_society_fkey';
+            columns: ['society_id', 'parent_event_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_receipt_events';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_receipt_events_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_receipt_events_reversal_same_society_fkey';
+            columns: ['society_id', 'reversal_of_event_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_receipt_events';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_receipt_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      vendor_service_receipt_events: {
+        Row: {
+          client_request_id: string;
+          evidence_reference: string;
+          id: string;
+          line_id: string;
+          review_reason: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          society_id: string;
+          status: string;
+          submitted_at: string;
+          submitted_by: string;
+          submitted_thousandths: number;
+          summary: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          evidence_reference: string;
+          id?: string;
+          line_id: string;
+          review_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id: string;
+          status?: string;
+          submitted_at?: string;
+          submitted_by: string;
+          submitted_thousandths: number;
+          summary: string;
+        };
+        Update: {
+          client_request_id?: string;
+          evidence_reference?: string;
+          id?: string;
+          line_id?: string;
+          review_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id?: string;
+          status?: string;
+          submitted_at?: string;
+          submitted_by?: string;
+          submitted_thousandths?: number;
+          summary?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'vendor_service_receipt_events_line_same_society_fkey';
+            columns: ['society_id', 'line_id'];
+            isOneToOne: false;
+            referencedRelation: 'vendor_order_lines';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'vendor_service_receipt_events_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_service_receipt_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'vendor_service_receipt_events_submitted_by_fkey';
+            columns: ['submitted_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -30900,6 +31581,27 @@ export type Database = {
         };
         Returns: string;
       };
+      major_works_commitment_event_save: {
+        Args: {
+          p_amount_paise: number;
+          p_client_request_id: string;
+          p_event_kind: string;
+          p_event_on: string;
+          p_evidence_reference: string;
+          p_obligation: string;
+          p_order_link_id: string;
+          p_parent_event_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_warranty_end_on: string;
+        };
+        Returns: string;
+      };
+      major_works_commitments_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
       major_works_consent_method_set: {
         Args: {
           p_client_request_id: string;
@@ -30971,6 +31673,16 @@ export type Database = {
       major_works_my_consents_get: {
         Args: { p_society_id: string };
         Returns: Json;
+      };
+      major_works_order_link: {
+        Args: {
+          p_client_request_id: string;
+          p_project_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_work_order_id: string;
+        };
+        Returns: string;
       };
       major_works_project_budget_set: {
         Args: {
@@ -31191,6 +31903,19 @@ export type Database = {
       major_works_summary_get: {
         Args: { p_society_id: string };
         Returns: Json;
+      };
+      major_works_variation_save: {
+        Args: {
+          p_amount_paise: number;
+          p_client_request_id: string;
+          p_event_on: string;
+          p_evidence_reference: string;
+          p_order_link_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
       };
       mark_all_notifications_read: {
         Args: Record<PropertyKey, never>;
@@ -35605,6 +36330,72 @@ export type Database = {
         Args: { p_society_id: string; p_vendor_id: string };
         Returns: Json;
       };
+      vendor_invoice_difference_resolve: {
+        Args: {
+          p_bill_id: string;
+          p_client_request_id: string;
+          p_evidence_reference: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_split_set_id: string;
+        };
+        Returns: Json;
+      };
+      vendor_invoice_match_reviews_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      vendor_invoice_split_preview: {
+        Args: {
+          p_allocations: Json;
+          p_bill_id: string;
+          p_expected_bill_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      vendor_invoice_split_save: {
+        Args: {
+          p_allocations: Json;
+          p_bill_id: string;
+          p_client_request_id: string;
+          p_expected_bill_version: number;
+          p_replaces_set_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      vendor_invoice_splits_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      vendor_order_lines_confirm: {
+        Args: {
+          p_expected_line_revision: number;
+          p_expected_order_version: number;
+          p_line_set_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      vendor_order_lines_save: {
+        Args: {
+          p_client_request_id: string;
+          p_expected_line_revision: number;
+          p_expected_order_version: number;
+          p_line_set_id: string;
+          p_lines: Json;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_work_order_id: string;
+        };
+        Returns: Json;
+      };
       vendor_quote_add: {
         Args: {
           p_amount_paise: number;
@@ -35655,6 +36446,28 @@ export type Database = {
           p_vendor_id: string;
         };
         Returns: undefined;
+      };
+      vendor_receipt_line_get: {
+        Args: { p_line_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      vendor_receipt_record: {
+        Args: {
+          p_accepted_thousandths: number;
+          p_client_request_id: string;
+          p_delivered_thousandths: number;
+          p_event_kind: string;
+          p_evidence_reference: string;
+          p_line_id: string;
+          p_parent_event_id: string;
+          p_reason: string;
+          p_rejected_thousandths: number;
+          p_request_id: string;
+          p_returned_thousandths: number;
+          p_reversal_of_event_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
       };
       vendor_request_approve: {
         Args: {
@@ -35754,6 +36567,32 @@ export type Database = {
             };
             Returns: string;
           };
+      vendor_service_receipt_line_get: {
+        Args: { p_line_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      vendor_service_receipt_review: {
+        Args: {
+          p_decision: string;
+          p_event_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      vendor_service_receipt_submit: {
+        Args: {
+          p_client_request_id: string;
+          p_evidence_reference: string;
+          p_line_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_submitted_thousandths: number;
+          p_summary: string;
+        };
+        Returns: Json;
+      };
       vendor_set_active: {
         Args: {
           p_active: boolean;
@@ -35811,6 +36650,10 @@ export type Database = {
       };
       vendor_summary_get: {
         Args: { p_society_id: string; p_vendor_id?: string };
+        Returns: Json;
+      };
+      vendor_supplier_review_get: {
+        Args: { p_society_id: string };
         Returns: Json;
       };
       vendor_work_order_create: {
