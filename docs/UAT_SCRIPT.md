@@ -6,7 +6,9 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-P69–P71 are on beta/TestDB. The synthetic checks below are separate from P67 and are not signed-in beta results or owner acceptance. [P72–P74](./IMPLEMENTATION_PLAN.md#p72-build-boundaries) and [P75–P77](./IMPLEMENTATION_PLAN.md#p75-build-boundaries) are planned only. P75B awaits its source features. The [P76 financial examples](./IMPLEMENTATION_PLAN.md#p76-review) are future checks, not UAT results or professional certification. P78–P86 remain proposals.
+P69–P71 are on beta/TestDB. The synthetic checks below are separate from P67 and are not signed-in beta results or owner acceptance. [P72–P74](./IMPLEMENTATION_PLAN.md#p72-build-boundaries), [P75–P77](./IMPLEMENTATION_PLAN.md#p75-build-boundaries) and [P78–P80](./IMPLEMENTATION_PLAN.md#p78-build-boundaries) are planned only. P75B awaits its source features. The [P76 financial examples](./IMPLEMENTATION_PLAN.md#p76-review) are future checks, not UAT results or professional certification. P81–P86 remain proposals.
+
+**Planned acceptance examples, not run:** [P78](./IMPLEMENTATION_PLAN.md#p78) uses synthetic CSV and password-protected text PDFs, partial matches, month reopening and resident redaction. [P79](./IMPLEMENTATION_PLAN.md#p79) checks a move with open items, a sale retaining a tenant and a same-occupant renewal. [P80](./IMPLEMENTATION_PLAN.md#p80) distinguishes address letters from clearance, tenant-funded work from owner payment consent, and suspended visits from checkout. Add runnable steps only with the relevant build.
 
 ## P71B local synthetic verification
 
