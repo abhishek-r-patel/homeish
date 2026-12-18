@@ -478,3 +478,19 @@ Do these in order. Each needs the owner; nothing here is automated. The [feature
 - [ ] Enable modules one at a time (visitor, delivery, billing, requests), each
       after its UAT passes.
 - [ ] Onboard the admin; review errors daily for the first two weeks.
+
+## 8. P77 future-rate rollout
+
+P77 is implemented and verified locally only. Apply the five forward P77
+migrations before the matching code in a separately approved rollout. Keep the
+old Billing calculation callable while readers are compatible. Enable nothing
+automatically: administrators must still save a comparison, record outside
+approval, prepare exact future mappings, record full communication coverage and
+manually generate each bill.
+
+Before enabling the writer paths, verify generated database types, replay the
+migrations on disposable PostgreSQL and run the P77 financial and browser
+examples in [UAT_SCRIPT.md](./UAT_SCRIPT.md). On failure, stop only new
+comparison, transfer, communication or scheduled-generation writes with a
+forward fix. Retain approved inputs, issued-bill links and explicit return
+history; never rerun an old calculator as a silent fallback.

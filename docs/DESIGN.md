@@ -1152,7 +1152,7 @@ P42.5's draft, approval and change screens and P41.3's comparison, cash-flow, do
 
 <a id="design-maintenance-rates"></a>
 
-### 12.35 Explainable maintenance (planned, [D-116](./PRD.md#d-116))
+### 12.35 Explainable maintenance (implemented and verified locally, [D-116](./PRD.md#d-116))
 
 - **Budget → Compare.** Show the recoverable portion of each head, reserves, offsets, surplus already used and remaining months. Compare up to three named alternatives with current amounts, stacked by flat on phones. Show the impact of exemptions, available funding, largest-remainder adjustments and any unmatched amount. Label provisional occupancy, missing area and stale budget separately.
 - **Billing → Future rates.** Separate “Record approval”, “Prepare rates”, “Inform households” and existing manual bill generation. Show affected charge types, first and last month, changed units and blockers. Offer in-app announcement or outside communication with coverage attestation. Neither says residents read it. Expiry compares the old setup, adopted rate and current ordinary setup; never preselect a return. For a partly billed month show the first safe revision month.

@@ -634,6 +634,26 @@ push switches. Disabling Service Requests hides the source and pauses its Duty
 connection without closing an open issue or Duty. Re-enable and reconcile
 before editing linked work; never mark a waived or cancelled Duty as repaired.
 
+## Explainable maintenance diagnostics (P77)
+
+P77 is local-only. It has no automatic bill job. Diagnose scheduled billing in
+the audit order approval → prepared schedule → communication → manual
+preview/generation. Query the migration-backed schedule review through the
+authorised Billing screen; do not read or repair private audience JSON directly.
+
+- A stale budget, changed comparison, changed unit scope, missing or invalid
+  communication, uncertain tenant occupancy or expired mapped rate blocks that
+  affected preview. It never silently uses the ordinary rate.
+- Saving, approval or transfer creates no bill. A bill-line link to one
+  `maintenance_unit_amounts` row proves the frozen amount used by an issued bill.
+- Returning one charge to the current setup does not alter another scheduled
+  charge. The return requires recorded communication and retains both adopted
+  and normal-rate snapshots.
+- For a discrepancy, reproduce with synthetic paise, compare the exact
+  numerator, denominator, fractional rank, funding gap and frozen source
+  versions. Do not edit issued bills or the append-only scenario evidence;
+  resolve through a new comparison, approval, transfer and communication.
+
 ## Security re-check (P10.1)
 
 Done 2026-11-13 on `feature-build-1`. Beta gets the new headers when this work

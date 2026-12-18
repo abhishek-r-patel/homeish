@@ -1295,7 +1295,7 @@ Use existing Server Actions and authorised read operations; names below describe
 
 ### 5.40–5.42 Repairs and financial decisions
 
-P75's Section 5.40 and P76's Section 5.41 operations are implemented locally and callable through existing Server Actions; no new public route exists. P77 remains planned.
+P75's Section 5.40, P76's Section 5.41 and P77's Section 5.42 operations are implemented locally and callable through existing Server Actions; no new public route exists.
 
 Use existing pages and Server Actions, no new public endpoint. See [slice gates](./IMPLEMENTATION_PLAN.md#p75-build-boundaries) and [data rules](./DATABASE.md#db-repair-finance). Proposed permission keys below enter the registry only with their build. Recheck active membership, module, society, source access and writable state in the database. Never trust client totals, role or unit scope. Mutations require request ID, expected versions and the existing write limit. Return the saved state on exact retry, never replay a different payload.
 
