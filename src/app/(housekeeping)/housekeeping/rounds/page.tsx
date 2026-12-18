@@ -6,6 +6,8 @@ import {
 import { getServiceRequestRoundsWorkspace } from '@/modules/service-requests/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { RepairCheckQueue } from '@/modules/service-requests/components/repair-checks';
+import { getRepairCheckQueue } from '@/modules/service-requests/server/operations';
 
 export const metadata = {
   title: 'Daily Checks | Homeish',
@@ -16,6 +18,7 @@ export default async function HousekeepingRoundsPage() {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
   const workspace = await getServiceRequestRoundsWorkspace();
+  const repairChecks = await getRepairCheckQueue();
   return (
     <section className="grid min-w-0 gap-space-5">
       <header className="grid gap-space-2">
@@ -33,6 +36,7 @@ export default async function HousekeepingRoundsPage() {
       {workspace.canRecheck ? (
         <ServiceRequestInspectionRechecks inspections={workspace.unresolved} />
       ) : null}
+      <RepairCheckQueue items={repairChecks} />
     </section>
   );
 }

@@ -9,9 +9,11 @@ import {
 } from '@/components/ui/module-action-form';
 import type { InventoryItem } from '@/modules/housekeeping/schemas/validation';
 import {
+  recordRepairStockAction,
   recordStockAction,
   saveInventoryItemAction,
 } from '@/app/(housekeeping)/housekeeping/actions';
+import type { RepairStockChoice } from '@/modules/housekeeping/schemas/validation';
 
 const controlClass =
   'min-h-12 w-full min-w-0 rounded-md border border-rule bg-surface px-space-3 focus-visible:outline-2 focus-visible:outline-focus';
@@ -96,29 +98,76 @@ export function StockTransactionForm({
   item,
   today,
   action = recordStockAction,
+  repairChoices = [],
+  repairAction = recordRepairStockAction,
 }: {
   item: InventoryItem;
   today: string;
   action?: ModuleFormAction;
+  repairChoices?: RepairStockChoice[];
+  repairAction?: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
   const prefix = useId();
   const [kind, setKind] = useState('in');
+  const [repairId, setRepairId] = useState('');
+  const repair = repairChoices.find((choice) => choice.repair_id === repairId);
   return (
     <ModuleActionForm
-      action={action}
+      action={repair ? repairAction : action}
       idempotent
       submitLabel={t('Record Stock Transaction')}
-      input={(data) => ({
-        itemId: item.id,
-        kind: data.get('kind'),
-        quantity: data.get('quantity'),
-        effectiveDate: data.get('effectiveDate'),
-        vendor: data.get('vendor') || null,
-        purpose: data.get('purpose') || null,
-        costRupees: data.get('costRupees') || '',
-      })}
+      input={(data) =>
+        repair
+          ? {
+              repairId: repair.repair_id,
+              itemId: item.id,
+              kind: data.get('kind'),
+              quantity: Number(data.get('quantity')),
+              effectiveDate: data.get('effectiveDate'),
+              vendor: data.get('vendor') || null,
+              purpose: data.get('purpose') || null,
+              costPaise:
+                String(data.get('costRupees') ?? '').trim() === ''
+                  ? null
+                  : Math.round(Number(data.get('costRupees')) * 100),
+              originalIssueTransactionId:
+                data.get('originalIssueTransactionId') || null,
+              expectedVersion: repair.version,
+            }
+          : {
+              itemId: item.id,
+              kind: data.get('kind'),
+              quantity: data.get('quantity'),
+              effectiveDate: data.get('effectiveDate'),
+              vendor: data.get('vendor') || null,
+              purpose: data.get('purpose') || null,
+              costRupees: data.get('costRupees') || '',
+            }
+      }
     >
+      {repairChoices.length ? (
+        <label
+          className="grid gap-space-1 text-body-strong"
+          htmlFor={`${prefix}-repair`}
+        >
+          {t('Link to Society-funded Repair (Optional)')}
+          <select
+            className={controlClass}
+            id={`${prefix}-repair`}
+            name="repairId"
+            onChange={(event) => setRepairId(event.currentTarget.value)}
+            value={repairId}
+          >
+            <option value="">{t('Ordinary Stock Transaction')}</option>
+            {repairChoices.map((choice) => (
+              <option key={choice.repair_id} value={choice.repair_id}>
+                {choice.summary}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
       <label
         className="grid gap-space-1 text-body-strong"
         htmlFor={`${prefix}-kind`}
@@ -171,6 +220,14 @@ export function StockTransactionForm({
             inputMode="decimal"
           />
         </>
+      ) : null}
+      {repair && kind === 'in' ? (
+        <TextInput
+          id={`${prefix}-original`}
+          label={t('Original Repair Issue Transaction ID')}
+          name="originalIssueTransactionId"
+          required
+        />
       ) : null}
       <TextInput
         id={`${prefix}-purpose`}

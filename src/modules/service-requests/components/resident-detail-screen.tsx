@@ -24,6 +24,9 @@ import {
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
+import { RepairTimeline } from './repair-timeline';
+import { RepairAdminControls } from './repair-checks';
+import { RepairEvidence } from './repair-evidence';
 
 function dateTime(value: string, locale: Locale) {
   return formatLocalizedDateTime(new Date(value), locale, {
@@ -267,6 +270,30 @@ export async function ServiceRequestResidentDetailScreen({
         respondLevels={detail.capabilities.respondLevels}
         status={request.status}
       />
+      {detail.repair ? (
+        <RepairTimeline
+          canCreatePass={detail.capabilities.canCreateRepairPass}
+          canInvite={detail.capabilities.canInviteRepairParticipant}
+          canParticipate={detail.capabilities.canParticipateInRepair}
+          inviteOptions={detail.capabilities.repairInviteOptions}
+          repair={detail.repair}
+        />
+      ) : null}
+      {detail.capabilities.canManage ? (
+        <>
+          <RepairAdminControls
+            repair={detail.repair}
+            requestId={request.id}
+            requestVersion={request.updated_at}
+          />
+          {detail.repair && detail.repairSources ? (
+            <RepairEvidence
+              choices={detail.repairSources}
+              repair={detail.repair}
+            />
+          ) : null}
+        </>
+      ) : null}
       <ServiceRequestDetailControls
         assignees={assignees}
         canClose={detail.capabilities.canClose}
@@ -278,6 +305,10 @@ export async function ServiceRequestResidentDetailScreen({
         requestId={request.id}
         status={request.status}
         vendors={detail.vendors}
+        repairActive={
+          detail.repair !== null &&
+          !['closed', 'cancelled', 'unverified'].includes(detail.repair.state)
+        }
       />
     </section>
   );
