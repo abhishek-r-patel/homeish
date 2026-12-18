@@ -15,6 +15,7 @@ const sourceLabels = {
   event: 'Event',
   amenity: 'Amenity Booking',
   bill: 'Bill Due',
+  duty: 'Duty',
 } as const;
 
 export function SocietyCalendar({

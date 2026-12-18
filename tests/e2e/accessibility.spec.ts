@@ -26,6 +26,7 @@ const screens = [
   '/fixtures/home-services',
   '/fixtures/poll',
   '/fixtures/meeting',
+  '/fixtures/duties',
   '/fixtures/analytics',
   '/fixtures/event',
   '/fixtures/community',

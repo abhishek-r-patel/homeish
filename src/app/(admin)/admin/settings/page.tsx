@@ -112,6 +112,18 @@ export default async function SocietySettingsPage() {
           <GettingStartedControl />
         </Card>
       ) : null}
+      {canManage ? (
+        <Card
+          description={t(
+            'Configure recurring Duties, assignments, proof and optional source connections.',
+          )}
+          title={t('Society Operations Calendar')}
+        >
+          <Link className="text-brand underline" href="/admin/duties">
+            {t('Open Duties Settings')}
+          </Link>
+        </Card>
+      ) : null}
       {!languageSettings && canManage ? (
         <Card
           description={t(

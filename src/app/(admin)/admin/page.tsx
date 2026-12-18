@@ -8,6 +8,7 @@ import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { listGateContacts } from '@/modules/guards/server/operations';
 import type { GateContact } from '@/modules/guards/server/gate-contacts';
+import { getDutySettings } from '@/core/duties/operations';
 
 export const metadata = {
   title: 'Dashboard | Homeish',
@@ -15,13 +16,17 @@ export const metadata = {
 };
 
 async function AdminHomeContent() {
-  let data: AdminHomeData & { gateContacts: GateContact[] };
+  let data: AdminHomeData & {
+    gateContacts: GateContact[];
+    dutiesEnabled: boolean;
+  };
   try {
-    const [home, gateContacts] = await Promise.all([
+    const [home, gateContacts, dutySettings] = await Promise.all([
       getAdminHome(),
       listGateContacts(),
+      getDutySettings(),
     ]);
-    data = { ...home, gateContacts };
+    data = { ...home, gateContacts, dutiesEnabled: dutySettings.enabled };
   } catch (error) {
     if (
       error instanceof AppError &&

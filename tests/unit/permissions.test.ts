@@ -34,6 +34,16 @@ function requestContext(
 }
 
 describe('permission maps', () => {
+  it('limits Duties management while preserving scoped worker access', () => {
+    expect(hasPermission(['admin'], 'core', 'duties:manage')).toBe(true);
+    expect(hasPermission(['committee'], 'core', 'duties:overview')).toBe(true);
+    expect(hasPermission(['committee'], 'core', 'duties:review')).toBe(true);
+    expect(hasPermission(['guard'], 'core', 'duties:work')).toBe(true);
+    expect(hasPermission(['hk_supervisor'], 'core', 'duties:work')).toBe(true);
+    expect(hasPermission(['resident'], 'core', 'duties:work')).toBe(false);
+    expect(hasPermission(['committee'], 'core', 'duties:manage')).toBe(false);
+  });
+
   it('unions permissions across all active roles', () => {
     expect(hasPermission(['resident', 'committee'], 'core', 'audit:read')).toBe(
       true,

@@ -67,6 +67,7 @@ export function AdminHome({
   savePinsAction,
   resetPinsAction,
   gateContacts = [],
+  dutiesEnabled = false,
 }: Omit<
   AdminHomeData,
   | 'quickActions'
@@ -88,6 +89,7 @@ export function AdminHome({
     >
   > & {
     gateContacts?: readonly GateContact[];
+    dutiesEnabled?: boolean;
     savePinsAction?: (keys: string[]) => Promise<ServerActionResult>;
     resetPinsAction?: () => Promise<ServerActionResult>;
   }) {
@@ -129,6 +131,15 @@ export function AdminHome({
           })}
         </p>
       </header>
+      {dutiesEnabled ? (
+        <Link
+          className="flex min-h-14 items-center justify-between rounded-lg border border-rule bg-surface px-space-4 text-body-strong shadow-card"
+          href="/admin/duties"
+        >
+          <span>{t('Duties')}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      ) : null}
 
       {suspended ? (
         <Banner tone="info">
