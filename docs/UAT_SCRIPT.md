@@ -6,7 +6,7 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-P69–P71 are on beta/TestDB. The synthetic checks below are separate from P67 and are not signed-in beta results or owner acceptance. Follow the [connected workflows plan](./IMPLEMENTATION_PLAN.md#overview-connected) for release evidence; P72–P86 remain proposals.
+P69–P71 are on beta/TestDB. The synthetic checks below are separate from P67 and are not signed-in beta results or owner acceptance. [P72–P74](./IMPLEMENTATION_PLAN.md#p72-build-boundaries) are planned only. P75–P86 remain proposals.
 
 ## P71B local synthetic verification
 

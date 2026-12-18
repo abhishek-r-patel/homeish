@@ -1108,6 +1108,29 @@ P42.5's draft, approval and change screens and P41.3's comparison, cash-flow, do
 
 ---
 
+<a id="design-connected-plans"></a>
+
+### 12.30 Important communications (planned, [D-111](./PRD.md#d-111))
+
+- **Notices.** In compose, keep the reach preview and add optional Hindi copy, Request acknowledgement (initially unchecked), preview in each supplied language and a warning before replacing an active version. Distinguish the estimated audience from the frozen count. On resident detail show version/date, “I acknowledge this notice” and “This is not consent”. After confirmation replace the button with the saved time. Show “Notice changed — review the latest version” on conflict. Late arrivals see the notice without a pending action.
+- **Follow-up.** Keep Published, Delivery evidence, Opened (all versions) and Acknowledged (this version) separate. Say “Not available” when delivery is unknown. Show eligible outstanding, no longer eligible and closed totals separately. Only admins can open the current missing-name list. Show reminder dates, not a bulk send button. CORE-28 links totals back to permitted details.
+- **Suggestions.** Put My suggestions beside the resident notice list and a private queue beside the management list. Before submission explain visibility and direct emergencies and repairs to their existing entry points. Separate private draft, released answer and blank public composer. Preview exactly what will be made public and to whom. On a completed advisory poll show the admin-published response under results as non-binding, with no extra access to votes.
+- **Emergency.** Place check date and freshness beside existing numbers, even when stale. Keep calls and SOS above management controls. Show procedure history only to management. Do not display “Help is on the way”.
+
+### 12.31 Preventive maintenance (planned, [D-112](./PRD.md#d-112))
+
+- **AMC.** Label the current mode “Estimated from visits” or “Unscheduled”. Offer “Set agreed dates” to admins. Preview contract dates, service dates, included assets, uncovered assets, warranty overlaps and notice deadline together. Require confirmation. Revisions show old/new dates, locked history and reason. No silent shift after lateness.
+- **Round.** Show due date, accepted stops/required stops and next action. Expand into individual results, report, owner, follow-up, dispute and attempt history. Keep Record visit and Accept work distinct. Show missed and recovered-late labels independently. Renewal shows accepted/due, unresolved stops and deadline before linking to existing Renew; never imply automatic renewal.
+- **Asset.** One chronological history with distinguishable manual entries, attributed visits, incidents and warranty returns. Separate open downtime, recorded costs and estimated replacement. Keep committee views read-only and private links gated.
+
+### 12.32 Order, receipt and invoice checks (planned, [D-113](./PRD.md#d-113))
+
+- **Vendors.** Extend Work orders with an item/milestone breakdown, remaining amount while entering lines, and a receipt history. Show delivered, accepted, rejected, returned and pending review separately. Explain why the recorder cannot verify their service and why a second admin is needed. Unitemised is not zero.
+- **Bills owed.** Choose same-vendor orders and lines, show previous billing, net accepted, this invoice, difference and unallocated balance before saving. Permit explicit non-order portions. Keep Match, Payment and Due as separate text labels: “Paid · 2 outstanding” is valid. Keep Link payment available under existing rules. Resolve requires reason and evidence; show what reopened a review. Link supplier ageing and on-time counts to the underlying records.
+- **Major Works.** Admin/committee only: contrast budget, committed, certified, held, released, remaining commitment and funding gap with posted spend in its own section. On cancellation show certified work retained and unused commitment released separately from holdback releases. For pending certification or conflicting evidence replace available balance and gap with “Needs review”, the reason and a link to the affected order. Label external approval evidence and warranty dates. Never show project money to residents.
+
+**All three phases.** Reuse Holo controls, existing list filters, local dates, rupee formatting and English/Hindi catalogues. Show loading, empty with first permitted action, filtered-empty with clear filters, denied, disabled, read-only, source unavailable, stale and retryable failures with a reference. Preserve unsaved input on recoverable errors. Confirm success persistently with the saved record; after a timeout verify before offering retry. Check 320px stacked rows, desktop, dark theme, 200% text, keyboard focus and return, announced errors/status and non-colour cues. No new navigation tab.
+
 ## 13. Iconography and Imagery
 
 - One icon library, **Remix Icon** (`@remixicon/react`, DD-15, implemented locally in P62.14 on 2026-12-02), line style, 24px default (20px in chips and small tiles, 28px on guard tiles). No filled/line mixing. Module icons come only from `MODULE_VISUALS` in `src/components/ui/module-icon.tsx`; `lucide-react` is removed. Remix Icon's licence allows app use but not logos or brand marks, so the DD-07 mark stays as is.
