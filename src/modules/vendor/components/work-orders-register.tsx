@@ -28,6 +28,8 @@ import {
   text,
   type RegisterLoad,
 } from './register-shared';
+import { VendorOrderLines } from './order-lines';
+import { VendorReceiptHistory } from './receipt-history';
 import {
   VENDOR_BASE_HREF,
   VendorQuickAction,
@@ -289,6 +291,16 @@ export function WorkOrdersView({
                         })}
                       </p>
                     ) : null}
+                    <VendorOrderLines
+                      order={order}
+                      canManage={load.data.can_manage}
+                      actions={actions}
+                    />
+                    <VendorReceiptHistory
+                      order={order}
+                      canManage={load.data.can_manage}
+                      actions={actions}
+                    />
                     {load.data.can_manage &&
                     (order.status === 'issued' ||
                       order.status === 'in_progress') ? (

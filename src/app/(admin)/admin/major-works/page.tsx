@@ -5,6 +5,7 @@ import { MajorWorksProjectList } from '@/modules/major-works/components/project-
 import { listMajorWorksProjects } from '@/modules/major-works/server/project-operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
+import { getMajorWorksCommitments } from '@/modules/major-works/server/commitments';
 
 export const metadata = {
   title: 'Major Works | Homeish',
@@ -15,6 +16,7 @@ export default async function MajorWorksPage() {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
   const data = await listMajorWorksProjects();
+  const commitments = await getMajorWorksCommitments();
   return (
     <section className="grid min-w-0 gap-space-5 [overflow-wrap:anywhere]">
       <header className="grid gap-space-2">
@@ -45,7 +47,11 @@ export default async function MajorWorksPage() {
           'Homeish does not approve work, create bills or change Accounts. Approval links record the society’s decision from elsewhere.',
         )}
       </Banner>
-      <MajorWorksProjectList data={data} locale={locale} />
+      <MajorWorksProjectList
+        data={data}
+        commitments={commitments}
+        locale={locale}
+      />
     </section>
   );
 }

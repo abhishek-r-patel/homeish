@@ -730,6 +730,18 @@ function registers(
             : [],
       },
     },
+    invoiceReview: {
+      ok: true,
+      data: { can_manage: canManage, splits: [], reviews: [] },
+    },
+    supplierReview: {
+      ok: true,
+      data: {
+        as_of: TODAY,
+        can_manage: canManage,
+        suppliers: [],
+      },
+    },
   };
 }
 
@@ -846,6 +858,14 @@ const ACTIONS: VendorActions = {
     vendorBillPaymentUnlinkInputSchema,
     'Payment unlinked.',
   ),
+  saveOrderLines: stub(z.unknown(), 'Order lines saved.'),
+  confirmOrderLines: stub(z.unknown(), 'Order lines confirmed.'),
+  recordReceipt: stub(z.unknown(), 'Receipt recorded.'),
+  submitServiceReceipt: stub(z.unknown(), 'Service evidence submitted.'),
+  reviewServiceReceipt: stub(z.unknown(), 'Service evidence reviewed.'),
+  previewInvoiceSplit: stub(z.unknown(), 'Invoice split previewed.'),
+  saveInvoiceSplit: stub(z.unknown(), 'Invoice split saved.'),
+  resolveInvoiceDifference: stub(z.unknown(), 'Difference resolved.'),
   uploadRequest: requestFiles,
 };
 

@@ -22,13 +22,17 @@ import {
   MajorWorksBudgetForm,
   MajorWorksStatusForm,
 } from './status-budget-forms';
+import type { MajorWorksCommitments } from '@/modules/major-works/schemas/commitments';
+import { MajorWorksCommitmentsView } from './commitments';
 
 export function MajorWorksProjectList({
   locale,
   data,
+  commitments,
 }: {
   locale: 'en' | 'hi';
   data: MajorWorksAdminList;
+  commitments: MajorWorksCommitments;
 }) {
   const t = (source: string, values?: Record<string, string | number>) =>
     translateMessage(locale, source, values);
@@ -141,6 +145,11 @@ export function MajorWorksProjectList({
                 </p>
               ) : null}
               {project.notes ? <p>{project.notes}</p> : null}
+              <MajorWorksCommitmentsView
+                locale={locale}
+                projectId={project.id}
+                data={commitments}
+              />
               <Link
                 className="justify-self-start text-brand underline"
                 href={`/admin/major-works/projects/${project.id}/scoring`}
