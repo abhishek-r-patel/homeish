@@ -437,6 +437,44 @@ describe.skipIf(!hasDatabase)('database AMC service plans', () => {
         ),
       );
       expect(revisions.rows[0]!.total).toBe(1);
+      const assetHistory = (
+        await db.asRole('authenticated', { sub: fixture.admin }, (client) =>
+          client.query(`select public.asset_incidents_get($1, $2) as result`, [
+            fixture.societyId,
+            fixture.assetId,
+          ]),
+        )
+      ).rows[0]!.result as {
+        fixed_attempts: { stop_id: string; visit_id: string }[];
+        fixed_visit_ids: string[];
+      };
+      expect(assetHistory.fixed_attempts).toEqual([
+        expect.objectContaining({ stop_id: firstRound.stop_id }),
+      ]);
+      expect(assetHistory.fixed_visit_ids).toContain(report.visit_id);
+      const screenRounds = (
+        await db.asRole('authenticated', { sub: fixture.admin }, (client) =>
+          client.query(
+            `select public.amc_service_rounds_get($1, $2) as result`,
+            [fixture.societyId, fixture.contractId],
+          ),
+        )
+      ).rows[0]!.result as {
+        id: string;
+        caller_membership_id: string | null;
+        stops: { id: string; attempts: { id: string }[] }[];
+      }[];
+      expect(screenRounds[0]).toMatchObject({
+        caller_membership_id: fixture.membershipId,
+      });
+      expect(
+        screenRounds
+          .flatMap((round) => round.stops)
+          .some(
+            (stop) =>
+              stop.id === firstRound.stop_id && stop.attempts.length === 2,
+          ),
+      ).toBe(true);
       const protectedPastRound = await db.asSuperuser((client) =>
         client.query(
           `update public.amc_service_rounds

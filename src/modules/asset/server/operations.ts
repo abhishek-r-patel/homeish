@@ -20,6 +20,41 @@ import {
   assetWorkspaceSchema,
 } from '../schemas/validation';
 
+const assetIncidentProjectionSchema = z
+  .object({
+    incidents: z
+      .object({
+        id: z.uuid(),
+        defect: z.string(),
+        started_at: z.iso.datetime({ offset: true }),
+        restored_at: z.iso.datetime({ offset: true }).nullable(),
+        revisit_of_id: z.uuid().nullable(),
+        visit_kind: z.enum(['defect', 'repeat', 'warranty_revisit']),
+        maintenance_entry_id: z.uuid().nullable(),
+        replacement_estimate_paise: z.number().int().nonnegative().nullable(),
+        replacement_estimate_on: z.iso.date().nullable(),
+        downtime_seconds: z.number().int().nonnegative(),
+      })
+      .array(),
+    downtime_seconds: z.number().int().nonnegative(),
+    linked_cost_paise: z.number().int().nonnegative(),
+    fixed_attempts: z.array(
+      z.object({
+        id: z.uuid(),
+        visit_id: z.uuid(),
+        stop_id: z.uuid(),
+        visit_date: z.iso.date(),
+        summary: z.string(),
+        technician: z.string(),
+        work_state: z.enum(['attempted', 'partial', 'completed']),
+        decision: z.enum(['accepted', 'disputed', 'invalidated']).nullable(),
+        recorded_at: z.iso.datetime({ offset: true }),
+      }),
+    ),
+    fixed_visit_ids: z.array(z.uuid()),
+  })
+  .strict();
+
 export async function getAssetContext(
   permission: string,
   write = false,
@@ -52,13 +87,31 @@ export async function getAssetWorkspace() {
 export async function getAssetDetail(assetId: string) {
   const { context, societyId } = await getAssetContext('asset:list');
   const id = parseModuleInput(z.uuid(), assetId);
-  return callModuleRpc(
-    context,
-    'asset_get',
-    { p_society_id: societyId, p_asset_id: id },
-    assetDetailSchema,
-    'Could not load this asset. Refresh and retry.',
-  );
+  const [detail, history] = await Promise.all([
+    callModuleRpc(
+      context,
+      'asset_get',
+      { p_society_id: societyId, p_asset_id: id },
+      assetDetailSchema,
+      'Could not load this asset. Refresh and retry.',
+    ),
+    callModuleRpc(
+      context,
+      'asset_incidents_get',
+      { p_society_id: societyId, p_asset_id: id },
+      assetIncidentProjectionSchema,
+      'Could not load the asset incident and service history. Refresh and retry.',
+    ),
+  ]);
+  const fixedVisitIds = new Set(history.fixed_visit_ids);
+  const { fixed_visit_ids: _fixedVisitIds, ...assetHistory } = history;
+  return assetDetailSchema.parse({
+    ...detail,
+    ...assetHistory,
+    amc_visits: detail.amc_visits.filter(
+      (visit) => !fixedVisitIds.has(visit.id),
+    ),
+  });
 }
 
 export async function getAssetFormOptions() {

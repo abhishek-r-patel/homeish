@@ -28,6 +28,7 @@ import {
   useAssetCopy,
   type AssetActions,
 } from './shared';
+import { AssetIncidents } from './incidents';
 
 function MaintenanceForm({
   detail,
@@ -204,6 +205,9 @@ export function AssetDetailView({
           )}
         </Card>
       ) : null}
+      <Card title={t('Incidents and downtime')}>
+        <AssetIncidents detail={detail} />
+      </Card>
       <Card
         title={t('Maintenance History')}
         description={
@@ -230,7 +234,15 @@ export function AssetDetailView({
               >
                 <p className="text-body-strong">
                   {assetDisplayDate(item.date, locale)} ·{' '}
-                  {t(item.kind === 'amc_visit' ? 'AMC visit' : 'Manual entry')}
+                  {t(
+                    item.kind === 'amc_visit'
+                      ? 'AMC visit'
+                      : item.kind === 'fixed_amc_attempt'
+                        ? 'Fixed-plan service'
+                        : item.kind === 'incident'
+                          ? 'Asset incident'
+                          : 'Manual entry',
+                  )}
                 </p>
                 <p className="text-body break-words whitespace-pre-line">
                   {item.description}
@@ -238,11 +250,26 @@ export function AssetDetailView({
                 <p className="text-caption break-words text-ink-muted">
                   {item.kind === 'amc_visit'
                     ? `${t('Technician:')} ${item.technician}`
-                    : `${t('Done By')} ${item.doneBy}${
-                        item.costPaise != null
-                          ? ` · ${assetDisplayMoney(item.costPaise, locale)}`
-                          : ''
-                      }`}
+                    : item.kind === 'fixed_amc_attempt'
+                      ? `${t('Technician:')} ${item.technician} · ${t(item.workState)}${
+                          item.decision ? ` · ${t(item.decision)}` : ''
+                        }`
+                      : item.kind === 'incident'
+                        ? `${t(item.visitKind)}${
+                            item.restored
+                              ? ` · ${t('Restored {date}', {
+                                  date: assetDisplayDate(
+                                    item.restored.slice(0, 10),
+                                    locale,
+                                  ),
+                                })}`
+                              : ` · ${t('Still open')}`
+                          }`
+                        : `${t('Done By')} ${item.doneBy}${
+                            item.costPaise != null
+                              ? ` · ${assetDisplayMoney(item.costPaise, locale)}`
+                              : ''
+                          }`}
                 </p>
                 {item.kind === 'maintenance' && detail.can_manage ? (
                   <AssetQuickAction

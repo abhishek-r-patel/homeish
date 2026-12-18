@@ -198,6 +198,10 @@ function detail(scenario: Scenario, role: FixtureRole): AssetDetail {
             },
           ]
         : [],
+    incidents: [],
+    downtime_seconds: 0,
+    linked_cost_paise: 0,
+    fixed_attempts: [],
   };
 }
 

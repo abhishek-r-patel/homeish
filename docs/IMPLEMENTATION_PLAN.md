@@ -4748,10 +4748,10 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 | P73.4  | Record one report across a subset of stops; append partial and repeat attempts.                    | L    | P73.2         | AMC-4, AMC-9         | 🟡 Verified locally |
 | P73.5  | Accept or dispute individual results, reassign follow-up and invalidate corrected evidence.        | L    | P73.4         | AMC-10, M46          | 🟡 Verified locally |
 | P73.6  | Derive due, missed, late, unresolved and fulfilled counts and consistent next-service dates.       | M    | P73.3, P73.5  | AMC-11, VEN-11       | 🟡 Verified locally |
-| P73.7  | Track asset downtime, repeat defects, warranty revisits, distinct costs and replacement estimates. | L    | None          | AST-1, M18, OP065    | ⬜ Planned          |
-| P73.8  | Merge attributed stop results with legacy asset history across renewals without duplicate visits.  | L    | P73.5, P73.7  | AMC-9, AST-1         | ⬜ Planned          |
-| P73.9  | Present schedule comparison, confirmation, round entry and follow-up screens.                      | M    | P73.3, P73.5  | DESIGN 12.31, AMC-10 | ⬜ Planned          |
-| P73.10 | Add notice deadline, renewal comparison, expiry checks, export and vendor summary consistency.     | M    | P73.6, P73.8  | AMC-11, VEN-6, OP041 | ⬜ Planned          |
+| P73.7  | Track asset downtime, repeat defects, warranty revisits, distinct costs and replacement estimates. | L    | None          | AST-1, M18, OP065    | 🟡 Verified locally |
+| P73.8  | Merge attributed stop results with legacy asset history across renewals without duplicate visits.  | L    | P73.5, P73.7  | AMC-9, AST-1         | 🟡 Verified locally |
+| P73.9  | Present schedule comparison, confirmation, round entry and follow-up screens.                      | M    | P73.3, P73.5  | DESIGN 12.31, AMC-10 | 🟡 Verified locally |
+| P73.10 | Add notice deadline, renewal comparison, expiry checks, export and vendor summary consistency.     | M    | P73.6, P73.8  | AMC-11, VEN-6, OP041 | 🟡 Verified locally |
 | P73.11 | Exercise schedule races, privacy, attributed history, accessibility and bilingual walkthroughs.    | M    | P73.9, P73.10 | DESIGN 12.31, D-112  | ⬜ Planned          |
 | P73.12 | Verify legacy contracts, renewal and disabled-source recovery, documentation and the phase gate.   | M    | P73.11        | D-112, AMC-8–11      | ⬜ Planned          |
 

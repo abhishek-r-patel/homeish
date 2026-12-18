@@ -17,6 +17,9 @@ import {
   AmcVisitForm,
 } from '@/modules/amc/components/controls';
 import { AmcServicePlanForm } from '@/modules/amc/components/service-plan';
+import { AmcServiceRounds } from '@/modules/amc/components/service-rounds';
+import { getAmcServiceRounds } from '@/modules/amc/server/service-plans';
+import { AmcRenewalReview } from '@/modules/amc/components/renewal-review';
 import {
   filterAmcContracts,
   getAmcWorkspace,
@@ -43,6 +46,7 @@ export default async function AmcPage({
   const search = await searchParams;
   const w = await getAmcWorkspace();
   const contracts = filterAmcContracts(w.contracts, search);
+  const serviceRounds = await getAmcServiceRounds();
   let categories: { id: string; name: string; active: boolean }[] = [];
   if (w.can_manage) {
     try {
@@ -170,18 +174,24 @@ export default async function AmcPage({
                   <p className="text-body-strong">
                     {c.fulfilment_percent === null
                       ? t('Not due')
-                      : t('{accepted} of {due} fixed rounds accepted ({percent}%)', {
-                          accepted: c.accepted_rounds,
-                          due: c.due_rounds,
-                          percent: c.fulfilment_percent,
-                        })}
+                      : t(
+                          '{accepted} of {due} fixed rounds accepted ({percent}%)',
+                          {
+                            accepted: c.accepted_rounds,
+                            due: c.due_rounds,
+                            percent: c.fulfilment_percent,
+                          },
+                        )}
                   </p>
                   <p className="text-caption text-ink-muted">
-                    {t('{missed} missed · {late} accepted late · {unresolved} unresolved', {
-                      missed: c.missed_rounds,
-                      late: c.late_rounds,
-                      unresolved: c.unresolved_rounds,
-                    })}
+                    {t(
+                      '{missed} missed · {late} accepted late · {unresolved} unresolved',
+                      {
+                        missed: c.missed_rounds,
+                        late: c.late_rounds,
+                        unresolved: c.unresolved_rounds,
+                      },
+                    )}
                   </p>
                 </div>
               ) : null}
@@ -235,6 +245,15 @@ export default async function AmcPage({
                   />
                 </details>
               ) : null}
+              {c.schedule_mode === 'fixed' ? (
+                <AmcServiceRounds
+                  canManage={w.can_manage}
+                  rounds={serviceRounds.filter(
+                    (round) => round.contract_id === c.id,
+                  )}
+                  today={w.today}
+                />
+              ) : null}
               {w.can_manage ? (
                 <details>
                   <summary className="min-h-12 cursor-pointer content-center">
@@ -260,6 +279,7 @@ export default async function AmcPage({
                   <summary className="min-h-12 cursor-pointer content-center">
                     {t('Renew Contract')}
                   </summary>
+                  <AmcRenewalReview contract={c} />
                   <AmcContractForm contract={c} renew today={w.today} />
                 </details>
               ) : null}

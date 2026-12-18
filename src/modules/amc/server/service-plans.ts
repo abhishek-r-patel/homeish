@@ -15,6 +15,7 @@ import {
   amcServiceVisitInputSchema,
   amcServiceAttemptReviewInputSchema,
   amcServiceAttemptReassignInputSchema,
+  amcServiceRoundsSchema,
   amcServicePlanPreviewInputSchema,
   amcServicePlanPreviewSchema,
 } from '../schemas/service-plan';
@@ -43,6 +44,22 @@ export async function previewAmcServicePlan(
     },
     amcServicePlanPreviewSchema,
     'Could not preview the fixed service dates. Check the first due date and contract term.',
+  );
+}
+
+export async function getAmcServiceRounds(contractId?: string) {
+  const context = await buildRequestContext(createRequestId());
+  authorizeRequest(context, { moduleKey: 'amc', permission: 'amc:list' });
+  if (!context.societyId) throw new AppError('FORBIDDEN');
+  return callModuleRpc(
+    context,
+    'amc_service_rounds_get',
+    {
+      p_society_id: context.societyId,
+      p_contract_id: contractId ?? null,
+    },
+    amcServiceRoundsSchema,
+    'Could not load the fixed service rounds. Refresh and retry.',
   );
 }
 

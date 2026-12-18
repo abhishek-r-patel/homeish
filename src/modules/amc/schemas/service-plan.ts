@@ -172,3 +172,39 @@ export const amcServiceAttemptReassignInputSchema = z
     reason: z.string().trim().min(1).max(500),
   })
   .strict();
+
+export const amcServiceRoundsSchema = z.array(
+  z.object({
+    id: z.uuid(),
+    plan_id: z.uuid(),
+    contract_id: z.uuid(),
+    due_date: date,
+    round_number: z.number().int().positive(),
+    caller_membership_id: z.uuid().nullable(),
+    stops: z.array(
+      z.object({
+        id: z.uuid(),
+        asset_id: z.uuid().nullable(),
+        scope_label: z.string(),
+        attempts: z.array(
+          z.object({
+            id: z.uuid(),
+            visit_id: z.uuid(),
+            attempt_number: z.number().int().positive(),
+            work_state: z.enum(['attempted', 'partial', 'completed']),
+            detail: z.string().nullable(),
+            visit_date: date,
+            summary: z.string(),
+            technician: z.string(),
+            decision: z
+              .enum(['accepted', 'disputed', 'invalidated'])
+              .nullable(),
+            responsible_membership_id: z.uuid().nullable(),
+            follow_up_on: date.nullable(),
+          }),
+        ),
+      }),
+    ),
+  }),
+);
+export type AmcServiceRounds = z.infer<typeof amcServiceRoundsSchema>;
