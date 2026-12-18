@@ -1770,9 +1770,9 @@ Two forward-only migrations are on `homeish-testdb`: `20261222100000_visitor_pre
 
 <a id="db-connected-plans"></a>
 
-### 9.27 Connected workflow data contracts (P72–P74, planning only)
+### 9.27 Connected workflow data contracts (P72 local schema and P73–P74 plans)
 
-These are the proposed additive records for the [approved plans](./IMPLEMENTATION_PLAN.md#p72), not migrated tables. Use the existing ID, society, actor, local business date, timestamp and version conventions. Composite same-society foreign keys, indexes on referencing columns and scoped list/queue filters, RLS deny-all and revoked direct grants. Narrow functions with fixed search paths recheck actor, live membership, enabled sources and writable state inside the transaction. Lock parents in stable ID order. Unique society/actor/operation/request keys replay the original outcome only after re-authorisation; changed input conflicts. Check expected versions and audit actor, action, source IDs, timestamp and outcome, not text, contact details or file URLs. Retain business reasons in restricted history. Run existing policy, grant, index, isolation and generated-type checks.
+The P72 additive records are implemented in forward migrations and generated types, and verified only on disposable local PostgreSQL. P73–P74 remain proposed. Use the existing ID, society, actor, local business date, timestamp and version conventions. Composite same-society foreign keys, indexes on referencing columns and scoped list/queue filters, RLS deny-all and revoked direct grants. Narrow functions with fixed search paths recheck actor, live membership, enabled sources and writable state inside the transaction. Lock parents in stable ID order. Unique society/actor/operation/request keys replay the original outcome only after re-authorisation; changed input conflicts. Check expected versions and audit actor, action, source IDs, timestamp and outcome, not text, contact details or file URLs. Retain business reasons in restricted history. Run existing policy, grant, index, isolation and generated-type checks.
 
 **[D-111: Communications](./PRD.md#d-111)**
 

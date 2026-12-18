@@ -1198,9 +1198,9 @@ New customer support tickets start only in the signed-in Homeish app. The public
 
 ---
 
-### Connected workflows: accepted plans, not available features
+### Connected workflows: current local availability and accepted plans
 
-These requirements apply to future builds only. They extend existing modules, not subscription plans or roles. The proposed financial operations below are not current payment authority. See [delivery order and estimates](./IMPLEMENTATION_PLAN.md#overview-connected).
+These requirements extend existing modules, not subscription plans or roles. P72 is implemented and verified locally on the feature branch, not on beta/TestDB, `main` or production. P73–P80 remain future plans. The proposed financial operations below are not current payment authority. See [delivery order and estimates](./IMPLEMENTATION_PLAN.md#overview-connected).
 
 <a id="prd-important-communications"></a>
 
@@ -2363,11 +2363,11 @@ Guard gate and SOS stay unchanged. Other form-dialog candidates, wide-screen sid
 
 **<a id="d-110"></a>D-110 — Staff cover and inspection follow-up (owner planning choices, 2026-12-17; P71A and P71B approved 2026-12-18 and on beta/TestDB).** [P71](./IMPLEMENTATION_PLAN.md#p71) selects [STF-16–24, SRQ-21–22, VEN-12 and CORE-65](#prd-staff-cover). P71A covers household helpers, workforce, agency comparison and Staff alerts independently of P69. The per-shift model extends STF-8 without changing D-19. P71B adds inspections, related alerts and optional Duties links. An inspection-linked simple duty waits for a passed recheck rather than closing on submission under CORE-60; P69 work without an inspection link is unchanged. Keep D-18, D-20, independent P69 review and agency financial controls. Separate [Away Mode](./IMPLEMENTATION_PLAN.md#future-away-mode) for later planning. No new role or P70 prerequisite is introduced; owner UAT and `main` promotion remain separate.
 
-**<a id="d-111"></a>D-111 — Important communications (planning approved 2026-12-18).** [P72](./IMPLEMENTATION_PLAN.md#p72) selects [NTC-7–11, POL-12 and SOS-6](#prd-important-communications). Per-person acknowledgement is separate from anonymous read totals. Include the resident suggestion inbox, not chat. No change to P11 posting authority, SOS channels or voting.
+**<a id="d-111"></a>D-111 — Important communications (planning approved 2026-12-18; implemented and verified locally 2026-12-18).** [P72](./IMPLEMENTATION_PLAN.md#p72) selects [NTC-7–11, POL-12 and SOS-6](#prd-important-communications). Per-person acknowledgement is separate from anonymous read totals. Include the resident suggestion inbox, not chat. No change to P11 posting authority, SOS channels or voting. Local checks do not mean beta, hosted deployment or owner acceptance.
 
 **<a id="d-112"></a>D-112 — Preventive maintenance (planning approved 2026-12-18).** [P73](./IMPLEMENTATION_PLAN.md#p73) selects [AMC-8–11 and AST-1](#prd-preventive-maintenance). Fixed multi-asset rounds are explicit opt-in; late attendance does not reschedule them. Existing unscheduled and last-visit estimates remain the default.
 
-**<a id="d-113"></a>D-113 — Order, receipt and invoice checks (planning approved 2026-12-18).** [P74](./IMPLEMENTATION_PLAN.md#p74) selects [VEN-13–17 and MWK-9](#prd-order-checks). Include multi-order invoices. Match a recorded payment even with an open exception; require evidence to resolve the difference. On cancellation retain certified work in commitments and withhold the available balance if evidence is incomplete or conflicting. No new financial authority. D-111–113 do not authorise builds, hosted changes or release.
+**<a id="d-113"></a>D-113 — Order, receipt and invoice checks (planning approved 2026-12-18).** [P74](./IMPLEMENTATION_PLAN.md#p74) selects [VEN-13–17 and MWK-9](#prd-order-checks). Include multi-order invoices. Match a recorded payment even with an open exception; require evidence to resolve the difference. On cancellation retain certified work in commitments and withhold the available balance if evidence is incomplete or conflicting. No new financial authority. D-112–113 do not authorise builds, hosted changes or release.
 
 **<a id="d-114"></a>D-114 — Household repair handoffs (planning approved 2026-12-18).** [P75](./IMPLEMENTATION_PLAN.md#p75) selects [SRQ-23–28 and HKP-8](#prd-verified-repairs). Shared active participants replace a proposed single requester. Narrow linked private history to original and invited participants as specified, extend DBA-03 through warranty and follow-up, and require explicit checks before SRQ-3 closure. Keep ordinary requests, D-17 common threads and D-20 inventory boundaries.
 

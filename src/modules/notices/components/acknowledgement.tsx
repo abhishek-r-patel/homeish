@@ -5,14 +5,17 @@ import { acknowledgeNoticeAction } from '@/app/(resident)/notices/actions';
 import { useUiTranslator } from '@/components/ui/language';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
 import { NoticeActionForm } from './action-form';
+import type { NoticeFormAction } from './action-form';
 
 export function NoticeAcknowledgement({
   acknowledgedAt,
+  action = acknowledgeNoticeAction,
   noticeId,
   status,
   versionId,
 }: {
   acknowledgedAt: string | null;
+  action?: NoticeFormAction;
   noticeId: string;
   status:
     | 'not_applicable'
@@ -57,7 +60,7 @@ export function NoticeAcknowledgement({
   }
   return (
     <NoticeActionForm
-      action={acknowledgeNoticeAction}
+      action={action}
       className="grid gap-space-2"
       input={() => ({ noticeId, versionId })}
       submitLabel={t('I acknowledge this notice version')}

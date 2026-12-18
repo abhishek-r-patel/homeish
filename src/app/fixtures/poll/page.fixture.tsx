@@ -7,6 +7,7 @@ import {
   PollAdminListView,
   NewPollView,
 } from '@/modules/poll/components/admin';
+import { PollAdvisoryResponseManager } from '@/modules/poll/components/advisory-response';
 import { PollDraftEditor } from '@/modules/poll/components/editor';
 import {
   PollRepresentativesView,
@@ -597,6 +598,22 @@ export default function PollFixturePage() {
               ))}
             </ul>
           </section>
+        ) : null}
+        {scenario === 'completed-tie' && role !== 'resident' ? (
+          <PollAdvisoryResponseManager
+            canPublish={role === 'admin'}
+            publishAction={successAction}
+            response={{
+              vote_id: id('100'),
+              text: 'The society will review the result separately.',
+              status: 'draft',
+              updated_at: COMPLETED,
+              released_at: null,
+            }}
+            saveAction={successAction}
+            voteId={id('100')}
+            withdrawAction={successAction}
+          />
         ) : null}
       </main>
     </>

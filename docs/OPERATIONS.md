@@ -38,6 +38,17 @@ unattached or 30-day-expired `delivery-damage` objects before marking their
 metadata removed, then clears pickup names/details after one year. A Storage
 failure must leave the metadata retryable; never delete the metadata first.
 
+The P72 notice follow-up job is locally implemented as
+`notice.acknowledgement_followup`. It runs after scheduled notice publication,
+closes expired or 90-day requests, sends at most two neutral in-app reminders
+and keeps reminder markers atomically with each send. It does not re-send the
+original publish push. Global retention runs even while Notices is disabled:
+it removes acknowledgement identities 90 days after closure and private
+suggestions and answers three years after closure. A failed reminder or cleanup
+is retryable; do not recreate deleted recipient rows or extend access to a
+former occupant to recover them. SOS contact readiness does not affect existing
+tap-to-call contacts or alerts; a changed number invalidates its prior check.
+
 `staff.followup` is registered for every active society and runs independently
 of Duties. On beta/TestDB it uses the existing Staff module switch. While
 Staff is enabled it extends the

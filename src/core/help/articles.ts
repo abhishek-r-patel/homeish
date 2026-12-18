@@ -281,6 +281,17 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     links: [{ href: '/guard/sos', label: 'Emergency' }],
   },
   {
+    id: 'sos-contact-readiness',
+    category: 'gate',
+    level: 'intermediate',
+    roles: STAFF,
+    modules: ['sos'],
+    title: 'How do we check emergency contacts?',
+    answer:
+      'Open the Emergency management screen and record whether each current number or the society fallback procedure passed or needs attention. Changing a phone number invalidates its previous check, and contacts older than 90 days show as stale. Readiness checks never replace the tap-to-call number or delay an SOS.',
+    links: [{ href: '/admin/sos', label: 'Emergency Management' }],
+  },
+  {
     id: 'requests-resident',
     category: 'requests',
     level: 'beginner',
@@ -327,7 +338,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     modules: ['notice'],
     title: 'How do I publish a notice?',
     answer:
-      'Open Notices and create a new notice. Publish now, save a draft, or schedule a future date and time in India time. Due schedules post automatically when accessed, with daily catch-up; alerts may be delayed. Admins edit official planning details; committee members propose changes for admin review.',
+      'Open Notices and create a new notice. Publish now, save a draft, or schedule a future date and time in India time. Optionally add complete Hindi copy and ask active residents to acknowledge that exact version; acknowledgement means seen, not consent. Due schedules post automatically when accessed, with daily catch-up; alerts may be delayed. Admins edit official planning details; committee members propose changes for admin review.',
     links: [{ href: '/admin/notices', label: 'Notices' }],
   },
   {
@@ -337,7 +348,8 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     roles: ['resident'],
     modules: ['notice'],
     title: 'Where do I find society notices?',
-    answer: 'Open Notices to read current notices from the society office.',
+    answer:
+      'Open Notices to read current notices from the society office. When asked, acknowledge the exact version you saw. You can also send a private suggestion; only you and managers can see it, and it is not a complaint or emergency channel.',
     links: [{ href: '/notices', label: 'Notices' }],
   },
   {
@@ -372,6 +384,17 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     answer:
       'Open Polls, choose an open poll and record your vote before it closes.',
     links: [{ href: '/polls', label: 'Polls' }],
+  },
+  {
+    id: 'polls-advisory-response',
+    category: 'community',
+    level: 'intermediate',
+    roles: STAFF,
+    modules: ['poll'],
+    title: 'Can we add a response below a completed public poll?',
+    answer:
+      'After an ordinary public poll is complete, committee members can draft a separate advisory response and administrators can publish or withdraw it. It appears only to people still allowed to see the results, is labelled non-binding and never changes the vote result.',
+    links: [{ href: '/admin/polls', label: 'Polls' }],
   },
   {
     id: 'meetings-staff',

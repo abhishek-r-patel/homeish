@@ -130,4 +130,16 @@ export const HI_NOTICE_FOLLOWUP = {
   'Checked on': 'जाँच की तारीख',
   'Check result': 'जाँच परिणाम',
   'Internal note (Optional)': 'आंतरिक टिप्पणी (वैकल्पिक)',
+  'Open Notices and create a new notice. Publish now, save a draft, or schedule a future date and time in India time. Optionally add complete Hindi copy and ask active residents to acknowledge that exact version; acknowledgement means seen, not consent. Due schedules post automatically when accessed, with daily catch-up; alerts may be delayed. Admins edit official planning details; committee members propose changes for admin review.':
+    'Notices खोलकर नई सूचना बनाएँ। अभी प्रकाशित करें, मसौदा सहेजें या भारत के समय में भविष्य की तारीख चुनें। पूरा हिन्दी पाठ जोड़ सकते हैं और सक्रिय निवासियों से उसी संस्करण की पावती माँग सकते हैं; पावती का मतलब देखा जाना है, सहमति नहीं। नियत समय पर सूचना पहुँचने पर अपने आप प्रकाशित होती है और दैनिक जाँच बचे हुए कार्यक्रम पूरे करती है; अलर्ट देर से आ सकते हैं। प्रशासक आधिकारिक योजना विवरण बदलते हैं; समिति सदस्य समीक्षा के लिए बदलाव प्रस्तावित करते हैं।',
+  'Open Notices to read current notices from the society office. When asked, acknowledge the exact version you saw. You can also send a private suggestion; only you and managers can see it, and it is not a complaint or emergency channel.':
+    'Notices खोलकर समिति कार्यालय की वर्तमान सूचनाएँ पढ़ें। माँगने पर वही संस्करण स्वीकार करें जिसे आपने देखा। आप निजी सुझाव भी भेज सकते हैं; उसे केवल आप और प्रबंधक देख सकते हैं, और वह शिकायत या आपातकाल चैनल नहीं है।',
+  'Can we add a response below a completed public poll?':
+    'क्या पूरे हुए सार्वजनिक सर्वे के नीचे उत्तर जोड़ा जा सकता है?',
+  'After an ordinary public poll is complete, committee members can draft a separate advisory response and administrators can publish or withdraw it. It appears only to people still allowed to see the results, is labelled non-binding and never changes the vote result.':
+    'सामान्य सार्वजनिक सर्वे पूरा होने के बाद समिति सदस्य अलग परामर्श उत्तर का मसौदा बना सकते हैं और प्रशासक उसे प्रकाशित या वापस ले सकते हैं। वह केवल परिणाम देखने की अनुमति वाले लोगों को दिखता है, गैर-बाध्यकारी बताया जाता है और मतदान परिणाम नहीं बदलता।',
+  'How do we check emergency contacts?': 'हम आपातकालीन संपर्कों की जाँच कैसे करें?',
+  'Emergency Management': 'आपातकालीन प्रबंधन',
+  'Open the Emergency management screen and record whether each current number or the society fallback procedure passed or needs attention. Changing a phone number invalidates its previous check, and contacts older than 90 days show as stale. Readiness checks never replace the tap-to-call number or delay an SOS.':
+    'Emergency प्रबंधन स्क्रीन खोलें और दर्ज करें कि प्रत्येक वर्तमान नंबर या समिति की वैकल्पिक प्रक्रिया पास हुई या ध्यान माँगती है। नंबर बदलने से पुरानी जाँच अमान्य हो जाती है और 90 दिन पुरानी जाँचें पुरानी दिखती हैं। तैयारी जाँच कॉल करने वाले नंबर की जगह नहीं लेती और SOS में देरी नहीं करती।',
 } as const;

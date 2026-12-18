@@ -8,6 +8,7 @@ import { useUiTranslator } from '@/components/ui/language';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
 import type { NoticeSuggestion } from '../schemas/followup';
 import { NoticeActionForm } from './action-form';
+import type { NoticeFormAction } from './action-form';
 
 const REQUEST_KEY = 'homeish:notice:suggestion';
 
@@ -23,8 +24,10 @@ function requestId() {
 }
 
 export function NoticeSuggestions({
+  action = submitNoticeSuggestionAction,
   suggestions,
 }: {
+  action?: NoticeFormAction;
   suggestions: NoticeSuggestion[];
 }) {
   const { locale, translate: t } = useUiTranslator();
@@ -48,7 +51,7 @@ export function NoticeSuggestions({
         </p>
       </header>
       <NoticeActionForm
-        action={submitNoticeSuggestionAction}
+        action={action}
         input={() => ({ text, clientRequestId: requestId() })}
         onSuccess={() => {
           try {

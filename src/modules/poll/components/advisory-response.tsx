@@ -10,16 +10,23 @@ import {
 import { Card } from '@/components/ui/record-display';
 import { useUiTranslator } from '@/components/ui/language';
 import { ModuleActionForm } from '@/components/ui/module-action-form';
+import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import type { PollAdvisoryResponse } from '../schemas/validation';
 
 export function PollAdvisoryResponseManager({
   canPublish,
   response,
   voteId,
+  saveAction = savePollAdvisoryResponseAction,
+  publishAction = publishPollAdvisoryResponseAction,
+  withdrawAction = withdrawPollAdvisoryResponseAction,
 }: {
   canPublish: boolean;
   response: PollAdvisoryResponse;
   voteId: string;
+  saveAction?: ModuleFormAction;
+  publishAction?: ModuleFormAction;
+  withdrawAction?: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
   const [text, setText] = useState(response?.text ?? '');
@@ -37,7 +44,7 @@ export function PollAdvisoryResponseManager({
           </p>
           {canPublish ? (
             <ModuleActionForm
-              action={withdrawPollAdvisoryResponseAction}
+              action={withdrawAction}
               confirmMessage={t('Withdraw this published advisory response?')}
               input={() => ({
                 voteId,
@@ -52,7 +59,7 @@ export function PollAdvisoryResponseManager({
       ) : (
         <div className="grid gap-space-3">
           <ModuleActionForm
-            action={savePollAdvisoryResponseAction}
+            action={saveAction}
             input={() => ({
               voteId,
               text,
@@ -77,7 +84,7 @@ export function PollAdvisoryResponseManager({
           </ModuleActionForm>
           {canPublish && response?.status === 'draft' ? (
             <ModuleActionForm
-              action={publishPollAdvisoryResponseAction}
+              action={publishAction}
               confirmMessage={t('Publish this non-binding advisory response?')}
               input={() => ({
                 voteId,

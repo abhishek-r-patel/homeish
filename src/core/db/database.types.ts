@@ -13805,13 +13805,436 @@ export type Database = {
           },
         ];
       };
-      notices: {
+      notice_recipient_occupancies: {
         Row: {
+          occupant_id: string;
+          recipient_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          occupant_id: string;
+          recipient_id: string;
+          society_id: string;
+        };
+        Update: {
+          occupant_id?: string;
+          recipient_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notice_recipient_occupancies_occupant_same_society_fkey';
+            columns: ['society_id', 'occupant_id'];
+            isOneToOne: false;
+            referencedRelation: 'unit_occupants';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'notice_recipient_occupancies_recipient_same_society_fkey';
+            columns: ['society_id', 'recipient_id'];
+            isOneToOne: false;
+            referencedRelation: 'notice_recipients';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'notice_recipient_occupancies_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      notice_recipients: {
+        Row: {
+          acknowledged_at: string | null;
+          created_at: string;
+          id: string;
+          last_reminder_at: string | null;
+          reminder_count: number;
+          society_id: string;
+          user_id: string;
+          version_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          acknowledged_at?: string | null;
+          created_at?: string;
+          id?: string;
+          last_reminder_at?: string | null;
+          reminder_count?: number;
+          society_id: string;
+          user_id: string;
+          version_id: string;
+        };
+        Update: {
+          acknowledged_at?: string | null;
+          created_at?: string;
+          id?: string;
+          last_reminder_at?: string | null;
+          reminder_count?: number;
+          society_id?: string;
+          user_id?: string;
+          version_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notice_recipients_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_recipients_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_recipients_version_same_society_fkey';
+            columns: ['society_id', 'version_id'];
+            isOneToOne: false;
+            referencedRelation: 'notice_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      notice_suggestion_answers: {
+        Row: {
+          created_at: string;
+          drafted_by: string;
+          id: string;
+          released_at: string | null;
+          released_by: string | null;
+          society_id: string;
+          status: string;
+          suggestion_id: string;
+          text: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          drafted_by: string;
+          id?: string;
+          released_at?: string | null;
+          released_by?: string | null;
+          society_id: string;
+          status?: string;
+          suggestion_id: string;
+          text: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          drafted_by?: string;
+          id?: string;
+          released_at?: string | null;
+          released_by?: string | null;
+          society_id?: string;
+          status?: string;
+          suggestion_id?: string;
+          text?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notice_suggestion_answers_drafted_by_fkey';
+            columns: ['drafted_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestion_answers_released_by_fkey';
+            columns: ['released_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestion_answers_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestion_answers_suggestion_same_society_fkey';
+            columns: ['society_id', 'suggestion_id'];
+            isOneToOne: true;
+            referencedRelation: 'notice_suggestions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestion_answers_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      notice_suggestion_daily_counts: {
+        Row: {
+          local_day: string;
+          request_count: number;
+          society_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          local_day: string;
+          request_count?: number;
+          society_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          local_day?: string;
+          request_count?: number;
+          society_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notice_suggestion_daily_counts_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestion_daily_counts_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      notice_suggestions: {
+        Row: {
+          author_id: string;
+          client_request_id: string;
+          closed_at: string | null;
+          closure_reason: string | null;
+          created_at: string;
+          id: string;
+          membership_id: string;
+          public_outcome_notice_id: string | null;
+          society_id: string;
+          status: string;
+          text: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id: string;
+          client_request_id: string;
+          closed_at?: string | null;
+          closure_reason?: string | null;
+          created_at?: string;
+          id?: string;
+          membership_id: string;
+          public_outcome_notice_id?: string | null;
+          society_id: string;
+          status?: string;
+          text: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          author_id?: string;
+          client_request_id?: string;
+          closed_at?: string | null;
+          closure_reason?: string | null;
+          created_at?: string;
+          id?: string;
+          membership_id?: string;
+          public_outcome_notice_id?: string | null;
+          society_id?: string;
+          status?: string;
+          text?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notice_suggestions_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestions_membership_same_society_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestions_outcome_notice_same_society_fkey';
+            columns: ['society_id', 'public_outcome_notice_id'];
+            isOneToOne: false;
+            referencedRelation: 'notices';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestions_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_suggestions_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      notice_version_blocks: {
+        Row: {
+          block_id: string;
+          society_id: string;
+          version_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          block_id: string;
+          society_id: string;
+          version_id: string;
+        };
+        Update: {
+          block_id?: string;
+          society_id?: string;
+          version_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notice_version_blocks_block_same_society_fkey';
+            columns: ['society_id', 'block_id'];
+            isOneToOne: false;
+            referencedRelation: 'blocks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'notice_version_blocks_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notice_version_blocks_version_same_society_fkey';
+            columns: ['society_id', 'version_id'];
+            isOneToOne: false;
+            referencedRelation: 'notice_versions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      notice_versions: {
+        Row: {
+          acknowledgement_requested: boolean;
           attachment_content_type: string | null;
           attachment_path: string | null;
           attachment_size_bytes: number | null;
           audience: string;
           body: string;
+          body_hi: string | null;
+          close_reason: string | null;
+          closed_at: string | null;
+          final_acknowledgement_count: number | null;
+          final_recipient_count: number | null;
+          id: string;
+          issued_at: string;
+          notice_id: string;
+          sequence: number;
+          society_id: string;
+          title: string;
+          title_hi: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          acknowledgement_requested: boolean;
+          attachment_content_type?: string | null;
+          attachment_path?: string | null;
+          attachment_size_bytes?: number | null;
+          audience: string;
+          body: string;
+          body_hi?: string | null;
+          close_reason?: string | null;
+          closed_at?: string | null;
+          final_acknowledgement_count?: number | null;
+          final_recipient_count?: number | null;
+          id?: string;
+          issued_at: string;
+          notice_id: string;
+          sequence: number;
+          society_id: string;
+          title: string;
+          title_hi?: string | null;
+        };
+        Update: {
+          acknowledgement_requested?: boolean;
+          attachment_content_type?: string | null;
+          attachment_path?: string | null;
+          attachment_size_bytes?: number | null;
+          audience?: string;
+          body?: string;
+          body_hi?: string | null;
+          close_reason?: string | null;
+          closed_at?: string | null;
+          final_acknowledgement_count?: number | null;
+          final_recipient_count?: number | null;
+          id?: string;
+          issued_at?: string;
+          notice_id?: string;
+          sequence?: number;
+          society_id?: string;
+          title?: string;
+          title_hi?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notice_versions_notice_same_society_fkey';
+            columns: ['society_id', 'notice_id'];
+            isOneToOne: false;
+            referencedRelation: 'notices';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'notice_versions_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      notices: {
+        Row: {
+          acknowledgement_requested: boolean;
+          attachment_content_type: string | null;
+          attachment_path: string | null;
+          attachment_size_bytes: number | null;
+          audience: string;
+          body: string;
+          body_hi: string | null;
           client_request_id: string;
           created_at: string;
           created_by: string;
@@ -13825,6 +14248,7 @@ export type Database = {
           society_id: string;
           status: string;
           title: string;
+          title_hi: string | null;
           updated_at: string;
           updated_by: string | null;
           withdrawn_at: string | null;
@@ -13832,11 +14256,13 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          acknowledgement_requested?: boolean;
           attachment_content_type?: string | null;
           attachment_path?: string | null;
           attachment_size_bytes?: number | null;
           audience?: string;
           body: string;
+          body_hi?: string | null;
           client_request_id: string;
           created_at?: string;
           created_by?: string;
@@ -13850,17 +14276,20 @@ export type Database = {
           society_id: string;
           status?: string;
           title: string;
+          title_hi?: string | null;
           updated_at?: string;
           updated_by?: string | null;
           withdrawn_at?: string | null;
           withdrawn_by?: string | null;
         };
         Update: {
+          acknowledgement_requested?: boolean;
           attachment_content_type?: string | null;
           attachment_path?: string | null;
           attachment_size_bytes?: number | null;
           audience?: string;
           body?: string;
+          body_hi?: string | null;
           client_request_id?: string;
           created_at?: string;
           created_by?: string;
@@ -13874,6 +14303,7 @@ export type Database = {
           society_id?: string;
           status?: string;
           title?: string;
+          title_hi?: string | null;
           updated_at?: string;
           updated_by?: string | null;
           withdrawn_at?: string | null;
@@ -15234,6 +15664,95 @@ export type Database = {
           {
             foreignKeyName: 'platform_website_settings_updated_by_fkey';
             columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      poll_advisory_responses: {
+        Row: {
+          created_at: string;
+          drafted_by: string;
+          released_at: string | null;
+          released_by: string | null;
+          society_id: string;
+          status: string;
+          text: string;
+          updated_at: string;
+          updated_by: string | null;
+          vote_id: string;
+          withdrawn_at: string | null;
+          withdrawn_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          drafted_by: string;
+          released_at?: string | null;
+          released_by?: string | null;
+          society_id: string;
+          status?: string;
+          text: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          vote_id: string;
+          withdrawn_at?: string | null;
+          withdrawn_by?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          drafted_by?: string;
+          released_at?: string | null;
+          released_by?: string | null;
+          society_id?: string;
+          status?: string;
+          text?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          vote_id?: string;
+          withdrawn_at?: string | null;
+          withdrawn_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'poll_advisory_responses_drafted_by_fkey';
+            columns: ['drafted_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poll_advisory_responses_poll_same_society_fkey';
+            columns: ['society_id', 'vote_id'];
+            isOneToOne: true;
+            referencedRelation: 'poll_votes';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'poll_advisory_responses_released_by_fkey';
+            columns: ['released_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poll_advisory_responses_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poll_advisory_responses_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poll_advisory_responses_withdrawn_by_fkey';
+            columns: ['withdrawn_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -19206,6 +19725,68 @@ export type Database = {
           },
         ];
       };
+      sos_contact_checks: {
+        Row: {
+          checked_by: string;
+          checked_on: string;
+          contact_id: string | null;
+          contact_revision: number | null;
+          created_at: string;
+          id: string;
+          private_note: string | null;
+          result: string;
+          society_id: string;
+          target_type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          checked_by: string;
+          checked_on: string;
+          contact_id?: string | null;
+          contact_revision?: number | null;
+          created_at?: string;
+          id?: string;
+          private_note?: string | null;
+          result: string;
+          society_id: string;
+          target_type: string;
+        };
+        Update: {
+          checked_by?: string;
+          checked_on?: string;
+          contact_id?: string | null;
+          contact_revision?: number | null;
+          created_at?: string;
+          id?: string;
+          private_note?: string | null;
+          result?: string;
+          society_id?: string;
+          target_type?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'sos_contact_checks_checked_by_fkey';
+            columns: ['checked_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sos_contact_checks_contact_same_society_fkey';
+            columns: ['society_id', 'contact_id'];
+            isOneToOne: false;
+            referencedRelation: 'sos_contacts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'sos_contact_checks_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       sos_contacts: {
         Row: {
           archived_at: string | null;
@@ -19214,6 +19795,7 @@ export type Database = {
           id: string;
           label: string;
           phone: string;
+          revision: number;
           society_id: string;
           sort_order: number;
           updated_at: string;
@@ -19227,6 +19809,7 @@ export type Database = {
           id?: string;
           label: string;
           phone: string;
+          revision?: number;
           society_id: string;
           sort_order?: number;
           updated_at?: string;
@@ -19239,6 +19822,7 @@ export type Database = {
           id?: string;
           label?: string;
           phone?: string;
+          revision?: number;
           society_id?: string;
           sort_order?: number;
           updated_at?: string;
@@ -30378,21 +30962,57 @@ export type Database = {
         };
         Returns: string;
       };
-      notice_create: {
+      notice_acknowledge: {
         Args: {
-          p_attachment: Json;
-          p_audience: string;
-          p_block_ids: string[];
-          p_body: string;
-          p_client_request_id: string;
-          p_expires_at: string;
-          p_pinned: boolean;
+          p_notice_id: string;
           p_request_trace: string;
           p_society_id: string;
-          p_title: string;
+          p_version_id: string;
         };
         Returns: Json;
       };
+      notice_acknowledgement_followup_run: {
+        Args: {
+          p_request_trace: string;
+          p_society_id: string;
+          p_today: string;
+        };
+        Returns: Json;
+      };
+      notice_create:
+        | {
+            Args: {
+              p_attachment: Json;
+              p_audience: string;
+              p_block_ids: string[];
+              p_body: string;
+              p_client_request_id: string;
+              p_expires_at: string;
+              p_pinned: boolean;
+              p_request_trace: string;
+              p_society_id: string;
+              p_title: string;
+            };
+            Returns: Json;
+          }
+        | {
+            Args: {
+              p_acknowledgement_requested: boolean;
+              p_attachment: Json;
+              p_audience: string;
+              p_block_ids: string[];
+              p_body: string;
+              p_body_hi: string;
+              p_client_request_id: string;
+              p_expires_at: string;
+              p_pinned: boolean;
+              p_request_trace: string;
+              p_society_id: string;
+              p_title: string;
+              p_title_hi: string;
+            };
+            Returns: Json;
+          };
       notice_draft_publish: {
         Args: {
           p_expected_updated_at: string;
@@ -30402,25 +31022,48 @@ export type Database = {
         };
         Returns: Json;
       };
-      notice_draft_save: {
-        Args: {
-          p_attachment: Json;
-          p_audience: string;
-          p_block_ids: string[];
-          p_body: string;
-          p_client_request_id: string;
-          p_expected_updated_at: string;
-          p_expires_at: string;
-          p_notice_id: string;
-          p_pinned: boolean;
-          p_post_mode: string;
-          p_request_trace: string;
-          p_scheduled_for: string;
-          p_society_id: string;
-          p_title: string;
-        };
-        Returns: Json;
-      };
+      notice_draft_save:
+        | {
+            Args: {
+              p_attachment: Json;
+              p_audience: string;
+              p_block_ids: string[];
+              p_body: string;
+              p_client_request_id: string;
+              p_expected_updated_at: string;
+              p_expires_at: string;
+              p_notice_id: string;
+              p_pinned: boolean;
+              p_post_mode: string;
+              p_request_trace: string;
+              p_scheduled_for: string;
+              p_society_id: string;
+              p_title: string;
+            };
+            Returns: Json;
+          }
+        | {
+            Args: {
+              p_acknowledgement_requested: boolean;
+              p_attachment: Json;
+              p_audience: string;
+              p_block_ids: string[];
+              p_body: string;
+              p_body_hi: string;
+              p_client_request_id: string;
+              p_expected_updated_at: string;
+              p_expires_at: string;
+              p_notice_id: string;
+              p_pinned: boolean;
+              p_post_mode: string;
+              p_request_trace: string;
+              p_scheduled_for: string;
+              p_society_id: string;
+              p_title: string;
+              p_title_hi: string;
+            };
+            Returns: Json;
+          };
       notice_get: {
         Args: { p_notice_id: string; p_society_id: string };
         Returns: Json;
@@ -30499,21 +31142,111 @@ export type Database = {
         };
         Returns: Json;
       };
-      notice_update: {
+      notice_suggestion_answer_save: {
         Args: {
-          p_attachment: Json;
+          p_expected_updated_at: string;
+          p_request_trace: string;
+          p_society_id: string;
+          p_suggestion_id: string;
+          p_text: string;
+        };
+        Returns: Json;
+      };
+      notice_suggestion_close: {
+        Args: {
+          p_reason: string;
+          p_request_trace: string;
+          p_society_id: string;
+          p_suggestion_id: string;
+        };
+        Returns: Json;
+      };
+      notice_suggestion_publish_outcome: {
+        Args: {
           p_audience: string;
           p_block_ids: string[];
           p_body: string;
-          p_expected_updated_at: string;
-          p_expires_at: string;
-          p_notice_id: string;
+          p_client_request_id: string;
+          p_explicit_privacy_confirmation: boolean;
           p_request_trace: string;
           p_society_id: string;
+          p_suggestion_id: string;
           p_title: string;
         };
         Returns: Json;
       };
+      notice_suggestion_release: {
+        Args: {
+          p_expected_updated_at: string;
+          p_request_trace: string;
+          p_society_id: string;
+          p_suggestion_id: string;
+        };
+        Returns: Json;
+      };
+      notice_suggestion_retention_run: {
+        Args: { p_request_trace: string; p_today: string };
+        Returns: number;
+      };
+      notice_suggestion_review: {
+        Args: {
+          p_request_trace: string;
+          p_society_id: string;
+          p_suggestion_id: string;
+        };
+        Returns: Json;
+      };
+      notice_suggestion_submit: {
+        Args: {
+          p_client_request_id: string;
+          p_request_trace: string;
+          p_society_id: string;
+          p_text: string;
+        };
+        Returns: Json;
+      };
+      notice_suggestions_own: {
+        Args: { p_limit?: number; p_society_id: string };
+        Returns: Json;
+      };
+      notice_suggestions_queue: {
+        Args: { p_limit?: number; p_society_id: string };
+        Returns: Json;
+      };
+      notice_update:
+        | {
+            Args: {
+              p_attachment: Json;
+              p_audience: string;
+              p_block_ids: string[];
+              p_body: string;
+              p_expected_updated_at: string;
+              p_expires_at: string;
+              p_notice_id: string;
+              p_request_trace: string;
+              p_society_id: string;
+              p_title: string;
+            };
+            Returns: Json;
+          }
+        | {
+            Args: {
+              p_acknowledgement_requested: boolean;
+              p_attachment: Json;
+              p_audience: string;
+              p_block_ids: string[];
+              p_body: string;
+              p_body_hi: string;
+              p_expected_updated_at: string;
+              p_expires_at: string;
+              p_notice_id: string;
+              p_request_trace: string;
+              p_society_id: string;
+              p_title: string;
+              p_title_hi: string;
+            };
+            Returns: Json;
+          };
       notice_withdraw: {
         Args: {
           p_notice_id: string;
@@ -30871,6 +31604,42 @@ export type Database = {
         Returns: Json;
       };
       poll_admin_list: { Args: { p_society_id: string }; Returns: Json };
+      poll_advisory_response_get: {
+        Args: { p_society_id: string; p_vote_id: string };
+        Returns: Json;
+      };
+      poll_advisory_response_manager_get: {
+        Args: { p_society_id: string; p_vote_id: string };
+        Returns: Json;
+      };
+      poll_advisory_response_publish: {
+        Args: {
+          p_expected_updated_at: string;
+          p_request_trace: string;
+          p_society_id: string;
+          p_vote_id: string;
+        };
+        Returns: Json;
+      };
+      poll_advisory_response_save: {
+        Args: {
+          p_expected_updated_at: string;
+          p_request_trace: string;
+          p_society_id: string;
+          p_text: string;
+          p_vote_id: string;
+        };
+        Returns: Json;
+      };
+      poll_advisory_response_withdraw: {
+        Args: {
+          p_expected_updated_at: string;
+          p_request_trace: string;
+          p_society_id: string;
+          p_vote_id: string;
+        };
+        Returns: Json;
+      };
       poll_ballot_submit: {
         Args: {
           p_society_id: string;
@@ -32372,17 +33141,46 @@ export type Database = {
         };
         Returns: undefined;
       };
-      sos_contact_save: {
+      sos_contact_check_record: {
         Args: {
+          p_checked_on: string;
           p_contact_id: string;
-          p_label: string;
-          p_phone: string;
+          p_expected_revision: number;
+          p_private_note: string;
           p_request_id: string;
+          p_result: string;
           p_society_id: string;
-          p_sort_order: number;
         };
-        Returns: string;
+        Returns: Json;
       };
+      sos_contact_readiness_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      sos_contact_save:
+        | {
+            Args: {
+              p_contact_id: string;
+              p_expected_revision: number;
+              p_label: string;
+              p_phone: string;
+              p_request_id: string;
+              p_society_id: string;
+              p_sort_order: number;
+            };
+            Returns: string;
+          }
+        | {
+            Args: {
+              p_contact_id: string;
+              p_label: string;
+              p_phone: string;
+              p_request_id: string;
+              p_society_id: string;
+              p_sort_order: number;
+            };
+            Returns: string;
+          };
       sos_contact_set_archived: {
         Args: {
           p_archived: boolean;

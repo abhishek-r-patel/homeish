@@ -179,6 +179,16 @@ gate only inspection-linked Duties. Both sets of migrations are applied to
 TestDB. This did not include a demo refresh or manual activation of a Duties
 connection, and does not authorise a live migration.
 
+P72's migrations are implemented locally and were applied only to disposable
+PostgreSQL. The `2027010209*` files add notice versions, acknowledgements,
+suggestions and review, poll advisory responses and SOS readiness checks;
+`20270102100000_notice_communication_totals.sql` preserves the existing
+Communication read while adding aggregate totals. A future hosted rollout
+requires a new owner-approved migrate/deploy action. Apply the notice intake
+schemas before P72 code, retain the old public notice/SOS RPC signatures and
+regenerate types from the migrated schema. Do not apply or publish a subset of
+the acknowledgement, reminder and cleanup chain.
+
 The table below is for normal releases to a database that already holds the
 schema. An empty database is set up with the fresh install below instead.
 
