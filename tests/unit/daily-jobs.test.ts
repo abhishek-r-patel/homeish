@@ -234,6 +234,7 @@ describe('daily jobs', () => {
       'billing.interest',
       'billing.reminders',
       'billing.stale_payments',
+      'billing.cheque_follow_up',
       'billing.bill_email',
       'compliance.reminders',
       'document.case_reminders',
@@ -270,6 +271,8 @@ describe('daily jobs', () => {
       ['billing.reminders', 'society-2', '2026-11-10'],
       ['billing.stale_payments', 'society-1', '2026-11-10'],
       ['billing.stale_payments', 'society-2', '2026-11-10'],
+      ['billing.cheque_follow_up', 'society-1', '2026-11-10'],
+      ['billing.cheque_follow_up', 'society-2', '2026-11-10'],
     ]);
     expect(mocks.runServiceRequestAutoClosePrivileged.mock.calls).toEqual([
       ['society-1', '2026-11-10'],

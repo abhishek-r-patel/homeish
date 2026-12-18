@@ -242,6 +242,7 @@ export const billingInterestRateInputSchema = z
         return basisPoints;
       }),
     effectiveDate: z.iso.date(),
+    societyDecisionReference: z.string().trim().min(1).max(200),
     clientRequestId: z.uuid(),
   })
   .strict()
@@ -272,6 +273,7 @@ export const billingInterestSettingsSchema = z
         mode: z.enum(['late_fee', 'interest', 'both']),
         rate_basis_points: z.number().int().positive().max(2400).nullable(),
         effective_on: z.iso.date(),
+        society_decision_reference: z.string().nullable(),
       })
       .nullable(),
     history: z.array(
@@ -281,6 +283,7 @@ export const billingInterestSettingsSchema = z
           mode: z.enum(['late_fee', 'interest', 'both']),
           rate_basis_points: z.number().int().positive().max(2400).nullable(),
           effective_on: z.iso.date(),
+          society_decision_reference: z.string().nullable(),
           created_at: timestamp,
           created_by_name: z.string(),
         })

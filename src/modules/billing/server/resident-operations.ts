@@ -17,6 +17,7 @@ import {
   DEFAULT_BILLING_SETTINGS,
 } from '../schemas/validation';
 import { billingPaymentSchema } from '../schemas/payment-validation';
+import { listBillingCheques } from './cheque-operations';
 
 import {
   getContext,
@@ -77,7 +78,7 @@ export async function getResidentBilling() {
     ).values(),
   ].sort((left, right) => left.number.localeCompare(right.number));
   const unitIds = new Set(units.map((unit) => unit.id));
-  const [lists, ledgers, paymentDetails, society, outstanding] =
+  const [lists, ledgers, paymentDetails, society, outstanding, cheques] =
     await Promise.all([
       rpc(
         context,
@@ -106,6 +107,7 @@ export async function getResidentBilling() {
         .eq('id', societyId)
         .single(),
       readResidentOutstanding(context),
+      listBillingCheques(),
     ]);
   if (society.error) {
     throw new Error('Society details could not be loaded.', {
@@ -127,6 +129,7 @@ export async function getResidentBilling() {
     payments: lists.payments.filter((payment) => unitIds.has(payment.unit_id)),
     ledgers,
     outstanding,
+    cheques: cheques.filter((cheque) => unitIds.has(cheque.unit_id)),
     paymentDetails,
     qrUrl,
     timezone: society.data.timezone,

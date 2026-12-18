@@ -76,6 +76,7 @@ export function BillingInterestSettings({
               mode: form.get('mode'),
               ratePercent: String(form.get('ratePercent') ?? '').trim() || null,
               effectiveDate: form.get('effectiveDate'),
+              societyDecisionReference: form.get('societyDecisionReference'),
             })}
             submitLabel={t('Save Interest Mode and Rate')}
           >
@@ -109,6 +110,14 @@ export function BillingInterestSettings({
               name="effectiveDate"
               required
               type="date"
+            />
+            <TextInput
+              id={`${id}-decision-reference`}
+              label={t('Society Decision Reference')}
+              maxLength={200}
+              name="societyDecisionReference"
+              placeholder={t('For example, AGM resolution 4')}
+              required
             />
             <p className="text-caption text-ink-muted">
               {t(
@@ -152,6 +161,10 @@ export function BillingInterestSettings({
                   </p>
                   <p className="text-caption text-ink-muted">
                     {rate.effective_on} · {rate.created_by_name}
+                  </p>
+                  <p className="text-caption text-ink-muted">
+                    {rate.society_decision_reference ??
+                      t('Society decision reference: Not recorded')}
                   </p>
                 </li>
               ))}

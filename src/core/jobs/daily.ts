@@ -89,6 +89,7 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
   billingTask('billing.interest'),
   billingTask('billing.reminders'),
   billingTask('billing.stale_payments'),
+  billingTask('billing.cheque_follow_up'),
   {
     name: 'billing.bill_email',
     run: async (societyId) => {

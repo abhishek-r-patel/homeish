@@ -74,7 +74,7 @@ describe.skipIf(!hasDatabase)('database billing interest', () => {
       database.asRole('authenticated', { sub: adminId }, (client) =>
         client.query(
           `select public.billing_interest_rate_save(
-               $1,'interest',1200,current_date + 1,$2,'rate-save'
+               $1,'interest',1200,current_date + 1,'AGM resolution 4',$2,'rate-save'
              )`,
           [societyId, crypto.randomUUID()],
         ),
@@ -97,7 +97,7 @@ describe.skipIf(!hasDatabase)('database billing interest', () => {
       (client) =>
         client.query(
           `select public.billing_interest_rate_save(
-             $1,'interest',1200,current_date + 1,$2,'rate-save'
+             $1,'interest',1200,current_date + 1,'AGM resolution 4',$2,'rate-save'
            ) as id`,
           [societyId, crypto.randomUUID()],
         ),

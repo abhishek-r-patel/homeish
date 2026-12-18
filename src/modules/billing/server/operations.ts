@@ -6,3 +6,4 @@ export * from './recovery-operations';
 export * from './resident-operations';
 export * from './payment-trace';
 export * from './correction-operations';
+export * from './cheque-operations';

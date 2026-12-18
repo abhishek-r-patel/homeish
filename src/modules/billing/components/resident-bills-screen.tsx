@@ -9,6 +9,7 @@ import type { Locale } from '@/core/i18n/locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { ResidentBillsTotalCard } from '@/modules/billing/components/resident-total-card';
+import { ChequeReview } from '@/modules/billing/components/cheque-review';
 import { textLinkClass } from '@/modules/billing/components/styles';
 import {
   BillsTable,
@@ -27,6 +28,7 @@ const TABS = [
   { id: 'bills', label: 'Bills' },
   { id: 'ledger', label: 'Ledger' },
   { id: 'payments', label: 'Payments & Receipts' },
+  { id: 'cheques', label: 'Cheques' },
 ] as const;
 
 type TabId = (typeof TABS)[number]['id'];
@@ -201,6 +203,15 @@ export async function ResidentBillsScreen({
           caption={t('Your Payments')}
           payments={billing.payments}
           showUnit={billing.units.length > 1}
+        />
+      ) : null}
+      {tab === 'cheques' ? (
+        <ChequeReview
+          canManage={false}
+          canReport
+          cheques={billing.cheques}
+          today={today}
+          units={billing.units}
         />
       ) : null}
     </section>

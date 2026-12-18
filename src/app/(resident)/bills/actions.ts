@@ -6,6 +6,8 @@ import { runServerAction } from '@/core/actions/server-action';
 import {
   recordBillShare,
   submitBillingPayment,
+  reportBillingCheque,
+  withdrawBillingCheque,
 } from '@/modules/billing/server/operations';
 
 function value(formData: FormData, key: string): string {
@@ -44,5 +46,33 @@ export async function recordBillShareAction(formData: FormData) {
       requestId,
     );
     return { data: result, message: 'Share started.' };
+  });
+}
+
+export async function reportBillingChequeAction(formData: FormData) {
+  return runServerAction('billing.cheque.report', async (requestId) => {
+    const result = await reportBillingCheque(
+      JSON.parse(value(formData, 'input')),
+      requestId,
+    );
+    revalidatePath('/bills');
+    revalidatePath('/admin/billing');
+    return {
+      data: result,
+      message:
+        'Cheque reported as pending physical handover. No payment was recorded.',
+    };
+  });
+}
+
+export async function withdrawBillingChequeAction(formData: FormData) {
+  return runServerAction('billing.cheque.withdraw', async (requestId) => {
+    const result = await withdrawBillingCheque(
+      JSON.parse(value(formData, 'input')),
+      requestId,
+    );
+    revalidatePath('/bills');
+    revalidatePath('/admin/billing');
+    return { data: result, message: 'Cheque report withdrawn.' };
   });
 }

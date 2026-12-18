@@ -24,6 +24,14 @@ import {
   updateBillingPaymentDetails,
   correctBillingPayment,
   previewBillingPaymentCorrection,
+  clearBillingCheque,
+  receiveBillingCheque,
+  recordBillingChequeDeposit,
+  requestBillingChequeReplacement,
+  reviewBillingChequeReturn,
+  markBillingChequeNotReceived,
+  previewBillingChequeMissedCharges,
+  confirmBillingChequeMissedCharge,
   waiveBillingBill,
 } from '@/modules/billing/server/operations';
 
@@ -70,6 +78,112 @@ export async function correctBillingPaymentAction(formData: FormData) {
     revalidatePath('/bills');
     return { data: result, message: 'Linked payment correction recorded.' };
   });
+}
+
+function chequeInput(formData: FormData) {
+  return jsonValue(formData, 'input');
+}
+
+export async function receiveBillingChequeAction(formData: FormData) {
+  return runServerAction('billing.cheque.receive', async (requestId) => {
+    const result = await receiveBillingCheque(chequeInput(formData), requestId);
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Physical cheque receipt recorded.' };
+  });
+}
+
+export async function depositBillingChequeAction(formData: FormData) {
+  return runServerAction('billing.cheque.deposit', async (requestId) => {
+    const result = await recordBillingChequeDeposit(
+      chequeInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Cheque deposit attempt recorded.' };
+  });
+}
+
+export async function clearBillingChequeAction(formData: FormData) {
+  return runServerAction('billing.cheque.clear', async (requestId) => {
+    const result = await clearBillingCheque(chequeInput(formData), requestId);
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return {
+      data: result,
+      message: 'Cheque bank credit confirmed and receipt issued.',
+    };
+  });
+}
+
+export async function reviewBillingChequeReturnAction(formData: FormData) {
+  return runServerAction('billing.cheque.return.review', async (requestId) => {
+    const result = await reviewBillingChequeReturn(
+      chequeInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return {
+      data: result,
+      message: 'Cheque bank outcome and responsibility saved.',
+    };
+  });
+}
+
+export async function requestBillingChequeReplacementAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.cheque.replacement', async (requestId) => {
+    const result = await requestBillingChequeReplacement(
+      chequeInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return {
+      data: result,
+      message: 'Replacement deadline saved and notified.',
+    };
+  });
+}
+
+export async function markBillingChequeNotReceivedAction(formData: FormData) {
+  return runServerAction('billing.cheque.not_received', async (requestId) => {
+    const result = await markBillingChequeNotReceived(
+      chequeInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Cheque recorded as not received.' };
+  });
+}
+
+export async function previewBillingChequeMissedChargesAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.cheque.charges.preview', async () => ({
+    data: await previewBillingChequeMissedCharges(value(formData, 'chequeId')),
+  }));
+}
+
+export async function confirmBillingChequeMissedChargeAction(
+  formData: FormData,
+) {
+  return runServerAction(
+    'billing.cheque.charges.confirm',
+    async (requestId) => {
+      const result = await confirmBillingChequeMissedCharge(
+        jsonValue(formData, 'input'),
+        requestId,
+      );
+      revalidatePath('/admin/billing');
+      revalidatePath('/bills');
+      return { data: result, message: 'Missed charge adjustment recorded.' };
+    },
+  );
 }
 
 export async function rejectBillingPaymentAction(formData: FormData) {

@@ -133,6 +133,7 @@ export async function saveBillingInterestRate(
       p_mode: value.mode,
       p_rate_basis_points: value.ratePercent,
       p_effective_on: value.effectiveDate,
+      p_society_decision_reference: value.societyDecisionReference,
       p_client_request_id: value.clientRequestId,
       p_request_id: context.requestId,
     },
