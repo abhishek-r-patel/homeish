@@ -16,6 +16,7 @@ import {
   AmcScheduleForm,
   AmcVisitForm,
 } from '@/modules/amc/components/controls';
+import { AmcServicePlanForm } from '@/modules/amc/components/service-plan';
 import {
   filterAmcContracts,
   getAmcWorkspace,
@@ -166,7 +167,10 @@ export default async function AmcPage({
               </p>
               <div className="flex flex-wrap items-center gap-space-2">
                 <p>
-                  {t('Last visit:')}{' '}
+                  {c.schedule_mode === 'fixed'
+                    ? t('Fixed plan')
+                    : t('Estimated from visits')}{' '}
+                  · {t('Last visit:')}{' '}
                   {c.last_visit_date
                     ? formatDate(c.last_visit_date)
                     : t('None yet')}{' '}
@@ -209,6 +213,14 @@ export default async function AmcPage({
                     contract={c}
                     today={w.today}
                   />
+                </details>
+              ) : null}
+              {w.can_manage ? (
+                <details>
+                  <summary className="min-h-12 cursor-pointer content-center">
+                    {t('Set Fixed Service Plan')}
+                  </summary>
+                  <AmcServicePlanForm contract={c} />
                 </details>
               ) : null}
               {w.can_manage ? (

@@ -356,7 +356,7 @@ Sources: M01–M62 and S01–S06 refer to the [SocietyOS work cards](./refs/soci
 | [P70](#p70) | Gate and parcel custody              | `visitor`, `delivery`, `patrol`              | [VIS-12, DEL-8–16](./PRD.md#prd-custody)                             | 6 M, 10 L | 42     | [P5](#p5), [P6](#p6), [P25](#p25)                                | M09–10, M13, M62          | 🟠 On Beta/TestDB   |
 | [P71](#p71) | Staff cover and inspection follow-up | `staff`, `service_request`, `vendor`, Core   | [STF-16–24, SRQ-21–22, VEN-12, CORE-65](./PRD.md#prd-staff-cover)    | 8 M, 10 L | 46     | [P48](#p48), [P49](#p49), [P47](#p47); B only: [P69](#p69)       | M11, M14–15, M58          | 🟠 On Beta/TestDB   |
 | [P72](#p72) | Important communications             | `notice`, `poll`, `sos`, Core                | [NTC-7–11, POL-12, SOS-6](./PRD.md#prd-important-communications)     | 6 M, 6 L  | 30     | [P11](#p11), [P21](#p21), [P22](#p22), [P53](#p53)               | M04, M07, M32             | 🟡 Verified locally |
-| [P73](#p73) | Preventive maintenance               | `amc`, `asset`, `vendor`                     | [AMC-8–11, AST-1](./PRD.md#prd-preventive-maintenance)               | 5 M, 7 L  | 31     | [P14](#p14), [P28](#p28), [P47](#p47)                            | M18, M46                  | ⬜ Planned          |
+| [P73](#p73) | Preventive maintenance               | `amc`, `asset`, `vendor`                     | [AMC-8–11, AST-1](./PRD.md#prd-preventive-maintenance)               | 5 M, 7 L  | 31     | [P14](#p14), [P28](#p28), [P47](#p47)                            | M18, M46                  | 🔵 In progress      |
 | [P74](#p74) | Order, receipt and invoice checks    | `vendor`, `expense`, `major_works`           | [VEN-13–17, MWK-9](./PRD.md#prd-order-checks)                        | 5 M, 10 L | 40     | [P16](#p16), [P24](#p24), [P47](#p47), [P50](#p50)               | M25, M47, M57             | ⬜ Planned          |
 | [P75](#p75) | Complaint to verified repair         | `service_request`, `housekeeping`, `visitor` | [SRQ-23–28, HKP-8](./PRD.md#prd-verified-repairs)                    | 6 M, 9 L  | 39     | [P49](#p49), [P13](#p13), [P5](#p5); B: [P73](#p73), [P74](#p74) | M05, M16, M19, M49        | ⬜ Planned          |
 | [P76](#p76) | Payment corrections and cheques      | `billing`, `expense`                         | [BIL-28–34, BIL-39–41](./PRD.md#prd-payment-corrections)             | 9 M, 15 L | 63     | [P7](#p7), [P16](#p16), [P38](#p38)                              | M22, M24, FIX-12          | ⬜ Planned          |
@@ -4736,24 +4736,24 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 [Back to phase overview](#overview-connected)
 
-**Status: ⬜ Planned.** [D-112: Preventive maintenance](./PRD.md#d-112). **Goal:** compare promised rounds with accepted work before renewal, down to each asset. **Prerequisites:** P14, P28 and P47. The nine-block brief did not cover multi-asset stops, corrections, retirement or historical attribution. Revised to **5 M, 7 L = 31 blocks, about 186 focused hours**.
+**Status: 🔵 In progress.** [D-112: Preventive maintenance](./PRD.md#d-112). **Goal:** compare promised rounds with accepted work before renewal, down to each asset. **Prerequisites:** P14, P28 and P47. The nine-block brief did not cover multi-asset stops, corrections, retirement or historical attribution. Revised to **5 M, 7 L = 31 blocks, about 186 focused hours**.
 
 **Alternatives considered:** sliding dates hide lateness and manual entry alone repeats setup. Keep last-visit estimates for existing contracts, preview anchored dates and explicitly confirm obligations for opted-in terms.
 
-| ID     | Task                                                                                               | Size | Depends on    | Sources              | Status     |
-| ------ | -------------------------------------------------------------------------------------------------- | ---- | ------------- | -------------------- | ---------- |
-| P73.1  | Add fixed-plan preview, local date generation, boundaries and the legacy estimate branch.          | L    | None          | AMC-8, VEN-7         | ⬜ Planned |
-| P73.2  | Confirm rounds and asset stops with warranty/coverage warnings or a contract-wide stop.            | L    | P73.1         | AMC-8–9, M46         | ⬜ Planned |
-| P73.3  | Lock history and permit reasoned future revisions, contract edits and successor setup.             | L    | P73.2         | AMC-8, D-112         | ⬜ Planned |
-| P73.4  | Record one report across a subset of stops; append partial and repeat attempts.                    | L    | P73.2         | AMC-4, AMC-9         | ⬜ Planned |
-| P73.5  | Accept or dispute individual results, reassign follow-up and invalidate corrected evidence.        | L    | P73.4         | AMC-10, M46          | ⬜ Planned |
-| P73.6  | Derive due, missed, late, unresolved and fulfilled counts and consistent next-service dates.       | M    | P73.3, P73.5  | AMC-11, VEN-11       | ⬜ Planned |
-| P73.7  | Track asset downtime, repeat defects, warranty revisits, distinct costs and replacement estimates. | L    | None          | AST-1, M18, OP065    | ⬜ Planned |
-| P73.8  | Merge attributed stop results with legacy asset history across renewals without duplicate visits.  | L    | P73.5, P73.7  | AMC-9, AST-1         | ⬜ Planned |
-| P73.9  | Present schedule comparison, confirmation, round entry and follow-up screens.                      | M    | P73.3, P73.5  | DESIGN 12.31, AMC-10 | ⬜ Planned |
-| P73.10 | Add notice deadline, renewal comparison, expiry checks, export and vendor summary consistency.     | M    | P73.6, P73.8  | AMC-11, VEN-6, OP041 | ⬜ Planned |
-| P73.11 | Exercise schedule races, privacy, attributed history, accessibility and bilingual walkthroughs.    | M    | P73.9, P73.10 | DESIGN 12.31, D-112  | ⬜ Planned |
-| P73.12 | Verify legacy contracts, renewal and disabled-source recovery, documentation and the phase gate.   | M    | P73.11        | D-112, AMC-8–11      | ⬜ Planned |
+| ID     | Task                                                                                               | Size | Depends on    | Sources              | Status              |
+| ------ | -------------------------------------------------------------------------------------------------- | ---- | ------------- | -------------------- | ------------------- |
+| P73.1  | Add fixed-plan preview, local date generation, boundaries and the legacy estimate branch.          | L    | None          | AMC-8, VEN-7         | 🟡 Verified locally |
+| P73.2  | Confirm rounds and asset stops with warranty/coverage warnings or a contract-wide stop.            | L    | P73.1         | AMC-8–9, M46         | 🟡 Verified locally |
+| P73.3  | Lock history and permit reasoned future revisions, contract edits and successor setup.             | L    | P73.2         | AMC-8, D-112         | 🟡 Verified locally |
+| P73.4  | Record one report across a subset of stops; append partial and repeat attempts.                    | L    | P73.2         | AMC-4, AMC-9         | 🟡 Verified locally |
+| P73.5  | Accept or dispute individual results, reassign follow-up and invalidate corrected evidence.        | L    | P73.4         | AMC-10, M46          | ⬜ Planned          |
+| P73.6  | Derive due, missed, late, unresolved and fulfilled counts and consistent next-service dates.       | M    | P73.3, P73.5  | AMC-11, VEN-11       | ⬜ Planned          |
+| P73.7  | Track asset downtime, repeat defects, warranty revisits, distinct costs and replacement estimates. | L    | None          | AST-1, M18, OP065    | ⬜ Planned          |
+| P73.8  | Merge attributed stop results with legacy asset history across renewals without duplicate visits.  | L    | P73.5, P73.7  | AMC-9, AST-1         | ⬜ Planned          |
+| P73.9  | Present schedule comparison, confirmation, round entry and follow-up screens.                      | M    | P73.3, P73.5  | DESIGN 12.31, AMC-10 | ⬜ Planned          |
+| P73.10 | Add notice deadline, renewal comparison, expiry checks, export and vendor summary consistency.     | M    | P73.6, P73.8  | AMC-11, VEN-6, OP041 | ⬜ Planned          |
+| P73.11 | Exercise schedule races, privacy, attributed history, accessibility and bilingual walkthroughs.    | M    | P73.9, P73.10 | DESIGN 12.31, D-112  | ⬜ Planned          |
+| P73.12 | Verify legacy contracts, renewal and disabled-source recovery, documentation and the phase gate.   | M    | P73.11        | D-112, AMC-8–11      | ⬜ Planned          |
 
 **Database/API flow.** Contract → preview dates and eligible assets → confirm revision → rounds with required stops → shared visit/report → separate stop decisions → fulfilment and renewal. Asset incidents are independent; a permitted link adds evidence, not another cost. See [5.38](./API.md#api-connected-plans).
 

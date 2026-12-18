@@ -1693,6 +1693,34 @@ export const HI_OPERATIONS: Readonly<Record<string, string>> = {
   'Services per year (optional)': 'प्रति वर्ष सेवाएँ (वैकल्पिक)',
   'The next service date is worked out from the last visit. Until the first visit it shows as Unscheduled.':
     'अगली सेवा तिथि पिछली विज़िट से तय होती है। पहली विज़िट तक यह अनिर्धारित दिखती है।',
+  'The confirmed fixed dates remain unchanged when a visit is late.':
+    'विज़िट देर होने पर भी पुष्टि की गई निश्चित तिथियाँ नहीं बदलतीं।',
+  'Fixed plan': 'निश्चित योजना',
+  'Estimated from visits': 'विज़िट से अनुमान',
+  'This contract uses confirmed fixed service dates.':
+    'यह अनुबंध पुष्टि की गई निश्चित सेवा तिथियों का उपयोग करता है।',
+  'Preview fixed dates': 'निश्चित तिथियों का पूर्वावलोकन',
+  'First service due': 'पहली सेवा देय',
+  'Services per year': 'प्रति वर्ष सेवाएँ',
+  'Notice days': 'सूचना दिन',
+  'Proposed fixed dates': 'प्रस्तावित निश्चित तिथियाँ',
+  'Contract notice deadline: {date}': 'अनुबंध सूचना सीमा: {date}',
+  'Required scope': 'आवश्यक दायरा',
+  'One contract-wide service, not an asset breakdown':
+    'संपत्ति-विभाजन के बिना एक अनुबंध-व्यापी सेवा',
+  'No active linked assets are available for a fixed plan.':
+    'निश्चित योजना के लिए कोई सक्रिय जुड़ी संपत्ति उपलब्ध नहीं है।',
+  'Warranty date is missing.': 'वारंटी की तारीख नहीं है।',
+  'A proposed visit falls inside warranty coverage.':
+    'प्रस्तावित विज़िट वारंटी अवधि के भीतर है।',
+  'No warranty overlap in the proposed dates.':
+    'प्रस्तावित तिथियों में वारंटी का मेल नहीं है।',
+  'Confirm these exact dates and scope? A late visit will not move them.':
+    'इन सटीक तिथियों और दायरे की पुष्टि करें? देर से विज़िट उन्हें नहीं बदलेगी।',
+  'Confirm fixed plan': 'निश्चित योजना की पुष्टि करें',
+  'Reason (Optional)': 'कारण (वैकल्पिक)',
+  'Set Fixed Service Plan': 'निश्चित सेवा योजना तय करें',
+  'The fixed service plan was confirmed.': 'निश्चित सेवा योजना की पुष्टि हो गई।',
   'AMC type:': 'AMC प्रकार:',
   'Asset type:': 'संपत्ति प्रकार:',
   'Services per year:': 'प्रति वर्ष सेवाएँ:',

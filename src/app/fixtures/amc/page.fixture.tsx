@@ -31,6 +31,10 @@ const UNSCHEDULED = {
   last_visit_date: null,
   next_service_date: null,
   service_overdue: false,
+  schedule_mode: 'estimated',
+  fixed_plan_id: null,
+  notice_days: null,
+  notice_deadline: null,
 } satisfies Partial<AmcContract>;
 /** Mirrors the database rule: next service = last visit + round(365 / services per year) days. */
 function withSchedule(contract: AmcContract, visits: AmcVisit[]): AmcContract {
