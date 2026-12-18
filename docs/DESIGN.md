@@ -1131,6 +1131,35 @@ P42.5's draft, approval and change screens and P41.3's comparison, cash-flow, do
 
 **All three phases.** Reuse Holo controls, existing list filters, local dates, rupee formatting and English/Hindi catalogues. Show loading, empty with first permitted action, filtered-empty with clear filters, denied, disabled, read-only, source unavailable, stale and retryable failures with a reference. Preserve unsaved input on recoverable errors. Confirm success persistently with the saved record; after a timeout verify before offering retry. Check 320px stacked rows, desktop, dark theme, 200% text, keyboard focus and return, announced errors/status and non-colour cues. No new navigation tab.
 
+<a id="design-verified-repairs"></a>
+
+### 12.33 Complaint to verified repair (planned, [D-114](./PRD.md#d-114))
+
+- **Requests → Repair.** Admin sees related reports, current responsibility, quote revisions, work done and next required check. Keep shared report threads separate. Show a pause and the remaining work needing agreement on payer change. Show each labour, stock and invoice source with its date and net amount, “Unknown” or “Not checked”; never imply a private quote will appear on a society bill.
+- **Household timeline.** Show who can participate, who took the last step and what is next. Continuing owners and tenants can invite a new household member to future steps and separately grant or revoke family spending permission. Show the history boundary before inviting. Show changed amounts side by side, a personal responsibility confirmation and the extra adult declaration for family. On conflicting replies show the saved result and a way to report a problem.
+- **Visit and check.** Confirm a window separately from creating a guest pass. Label a superseded pass unusable. Show promised checkpoints, each attempt, defects and final check. Give supervisors a limited common-work queue in Rounds, separate from inspection rechecks. Explain why self-verification is unavailable. Show reminder and attempted contact evidence for an unverified end, never a success badge. Show warranty dates and preserved private history only to authorised viewers.
+
+<a id="design-payment-corrections"></a>
+
+### 12.34 Payment investigation and decisions (planned, [D-115](./PRD.md#d-115))
+
+- **A — Unit ledger.** Follow a receipt through original and later bills, unused credit, plan, books, periods and reconciliation. Separate actual from proposed effects. Show missing evidence and closed months explicitly. No save or posting control.
+- **B — Correction preview.** Admin sees before/after amounts, flat, effective date, reversal, replacement, books and any blocked steps. Require reason, reference and confirmation. Mark the original receipt corrected without rewriting it. Each household sees only its side. Committee trace works with alerts off. Label the optional committee alert separately from approval.
+- **C — Pay and review.** Separate Reported, Received, Deposited, Awaiting bank check, Cleared and ended-without-credit outcomes. Show cheque date, handover, each deposit, bank outcome and admin confirmation distinctly. “Deposit date unknown” needs follow-up, not a guessed date or a block on evidenced clearance. Display unpaid, temporarily protected and uncovered amounts, not a paid badge. Day seven says “Check bank statement”, not “Bounced”. Show duplicate warnings, overlapping payments and excess credit before clearance.
+- **C — Return or retry ([D-117](./PRD.md#d-117)).** Show bank reason and date separately from who was responsible. Offer the admin a repeat deposit on the same cheque, a documented replacement deadline for bank/society delay, payer failure or review if unclear. Show the household the deadline, protected amount and earliest charge date without exposing internal evidence. A missed-charge preview shows each period, rule, charge already made and difference. Show “Charges need review” separately from the confirmed bank outcome.
+- **C — Interest settings.** Require a society decision reference (for example “AGM resolution 4”) with the effective date for a new or changed interest rule. Show prior entries without a reference as “Not recorded”. Keep the existing warning and do not request accountant or lawyer approval.
+- **D — Waiver or cancellation.** Show direct versus independent approval before submission, pending reviewer, changed balance and rejection reason. No eligible reviewer means waiting, not an override. Explain that forgiveness is not payment correction. Both admin switches start off; pending requests stay visible after switch-off.
+
+<a id="design-maintenance-rates"></a>
+
+### 12.35 Explainable maintenance (planned, [D-116](./PRD.md#d-116))
+
+- **Budget → Compare.** Show the recoverable portion of each head, reserves, offsets, surplus already used and remaining months. Compare up to three named alternatives with current amounts, stacked by flat on phones. Show the impact of exemptions, available funding, largest-remainder adjustments and any unmatched amount. Label provisional occupancy, missing area and stale budget separately.
+- **Billing → Future rates.** Separate “Record approval”, “Prepare rates”, “Inform households” and existing manual bill generation. Show affected charge types, first and last month, changed units and blockers. Offer in-app announcement or outside communication with coverage attestation. Neither says residents read it. Expiry compares the old setup, adopted rate and current ordinary setup; never preselect a return. For a partly billed month show the first safe revision month.
+- **My bills.** Show the adopted explanation and own calculation with the bill, including basis, rounding, exemption and effective dates. Keep arrears, credits and usage separate. Outside communication needs no second announcement. Suppress other units, private references and unshared budget details; direct permitted readers to the existing budget actuals.
+
+**12.33–12.35 shared states.** Use existing Holo controls, English/Hindi labels and local dates. Cover loading, empty, filtered-empty, invalid, disabled, read-only, permission loss, stale, timeout, error with reference and persistent success. Retain safe inputs on retry, reload the current decision before resubmitting and remove restricted content on lost access. Test 320px and desktop, 200% text, dark mode, keyboard, focus return, announced changes and non-colour labels.
+
 ## 13. Iconography and Imagery
 
 - One icon library, **Remix Icon** (`@remixicon/react`, DD-15, implemented locally in P62.14 on 2026-12-02), line style, 24px default (20px in chips and small tiles, 28px on guard tiles). No filled/line mixing. Module icons come only from `MODULE_VISUALS` in `src/components/ui/module-icon.tsx`; `lucide-react` is removed. Remix Icon's licence allows app use but not logos or brand marks, so the DD-07 mark stays as is.
