@@ -7,6 +7,7 @@ import {
   cancelSosAction,
   closeSosAction,
   raiseSosAction,
+  recordSosContactCheckAction,
   saveSosContactAction,
   saveSosSettingsAction,
 } from '@/app/(resident)/sos/actions';
@@ -49,6 +50,7 @@ export type SosActions = {
   settings: ModuleFormAction;
   saveContact: ModuleFormAction;
   archiveContact: ModuleFormAction;
+  recordContactCheck: ModuleFormAction;
 };
 
 export const DEFAULT_SOS_ACTIONS: SosActions = {
@@ -60,6 +62,7 @@ export const DEFAULT_SOS_ACTIONS: SosActions = {
   settings: saveSosSettingsAction,
   saveContact: saveSosContactAction,
   archiveContact: archiveSosContactAction,
+  recordContactCheck: recordSosContactCheckAction,
 };
 
 const PAGE_SIZE = z.union([
@@ -185,9 +188,20 @@ export function SosContactsCard({
                   className="flex min-h-12 items-center justify-between gap-space-3 rounded-md border border-rule-strong px-space-4 py-space-2 hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <span className="text-body-strong">{contact.label}</span>
-                  <span className="text-body text-danger">
-                    <span className="sr-only">{t('Call ')}</span>
-                    {contact.phone}
+                  <span className="grid justify-items-end">
+                    <span className="text-body text-danger">
+                      <span className="sr-only">{t('Call ')}</span>
+                      {contact.phone}
+                    </span>
+                    <span className="text-caption text-ink-muted">
+                      {contact.readiness === 'never_checked'
+                        ? t('Never checked')
+                        : contact.readiness === 'stale'
+                          ? t('Check is stale')
+                          : contact.readiness === 'passed'
+                            ? t('Checked')
+                            : t('Needs attention')}
+                    </span>
                   </span>
                 </a>
               </li>
@@ -339,11 +353,36 @@ export function SosWorkspaceView({
       </Section>
       <SosContactsCard contacts={workspace.contacts} />
       {audience === 'management' &&
+      !workspace.can_manage &&
+      workspace.readiness_history.length > 0 ? (
+        <Card title={t('Readiness check history')}>
+          <ul className="grid gap-space-2">
+            {workspace.readiness_history.map((check) => (
+              <li className="text-body" key={check.id}>
+                {check.contact_label} · {check.checked_on} ·{' '}
+                {t(check.result === 'passed' ? 'Passed' : 'Needs attention')}
+                {check.checked_by_name ? ` · ${check.checked_by_name}` : null}
+                {check.private_note ? (
+                  <p className="text-caption text-ink-muted">
+                    {check.private_note}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
+      {audience === 'management' &&
       workspace.can_manage &&
       workspace.can_edit_settings !== false ? (
         <div className="grid gap-space-5 expanded:grid-cols-2">
           <SosSettingsForm workspace={workspace} action={actions.settings} />
-          <SosContactManager contacts={workspace.contacts} actions={actions} />
+          <SosContactManager
+            actions={actions}
+            contacts={workspace.contacts}
+            fallback={workspace.fallback_readiness}
+            history={workspace.readiness_history}
+          />
         </div>
       ) : null}
       <Section

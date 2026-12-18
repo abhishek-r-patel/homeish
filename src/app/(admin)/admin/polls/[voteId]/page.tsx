@@ -19,6 +19,8 @@ import {
 } from '@/modules/poll/server/poll-read-operations';
 import { loadPollPage } from '@/modules/poll/server/page-access';
 import { z } from 'zod';
+import { getManagerPollAdvisoryResponse } from '@/modules/poll/server/advisory-responses';
+import { PollAdvisoryResponseManager } from '@/modules/poll/components/advisory-response';
 
 export const metadata = {
   title: 'Poll Details | Homeish',
@@ -50,11 +52,14 @@ export default async function AdminPollDetailPage({
       detail.vote.status === 'completed';
     const hasResults =
       detail.vote.status === 'active' || detail.vote.status === 'completed';
-    const [participation, results] = await Promise.all([
+    const [participation, results, advisory] = await Promise.all([
       hasOpened ? getPollParticipation(voteId) : null,
       hasResults ? getPollResults(voteId) : null,
+      detail.vote.status === 'completed' && detail.vote.votingType === 'public'
+        ? getManagerPollAdvisoryResponse(voteId)
+        : null,
     ]);
-    return { detail, participation, results };
+    return { detail, participation, results, advisory };
   });
   if (result.state) {
     return (
@@ -66,11 +71,20 @@ export default async function AdminPollDetailPage({
     );
   }
   return (
-    <PollAdminDetailView
-      detail={result.data.detail}
-      participation={result.data.participation}
-      results={result.data.results}
-      actions={actions}
-    />
+    <section className="grid min-w-0 gap-space-5">
+      <PollAdminDetailView
+        detail={result.data.detail}
+        participation={result.data.participation}
+        results={result.data.results}
+        actions={actions}
+      />
+      {result.data.advisory ? (
+        <PollAdvisoryResponseManager
+          canPublish={result.data.advisory.canPublish}
+          response={result.data.advisory.response}
+          voteId={voteId}
+        />
+      ) : null}
+    </section>
   );
 }

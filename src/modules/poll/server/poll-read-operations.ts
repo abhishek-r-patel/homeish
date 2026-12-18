@@ -19,6 +19,7 @@ import {
   pollSettingsSchema,
 } from '../schemas/validation';
 import { callPollRpc, getPollContext, type PollPermission } from './poll-rpc';
+import { getPollAdvisoryResponse } from './advisory-responses';
 
 export async function getPollMemberList() {
   const { context, societyId } = await getPollContext('poll:vote');
@@ -108,13 +109,27 @@ export async function getPollResults(voteId: unknown) {
   authorizeRequest(context, { moduleKey: 'poll', permission });
   if (!context.societyId) throw new AppError('FORBIDDEN');
   const values = parseModuleInput(pollVoteInputSchema, { voteId });
-  return callPollRpc(
+  const results = await callPollRpc(
     context,
     'poll_results_get',
     { p_society_id: context.societyId, p_vote_id: values.voteId },
-    pollResultsSchema,
+    pollResultsSchema.extend({
+      advisoryResponse: pollResultsSchema.shape.advisoryResponse.default(null),
+    }),
     'Could not load poll results. Refresh and retry.',
   );
+  const advisory = await getPollAdvisoryResponse(values.voteId);
+  return {
+    ...results,
+    advisoryResponse:
+      advisory?.status === 'published' && advisory.released_at
+        ? {
+            text: advisory.text,
+            releasedAt: advisory.released_at,
+            status: 'published' as const,
+          }
+        : null,
+  };
 }
 
 export async function getPollParticipation(voteId: unknown) {

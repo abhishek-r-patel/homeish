@@ -8,6 +8,7 @@ import {
   sosAlertInputSchema,
   sosCloseInputSchema,
   sosContactArchiveInputSchema,
+  sosContactCheckInputSchema,
   sosContactInputSchema,
   sosRaiseInputSchema,
   sosSettingsInputSchema,
@@ -71,6 +72,9 @@ const INITIAL_CONTACTS: SosContact[] = [
   phone,
   sort_order: (index + 1) * 10,
   archived: false,
+  revision: 1,
+  readiness: 'passed',
+  checked_on: '2026-11-10',
 }));
 
 function input(data: FormData): unknown {
@@ -234,6 +238,11 @@ function SosFixtureContent() {
       offset,
     },
     contacts: role === 'admin' ? contacts : contacts.filter((c) => !c.archived),
+    fallback_readiness: {
+      checked_on: '2026-11-10',
+      readiness: 'passed',
+    },
+    readiness_history: [],
   };
   const bannerAlerts: SosBannerAlert[] = open
     .filter((alert) => !dismissed.includes(alert.id))
@@ -367,6 +376,11 @@ function SosFixtureContent() {
           phone: value.phone,
           sort_order: value.sortOrder,
           archived: false,
+          revision:
+            (current.find(({ id }) => id === value.contactId)?.revision ?? 0) +
+            1,
+          readiness: 'never_checked',
+          checked_on: null,
         };
         const next = value.contactId
           ? current.map((contact) =>
@@ -395,6 +409,24 @@ function SosFixtureContent() {
           ? 'Contact archived.'
           : 'Contact restored.',
       };
+    },
+    recordContactCheck: async (data) => {
+      const parsed = sosContactCheckInputSchema.safeParse(input(data));
+      if (!parsed.success) return invalid(parsed.error);
+      if (parsed.data.contactId) {
+        setContacts((current) =>
+          current.map((contact) =>
+            contact.id === parsed.data.contactId
+              ? {
+                  ...contact,
+                  readiness: parsed.data.result,
+                  checked_on: parsed.data.checkedOn,
+                }
+              : contact,
+          ),
+        );
+      }
+      return { ok: true, message: 'Readiness check saved.' };
     },
   };
 

@@ -95,4 +95,39 @@ export const HI_NOTICE_FOLLOWUP = {
   'Acknowledgements Outstanding': 'बाकी पावतियाँ',
   'Open current-version requests for tracked notices this month.':
     'इस महीने की ट्रैक की गई सूचनाओं के वर्तमान संस्करणों की खुली पावती।',
+  'Non-binding advisory response': 'गैर-बाध्यकारी परामर्श उत्तर',
+  'This is separate from poll results. It is shown only to people still allowed to view those results.':
+    'यह सर्वे परिणामों से अलग है। इसे केवल उन्हीं लोगों को दिखाया जाता है जिन्हें परिणाम देखने की अनुमति है।',
+  'Withdraw this published advisory response?':
+    'यह प्रकाशित परामर्श उत्तर वापस लें?',
+  'Withdraw advisory response': 'परामर्श उत्तर वापस लें',
+  'Save advisory draft': 'परामर्श मसौदा सहेजें',
+  'Advisory response': 'परामर्श उत्तर',
+  'Publish this non-binding advisory response?':
+    'यह गैर-बाध्यकारी परामर्श उत्तर प्रकाशित करें?',
+  'Publish advisory response': 'परामर्श उत्तर प्रकाशित करें',
+  'Society advisory response': 'समिति का परामर्श उत्तर',
+  'Non-binding. This does not change the poll result.':
+    'गैर-बाध्यकारी। इससे सर्वे का परिणाम नहीं बदलता।',
+  'Advisory draft saved.': 'परामर्श मसौदा सहेजा गया।',
+  'Non-binding advisory response published.':
+    'गैर-बाध्यकारी परामर्श उत्तर प्रकाशित किया गया।',
+  'Advisory response withdrawn.': 'परामर्श उत्तर वापस लिया गया।',
+  'Never checked': 'कभी जाँच नहीं हुई',
+  'Checked {date}, now stale': '{date} को जाँचा, अब पुराना है',
+  'Checked {date}, passed': '{date} को जाँचा, पास',
+  'Checked {date}, needs attention': '{date} को जाँचा, ध्यान चाहिए',
+  'Check is stale': 'जाँच पुरानी है',
+  Checked: 'जाँचा',
+  'Needs attention': 'ध्यान चाहिए',
+  Passed: 'पास',
+  'Society fallback procedure': 'समिति की वैकल्पिक प्रक्रिया',
+  'Last checked {date}: {result}': 'अंतिम जाँच {date}: {result}',
+  Stale: 'पुराना',
+  'Readiness check history': 'तैयारी जाँच इतिहास',
+  'Record contact check': 'संपर्क जाँच दर्ज करें',
+  'Record fallback check': 'वैकल्पिक प्रक्रिया की जाँच दर्ज करें',
+  'Checked on': 'जाँच की तारीख',
+  'Check result': 'जाँच परिणाम',
+  'Internal note (Optional)': 'आंतरिक टिप्पणी (वैकल्पिक)',
 } as const;

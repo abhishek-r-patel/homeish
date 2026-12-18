@@ -846,6 +846,8 @@ export const HI_OPERATIONS: Readonly<Record<string, string>> = {
   'SOS closed.': 'SOS बंद कर दिया गया है।',
   'SOS recipients saved.': 'SOS पाने वालों को सहेज दिया गया है।',
   'Emergency contact saved.': 'आपातकालीन संपर्क सहेज दिया गया है।',
+  'Emergency contact readiness check saved.':
+    'आपातकालीन संपर्क की तैयारी जाँच सहेजी गई।',
   'Emergency contact updated.': 'आपातकालीन संपर्क बदल दिया गया है।',
   'Alert dismissed.': 'अलर्ट हटा दिया गया है।',
   'Staff entry recorded.': 'कर्मचारी का प्रवेश दर्ज हो गया है।',

@@ -784,6 +784,100 @@ describe.skipIf(!hasDatabase)('database emergency SOS', () => {
       label: 'Police',
       archived: true,
     });
+    const readiness = async (user: string) =>
+      (
+        await run<{ data: Record<string, unknown> }>(
+          user,
+          'select public.sos_contact_readiness_get($1) as data',
+          [f.societyId],
+        )
+      )[0]!.data;
+    const beforeCheck = await readiness('resA');
+    const hospitalReadiness = (
+      beforeCheck.contacts as {
+        id: string;
+        revision: number;
+        readiness: string;
+      }[]
+    ).find(({ id }) => id === hospitalId)!;
+    expect(hospitalReadiness.readiness).toBe('never_checked');
+    await run(
+      'admin',
+      `select public.sos_contact_check_record(
+         $1, $2, $3, (now() at time zone 'Asia/Kolkata')::date,
+         'passed', 'Private internal note', 'check-contact'
+       )`,
+      [f.societyId, hospitalId, hospitalReadiness.revision],
+    );
+    const residentReadiness = await readiness('resA');
+    expect(
+      (
+        residentReadiness.contacts as {
+          id: string;
+          readiness: string;
+        }[]
+      ).find(({ id }) => id === hospitalId)?.readiness,
+    ).toBe('passed');
+    expect(residentReadiness.history).toEqual([]);
+    expect(JSON.stringify(residentReadiness)).not.toContain(
+      'Private internal note',
+    );
+    await run(
+      'admin',
+      `select public.sos_contact_save(
+         $1, $2, 'City Hospital ER', '+91 22 1234-9999', 5, $3,
+         'sos-contact-revision'
+       )`,
+      [f.societyId, hospitalId, hospitalReadiness.revision],
+    );
+    const afterPhoneChange = await readiness('resA');
+    expect(
+      (
+        afterPhoneChange.contacts as {
+          id: string;
+          revision: number;
+          readiness: string;
+        }[]
+      ).find(({ id }) => id === hospitalId),
+    ).toMatchObject({
+      revision: hospitalReadiness.revision + 1,
+      readiness: 'never_checked',
+    });
+    await run(
+      'admin',
+      `select public.sos_contact_check_record(
+         $1, $2, $3,
+         ((now() at time zone 'Asia/Kolkata')::date - 91)::date,
+         'passed', null, 'check-stale'
+       )`,
+      [f.societyId, hospitalId, hospitalReadiness.revision + 1],
+    );
+    const staleReadiness = await readiness('resA');
+    expect(
+      (
+        staleReadiness.contacts as {
+          id: string;
+          readiness: string;
+        }[]
+      ).find(({ id }) => id === hospitalId)?.readiness,
+    ).toBe('stale');
+    await run(
+      'admin',
+      `select public.sos_contact_check_record(
+         $1, null, null, (now() at time zone 'Asia/Kolkata')::date,
+         'needs_attention', 'Fallback note', 'check-fallback'
+       )`,
+      [f.societyId],
+    );
+    const managerReadiness = await readiness('committee');
+    expect(managerReadiness.history).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          target_type: 'fallback',
+          private_note: 'Fallback note',
+        }),
+      ]),
+    );
     const audit = await db.asSuperuser(async (client) =>
       (
         await client.query<{ action: string }>(
@@ -795,6 +889,9 @@ describe.skipIf(!hasDatabase)('database emergency SOS', () => {
       'sos.contact.create',
       'sos.contact.update',
       'sos.contact.archive',
+      'sos.contact_check_record',
+      'sos.contact.update',
+      'sos.contact_check_record',
     ]);
   });
 });

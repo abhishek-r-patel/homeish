@@ -1647,6 +1647,8 @@ How to read it:
 | `poll` | `poll:vote` | – | – | – | – | ✓ |
 | `poll` | `poll:list` | ✓ | ✓ | – | – | – |
 | `poll` | `poll:manage` | ✓ | – | – | – | – |
+| `poll` | `poll:advisory_response:draft` | ✓ | ✓ | – | – | – |
+| `poll` | `poll:advisory_response:publish` | ✓ | – | – | – | – |
 | `meeting` | `meeting:attend` | – | – | – | – | ✓ |
 | `meeting` | `meeting:list` | ✓ | ✓ | – | – | – |
 | `meeting` | `meeting:minutes` | ✓ | ✓ | – | – | – |

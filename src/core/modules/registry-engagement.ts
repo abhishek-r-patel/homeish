@@ -213,6 +213,8 @@ export const EngagementModules: Readonly<
       'poll:vote': ['resident'],
       'poll:list': ['admin', 'committee'],
       'poll:manage': ['admin'],
+      'poll:advisory_response:draft': ['admin', 'committee'],
+      'poll:advisory_response:publish': ['admin'],
     },
     settingsAccess: {
       tenant_voting_default: 'admin',

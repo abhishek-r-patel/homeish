@@ -12,6 +12,7 @@ import { SelectInput } from '@/components/ui/select-input';
 import { TextInput } from '@/components/ui/text-input';
 import {
   SOS_RESIDENT_SCOPES,
+  sosContactCheckInputSchema,
   sosContactInputSchema,
   sosSettingsInputSchema,
   type SosContact,
@@ -124,6 +125,7 @@ function SosContactForm({
           label: String(form.get('label') ?? ''),
           phone: String(form.get('phone') ?? ''),
           sortOrder: Number(form.get('sortOrder') ?? nextOrder),
+          expectedRevision: contact?.revision ?? null,
         })
       }
     >
@@ -161,9 +163,13 @@ function SosContactForm({
 
 export function SosContactManager({
   contacts,
+  fallback,
+  history,
   actions,
 }: {
   contacts: readonly SosContact[];
+  fallback: SosWorkspace['fallback_readiness'];
+  history: SosWorkspace['readiness_history'];
   actions: SosActions;
 }) {
   const { translate: t } = useUiTranslator();
@@ -231,11 +237,31 @@ export function SosContactManager({
                   </Button>
                 </div>
               </div>
+              <p className="text-caption text-ink-muted">
+                {t(
+                  contact.readiness === 'never_checked'
+                    ? 'Never checked'
+                    : contact.readiness === 'stale'
+                      ? 'Checked {date}, now stale'
+                      : contact.readiness === 'passed'
+                        ? 'Checked {date}, passed'
+                        : 'Checked {date}, needs attention',
+                  {
+                    date: contact.checked_on ?? t('Not available'),
+                  },
+                )}
+              </p>
               {editing === contact.id ? (
                 <SosContactForm
                   contact={contact}
                   action={actions.saveContact}
                   nextOrder={nextOrder}
+                />
+              ) : null}
+              {!contact.archived ? (
+                <SosContactReadinessForm
+                  action={actions.recordContactCheck}
+                  contact={contact}
                 />
               ) : null}
             </li>
@@ -246,7 +272,118 @@ export function SosContactManager({
           <h3 className="text-body-strong">{t('Add a Contact')}</h3>
           <SosContactForm action={actions.saveContact} nextOrder={nextOrder} />
         </section>
+        <section className="grid gap-space-2 border-t border-rule pt-space-4">
+          <h3 className="text-body-strong">
+            {t('Society fallback procedure')}
+          </h3>
+          <p className="text-caption text-ink-muted">
+            {fallback?.checked_on
+              ? t('Last checked {date}: {result}', {
+                  date: fallback.checked_on,
+                  result: t(
+                    fallback.readiness === 'passed'
+                      ? 'Passed'
+                      : fallback.readiness === 'needs_attention'
+                        ? 'Needs attention'
+                        : 'Stale',
+                  ),
+                })
+              : t('Never checked')}
+          </p>
+          <SosContactReadinessForm action={actions.recordContactCheck} />
+        </section>
+        {history.length > 0 ? (
+          <section className="grid gap-space-2 border-t border-rule pt-space-4">
+            <h3 className="text-body-strong">{t('Readiness check history')}</h3>
+            <ul className="grid gap-space-2">
+              {history.map((check) => (
+                <li className="text-body" key={check.id}>
+                  {check.contact_label} · {check.checked_on} ·{' '}
+                  {t(check.result === 'passed' ? 'Passed' : 'Needs attention')}
+                  {check.checked_by_name ? ` · ${check.checked_by_name}` : null}
+                  {check.private_note ? (
+                    <p className="text-caption text-ink-muted">
+                      {check.private_note}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </Card>
+  );
+}
+
+function SosContactReadinessForm({
+  action,
+  contact,
+}: {
+  action: ModuleFormAction;
+  contact?: SosContact;
+}) {
+  const { translate: t } = useUiTranslator();
+  const id = useId();
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+  return (
+    <ModuleActionForm
+      action={action}
+      input={(form) =>
+        sosContactCheckInputSchema.parse({
+          contactId: contact?.id ?? null,
+          expectedRevision: contact?.revision ?? null,
+          checkedOn: String(form.get('checkedOn') ?? today),
+          result: String(form.get('result') ?? ''),
+          privateNote: String(form.get('privateNote') ?? '').trim() || null,
+        })
+      }
+      submitLabel={t(
+        contact ? 'Record contact check' : 'Record fallback check',
+      )}
+    >
+      <div className="grid gap-space-3 medium:grid-cols-2">
+        <label className="grid gap-space-1" htmlFor={`${id}-date`}>
+          <span className="text-body-strong">{t('Checked on')}</span>
+          <input
+            className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
+            defaultValue={today}
+            id={`${id}-date`}
+            max={today}
+            name="checkedOn"
+            required
+            type="date"
+          />
+        </label>
+        <label className="grid gap-space-1" htmlFor={`${id}-result`}>
+          <span className="text-body-strong">{t('Check result')}</span>
+          <select
+            className="min-h-12 rounded-md border border-rule-strong bg-surface px-space-3"
+            id={`${id}-result`}
+            name="result"
+            required
+          >
+            <option value="passed">{t('Passed')}</option>
+            <option value="needs_attention">{t('Needs attention')}</option>
+          </select>
+        </label>
+      </div>
+      <label className="grid gap-space-1" htmlFor={`${id}-note`}>
+        <span className="text-body-strong">
+          {t('Internal note (Optional)')}
+        </span>
+        <textarea
+          className="min-h-24 rounded-md border border-rule-strong bg-surface p-space-3"
+          id={`${id}-note`}
+          maxLength={500}
+          name="privateNote"
+        />
+      </label>
+    </ModuleActionForm>
   );
 }

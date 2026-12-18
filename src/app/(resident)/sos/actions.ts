@@ -11,6 +11,7 @@ import {
   closeSos,
   dismissSosAlert,
   raiseSos,
+  recordSosContactCheck,
   saveSosContact,
   saveSosSettings,
   setSosContactArchived,
@@ -70,6 +71,13 @@ export async function archiveSosContactAction(form: FormData) {
     await setSosContactArchived(readModuleActionInput(form), requestId);
     return 'Emergency contact updated.';
   });
+}
+
+export async function recordSosContactCheckAction(form: FormData) {
+  return runServerAction('/admin/sos', async (requestId) => ({
+    data: await recordSosContactCheck(readModuleActionInput(form), requestId),
+    message: 'Emergency contact readiness check saved.',
+  }));
 }
 
 export async function dismissSosAlertAction(form: FormData) {

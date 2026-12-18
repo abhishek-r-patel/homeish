@@ -204,6 +204,7 @@ function result(
             ],
           }))
         : null,
+    advisoryResponse: null,
   };
 }
 
