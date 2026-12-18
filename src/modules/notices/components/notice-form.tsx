@@ -85,6 +85,10 @@ export function NoticeForm({
   const [selectedBlockIds, setSelectedBlockIds] = useState(
     notice?.blocks.map(({ id }) => id) ?? [],
   );
+  const [previewTitle, setPreviewTitle] = useState(notice?.title ?? '');
+  const [previewBody, setPreviewBody] = useState(notice?.body ?? '');
+  const [previewTitleHi, setPreviewTitleHi] = useState(notice?.title_hi ?? '');
+  const [previewBodyHi, setPreviewBodyHi] = useState(notice?.body_hi ?? '');
   const today = IST_DATE.format(new Date());
   const published = notice?.status === 'published';
   const [postMode, setPostMode] = useState<PostMode>(
@@ -136,6 +140,10 @@ export function NoticeForm({
         const content = {
           title: String(formData.get('title') ?? ''),
           body: String(formData.get('body') ?? ''),
+          titleHi: String(formData.get('titleHi') ?? '').trim() || null,
+          bodyHi: String(formData.get('bodyHi') ?? '').trim() || null,
+          acknowledgementRequested:
+            formData.get('acknowledgementRequested') === 'on',
           audience,
           blockIds:
             audience === 'blocks'
@@ -221,11 +229,12 @@ export function NoticeForm({
         {t('Title')}
         <input
           className={fieldClass}
-          defaultValue={notice?.title}
           id="notice-title"
           maxLength={120}
           name="title"
+          onChange={(event) => setPreviewTitle(event.currentTarget.value)}
           required
+          value={previewTitle}
         />
       </label>
       <label
@@ -235,13 +244,77 @@ export function NoticeForm({
         {t('Notice')}
         <textarea
           className="min-h-40 rounded-md border border-rule-strong bg-surface p-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus"
-          defaultValue={notice?.body}
           id="notice-body"
           maxLength={5000}
           name="body"
+          onChange={(event) => setPreviewBody(event.currentTarget.value)}
           required
+          value={previewBody}
         />
       </label>
+      <fieldset className="grid min-w-0 gap-space-2 rounded-md border border-rule p-space-3">
+        <legend className="px-space-1 text-body-strong">
+          {t('Hindi copy (Optional)')}
+        </legend>
+        <p className="text-caption text-ink-muted">
+          {t('Add both fields to let residents read the notice in Hindi.')}
+        </p>
+        <label
+          className="grid min-w-0 gap-space-1 text-body-strong"
+          htmlFor="notice-title-hi"
+        >
+          {t('Hindi title')}
+          <input
+            className={fieldClass}
+            id="notice-title-hi"
+            maxLength={120}
+            name="titleHi"
+            onChange={(event) => setPreviewTitleHi(event.currentTarget.value)}
+            value={previewTitleHi}
+          />
+        </label>
+        <label
+          className="grid min-w-0 gap-space-1 text-body-strong"
+          htmlFor="notice-body-hi"
+        >
+          {t('Hindi notice')}
+          <textarea
+            className="min-h-32 rounded-md border border-rule-strong bg-surface p-space-3 text-body focus-visible:outline-2 focus-visible:outline-focus"
+            id="notice-body-hi"
+            maxLength={5000}
+            name="bodyHi"
+            onChange={(event) => setPreviewBodyHi(event.currentTarget.value)}
+            value={previewBodyHi}
+          />
+        </label>
+      </fieldset>
+      <div className="grid gap-space-3 rounded-md border border-rule bg-surface-sunken p-space-3">
+        <p className="text-body-strong">{t('Notice preview')}</p>
+        <div className="grid gap-space-2 rounded-md bg-surface p-space-3">
+          <p className="text-caption text-ink-muted">{t('English')}</p>
+          <p className="break-words text-title font-semibold">
+            {previewTitle || t('Add a title to preview it here.')}
+          </p>
+          <p className="whitespace-pre-wrap break-words text-body">
+            {previewBody || t('Add the notice text to preview it here.')}
+          </p>
+        </div>
+        {previewTitleHi || previewBodyHi ? (
+          <div className="grid gap-space-2 rounded-md bg-surface p-space-3">
+            <p className="text-caption text-ink-muted">{t('Hindi')}</p>
+            <p className="break-words text-title font-semibold">
+              {previewTitleHi || t('Add a Hindi title.')}
+            </p>
+            <p className="whitespace-pre-wrap break-words text-body">
+              {previewBodyHi || t('Add the Hindi notice text.')}
+            </p>
+          </div>
+        ) : (
+          <p className="text-caption text-ink-muted">
+            {t('No Hindi copy supplied. Residents will see English.')}
+          </p>
+        )}
+      </div>
       <fieldset className="grid min-w-0 gap-space-2 border-0 p-0">
         <legend className="text-body-strong">{t('Who Should See It?')}</legend>
         {(
@@ -302,6 +375,20 @@ export function NoticeForm({
         blockIds={selectedBlockIds}
         scheduled={postMode === 'schedule'}
       />
+      <label className="flex min-h-12 items-start gap-space-2 text-body-strong">
+        <input
+          className="mt-space-1"
+          defaultChecked={notice?.acknowledgement_requested ?? false}
+          name="acknowledgementRequested"
+          type="checkbox"
+        />
+        <span className="grid gap-space-1">
+          <span>{t('Ask residents to acknowledge')}</span>
+          <span className="text-caption font-normal text-ink-muted">
+            {t('Acknowledging confirms this version was seen, not agreed to.')}
+          </span>
+        </span>
+      </label>
       <div className="grid min-w-0 gap-space-1">
         <DatePicker
           helpText={t('Residents stop seeing the notice after this day ends.')}

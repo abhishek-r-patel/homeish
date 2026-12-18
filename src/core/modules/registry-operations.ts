@@ -97,6 +97,7 @@ export const OperationsModules: Readonly<
       'notice:plan': ['admin'],
       'notice:propose_plan': ['committee'],
       'notice:archive': ['admin', 'committee'],
+      'notice:acknowledge': ['resident'],
     },
     settingsAccess: emptySettingsAccess,
     settingsSchema: emptySettingsSchema,

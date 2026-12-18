@@ -1592,6 +1592,7 @@ How to read it:
 | `notice` | `notice:plan` | ✓ | – | – | – | – |
 | `notice` | `notice:propose_plan` | – | ✓ | – | – | – |
 | `notice` | `notice:archive` | ✓ | ✓ | – | – | – |
+| `notice` | `notice:acknowledge` | – | – | – | – | ✓ |
 | `amenity` | `amenity:list` | ✓ | ✓ | – | – | ✓ |
 | `amenity` | `amenity:manage` | ✓ | – | – | – | – |
 | `amenity` | `amenity:book` | ✓ | – | – | – | ✓ |

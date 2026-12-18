@@ -38,6 +38,7 @@ describe('notice board', () => {
       expiresAt: null,
       attachmentPath: null,
     });
+
     expect(
       noticeCreateInputSchema.safeParse({ ...base, audience: 'blocks' })
         .success,
@@ -69,6 +70,34 @@ describe('notice board', () => {
     ).toBe(false);
   });
 
+  it('requires a complete optional Hindi pair and defaults acknowledgement off', () => {
+    const base = {
+      title: 'Water outage',
+      body: 'Tanks will be cleaned on Sunday.',
+      audience: 'all',
+      clientRequestId: folderId,
+    };
+    expect(noticeCreateInputSchema.parse(base)).toMatchObject({
+      titleHi: null,
+      bodyHi: null,
+      acknowledgementRequested: false,
+    });
+    expect(
+      noticeCreateInputSchema.safeParse({
+        ...base,
+        titleHi: 'जल आपूर्ति बंद',
+      }).success,
+    ).toBe(false);
+    expect(
+      noticeCreateInputSchema.safeParse({
+        ...base,
+        titleHi: 'जल आपूर्ति बंद',
+        bodyHi: 'रविवार को टंकी साफ़ होगी।',
+        acknowledgementRequested: true,
+      }).success,
+    ).toBe(true);
+  });
+
   it('accepts notice files only inside the society notice folder', () => {
     const path = `${societyId}/notices/${folderId}/${fileId}.pdf`;
     expect(noticeFileFolder(path, societyId)).toBe(
@@ -93,6 +122,12 @@ describe('notice board', () => {
     expect(hasPermission(['committee'], 'notice', 'notice:create')).toBe(true);
     expect(hasPermission(['admin'], 'notice', 'notice:archive')).toBe(true);
     expect(hasPermission(['resident'], 'notice', 'notice:list')).toBe(true);
+    expect(hasPermission(['resident'], 'notice', 'notice:acknowledge')).toBe(
+      true,
+    );
+    expect(hasPermission(['committee'], 'notice', 'notice:acknowledge')).toBe(
+      false,
+    );
     expect(hasPermission(['resident'], 'notice', 'notice:create')).toBe(false);
     expect(hasPermission(['guard'], 'notice', 'notice:list')).toBe(false);
     expect(

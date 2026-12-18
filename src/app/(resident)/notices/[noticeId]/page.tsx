@@ -5,6 +5,7 @@ import type { Locale } from '@/core/i18n/locale';
 import { translateMessage, type MessageValues } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { NoticeStatusChips } from '@/modules/notices/components/notice-list-item';
+import { NoticeAcknowledgement } from '@/modules/notices/components/acknowledgement';
 import {
   getNoticeDetail,
   markNoticeRead,
@@ -48,7 +49,9 @@ export default async function ResidentNoticeDetailPage({
         <Link className="text-body text-brand underline" href="/notices">
           {t('Back to Notices')}
         </Link>
-        <h1 className="break-words text-title font-semibold">{notice.title}</h1>
+        <h1 className="break-words text-title font-semibold">
+          {locale === 'hi' && notice.title_hi ? notice.title_hi : notice.title}
+        </h1>
         <NoticeStatusChips notice={notice} />
         <p className="text-body text-ink-muted">
           {notice.author_name ?? t('Society office')} ·{' '}
@@ -63,7 +66,7 @@ export default async function ResidentNoticeDetailPage({
       <Card className="min-w-0">
         <div className="grid gap-space-3">
           <p className="whitespace-pre-wrap break-words text-body">
-            {notice.body}
+            {locale === 'hi' && notice.body_hi ? notice.body_hi : notice.body}
           </p>
           {attachmentUrl ? (
             <a
@@ -84,6 +87,12 @@ export default async function ResidentNoticeDetailPage({
           ) : null}
         </div>
       </Card>
+      <NoticeAcknowledgement
+        acknowledgedAt={notice.acknowledged_at}
+        noticeId={notice.id}
+        status={notice.acknowledgement_status}
+        versionId={notice.active_version_id}
+      />
       {canSeeAdminWorkspace ? (
         <Link
           className="text-body text-brand underline"

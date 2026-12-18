@@ -90,6 +90,18 @@ export const noticeSchema = z.object({
   updated_at: timestamp,
   title: z.string(),
   body: z.string(),
+  title_hi: z.string().nullable(),
+  body_hi: z.string().nullable(),
+  acknowledgement_requested: z.boolean(),
+  active_version_id: uuid.nullable(),
+  acknowledgement_status: z.enum([
+    'not_applicable',
+    'not_requested',
+    'outstanding',
+    'acknowledged',
+    'not_required',
+  ]),
+  acknowledged_at: timestamp.nullable(),
   audience: noticeAudienceSchema,
   pinned: z.boolean(),
   expires_at: timestamp.nullable(),
@@ -112,6 +124,10 @@ export const noticeSchema = z.object({
 });
 export type Notice = z.infer<typeof noticeSchema>;
 
+export const noticeAcknowledgeInputSchema = z
+  .object({ noticeId: uuid, versionId: uuid })
+  .strict();
+
 export const noticeDetailSchema = noticeSchema.extend({
   audience_count: z.number().int().nonnegative().optional(),
 });
@@ -130,6 +146,9 @@ const noticeContentShape = {
     .trim()
     .min(1, 'Enter the notice text.')
     .max(NOTICE_BODY_MAX, `Use at most ${NOTICE_BODY_MAX} characters.`),
+  titleHi: z.string().trim().max(NOTICE_TITLE_MAX).nullable().default(null),
+  bodyHi: z.string().trim().max(NOTICE_BODY_MAX).nullable().default(null),
+  acknowledgementRequested: z.boolean().default(false),
   audience: noticeAudienceSchema,
   blockIds: z.array(uuid).max(NOTICE_BLOCKS_MAX).default([]),
   expiresAt: timestamp.nullable().default(null),
@@ -147,11 +166,39 @@ function refineAudience(
       message: 'Choose at least one block.',
     });
   }
+
   if (input.audience !== 'blocks' && input.blockIds.length > 0) {
     context.addIssue({
       code: 'custom',
       path: ['blockIds'],
       message: 'Blocks can be chosen only for a block audience.',
+    });
+  }
+}
+
+function refineHindi(
+  input: { titleHi: string | null; bodyHi: string | null },
+  context: z.RefinementCtx,
+) {
+  if ((input.titleHi === null) !== (input.bodyHi === null)) {
+    context.addIssue({
+      code: 'custom',
+      path: ['bodyHi'],
+      message: 'Add both the Hindi title and notice text, or leave both blank.',
+    });
+  }
+  if (input.titleHi !== null && input.titleHi.length === 0) {
+    context.addIssue({
+      code: 'custom',
+      path: ['titleHi'],
+      message: 'Enter a Hindi title.',
+    });
+  }
+  if (input.bodyHi !== null && input.bodyHi.length === 0) {
+    context.addIssue({
+      code: 'custom',
+      path: ['bodyHi'],
+      message: 'Enter the Hindi notice text.',
     });
   }
 }
@@ -163,7 +210,10 @@ export const noticeCreateInputSchema = z
     clientRequestId: uuid,
   })
   .strict()
-  .superRefine(refineAudience);
+  .superRefine((input, context) => {
+    refineAudience(input, context);
+    refineHindi(input, context);
+  });
 export type NoticeCreateInput = z.input<typeof noticeCreateInputSchema>;
 
 export const noticeUpdateInputSchema = z
@@ -173,7 +223,10 @@ export const noticeUpdateInputSchema = z
     expectedUpdatedAt: timestamp,
   })
   .strict()
-  .superRefine(refineAudience);
+  .superRefine((input, context) => {
+    refineAudience(input, context);
+    refineHindi(input, context);
+  });
 export type NoticeUpdateInput = z.input<typeof noticeUpdateInputSchema>;
 
 export const noticePinInputSchema = z
@@ -196,6 +249,7 @@ export const noticeDraftInputSchema = z
   .strict()
   .superRefine((input, context) => {
     refineAudience(input, context);
+    refineHindi(input, context);
     if (input.postMode === 'schedule' && input.scheduledFor === null) {
       context.addIssue({
         code: 'custom',

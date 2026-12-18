@@ -26,7 +26,8 @@ type NoticePermission =
   | 'notice:manage'
   | 'notice:archive'
   | 'notice:plan'
-  | 'notice:propose_plan';
+  | 'notice:propose_plan'
+  | 'notice:acknowledge';
 
 export async function getContext(
   permission: NoticePermission,
