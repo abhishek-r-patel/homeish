@@ -6,11 +6,9 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-The [P69–P86 acceptance scenarios](./IMPLEMENTATION_PLAN.md#overview-connected) are proposals, not steps in this script or evidence from P67. Add each selected journey here only after its scope is approved and it is available to test. Keep prior results separate from new runs.
+P69–P71 are on beta/TestDB. The synthetic checks below are separate from P67 and are not signed-in beta results or owner acceptance. Follow the [connected workflows plan](./IMPLEMENTATION_PLAN.md#overview-connected) for release evidence; P72–P86 remain proposals.
 
 ## P71B local synthetic verification
-
-Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
 
 | Check       | Synthetic journey                                                                                                | Expected result                                                                                                     |
 | ----------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -20,14 +18,7 @@ Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
 | P71B-LOCAL4 | Use a review Duty and try to accept before a pass, then accept after a pass                                      | Named review is unavailable before the pass and remains independently enforced afterwards                           |
 | P71B-LOCAL5 | Turn inspection push off/on, run catch-up twice, and check English/Hindi at 320px and desktop with axe           | Inbox remains intact, push follows the personal choice, reminders deduplicate, and both layouts pass axe            |
 
-Focused local unit, disposable PostgreSQL and Playwright/axe evidence is
-recorded in the P71 plan notes. No hosted migration, reset or owner acceptance
-is implied by this table.
-
 ## P71A local synthetic verification
-
-Local implementation only, 2026-12-18; not owner acceptance or hosted
-evidence.
 
 | Check       | Synthetic journey                                                                                       | Expected result                                                                                              |
 | ----------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -39,13 +30,7 @@ evidence.
 | P71A-LOCAL6 | Compare one agency worker-day and two attended shifts without creating a bill or deduction              | Both counts are visible and only the selected contract basis feeds the comparison                            |
 | P71A-LOCAL7 | Turn one personal Staff push topic off, run English/Hindi at 320px and desktop with axe                 | Inbox still contains the update; unrelated topics and another user are unchanged; axe passes                 |
 
-Focused local unit, disposable PostgreSQL and Playwright/axe evidence is
-recorded in the P71A plan notes. No hosted migration, reset or owner acceptance
-is implied by this table.
-
 ## P70 local synthetic verification
-
-Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
 
 | Check      | Synthetic journey                                                                   | Expected result                                                              |
 | ---------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -55,8 +40,6 @@ Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
 | P70-LOCAL4 | Start a count, mark one missing and add one unexpected reference, then sign         | Changed lines reconcile; missing/extra investigations exist                  |
 | P70-LOCAL5 | Record visible damage, Keep/Return, household return, food disposal and handback    | Pickup stays blocked until one permitted terminal outcome                    |
 | P70-LOCAL6 | Run at 320px in English and Hindi with keyboard/axe                                 | No accessibility violation; no number appears in Home, URL or push text      |
-
-Focused local unit, disposable PostgreSQL and Playwright/axe evidence is recorded in the P70 status notes; this checklist remains for a later owner walkthrough.
 
 ## P69 local synthetic verification
 

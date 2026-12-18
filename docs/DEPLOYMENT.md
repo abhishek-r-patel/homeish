@@ -19,7 +19,9 @@ Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 | Beta demo   | `beta-homeish` | `beta`     | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
 | Public demo | `demo-homeish` | `main`     | `homeish-demo`                         | `staging`             | `demo`           | Synthetic, resettable        |
 
-**Opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project. `homeish-testdb` was resumed for P69–P71 on 2026-12-18 after PR #44 passed all required checks. The 31 forward migrations applied successfully; types matched, integrity checks passed and beta health returned 200. Live and public demo remain active. CI is independent because it uses its own PostgreSQL.
+**Public demo opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project.
+
+**Last verified beta/TestDB release (2026-12-18):** PR #44 passed all required checks and merged to beta while TestDB was unavailable. The owner resumed TestDB and separately approved applying the 31 forward migrations. Types matched, integrity checks passed and beta health returned 200. This is not a signed-in walkthrough or owner acceptance. Keep the migration-before-code order below for future rollouts. CI uses its own PostgreSQL.
 
 **Demo setup (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
 
@@ -31,13 +33,13 @@ Merging to `beta` updates beta and the beta demo; merging to `main` updates the 
 **Addresses (checked 2026-11-25):** Vercel refuses new nested free addresses (`demo.homeish.vercel.app` and `beta.demo-homeish.vercel.app` were both refused, even on the owning project), so every address is a flat `-homeish.vercel.app` name until a custom domain exists. Societies get `<slug>-homeish.vercel.app`, claimed in the `homeish` project when the society is onboarded (OPERATIONS "Society onboarding"). Already claimed:
 
 - `demo-homeish.vercel.app` on `demo-homeish`, serving the public demo since 2026-12-08;
-- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment. It passed hosted UAT before TestDB was paused; beta/demo pages need TestDB resumed before signed-in use. Beta's own address is unchanged.
+- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Vercel Production environment. Signed-in use requires an available TestDB; its availability alone does not verify the beta demo journeys.
 
 The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is released, but the address remains disabled until onboarding is separately approved.
 
 The owner approved Mumbai for all Homeish server-side functions; `vercel.json` sets `regions: ["bom1"]`. Vercel applies this setting on deployment; verify the function region in Vercel if diagnosing a region issue. Static assets remain on Vercel's global network. All three Supabase projects are in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
 
-If the organisation remains on a plan that permits only two active databases, use the rotation described in OPERATIONS and update this environment status whenever a project is paused or resumed. On 2026-12-09 the owner resumed live/demo for the main promotion and paused TestDB after verification. Upgrading to Supabase Pro is a billing decision; project addresses and keys do not otherwise change.
+If the current Supabase plan limits active projects, coordinate project availability with the owner before beta UAT and update the status above when it changes.
 
 Rules that never change:
 
@@ -167,16 +169,15 @@ database does not clear legacy desk stock or activate custody. A named admin
 must pass the per-society zero-stock/open-case preflight; hosted migration,
 activation, demo refresh and production reset remain separate approved actions.
 
-P71A's migrations are additive within the existing Staff and Vendor areas.
-Applying them creates no new module and does not change the current daily
-attendance writer; the society-local first-of-next-month cutoff is recorded
-only during the separately approved rollout. P71B's
+P71A's migrations extend Staff and Vendor without adding a module. Staff
+scheduling uses the existing Staff module switch and stores the first day of
+the next local month when it first calculates a society's shift cutoff. P71B's
 `20270101110000_service_request_rechecks.sql` and
 `20270101111000_core_duty_reinspection.sql` are additive: they retain the
 existing point/day records, create unresolved-issue and recheck history, and
-gate only inspection-linked Duties. No hosted P71 migration, demo refresh,
-Staff changeover or inspection connection enablement is authorised by the
-local build.
+gate only inspection-linked Duties. Both sets of migrations are applied to
+TestDB. This did not include a demo refresh or manual activation of a Duties
+connection, and does not authorise a live migration.
 
 The table below is for normal releases to a database that already holds the
 schema. An empty database is set up with the fresh install below instead.

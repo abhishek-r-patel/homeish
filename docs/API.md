@@ -612,7 +612,7 @@ Routes add `/admin/expenses/reconciliation` and `/petty-cash`.
 
 Routes add `/admin/expenses/statements`, `/admin/expenses/audit` and `/admin/expenses/agm-report`. The export route gains `report=statements|position|agm`. Statements export as CSV or PDF, the position summary as PDF, and the AGM draft as PDF. Without `report`, the export keeps its current behaviour.
 
-**P42 expense control (D-80; approved for local coding 2026-11-23, not released).** PRD EXP-27–EXP-29; database contract in DATABASE.md §9.7. Reads are for admins and committee; writes are admin-only, idempotent by `clientRequestId` and version-checked. No operation changes book entries, expenses, bills, payments, contracts, fund allocations or vendor records. The operations are:
+**P42 expense control (D-80; released to `main` on 2026-12-06).** PRD EXP-27–EXP-29; database contract in DATABASE.md §9.7. Reads are for admins and committee; writes are admin-only, idempotent by `clientRequestId` and version-checked. No operation changes book entries, expenses, bills, payments, contracts, fund allocations or vendor records. The operations are:
 
 - `saveExpenseCategoryDetails`: group, cost nature, owner and description for an active or inactive category. It returns the group suggestions and revision history through the existing category list.
 - `saveExpensePayeeMapping` and `removeExpensePayeeMapping` (reason required) are available only when the Vendor module is enabled.
@@ -622,7 +622,7 @@ Routes add `/admin/expenses/statements`, `/admin/expenses/audit` and `/admin/exp
 
 The route adds `/admin/expenses/savings`; the vendor spend view is part of the existing reports area at `/admin/expenses/vendor-spend`. The export route gains `report=vendor_spend` for CSV and PDF, which use the existing export rate limit. Savings have no export.
 
-**P40.9 repair forecast (D-82, EXP-30; implemented and locally verified 2026-11-23, not released).** Database contract in DATABASE.md §9.7. Reads are for admins and committee (`expense:list`); writes are admin-only (`expense:manage`), idempotent by `clientRequestId` and version-checked. Nothing posts, allocates, bills or approves.
+**P40.9 repair forecast (D-82, EXP-30; released to `main` on 2026-12-06).** Database contract in DATABASE.md §9.7. Reads are for admins and committee (`expense:list`); writes are admin-only (`expense:manage`), idempotent by `clientRequestId` and version-checked. Nothing posts, allocates, bills or approves.
 
 - `getRepairForecast({ includeArchived })`: items with next due year and Overdue flag, the 10-year estimate table, the chosen fund and its gap or `fundBalanceAvailable: false`, and each item's linked P50 project.
 - `saveRepairForecastItem`, `archiveRepairForecastItem` / `restoreRepairForecastItem` (reason required to archive) and `setRepairForecastFund(fundId | null)`.
@@ -953,7 +953,7 @@ admin or committee access. CSV is formula-safe and PDF is rendered with the exis
 exports separate aggregate results from the list of units that voted; neither format contains email addresses.
 The `/fixtures/poll` page uses synthetic scenarios and does not call production services.
 
-**P46 official elections (D-81; approved for local coding 2026-11-23, not released).** PRD POL-7–POL-11; database
+**P46 official elections (D-81; released to `main` on 2026-12-06).** PRD POL-7–POL-11; database
 contract in DATABASE.md §9.17. Operations live in `src/core/poll/` beside the P22 operations, which are unchanged.
 Writes are idempotent by `clientRequestId`, version-checked, audited and use `otherWritesUserMinute`. Every call checks
 the `poll` module, `official_voting_enabled` and, for returning-officer calls, an active election-officer assignment
@@ -1139,7 +1139,7 @@ Operations are Server Actions over the database contracts in DATABASE.md 9.23.
 
 Routes are `/admin/notices?tab=planned`, `/admin/contact-log` and `/admin/communication` (`?month=YYYY-MM`; a missing, invalid or future month falls back to the current month).
 
-### 5.32 Major repairs & redevelopment (`major_works`, P50; D-82 implemented and locally verified 2026-11-23, not released)
+### 5.32 Major repairs & redevelopment (`major_works`, P50; D-82 released to `main` on 2026-12-06)
 
 PRD MWK-1–MWK-8; database contract in DATABASE.md §9.24. Server Actions call caller-session RPCs. Every operation checks the module, role and writable society. Admin writes need `major_works:manage`; admin and committee reads and committee scoring need `major_works:list` and `major_works:score`; residents have `major_works:resident_read` only. Writes are idempotent by `clientRequestId`, version-checked and audited. No operation creates a bill, charge, receivable, levy, Accounts entry or approval. Links to Accounts, Vendors, Meetings and Polls return `MODULE_DISABLED` when that module is off; the rest of the module keeps working.
 

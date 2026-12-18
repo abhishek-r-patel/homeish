@@ -39,8 +39,8 @@ metadata removed, then clears pickup names/details after one year. A Storage
 failure must leave the metadata retryable; never delete the metadata first.
 
 `staff.followup` is registered for every active society and runs independently
-of Duties. It is implemented locally with P71A but remains default-off behind
-the existing Staff module rollout. While Staff is enabled it extends the
+of Duties. On beta/TestDB it uses the existing Staff module switch. While
+Staff is enabled it extends the
 five-week schedule, expires ended helper arrangements, and sends deduplicated
 verification, coverage and workforce notices. Its retention branch still runs
 when Staff is disabled: it removes closed one-year helper facts, keeps
@@ -217,20 +217,11 @@ cleanup completed once and will refuse a second run.
   - Open Error Logs and fix the cause, then use **Reset now**.
   - Do not delete the run key to force a scheduled retry; use **Reset now**
     instead.
-- **Opening the public demo** (P61.10; opened 2026-12-08 with owner approval
-  before full owner UAT):
-  1. Resume `homeish-demo`. The free plan keeps only two projects running;
-     since 2026-12-08 that is live and demo, and testdb is paused.
-  2. Apply migrations to `homeish-demo`.
-  3. Run the seed. If the demo societies already exist, the seed refuses;
-     run the reset instead.
-  4. Connect the `demo-homeish` Vercel project to Git (branch `main`) and add
-     its variables with `homeish-demo` values (DEPLOYMENT 5).
-  5. Check `demo-homeish.vercel.app`.
-
-  After go-live, testdb and `homeish-demo` cannot both be active on the free
-  plan. Plan any beta UAT for a time when the public demo can be paused, or
-  upgrade Supabase (a billing change only; no app settings change).
+- **Project availability.** See [deployment environments](./DEPLOYMENT.md#1-environments)
+  for the last verified TestDB state. If the current Supabase plan limits how
+  many projects can run, confirm availability in the dashboard and coordinate
+  any pause or resume with the owner before beta UAT. Plan upgrades are separate
+  billing decisions.
 
 - **Abuse.** Visitors can upload files to the demo. They are deleted at the
   next reset. If something harmful is uploaded before then, run **Reset now**.
