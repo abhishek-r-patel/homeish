@@ -35,6 +35,12 @@ const UNSCHEDULED = {
   fixed_plan_id: null,
   notice_days: null,
   notice_deadline: null,
+  due_rounds: 0,
+  accepted_rounds: 0,
+  late_rounds: 0,
+  missed_rounds: 0,
+  unresolved_rounds: 0,
+  fulfilment_percent: null,
 } satisfies Partial<AmcContract>;
 /** Mirrors the database rule: next service = last visit + round(365 / services per year) days. */
 function withSchedule(contract: AmcContract, visits: AmcVisit[]): AmcContract {

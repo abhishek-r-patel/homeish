@@ -131,3 +131,44 @@ export const amcServiceVisitInputSchema = z
     clientRequestId: z.uuid(),
   })
   .strict();
+
+export const amcServiceAttemptReviewInputSchema = z
+  .object({
+    attemptId: z.uuid(),
+    decision: z.enum(['accepted', 'disputed']),
+    reason: z.string().trim().max(500).nullable().default(null),
+    responsibleMembershipId: z.uuid().nullable().default(null),
+    followUpOn: date.nullable().default(null),
+  })
+  .strict()
+  .superRefine((value, context) => {
+    if (
+      value.decision === 'disputed' &&
+      (!value.reason || !value.responsibleMembershipId || !value.followUpOn)
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['form'],
+        message: 'A dispute needs a reason, administrator and follow-up date.',
+      });
+    }
+    if (
+      value.decision === 'accepted' &&
+      (value.responsibleMembershipId || value.followUpOn)
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['form'],
+        message: 'Accepted work does not need a follow-up assignment.',
+      });
+    }
+  });
+
+export const amcServiceAttemptReassignInputSchema = z
+  .object({
+    attemptId: z.uuid(),
+    membershipId: z.uuid(),
+    followUpOn: date,
+    reason: z.string().trim().min(1).max(500),
+  })
+  .strict();

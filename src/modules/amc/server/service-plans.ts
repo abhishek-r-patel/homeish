@@ -13,6 +13,8 @@ import {
   amcServicePlanConfirmSchema,
   amcServicePlanReviseInputSchema,
   amcServiceVisitInputSchema,
+  amcServiceAttemptReviewInputSchema,
+  amcServiceAttemptReassignInputSchema,
   amcServicePlanPreviewInputSchema,
   amcServicePlanPreviewSchema,
 } from '../schemas/service-plan';
@@ -89,6 +91,74 @@ export async function recordAmcServiceVisit(input: unknown, requestId: string) {
       ),
     }),
     'The shared service report was not saved. Refresh the round and try again.',
+  );
+}
+
+export async function reviewAmcServiceAttempt(
+  input: unknown,
+  requestId: string,
+) {
+  const values = parseModuleInput(amcServiceAttemptReviewInputSchema, input);
+  const context = await buildRequestContext(requestId);
+  authorizeRequest(context, {
+    moduleKey: 'amc',
+    permission: 'amc:manage',
+    write: true,
+  });
+  if (!context.societyId) throw new AppError('FORBIDDEN');
+  return callModuleRpc(
+    context,
+    'amc_service_attempt_review',
+    {
+      p_society_id: context.societyId,
+      p_attempt_id: values.attemptId,
+      p_decision: values.decision,
+      p_reason: values.reason,
+      p_responsible_membership_id: values.responsibleMembershipId,
+      p_follow_up_on: values.followUpOn,
+      p_request_trace: context.requestId,
+    },
+    z.object({
+      id: z.uuid(),
+      attempt_id: z.uuid(),
+      stop_id: z.uuid(),
+      decision: z.enum(['accepted', 'disputed']),
+      created_at: z.iso.datetime({ offset: true }),
+    }),
+    'The service result was not reviewed. Refresh the attempt and check its current state.',
+  );
+}
+
+export async function reassignAmcServiceAttempt(
+  input: unknown,
+  requestId: string,
+) {
+  const values = parseModuleInput(amcServiceAttemptReassignInputSchema, input);
+  const context = await buildRequestContext(requestId);
+  authorizeRequest(context, {
+    moduleKey: 'amc',
+    permission: 'amc:manage',
+    write: true,
+  });
+  if (!context.societyId) throw new AppError('FORBIDDEN');
+  return callModuleRpc(
+    context,
+    'amc_service_attempt_reassign',
+    {
+      p_society_id: context.societyId,
+      p_attempt_id: values.attemptId,
+      p_membership_id: values.membershipId,
+      p_follow_up_on: values.followUpOn,
+      p_reason: values.reason,
+      p_request_trace: context.requestId,
+    },
+    z.object({
+      id: z.uuid(),
+      attempt_id: z.uuid(),
+      responsible_membership_id: z.uuid(),
+      follow_up_on: z.iso.date(),
+    }),
+    'The follow-up was not reassigned. Choose an active administrator and future date.',
   );
 }
 

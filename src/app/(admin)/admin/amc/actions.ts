@@ -13,6 +13,8 @@ import {
   confirmAmcServicePlan,
   previewAmcServicePlan,
   recordAmcServiceVisit,
+  reviewAmcServiceAttempt,
+  reassignAmcServiceAttempt,
   reviseAmcServicePlan,
 } from '@/modules/amc/server/service-plans';
 import { ValidationError } from '@/core/errors';
@@ -71,6 +73,20 @@ export async function recordAmcServiceVisitAction(form: FormData) {
   return runServerAction('amc.service_visit_record', async (requestId) => ({
     data: await recordAmcServiceVisit(input(form), requestId),
     message: 'The shared service report and stop attempts were saved.',
+  }));
+}
+
+export async function reviewAmcServiceAttemptAction(form: FormData) {
+  return runServerAction('amc.service_attempt_review', async (requestId) => ({
+    data: await reviewAmcServiceAttempt(input(form), requestId),
+    message: 'The stop result was saved.',
+  }));
+}
+
+export async function reassignAmcServiceAttemptAction(form: FormData) {
+  return runServerAction('amc.service_attempt_reassign', async (requestId) => ({
+    data: await reassignAmcServiceAttempt(input(form), requestId),
+    message: 'The service follow-up was reassigned.',
   }));
 }
 export async function saveAmcVisitAction(form: FormData) {

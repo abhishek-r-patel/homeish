@@ -1721,6 +1721,11 @@ export const HI_OPERATIONS: Readonly<Record<string, string>> = {
   'Reason (Optional)': 'कारण (वैकल्पिक)',
   'Set Fixed Service Plan': 'निश्चित सेवा योजना तय करें',
   'The fixed service plan was confirmed.': 'निश्चित सेवा योजना की पुष्टि हो गई।',
+  'Not due': 'अभी देय नहीं',
+  '{accepted} of {due} fixed rounds accepted ({percent}%)':
+    '{due} में से {accepted} निश्चित चक्र स्वीकृत ({percent}%)',
+  '{missed} missed · {late} accepted late · {unresolved} unresolved':
+    '{missed} चूके · {late} देर से स्वीकृत · {unresolved} अनसुलझे',
   'AMC type:': 'AMC प्रकार:',
   'Asset type:': 'संपत्ति प्रकार:',
   'Services per year:': 'प्रति वर्ष सेवाएँ:',

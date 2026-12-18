@@ -165,6 +165,26 @@ export default async function AmcPage({
                 {c.asset_category_name ?? t('Not set')} ·{' '}
                 {t('Services per year:')} {c.services_per_year ?? t('Not set')}
               </p>
+              {c.schedule_mode === 'fixed' ? (
+                <div className="grid gap-space-1">
+                  <p className="text-body-strong">
+                    {c.fulfilment_percent === null
+                      ? t('Not due')
+                      : t('{accepted} of {due} fixed rounds accepted ({percent}%)', {
+                          accepted: c.accepted_rounds,
+                          due: c.due_rounds,
+                          percent: c.fulfilment_percent,
+                        })}
+                  </p>
+                  <p className="text-caption text-ink-muted">
+                    {t('{missed} missed · {late} accepted late · {unresolved} unresolved', {
+                      missed: c.missed_rounds,
+                      late: c.late_rounds,
+                      unresolved: c.unresolved_rounds,
+                    })}
+                  </p>
+                </div>
+              ) : null}
               <div className="flex flex-wrap items-center gap-space-2">
                 <p>
                   {c.schedule_mode === 'fixed'

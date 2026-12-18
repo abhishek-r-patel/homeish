@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   amcServicePlanConfirmInputSchema,
   amcServiceVisitInputSchema,
+  amcServiceAttemptReviewInputSchema,
   amcServicePlanPreviewInputSchema,
   amcServicePlanPreviewSchema,
 } from '../../src/modules/amc/schemas/service-plan';
@@ -107,6 +108,33 @@ describe('fixed AMC service plan', () => {
       amcServiceVisitInputSchema.safeParse({
         ...base,
         stops: [{ stopId, workState: 'completed', detail: null }],
+      }).success,
+    ).toBe(true);
+  });
+
+  it('requires reason and an active owner for disputed stop follow-up', () => {
+    const base = {
+      attemptId: '4a696d6f-774c-41d1-ae47-6254d4a8f4cf',
+    };
+    expect(
+      amcServiceAttemptReviewInputSchema.safeParse({
+        ...base,
+        decision: 'accepted',
+      }).success,
+    ).toBe(true);
+    expect(
+      amcServiceAttemptReviewInputSchema.safeParse({
+        ...base,
+        decision: 'disputed',
+      }).success,
+    ).toBe(false);
+    expect(
+      amcServiceAttemptReviewInputSchema.safeParse({
+        ...base,
+        decision: 'disputed',
+        reason: 'The leak remains.',
+        responsibleMembershipId: '5a696d6f-774c-41d1-ae47-6254d4a8f4cf',
+        followUpOn: '2027-01-01',
       }).success,
     ).toBe(true);
   });

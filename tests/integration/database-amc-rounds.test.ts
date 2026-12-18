@@ -26,11 +26,15 @@ describe.skipIf(!hasDatabase)('database AMC service plans', () => {
             [admin],
           )
         ).rows[0]!.id;
-        await client.query(
-          `insert into public.memberships (society_id, user_id, roles, status)
-           values ($1, $2, ARRAY['admin']::text[], 'active')`,
-          [societyId, admin],
-        );
+        const membershipId = (
+          await client.query<{ id: string }>(
+            `insert into public.memberships
+               (society_id, user_id, roles, status)
+             values ($1, $2, ARRAY['admin']::text[], 'active')
+             returning id`,
+            [societyId, admin],
+          )
+        ).rows[0]!.id;
         await client.query(
           `insert into public.module_configs
              (society_id, module_key, enabled, settings)
@@ -85,7 +89,7 @@ describe.skipIf(!hasDatabase)('database AMC service plans', () => {
                    $3, $3, $4)`,
           [societyId, contractId, admin, randomUUID()],
         );
-        return { admin, societyId, contractId, assetId };
+        return { admin, membershipId, societyId, contractId, assetId };
       });
       const preview = (
         await db.asRole('authenticated', { sub: fixture.admin }, (client) =>
@@ -312,6 +316,127 @@ describe.skipIf(!hasDatabase)('database AMC service plans', () => {
         attempts: { attempt_number: number }[];
       };
       expect(repeat.attempts[0]!.attempt_number).toBe(2);
+      const repeatAttemptId = (
+        await db.asSuperuser((client) =>
+          client.query<{ id: string }>(
+            `select id
+             from public.amc_service_attempts
+             where society_id = $1
+               and stop_id = $2
+               and attempt_number = 2`,
+            [fixture.societyId, firstRound.stop_id],
+          ),
+        )
+      ).rows[0]!.id;
+      const accepted = (
+        await db.asRole(
+          'authenticated',
+          { sub: fixture.admin },
+          (client) =>
+            client.query(
+              `select public.amc_service_attempt_review(
+                 $1, $2, 'accepted', null, null, null, 'accept-stop'
+               ) as result`,
+              [fixture.societyId, repeatAttemptId],
+            ),
+          { commit: true },
+        )
+      ).rows[0]!.result as { decision: string };
+      expect(accepted.decision).toBe('accepted');
+      const futureDate = '2099-01-01';
+      const disputed = (
+        await db.asRole(
+          'authenticated',
+          { sub: fixture.admin },
+          (client) =>
+            client.query(
+              `select public.amc_service_attempt_review(
+                 $1, $2, 'disputed', 'Noise returned.', $3, $4::date,
+                 'dispute-stop'
+               ) as result`,
+              [
+                fixture.societyId,
+                repeatAttemptId,
+                fixture.membershipId,
+                futureDate,
+              ],
+            ),
+          { commit: true },
+        )
+      ).rows[0]!.result as { decision: string };
+      expect(disputed.decision).toBe('disputed');
+      const reassigned = (
+        await db.asRole(
+          'authenticated',
+          { sub: fixture.admin },
+          (client) =>
+            client.query(
+              `select public.amc_service_attempt_reassign(
+                 $1, $2, $3, $4::date, 'Replacement follow-up owner',
+                 'reassign-stop'
+               ) as result`,
+              [
+                fixture.societyId,
+                repeatAttemptId,
+                fixture.membershipId,
+                futureDate,
+              ],
+            ),
+          { commit: true },
+        )
+      ).rows[0]!.result as { responsible_membership_id: string };
+      expect(reassigned.responsible_membership_id).toBe(fixture.membershipId);
+      const visit = (
+        await db.asSuperuser((client) =>
+          client.query<{ updated_at: string }>(
+            `select updated_at::text as updated_at
+             from public.amc_visits where id = $1`,
+            [report.visit_id],
+          ),
+        )
+      ).rows[0]!;
+      await db.asRole(
+        'authenticated',
+        { sub: fixture.admin },
+        (client) =>
+          client.query(
+            `select public.amc_visit_save(
+               $1, $2, $3, (now() at time zone 'Asia/Kolkata')::date,
+               'Corrected shared report.', 'Technician', null,
+               $4::timestamptz, $5, 'correct-report'
+             )`,
+            [
+              fixture.societyId,
+              fixture.contractId,
+              report.visit_id,
+              visit.updated_at,
+              firstRequestId,
+            ],
+          ),
+        { commit: true },
+      );
+      const invalidation = await db.asSuperuser((client) =>
+        client.query(
+          `select count(*)::integer as total
+           from public.amc_service_attempt_events event
+           join public.amc_service_attempts attempt
+             on attempt.society_id = event.society_id
+            and attempt.id = event.attempt_id
+           where attempt.visit_id = $1
+             and event.event_kind = 'invalidated'`,
+          [report.visit_id],
+        ),
+      );
+      expect(invalidation.rows[0]!.total).toBe(1);
+      const revisions = await db.asSuperuser((client) =>
+        client.query(
+          `select count(*)::integer as total
+           from public.amc_visit_revisions
+           where visit_id = $1`,
+          [report.visit_id],
+        ),
+      );
+      expect(revisions.rows[0]!.total).toBe(1);
       const protectedPastRound = await db.asSuperuser((client) =>
         client.query(
           `update public.amc_service_rounds
@@ -320,8 +445,8 @@ describe.skipIf(!hasDatabase)('database AMC service plans', () => {
            )::date - 1
            where society_id = $1
              and plan_id = $2
-             and due_date = '2027-01-15'`,
-          [fixture.societyId, confirmed.plan_id],
+             and id = $3`,
+          [fixture.societyId, confirmed.plan_id, firstRound.round_id],
         ),
       );
       expect(protectedPastRound.rowCount).toBe(1);
@@ -360,6 +485,104 @@ describe.skipIf(!hasDatabase)('database AMC service plans', () => {
           ),
         ),
       ).resolves.toMatchObject({ code: '23505' });
+      const finalWorkspace = (
+        await db.asRole('authenticated', { sub: fixture.admin }, (client) =>
+          client.query(`select public.amc_workspace($1) as result`, [
+            fixture.societyId,
+          ]),
+        )
+      ).rows[0]!.result as {
+        contracts: {
+          due_rounds: number;
+          accepted_rounds: number;
+          late_rounds: number;
+          missed_rounds: number;
+          unresolved_rounds: number;
+          fulfilment_percent: number;
+        }[];
+      };
+      expect(finalWorkspace.contracts[0]).toMatchObject({
+        due_rounds: 1,
+        accepted_rounds: 0,
+        late_rounds: 0,
+        missed_rounds: 1,
+        unresolved_rounds: 1,
+        fulfilment_percent: 0,
+      });
+      await db.asRole(
+        'authenticated',
+        { sub: fixture.admin },
+        (client) =>
+          client.query(
+            `select public.amc_service_attempt_review(
+               $1, $2, 'accepted', null, null, null, 'recheck-passed'
+             )`,
+            [fixture.societyId, repeatAttemptId],
+          ),
+        { commit: true },
+      );
+      const effectiveStop = await db.asSuperuser((client) =>
+        client.query<{ accepted: boolean }>(
+          `select private.amc_service_stop_accepted($1) as accepted`,
+          [firstRound.stop_id],
+        ),
+      );
+      expect(effectiveStop.rows[0]!.accepted).toBe(true);
+      const roundState = await db.asSuperuser((client) =>
+        client.query<{ result: Record<string, unknown> }>(
+          `select private.amc_round_fulfilment(round) as result
+           from public.amc_service_rounds round
+           where round.id = $1`,
+          [firstRound.round_id],
+        ),
+      );
+      expect(roundState.rows[0]!.result).toMatchObject({
+        required: 1,
+        accepted: 1,
+        fulfilled: true,
+      });
+      const allRoundStates = await db.asSuperuser((client) =>
+        client.query(
+          `select round.due_date,
+                  private.amc_round_fulfilment(round) as result
+           from public.amc_service_rounds round
+           where round.plan_id = $1 and round.superseded_at is null
+           order by round.id`,
+          [confirmed.plan_id],
+        ),
+      );
+      expect(
+        allRoundStates.rows.map(
+          ({ result }) => (result as { fulfilled: boolean }).fulfilled,
+        ),
+      ).toEqual([true, false, false, false]);
+      const contractSchedule = await db.asSuperuser((client) =>
+        client.query<{ result: Record<string, unknown> }>(
+          `select private.amc_contract_schedule(contract) as result
+           from public.amc_contracts contract
+           where contract.id = $1`,
+          [fixture.contractId],
+        ),
+      );
+      expect(contractSchedule.rows[0]!.result).toMatchObject({
+        accepted_rounds: 1,
+        due_rounds: 1,
+      });
+      const recoveredWorkspace = (
+        await db.asRole('authenticated', { sub: fixture.admin }, (client) =>
+          client.query(`select public.amc_workspace($1) as result`, [
+            fixture.societyId,
+          ]),
+        )
+      ).rows[0]!.result as typeof finalWorkspace;
+      expect(recoveredWorkspace.contracts[0]).toMatchObject({
+        due_rounds: 1,
+        accepted_rounds: 1,
+        late_rounds: 1,
+        missed_rounds: 0,
+        unresolved_rounds: 0,
+        fulfilment_percent: 100,
+      });
       await expect(
         dbError(
           db.asRole(
