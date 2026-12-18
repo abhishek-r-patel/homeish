@@ -283,6 +283,7 @@ function PointRow({
         <div className="grid gap-space-3">
           <IssueForm action={action} options={options} point={point} />
           <Button
+            key="cancel-inspection"
             onClick={() => setReporting(false)}
             size="guard"
             variant="secondary"
@@ -314,6 +315,7 @@ function PointRow({
             {null}
           </ServiceRequestActionForm>
           <Button
+            key="report-inspection"
             onClick={() => setReporting(true)}
             size="guard"
             variant="destructive"
