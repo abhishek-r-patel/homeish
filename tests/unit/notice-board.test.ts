@@ -15,6 +15,7 @@ import {
 } from '../../src/core/communication/validation';
 import { notificationPath } from '../../src/core/notifications/links';
 import { hasPermission } from '../../src/core/permissions';
+import { noticeSuggestionSubmitSchema } from '../../src/modules/notices/schemas/followup';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const blockId = '5a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -82,6 +83,7 @@ describe('notice board', () => {
       bodyHi: null,
       acknowledgementRequested: false,
     });
+
     expect(
       noticeCreateInputSchema.safeParse({
         ...base,
@@ -96,6 +98,30 @@ describe('notice board', () => {
         acknowledgementRequested: true,
       }).success,
     ).toBe(true);
+  });
+
+  it('limits private suggestions to nonblank 1,000-character text', () => {
+    expect(
+      noticeSuggestionSubmitSchema.safeParse({
+        text: '  ',
+        clientRequestId: fileId,
+      }).success,
+    ).toBe(false);
+    expect(
+      noticeSuggestionSubmitSchema.safeParse({
+        text: 'x'.repeat(1001),
+        clientRequestId: fileId,
+      }).success,
+    ).toBe(false);
+    expect(
+      noticeSuggestionSubmitSchema.parse({
+        text: ' Add a bicycle lock. ',
+        clientRequestId: fileId,
+      }),
+    ).toEqual({
+      text: 'Add a bicycle lock.',
+      clientRequestId: fileId,
+    });
   });
 
   it('accepts notice files only inside the society notice folder', () => {
@@ -125,6 +151,7 @@ describe('notice board', () => {
     expect(hasPermission(['resident'], 'notice', 'notice:acknowledge')).toBe(
       true,
     );
+    expect(hasPermission(['resident'], 'notice', 'notice:suggest')).toBe(true);
     expect(hasPermission(['committee'], 'notice', 'notice:acknowledge')).toBe(
       false,
     );

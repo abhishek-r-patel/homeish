@@ -88,7 +88,10 @@ export { runDutiesDailyTaskPrivileged } from './duties';
 export { sendNotificationPushesForRequest } from './notification-delivery';
 export { runStaffFollowupDailyTaskPrivileged } from './staff-followup';
 export { runEventRemindersPrivileged } from './event';
-export { runNoticeScheduledPublishPrivileged } from './communication';
+export {
+  runNoticeAcknowledgementFollowupPrivileged,
+  runNoticeScheduledPublishPrivileged,
+} from './communication';
 export { runDocumentExpiryRemindersPrivileged } from './document';
 export {
   runMajorWorksAuditRemindersPrivileged,

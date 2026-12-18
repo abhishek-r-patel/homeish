@@ -249,6 +249,7 @@ describe('daily jobs', () => {
       'meeting.action_reminders',
       'event.reminders',
       'notice.scheduled_publish',
+      'notice.acknowledgement_followup',
       'support.tickets',
       'poll.retention',
       'housekeeping.retention',

@@ -338,6 +338,16 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
   ) {
     throw new Error('Communication retention returned an invalid response.');
   }
+  const suggestionResult = await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'notice_suggestion_retention_run',
+    { p_today: today, p_request_trace: createRequestId() },
+  );
+  if (!z.number().int().nonnegative().safeParse(suggestionResult).success) {
+    throw new Error(
+      'Notice suggestion retention returned an invalid response.',
+    );
+  }
   const vacancyResult = await invokeUntypedRpc<unknown>(
     privilegedClient,
     'unit_vacancy_retention_run',

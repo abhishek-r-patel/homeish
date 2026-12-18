@@ -32,4 +32,67 @@ export const HI_NOTICE_FOLLOWUP = {
     'हिन्दी प्रति नहीं दी गई है। निवासियों को अंग्रेज़ी दिखाई देगी।',
   'Refresh the notice and use the version shown on screen.':
     'सूचना फिर से खोलें और स्क्रीन पर दिखाए गए संस्करण का उपयोग करें।',
+  Acknowledgements: 'पावतियाँ',
+  'Acknowledged:': 'पावती दी:',
+  'Outstanding now:': 'अभी बाकी:',
+  'No longer eligible:': 'अब पात्र नहीं:',
+  'Current outstanding residents': 'फिलहाल बाकी निवासी',
+  'Name unavailable': 'नाम उपलब्ध नहीं',
+  'My private suggestions': 'मेरे निजी सुझाव',
+  'Only you, administrators and committee members can see this suggestion.':
+    'यह सुझाव केवल आप, प्रशासक और समिति सदस्य देख सकते हैं।',
+  'Use Emergency or Service Requests for urgent help or a repair, not this private suggestion box.':
+    'तुरन्त सहायता या मरम्मत के लिए सुझाव बॉक्स नहीं, आपातकाल या सेवा अनुरोध इस्तेमाल करें।',
+  'Send private suggestion': 'निजी सुझाव भेजें',
+  Suggestion: 'सुझाव',
+  '{count} of 1000 characters': '{count} / 1000 अक्षर',
+  'Your sent suggestions will appear here.': 'भेजे गए सुझाव यहाँ दिखाई देंगे।',
+  New: 'नया',
+  'Under review': 'समीक्षा में',
+  Answered: 'उत्तर दिया गया',
+  Closed: 'बंद',
+  'Your suggestion was sent privately to the society managers.':
+    'आपका सुझाव समिति प्रबंधकों को निजी रूप से भेजा गया है।',
+  'Five suggestions have already been sent today.':
+    'आज पाँच सुझाव पहले ही भेजे जा चुके हैं।',
+  'Private suggestions': 'निजी सुझाव',
+  'Only managers see the sender, private draft and released private answer.':
+    'भेजने वाला, निजी मसौदा और जारी निजी उत्तर केवल प्रबंधक देखते हैं।',
+  'No private suggestions have been sent.': 'अभी कोई निजी सुझाव नहीं आया है।',
+  'Start review': 'समीक्षा शुरू करें',
+  'Private answer draft': 'निजी उत्तर का मसौदा',
+  'Save private answer draft': 'निजी उत्तर का मसौदा सहेजें',
+  'Release private answer': 'निजी उत्तर जारी करें',
+  'Release this private answer to the original resident?':
+    'यह निजी उत्तर मूल निवासी को जारी करें?',
+  'Released private answer': 'जारी निजी उत्तर',
+  'Private answer': 'निजी उत्तर',
+  'Close without releasing a private answer?': 'निजी उत्तर जारी किए बिना बंद करें?',
+  'Close without answer': 'उत्तर के बिना बंद करें',
+  'Internal reason': 'आंतरिक कारण',
+  'Separate public outcome': 'अलग सार्वजनिक परिणाम',
+  'Compose from blank fields. Audience: all residents.':
+    'खाली फ़ील्ड से लिखें। दर्शक: सभी निवासी।',
+  'Public title': 'सार्वजनिक शीर्षक',
+  'Public outcome': 'सार्वजनिक परिणाम',
+  'I checked that this copy has no sender, private answer or identifying detail.':
+    'मैंने जाँचा है कि इसमें भेजने वाला, निजी उत्तर या पहचान बताने वाला विवरण नहीं है।',
+  'Publish separate anonymous outcome': 'अलग अज्ञात सार्वजनिक परिणाम प्रकाशित करें',
+  'Publish this new anonymous notice? It will not contain the sender or private answer.':
+    'यह नई अज्ञात सूचना प्रकाशित करें? इसमें भेजने वाला या निजी उत्तर नहीं होगा।',
+  'A separate anonymous outcome has already been published.':
+    'अलग अज्ञात सार्वजनिक परिणाम पहले ही प्रकाशित हो चुका है।',
+  'The suggestion is now under review.': 'सुझाव अब समीक्षा में है।',
+  'The private draft answer was saved.': 'निजी उत्तर का मसौदा सहेजा गया।',
+  'The private answer was released to the original resident.':
+    'निजी उत्तर मूल निवासी को जारी किया गया।',
+  'The suggestion was closed with an internal reason.':
+    'सुझाव को आंतरिक कारण के साथ बंद किया गया।',
+  'The separate anonymous outcome was published.':
+    'अलग अज्ञात सार्वजनिक परिणाम प्रकाशित किया गया।',
+  '{done} of {total} across {tracked} tracked notices.':
+    '{tracked} ट्रैक की गई सूचनाओं में {done} / {total}।',
+  'Acknowledgements Outstanding': 'बाकी पावतियाँ',
+  'Open current-version requests for tracked notices this month.':
+    'इस महीने की ट्रैक की गई सूचनाओं के वर्तमान संस्करणों की खुली पावती।',
 } as const;

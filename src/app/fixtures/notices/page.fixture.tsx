@@ -44,6 +44,8 @@ const existingNotice: Notice = {
   active_version_id: '5a696d6f-774c-41d1-ae47-6254d4a8f4cf',
   acknowledgement_status: 'not_requested',
   acknowledged_at: null,
+  acknowledgement_summary: null,
+  outstanding_names: [],
   audience: 'all',
   pinned: false,
   expires_at: null,

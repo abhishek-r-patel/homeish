@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { EmptyState } from '@/components/ui/feedback';
 import { NoticeListItem } from '@/modules/notices/components/notice-list-item';
 import { getNoticeBoard } from '@/modules/notices/server/reads';
+import { getNoticeSuggestionQueue } from '@/modules/notices/server/suggestions';
+import { NoticeManagerSuggestions } from '@/modules/notices/components/manager-suggestions';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { FeatureTabs } from '@/components/home/feature-tabs';
@@ -28,6 +30,9 @@ export default async function AdminNoticesPage({
         ? 'planned'
         : 'current';
   const board = await getNoticeBoard(view);
+  const suggestions = board.canReviewSuggestions
+    ? await getNoticeSuggestionQueue()
+    : [];
   const tabs = [
     ['current', 'Current', '/admin/notices'],
     ['planned', 'Planned', '/admin/notices?tab=planned'],
@@ -99,6 +104,12 @@ export default async function AdminNoticesPage({
           ))}
         </ul>
       )}
+      {board.canReviewSuggestions ? (
+        <NoticeManagerSuggestions
+          canRelease={board.canReleaseSuggestions}
+          suggestions={suggestions}
+        />
+      ) : null}
     </section>
   );
 }

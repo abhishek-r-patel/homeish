@@ -4,6 +4,7 @@
 import { revalidatePath } from 'next/cache';
 import { runServerAction } from '@/core/actions/server-action';
 import { acknowledgeNotice } from '@/modules/notices/server/content-operations';
+import { submitNoticeSuggestion } from '@/modules/notices/server/suggestions';
 
 function parseInput(formData: FormData): unknown {
   const raw = formData.get('input');
@@ -22,6 +23,20 @@ export async function acknowledgeNoticeAction(formData: FormData) {
     return {
       data: notice,
       message: 'Your acknowledgement was saved for this notice version.',
+    };
+  });
+}
+
+export async function submitNoticeSuggestionAction(formData: FormData) {
+  return runServerAction('notice.suggestion_submit', async (requestId) => {
+    const suggestion = await submitNoticeSuggestion(
+      parseInput(formData),
+      requestId,
+    );
+    revalidatePath('/notices');
+    return {
+      data: suggestion,
+      message: 'Your suggestion was sent privately to the society managers.',
     };
   });
 }

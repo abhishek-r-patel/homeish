@@ -61,6 +61,14 @@ export async function noticeRpc<T>(
         form: 'Check the notice details and try again.',
       });
     }
+    if (code === '54000') {
+      throw new AppError('RATE_LIMITED', {
+        message:
+          name === 'notice_suggestion_submit'
+            ? 'Five suggestions have already been sent today.'
+            : 'Please wait before trying this again.',
+      });
+    }
     throw new Error('The notice database operation failed.', {
       cause: { code: code ?? 'unknown' },
     });

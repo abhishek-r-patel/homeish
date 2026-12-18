@@ -22,6 +22,7 @@ import {
   runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged,
   runNoticeScheduledPublishPrivileged,
+  runNoticeAcknowledgementFollowupPrivileged,
   runDocumentExpiryRemindersPrivileged,
   runMajorWorksAuditRemindersPrivileged,
   runMajorWorksRetentionPrivileged,
@@ -193,6 +194,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'notice.scheduled_publish',
     run: async (societyId: string, periodKey: string) => {
       await runNoticeScheduledPublishPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'notice.acknowledgement_followup',
+    run: async (societyId, periodKey) => {
+      await runNoticeAcknowledgementFollowupPrivileged(societyId, periodKey);
     },
   },
   {

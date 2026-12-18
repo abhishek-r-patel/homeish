@@ -1593,6 +1593,9 @@ How to read it:
 | `notice` | `notice:propose_plan` | – | ✓ | – | – | – |
 | `notice` | `notice:archive` | ✓ | ✓ | – | – | – |
 | `notice` | `notice:acknowledge` | – | – | – | – | ✓ |
+| `notice` | `notice:suggest` | – | – | – | – | ✓ |
+| `notice` | `notice:suggestion:review` | ✓ | ✓ | – | – | – |
+| `notice` | `notice:suggestion:release` | ✓ | – | – | – | – |
 | `amenity` | `amenity:list` | ✓ | ✓ | – | – | ✓ |
 | `amenity` | `amenity:manage` | ✓ | – | – | – | – |
 | `amenity` | `amenity:book` | ✓ | – | – | – | ✓ |

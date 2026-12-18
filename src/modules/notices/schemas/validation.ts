@@ -102,6 +102,20 @@ export const noticeSchema = z.object({
     'not_required',
   ]),
   acknowledged_at: timestamp.nullable(),
+  acknowledgement_summary: z
+    .object({
+      version_id: uuid,
+      issued_at: timestamp,
+      closed_at: timestamp.nullable(),
+      recipients: z.number().int().nonnegative(),
+      acknowledged: z.number().int().nonnegative(),
+      outstanding: z.number().int().nonnegative(),
+      no_longer_eligible: z.number().int().nonnegative(),
+    })
+    .nullable(),
+  outstanding_names: z.array(
+    z.object({ user_id: uuid, name: z.string().nullable() }),
+  ),
   audience: noticeAudienceSchema,
   pinned: z.boolean(),
   expires_at: timestamp.nullable(),

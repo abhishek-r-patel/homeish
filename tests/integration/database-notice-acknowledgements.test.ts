@@ -219,6 +219,120 @@ describe.skipIf(!hasDatabase)('database notice acknowledgements', () => {
         )
       ).rows[0]!.result as { active_version_id: string };
       expect(updated.active_version_id).not.toBe(originalVersion);
+      const adminView = (
+        await asUser(
+          fixture.admin,
+          `select public.notice_get($1, $2) as result`,
+          [fixture.society, created.id],
+        )
+      ).rows[0]!.result as {
+        acknowledgement_summary: {
+          recipients: number;
+          acknowledged: number;
+          outstanding: number;
+        };
+        outstanding_names: { user_id: string; name: string }[];
+      };
+      expect(adminView.acknowledgement_summary).toMatchObject({
+        recipients: 1,
+        acknowledged: 0,
+        outstanding: 1,
+      });
+      expect(adminView.outstanding_names).toEqual([
+        { user_id: fixture.resident, name: 'Notice Resident' },
+      ]);
+      const dashboardMonth = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+      const acknowledgementTotals = (
+        await asUser(
+          fixture.admin,
+          `select public.communication_dashboard_get(
+             $1, $2::date
+           ) as result`,
+          [fixture.society, dashboardMonth],
+        )
+      ).rows[0]!.result as {
+        notices: {
+          tracked: number;
+          ack_recipients: number;
+          acknowledged: number;
+          ack_outstanding: number;
+        };
+      };
+      expect(acknowledgementTotals.notices).toMatchObject({
+        tracked: 1,
+        ack_recipients: 1,
+        acknowledged: 0,
+        ack_outstanding: 1,
+      });
+
+      const today = dashboardMonth;
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.notice_versions
+           set issued_at = now() - interval '8 days'
+           where id = $1`,
+          [updated.active_version_id],
+        ),
+      );
+      const runFollowup = () =>
+        database.asRole(
+          'service_role',
+          null,
+          (client) =>
+            client.query(
+              `select public.notice_acknowledgement_followup_run(
+                 $1, $2::date, $3
+               ) as result`,
+              [fixture.society, today, `notice-followup-${randomUUID()}`],
+            ),
+          { commit: true },
+        );
+      const firstRun = (await runFollowup()).rows[0]!.result as {
+        reminders: number;
+        closed: number;
+      };
+      expect(firstRun).toMatchObject({ reminders: 1, closed: 0 });
+      expect((await runFollowup()).rows[0]!.result).toMatchObject({
+        reminders: 0,
+        closed: 0,
+      });
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.notice_recipients
+           set last_reminder_at = now() - interval '8 days'
+           where society_id = $1
+             and version_id = $2`,
+          [fixture.society, updated.active_version_id],
+        ),
+      );
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.notice_versions
+           set issued_at = now() - interval '20 days'
+           where id = $1`,
+          [updated.active_version_id],
+        ),
+      );
+      expect((await runFollowup()).rows[0]!.result).toMatchObject({
+        reminders: 1,
+        closed: 0,
+      });
+      const reminderEvents = await database.asSuperuser((client) =>
+        client.query(
+          `select count(*)::integer as total
+           from public.notifications
+           where society_id = $1
+             and user_id = $2
+             and type = 'notice_acknowledgement_reminder'`,
+          [fixture.society, fixture.resident],
+        ),
+      );
+      expect(reminderEvents.rows[0]!.total).toBe(2);
       await expect(
         dbError(
           asUser(
@@ -254,6 +368,31 @@ describe.skipIf(!hasDatabase)('database notice acknowledgements', () => {
         )
       ).rows[0]!.result as { acknowledgement_status: string };
       expect(lateView.acknowledgement_status).toBe('not_required');
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.notice_versions
+           set issued_at = now() - interval '200 days',
+               closed_at = now() - interval '91 days',
+               close_reason = 'test',
+               final_recipient_count = 1,
+               final_acknowledgement_count = 0
+           where id = $1`,
+          [updated.active_version_id],
+        ),
+      );
+      const cleanup = (await runFollowup()).rows[0]!.result as {
+        purged: number;
+      };
+      expect(cleanup.purged).toBe(1);
+      const remaining = await database.asSuperuser((client) =>
+        client.query(
+          `select count(*)::integer as total
+           from public.notice_recipients
+           where society_id = $1 and version_id = $2`,
+          [fixture.society, updated.active_version_id],
+        ),
+      );
+      expect(remaining.rows[0]!.total).toBe(0);
     } finally {
       await database.drop();
     }

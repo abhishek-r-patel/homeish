@@ -28,6 +28,16 @@ export async function getNoticeBoard(view: unknown = 'current') {
     view: parsedView,
     canCreate: isManager(context),
     canSeeArchive: isManager(context),
+    canReviewSuggestions: hasPermission(
+      context.roles,
+      'notice',
+      'notice:suggestion:review',
+    ),
+    canReleaseSuggestions: hasPermission(
+      context.roles,
+      'notice',
+      'notice:suggestion:release',
+    ),
   };
 }
 

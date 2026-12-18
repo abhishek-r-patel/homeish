@@ -98,6 +98,22 @@ export function CommunicationDashboardScreen({
             value={notices.planned_now}
             context={t('Drafts and scheduled notices waiting to be posted.')}
           />
+          <StatTile
+            label={t('Acknowledged')}
+            value={notices.acknowledged}
+            context={t('{done} of {total} across {tracked} tracked notices.', {
+              done: notices.acknowledged,
+              total: notices.ack_recipients,
+              tracked: notices.tracked,
+            })}
+          />
+          <StatTile
+            label={t('Acknowledgements Outstanding')}
+            value={notices.ack_outstanding}
+            context={t(
+              'Open current-version requests for tracked notices this month.',
+            )}
+          />
         </DashboardSection>
       ) : null}
       {meetings ? (

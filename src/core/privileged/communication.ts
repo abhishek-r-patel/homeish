@@ -28,3 +28,30 @@ export async function runNoticeScheduledPublishPrivileged(
     );
   if (published > 0) await sendNotificationPushesForRequest(requestId);
 }
+
+export async function runNoticeAcknowledgementFollowupPrivileged(
+  societyId: string,
+  today: string,
+): Promise<void> {
+  const requestId = createRequestId();
+  const result = z
+    .object({
+      closed: z.number().int().nonnegative(),
+      reminders: z.number().int().nonnegative(),
+      purged: z.number().int().nonnegative(),
+    })
+    .parse(
+      await invokeUntypedRpc<unknown>(
+        privilegedClient,
+        'notice_acknowledgement_followup_run',
+        {
+          p_society_id: societyId,
+          p_today: today,
+          p_request_trace: requestId,
+        },
+      ),
+    );
+  if (result.reminders > 0) {
+    await sendNotificationPushesForRequest(requestId);
+  }
+}
