@@ -158,6 +158,431 @@ export type Database = {
           },
         ];
       };
+      amc_service_attempt_events: {
+        Row: {
+          attempt_id: string;
+          created_at: string;
+          created_by: string;
+          event_kind: string;
+          follow_up_on: string | null;
+          id: string;
+          reason: string | null;
+          request_id: string;
+          responsible_membership_id: string | null;
+          society_id: string;
+          stop_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempt_id: string;
+          created_at?: string;
+          created_by: string;
+          event_kind: string;
+          follow_up_on?: string | null;
+          id?: string;
+          reason?: string | null;
+          request_id: string;
+          responsible_membership_id?: string | null;
+          society_id: string;
+          stop_id: string;
+        };
+        Update: {
+          attempt_id?: string;
+          created_at?: string;
+          created_by?: string;
+          event_kind?: string;
+          follow_up_on?: string | null;
+          id?: string;
+          reason?: string | null;
+          request_id?: string;
+          responsible_membership_id?: string | null;
+          society_id?: string;
+          stop_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amc_service_attempt_events_attempt_same_society_fkey';
+            columns: ['society_id', 'attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_attempts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempt_events_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempt_events_membership_same_society_fkey';
+            columns: ['society_id', 'responsible_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempt_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempt_events_stop_same_society_fkey';
+            columns: ['society_id', 'stop_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_stops';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amc_service_attempts: {
+        Row: {
+          attempt_number: number;
+          contract_id: string;
+          detail: string | null;
+          id: string;
+          recorded_at: string;
+          recorded_by: string;
+          round_id: string;
+          society_id: string;
+          stop_id: string;
+          visit_id: string;
+          work_state: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempt_number: number;
+          contract_id: string;
+          detail?: string | null;
+          id?: string;
+          recorded_at?: string;
+          recorded_by: string;
+          round_id: string;
+          society_id: string;
+          stop_id: string;
+          visit_id: string;
+          work_state: string;
+        };
+        Update: {
+          attempt_number?: number;
+          contract_id?: string;
+          detail?: string | null;
+          id?: string;
+          recorded_at?: string;
+          recorded_by?: string;
+          round_id?: string;
+          society_id?: string;
+          stop_id?: string;
+          visit_id?: string;
+          work_state?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amc_service_attempts_contract_same_society_fkey';
+            columns: ['society_id', 'contract_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_contracts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempts_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempts_round_same_society_fkey';
+            columns: ['society_id', 'round_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_rounds';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempts_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempts_stop_same_society_fkey';
+            columns: ['society_id', 'stop_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_stops';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_attempts_visit_same_society_fkey';
+            columns: ['society_id', 'visit_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_visits';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amc_service_plans: {
+        Row: {
+          confirmed_dates: string[];
+          contract_id: string;
+          created_at: string;
+          created_by: string;
+          first_due_date: string;
+          id: string;
+          notice_days: number;
+          predecessor_plan_id: string | null;
+          reason: string | null;
+          revision: number;
+          services_per_year: number;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          confirmed_dates: string[];
+          contract_id: string;
+          created_at?: string;
+          created_by: string;
+          first_due_date: string;
+          id?: string;
+          notice_days?: number;
+          predecessor_plan_id?: string | null;
+          reason?: string | null;
+          revision: number;
+          services_per_year: number;
+          society_id: string;
+        };
+        Update: {
+          confirmed_dates?: string[];
+          contract_id?: string;
+          created_at?: string;
+          created_by?: string;
+          first_due_date?: string;
+          id?: string;
+          notice_days?: number;
+          predecessor_plan_id?: string | null;
+          reason?: string | null;
+          revision?: number;
+          services_per_year?: number;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amc_service_plans_contract_same_society_fkey';
+            columns: ['society_id', 'contract_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_contracts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_plans_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amc_service_plans_predecessor_same_society_fkey';
+            columns: ['society_id', 'predecessor_plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_plans';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_plans_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      amc_service_rounds: {
+        Row: {
+          contract_id: string;
+          due_date: string;
+          id: string;
+          plan_id: string;
+          round_number: number;
+          society_id: string;
+          superseded_at: string | null;
+          superseded_by_plan_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          contract_id: string;
+          due_date: string;
+          id?: string;
+          plan_id: string;
+          round_number: number;
+          society_id: string;
+          superseded_at?: string | null;
+          superseded_by_plan_id?: string | null;
+        };
+        Update: {
+          contract_id?: string;
+          due_date?: string;
+          id?: string;
+          plan_id?: string;
+          round_number?: number;
+          society_id?: string;
+          superseded_at?: string | null;
+          superseded_by_plan_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amc_service_rounds_contract_same_society_fkey';
+            columns: ['society_id', 'contract_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_contracts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_rounds_plan_same_society_fkey';
+            columns: ['society_id', 'plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_plans';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_rounds_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amc_service_rounds_superseder_same_society_fkey';
+            columns: ['society_id', 'superseded_by_plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_plans';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amc_service_stops: {
+        Row: {
+          asset_id: string | null;
+          id: string;
+          plan_id: string;
+          round_id: string;
+          scope_label: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          asset_id?: string | null;
+          id?: string;
+          plan_id: string;
+          round_id: string;
+          scope_label: string;
+          society_id: string;
+        };
+        Update: {
+          asset_id?: string | null;
+          id?: string;
+          plan_id?: string;
+          round_id?: string;
+          scope_label?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amc_service_stops_asset_same_society_fkey';
+            columns: ['society_id', 'asset_id'];
+            isOneToOne: false;
+            referencedRelation: 'assets';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_stops_plan_same_society_fkey';
+            columns: ['society_id', 'plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_plans';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_stops_round_same_society_fkey';
+            columns: ['society_id', 'round_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_service_rounds';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amc_service_stops_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      amc_visit_revisions: {
+        Row: {
+          document_path: string | null;
+          id: string;
+          reason: string;
+          replaced_at: string;
+          replaced_by: string;
+          revision: number;
+          society_id: string;
+          summary: string;
+          technician: string;
+          visit_date: string;
+          visit_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          document_path?: string | null;
+          id?: string;
+          reason: string;
+          replaced_at?: string;
+          replaced_by: string;
+          revision: number;
+          society_id: string;
+          summary: string;
+          technician: string;
+          visit_date: string;
+          visit_id: string;
+        };
+        Update: {
+          document_path?: string | null;
+          id?: string;
+          reason?: string;
+          replaced_at?: string;
+          replaced_by?: string;
+          revision?: number;
+          society_id?: string;
+          summary?: string;
+          technician?: string;
+          visit_date?: string;
+          visit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amc_visit_revisions_replaced_by_fkey';
+            columns: ['replaced_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amc_visit_revisions_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amc_visit_revisions_visit_same_society_fkey';
+            columns: ['society_id', 'visit_id'];
+            isOneToOne: false;
+            referencedRelation: 'amc_visits';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
       amc_visits: {
         Row: {
           client_request_id: string;
@@ -819,6 +1244,104 @@ export type Database = {
             columns: ['updated_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      asset_incidents: {
+        Row: {
+          asset_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          defect: string;
+          id: string;
+          maintenance_entry_id: string | null;
+          replacement_estimate_on: string | null;
+          replacement_estimate_paise: number | null;
+          restored_at: string | null;
+          restored_by: string | null;
+          revisit_of_id: string | null;
+          society_id: string;
+          started_at: string;
+          visit_kind: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          asset_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          defect: string;
+          id?: string;
+          maintenance_entry_id?: string | null;
+          replacement_estimate_on?: string | null;
+          replacement_estimate_paise?: number | null;
+          restored_at?: string | null;
+          restored_by?: string | null;
+          revisit_of_id?: string | null;
+          society_id: string;
+          started_at: string;
+          visit_kind?: string;
+        };
+        Update: {
+          asset_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          defect?: string;
+          id?: string;
+          maintenance_entry_id?: string | null;
+          replacement_estimate_on?: string | null;
+          replacement_estimate_paise?: number | null;
+          restored_at?: string | null;
+          restored_by?: string | null;
+          revisit_of_id?: string | null;
+          society_id?: string;
+          started_at?: string;
+          visit_kind?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'asset_incidents_asset_same_society_fkey';
+            columns: ['society_id', 'asset_id'];
+            isOneToOne: false;
+            referencedRelation: 'assets';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'asset_incidents_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'asset_incidents_maintenance_same_society_fkey';
+            columns: ['society_id', 'asset_id', 'maintenance_entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'asset_maintenance_entries';
+            referencedColumns: ['society_id', 'asset_id', 'id'];
+          },
+          {
+            foreignKeyName: 'asset_incidents_restored_by_fkey';
+            columns: ['restored_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'asset_incidents_revisit_same_society_fkey';
+            columns: ['society_id', 'revisit_of_id'];
+            isOneToOne: false;
+            referencedRelation: 'asset_incidents';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'asset_incidents_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
             referencedColumns: ['id'];
           },
         ];
@@ -25780,6 +26303,91 @@ export type Database = {
         };
         Returns: undefined;
       };
+      amc_service_attempt_reassign: {
+        Args: {
+          p_attempt_id: string;
+          p_follow_up_on: string;
+          p_membership_id: string;
+          p_reason: string;
+          p_request_trace: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      amc_service_attempt_review: {
+        Args: {
+          p_attempt_id: string;
+          p_decision: string;
+          p_follow_up_on: string;
+          p_reason: string;
+          p_request_trace: string;
+          p_responsible_membership_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      amc_service_plan_confirm: {
+        Args: {
+          p_asset_ids: string[];
+          p_client_request_id: string;
+          p_contract_id: string;
+          p_contract_wide: boolean;
+          p_dates: string[];
+          p_expected_contract_version: string;
+          p_first_due_date: string;
+          p_notice_days: number;
+          p_reason: string;
+          p_request_trace: string;
+          p_services_per_year: number;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      amc_service_plan_preview: {
+        Args: {
+          p_contract_id: string;
+          p_first_due_date: string;
+          p_frequency: number;
+          p_notice_days: number;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      amc_service_plan_revise: {
+        Args: {
+          p_asset_ids: string[];
+          p_contract_id: string;
+          p_contract_wide: boolean;
+          p_dates: string[];
+          p_expected_contract_version: string;
+          p_first_due_date: string;
+          p_notice_days: number;
+          p_plan_id: string;
+          p_reason: string;
+          p_request_trace: string;
+          p_services_per_year: number;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      amc_service_rounds_get: {
+        Args: { p_contract_id?: string; p_society_id: string };
+        Returns: Json;
+      };
+      amc_service_visit_record: {
+        Args: {
+          p_client_request_id: string;
+          p_document_path: string;
+          p_request_trace: string;
+          p_round_id: string;
+          p_society_id: string;
+          p_stops: Json;
+          p_summary: string;
+          p_technician: string;
+          p_visit_date: string;
+        };
+        Returns: Json;
+      };
       amc_settings_update: {
         Args: {
           p_due_soon_days: number;
@@ -26009,6 +26617,35 @@ export type Database = {
       };
       asset_form_options_get: { Args: { p_society_id: string }; Returns: Json };
       asset_get: {
+        Args: { p_asset_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      asset_incident_record: {
+        Args: {
+          p_asset_id: string;
+          p_client_request_id: string;
+          p_defect: string;
+          p_maintenance_entry_id: string;
+          p_replacement_estimate_on: string;
+          p_replacement_estimate_paise: number;
+          p_request_trace: string;
+          p_revisit_of_id: string;
+          p_society_id: string;
+          p_started_at: string;
+          p_visit_kind: string;
+        };
+        Returns: Json;
+      };
+      asset_incident_restore: {
+        Args: {
+          p_incident_id: string;
+          p_request_trace: string;
+          p_restored_at: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      asset_incidents_get: {
         Args: { p_asset_id: string; p_society_id: string };
         Returns: Json;
       };

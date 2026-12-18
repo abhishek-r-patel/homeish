@@ -6,7 +6,7 @@ Homeish is a multi-tenant society-management web app. Its approved foundation is
 
 ## Product scope and roadmap
 
-The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) records P69–P71 on beta/TestDB and P72 verified locally. P72 adds versioned notice follow-up, private suggestions, advisory poll responses and emergency-contact readiness. It is not on beta, TestDB or `main`. P73–P86 remain unbuilt. Duties is opt-in, parcel custody requires society cutover, and P71 extends existing modules. Owner UAT and `main` promotion remain separate.
+The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) records P69–P71 on beta/TestDB and P72–P73 verified locally. P72 adds versioned notice follow-up, and P73 adds fixed preventive-maintenance rounds and asset interruption history. They are not on beta, TestDB or `main`. P74–P86 remain unbuilt. Duties is opt-in, parcel custody requires society cutover, and P71 extends existing modules. Owner UAT and `main` promotion remain separate.
 
 Homeish supports onboarding with its own CSV templates. [Migration tools for competing apps](docs/roadmap/deferred-features.md#competitor-migration) are deferred.
 

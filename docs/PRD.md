@@ -1200,7 +1200,7 @@ New customer support tickets start only in the signed-in Homeish app. The public
 
 ### Connected workflows: current local availability and accepted plans
 
-These requirements extend existing modules, not subscription plans or roles. P72 is implemented and verified locally on the feature branch, not on beta/TestDB, `main` or production. P73–P80 remain future plans. The proposed financial operations below are not current payment authority. See [delivery order and estimates](./IMPLEMENTATION_PLAN.md#overview-connected).
+These requirements extend existing modules, not subscription plans or roles. P72–P73 are implemented and verified locally on the feature branch, not on beta/TestDB, `main` or production. P74–P80 remain future plans. The proposed financial operations below are not current payment authority. See [delivery order and estimates](./IMPLEMENTATION_PLAN.md#overview-connected).
 
 <a id="prd-important-communications"></a>
 
@@ -1915,7 +1915,7 @@ Expansion waves P3–P5 (D-38, Section 3 and Section 5.10): expenses, directory,
 
 Before the demo seed and UAT (D-98, P62): the "Holo" look on every screen, a light/dark choice (CORE-51), guest pass sharing (VIS-11) and a call-gate button (CORE-52).
 
-**Feature expansion status:** [Implementation plan §1.4](./IMPLEMENTATION_PLAN.md#overview-connected) groups P69–P86. [P69 Duties](#prd-duties), [P70 Gate and parcel custody](#prd-custody) and [P71 Staff cover](#prd-staff-cover) are on beta/TestDB. P72–P80 have planning approval only; P75B needs its sources. P76 uses [financial test cases](./IMPLEMENTATION_PLAN.md#p76-review). P81–P86 remain comparison briefs. Estimates are not release commitments.
+**Feature expansion status:** [Implementation plan §1.4](./IMPLEMENTATION_PLAN.md#overview-connected) groups P69–P86. [P69 Duties](#prd-duties), [P70 Gate and parcel custody](#prd-custody) and [P71 Staff cover](#prd-staff-cover) are on beta/TestDB. P72–P73 are verified locally and not hosted. P74–P80 have planning approval only; P75B needs P74. P76 uses [financial test cases](./IMPLEMENTATION_PLAN.md#p76-review). P81–P86 remain comparison briefs. Estimates are not release commitments.
 
 ### 14.3 Explicitly Out of Scope (until you request)
 
@@ -2365,7 +2365,7 @@ Guard gate and SOS stay unchanged. Other form-dialog candidates, wide-screen sid
 
 **<a id="d-111"></a>D-111 — Important communications (planning approved 2026-12-18; implemented and verified locally 2026-12-18).** [P72](./IMPLEMENTATION_PLAN.md#p72) selects [NTC-7–11, POL-12 and SOS-6](#prd-important-communications). Per-person acknowledgement is separate from anonymous read totals. Include the resident suggestion inbox, not chat. No change to P11 posting authority, SOS channels or voting. Local checks do not mean beta, hosted deployment or owner acceptance.
 
-**<a id="d-112"></a>D-112 — Preventive maintenance (planning approved 2026-12-18).** [P73](./IMPLEMENTATION_PLAN.md#p73) selects [AMC-8–11 and AST-1](#prd-preventive-maintenance). Fixed multi-asset rounds are explicit opt-in; late attendance does not reschedule them. Existing unscheduled and last-visit estimates remain the default.
+**<a id="d-112"></a>D-112 — Preventive maintenance (planning approved 2026-12-18; implemented and verified locally 2026-12-18).** [P73](./IMPLEMENTATION_PLAN.md#p73) selects [AMC-8–11 and AST-1](#prd-preventive-maintenance). Fixed multi-asset rounds are explicit opt-in; late attendance does not reschedule them. Existing unscheduled and last-visit estimates remain the default. Local checks do not mean beta, hosted deployment or owner acceptance.
 
 **<a id="d-113"></a>D-113 — Order, receipt and invoice checks (planning approved 2026-12-18).** [P74](./IMPLEMENTATION_PLAN.md#p74) selects [VEN-13–17 and MWK-9](#prd-order-checks). Include multi-order invoices. Match a recorded payment even with an open exception; require evidence to resolve the difference. On cancellation retain certified work in commitments and withhold the available balance if evidence is incomplete or conflicting. No new financial authority. D-112–113 do not authorise builds, hosted changes or release.
 

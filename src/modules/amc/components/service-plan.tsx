@@ -131,13 +131,14 @@ export function AmcServicePlanForm({
                     <span className="flex items-center gap-space-2">
                       <input
                         checked={assetIds.includes(asset.id)}
-                        onChange={(event) =>
+                        onChange={(event) => {
+                          const checked = event.currentTarget.checked;
                           setAssetIds((current) =>
-                            event.currentTarget.checked
+                            checked
                               ? [...current, asset.id]
                               : current.filter((id) => id !== asset.id),
-                          )
-                        }
+                          );
+                        }}
                         type="checkbox"
                       />
                       {asset.name}

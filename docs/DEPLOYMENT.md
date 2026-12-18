@@ -189,6 +189,13 @@ schemas before P72 code, retain the old public notice/SOS RPC signatures and
 regenerate types from the migrated schema. Do not apply or publish a subset of
 the acknowledgement, reminder and cleanup chain.
 
+P73's migrations are implemented locally and were also applied only to
+disposable PostgreSQL. Fixed-plan, stop, attempt, incident and fulfilment
+migrations are additive and preserve the legacy last-visit branch. A future
+hosted rollout must apply the P73 files in timestamp order before compatible
+code; do not enable a fixed plan through old `amc_schedule_save` after the new
+schema exists. Regenerate types, then deploy readers and writers together.
+
 The table below is for normal releases to a database that already holds the
 schema. An empty database is set up with the fresh install below instead.
 

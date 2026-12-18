@@ -1117,7 +1117,7 @@ P42.5's draft, approval and change screens and P41.3's comparison, cash-flow, do
 - **Suggestions.** Put My suggestions beside the resident notice list and a private queue beside the management list. Before submission explain visibility and direct emergencies and repairs to their existing entry points. Separate private draft, released answer and blank public composer. Preview exactly what will be made public and to whom. On a completed advisory poll show the admin-published response under results as non-binding, with no extra access to votes.
 - **Emergency.** Place check date and freshness beside existing numbers, even when stale. Keep calls and SOS above management controls. Show procedure history only to management. Do not display “Help is on the way”.
 
-### 12.31 Preventive maintenance (planned, [D-112](./PRD.md#d-112))
+### 12.31 Preventive maintenance (implemented locally, [D-112](./PRD.md#d-112))
 
 - **AMC.** Label the current mode “Estimated from visits” or “Unscheduled”. Offer “Set agreed dates” to admins. Preview contract dates, service dates, included assets, uncovered assets, warranty overlaps and notice deadline together. Require confirmation. Revisions show old/new dates, locked history and reason. No silent shift after lateness.
 - **Round.** Show due date, accepted stops/required stops and next action. Expand into individual results, report, owner, follow-up, dispute and attempt history. Keep Record visit and Accept work distinct. Show missed and recovered-late labels independently. Renewal shows accepted/due, unresolved stops and deadline before linking to existing Renew; never imply automatic renewal.

@@ -1268,7 +1268,7 @@ The beta implementation uses caller-session operations, §2.5 checks, §3 envelo
 
 ### 5.37–5.39 Connected workflow operations
 
-Use existing Server Actions and authorised read operations; names below describe domain operations, not new HTTP endpoints. §5.37 is callable in the P72 local implementation; §5.38–5.39 remain planned for P73–P74. Follow [the data contracts](./DATABASE.md#db-connected-plans). Validate typed input and returned rows. Derive actor and society from the session. Pass the client request ID and expected source versions on mutations. Confirm a preview only against unchanged inputs. Return saved ID, version and current state; page lists in stable date/ID order without truncating counts. Preserve existing write, file and export limits, including `otherWritesUserMinute` for new writes.
+Use existing Server Actions and authorised read operations; names below describe domain operations, not new HTTP endpoints. §5.37–5.38 are callable in the P72–P73 local implementation; §5.39 remains planned for P74. Follow [the data contracts](./DATABASE.md#db-connected-plans). Validate typed input and returned rows. Derive actor and society from the session. Pass the client request ID and expected source versions on mutations. Confirm a preview only against unchanged inputs. Return saved ID, version and current state; page lists in stable date/ID order without truncating counts. Preserve existing write, file and export limits, including `otherWritesUserMinute` for new writes.
 
 **5.37 [D-111: Communications](./PRD.md#d-111)**
 

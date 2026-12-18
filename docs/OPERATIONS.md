@@ -49,6 +49,14 @@ is retryable; do not recreate deleted recipient rows or extend access to a
 former occupant to recover them. SOS contact readiness does not affect existing
 tap-to-call contacts or alerts; a changed number invalidates its prior check.
 
+P73 fixed-plan work runs through normal AMC actions. No new daily job is used:
+unconfirmed contracts retain the legacy last-visit estimate, while confirmed
+plans derive outstanding rounds from immutable dates and effective stop
+decisions. A corrected report appends a retained revision and invalidates only
+linked decisions. Inspect failed service writes in the normal audit and error
+surfaces; do not move fixed dates manually, delete prior attempts or restore an
+old writer to bypass the fixed-plan state.
+
 `staff.followup` is registered for every active society and runs independently
 of Duties. On beta/TestDB it uses the existing Staff module switch. While
 Staff is enabled it extends the

@@ -104,10 +104,12 @@ export async function getAssetDetail(assetId: string) {
     ),
   ]);
   const fixedVisitIds = new Set(history.fixed_visit_ids);
-  const { fixed_visit_ids: _fixedVisitIds, ...assetHistory } = history;
   return assetDetailSchema.parse({
     ...detail,
-    ...assetHistory,
+    incidents: history.incidents,
+    downtime_seconds: history.downtime_seconds,
+    linked_cost_paise: history.linked_cost_paise,
+    fixed_attempts: history.fixed_attempts,
     amc_visits: detail.amc_visits.filter(
       (visit) => !fixedVisitIds.has(visit.id),
     ),
