@@ -1295,7 +1295,7 @@ Use existing Server Actions and authorised read operations; names below describe
 
 ### 5.40–5.42 Repairs and financial decisions
 
-P75's Section 5.40 operations are implemented locally and callable through existing Server Actions; no new public route exists. P76–P77 remain planned.
+P75's Section 5.40 and P76's Section 5.41 operations are implemented locally and callable through existing Server Actions; no new public route exists. P77 remains planned.
 
 Use existing pages and Server Actions, no new public endpoint. See [slice gates](./IMPLEMENTATION_PLAN.md#p75-build-boundaries) and [data rules](./DATABASE.md#db-repair-finance). Proposed permission keys below enter the registry only with their build. Recheck active membership, module, society, source access and writable state in the database. Never trust client totals, role or unit scope. Mutations require request ID, expected versions and the existing write limit. Return the saved state on exact retry, never replay a different payload.
 
@@ -1307,7 +1307,7 @@ Use existing pages and Server Actions, no new public endpoint. See [slice gates]
 - `request.repairDetail` and `request.repairEvidence` use authorised null-or-record projections. A private repair is visible only through the existing request and participant boundary; invited household members start at their invitation event. `request.linkRepairEvidence` stores a P73 stop or P74 confirmed order line plus an optional current invoice allocation, never a copied financial balance. Disabled or changed sources return an unavailable/review state.
 - Use `visitor:preapproval:create` plus unit approver and confirmed window for an optional pass. Existing entry validation also rejects stale links. `stock:manage` authorises a linked society issue/return; `stock:list` still controls stock detail. P75B `request.repairEvidence` and `request.linkRepairEvidence` also require access to each enabled source, admin for linking. No general supervisor access to private requests or vendor money.
 
-**5.41 [D-115: Corrections, cheques and waivers](./PRD.md#d-115)**
+**5.41 [D-115: Corrections, cheques and waivers](./PRD.md#d-115) (implemented and verified locally)**
 
 - A `billing.tracePayment` and `billing.previewCorrection` are read-only for admin/committee with payment and ledger read access. Return current, projected and unresolved effects separately. Enforce Accounts permissions for book detail. No new proof access or financial action.
 - B `billing.correctPayment` requires admin `billing:payments:manage`, reason, evidence reference, exact preview basis, effective date and optional replacement details. Recompute allocations, credit, actual posting and period state under lock. Reject a stale, partial or unbalanced correction. Return a linked receipt outcome per authorised household. Send a neutral committee inbox alert only when enabled. The trace remains readable without it.

@@ -1141,7 +1141,7 @@ P42.5's draft, approval and change screens and P41.3's comparison, cash-flow, do
 
 <a id="design-payment-corrections"></a>
 
-### 12.34 Payment investigation and decisions (planned, [D-115](./PRD.md#d-115))
+### 12.34 Payment investigation and decisions (implemented and verified locally, [D-115](./PRD.md#d-115))
 
 - **A — Unit ledger.** Follow a receipt through original and later bills, unused credit, plan, books, periods and reconciliation. Separate actual from proposed effects. Show missing evidence and closed months explicitly. No save or posting control.
 - **B — Correction preview.** Admin sees before/after amounts, flat, effective date, reversal, replacement, books and any blocked steps. Require reason, reference and confirmation. Mark the original receipt corrected without rewriting it. Each household sees only its side. Committee trace works with alerts off. Label the optional committee alert separately from approval.

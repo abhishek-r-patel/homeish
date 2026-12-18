@@ -62,7 +62,7 @@ schedule.
 
 When the owner explicitly asks to commit, push, or promote work:
 
-1. Split the uncommitted changes into small, self-contained commits grouped by concern (for example migrations with their database tests, core logic with its unit tests, UI, docs, tooling). Order them so every commit builds on its own: `npx tsc --noEmit` and `npm run test` must pass at each commit (verify in a temporary worktree).
+1. Split the uncommitted changes into small, self-contained commits grouped by concern (for example migrations with their database tests, core logic with its unit tests, UI, docs, tooling). Do not use a fixed commit-count target for a phase; use as many commits as the logical, independently testable concerns require. Order them so every commit builds on its own: `npx tsc --noEmit` and `npm run test` must pass at each commit (verify in a temporary worktree). Before starting the next phase, finish and verify this split, then run the full phase gate; do not treat a four-commit pattern as a default.
 2. Write each message with the rules in `.vscode/settings.json` (`type (scope): summary` subject with a space before the scope, 2–6 imperative bullets, no `Co-authored-by` or other trailers, mixed-commit type precedence `feat > fix > perf > refactor > build > ci > test > docs > style > chore`).
 3. Show the proposed commits and messages, and wait for the owner's confirmation.
 4. After confirmation, go one step at a time and only continue when the previous step is green:

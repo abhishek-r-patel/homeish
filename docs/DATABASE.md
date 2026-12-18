@@ -1799,7 +1799,7 @@ The P72–P74 additive records are implemented in forward migrations and verifie
 
 ### 9.28 Repair and billing evidence (P75–P77)
 
-**P75 is implemented locally; its migrations are not hosted. P76–P77 remain planned.** See [migration order and gates](./IMPLEMENTATION_PLAN.md#p75-build-boundaries). Use UUID keys, same-society foreign keys, dates in society time, actor and timestamp for every decision, checked states, versioned inputs and integer paise. Enable row-level security, deny direct writes and expose private data only through authorised projections. Index parent, unit, state and due-date lookups by society. Bind retry IDs to actor, operation and payload; lock sources in stable order and reject stale versions. Append corrections rather than rewriting evidence. Log IDs and outcomes, never messages, proof or bank details.
+**P75 and P76 are implemented locally; their migrations are not hosted. P77 remains planned.** See [migration order and gates](./IMPLEMENTATION_PLAN.md#p75-build-boundaries). Use UUID keys, same-society foreign keys, dates in society time, actor and timestamp for every decision, checked states, versioned inputs and integer paise. Enable row-level security, deny direct writes and expose private data only through authorised projections. Index parent, unit, state and due-date lookups by society. Bind retry IDs to actor, operation and payload; lock sources in stable order and reject stale versions. Append corrections rather than rewriting evidence. Log IDs and outcomes, never messages, proof or bank details.
 
 **[D-114: Verified repairs](./PRD.md#d-114)**
 

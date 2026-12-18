@@ -641,7 +641,7 @@ For all three, ship additive migrations before compatible readers and writers. O
 
 ### 9.7 Repairs, payment evidence and future rates (P75–P77)
 
-P75 is implemented locally; P76–P77 remain planning-only.
+P75 and P76 are implemented locally; P77 remains planning-only.
 
 Use the [independent slice gates](./IMPLEMENTATION_PLAN.md#p75-build-boundaries), [database contracts](./DATABASE.md#db-repair-finance) and [proposed operations](./API.md#api-repair-finance). Reuse existing pages, roles, entitlement checks, validated Server Actions, authorised database functions, inbox, daily runner and storage. No new external provider, route, environment variable or dependency. No direct imports of another product module's UI or operations.
 
