@@ -9605,6 +9605,98 @@ export type Database = {
           },
         ];
       };
+      expense_close_reviews: {
+        Row: {
+          applicable_periods: NonNullable<Json>;
+          checks: NonNullable<Json>;
+          client_request_id: string;
+          exceptions: NonNullable<Json>;
+          explanations: NonNullable<Json>;
+          financial_year_start: string | null;
+          frozen_inputs: NonNullable<Json>;
+          id: string;
+          invalidated_at: string | null;
+          invalidated_by: string | null;
+          invalidation_reason: string | null;
+          period_end: string;
+          period_start: string;
+          review_kind: string;
+          reviewed_at: string;
+          reviewed_by: string;
+          revision: number;
+          society_id: string;
+          source_versions: NonNullable<Json>;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          applicable_periods: NonNullable<Json>;
+          checks: NonNullable<Json>;
+          client_request_id: string;
+          exceptions: NonNullable<Json>;
+          explanations: NonNullable<Json>;
+          financial_year_start?: string | null;
+          frozen_inputs: NonNullable<Json>;
+          id?: string;
+          invalidated_at?: string | null;
+          invalidated_by?: string | null;
+          invalidation_reason?: string | null;
+          period_end: string;
+          period_start: string;
+          review_kind: string;
+          reviewed_at?: string;
+          reviewed_by: string;
+          revision: number;
+          society_id: string;
+          source_versions: NonNullable<Json>;
+          status: string;
+        };
+        Update: {
+          applicable_periods?: NonNullable<Json>;
+          checks?: NonNullable<Json>;
+          client_request_id?: string;
+          exceptions?: NonNullable<Json>;
+          explanations?: NonNullable<Json>;
+          financial_year_start?: string | null;
+          frozen_inputs?: NonNullable<Json>;
+          id?: string;
+          invalidated_at?: string | null;
+          invalidated_by?: string | null;
+          invalidation_reason?: string | null;
+          period_end?: string;
+          period_start?: string;
+          review_kind?: string;
+          reviewed_at?: string;
+          reviewed_by?: string;
+          revision?: number;
+          society_id?: string;
+          source_versions?: NonNullable<Json>;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'expense_close_reviews_invalidated_by_fkey';
+            columns: ['invalidated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expense_close_reviews_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expense_close_reviews_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       expense_control_requests: {
         Row: {
           actor_id: string;
@@ -11040,6 +11132,80 @@ export type Database = {
           },
         ];
       };
+      expense_review_releases: {
+        Row: {
+          client_request_id: string;
+          financial_year_start: string;
+          id: string;
+          net_movement_paise: number;
+          published_at: string;
+          published_by: string;
+          receipts_paise: number;
+          review_id: string;
+          review_revision: number;
+          society_id: string;
+          spending_paise: number;
+          withdrawal_reason: string | null;
+          withdrawn_at: string | null;
+          withdrawn_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          financial_year_start: string;
+          id?: string;
+          net_movement_paise: number;
+          published_at?: string;
+          published_by: string;
+          receipts_paise: number;
+          review_id: string;
+          review_revision: number;
+          society_id: string;
+          spending_paise: number;
+          withdrawal_reason?: string | null;
+          withdrawn_at?: string | null;
+          withdrawn_by?: string | null;
+        };
+        Update: {
+          client_request_id?: string;
+          financial_year_start?: string;
+          id?: string;
+          net_movement_paise?: number;
+          published_at?: string;
+          published_by?: string;
+          receipts_paise?: number;
+          review_id?: string;
+          review_revision?: number;
+          society_id?: string;
+          spending_paise?: number;
+          withdrawal_reason?: string | null;
+          withdrawn_at?: string | null;
+          withdrawn_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'expense_review_releases_published_by_fkey';
+            columns: ['published_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expense_review_releases_review_fkey';
+            columns: ['society_id', 'review_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_close_reviews';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'expense_review_releases_withdrawn_by_fkey';
+            columns: ['withdrawn_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       expense_savings_evidence: {
         Row: {
           amount_paise: number;
@@ -11311,6 +11477,84 @@ export type Database = {
           },
         ];
       };
+      expense_statement_allocations: {
+        Row: {
+          account_id: string;
+          amount_paise: number;
+          book_entry_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          evidence_kind: string;
+          id: string;
+          society_id: string;
+          statement_item_id: string;
+          undo_reason: string | null;
+          undone_at: string | null;
+          undone_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_id: string;
+          amount_paise: number;
+          book_entry_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          evidence_kind?: string;
+          id?: string;
+          society_id: string;
+          statement_item_id: string;
+          undo_reason?: string | null;
+          undone_at?: string | null;
+          undone_by?: string | null;
+        };
+        Update: {
+          account_id?: string;
+          amount_paise?: number;
+          book_entry_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          evidence_kind?: string;
+          id?: string;
+          society_id?: string;
+          statement_item_id?: string;
+          undo_reason?: string | null;
+          undone_at?: string | null;
+          undone_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'expense_statement_allocations_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expense_statement_allocations_entry_fkey';
+            columns: ['society_id', 'account_id', 'book_entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_book_entries';
+            referencedColumns: ['society_id', 'account_id', 'id'];
+          },
+          {
+            foreignKeyName: 'expense_statement_allocations_item_fkey';
+            columns: ['society_id', 'account_id', 'statement_item_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_statement_items';
+            referencedColumns: ['society_id', 'account_id', 'id'];
+          },
+          {
+            foreignKeyName: 'expense_statement_allocations_undone_by_fkey';
+            columns: ['undone_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       expense_statement_balance_revisions: {
         Row: {
           changed_at: string;
@@ -11442,10 +11686,112 @@ export type Database = {
           },
         ];
       };
+      expense_statement_batches: {
+        Row: {
+          account_id: string;
+          client_request_id: string;
+          closing_balance_paise: number | null;
+          controls_verified: boolean;
+          created_at: string;
+          created_by: string;
+          credit_control_paise: number | null;
+          debit_control_paise: number | null;
+          excluded_in_paise: number;
+          excluded_out_paise: number;
+          excluded_row_count: number;
+          file_fingerprint: string;
+          format: string;
+          id: string;
+          layout_id: string | null;
+          layout_version: number | null;
+          opening_balance_paise: number | null;
+          page_count: number;
+          selected_in_paise: number;
+          selected_out_paise: number;
+          selected_row_count: number;
+          society_id: string;
+          source_row_count: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_id: string;
+          client_request_id: string;
+          closing_balance_paise?: number | null;
+          controls_verified: boolean;
+          created_at?: string;
+          created_by: string;
+          credit_control_paise?: number | null;
+          debit_control_paise?: number | null;
+          excluded_in_paise: number;
+          excluded_out_paise: number;
+          excluded_row_count: number;
+          file_fingerprint: string;
+          format: string;
+          id?: string;
+          layout_id?: string | null;
+          layout_version?: number | null;
+          opening_balance_paise?: number | null;
+          page_count: number;
+          selected_in_paise: number;
+          selected_out_paise: number;
+          selected_row_count: number;
+          society_id: string;
+          source_row_count: number;
+        };
+        Update: {
+          account_id?: string;
+          client_request_id?: string;
+          closing_balance_paise?: number | null;
+          controls_verified?: boolean;
+          created_at?: string;
+          created_by?: string;
+          credit_control_paise?: number | null;
+          debit_control_paise?: number | null;
+          excluded_in_paise?: number;
+          excluded_out_paise?: number;
+          excluded_row_count?: number;
+          file_fingerprint?: string;
+          format?: string;
+          id?: string;
+          layout_id?: string | null;
+          layout_version?: number | null;
+          opening_balance_paise?: number | null;
+          page_count?: number;
+          selected_in_paise?: number;
+          selected_out_paise?: number;
+          selected_row_count?: number;
+          society_id?: string;
+          source_row_count?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'expense_statement_batches_account_fkey';
+            columns: ['society_id', 'account_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_accounts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'expense_statement_batches_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'expense_statement_batches_layout_fkey';
+            columns: ['society_id', 'layout_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_statement_layouts';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
       expense_statement_items: {
         Row: {
           account_id: string;
           amount_paise: number;
+          batch_id: string | null;
           cancel_reason: string | null;
           client_request_id: string;
           created_at: string;
@@ -11453,20 +11799,28 @@ export type Database = {
           decided_at: string | null;
           decided_by: string | null;
           direction: string;
+          duplicate_reason: string | null;
           id: string;
           matched_entry_id: string | null;
           party: string | null;
           reference: string | null;
+          row_fingerprint: string | null;
+          running_balance_paise: number | null;
           society_id: string;
+          source_file_fingerprint: string | null;
+          source_page: number | null;
+          source_row: number | null;
           statement_date: string;
           status: string;
           updated_at: string;
           updated_by: string | null;
+          verified_transaction_id: string | null;
         };
         ComputedFields: never;
         Insert: {
           account_id: string;
           amount_paise: number;
+          batch_id?: string | null;
           cancel_reason?: string | null;
           client_request_id: string;
           created_at?: string;
@@ -11474,19 +11828,27 @@ export type Database = {
           decided_at?: string | null;
           decided_by?: string | null;
           direction: string;
+          duplicate_reason?: string | null;
           id?: string;
           matched_entry_id?: string | null;
           party?: string | null;
           reference?: string | null;
+          row_fingerprint?: string | null;
+          running_balance_paise?: number | null;
           society_id: string;
+          source_file_fingerprint?: string | null;
+          source_page?: number | null;
+          source_row?: number | null;
           statement_date: string;
           status?: string;
           updated_at?: string;
           updated_by?: string | null;
+          verified_transaction_id?: string | null;
         };
         Update: {
           account_id?: string;
           amount_paise?: number;
+          batch_id?: string | null;
           cancel_reason?: string | null;
           client_request_id?: string;
           created_at?: string;
@@ -11494,15 +11856,22 @@ export type Database = {
           decided_at?: string | null;
           decided_by?: string | null;
           direction?: string;
+          duplicate_reason?: string | null;
           id?: string;
           matched_entry_id?: string | null;
           party?: string | null;
           reference?: string | null;
+          row_fingerprint?: string | null;
+          running_balance_paise?: number | null;
           society_id?: string;
+          source_file_fingerprint?: string | null;
+          source_page?: number | null;
+          source_row?: number | null;
           statement_date?: string;
           status?: string;
           updated_at?: string;
           updated_by?: string | null;
+          verified_transaction_id?: string | null;
         };
         Relationships: [
           {
@@ -11510,6 +11879,13 @@ export type Database = {
             columns: ['society_id', 'account_id'];
             isOneToOne: false;
             referencedRelation: 'expense_accounts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'expense_statement_items_batch_fkey';
+            columns: ['society_id', 'batch_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_statement_batches';
             referencedColumns: ['society_id', 'id'];
           },
           {
@@ -11543,6 +11919,67 @@ export type Database = {
           {
             foreignKeyName: 'expense_statement_items_updated_by_fkey';
             columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      expense_statement_layouts: {
+        Row: {
+          account_id: string;
+          active: boolean;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          format: string;
+          id: string;
+          mapping: NonNullable<Json>;
+          name: string;
+          society_id: string;
+          updated_at: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_id: string;
+          active?: boolean;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          format: string;
+          id?: string;
+          mapping: NonNullable<Json>;
+          name: string;
+          society_id: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Update: {
+          account_id?: string;
+          active?: boolean;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          format?: string;
+          id?: string;
+          mapping?: NonNullable<Json>;
+          name?: string;
+          society_id?: string;
+          updated_at?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'expense_statement_layouts_account_fkey';
+            columns: ['society_id', 'account_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_accounts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'expense_statement_layouts_created_by_fkey';
+            columns: ['created_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -33351,6 +33788,24 @@ export type Database = {
         };
         Returns: string;
       };
+      expense_close_checks: {
+        Args: { p_month: string; p_society_id: string };
+        Returns: Json;
+      };
+      expense_close_review_create: {
+        Args: {
+          p_client_request_id: string;
+          p_explanations: Json;
+          p_month: string;
+          p_request_trace: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      expense_close_review_history: {
+        Args: { p_period_start?: string; p_society_id: string };
+        Returns: Json;
+      };
       expense_decide: {
         Args: {
           p_approve: boolean;
@@ -33817,6 +34272,42 @@ export type Database = {
         Args: { p_from: string; p_society_id: string; p_to: string };
         Returns: Json;
       };
+      expense_resident_review: {
+        Args: { p_financial_year: number; p_society_id: string };
+        Returns: Json;
+      };
+      expense_review_export_get: {
+        Args: {
+          p_format: string;
+          p_request_trace: string;
+          p_review_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      expense_review_publish: {
+        Args: {
+          p_client_request_id: string;
+          p_request_trace: string;
+          p_review_id: string;
+          p_review_revision: number;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      expense_review_releases_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      expense_review_withdraw: {
+        Args: {
+          p_reason: string;
+          p_release_id: string;
+          p_request_trace: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
       expense_savings_evidence_add: {
         Args: {
           p_amount_paise: number;
@@ -33888,6 +34379,25 @@ export type Database = {
         };
         Returns: Json;
       };
+      expense_statement_allocation_undo: {
+        Args: {
+          p_allocation_id: string;
+          p_reason: string;
+          p_request_trace: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      expense_statement_allocations_confirm: {
+        Args: {
+          p_account_id: string;
+          p_allocations: Json;
+          p_client_request_id: string;
+          p_request_trace: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
       expense_statement_balance_save: {
         Args: {
           p_account_id: string;
@@ -33934,6 +34444,43 @@ export type Database = {
         };
         Returns: string;
       };
+      expense_statement_layout_save: {
+        Args: {
+          p_account_id: string;
+          p_client_request_id: string;
+          p_format: string;
+          p_mapping: Json;
+          p_name: string;
+          p_request_trace: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      expense_statement_layouts_get: {
+        Args: { p_account_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      expense_statement_match_candidates: {
+        Args: { p_account_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      expense_statement_rows_confirm: {
+        Args: {
+          p_account_id: string;
+          p_client_request_id: string;
+          p_controls: Json;
+          p_excluded_in_paise: number;
+          p_excluded_out_paise: number;
+          p_excluded_row_count: number;
+          p_file_fingerprint: string;
+          p_format: string;
+          p_layout_id: string;
+          p_request_trace: string;
+          p_rows: Json;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
       expense_statements: {
         Args: { p_from: string; p_society_id: string; p_to: string };
         Returns: Json;
@@ -33975,6 +34522,16 @@ export type Database = {
         Returns: Json;
       };
       expense_workspace: { Args: { p_society_id: string }; Returns: Json };
+      expense_year_review_create: {
+        Args: {
+          p_client_request_id: string;
+          p_explanations: Json;
+          p_financial_year_start: string;
+          p_request_trace: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
       export_job_get: { Args: { p_job_id: string }; Returns: Json };
       finish_auth_code_attempt: {
         Args: {

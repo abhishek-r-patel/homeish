@@ -40,6 +40,8 @@ export const reconciliationSchema = z.object({
       party: z.string().nullable(),
       direction: z.enum(['in', 'out']),
       amount_paise: money.positive(),
+      allocated_paise: money.nonnegative(),
+      remaining_paise: money.nonnegative(),
       status: z.enum(STATEMENT_ITEM_STATUSES),
       matched_entry_id: z.uuid().nullable(),
       matched_voucher_no: z.string().nullable(),
@@ -47,6 +49,8 @@ export const reconciliationSchema = z.object({
       decided_by_name: z.string().nullable(),
       decided_at: timestamp.nullable(),
       is_old: z.boolean(),
+      source_page: z.number().int().nonnegative().nullable(),
+      source_row: z.number().int().positive().nullable(),
     }),
   ),
   unmatched_entries_total: z.number().int().nonnegative(),
@@ -56,6 +60,8 @@ export const reconciliationSchema = z.object({
       entry_date: z.iso.date(),
       direction: z.enum(['in', 'out']),
       amount_paise: money.positive(),
+      allocated_paise: money.nonnegative(),
+      remaining_paise: money.nonnegative(),
       counterparty: z.string(),
       reference: z.string().nullable(),
       voucher_no: z.string(),
@@ -138,3 +144,64 @@ export function cashDifferenceKind(
 }
 export type Reconciliation = z.infer<typeof reconciliationSchema>;
 export type PettyCashView = z.infer<typeof pettyCashViewSchema>;
+
+const allocationRowSchema = z
+  .object({
+    statementItemId: z.uuid(),
+    bookEntryId: z.uuid(),
+    amountRupees: rupeesSchema,
+  })
+  .strict();
+export const statementAllocationInputSchema = z
+  .object({
+    accountId: z.uuid(),
+    allocations: z.array(allocationRowSchema).min(1).max(100),
+    clientRequestId: z.uuid(),
+  })
+  .strict();
+export const statementAllocationUndoInputSchema = z
+  .object({
+    allocationId: z.uuid(),
+    reason: text(500),
+  })
+  .strict();
+export const statementCandidatesSchema = z.object({
+  items: z.array(
+    z.object({
+      id: z.uuid(),
+      statement_date: z.iso.date(),
+      direction: z.enum(['in', 'out']),
+      amount_paise: money.positive(),
+      remaining_paise: money.positive(),
+      reference: z.string().nullable(),
+      party: z.string().nullable(),
+      is_old: z.boolean(),
+      state: z.enum(['unmatched', 'partial', 'matched']),
+    }),
+  ),
+  entries: z.array(
+    z.object({
+      id: z.uuid(),
+      entry_date: z.iso.date(),
+      direction: z.enum(['in', 'out']),
+      amount_paise: money.positive(),
+      remaining_paise: money.positive(),
+      reference: z.string().nullable(),
+      counterparty: z.string(),
+      voucher_no: z.string(),
+      needs_review: z.boolean(),
+    }),
+  ),
+  allocations: z.array(
+    z.object({
+      id: z.uuid(),
+      statement_item_id: z.uuid(),
+      book_entry_id: z.uuid(),
+      amount_paise: money.positive(),
+      created_at: timestamp,
+      evidence_kind: z.enum(['ordinary', 'later_evidence']),
+      undone_at: timestamp.nullable(),
+      undo_reason: z.string().nullable(),
+    }),
+  ),
+});

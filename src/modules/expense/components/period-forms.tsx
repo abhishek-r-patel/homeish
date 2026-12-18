@@ -101,17 +101,27 @@ export function ExpenseMonthCloseForm({
   action?: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
+  const id = useId();
   return (
     <ModuleActionForm
       action={action}
+      idempotent
       submitLabel={t('Close Month')}
       confirmMessage={t(
         'Close this month? No entries can be added or reversed in it until an administrator reopens it.',
       )}
       confirmVariant="primary"
-      input={() => ({ month })}
+      input={(data) => ({
+        month,
+        explanation: data.get('explanation') ?? '',
+      })}
     >
-      {null}
+      <TextAreaInput
+        label={t('Explanation for Unresolved Differences (if any)')}
+        name="explanation"
+        maxLength={1000}
+        id={`${id}-explanation`}
+      />
     </ModuleActionForm>
   );
 }

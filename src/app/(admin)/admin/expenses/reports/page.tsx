@@ -7,6 +7,7 @@ import {
 import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { ExpenseNav } from '@/modules/expense/components/nav';
+import { CloseReview } from '@/modules/expense/components/close-review';
 import {
   ExpenseMonthCloseForm,
   ExpenseMonthReopenForm,
@@ -17,6 +18,11 @@ import {
   getExpenseWorkspace,
 } from '@/modules/expense/server/book-read-operations';
 import { incomeSourceLabel } from '@/modules/expense/server/export-format';
+import {
+  getExpenseCloseChecks,
+  getExpenseCloseReviewHistory,
+  getExpenseReviewReleases,
+} from '@/modules/expense/server/close-review-operations';
 
 export const metadata = {
   title: 'Accounts Reports | Homeish',
@@ -44,7 +50,11 @@ function monthsBetween(from: string, to: string): string[] {
 export default async function ExpenseReportsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ from?: string; to?: string }>;
+  searchParams: Promise<{
+    from?: string;
+    to?: string;
+    closeMonth?: string;
+  }>;
 }) {
   const locale = await getRequestLocale();
   const t = (source: string, values?: Record<string, string | number>) =>
@@ -69,6 +79,20 @@ export default async function ExpenseReportsPage({
   const w = await getExpenseWorkspace();
   const range = expenseRangeOrDefault(search, w.today);
   const report = await getExpenseReport(range);
+  const previousMonth = new Date(`${w.today}T00:00:00.000Z`);
+  previousMonth.setUTCDate(1);
+  previousMonth.setUTCMonth(previousMonth.getUTCMonth() - 1);
+  const closeMonth = /^\d{4}-\d{2}-01$/.test(search.closeMonth ?? '')
+    ? search.closeMonth!
+    : previousMonth.toISOString().slice(0, 10);
+  const closeYear = Number(closeMonth.slice(0, 4));
+  const closeMonthNumber = Number(closeMonth.slice(5, 7));
+  const financialYearStart = `${closeMonthNumber >= 4 ? closeYear : closeYear - 1}-04-01`;
+  const [closeChecks, closeReviews, reviewReleases] = await Promise.all([
+    getExpenseCloseChecks(closeMonth),
+    getExpenseCloseReviewHistory(),
+    getExpenseReviewReleases(),
+  ]);
   const totals = new Map(report.months.map((m) => [m.month, m]));
   const closed = new Set(w.closed_months);
   const currentMonth = `${w.today.slice(0, 7)}-01`;
@@ -154,6 +178,41 @@ export default async function ExpenseReportsPage({
           {formatLocalizedCurrency(report.outstanding_dues_paise, locale)}
         </p>
       ) : null}
+
+      <Card
+        title={t('Bank Review and Month Close')}
+        description={t(
+          'Review differences and preserve the close basis. Review does not certify the accounts.',
+        )}
+      >
+        <form
+          method="get"
+          className="mb-space-4 flex flex-wrap items-end gap-space-3"
+        >
+          <input type="hidden" name="from" value={range.from} />
+          <input type="hidden" name="to" value={range.to} />
+          <label className="grid gap-space-1">
+            {t('Review Month')}
+            <input
+              className={fieldClass}
+              defaultValue={closeMonth}
+              name="closeMonth"
+              type="date"
+            />
+          </label>
+          <button className="min-h-12 rounded-md border border-rule px-space-4">
+            {t('Load Review Checks')}
+          </button>
+        </form>
+        <CloseReview
+          canManage={w.can_manage}
+          checks={closeChecks}
+          financialYearStart={financialYearStart}
+          month={closeMonth}
+          releases={reviewReleases}
+          reviews={closeReviews}
+        />
+      </Card>
 
       <Card title={t('Month by Month')}>
         <ul className="grid min-w-0 gap-space-3">

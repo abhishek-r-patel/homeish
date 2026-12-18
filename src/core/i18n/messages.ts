@@ -1,5 +1,6 @@
 // Combine draft Hindi message sets for the client and static coverage tests.
 import { HI_ADMIN } from './catalogs/hi-admin';
+import { HI_BANK_CLOSE } from './catalogs/hi-bank-close';
 import { HI_AUTH } from './catalogs/hi-auth';
 import { HI_COMMON } from './catalogs/hi-common';
 import { HI_COMMUNICATION } from './catalogs/hi-communication';
@@ -53,6 +54,7 @@ function localizeCommunityWallTime(value: string) {
 
 export const HINDI_MESSAGES: Readonly<Record<string, string>> = {
   ...HI_COMMON,
+  ...HI_BANK_CLOSE,
   ...HI_COMPONENTS,
   ...HI_ENGAGEMENT,
   ...HI_MANAGEMENT,

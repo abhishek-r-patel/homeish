@@ -13,6 +13,7 @@ import { exportExpenseFundReconciliation } from '@/modules/expense/server/fund-r
 import { exportExpenseBudget } from '@/modules/expense/server/budget-operations';
 import {
   expenseBudgetCsv,
+  expenseCloseReviewCsv,
   expenseEntriesCsv,
   expenseStatementsCsv,
   expenseVendorSpendCsv,
@@ -26,9 +27,11 @@ import { expenseFundReconciliationCsv } from '@/modules/expense/server/fund-csv-
 import { expenseReportPdf } from '@/modules/expense/server/report-pdf-exports';
 import {
   expenseAgmDraftPdf,
+  expenseCloseReviewPdf,
   expenseFinancialPositionPdf,
   expenseStatementsPdf,
 } from '@/modules/expense/server/statement-pdf-exports';
+import { exportExpenseCloseReview } from '@/modules/expense/server/close-review-operations';
 
 export async function GET(request: Request) {
   return runDownloadRoute(request, '/api/expense/export', async () => {
@@ -46,9 +49,25 @@ export async function GET(request: Request) {
         'vendor_spend',
         'budget',
         'fund_reconciliation',
+        'review',
       ]),
       query.get('report') ?? 'entries',
     );
+    if (reportKind === 'review') {
+      const { review, societyName } = await exportExpenseCloseReview(
+        query.get('reviewId'),
+        format,
+      );
+      return {
+        contentType:
+          format === 'csv' ? 'text/csv; charset=utf-8' : 'application/pdf',
+        fileName: `homeish-bank-review-${review.period_start}-r${review.revision}.${format}`,
+        body:
+          format === 'csv'
+            ? expenseCloseReviewCsv(review)
+            : await expenseCloseReviewPdf(societyName, review),
+      };
+    }
     if (reportKind === 'statements') {
       const { statements, societyName } = await exportExpenseStatements({
         from: query.get('from'),
