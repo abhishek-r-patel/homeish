@@ -29,6 +29,8 @@ const expectedBuckets = [
   'handover-photos',
   'amenity-deposit-evidence',
   'support-files',
+  'duty-files',
+  'delivery-damage',
 ];
 
 describe.skipIf(!hasDatabase)('database private file storage', () => {
