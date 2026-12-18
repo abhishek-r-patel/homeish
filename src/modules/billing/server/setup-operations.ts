@@ -156,6 +156,8 @@ export async function updateBillingSettings(input: unknown, requestId: string) {
       p_due_day: String(settings.dueDay),
       p_rounding: settings.rounding,
       p_bill_email_on_publish: settings.billEmailOnPublish,
+      p_correction_committee_alert: settings.correctionCommitteeAlert,
+      p_waiver_committee_approval: settings.waiverCommitteeApproval,
       p_expected_updated_at: settings.expectedUpdatedAt,
       p_request_id: context.requestId,
     },

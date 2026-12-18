@@ -171,6 +171,11 @@ export async function getBillingAdminContext() {
       'billing',
       'billing:dues_follow_up:read',
     ),
+    canReviewWaivers: hasPermission(
+      context.roles,
+      'billing',
+      'billing:waivers:review',
+    ),
     suspended,
     timezone: society.data.timezone,
     unitLabel: society.data.unit_label,

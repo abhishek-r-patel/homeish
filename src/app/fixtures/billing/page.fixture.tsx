@@ -177,6 +177,10 @@ function Fixture() {
             dueDay: formData.get('dueDay'),
             rounding: formData.get('rounding'),
             billEmailOnPublish: formData.get('billEmailOnPublish') === 'true',
+            correctionCommitteeAlert:
+              formData.get('correctionCommitteeAlert') === 'true',
+            waiverCommitteeApproval:
+              formData.get('waiverCommitteeApproval') === 'true',
             expectedUpdatedAt: formData.get('expectedUpdatedAt'),
           });
           const nextSettings = {
@@ -184,6 +188,8 @@ function Fixture() {
             due_day_of_month: parsed.dueDay,
             rounding: parsed.rounding,
             bill_email_on_publish: parsed.billEmailOnPublish,
+            correction_committee_alert: parsed.correctionCommitteeAlert,
+            waiver_committee_approval: parsed.waiverCommitteeApproval,
           };
           const updatedAt = new Date().toISOString();
           setSettings(nextSettings);

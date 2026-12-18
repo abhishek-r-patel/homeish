@@ -1547,6 +1547,7 @@ How to read it:
 | `billing` | `billing:payment_details:manage` | ✓ | – | – | – | – |
 | `billing` | `billing:monthly_report:export` | ✓ | – | – | – | – |
 | `billing` | `billing:dues_follow_up:read` | ✓ | – | – | – | – |
+| `billing` | `billing:waivers:review` | – | ✓ | – | – | – |
 | `service_request` | `request:list` | ✓ | ✓ | – | – | ✓ |
 | `service_request` | `request:create` | ✓ | – | – | – | ✓ |
 | `service_request` | `request:categories:manage` | ✓ | – | – | – | – |

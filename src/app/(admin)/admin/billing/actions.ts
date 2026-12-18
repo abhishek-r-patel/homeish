@@ -32,7 +32,9 @@ import {
   markBillingChequeNotReceived,
   previewBillingChequeMissedCharges,
   confirmBillingChequeMissedCharge,
-  waiveBillingBill,
+  requestBillingBillWaiver,
+  reviewBillingBillWaiver,
+  withdrawBillingBillWaiver,
 } from '@/modules/billing/server/operations';
 
 function value(formData: FormData, key: string): string {
@@ -217,6 +219,10 @@ export async function updateBillingSettingsAction(formData: FormData) {
         dueDay: value(formData, 'dueDay'),
         rounding: value(formData, 'rounding'),
         billEmailOnPublish: formData.get('billEmailOnPublish') === 'true',
+        correctionCommitteeAlert:
+          formData.get('correctionCommitteeAlert') === 'true',
+        waiverCommitteeApproval:
+          formData.get('waiverCommitteeApproval') === 'true',
         expectedUpdatedAt: value(formData, 'expectedUpdatedAt'),
       },
       requestId,
@@ -365,12 +371,16 @@ export async function addBillingFineAction(formData: FormData) {
 export async function waiveBillingBillAction(formData: FormData) {
   return runServerAction('billing.bill.waive', async (requestId) => {
     const cancel = value(formData, 'cancel') === 'true';
-    const result = await waiveBillingBill(
+    const result = await requestBillingBillWaiver(
       {
         billId: value(formData, 'billId'),
         amountRupees: value(formData, 'amountRupees'),
         reason: value(formData, 'reason'),
         cancel,
+        expectedOutstandingPaise: Number(
+          value(formData, 'expectedOutstandingPaise'),
+        ),
+        clientRequestId: value(formData, 'clientRequestId'),
       },
       requestId,
     );
@@ -380,6 +390,30 @@ export async function waiveBillingBillAction(formData: FormData) {
       data: result,
       message: cancel ? 'Bill cancelled.' : 'Waiver applied.',
     };
+  });
+}
+
+export async function reviewBillingWaiverAction(formData: FormData) {
+  return runServerAction('billing.waiver.review', async (requestId) => {
+    const result = await reviewBillingBillWaiver(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Waiver review saved.' };
+  });
+}
+
+export async function withdrawBillingWaiverAction(formData: FormData) {
+  return runServerAction('billing.waiver.withdraw', async (requestId) => {
+    const result = await withdrawBillingBillWaiver(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Waiver request withdrawn.' };
   });
 }
 

@@ -7,3 +7,4 @@ export * from './resident-operations';
 export * from './payment-trace';
 export * from './correction-operations';
 export * from './cheque-operations';
+export * from './waiver-operations';

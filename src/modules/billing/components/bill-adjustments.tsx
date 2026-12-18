@@ -24,6 +24,7 @@ export function BillAdminActions({ bill }: { bill: BillingBillDetails }) {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [amount, setAmount] = useState('');
   const [reason, setReason] = useState('');
+  const [requestId, setRequestId] = useState(() => crypto.randomUUID());
   const open = bill.status === 'due' || bill.status === 'partially_paid';
   if (!open) return null;
   const canCancel = bill.status === 'due' && bill.paid_paise === 0;
@@ -77,11 +78,14 @@ export function BillAdminActions({ bill }: { bill: BillingBillDetails }) {
                 amountRupees: amount,
                 reason,
                 cancel: 'false',
+                expectedOutstandingPaise: String(bill.outstanding_paise),
+                clientRequestId: requestId,
               },
               () => {
                 setWaiveOpen(false);
                 setAmount('');
                 setReason('');
+                setRequestId(crypto.randomUUID());
               },
             );
           }}
@@ -149,8 +153,13 @@ export function BillAdminActions({ bill }: { bill: BillingBillDetails }) {
               amountRupees: '',
               reason: value ?? '',
               cancel: 'true',
+              expectedOutstandingPaise: String(bill.outstanding_paise),
+              clientRequestId: requestId,
             },
-            () => setCancelOpen(false),
+            () => {
+              setCancelOpen(false);
+              setRequestId(crypto.randomUUID());
+            },
           )
         }
         onOpenChange={setCancelOpen}
