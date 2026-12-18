@@ -27,6 +27,7 @@ const mocks = vi.hoisted(() => ({
   runDocumentExpiryRemindersPrivileged: vi.fn(),
   runSupportDailyTaskPrivileged: vi.fn(),
   runDutiesDailyTaskPrivileged: vi.fn(),
+  runDeliveryCustodyDailyTaskPrivileged: vi.fn(),
 }));
 
 vi.mock('../../src/core/logging/error-logger', () => ({
@@ -63,6 +64,8 @@ vi.mock('../../src/core/privileged', () => ({
     mocks.runDocumentExpiryRemindersPrivileged,
   runSupportDailyTaskPrivileged: mocks.runSupportDailyTaskPrivileged,
   runDutiesDailyTaskPrivileged: mocks.runDutiesDailyTaskPrivileged,
+  runDeliveryCustodyDailyTaskPrivileged:
+    mocks.runDeliveryCustodyDailyTaskPrivileged,
 }));
 
 import {
@@ -221,6 +224,7 @@ describe('daily jobs', () => {
     mocks.claimDailyJobRun.mockResolvedValue(true);
     mocks.runBillingDailyTaskPrivileged.mockResolvedValue(undefined);
     expect(dailyJobTasks.map(({ name }) => name)).toEqual([
+      'delivery.custody',
       'core.duties',
       'billing.late_fees',
       'billing.interest',

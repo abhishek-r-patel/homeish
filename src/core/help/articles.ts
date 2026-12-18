@@ -208,7 +208,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     modules: ['delivery'],
     title: 'How do I record a parcel left at the gate?',
     answer:
-      'Open Deliveries, record the parcel against the flat and mark it collected when the resident picks it up.',
+      'Open Deliveries. After custody is activated, confirm the physical reference and desk receipt, then verify the household number before recording one handoff.',
     links: [{ href: '/guard/deliveries', label: 'Deliveries' }],
   },
   {
@@ -219,7 +219,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     modules: ['delivery'],
     title: 'Where do I see parcels kept for me?',
     answer:
-      'Open Deliveries to see parcels the gate has recorded for your flat.',
+      'Open Deliveries for the desk, reference and shared pickup number. Residents never mark a custody parcel collected; the verified guard records the handoff.',
     links: [{ href: '/deliveries', label: 'Deliveries' }],
   },
   {

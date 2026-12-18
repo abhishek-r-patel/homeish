@@ -347,6 +347,39 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
     throw new Error('Vacancy retention returned an invalid response.');
   }
 
+  const deliveryFiles = await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'delivery_damage_retention_files_list',
+    { p_today: today },
+  );
+  const deliveryFileRows = z
+    .array(z.object({ id: z.uuid(), path: z.string().min(1) }).strict())
+    .parse(deliveryFiles);
+  const deliveryPaths = [...new Set(deliveryFileRows.map((file) => file.path))];
+  for (let offset = 0; offset < deliveryPaths.length; offset += 100) {
+    const { error } = await privilegedClient.storage
+      .from('delivery-damage')
+      .remove(deliveryPaths.slice(offset, offset + 100));
+    if (error) {
+      throw new Error('Could not remove expired delivery damage files.', {
+        cause: error,
+      });
+    }
+  }
+  if (deliveryFileRows.length) {
+    await invokeUntypedRpc(
+      privilegedClient,
+      'delivery_damage_retention_complete',
+      {
+        p_file_ids: deliveryFileRows.map((file) => file.id),
+        p_claim: crypto.randomUUID(),
+      },
+    );
+  }
+  await invokeUntypedRpc(privilegedClient, 'delivery_retention_run', {
+    p_today: today,
+  });
+
   const dutyFiles = await invokeUntypedRpc<unknown>(
     privilegedClient,
     'duties_file_retention_list',

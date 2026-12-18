@@ -1408,7 +1408,12 @@ How to read it:
 | `delivery` | `delivery:create` | ✓ | – | ✓ | – | – |
 | `delivery` | `delivery:respond` | – | – | – | – | ✓ |
 | `delivery` | `delivery:override` | – | – | ✓ | – | – |
-| `delivery` | `delivery:collect` | – | – | ✓ | – | ✓ |
+| `delivery` | `delivery:collect` | – | – | ✓ | – | – |
+| `delivery` | `delivery:household` | – | – | – | – | ✓ |
+| `delivery` | `delivery:desk` | – | – | ✓ | – | – |
+| `delivery` | `delivery:cases` | ✓ | – | – | – | – |
+| `delivery` | `delivery:export` | ✓ | – | – | – | – |
+| `delivery` | `delivery:summary` | ✓ | ✓ | – | – | – |
 | `delivery` | `delivery:preference:read` | ✓ | ✓ | – | – | ✓ |
 | `delivery` | `delivery:preference:manage` | – | – | – | – | ✓ |
 | `delivery` | `delivery:announce` | – | – | – | – | ✓ |

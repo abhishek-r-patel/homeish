@@ -39,6 +39,14 @@ export {
   collectDeliveryAsGuardPrivileged,
   createDeliveryEntryPrivileged,
   overrideDeliveryPrivileged,
+  downloadDeliveryDamagePrivileged,
+  issueDeliveryDamageUploadPrivileged,
+  runDeliveryCustodyPrivileged,
+  verifyDeliveryDamageUploadPrivileged,
+  completeDeliveryDamageRetention,
+  listDeliveryDamageRetentionFiles,
+  runDeliveryCustodyDailyTaskPrivileged,
+  runDeliveryRetentionPrivileged,
 } from './delivery';
 export {
   runBillingDailyTaskPrivileged,

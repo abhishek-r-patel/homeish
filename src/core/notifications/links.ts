@@ -18,6 +18,7 @@ const ENTITY_PATHS: Readonly<Record<string, string>> = {
 };
 
 const FIXED_PATHS: Readonly<Record<string, string>> = {
+  delivery_entry: '/deliveries',
   amenity_booking: '/amenities',
   amc: '/admin/amc',
   vendor_contract: '/admin/vendors',

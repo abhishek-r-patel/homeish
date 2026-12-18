@@ -3263,24 +3263,410 @@ export type Database = {
           },
         ];
       };
+      delivery_cases: {
+        Row: {
+          assigned_admin_id: string | null;
+          contact_attempts: NonNullable<Json>;
+          entry_id: string | null;
+          findings: string | null;
+          id: string;
+          kind: string;
+          opened_at: string;
+          outcome: string | null;
+          resolved_at: string | null;
+          return_reference: string | null;
+          society_id: string;
+          state: string;
+          summary: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          assigned_admin_id?: string | null;
+          contact_attempts?: NonNullable<Json>;
+          entry_id?: string | null;
+          findings?: string | null;
+          id?: string;
+          kind: string;
+          opened_at?: string;
+          outcome?: string | null;
+          resolved_at?: string | null;
+          return_reference?: string | null;
+          society_id: string;
+          state?: string;
+          summary?: string | null;
+          version?: number;
+        };
+        Update: {
+          assigned_admin_id?: string | null;
+          contact_attempts?: NonNullable<Json>;
+          entry_id?: string | null;
+          findings?: string | null;
+          id?: string;
+          kind?: string;
+          opened_at?: string;
+          outcome?: string | null;
+          resolved_at?: string | null;
+          return_reference?: string | null;
+          society_id?: string;
+          state?: string;
+          summary?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_cases_admin_fkey';
+            columns: ['society_id', 'assigned_admin_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'user_id'];
+          },
+          {
+            foreignKeyName: 'delivery_cases_entry_fkey';
+            columns: ['society_id', 'entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_cases_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      delivery_count_lines: {
+        Row: {
+          actual_reference: string | null;
+          checked_at: string | null;
+          checked_by_guard_id: string | null;
+          count_id: string;
+          entry_id: string | null;
+          expected_entry_version: number | null;
+          expected_reference: string | null;
+          id: string;
+          result: string;
+          society_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          actual_reference?: string | null;
+          checked_at?: string | null;
+          checked_by_guard_id?: string | null;
+          count_id: string;
+          entry_id?: string | null;
+          expected_entry_version?: number | null;
+          expected_reference?: string | null;
+          id?: string;
+          result?: string;
+          society_id: string;
+          version?: number;
+        };
+        Update: {
+          actual_reference?: string | null;
+          checked_at?: string | null;
+          checked_by_guard_id?: string | null;
+          count_id?: string;
+          entry_id?: string | null;
+          expected_entry_version?: number | null;
+          expected_reference?: string | null;
+          id?: string;
+          result?: string;
+          society_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_count_lines_count_fkey';
+            columns: ['society_id', 'count_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_counts';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_count_lines_entry_fkey';
+            columns: ['society_id', 'entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_count_lines_guard_fkey';
+            columns: ['society_id', 'checked_by_guard_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      delivery_counts: {
+        Row: {
+          checked_count: number;
+          desk_id: string;
+          expected_count: number;
+          extra_count: number;
+          id: string;
+          initiated_by_guard_id: string;
+          missing_count: number;
+          request_id: string;
+          signed_at: string | null;
+          signed_by_guard_id: string | null;
+          society_id: string;
+          started_at: string;
+          state: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          checked_count?: number;
+          desk_id: string;
+          expected_count: number;
+          extra_count?: number;
+          id?: string;
+          initiated_by_guard_id: string;
+          missing_count?: number;
+          request_id: string;
+          signed_at?: string | null;
+          signed_by_guard_id?: string | null;
+          society_id: string;
+          started_at?: string;
+          state?: string;
+          version?: number;
+        };
+        Update: {
+          checked_count?: number;
+          desk_id?: string;
+          expected_count?: number;
+          extra_count?: number;
+          id?: string;
+          initiated_by_guard_id?: string;
+          missing_count?: number;
+          request_id?: string;
+          signed_at?: string | null;
+          signed_by_guard_id?: string | null;
+          society_id?: string;
+          started_at?: string;
+          state?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_counts_desk_fkey';
+            columns: ['society_id', 'desk_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_desks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_counts_initiator_fkey';
+            columns: ['society_id', 'initiated_by_guard_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_counts_signer_fkey';
+            columns: ['society_id', 'signed_by_guard_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      delivery_custody_cutovers: {
+        Row: {
+          activated_by: string;
+          cutover_at: string;
+          society_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          activated_by: string;
+          cutover_at?: string;
+          society_id: string;
+          version?: number;
+        };
+        Update: {
+          activated_by?: string;
+          cutover_at?: string;
+          society_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_custody_cutovers_activated_by_fkey';
+            columns: ['activated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'delivery_custody_cutovers_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: true;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      delivery_damage_files: {
+        Row: {
+          case_id: string | null;
+          content_type: string;
+          created_at: string;
+          created_by: string;
+          entry_id: string;
+          expires_at: string | null;
+          id: string;
+          object_path: string;
+          removal_claim: string | null;
+          removed_at: string | null;
+          size_bytes: number;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          case_id?: string | null;
+          content_type: string;
+          created_at?: string;
+          created_by: string;
+          entry_id: string;
+          expires_at?: string | null;
+          id?: string;
+          object_path: string;
+          removal_claim?: string | null;
+          removed_at?: string | null;
+          size_bytes: number;
+          society_id: string;
+        };
+        Update: {
+          case_id?: string | null;
+          content_type?: string;
+          created_at?: string;
+          created_by?: string;
+          entry_id?: string;
+          expires_at?: string | null;
+          id?: string;
+          object_path?: string;
+          removal_claim?: string | null;
+          removed_at?: string | null;
+          size_bytes?: number;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_damage_files_case_fkey';
+            columns: ['society_id', 'case_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_cases';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_damage_files_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'delivery_damage_files_entry_fkey';
+            columns: ['society_id', 'entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_damage_files_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      delivery_desks: {
+        Row: {
+          archived_at: string | null;
+          created_at: string;
+          id: string;
+          name: string;
+          society_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          archived_at?: string | null;
+          created_at?: string;
+          id?: string;
+          name: string;
+          society_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          archived_at?: string | null;
+          created_at?: string;
+          id?: string;
+          name?: string;
+          society_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_desks_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'delivery_desks_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       delivery_entries: {
         Row: {
           client_request_id: string;
           collected_at: string | null;
           collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
           company: string;
           created_at: string;
           created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
           decided_at: string | null;
           decided_by: string | null;
           decision_source: string | null;
           delivery_person: string | null;
           delivery_type: string;
           handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
           id: string;
           override_reason: string | null;
           photo_path: string | null;
+          physical_reference: string | null;
           received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
           respond_by: string | null;
           society_id: string;
           status: string;
@@ -3293,19 +3679,31 @@ export type Database = {
           client_request_id: string;
           collected_at?: string | null;
           collected_by?: string | null;
+          collected_choice?: string | null;
+          collector_name?: string | null;
           company: string;
           created_at?: string;
           created_by: string;
+          current_desk_id?: string | null;
+          current_shelf_id?: string | null;
+          custody_format_version?: number | null;
+          custody_version?: number;
           decided_at?: string | null;
           decided_by?: string | null;
           decision_source?: string | null;
           delivery_person?: string | null;
           delivery_type: string;
           handled_by_guard_id: string;
+          helper_window_ends_at?: string | null;
           id?: string;
           override_reason?: string | null;
           photo_path?: string | null;
+          physical_reference?: string | null;
           received_at?: string | null;
+          received_condition?: string | null;
+          receiving_guard_id?: string | null;
+          refusal_reason?: string | null;
+          reminder_sent_at?: string | null;
           respond_by?: string | null;
           society_id: string;
           status?: string;
@@ -3317,19 +3715,31 @@ export type Database = {
           client_request_id?: string;
           collected_at?: string | null;
           collected_by?: string | null;
+          collected_choice?: string | null;
+          collector_name?: string | null;
           company?: string;
           created_at?: string;
           created_by?: string;
+          current_desk_id?: string | null;
+          current_shelf_id?: string | null;
+          custody_format_version?: number | null;
+          custody_version?: number;
           decided_at?: string | null;
           decided_by?: string | null;
           decision_source?: string | null;
           delivery_person?: string | null;
           delivery_type?: string;
           handled_by_guard_id?: string;
+          helper_window_ends_at?: string | null;
           id?: string;
           override_reason?: string | null;
           photo_path?: string | null;
+          physical_reference?: string | null;
           received_at?: string | null;
+          received_condition?: string | null;
+          receiving_guard_id?: string | null;
+          refusal_reason?: string | null;
+          reminder_sent_at?: string | null;
           respond_by?: string | null;
           society_id?: string;
           status?: string;
@@ -3367,6 +3777,27 @@ export type Database = {
             referencedColumns: ['society_id', 'id'];
           },
           {
+            foreignKeyName: 'delivery_entries_physical_desk_fkey';
+            columns: ['society_id', 'current_desk_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_desks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_entries_physical_shelf_fkey';
+            columns: ['society_id', 'current_shelf_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_shelves';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_entries_receiving_guard_fkey';
+            columns: ['society_id', 'receiving_guard_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
             foreignKeyName: 'delivery_entries_society_id_fkey';
             columns: ['society_id'];
             isOneToOne: false;
@@ -3386,6 +3817,279 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+        ];
+      };
+      delivery_events: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          after_location: Json | null;
+          before_location: Json | null;
+          client_request_id: string | null;
+          created_at: string;
+          entry_id: string;
+          entry_version: number;
+          guard_id: string | null;
+          id: string;
+          result_reference: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          after_location?: Json | null;
+          before_location?: Json | null;
+          client_request_id?: string | null;
+          created_at?: string;
+          entry_id: string;
+          entry_version: number;
+          guard_id?: string | null;
+          id?: string;
+          result_reference: string;
+          society_id: string;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string | null;
+          after_location?: Json | null;
+          before_location?: Json | null;
+          client_request_id?: string | null;
+          created_at?: string;
+          entry_id?: string;
+          entry_version?: number;
+          guard_id?: string | null;
+          id?: string;
+          result_reference?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_events_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'delivery_events_entry_fkey';
+            columns: ['society_id', 'entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_events_guard_fkey';
+            columns: ['society_id', 'guard_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      delivery_household_members: {
+        Row: {
+          eligible: boolean;
+          entry_id: string;
+          membership_id: string;
+          occupant_id: string;
+          revoked_at: string | null;
+          snapshot_at: string;
+          society_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          eligible?: boolean;
+          entry_id: string;
+          membership_id: string;
+          occupant_id: string;
+          revoked_at?: string | null;
+          snapshot_at?: string;
+          society_id: string;
+          user_id: string;
+        };
+        Update: {
+          eligible?: boolean;
+          entry_id?: string;
+          membership_id?: string;
+          occupant_id?: string;
+          revoked_at?: string | null;
+          snapshot_at?: string;
+          society_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_household_entry_fkey';
+            columns: ['society_id', 'entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_household_membership_fkey';
+            columns: ['membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'delivery_household_occupant_fkey';
+            columns: ['society_id', 'occupant_id'];
+            isOneToOne: false;
+            referencedRelation: 'unit_occupants';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_household_user_fkey';
+            columns: ['society_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'user_id'];
+          },
+        ];
+      };
+      delivery_pickup_checks: {
+        Row: {
+          consumed_at: string | null;
+          created_at: string;
+          desk_id: string;
+          entry_id: string;
+          entry_version: number;
+          expires_at: string;
+          generation: number;
+          guard_id: string;
+          handle_digest: string;
+          id: string;
+          session_digest: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          consumed_at?: string | null;
+          created_at?: string;
+          desk_id: string;
+          entry_id: string;
+          entry_version: number;
+          expires_at: string;
+          generation: number;
+          guard_id: string;
+          handle_digest: string;
+          id?: string;
+          session_digest: string;
+          society_id: string;
+        };
+        Update: {
+          consumed_at?: string | null;
+          created_at?: string;
+          desk_id?: string;
+          entry_id?: string;
+          entry_version?: number;
+          expires_at?: string;
+          generation?: number;
+          guard_id?: string;
+          handle_digest?: string;
+          id?: string;
+          session_digest?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_pickup_checks_entry_fkey';
+            columns: ['society_id', 'entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_pickup_checks_guard_fkey';
+            columns: ['society_id', 'guard_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      delivery_pickup_number_history: {
+        Row: {
+          entry_id: string;
+          generation: number;
+          pickup_number: string;
+          retired_at: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          entry_id: string;
+          generation: number;
+          pickup_number: string;
+          retired_at?: string;
+          society_id: string;
+        };
+        Update: {
+          entry_id?: string;
+          generation?: number;
+          pickup_number?: string;
+          retired_at?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_number_history_entry_fkey';
+            columns: ['society_id', 'entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      delivery_pickups: {
+        Row: {
+          entry_id: string;
+          failure_count: number;
+          generated_at: string;
+          generation: number;
+          helper_ends_at: string | null;
+          last_number_replacement_at: string | null;
+          locked_at: string | null;
+          pickup_number: string;
+          society_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          entry_id: string;
+          failure_count?: number;
+          generated_at?: string;
+          generation?: number;
+          helper_ends_at?: string | null;
+          last_number_replacement_at?: string | null;
+          locked_at?: string | null;
+          pickup_number: string;
+          society_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          entry_id?: string;
+          failure_count?: number;
+          generated_at?: string;
+          generation?: number;
+          helper_ends_at?: string | null;
+          last_number_replacement_at?: string | null;
+          locked_at?: string | null;
+          pickup_number?: string;
+          society_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_pickups_entry_fkey';
+            columns: ['society_id', 'entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_entries';
+            referencedColumns: ['society_id', 'id'];
           },
         ];
       };
@@ -3507,6 +4211,65 @@ export type Database = {
           },
           {
             foreignKeyName: 'delivery_preferences_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      delivery_shelves: {
+        Row: {
+          archived_at: string | null;
+          created_at: string;
+          desk_id: string;
+          id: string;
+          name: string;
+          society_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          archived_at?: string | null;
+          created_at?: string;
+          desk_id: string;
+          id?: string;
+          name: string;
+          society_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          archived_at?: string | null;
+          created_at?: string;
+          desk_id?: string;
+          id?: string;
+          name?: string;
+          society_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_shelves_desk_same_society_fkey';
+            columns: ['society_id', 'desk_id'];
+            isOneToOne: false;
+            referencedRelation: 'delivery_desks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'delivery_shelves_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'delivery_shelves_updated_by_fkey';
             columns: ['updated_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -23506,6 +24269,87 @@ export type Database = {
         Args: { p_endpoint: string };
         Returns: undefined;
       };
+      delivery_add_count_extra: {
+        Args: {
+          p_actor_id: string;
+          p_count_id: string;
+          p_guard_id: string;
+          p_reference: string;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_admin_cases: { Args: { p_society_id: string }; Returns: Json };
+      delivery_archive_location: {
+        Args: {
+          p_actor_id: string;
+          p_desk_id: string;
+          p_request_id: string;
+          p_shelf_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_assign_case: {
+        Args: {
+          p_assigned_admin_id: string;
+          p_case_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_cancel_disposal: {
+        Args: { p_case_id: string; p_request_id: string };
+        Returns: Json;
+      };
+      delivery_cancel_return: {
+        Args: {
+          p_case_id: string;
+          p_keep_confirmed: boolean;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_case_summaries: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      delivery_check_count_line: {
+        Args: {
+          p_actor_id: string;
+          p_actual_reference: string;
+          p_guard_id: string;
+          p_line_id: string;
+          p_request_id: string;
+          p_result: string;
+        };
+        Returns: Json;
+      };
+      delivery_confirm_disposal: {
+        Args: {
+          p_actor_id: string;
+          p_case_id: string;
+          p_expected_version: number;
+          p_guard_id: string;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_confirm_pickup: {
+        Args: {
+          p_actor_id: string;
+          p_client_request_id: string;
+          p_collector_id: string;
+          p_guard_id: string;
+          p_handle: string;
+          p_other_name: string;
+          p_reference_checked: boolean;
+          p_request_id: string;
+          p_session_digest: string;
+        };
+        Returns: Json;
+      };
       delivery_create_entry: {
         Args: {
           p_actor_id: string;
@@ -23523,19 +24367,31 @@ export type Database = {
           client_request_id: string;
           collected_at: string | null;
           collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
           company: string;
           created_at: string;
           created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
           decided_at: string | null;
           decided_by: string | null;
           decision_source: string | null;
           delivery_person: string | null;
           delivery_type: string;
           handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
           id: string;
           override_reason: string | null;
           photo_path: string | null;
+          physical_reference: string | null;
           received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
           respond_by: string | null;
           society_id: string;
           status: string;
@@ -23549,6 +24405,352 @@ export type Database = {
           isOneToOne: true;
           isSetofReturn: false;
         };
+      };
+      delivery_custody_activate: {
+        Args: {
+          p_actor_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_custody_create_entry: {
+        Args: {
+          p_actor_id: string;
+          p_client_request_id: string;
+          p_company: string;
+          p_delivery_person: string;
+          p_delivery_type: string;
+          p_guard_id: string;
+          p_photo_path: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_unit_id: string;
+        };
+        Returns: {
+          client_request_id: string;
+          collected_at: string | null;
+          collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
+          company: string;
+          created_at: string;
+          created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_source: string | null;
+          delivery_person: string | null;
+          delivery_type: string;
+          handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
+          id: string;
+          override_reason: string | null;
+          photo_path: string | null;
+          physical_reference: string | null;
+          received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
+          respond_by: string | null;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'delivery_entries';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      delivery_custody_daily_task: {
+        Args: { p_period_key: string; p_society_id: string };
+        Returns: Json;
+      };
+      delivery_custody_guard_queue: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      delivery_custody_override: {
+        Args: {
+          p_actor_id: string;
+          p_decision: string;
+          p_entry_id: string;
+          p_guard_id: string;
+          p_reason: string;
+          p_request_id: string;
+        };
+        Returns: {
+          client_request_id: string;
+          collected_at: string | null;
+          collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
+          company: string;
+          created_at: string;
+          created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_source: string | null;
+          delivery_person: string | null;
+          delivery_type: string;
+          handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
+          id: string;
+          override_reason: string | null;
+          photo_path: string | null;
+          physical_reference: string | null;
+          received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
+          respond_by: string | null;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'delivery_entries';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      delivery_custody_receive: {
+        Args: {
+          p_actor_id: string;
+          p_condition: string;
+          p_desk_id: string;
+          p_entry_id: string;
+          p_expected_version: number;
+          p_guard_id: string;
+          p_reference: string;
+          p_request_id: string;
+          p_shelf_id: string;
+        };
+        Returns: {
+          client_request_id: string;
+          collected_at: string | null;
+          collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
+          company: string;
+          created_at: string;
+          created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_source: string | null;
+          delivery_person: string | null;
+          delivery_type: string;
+          handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
+          id: string;
+          override_reason: string | null;
+          photo_path: string | null;
+          physical_reference: string | null;
+          received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
+          respond_by: string | null;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'delivery_entries';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      delivery_custody_refuse: {
+        Args: {
+          p_actor_id: string;
+          p_entry_id: string;
+          p_expected_version: number;
+          p_guard_id: string;
+          p_reason: string;
+          p_request_id: string;
+        };
+        Returns: {
+          client_request_id: string;
+          collected_at: string | null;
+          collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
+          company: string;
+          created_at: string;
+          created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_source: string | null;
+          delivery_person: string | null;
+          delivery_type: string;
+          handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
+          id: string;
+          override_reason: string | null;
+          photo_path: string | null;
+          physical_reference: string | null;
+          received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
+          respond_by: string | null;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'delivery_entries';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      delivery_custody_respond: {
+        Args: { p_decision: string; p_entry_id: string; p_request_id: string };
+        Returns: {
+          client_request_id: string;
+          collected_at: string | null;
+          collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
+          company: string;
+          created_at: string;
+          created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_source: string | null;
+          delivery_person: string | null;
+          delivery_type: string;
+          handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
+          id: string;
+          override_reason: string | null;
+          photo_path: string | null;
+          physical_reference: string | null;
+          received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
+          respond_by: string | null;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'delivery_entries';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      delivery_custody_settings_update: {
+        Args: { p_request_id: string; p_settings: Json; p_society_id: string };
+        Returns: Json;
+      };
+      delivery_custody_state: { Args: { p_society_id: string }; Returns: Json };
+      delivery_custody_summary: {
+        Args: { p_from: string; p_society_id: string; p_to: string };
+        Returns: Json;
+      };
+      delivery_damage_decide: {
+        Args: { p_case_id: string; p_decision: string; p_request_id: string };
+        Returns: Json;
+      };
+      delivery_damage_file_authorize: {
+        Args: { p_file_id: string };
+        Returns: Json;
+      };
+      delivery_damage_prepare: {
+        Args: {
+          p_actor_id: string;
+          p_content_type: string;
+          p_entry_id: string;
+          p_expected_version: number;
+          p_guard_id: string;
+          p_object_path: string;
+          p_request_id: string;
+          p_size_bytes: number;
+        };
+        Returns: Json;
+      };
+      delivery_damage_retention_complete: {
+        Args: { p_claim: string; p_file_ids: string[] };
+        Returns: number;
+      };
+      delivery_damage_retention_files_list: {
+        Args: { p_today: string };
+        Returns: Json;
+      };
+      delivery_damage_upload_issue: {
+        Args: {
+          p_actor_id: string;
+          p_content_type: string;
+          p_entry_id: string;
+          p_guard_id: string;
+          p_object_path: string;
+          p_size_bytes: number;
+        };
+        Returns: Json;
+      };
+      delivery_hand_back: {
+        Args: {
+          p_absence_reason: string;
+          p_actor_id: string;
+          p_case_id: string;
+          p_company: string;
+          p_courier_reference: string;
+          p_expected_version: number;
+          p_guard_id: string;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_household_package: {
+        Args: { p_entry_id: string };
+        Returns: Json;
+      };
+      delivery_household_packages: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
       };
       delivery_list_entries: {
         Args: { p_scope: string; p_society_id: string; p_unit_id: string };
@@ -23572,6 +24774,10 @@ export type Database = {
           unit_id: string;
         }[];
       };
+      delivery_locations_list: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
       delivery_mark_collected_guard: {
         Args: {
           p_actor_id: string;
@@ -23583,19 +24789,31 @@ export type Database = {
           client_request_id: string;
           collected_at: string | null;
           collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
           company: string;
           created_at: string;
           created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
           decided_at: string | null;
           decided_by: string | null;
           decision_source: string | null;
           delivery_person: string | null;
           delivery_type: string;
           handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
           id: string;
           override_reason: string | null;
           photo_path: string | null;
+          physical_reference: string | null;
           received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
           respond_by: string | null;
           society_id: string;
           status: string;
@@ -23616,19 +24834,31 @@ export type Database = {
           client_request_id: string;
           collected_at: string | null;
           collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
           company: string;
           created_at: string;
           created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
           decided_at: string | null;
           decided_by: string | null;
           decision_source: string | null;
           delivery_person: string | null;
           delivery_type: string;
           handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
           id: string;
           override_reason: string | null;
           photo_path: string | null;
+          physical_reference: string | null;
           received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
           respond_by: string | null;
           society_id: string;
           status: string;
@@ -23643,6 +24873,18 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      delivery_move: {
+        Args: {
+          p_actor_id: string;
+          p_destination_shelf_id: string;
+          p_entry_id: string;
+          p_expected_desk_id: string;
+          p_expected_version: number;
+          p_guard_id: string;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
       delivery_override: {
         Args: {
           p_actor_id: string;
@@ -23656,19 +24898,31 @@ export type Database = {
           client_request_id: string;
           collected_at: string | null;
           collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
           company: string;
           created_at: string;
           created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
           decided_at: string | null;
           decided_by: string | null;
           decision_source: string | null;
           delivery_person: string | null;
           delivery_type: string;
           handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
           id: string;
           override_reason: string | null;
           photo_path: string | null;
+          physical_reference: string | null;
           received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
           respond_by: string | null;
           society_id: string;
           status: string;
@@ -23780,25 +25034,81 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      delivery_record_follow_up: {
+        Args: {
+          p_case_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_text: string;
+        };
+        Returns: Json;
+      };
+      delivery_record_share: {
+        Args: { p_channel: string; p_entry_id: string; p_request_id: string };
+        Returns: Json;
+      };
+      delivery_replace_number: {
+        Args: { p_entry_id: string; p_request_id: string };
+        Returns: Json;
+      };
+      delivery_report_issue: {
+        Args: {
+          p_entry_id: string;
+          p_kind: string;
+          p_reason: string;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_request_disposal: {
+        Args: { p_entry_id: string; p_reason: string; p_request_id: string };
+        Returns: Json;
+      };
+      delivery_request_return: {
+        Args: { p_entry_id: string; p_reason: string; p_request_id: string };
+        Returns: Json;
+      };
+      delivery_resolve_case: {
+        Args: {
+          p_case_id: string;
+          p_expected_version: number;
+          p_findings: string;
+          p_outcome: string;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
       delivery_respond: {
         Args: { p_decision: string; p_entry_id: string; p_request_id: string };
         Returns: {
           client_request_id: string;
           collected_at: string | null;
           collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
           company: string;
           created_at: string;
           created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
           decided_at: string | null;
           decided_by: string | null;
           decision_source: string | null;
           delivery_person: string | null;
           delivery_type: string;
           handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
           id: string;
           override_reason: string | null;
           photo_path: string | null;
+          physical_reference: string | null;
           received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
           respond_by: string | null;
           society_id: string;
           status: string;
@@ -23813,9 +25123,58 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      delivery_retention_run: { Args: { p_today: string }; Returns: Json };
+      delivery_save_location: {
+        Args: {
+          p_actor_id: string;
+          p_desk_id: string;
+          p_expected_version: number;
+          p_name: string;
+          p_request_id: string;
+          p_shelf_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_set_helper: {
+        Args: { p_ends_at: string; p_entry_id: string; p_request_id: string };
+        Returns: Json;
+      };
       delivery_settings_get: { Args: { p_society_id: string }; Returns: Json };
       delivery_settings_update: {
         Args: { p_request_id: string; p_settings: Json; p_society_id: string };
+        Returns: Json;
+      };
+      delivery_sign_count: {
+        Args: {
+          p_actor_id: string;
+          p_count_id: string;
+          p_expected_version: number;
+          p_guard_id: string;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_start_count: {
+        Args: {
+          p_actor_id: string;
+          p_desk_id: string;
+          p_guard_id: string;
+          p_request_id: string;
+        };
+        Returns: Json;
+      };
+      delivery_verify_pickup: {
+        Args: {
+          p_actor_id: string;
+          p_desk_id: string;
+          p_entry_id?: string;
+          p_guard_id: string;
+          p_number: string;
+          p_session_digest: string;
+          p_society_id: string;
+          p_unit_id: string;
+        };
         Returns: Json;
       };
       demo_apply_prepared: {
@@ -25935,6 +27294,16 @@ export type Database = {
           p_succeeded: boolean;
         };
         Returns: boolean;
+      };
+      gate_shift_briefing: {
+        Args: {
+          p_actor_id: string;
+          p_guard_id: string;
+          p_named_access: boolean;
+          p_now: string;
+          p_society_id: string;
+        };
+        Returns: Json;
       };
       get_society_join_code: {
         Args: { p_society_id: string };

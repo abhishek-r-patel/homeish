@@ -67,6 +67,24 @@ export const RATE_LIMIT_POLICIES = {
     windowSeconds: 600,
     failureMode: 'closed',
   },
+  deliveryPickupFlatFailures: {
+    key: 'delivery:pickup-flat:failures',
+    limit: 3,
+    windowSeconds: 900,
+    failureMode: 'closed',
+  },
+  deliveryPickupGuardFailures: {
+    key: 'delivery:pickup-guard:failures',
+    limit: 10,
+    windowSeconds: 600,
+    failureMode: 'closed',
+  },
+  deliveryPickupSocietyFailures: {
+    key: 'delivery:pickup-society:failures',
+    limit: 30,
+    windowSeconds: 600,
+    failureMode: 'closed',
+  },
   registrationLookupIpHourly: {
     key: 'registration:lookup:ip-hourly',
     limit: 10,

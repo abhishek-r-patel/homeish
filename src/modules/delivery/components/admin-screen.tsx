@@ -8,12 +8,20 @@ import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
 import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
+import { CustodyReport } from '@/modules/delivery/components/custody-report';
+import { DeskSettings } from '@/modules/delivery/components/desk-settings';
+import { PackageCases } from '@/modules/delivery/components/package-case';
 import {
   getDeliveryAdminAccess,
+  getDeliveryAdminCases,
+  getDeliveryCustodyReport,
+  getDeliveryCaseSummaries,
+  getDeliveryCustodyState,
   getDeliveryRealtimeSocietyId,
   getDeliverySettings,
   getDeliverySocietyTimezone,
   listDeliveryEntries,
+  listDeliveryLocations,
   listDeliveryUnits,
 } from '@/modules/delivery/server/operations';
 
@@ -67,6 +75,21 @@ export async function AdminDeliveriesScreen({
     collected: 'Collected',
     closed: 'Closed',
   };
+  const custody = await getDeliveryCustodyState();
+  const locations = custody.cutoverAt ? await listDeliveryLocations() : [];
+  const reportThrough = new Date().toISOString().slice(0, 10);
+  const reportFrom = new Date(
+    Date.parse(reportThrough) - 30 * 24 * 60 * 60 * 1000,
+  )
+    .toISOString()
+    .slice(0, 10);
+  const report = custody.cutoverAt
+    ? await getDeliveryCustodyReport({ from: reportFrom, to: reportThrough })
+    : null;
+  const cases = access.canManage ? await getDeliveryAdminCases() : [];
+  const caseSummaries = custody.cutoverAt
+    ? await getDeliveryCaseSummaries()
+    : [];
 
   const featureTabs = await getFeatureTabs('gate');
   return (
@@ -131,6 +154,22 @@ export async function AdminDeliveriesScreen({
               />
               {t('Allow Residents to Request Leaving Deliveries at the Gate')}
             </label>
+            <label className="flex min-h-12 items-center gap-space-2 text-body-strong">
+              <input
+                defaultChecked={settings.multiple_desks_enabled}
+                name="multipleDesksEnabled"
+                type="checkbox"
+              />
+              {t('Multiple Desks')}
+            </label>
+            <label className="flex min-h-12 items-center gap-space-2 text-body-strong">
+              <input
+                defaultChecked={settings.later_damage_photo_enabled}
+                name="laterDamagePhotoEnabled"
+                type="checkbox"
+              />
+              {t('Require Photo for Later Damage Decisions')}
+            </label>
             <button
               className="min-h-12 w-fit rounded-md bg-brand px-space-4 font-semibold text-white focus-visible:outline-2 focus-visible:outline-focus"
               type="submit"
@@ -139,6 +178,28 @@ export async function AdminDeliveriesScreen({
             </button>
           </DeliveryActionForm>
         </Card>
+      ) : null}
+
+      {access.canManage ? (
+        <DeskSettings
+          active={Boolean(custody.cutoverAt)}
+          locale={locale}
+          locations={locations}
+          multipleDesks={settings?.multiple_desks_enabled ?? false}
+        />
+      ) : null}
+      {access.canManage && custody.cutoverAt ? (
+        <PackageCases cases={cases} locale={locale} userId={access.userId} />
+      ) : null}
+      {report ? (
+        <CustodyReport
+          canExport={access.canManage}
+          caseSummaries={caseSummaries}
+          from={reportFrom}
+          locale={locale}
+          report={report}
+          through={reportThrough}
+        />
       ) : null}
 
       <Card title={t('Delivery Log')}>
