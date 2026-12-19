@@ -6,6 +6,7 @@ import {
   approveExpenseBudgetAction,
   discardExpenseBudgetAction,
   recordExpenseBudgetChangeAction,
+  recordMaintenanceScenarioApprovalAction,
 } from '@/modules/expense/actions/budget-actions';
 import { useUiTranslator } from '@/components/ui/language';
 import {
@@ -140,6 +141,52 @@ export function ExpenseBudgetApprovalForm({
         id={id}
         today={workspace.today}
         choices={workspace.approval_choices}
+      />
+    </ModuleActionForm>
+  );
+}
+
+export function MaintenanceScenarioApprovalForm({
+  versionId,
+  today,
+  action = recordMaintenanceScenarioApprovalAction,
+}: {
+  versionId: string;
+  today: string;
+  action?: ModuleFormAction;
+}) {
+  const { translate: t } = useUiTranslator();
+  const id = useId();
+  return (
+    <ModuleActionForm
+      action={action}
+      idempotent
+      confirmMessage={t(
+        'Record this outside approval? This freezes the comparison but does not transfer rates or create bills.',
+      )}
+      confirmVariant="primary"
+      input={(data) => ({
+        versionId,
+        approvedOn: data.get('approvedOn'),
+        reference: data.get('reference'),
+      })}
+      submitLabel={t('Record Approval')}
+    >
+      <TextInput
+        id={`${id}-approval-date`}
+        name="approvedOn"
+        label={t('Actual Approval Date')}
+        type="date"
+        max={today}
+        required
+        defaultValue={today}
+      />
+      <TextInput
+        id={`${id}-approval-reference`}
+        name="reference"
+        label={t('Outside Approval Reference')}
+        maxLength={200}
+        required
       />
     </ModuleActionForm>
   );

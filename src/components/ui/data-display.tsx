@@ -52,6 +52,7 @@ export const statusMap = {
     tone: 'warning',
   },
   'payment.confirmed': { icon: '✓', label: 'Confirmed', tone: 'success' },
+  'payment.corrected': { icon: '↺', label: 'Corrected', tone: 'neutral' },
   'payment.rejected': { icon: '×', label: 'Rejected', tone: 'danger' },
   'request.open': { icon: '•', label: 'Open', tone: 'info' },
   'request.assigned': { icon: '●', label: 'Assigned', tone: 'info' },

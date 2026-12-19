@@ -30,9 +30,23 @@ import { Banner } from '@/components/ui/feedback';
 import { CheckboxInput } from '@/components/ui/choice-controls';
 import { SelectInput } from '@/components/ui/select-input';
 import type { PageSize } from '@/components/ui/table-controls';
+import { CertificateApplications } from '@/modules/tenancy/components/certificate-applications';
+import { PermitReview } from '@/modules/tenancy/components/permit-review';
+import { PermitOutcomes } from '@/modules/tenancy/components/permit-outcomes';
+import type {
+  CertificateApplicationWorkspace,
+  CertificateApplication,
+} from '@/modules/tenancy/schemas/transfers/application-validation';
+import type {
+  PermitOutcomeWorkspace,
+  PermitWorkspace,
+} from '@/modules/tenancy/schemas/transfers/permit-validation';
 
 const SOCIETY_ID = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const UNIT_ID = 'd0d55fc3-0751-4b79-86c1-5b3e25942392';
+const ADMIN_MEMBER_ID = 'b0d55fc3-0751-4b79-86c1-5b3e25942392';
+const TENANT_MEMBER_ID = 'e0d55fc3-0751-4b79-86c1-5b3e25942392';
+const OWNER_MEMBER_ID = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const TENANT_ID = 'b0d55fc3-0751-4b79-86c1-5b3e25942392';
 const MOVE_ID = 'a0d55fc3-0751-4b79-86c1-5b3e25942392';
 const DOCUMENT_ID = 'e0d55fc3-0751-4b79-86c1-5b3e25942392';
@@ -127,8 +141,12 @@ const scenarioSchema = z.enum([
   'scheduled',
   'pagination',
   'move_out',
+  'renewal',
   'empty',
   'transfers',
+  'record_transfer',
+  'applications',
+  'renovation',
   ...ROUTE_STATES,
 ]);
 const duesSchema = z.enum(['not_checked', 'cleared', 'pending']);
@@ -293,6 +311,218 @@ export default function TenancyFixturePage() {
     total: visible.length,
     limit,
     offset,
+  };
+  const applicationWorkspace: CertificateApplicationWorkspace = {
+    today: '2026-12-19',
+    can_manage: canManage,
+    can_apply: role === 'owner' || role === 'tenant',
+    can_write: !readOnly,
+    occupancies:
+      role === 'owner' || role === 'tenant'
+        ? [
+            {
+              id: OWNER_MEMBER_ID,
+              unit_id: UNIT_ID,
+              unit_number: 'A-101',
+              applicant_type: role,
+            },
+          ]
+        : [],
+    rules: [
+      {
+        id: '20d55fc3-0751-4b79-86c1-5b3e25942392',
+        purpose: 'address',
+        eligible_applicants: ['owner', 'tenant'],
+        evidence_checklist: ['Current address reference'],
+        expires_in_days: 30,
+        active: true,
+        rule_version: 1,
+      },
+      {
+        id: '21d55fc3-0751-4b79-86c1-5b3e25942392',
+        purpose: 'renovation',
+        eligible_applicants: ['owner', 'tenant'],
+        evidence_checklist: ['Approved work evidence'],
+        expires_in_days: null,
+        active: true,
+        rule_version: 1,
+      },
+    ],
+    applications: [
+      {
+        id: '22d55fc3-0751-4b79-86c1-5b3e25942392',
+        occupancy_id: OWNER_MEMBER_ID,
+        unit_id: UNIT_ID,
+        unit_number: 'A-101',
+        applicant_name:
+          role === 'committee' ? 'Private applicant' : 'Synthetic Owner',
+        purpose: scenario === 'renovation' ? 'renovation' : 'address',
+        explanation: role === 'committee' ? null : 'Bank address update',
+        references: role === 'committee' ? null : 'Authorised address record',
+        status: 'approved',
+        reason: null,
+        policy_snapshot: {
+          rule_id:
+            scenario === 'renovation'
+              ? '21d55fc3-0751-4b79-86c1-5b3e25942392'
+              : '20d55fc3-0751-4b79-86c1-5b3e25942392',
+          rule_version: 1,
+          eligible_applicants: ['owner', 'tenant'],
+          evidence_checklist:
+            scenario === 'renovation'
+              ? ['Approved work evidence']
+              : ['Current address reference'],
+          expires_in_days: scenario === 'renovation' ? null : 30,
+        },
+        submission_version: 1,
+        version: 2,
+        created_at: CREATED_AT,
+        updated_at: CREATED_AT,
+        can_edit: false,
+        files: role === 'committee' ? [] : [],
+        certificates:
+          scenario === 'renovation'
+            ? []
+            : [
+                {
+                  id: '23d55fc3-0751-4b79-86c1-5b3e25942392',
+                  number: 'NOC/2026-27/0001',
+                  path:
+                    role === 'committee'
+                      ? ''
+                      : `${SOCIETY_ID}/tenancy-certificates/23d55fc3-0751-4b79-86c1-5b3e25942392.pdf`,
+                  issued_at: CREATED_AT,
+                  expires_on: '2026-12-15',
+                  revoked_at: null,
+                  superseded_by: null,
+                },
+              ],
+        events: [],
+      } satisfies CertificateApplication,
+    ],
+  };
+  const permitWorkspace: PermitWorkspace = {
+    today: '2026-12-19',
+    visitor_enabled: true,
+    can_manage: canManage,
+    can_apply: role === 'owner' || role === 'tenant',
+    can_write: !readOnly,
+    households: [
+      {
+        membership_id: OWNER_MEMBER_ID,
+        unit_id: UNIT_ID,
+        name: 'Synthetic Owner',
+        relationship: 'owner',
+      },
+      {
+        membership_id: TENANT_MEMBER_ID,
+        unit_id: UNIT_ID,
+        name: 'Synthetic Tenant',
+        relationship: 'tenant',
+      },
+    ],
+    permits: [
+      {
+        id: '24d55fc3-0751-4b79-86c1-5b3e25942392',
+        application_id: '22d55fc3-0751-4b79-86c1-5b3e25942392',
+        unit_id: UNIT_ID,
+        unit_number: 'A-101',
+        applicant_membership_id: OWNER_MEMBER_ID,
+        scope: 'Replace kitchen tiles',
+        starts_on: '2026-12-19',
+        ends_on: '2026-12-21',
+        allowed_start_time: '09:00:00',
+        allowed_end_time: '17:00:00',
+        allowed_weekdays: [1, 2, 3, 4, 5, 6],
+        excluded_dates: [],
+        debris_terms: 'Protect the corridor and remove debris daily.',
+        restrictions: 'No balcony work.',
+        status: 'approved',
+        version: 3,
+        can_manage: canManage,
+        can_confirm: role === 'owner' || role === 'tenant',
+        payer_confirmed: true,
+        owner_notified: true,
+        tenant_schedule_confirmed: true,
+        before_inspection_passed: true,
+        work_closed: false,
+        held_paise: '1000000',
+        disputed_paise: '0',
+        workers: [
+          {
+            id: '25d55fc3-0751-4b79-86c1-5b3e25942392',
+            name: 'Synthetic Worker',
+            trade: 'Tiler',
+            active: true,
+            version: 2,
+          },
+        ],
+        visits: [
+          {
+            id: '26d55fc3-0751-4b79-86c1-5b3e25942392',
+            worker_id: '25d55fc3-0751-4b79-86c1-5b3e25942392',
+            approval_id: '27d55fc3-0751-4b79-86c1-5b3e25942392',
+            visit_on: '2026-12-19',
+            code: '482901',
+            state: 'ready',
+            checked_in_at: null,
+            checked_out_at: null,
+          },
+        ],
+      },
+    ],
+  };
+  const permitOutcomes: PermitOutcomeWorkspace = {
+    can_manage: canManage,
+    can_inspect: canManage,
+    can_dispute: role === 'owner' || role === 'tenant',
+    my_membership_id: role === 'admin' ? ADMIN_MEMBER_ID : null,
+    supervisors: canManage
+      ? [
+          {
+            membership_id: '28d55fc3-0751-4b79-86c1-5b3e25942392',
+            name: 'Synthetic Supervisor',
+          },
+        ]
+      : [],
+    permits: [
+      {
+        id: permitWorkspace.permits[0]!.id,
+        unit_number: 'A-101',
+        scope: permitWorkspace.permits[0]!.scope,
+        status: 'approved',
+        version: 3,
+        work_closed: false,
+        held_paise: '1000000',
+        disputed_paise: '0',
+        inspections: [
+          {
+            id: '29d55fc3-0751-4b79-86c1-5b3e25942392',
+            permit_id: permitWorkspace.permits[0]!.id,
+            phase: 'before',
+            result: 'passed',
+            notes: 'Common area was clear before work.',
+            evidence_path: null,
+            assigned_membership_id: '28d55fc3-0751-4b79-86c1-5b3e25942392',
+            created_at: CREATED_AT,
+          },
+        ],
+        disputes: [],
+        deposit_events: [
+          {
+            id: '2ad55fc3-0751-4b79-86c1-5b3e25942392',
+            permit_id: permitWorkspace.permits[0]!.id,
+            kind: 'receipt',
+            amount_paise: '1000000',
+            effective_on: '2026-12-19',
+            external_reference: 'EXT-100',
+            reason: null,
+            evidence_path: null,
+            created_at: CREATED_AT,
+          },
+        ],
+      },
+    ],
   };
 
   function current(data: FormData) {
@@ -580,6 +810,24 @@ export default function TenancyFixturePage() {
     if (value === 'move_out') {
       setMoves([sampleMove('move_out')]);
       setSelected(MOVE_ID);
+    } else if (value === 'renewal') {
+      const record = sampleMove();
+      record.move.status = 'completed';
+      record.completed_at = CREATED_AT;
+      record.owner_consent_valid = true;
+      record.documents = [
+        {
+          id: DOCUMENT_ID,
+          kind: 'rental_agreement',
+          path: `${SOCIETY_ID}/moves/${MOVE_ID}/rental_agreement/${DOCUMENT_ID}.pdf`,
+          content_type: 'application/pdf',
+          size_bytes: 32,
+          created_at: CREATED_AT,
+        },
+      ];
+      setMoves([record]);
+      setOccupancyActive(true);
+      setSelected(MOVE_ID);
     } else if (value === 'scheduled' || value === 'pagination') {
       setMoves(
         Array.from({ length: value === 'pagination' ? 27 : 1 }, (_, index) => {
@@ -706,9 +954,79 @@ export default function TenancyFixturePage() {
           new URL(publicEnvironment.NEXT_PUBLIC_SUPABASE_URL).origin
         }
       >
-        {scenario === 'transfers' ? (
+        {scenario === 'applications' || scenario === 'renovation' ? (
+          <h1 className="text-title font-semibold">
+            {scenario === 'applications'
+              ? 'Private Certificates'
+              : 'Renovation Workflow'}
+          </h1>
+        ) : null}
+        {scenario === 'applications' ? (
+          <CertificateApplications workspace={applicationWorkspace} />
+        ) : scenario === 'renovation' ? (
+          <>
+            <PermitReview
+              applications={applicationWorkspace}
+              workspace={permitWorkspace}
+            />
+            <PermitOutcomes workspace={permitOutcomes} />
+          </>
+        ) : scenario === 'transfers' || scenario === 'record_transfer' ? (
           <TransferWorkspaceView
-            detail={null}
+            detail={
+              scenario === 'record_transfer'
+                ? {
+                    case: {
+                      id: 'f0d55fc3-0751-4b79-86c1-5b3e25942392',
+                      unit_id: UNIT_ID,
+                      stage: 'completed',
+                      received_on: '2026-11-15',
+                      documents_checked_on: '2026-11-15',
+                      committee_decision_on: null,
+                      dues_settled_on: '2026-11-15',
+                      completed_on: '2026-11-15',
+                      rejected_on: null,
+                      withdrawn_on: null,
+                      closing_reason: null,
+                      transfer_record_mode: 'record_only',
+                      handover_final_noc_required: true,
+                      ownership_reported_on: '2026-11-15',
+                      ownership_document_reference: 'Registry receipt 481',
+                      ownership_admin_attestation:
+                        'Checked as a record-only society process.',
+                      internal_checklist_completed_at: null,
+                      internal_checklist_completed_by: null,
+                      internal_checklist_certificate_id: null,
+                      version: 5,
+                    },
+                    parties: [
+                      {
+                        id: '11d55fc3-0751-4b79-86c1-5b3e25942392',
+                        role: 'seller',
+                        membership_id: OWNER_MEMBER_ID,
+                        name: 'Synthetic Owner',
+                        phone: null,
+                        email: null,
+                        active: true,
+                      },
+                      {
+                        id: '12d55fc3-0751-4b79-86c1-5b3e25942392',
+                        role: 'buyer',
+                        membership_id: null,
+                        name: 'Synthetic Buyer',
+                        phone: null,
+                        email: null,
+                        active: true,
+                      },
+                    ],
+                    decision: null,
+                    handovers: [],
+                    files: [],
+                    certificates: [],
+                    revisions: [],
+                  }
+                : null
+            }
             dues={null}
             certificates={[]}
             acknowledgement={
@@ -745,6 +1063,40 @@ export default function TenancyFixturePage() {
               offset: 0,
             }}
             workspace={workspace}
+            ownershipComparison={
+              scenario === 'record_transfer'
+                ? {
+                    case_id: 'f0d55fc3-0751-4b79-86c1-5b3e25942392',
+                    case_version: 5,
+                    transfer_record_mode: 'record_only',
+                    handover_final_noc_required: true,
+                    current_owners: [
+                      {
+                        membership_id: OWNER_MEMBER_ID,
+                        name: 'Synthetic Owner',
+                      },
+                    ],
+                    active_tenants: [
+                      {
+                        membership_id: TENANT_MEMBER_ID,
+                        name: 'Synthetic Tenant',
+                      },
+                    ],
+                    expected_sellers: [
+                      {
+                        membership_id: OWNER_MEMBER_ID,
+                        name: 'Synthetic Owner',
+                      },
+                    ],
+                    expected_buyer: {
+                      membership_id: null,
+                      name: 'Synthetic Buyer',
+                      has_verified_link: false,
+                    },
+                    seller_access_mismatch: false,
+                  }
+                : undefined
+            }
           />
         ) : (
           <>
@@ -846,6 +1198,77 @@ export default function TenancyFixturePage() {
                 actions={actions}
                 certificateAction={issueCertificate}
                 fileRequest={requestFiles}
+                transitionReview={{
+                  review_id: null,
+                  review_version: 0,
+                  can_manage: audience === 'management',
+                  party_projection: audience !== 'management',
+                  admins:
+                    audience === 'management'
+                      ? [{ id: ADMIN_MEMBER_ID, name: 'Synthetic Admin' }]
+                      : [],
+                  unit_id: UNIT_ID,
+                  move_id: detail.move.id,
+                  case_id: null,
+                  kind: detail.move.kind,
+                  state: detail.move.status,
+                  parties: [
+                    {
+                      membership_id: TENANT_MEMBER_ID,
+                      role: 'tenant',
+                      name: 'Synthetic Tenant',
+                    },
+                  ],
+                  checks: [
+                    {
+                      key: 'actual_completion',
+                      state: detail.completed_at ? 'cleared' : 'pending',
+                    },
+                    { key: 'handover', state: 'not_checked' },
+                    { key: 'dues', state: 'not_checked' },
+                  ],
+                  dues: null,
+                  sources: [
+                    {
+                      key: 'future_invitations',
+                      state: 'not_checked',
+                      count: 0,
+                    },
+                    {
+                      key: 'parcels',
+                      state: 'cleared',
+                      count: 0,
+                    },
+                  ],
+                }}
+                transitionFollowups={[]}
+                renewalOccupancyId={
+                  scenario === 'renewal' ? TENANT_MEMBER_ID : undefined
+                }
+                renewals={
+                  scenario === 'renewal'
+                    ? [
+                        {
+                          id: DOCUMENT_ID,
+                          unit_id: UNIT_ID,
+                          occupancy_id: TENANT_MEMBER_ID,
+                          source_move_id: MOVE_ID,
+                          tenant_membership_id: TENANT_MEMBER_ID,
+                          proposed_starts_on: '2026-12-01',
+                          proposed_expires_on: '2027-11-30',
+                          agreement_type: 'rental',
+                          agreement_path: `${SOCIETY_ID}/renewals/${TENANT_MEMBER_ID}/${DOCUMENT_ID}.pdf`,
+                          status: 'pending',
+                          reason: null,
+                          version: 1,
+                          created_at: CREATED_AT,
+                          approved_at: null,
+                          tenant_confirmed: true,
+                          owner_confirmed: true,
+                        },
+                      ]
+                    : []
+                }
               />
             ) : (
               <TenancyWorkspaceView

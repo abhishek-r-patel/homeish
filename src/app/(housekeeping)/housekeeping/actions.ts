@@ -7,6 +7,7 @@ import {
   recordInventoryStock,
   saveInventoryItem,
 } from '@/modules/housekeeping/server/operations';
+import { recordRepairStock } from '@/modules/service-requests/server/operations';
 
 function input(formData: FormData): unknown {
   const raw = formData.get('input');
@@ -34,5 +35,18 @@ export async function recordStockAction(formData: FormData) {
     const id = await recordInventoryStock(input(formData), requestId);
     refresh();
     return { data: id, message: 'Stock transaction recorded.' };
+  });
+}
+
+export async function recordRepairStockAction(formData: FormData) {
+  return runServerAction('inventory.stock.repair', async (requestId) => {
+    const transactionId = await recordRepairStock(input(formData), requestId);
+    refresh();
+    revalidatePath('/requests');
+    revalidatePath('/admin/requests');
+    return {
+      data: transactionId,
+      message: 'The stock transaction was linked to the repair.',
+    };
   });
 }

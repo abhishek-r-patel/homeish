@@ -98,3 +98,36 @@ test('administrators renew AMC contracts without losing original visits', async 
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });
+
+test('administrators preview and confirm fixed multi-asset service dates', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/amc');
+  await page.setViewportSize({ width: 390, height: 900 });
+  const form = page.getByRole('region', { name: 'New contract' });
+  await form.getByLabel('Asset / Service Label').fill('Lift A');
+  await form.getByLabel('Vendor Name').fill('Fixture vendor');
+  await form.getByLabel('Vendor Contact').fill('Fixture contact');
+  await form.getByLabel('Service Visit Frequency').fill('Monthly');
+  await form.getByLabel('Contract End').fill('2099-01-01');
+  await form.getByRole('button', { name: 'Add AMC Contract' }).click();
+  const contract = page.getByRole('region', { name: 'Original history' });
+  await contract.getByLabel('First service due').fill('2027-01-15');
+  await contract.getByLabel('Services per year', { exact: true }).fill('4');
+  await contract.getByLabel('Notice days').fill('30');
+  await contract.getByRole('button', { name: 'Preview fixed dates' }).click();
+  await expect(contract.getByText('Proposed fixed dates')).toBeVisible();
+  await contract.getByText('Synthetic Lift', { exact: true }).click();
+  await contract.getByRole('button', { name: 'Confirm fixed plan' }).click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Confirm fixed plan' })
+    .click();
+  await expect(
+    contract.getByText('This contract uses confirmed fixed service dates.'),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});

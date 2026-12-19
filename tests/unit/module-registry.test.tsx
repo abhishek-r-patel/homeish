@@ -403,8 +403,10 @@ describe('module registry', () => {
     ).toBe(false);
     expect(getModuleDefinition('billing').settingsAccess).toEqual({
       billing: 'developer',
+      correction_committee_alert: 'admin',
       due_day_of_month: 'admin',
       rounding: 'admin',
+      waiver_committee_approval: 'admin',
     });
     expect(
       parseModuleSettings('billing', {

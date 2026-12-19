@@ -12,6 +12,7 @@ import {
 } from './operation-context';
 import {
   noticeCreateInputSchema,
+  noticeAcknowledgeInputSchema,
   noticeDraftInputSchema,
   noticeIdInputSchema,
   noticePinInputSchema,
@@ -21,6 +22,30 @@ import {
   validateNoticeSchedule,
   type Notice,
 } from '../schemas/validation';
+
+export async function acknowledgeNotice(
+  input: unknown,
+  requestId: string,
+): Promise<Notice> {
+  const { context, societyId } = await getContext(
+    'notice:acknowledge',
+    true,
+    requestId,
+  );
+  const parsed = parseInput(noticeAcknowledgeInputSchema, input);
+  return noticeRpc(
+    context,
+    'notice_acknowledge',
+    {
+      p_society_id: societyId,
+      p_notice_id: parsed.noticeId,
+      p_version_id: parsed.versionId,
+      p_request_trace: context.requestId,
+    },
+    noticeSchema,
+    { retryOnDuplicate: true },
+  );
+}
 export async function createNotice(
   input: unknown,
   requestId: string,
@@ -44,11 +69,14 @@ export async function createNotice(
       p_society_id: societyId,
       p_title: parsed.title,
       p_body: parsed.body,
+      p_title_hi: parsed.titleHi,
+      p_body_hi: parsed.bodyHi,
       p_audience: parsed.audience,
       p_block_ids: parsed.blockIds,
       p_pinned: parsed.pinned,
       p_expires_at: parsed.expiresAt,
       p_attachment: attachment,
+      p_acknowledgement_requested: parsed.acknowledgementRequested,
       p_client_request_id: parsed.clientRequestId,
       p_request_trace: context.requestId,
     },
@@ -90,10 +118,13 @@ export async function updateNotice(
       p_notice_id: parsed.noticeId,
       p_title: parsed.title,
       p_body: parsed.body,
+      p_title_hi: parsed.titleHi,
+      p_body_hi: parsed.bodyHi,
       p_audience: parsed.audience,
       p_block_ids: parsed.blockIds,
       p_expires_at: parsed.expiresAt,
       p_attachment: attachment,
+      p_acknowledgement_requested: parsed.acknowledgementRequested,
       p_expected_updated_at: parsed.expectedUpdatedAt,
       p_request_trace: context.requestId,
     },
@@ -140,11 +171,14 @@ export async function saveNoticeDraft(
       p_notice_id: parsed.noticeId,
       p_title: parsed.title,
       p_body: parsed.body,
+      p_title_hi: parsed.titleHi,
+      p_body_hi: parsed.bodyHi,
       p_audience: parsed.audience,
       p_block_ids: parsed.blockIds,
       p_pinned: parsed.pinned,
       p_expires_at: parsed.expiresAt,
       p_attachment: attachment,
+      p_acknowledgement_requested: parsed.acknowledgementRequested,
       p_scheduled_for: parsed.scheduledFor,
       p_post_mode: parsed.postMode,
       p_expected_updated_at: parsed.expectedUpdatedAt,

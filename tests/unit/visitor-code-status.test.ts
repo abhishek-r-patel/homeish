@@ -12,5 +12,8 @@ describe('visitor code status copy', () => {
     expect(
       getVisitorCodeStatusSource('expired', '2026-12-09T04:29:59.000Z', now),
     ).toBe('This visitor code has expired.');
+    expect(
+      getVisitorCodeStatusSource('permit_unavailable', null, now),
+    ).toContain('current renovation permit');
   });
 });

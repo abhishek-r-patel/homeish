@@ -104,6 +104,21 @@ export const pollScheduleInputSchema = z
 
 export const pollVoteInputSchema = z.object({ voteId: uuid }).strict();
 
+export const pollAdvisorySaveInputSchema = z
+  .object({
+    voteId: uuid,
+    text: z.string().trim().min(1).max(1000),
+    expectedUpdatedAt: z.iso.datetime({ offset: true }).nullable(),
+  })
+  .strict();
+
+export const pollAdvisoryPublishInputSchema = z
+  .object({
+    voteId: uuid,
+    expectedUpdatedAt: z.iso.datetime({ offset: true }),
+  })
+  .strict();
+
 export const pollReasonInputSchema = z
   .object({
     voteId: uuid,

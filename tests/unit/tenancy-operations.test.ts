@@ -252,6 +252,8 @@ const operationCases = [
           verificationTrackingEnabled: false,
           clearanceHandoverBasis: 'bills',
           clearanceAgreementEvidence: 'admin_note',
+          transferRecordMode: 'formal',
+          handoverFinalNocRequired: false,
         },
         requestId,
       ),
@@ -278,13 +280,15 @@ describe('tenancy operation boundaries', () => {
       );
       it(`${allowed ? 'allows' : 'denies'} ${role} to ${operation.name}`, async () => {
         mocks.buildRequestContext.mockResolvedValue(context({ roles: [role] }));
-        mocks.invokeUntypedRpc.mockImplementation(async (_db, name) =>
-          name === 'module_setting_access_list' ? [] : operation.result,
-        );
+        mocks.invokeUntypedRpc.mockImplementation(async (_db, name) => {
+          if (name === 'module_setting_access_list') return [];
+          if (name === 'tenancy_transition_settings_get') return {};
+          return operation.result;
+        });
         if (allowed) {
           await operation.run();
           expect(mocks.invokeUntypedRpc).toHaveBeenCalledTimes(
-            operation.name === 'workspace' && role === 'admin' ? 2 : 1,
+            operation.name === 'workspace' ? (role === 'admin' ? 3 : 2) : 1,
           );
         } else {
           await expect(operation.run()).rejects.toMatchObject({

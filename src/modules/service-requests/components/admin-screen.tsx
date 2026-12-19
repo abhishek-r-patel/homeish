@@ -32,6 +32,8 @@ import {
 } from '@/modules/service-requests/server/operations';
 import Link from 'next/link';
 import { z } from 'zod';
+import { RepairCheckQueue } from './repair-checks';
+import { getRepairCheckQueue } from '../server/repair-operations';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -151,6 +153,7 @@ export async function ServiceRequestAdminScreen({
       ) : tab === 'rounds' && workspace.canManage ? (
         await (async () => {
           const rounds = await getServiceRequestRoundsWorkspace();
+          const repairChecks = await getRepairCheckQueue();
           return (
             <div className="grid min-w-0 gap-space-4">
               {rounds.summary ? (
@@ -170,6 +173,7 @@ export async function ServiceRequestAdminScreen({
                   />
                 ) : null}
               </section>
+              <RepairCheckQueue items={repairChecks} />
               <section className="grid min-w-0 gap-space-3">
                 <h2 className="text-heading font-semibold">
                   {t('Check Points')}

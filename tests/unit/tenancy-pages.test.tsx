@@ -1,5 +1,6 @@
 // Ensure role shells never fetch private moving details or selectors for status-only screens.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ReactElement } from 'react';
 import { AppError } from '../../src/core/errors';
 import type {
   TenancyPage,
@@ -14,6 +15,12 @@ const mocks = vi.hoisted(() => ({
   handovers: vi.fn(),
   handoverDetail: vi.fn(),
   unitHandovers: vi.fn(),
+  transitionReview: vi.fn(),
+  transitionFollowups: vi.fn(),
+  renewals: vi.fn(),
+  applications: vi.fn(),
+  permits: vi.fn(),
+  outcomes: vi.fn(),
   routeState: vi.fn(() => null),
   workspaceView: vi.fn(() => null),
   moveView: vi.fn(() => null),
@@ -35,6 +42,25 @@ vi.mock(
 vi.mock('../../src/modules/structure/server/handover-operations', () => ({
   getUnitHandoverWorkspace: mocks.unitHandovers,
 }));
+vi.mock('../../src/modules/tenancy/server/moves/transition-operations', () => ({
+  getTransitionReview: mocks.transitionReview,
+  getTransitionFollowups: mocks.transitionFollowups,
+}));
+vi.mock('../../src/modules/tenancy/server/moves/renewal-operations', () => ({
+  getMoveTenancyRenewals: mocks.renewals,
+}));
+vi.mock(
+  '../../src/modules/tenancy/server/transfers/application-operations',
+  () => ({
+    getTenancyApplicationWorkspace: mocks.applications,
+  }),
+);
+vi.mock('../../src/modules/tenancy/server/transfers/permit-operations', () => ({
+  getTenancyPermitWorkspace: mocks.permits,
+}));
+vi.mock('../../src/modules/tenancy/server/transfers/permit-outcomes', () => ({
+  getTenancyPermitOutcomes: mocks.outcomes,
+}));
 vi.mock('../../src/modules/tenancy/components/workspace', () => ({
   TenancyMoveView: mocks.moveView,
 }));
@@ -43,6 +69,18 @@ vi.mock('../../src/modules/tenancy/components/schedule', () => ({
 }));
 vi.mock('../../src/modules/tenancy/components/route-state', () => ({
   TenancyRouteState: mocks.routeState,
+}));
+vi.mock(
+  '../../src/modules/tenancy/components/certificate-applications',
+  () => ({
+    CertificateApplications: () => null,
+  }),
+);
+vi.mock('../../src/modules/tenancy/components/permit-review', () => ({
+  PermitReview: () => null,
+}));
+vi.mock('../../src/modules/tenancy/components/permit-outcomes', () => ({
+  PermitOutcomes: () => null,
 }));
 import {
   TenancyDetailPage,
@@ -92,6 +130,35 @@ beforeEach(() => {
     readings: [],
     handovers: [],
   });
+  mocks.transitionReview.mockResolvedValue({ review_id: null });
+  mocks.transitionFollowups.mockResolvedValue([]);
+  mocks.renewals.mockResolvedValue({ occupancy_id: moveId, renewals: [] });
+  mocks.applications.mockResolvedValue({
+    today: '2026-11-15',
+    can_manage: false,
+    can_apply: false,
+    can_write: true,
+    occupancies: [],
+    rules: [],
+    applications: [],
+  });
+  mocks.permits.mockResolvedValue({
+    today: '2026-11-15',
+    visitor_enabled: true,
+    can_manage: false,
+    can_apply: false,
+    can_write: true,
+    households: [],
+    permits: [],
+  });
+  mocks.outcomes.mockResolvedValue({
+    can_manage: false,
+    can_inspect: false,
+    can_dispute: false,
+    my_membership_id: null,
+    supervisors: [],
+    permits: [],
+  });
 });
 
 describe('moving screen boundaries', () => {
@@ -126,10 +193,10 @@ describe('moving screen boundaries', () => {
           offset: '20',
         }),
       });
-      expect(result).toMatchObject({
-        type: mocks.workspaceView,
-        props: { audience, status: 'approved' },
-      });
+      const view = (result as ReactElement<{ children: ReactElement[] }>).props
+        .children[0]!;
+      expect(view.type).toBe(mocks.workspaceView);
+      expect(view.props).toMatchObject({ audience, status: 'approved' });
       expect(mocks.workspace).toHaveBeenCalledExactlyOnceWith(false);
       expect(mocks.detail).not.toHaveBeenCalled();
       expect(mocks.list).toHaveBeenCalledWith({

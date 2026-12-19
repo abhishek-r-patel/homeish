@@ -22,7 +22,22 @@ import {
   saveBillingCharge,
   updateBillingSettings,
   updateBillingPaymentDetails,
-  waiveBillingBill,
+  correctBillingPayment,
+  previewBillingPaymentCorrection,
+  clearBillingCheque,
+  receiveBillingCheque,
+  recordBillingChequeDeposit,
+  requestBillingChequeReplacement,
+  reviewBillingChequeReturn,
+  markBillingChequeNotReceived,
+  previewBillingChequeMissedCharges,
+  confirmBillingChequeMissedCharge,
+  requestBillingBillWaiver,
+  reviewBillingBillWaiver,
+  withdrawBillingBillWaiver,
+  prepareBillingMaintenanceSchedule,
+  communicateBillingMaintenanceSchedule,
+  returnBillingMaintenanceToSetup,
 } from '@/modules/billing/server/operations';
 
 function value(formData: FormData, key: string): string {
@@ -48,6 +63,132 @@ export async function confirmBillingPaymentAction(formData: FormData) {
     revalidatePath('/bills');
     return { data: result, message: 'Payment confirmed and receipt issued.' };
   });
+}
+
+export async function previewBillingPaymentCorrectionAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.payment.correction.preview', async () => ({
+    data: await previewBillingPaymentCorrection(jsonValue(formData, 'input')),
+  }));
+}
+
+export async function correctBillingPaymentAction(formData: FormData) {
+  return runServerAction('billing.payment.correct', async (requestId) => {
+    const result = await correctBillingPayment(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Linked payment correction recorded.' };
+  });
+}
+
+function chequeInput(formData: FormData) {
+  return jsonValue(formData, 'input');
+}
+
+export async function receiveBillingChequeAction(formData: FormData) {
+  return runServerAction('billing.cheque.receive', async (requestId) => {
+    const result = await receiveBillingCheque(chequeInput(formData), requestId);
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Physical cheque receipt recorded.' };
+  });
+}
+
+export async function depositBillingChequeAction(formData: FormData) {
+  return runServerAction('billing.cheque.deposit', async (requestId) => {
+    const result = await recordBillingChequeDeposit(
+      chequeInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Cheque deposit attempt recorded.' };
+  });
+}
+
+export async function clearBillingChequeAction(formData: FormData) {
+  return runServerAction('billing.cheque.clear', async (requestId) => {
+    const result = await clearBillingCheque(chequeInput(formData), requestId);
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return {
+      data: result,
+      message: 'Cheque bank credit confirmed and receipt issued.',
+    };
+  });
+}
+
+export async function reviewBillingChequeReturnAction(formData: FormData) {
+  return runServerAction('billing.cheque.return.review', async (requestId) => {
+    const result = await reviewBillingChequeReturn(
+      chequeInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return {
+      data: result,
+      message: 'Cheque bank outcome and responsibility saved.',
+    };
+  });
+}
+
+export async function requestBillingChequeReplacementAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.cheque.replacement', async (requestId) => {
+    const result = await requestBillingChequeReplacement(
+      chequeInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return {
+      data: result,
+      message: 'Replacement deadline saved and notified.',
+    };
+  });
+}
+
+export async function markBillingChequeNotReceivedAction(formData: FormData) {
+  return runServerAction('billing.cheque.not_received', async (requestId) => {
+    const result = await markBillingChequeNotReceived(
+      chequeInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Cheque recorded as not received.' };
+  });
+}
+
+export async function previewBillingChequeMissedChargesAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.cheque.charges.preview', async () => ({
+    data: await previewBillingChequeMissedCharges(value(formData, 'chequeId')),
+  }));
+}
+
+export async function confirmBillingChequeMissedChargeAction(
+  formData: FormData,
+) {
+  return runServerAction(
+    'billing.cheque.charges.confirm',
+    async (requestId) => {
+      const result = await confirmBillingChequeMissedCharge(
+        jsonValue(formData, 'input'),
+        requestId,
+      );
+      revalidatePath('/admin/billing');
+      revalidatePath('/bills');
+      return { data: result, message: 'Missed charge adjustment recorded.' };
+    },
+  );
 }
 
 export async function rejectBillingPaymentAction(formData: FormData) {
@@ -81,6 +222,10 @@ export async function updateBillingSettingsAction(formData: FormData) {
         dueDay: value(formData, 'dueDay'),
         rounding: value(formData, 'rounding'),
         billEmailOnPublish: formData.get('billEmailOnPublish') === 'true',
+        correctionCommitteeAlert:
+          formData.get('correctionCommitteeAlert') === 'true',
+        waiverCommitteeApproval:
+          formData.get('waiverCommitteeApproval') === 'true',
         expectedUpdatedAt: value(formData, 'expectedUpdatedAt'),
       },
       requestId,
@@ -146,6 +291,62 @@ export async function generateBillingBillsAction(formData: FormData) {
         result.generated_bill_count === 0
           ? 'No new bills were generated. The selected charges are already on bills for this period.'
           : `${result.generated_bill_count} bill${result.generated_bill_count === 1 ? '' : 's'} generated.`,
+    };
+  });
+}
+
+export async function prepareBillingMaintenanceScheduleAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.maintenance.prepare', async (requestId) => {
+    const result = await prepareBillingMaintenanceSchedule(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/admin/expenses/budget');
+    return {
+      data: result,
+      message:
+        'Future maintenance rates prepared. No bill or communication was created.',
+    };
+  });
+}
+
+export async function communicateBillingMaintenanceScheduleAction(
+  formData: FormData,
+) {
+  return runServerAction(
+    'billing.maintenance.communicate',
+    async (requestId) => {
+      const result = await communicateBillingMaintenanceSchedule(
+        jsonValue(formData, 'input'),
+        requestId,
+      );
+      revalidatePath('/admin/billing');
+      revalidatePath('/bills');
+      return {
+        data: result,
+        message: 'Full household communication coverage recorded.',
+      };
+    },
+  );
+}
+
+export async function returnBillingMaintenanceToSetupAction(
+  formData: FormData,
+) {
+  return runServerAction('billing.maintenance.return', async (requestId) => {
+    const result = await returnBillingMaintenanceToSetup(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return {
+      data: result,
+      message:
+        'The current normal rate is restored after explicit confirmation.',
     };
   });
 }
@@ -229,12 +430,16 @@ export async function addBillingFineAction(formData: FormData) {
 export async function waiveBillingBillAction(formData: FormData) {
   return runServerAction('billing.bill.waive', async (requestId) => {
     const cancel = value(formData, 'cancel') === 'true';
-    const result = await waiveBillingBill(
+    const result = await requestBillingBillWaiver(
       {
         billId: value(formData, 'billId'),
         amountRupees: value(formData, 'amountRupees'),
         reason: value(formData, 'reason'),
         cancel,
+        expectedOutstandingPaise: Number(
+          value(formData, 'expectedOutstandingPaise'),
+        ),
+        clientRequestId: value(formData, 'clientRequestId'),
       },
       requestId,
     );
@@ -244,6 +449,30 @@ export async function waiveBillingBillAction(formData: FormData) {
       data: result,
       message: cancel ? 'Bill cancelled.' : 'Waiver applied.',
     };
+  });
+}
+
+export async function reviewBillingWaiverAction(formData: FormData) {
+  return runServerAction('billing.waiver.review', async (requestId) => {
+    const result = await reviewBillingBillWaiver(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Waiver review saved.' };
+  });
+}
+
+export async function withdrawBillingWaiverAction(formData: FormData) {
+  return runServerAction('billing.waiver.withdraw', async (requestId) => {
+    const result = await withdrawBillingBillWaiver(
+      jsonValue(formData, 'input'),
+      requestId,
+    );
+    revalidatePath('/admin/billing');
+    revalidatePath('/bills');
+    return { data: result, message: 'Waiver request withdrawn.' };
   });
 }
 

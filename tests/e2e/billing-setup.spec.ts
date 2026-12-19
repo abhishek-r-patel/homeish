@@ -1,6 +1,6 @@
 // Check synthetic billing setup interactions, role visibility and phone accessibility.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from './fixtures';
+import { confirmDialogAction, expect, test } from './fixtures';
 
 test('billing setup fits phones and remains accessible through charge editing', async ({
   page,
@@ -53,6 +53,7 @@ test('configure a tenant-only percentage charge from an active base', async ({
     name: 'Add Charge Type',
     exact: true,
   });
+
   const save = page.getByRole('button', {
     name: 'Create Charge Type',
     exact: true,
@@ -77,6 +78,33 @@ test('configure a tenant-only percentage charge from an active base', async ({
     charge.getByText('Percentage of Maintenance (12.50%)'),
   ).toBeVisible();
   await expect(charge.getByText('Tenant-occupied')).toBeVisible();
+});
+
+test('P77 communication is separate from approved future-rate preparation', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/billing?view=schedule');
+  await expect(page.getByText('Future Maintenance Rates')).toBeVisible();
+  await expect(
+    page.getByText('Preparing rates never creates a bill'),
+  ).toBeVisible();
+  await page.getByLabel('Communication Method').selectOption('external');
+  await page.getByLabel('Actual Communication Date').fill('2026-12-19');
+  await page
+    .getByLabel('Short Reference (required outside)')
+    .fill('Notice N-12');
+  await page.getByRole('button', { name: 'Inform Households' }).click();
+  await confirmDialogAction(page, 'Inform Households');
+  await expect(page.getByRole('status')).toContainText(
+    'Full household communication coverage recorded',
+  );
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  }
 });
 
 test('interest starts behind an explicit non-advice acknowledgement', async ({
@@ -109,6 +137,9 @@ test('bill details offer accessible native and fallback sharing', async ({
   await expect(
     page.getByRole('link', { name: 'Email', exact: true }),
   ).toBeVisible();
+  await expect(page.getByText('Adopted Maintenance Explanation')).toBeVisible();
+  await expect(page.getByText('AGM 11/26 · 2026-10-31')).toBeVisible();
+  await expect(page.getByText('Other flats are never shown')).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);

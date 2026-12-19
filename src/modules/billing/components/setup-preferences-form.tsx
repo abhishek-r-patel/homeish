@@ -102,6 +102,56 @@ export function SocietyBillingPreferencesForm({
             value={String(settings.due_day_of_month)}
           />
         )}
+        {settingsAccess.correction_committee_alert ? (
+          <label className="flex items-start gap-space-3 text-body-strong">
+            <input
+              className="mt-space-1 size-5"
+              defaultChecked={settings.correction_committee_alert}
+              name="correctionCommitteeAlert"
+              type="checkbox"
+              value="true"
+            />
+            <span>
+              {t('Alert committee after a payment correction')}
+              <span className="block text-caption font-normal text-ink-muted">
+                {t(
+                  'Off by default. An alert is separate from correction authority or approval.',
+                )}
+              </span>
+            </span>
+          </label>
+        ) : (
+          <input
+            name="correctionCommitteeAlert"
+            type="hidden"
+            value={String(settings.correction_committee_alert)}
+          />
+        )}
+        {settingsAccess.waiver_committee_approval ? (
+          <label className="flex items-start gap-space-3 text-body-strong">
+            <input
+              className="mt-space-1 size-5"
+              defaultChecked={settings.waiver_committee_approval}
+              name="waiverCommitteeApproval"
+              type="checkbox"
+              value="true"
+            />
+            <span>
+              {t('Require independent committee approval for waivers')}
+              <span className="block text-caption font-normal text-ink-muted">
+                {t(
+                  'Off by default. Pending requests remain visible if this setting is later turned off.',
+                )}
+              </span>
+            </span>
+          </label>
+        ) : (
+          <input
+            name="waiverCommitteeApproval"
+            type="hidden"
+            value={String(settings.waiver_committee_approval)}
+          />
+        )}
         {settingsAccess.rounding ? (
           <label
             className="grid gap-space-1 text-body-strong"

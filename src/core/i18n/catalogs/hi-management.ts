@@ -1,5 +1,119 @@
 // Hindi interface messages for society administration and member records.
 export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
+  'Compare Maintenance Alternatives': 'रखरखाव विकल्पों की तुलना',
+  'Maintenance alternative amounts by flat': 'हर फ्लैट के रखरखाव विकल्प की राशि',
+  'Up to three saved alternatives sit beside the current configured rate. These figures do not change charges or bills.':
+    'तीन तक सहेजे गए विकल्प मौजूदा निर्धारित दर के साथ दिखते हैं। इन आँकड़ों से शुल्क या बिल नहीं बदलते।',
+  Flat: 'फ्लैट',
+  'Current rate': 'मौजूदा दर',
+  'Configured per charge': 'प्रति शुल्क निर्धारित',
+  'selected months': 'चुने हुए महीने',
+  'Billed pool': 'बिल किया जाने वाला कुल',
+  'Documented gap funding': 'दर्ज अंतर की पूर्ति',
+  'Budget changed. Recompare before use.':
+    'बजट बदल गया है। उपयोग से पहले फिर तुलना करें।',
+  'No Maintenance Alternatives Yet': 'अभी कोई रखरखाव विकल्प नहीं',
+  'Save a comparison from this approved budget. Nothing will be billed.':
+    'इस स्वीकृत बजट से तुलना सहेजें। कोई बिल नहीं बनेगा।',
+  'Save a Maintenance Comparison': 'रखरखाव तुलना सहेजें',
+  'Use exact amounts. Fixed custom and percentage inputs are never silently changed to make a total fit.':
+    'सटीक राशि भरें। कुल मिलाने के लिए तय कस्टम या प्रतिशत राशि चुपचाप नहीं बदली जाती।',
+  'Comparison to revise': 'बदलने के लिए तुलना',
+  'New named alternative': 'नया नाम वाला विकल्प',
+  Revision: 'संस्करण',
+  'Comparison Name': 'तुलना का नाम',
+  'Unbilled Months': 'बिल न बने हुए महीने',
+  'Recoverable Budget Heads': 'वसूल किए जा सकने वाले बजट मद',
+  Recovery: 'वसूली',
+  'Full recovery': 'पूरी वसूली',
+  'Partial recovery': 'आंशिक वसूली',
+  Excluded: 'शामिल नहीं',
+  'Recoverable amount': 'वसूल की जा सकने वाली राशि',
+  Rupees: 'रुपये',
+  'Reserve need': 'आरक्षित राशि की ज़रूरत',
+  'Prior surplus used': 'इस्तेमाल की गई पिछली बचत',
+  'Earlier months already provided': 'पहले के महीनों में पहले ही दिया गया',
+  'Approval reference': 'अनुमोदन संदर्भ',
+  'Approved Other-income Offsets': 'अन्य आय से स्वीकृत कटौती',
+  'Offset amount': 'कटौती राशि',
+  'Offset approval reference': 'कटौती का अनुमोदन संदर्भ',
+  'Add offset': 'कटौती जोड़ें',
+  'Charge Allocation': 'शुल्क का बँटवारा',
+  'Total charge pool': 'शुल्क का कुल हिस्सा',
+  'Allocation method': 'बँटवारे का तरीका',
+  Equal: 'बराबर',
+  'By area': 'क्षेत्र के अनुसार',
+  'Fixed plus area': 'तय राशि और क्षेत्र',
+  'Custom per flat': 'हर फ्लैट के लिए तय राशि',
+  'Percentage of charge': 'शुल्क का प्रतिशत',
+  'Fixed amount per flat': 'प्रति फ्लैट तय राशि',
+  'Area rate per sq ft': 'प्रति वर्ग फ़ुट क्षेत्र दर',
+  Percentage: 'प्रतिशत',
+  'Exempt flats and funding': 'छूट वाले फ्लैट और पूर्ति',
+  'Documented exemption funding': 'दर्ज छूट-पूर्ति',
+  'Exemption funding reference': 'छूट-पूर्ति का संदर्भ',
+  'Save Comparison': 'तुलना सहेजें',
+  'The comparison was not saved. Check the exact totals and references, then refresh the budget version before retrying.':
+    'तुलना सहेजी नहीं गई। सटीक कुल और संदर्भ जाँचें, फिर कोशिश से पहले बजट संस्करण रीफ़्रेश करें।',
+  'Committee can read comparisons but cannot edit them.':
+    'कमेटी तुलना पढ़ सकती है लेकिन बदल नहीं सकती।',
+  'Enable Billing to compare maintenance rates. The approved budget is unchanged.':
+    'रखरखाव दरों की तुलना के लिए Billing चालू करें। स्वीकृत बजट नहीं बदला है।',
+  'Record Approval': 'अनुमोदन दर्ज करें',
+  'Record this outside approval? This freezes the comparison but does not transfer rates or create bills.':
+    'यह बाहरी अनुमोदन दर्ज करें? इससे तुलना स्थिर होगी, लेकिन दरें ट्रांसफ़र या बिल नहीं बनेंगे।',
+  'Actual Approval Date': 'वास्तविक अनुमोदन तारीख',
+  'Outside Approval Reference': 'बाहरी अनुमोदन संदर्भ',
+  'Future Maintenance Rates': 'भविष्य की रखरखाव दरें',
+  'Approval, transfer, communication and bill generation are separate. Preparing rates never creates a bill.':
+    'अनुमोदन, ट्रांसफ़र, सूचना और बिल बनाना अलग कदम हैं। दरें तैयार करने से बिल नहीं बनता।',
+  'Prepare only these dated future charges? Bills and communication remain separate.':
+    'केवल ये तय तिथियों के भविष्य शुल्क तैयार करें? बिल और सूचना अलग रहेंगे।',
+  'Prepare Rates': 'दरें तैयार करें',
+  'Approved on {date}; reference {reference}.':
+    '{date} को अनुमोदित; संदर्भ {reference}।',
+  Communication: 'सूचना',
+  in_app: 'ऐप में',
+  external: 'बाहरी',
+  flats: 'फ्लैट',
+  'The approved source changed. Billing is blocked until a fresh comparison is approved and communicated.':
+    'स्वीकृत स्रोत बदल गया है। नई तुलना स्वीकृत और सूचित होने तक बिल बनना रुका रहेगा।',
+  'Confirm full household coverage? Scheduled rates become available for manual billing only.':
+    'हर प्रभावित घर की सूचना की पुष्टि करें? तय दरें केवल हाथ से बिल बनाने के लिए उपलब्ध होंगी।',
+  'Inform Households': 'घरवालों को सूचित करें',
+  'Communication Method': 'सूचना का तरीका',
+  'In-app announcement': 'ऐप में घोषणा',
+  'Outside communication': 'बाहरी सूचना',
+  'Actual Communication Date': 'वास्तविक सूचना तारीख',
+  'Short Reference (required outside)': 'छोटा संदर्भ (बाहरी सूचना के लिए ज़रूरी)',
+  'Return {charge} to Current Setup': '{charge} को मौजूदा सेटअप पर लौटाएँ',
+  'Confirm the current normal rate and full communication before returning? No other charge changes.':
+    'लौटाने से पहले मौजूदा सामान्य दर और पूरी सूचना की पुष्टि करें? कोई दूसरा शुल्क नहीं बदलेगा।',
+  'Confirm Return': 'वापसी की पुष्टि करें',
+  'Review the current normal rate in Billing setup before confirming the return.':
+    'वापसी की पुष्टि से पहले Billing सेटअप में मौजूदा सामान्य दर देखें।',
+  'Return Communication': 'वापसी की सूचना',
+  'Return Communication Reference': 'वापसी की सूचना का संदर्भ',
+  'Record a comparison approval on Budget before preparing future rates.':
+    'भविष्य की दरें तैयार करने से पहले Budget पर तुलना का अनुमोदन दर्ज करें।',
+  'Adopted Rate Estimate (Optional)': 'स्वीकृत दर का अनुमान (वैकल्पिक)',
+  'Use ordinary unsaved estimate': 'सामान्य बिना-सहेजा अनुमान उपयोग करें',
+  'Adopted Billing Month': 'स्वीकृत बिल का महीना',
+  'Adopted Maintenance Explanation': 'स्वीकृत रखरखाव की व्याख्या',
+  'This is the frozen calculation for this bill only. Other flats are never shown.':
+    'यह केवल इसी बिल की स्थिर गणना है। दूसरे फ्लैट कभी नहीं दिखाए जाते।',
+  Basis: 'आधार',
+  'Equal allocation': 'बराबर बँटवारा',
+  'Area allocation': 'क्षेत्र के अनुसार बँटवारा',
+  'Approved custom amount': 'स्वीकृत कस्टम राशि',
+  'Percentage of another charge': 'दूसरे शुल्क का प्रतिशत',
+  'Recorded Area': 'दर्ज क्षेत्र',
+  'sq ft': 'वर्ग फुट',
+  Rounding: 'गोलाई',
+  'Largest remainder': 'सबसे बड़े शेष का बँटवारा',
+  Approval: 'अनुमोदन',
+  'Occupancy was provisional during comparison and was rechecked before this bill.':
+    'तुलना के समय अधिभोग अस्थायी था और बिल से पहले फिर जाँचा गया।',
   'Reference ID': 'संदर्भ आईडी',
   'Reference: {reference}': 'संदर्भ: {reference}',
   'by {name}': '{name} ने',
@@ -131,6 +245,8 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Apply to': 'इन पर लागू करें',
   'All units': 'सभी यूनिट',
   'Base charge': 'आधार शुल्क',
+  Choose: 'चुनें',
+  'Saving…': 'सहेज रहे हैं…',
   'Choose a base charge': 'आधार शुल्क चुनें',
   'Percentage rate (%)': 'प्रतिशत दर (%)',
   'Choose a different base charge.': 'कोई दूसरा आधार शुल्क चुनें।',
@@ -1601,6 +1717,64 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Move-out NOC issued. Open it from the private documents.':
     'घर खाली करने का NOC जारी हुआ। इसे निजी दस्तावेज़ों से खोलें।',
   'Tenant proof requirement saved.': 'किरायेदार के प्रमाण की ज़रूरत सहेजी गई।',
+  'Move-in, Move-out & Tenancy': 'आना, जाना और किरायेदारी',
+  'How do move reviews, ownership records and renewals stay separate?':
+    'आने-जाने की समीक्षा, मालिकाना रिकॉर्ड और नवीनीकरण अलग कैसे रहते हैं?',
+  'Open Move-in / Move-out to see the live authorised checks and any named follow-ups. A parcel, visitor or booking remains with its original source; it is not cancelled or transferred. Transfer cases separate the society record, final NOC and internal checklist from actual Core ownership. Renewal confirms the same active tenant and a current owner, then changes the agreement dates only.':
+    'लाइव अधिकृत जाँच और नाम सहित आगे के काम देखने के लिए आना / जाना खोलें। पार्सल, अतिथि या बुकिंग अपने मूल स्रोत में रहती है; उसे रद्द या स्थानांतरित नहीं किया जाता। हस्तांतरण मामला सोसाइटी रिकॉर्ड, अंतिम NOC और आंतरिक सूची को वास्तविक Core मालिकाने से अलग रखता है। नवीनीकरण में वही सक्रिय किरायेदार और एक मौजूदा मालिक पुष्टि करते हैं, फिर केवल समझौते की तारीखें बदलती हैं।',
+  'Transfer Cases': 'हस्तांतरण मामले',
+  'Household Transition Review': 'परिवार बदलाव की समीक्षा',
+  'Future Invitations': 'भविष्य के आमंत्रण',
+  Parcels: 'पार्सल',
+  'Helper Links': 'सहायक की लिंक',
+  Parking: 'पार्किंग',
+  Bookings: 'बुकिंग',
+  'Open Requests': 'खुले अनुरोध',
+  'Handover Items': 'सुपुर्दगी के काम',
+  'Named Follow-ups': 'नाम सहित आगे के काम',
+  'Assign Follow-up': 'आगे का काम तय करें',
+  'Responsible Administrator': 'ज़िम्मेदार व्यवस्थापक',
+  'Follow-up Date': 'आगे की कार्यवाही की तारीख',
+  'Follow-up Outcome': 'आगे की कार्यवाही का नतीजा',
+  'Mark Follow-up Done': 'आगे का काम पूरा बताएँ',
+  'Reassign Follow-up': 'आगे का काम फिर तय करें',
+  'Ownership and Transfer Boundary': 'मालिकाना और हस्तांतरण की सीमा',
+  'Ownership Transfer Record': 'मालिकाना हस्तांतरण का रिकॉर्ड',
+  'The society case and current Core ownership are shown separately.':
+    'सोसाइटी का मामला और मौजूदा Core मालिकाना अलग दिखाए गए हैं।',
+  'This record never changes Core ownership, occupancy or access automatically.':
+    'यह रिकॉर्ड Core मालिकाना, कब्ज़ा या पहुँच अपने-आप कभी नहीं बदलता।',
+  'Open Transfer Case': 'हस्तांतरण मामला खोलें',
+  'The expected buyer has a verified membership link.':
+    'उम्मीद किए गए खरीदार की सदस्यता का सत्यापित लिंक है।',
+  'The expected buyer has no verified membership link.':
+    'उम्मीद किए गए खरीदार की सदस्यता का सत्यापित लिंक नहीं है।',
+  'The internal checklist is finished.': 'आंतरिक जाँच-सूची पूरी हो चुकी है।',
+  'The separate internal checklist is still open.':
+    'अलग आंतरिक जाँच-सूची अभी खुली है।',
+  'A current final NOC is required before checklist finish.':
+    'जाँच-सूची पूरी करने से पहले मौजूदा अंतिम NOC ज़रूरी है।',
+  'Committee Decision': 'समिति का निर्णय',
+  'Record Only': 'केवल अभिलेख',
+  'Expected sellers': 'उम्मीद किए गए विक्रेता',
+  'Current Core owners': 'Core में मौजूदा मालिक',
+  'Active tenants retained': 'सक्रिय किरायेदार बने हुए हैं',
+  'Expected buyer': 'उम्मीद किया गया खरीदार',
+  'Finish Internal Checklist': 'आंतरिक जाँच-सूची पूरी करें',
+  'The buyer has no verified membership link. A typed name is not proof of ownership.':
+    'खरीदार की सदस्यता का सत्यापित लिंक नहीं है। केवल टाइप किया नाम मालिकाना प्रमाण नहीं है।',
+  'The linked buyer is not yet a current Core owner. This comparison does not grant ownership or access.':
+    'लिंक किया खरीदार अभी मौजूदा Core मालिक नहीं है। यह तुलना मालिकाना या पहुँच नहीं देती।',
+  'Core shows this unit with no active owner. Resolve that separately before relying on access.':
+    'Core में इस यूनिट का कोई सक्रिय मालिक नहीं दिखता। पहुँच पर भरोसा करने से पहले इसे अलग से ठीक करें।',
+  'Active tenants remain intact. A sale does not automatically end their tenancy or remove household access.':
+    'सक्रिय किरायेदार बने रहते हैं। बिक्री से उनकी किरायेदारी या परिवार की पहुँच अपने-आप समाप्त नहीं होती।',
+  'Lease Renewal': 'किरायानामे का नवीनीकरण',
+  'Propose Renewal': 'नवीनीकरण प्रस्तावित करें',
+  'Approve Renewal': 'नवीनीकरण मंज़ूर करें',
+  'Reject Renewal': 'नवीनीकरण अस्वीकार करें',
+  'Confirm Exact Agreement Version': 'इसी समझौते वाले संस्करण की पुष्टि करें',
+  'Private Renewal Agreement': 'निजी नवीनीकरण समझौता',
 
   'Choose a folder or a unit.': 'फ़ोल्डर या यूनिट चुनें।',
   'Choose who in the unit can see this document.':

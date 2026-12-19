@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { EmptyState } from '@/components/ui/feedback';
 import { NoticeListItem } from '@/modules/notices/components/notice-list-item';
 import { getNoticeBoard } from '@/modules/notices/server/reads';
+import { getMyNoticeSuggestions } from '@/modules/notices/server/suggestions';
+import { NoticeSuggestions } from '@/modules/notices/components/suggestions';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 
@@ -15,6 +17,7 @@ export default async function ResidentNoticesPage() {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
   const board = await getNoticeBoard('current');
+  const suggestions = await getMyNoticeSuggestions();
 
   return (
     <section className="grid min-w-0 gap-space-5">
@@ -51,6 +54,7 @@ export default async function ResidentNoticesPage() {
           ))}
         </ul>
       )}
+      <NoticeSuggestions suggestions={suggestions} />
     </section>
   );
 }

@@ -599,6 +599,10 @@ function registers(
                 created_at: STAMP,
                 created_by_name: 'Rahul Shah',
                 updated_at: STAMP,
+                itemisation_state: 'draft',
+                line_set_id: 'f1d55fc3-0751-4b79-86c1-5b3e25942392',
+                line_set_revision: 1,
+                order_lines: [],
               },
             ],
         approved_requests: empty
@@ -726,6 +730,18 @@ function registers(
             : [],
       },
     },
+    invoiceReview: {
+      ok: true,
+      data: { can_manage: canManage, splits: [], reviews: [] },
+    },
+    supplierReview: {
+      ok: true,
+      data: {
+        as_of: TODAY,
+        can_manage: canManage,
+        suppliers: [],
+      },
+    },
   };
 }
 
@@ -842,6 +858,14 @@ const ACTIONS: VendorActions = {
     vendorBillPaymentUnlinkInputSchema,
     'Payment unlinked.',
   ),
+  saveOrderLines: stub(z.unknown(), 'Order lines saved.'),
+  confirmOrderLines: stub(z.unknown(), 'Order lines confirmed.'),
+  recordReceipt: stub(z.unknown(), 'Receipt recorded.'),
+  submitServiceReceipt: stub(z.unknown(), 'Service evidence submitted.'),
+  reviewServiceReceipt: stub(z.unknown(), 'Service evidence reviewed.'),
+  previewInvoiceSplit: stub(z.unknown(), 'Invoice split previewed.'),
+  saveInvoiceSplit: stub(z.unknown(), 'Invoice split saved.'),
+  resolveInvoiceDifference: stub(z.unknown(), 'Difference resolved.'),
   uploadRequest: requestFiles,
 };
 

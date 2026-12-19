@@ -305,6 +305,66 @@ describe.skipIf(!hasDatabase)('poll result database contracts', () => {
     expect(cancelled.message).toContain('poll_results_unavailable');
   });
 
+  it('publishes one non-binding advisory only to ordinary public-result viewers', async () => {
+    const voteId = await activate('public');
+    await finish(voteId);
+    const draft = pollObject(
+      await callPoll(fixture, 'committee', 'poll_advisory_response_save', [
+        fixture.societyId,
+        voteId,
+        'A maintenance visit will be planned separately.',
+        null,
+        'poll-advisory-draft',
+      ]),
+    );
+    expect(draft.status).toBe('draft');
+    await expect(
+      callPoll(fixture, 'committee', 'poll_advisory_response_publish', [
+        fixture.societyId,
+        voteId,
+        draft.updated_at,
+        'committee-publish',
+      ]),
+    ).rejects.toMatchObject({ code: '42501' });
+    const published = pollObject(
+      await callPoll(fixture, 'admin', 'poll_advisory_response_publish', [
+        fixture.societyId,
+        voteId,
+        draft.updated_at,
+        'admin-publish',
+      ]),
+    );
+    expect(published.status).toBe('published');
+    const resident = pollObject(
+      await callPoll(fixture, 'primary', 'poll_advisory_response_get', [
+        fixture.societyId,
+        voteId,
+      ]),
+    );
+    expect(resident).toMatchObject({
+      text: 'A maintenance visit will be planned separately.',
+      status: 'published',
+    });
+    await expect(
+      callPoll(fixture, 'outsider', 'poll_advisory_response_get', [
+        fixture.societyId,
+        voteId,
+      ]),
+    ).rejects.toMatchObject({ code: 'P0002' });
+
+    const privateVoteId = await activate('private');
+    await finish(privateVoteId);
+    await expect(
+      callPoll(fixture, 'admin', 'poll_advisory_response_save', [
+        fixture.societyId,
+        privateVoteId,
+        'Not allowed on a private election.',
+        null,
+        'private-advisory',
+      ]),
+    ).rejects.toMatchObject({ code: '23505' });
+  });
+
   it('purges per-person public data after two years while preserving final totals', async () => {
     const voteId = await activate('public');
     const options = await database.asSuperuser((client) =>

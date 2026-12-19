@@ -36,6 +36,11 @@ import {
   transitionMajorWorksScoring,
 } from '@/modules/major-works/server/quote-scoring-operations';
 import { saveMajorWorksScenario } from '@/modules/major-works/server/scenario-operations';
+import {
+  linkMajorWorksOrder,
+  saveMajorWorksCommitmentEvent,
+  saveMajorWorksVariation,
+} from '@/modules/major-works/server/commitments';
 
 function input(form: FormData): unknown {
   const raw = form.get('input');
@@ -81,6 +86,27 @@ export async function removeMajorWorksSpendTagAction(form: FormData) {
   return runServerAction('/admin/major-works', async (id) => {
     await removeMajorWorksSpendTag(input(form), id);
     return 'Spend tag removed. Its reason and history are kept.';
+  });
+}
+
+export async function linkMajorWorksOrderAction(form: FormData) {
+  return runServerAction('/admin/major-works', async (id) => {
+    await linkMajorWorksOrder(input(form), id);
+    return 'Order linked to the project. No new spending authority was created.';
+  });
+}
+
+export async function saveMajorWorksVariationAction(form: FormData) {
+  return runServerAction('/admin/major-works', async (id) => {
+    await saveMajorWorksVariation(input(form), id);
+    return 'Externally signed variation recorded.';
+  });
+}
+
+export async function saveMajorWorksCommitmentEventAction(form: FormData) {
+  return runServerAction('/admin/major-works', async (id) => {
+    await saveMajorWorksCommitmentEvent(input(form), id);
+    return 'Project commitment evidence recorded.';
   });
 }
 

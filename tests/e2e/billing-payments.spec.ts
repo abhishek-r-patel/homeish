@@ -127,6 +127,9 @@ test('resident pays by UPI and an admin confirms with a corrected amount', async
     ),
   ).toBeVisible();
   await expect(queue.getByText('UTR445566AB')).toHaveCount(0);
+  await expect(
+    page.getByText(/Protected but unpaid: Rs\. 800\.00/),
+  ).toBeVisible();
 });
 
 test('preserves the exact entered paise in large UPI links', async ({

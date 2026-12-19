@@ -13,6 +13,7 @@ import { formatLocalizedDate, formatLocalizedNumber } from '@/core/i18n/format';
 import {
   unitRecordEdit,
   type UnitRecords,
+  type UnitTenancyTransferSummary,
 } from '@/modules/structure/server/unit-records';
 import { useRouter } from 'next/navigation';
 import {
@@ -116,6 +117,7 @@ export function UnitRecordPanels({
   unit,
   records,
   canWrite,
+  transfer,
 }: {
   unit: {
     id: string;
@@ -125,6 +127,7 @@ export function UnitRecordPanels({
   };
   records: UnitRecords;
   canWrite: boolean;
+  transfer?: UnitTenancyTransferSummary | null;
 }) {
   const { translate: t, locale } = useUiTranslator();
   const number = (value: number) =>
@@ -138,6 +141,59 @@ export function UnitRecordPanels({
   const open = records.followups.find(({ closed_at }) => closed_at === null);
   return (
     <>
+      {transfer ? (
+        <Card
+          title={t('Ownership Transfer Record')}
+          description={t(
+            'The society case and current Core ownership are shown separately.',
+          )}
+        >
+          <div className="grid gap-space-2">
+            <p>
+              {t(
+                transfer.transfer_record_mode === 'record_only'
+                  ? 'Record Only'
+                  : 'Committee Decision',
+              )}{' '}
+              · {t(transfer.stage.replaceAll('_', ' '))}
+            </p>
+            <p>
+              {t('Current Core owners')}:{' '}
+              {transfer.current_owner_names.join(', ')}
+            </p>
+            <p>
+              {t('Active tenants retained')}: {transfer.active_tenant_count}
+            </p>
+            <p>
+              {t(
+                transfer.buyer_linked
+                  ? 'The expected buyer has a verified membership link.'
+                  : 'The expected buyer has no verified membership link.',
+              )}
+            </p>
+            <p>
+              {transfer.internal_checklist_finished
+                ? t('The internal checklist is finished.')
+                : transfer.handover_final_noc_required
+                  ? t(
+                      'A current final NOC is required before checklist finish.',
+                    )
+                  : t('The separate internal checklist is still open.')}
+            </p>
+            <a
+              className="inline-flex min-h-12 items-center text-brand underline"
+              href={`/admin/tenancy/transfers/${transfer.case_id}`}
+            >
+              {t('Open Transfer Case')}
+            </a>
+            <Banner tone="neutral">
+              {t(
+                'This record never changes Core ownership, occupancy or access automatically.',
+              )}
+            </Banner>
+          </div>
+        </Card>
+      ) : null}
       <Card
         title={t('Measured Area')}
         description={t('Measurements do not change the area used for billing.')}

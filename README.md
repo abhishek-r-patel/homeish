@@ -6,7 +6,7 @@ Homeish is a multi-tenant society-management web app. Its approved foundation is
 
 ## Product scope and roadmap
 
-The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) records P69 and P70 as implemented locally but off by default, with later phases still proposed. Neither is hosted or enabled in a real society; hosted migration, owner UAT and enablement are separate approvals.
+The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) records P69–P71 on beta/TestDB and P72–P80 verified locally. P77 adds explainable maintenance, P78 bank/close review, P79 household changes and P80 private certificate and renovation workflows. They are not on beta, TestDB or `main`. P81–P86 remain unbuilt. Duties is opt-in, parcel custody requires society cutover, and P71 extends existing modules. Owner UAT and `main` promotion remain separate.
 
 Homeish supports onboarding with its own CSV templates. [Migration tools for competing apps](docs/roadmap/deferred-features.md#competitor-migration) are deferred.
 
@@ -61,6 +61,10 @@ The demo uses two labelled synthetic societies: Green Meadows Residency (50 flat
 The homepage uses one **Try demo** entry at each call to action. Visitors choose a society and role on the demo host. The demo uses the real app with synthetic data, shows a reset banner, and resets only its labelled database.
 
 **Tenancy (P18 T1–T3, 2026-11-15):** the disabled-by-default move workflow, private proofs/NOC, Core occupancy integration and authenticated screens are implemented and verified locally. Owner UAT, real Storage/Auth-provider checks and an approved release remain pending. The development-only `/fixtures/tenancy` uses synthetic records and in-memory file transport by default; it is not present in production. Local implementation does not change public roadmap availability. See [the implementation plan](docs/IMPLEMENTATION_PLAN.md#phase-p18--tenancy-move-in-and-move-out-tenancy) for evidence and remaining gates.
+
+**P79 household transition (2026-12-19):** live move checks, reasoned follow-ups, item acknowledgements, record-only ownership reporting, separate final-checklist completion and same-occupancy lease renewal are implemented and verified on disposable local infrastructure. They do not change ownership or occupancy automatically, and do not expose a prior household's private history. Hosted migration, beta, owner acceptance and release remain separate.
+
+**P80 certificates and renovation (2026-12-19):** private purpose rules, versioned applications, numbered attested issue, permit payer/schedule decisions, revocable one-worker Visitor passes, inspections, disputes and external deposit evidence are implemented and verified locally. They provide no public lookup, automatic approval, ownership/occupancy/payment change or permit bypass at the gate. Hosted migration, beta, owner acceptance and release remain separate.
 
 For local beta, stop the shared dev server, set `$env:APP_DEPLOYMENT='beta'` and run `npm run dev`; visit http://beta.localhost:3000. Remove that variable to return to the shared site. Do not run both dev modes against the same Next.js output directory.
 

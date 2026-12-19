@@ -52,6 +52,7 @@ export function ServiceRequestDetailControls({
   status,
   rated,
   vendors = null,
+  repairActive = false,
 }: {
   assignees: Assignee[];
   canClose: boolean;
@@ -63,6 +64,7 @@ export function ServiceRequestDetailControls({
   status: ServiceRequestStatus;
   rated: boolean;
   vendors?: ListedVendor[] | null;
+  repairActive?: boolean;
 }) {
   const { locale, translate: t } = useUiTranslator();
   const [commentId, setCommentId] = useState('');
@@ -214,7 +216,9 @@ export function ServiceRequestDetailControls({
           </ServiceRequestActionForm>
         </Card>
       ) : null}
-      {canUpdate && ['assigned', 'in_progress', 'reopened'].includes(status) ? (
+      {canUpdate &&
+      !repairActive &&
+      ['assigned', 'in_progress', 'reopened'].includes(status) ? (
         <Card className="min-w-0" title={t('Update Status')}>
           <div className="flex flex-wrap gap-space-3">
             {status !== 'in_progress' ? (
@@ -239,6 +243,7 @@ export function ServiceRequestDetailControls({
         </Card>
       ) : null}
       {canManage &&
+      !repairActive &&
       ['open', 'assigned', 'in_progress', 'reopened'].includes(status) ? (
         <Card className="min-w-0" title={t('Reject Request')}>
           <ServiceRequestActionForm

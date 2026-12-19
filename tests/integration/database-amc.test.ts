@@ -47,12 +47,16 @@ describe.skipIf(!hasDatabase)('database AMC management', () => {
             expiredEnd: string;
             futureStart: string;
             futureEnd: string;
+            successorStart: string;
+            successorEnd: string;
           }>(
             `select today::text as today,(today+5)::text as later,
               (today+30)::text as "urgentBoundary",(today+60)::text as "dueSoonBoundary",
               (today+61)::text as "activeBoundary",(today-10)::text as "pastStart",
               (today-1)::text as "expiredEnd",(today+10)::text as "futureStart",
-              (today+50)::text as "futureEnd"
+              (today+50)::text as "futureEnd",
+              (today+6)::text as "successorStart",
+              (today+7)::text as "successorEnd"
              from (select private.housekeeping_local_date($1) as today) dates`,
             [societyId],
           )
@@ -286,9 +290,27 @@ describe.skipIf(!hasDatabase)('database AMC management', () => {
           ],
         ),
       );
-      const successor = await save(oldId, 'admin', crypto.randomUUID(), null);
+      const successor = await save(
+        oldId,
+        'admin',
+        crypto.randomUUID(),
+        null,
+        fixture.successorStart,
+        fixture.successorEnd,
+      );
       expect(
-        (await dbError(save(oldId, 'admin', crypto.randomUUID(), null))).code,
+        (
+          await dbError(
+            save(
+              oldId,
+              'admin',
+              crypto.randomUUID(),
+              null,
+              fixture.successorStart,
+              fixture.successorEnd,
+            ),
+          )
+        ).code,
       ).toBe('23505');
       const reminder = () =>
         db.asRole(

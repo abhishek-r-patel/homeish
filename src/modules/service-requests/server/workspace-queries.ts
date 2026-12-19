@@ -17,6 +17,10 @@ import {
 } from './queries';
 
 import { getContext } from './service-helpers';
+import {
+  getRepairSourceChoices,
+  getServiceRequestRepair,
+} from './repair-operations';
 export async function getServiceRequestWorkspace(
   filters: ServiceRequestListFilters = {},
 ) {
@@ -164,11 +168,143 @@ export async function getServiceRequestDetail(requestId: string) {
             blacklist_reason,
           }))
       : null;
+  const repair = await getServiceRequestRepair(requestId);
+  let canParticipateInRepair = false;
+  let canInviteRepairParticipant = false;
+  let canCreateRepairPass = false;
+  const repairInviteOptions: Array<{
+    occupancyId: string;
+    relationship: string;
+    name: string;
+  }> = [];
+  if (repair && context.roles.includes('resident')) {
+    const { data: occupancy, error: occupancyError } = await context.db
+      .from('unit_occupants')
+      .select('relationship, membership_id, status, is_approver')
+      .eq('society_id', societyId)
+      .eq('status', 'active')
+      .in(
+        'membership_id',
+        repair.participants.map(({ membership_id }) => membership_id),
+      );
+    if (occupancyError) {
+      throw new Error('Repair participation access could not be checked.', {
+        cause: occupancyError,
+      });
+    }
+    const membershipIds =
+      occupancy?.map(({ membership_id }) => membership_id) ?? [];
+    if (membershipIds.length > 0) {
+      const { data: memberships, error: membershipsError } = await context.db
+        .from('memberships')
+        .select('id')
+        .eq('society_id', societyId)
+        .eq('user_id', context.userId)
+        .eq('status', 'active')
+        .in('id', membershipIds);
+      if (membershipsError) {
+        throw new Error('Repair household access could not be checked.', {
+          cause: membershipsError,
+        });
+      }
+      const ownMembershipIds = new Set(memberships?.map(({ id }) => id));
+      const ownOccupancies = occupancy?.filter(({ membership_id }) =>
+        ownMembershipIds.has(membership_id),
+      );
+      canParticipateInRepair = Boolean(ownOccupancies?.length);
+      canInviteRepairParticipant = Boolean(
+        ownOccupancies?.some(({ relationship }) =>
+          ['owner', 'tenant'].includes(relationship),
+        ),
+      );
+      canCreateRepairPass = Boolean(
+        ownOccupancies?.some(({ is_approver }) => is_approver),
+      );
+    }
+    if (
+      canInviteRepairParticipant &&
+      detail.request.unit_id &&
+      repair.responsibility === 'private'
+    ) {
+      const { data: candidates, error: candidatesError } = await context.db
+        .from('unit_occupants')
+        .select('id, relationship, membership_id')
+        .eq('society_id', societyId)
+        .eq('unit_id', detail.request.unit_id)
+        .eq('status', 'active');
+      if (candidatesError) {
+        throw new Error('Repair invitation choices could not be loaded.', {
+          cause: candidatesError,
+        });
+      }
+      const already = new Set(
+        repair.participants.map(({ occupancy_id }) => occupancy_id),
+      );
+      const candidateMembershipIds = (candidates ?? [])
+        .map(({ membership_id }) => membership_id)
+        .filter((value): value is string => value !== null);
+      const { data: candidateMemberships, error: candidateMembershipError } =
+        candidateMembershipIds.length
+          ? await context.db
+              .from('memberships')
+              .select('id, user_id')
+              .eq('society_id', societyId)
+              .in('id', candidateMembershipIds)
+          : { data: [], error: null };
+      if (candidateMembershipError) {
+        throw new Error('Repair invitation members could not be loaded.', {
+          cause: candidateMembershipError,
+        });
+      }
+      const candidateUserIds = (candidateMemberships ?? []).map(
+        ({ user_id }) => user_id,
+      );
+      const profileUserIds = candidateUserIds.filter(
+        (value): value is string => value !== null,
+      );
+      const { data: profiles, error: profilesError } = profileUserIds.length
+        ? await context.db
+            .from('profiles')
+            .select('id, full_name')
+            .in('id', profileUserIds)
+        : { data: [], error: null };
+      if (profilesError) {
+        throw new Error('Repair invitation names could not be loaded.', {
+          cause: profilesError,
+        });
+      }
+      const usersByMembership = new Map(
+        candidateMemberships?.map(({ id: membershipId, user_id }) => [
+          membershipId,
+          user_id,
+        ]),
+      );
+      const namesByUser = new Map(
+        profiles?.map(({ id: userId, full_name }) => [
+          userId,
+          full_name ?? 'Member',
+        ]),
+      );
+      for (const candidate of candidates ?? []) {
+        if (already.has(candidate.id)) continue;
+        const userId = candidate.membership_id
+          ? usersByMembership.get(candidate.membership_id)
+          : undefined;
+        repairInviteOptions.push({
+          occupancyId: candidate.id,
+          relationship: candidate.relationship,
+          name: userId ? (namesByUser.get(userId) ?? 'Member') : 'Member',
+        });
+      }
+    }
+  }
   return {
     ...detail,
     attachments,
     vendors,
     amc: await getRequestAmcLink(context, societyId, requestId),
+    repair,
+    repairSources: isAdmin && repair ? await getRepairSourceChoices() : null,
     capabilities: {
       canManage: isAdmin,
       respondLevels: detail.escalations
@@ -188,6 +324,10 @@ export async function getServiceRequestDetail(requestId: string) {
         detail.request.location_type === 'common_area' &&
         !['closed', 'rejected'].includes(detail.request.status),
       isRequester,
+      canParticipateInRepair,
+      canInviteRepairParticipant,
+      canCreateRepairPass,
+      repairInviteOptions,
     },
   };
 }

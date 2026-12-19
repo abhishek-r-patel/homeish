@@ -9,6 +9,7 @@ import {
   warrantyState,
 } from '../../src/modules/asset/server/presentation';
 import {
+  assetIncidentInputSchema,
   assetInputSchema,
   assetMaintenanceInputSchema,
   type AssetDetail,
@@ -132,8 +133,41 @@ describe('asset history', () => {
           technician: 'S',
         },
       ],
+      fixed_attempts: [
+        {
+          id: 'f1',
+          visit_id: 'v2',
+          stop_id: 's1',
+          visit_date: '2026-05-01',
+          summary: 'Fixed-plan service',
+          technician: 'T',
+          work_state: 'completed',
+          decision: 'accepted',
+          recorded_at: '2026-05-01T00:00:00.000Z',
+        },
+      ],
+      incidents: [
+        {
+          id: 'i1',
+          defect: 'Lift stopped',
+          started_at: '2026-04-01T00:00:00.000Z',
+          restored_at: '2026-04-01T02:00:00.000Z',
+          revisit_of_id: null,
+          visit_kind: 'defect',
+          maintenance_entry_id: null,
+          replacement_estimate_paise: null,
+          replacement_estimate_on: null,
+          downtime_seconds: 7200,
+        },
+      ],
     } as unknown as AssetDetail);
-    expect(history.map((entry) => entry.id)).toEqual(['v1', 'm1', 'v0']);
+    expect(history.map((entry) => entry.id)).toEqual([
+      'v1',
+      'f1',
+      'i1',
+      'm1',
+      'v0',
+    ]);
   });
 });
 
@@ -198,5 +232,33 @@ describe('asset input rules', () => {
         assetMaintenanceInputSchema.safeParse({ ...entry, ...patch }).success,
       ).toBe(false);
     }
+  });
+
+  it('requires a distinct earlier incident for repeat or warranty visits', () => {
+    const base = {
+      assetId: CATEGORY,
+      defect: 'Lift stopped on floor 3.',
+      startedAt: '2026-12-17T10:00:00+05:30',
+      revisitOfId: null,
+      visitKind: 'defect',
+      maintenanceEntryId: null,
+      replacementEstimatePaise: null,
+      replacementEstimateOn: null,
+      clientRequestId: crypto.randomUUID(),
+    };
+    expect(assetIncidentInputSchema.safeParse(base).success).toBe(true);
+    expect(
+      assetIncidentInputSchema.safeParse({
+        ...base,
+        visitKind: 'repeat',
+      }).success,
+    ).toBe(false);
+    expect(
+      assetIncidentInputSchema.safeParse({
+        ...base,
+        visitKind: 'warranty_revisit',
+        revisitOfId: crypto.randomUUID(),
+      }).success,
+    ).toBe(true);
   });
 });

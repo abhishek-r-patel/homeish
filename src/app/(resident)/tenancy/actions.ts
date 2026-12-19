@@ -33,6 +33,44 @@ import {
   supersedeTenancyCertificate,
 } from '@/modules/tenancy/server/transfers/certificate-operations';
 import { acknowledgeUnitHandover } from '@/modules/structure/server/handover-operations';
+import {
+  acknowledgeTransitionItem,
+  assignTransitionFollowup,
+  resolveTransitionFollowup,
+} from '@/modules/tenancy/server/moves/transition-operations';
+import {
+  confirmTenancyRenewal,
+  decideTenancyRenewal,
+  proposeTenancyRenewal,
+} from '@/modules/tenancy/server/moves/renewal-operations';
+import {
+  finishTransferTransition,
+  recordTransferOwnershipReport,
+} from '@/modules/tenancy/server/transfers/ownership-comparison';
+import {
+  decideTenancyApplication,
+  decideTenancyApplicationReview,
+  issueTenancyApplicationCertificate,
+  requestTenancyApplicationReview,
+  revokeTenancyApplicationCertificate,
+  saveTenancyApplicationRule,
+  submitTenancyApplication,
+  withdrawTenancyApplication,
+} from '@/modules/tenancy/server/transfers/application-operations';
+import {
+  changeTenancyPermit,
+  confirmTenancyPermitTerms,
+  decideTenancyPermit,
+  prepareTenancyPermitPasses,
+  proposeTenancyPermit,
+} from '@/modules/tenancy/server/transfers/permit-operations';
+import {
+  closeTenancyPermit,
+  raiseTenancyPermitDispute,
+  recordTenancyPermitDeposit,
+  recordTenancyPermitInspection,
+  resolveTenancyPermitDispute,
+} from '@/modules/tenancy/server/transfers/permit-outcomes';
 
 export async function createTenancyAction(form: FormData) {
   return runServerAction<string>('/tenancy', async (requestId) => ({
@@ -193,5 +231,212 @@ export async function supersedeTenancyCertificateAction(form: FormData) {
   return runServerAction('/admin/tenancy/transfers', async (requestId) => {
     await supersedeTenancyCertificate(readModuleActionInput(form), requestId);
     return 'Certificate superseded. The original PDF remains unchanged.';
+  });
+}
+
+export async function assignTransitionFollowupAction(form: FormData) {
+  return runServerAction<string>('/admin/tenancy', async (requestId) => ({
+    data: await assignTransitionFollowup(
+      readModuleActionInput(form),
+      requestId,
+    ),
+    message: 'Follow-up assigned. The source item remains unchanged.',
+  }));
+}
+
+export async function resolveTransitionFollowupAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await resolveTransitionFollowup(readModuleActionInput(form), requestId);
+    return 'Follow-up outcome saved.';
+  });
+}
+
+export async function acknowledgeTransitionItemAction(form: FormData) {
+  return runServerAction('/tenancy', async (requestId) => {
+    await acknowledgeTransitionItem(readModuleActionInput(form), requestId);
+    return 'The selected handover item acknowledgement was recorded.';
+  });
+}
+
+export async function recordTransferOwnershipReportAction(form: FormData) {
+  return runServerAction('/admin/tenancy/transfers', async (requestId) => {
+    await recordTransferOwnershipReport(readModuleActionInput(form), requestId);
+    return 'Record-only ownership report saved. Core ownership is unchanged.';
+  });
+}
+
+export async function finishTransferTransitionAction(form: FormData) {
+  return runServerAction('/admin/tenancy/transfers', async (requestId) => {
+    await finishTransferTransition(readModuleActionInput(form), requestId);
+    return 'Internal checklist finished. No Core ownership was changed.';
+  });
+}
+
+export async function proposeTenancyRenewalAction(form: FormData) {
+  return runServerAction<string>('/tenancy', async (requestId) => ({
+    data: await proposeTenancyRenewal(readModuleActionInput(form), requestId),
+    message: 'Renewal proposed. The tenant and a current owner must confirm.',
+  }));
+}
+
+export async function confirmTenancyRenewalAction(form: FormData) {
+  return runServerAction('/tenancy', async (requestId) => {
+    await confirmTenancyRenewal(readModuleActionInput(form), requestId);
+    return 'Renewal confirmation recorded for this exact version.';
+  });
+}
+
+export async function decideTenancyRenewalAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await decideTenancyRenewal(readModuleActionInput(form), requestId);
+    return 'Renewal decision saved. Occupancy and access remain unchanged.';
+  });
+}
+
+export async function saveTenancyApplicationRuleAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await saveTenancyApplicationRule(readModuleActionInput(form), requestId);
+    return 'Certificate application rule saved.';
+  });
+}
+
+export async function submitTenancyApplicationAction(form: FormData) {
+  return runServerAction<string>('/tenancy', async (requestId) => ({
+    data: await submitTenancyApplication(
+      readModuleActionInput(form),
+      requestId,
+    ),
+    message: 'Private certificate application submitted for review.',
+  }));
+}
+
+export async function decideTenancyApplicationAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await decideTenancyApplication(readModuleActionInput(form), requestId);
+    return 'Application decision saved.';
+  });
+}
+
+export async function requestTenancyApplicationReviewAction(form: FormData) {
+  return runServerAction('/tenancy', async (requestId) => {
+    await requestTenancyApplicationReview(
+      readModuleActionInput(form),
+      requestId,
+    );
+    return 'One refusal review requested.';
+  });
+}
+
+export async function decideTenancyApplicationReviewAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await decideTenancyApplicationReview(
+      readModuleActionInput(form),
+      requestId,
+    );
+    return 'Refusal review outcome saved.';
+  });
+}
+
+export async function withdrawTenancyApplicationAction(form: FormData) {
+  return runServerAction('/tenancy', async (requestId) => {
+    await withdrawTenancyApplication(readModuleActionInput(form), requestId);
+    return 'Application withdrawn.';
+  });
+}
+
+export async function issueTenancyApplicationCertificateAction(form: FormData) {
+  return runServerAction<string>('/admin/tenancy', async (requestId) => ({
+    data: await issueTenancyApplicationCertificate(
+      readModuleActionInput(form),
+      requestId,
+    ),
+    message: 'Numbered private certificate issued.',
+  }));
+}
+
+export async function revokeTenancyApplicationCertificateAction(
+  form: FormData,
+) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await revokeTenancyApplicationCertificate(
+      readModuleActionInput(form),
+      requestId,
+    );
+    return 'Certificate revoked. The immutable PDF remains in history.';
+  });
+}
+
+export async function proposeTenancyPermitAction(form: FormData) {
+  return runServerAction<string>('/tenancy', async (requestId) => ({
+    data: await proposeTenancyPermit(readModuleActionInput(form), requestId),
+    message:
+      'Renovation permit proposed. No work or gate access is allowed yet.',
+  }));
+}
+
+export async function confirmTenancyPermitTermsAction(form: FormData) {
+  return runServerAction('/tenancy', async (requestId) => {
+    await confirmTenancyPermitTerms(readModuleActionInput(form), requestId);
+    return 'Exact permit terms confirmed.';
+  });
+}
+
+export async function decideTenancyPermitAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await decideTenancyPermit(readModuleActionInput(form), requestId);
+    return 'Permit decision saved. A permit still does not create admission.';
+  });
+}
+
+export async function changeTenancyPermitAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await changeTenancyPermit(readModuleActionInput(form), requestId);
+    return 'Permit change saved. Unused passes were invalidated where required.';
+  });
+}
+
+export async function prepareTenancyPermitPassesAction(form: FormData) {
+  return runServerAction('/visitors', async (requestId) => ({
+    data: await prepareTenancyPermitPasses(
+      readModuleActionInput(form),
+      requestId,
+    ),
+    message:
+      'Worker passes prepared. Each pass is checked again at the gate and remains subject to checkout.',
+  }));
+}
+
+export async function recordTenancyPermitInspectionAction(form: FormData) {
+  return runServerAction('/housekeeping/rounds', async (requestId) => {
+    await recordTenancyPermitInspection(readModuleActionInput(form), requestId);
+    return 'Renovation inspection recorded.';
+  });
+}
+
+export async function raiseTenancyPermitDisputeAction(form: FormData) {
+  return runServerAction('/tenancy', async (requestId) => {
+    await raiseTenancyPermitDispute(readModuleActionInput(form), requestId);
+    return 'Permit dispute raised for private review.';
+  });
+}
+
+export async function resolveTenancyPermitDisputeAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await resolveTenancyPermitDispute(readModuleActionInput(form), requestId);
+    return 'Permit dispute resolved.';
+  });
+}
+
+export async function closeTenancyPermitAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await closeTenancyPermit(readModuleActionInput(form), requestId);
+    return 'Work closed. External deposit state remains separate.';
+  });
+}
+
+export async function recordTenancyPermitDepositAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await recordTenancyPermitDeposit(readModuleActionInput(form), requestId);
+    return 'External deposit evidence recorded. No money was moved.';
   });
 }

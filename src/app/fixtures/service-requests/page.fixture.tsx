@@ -10,6 +10,7 @@ import { ServiceRequestActionForm } from '@/modules/service-requests/components/
 import { ServiceRequestCreateForm } from '@/modules/service-requests/components/create-form';
 import { serviceRequestCreateInputSchema } from '@/modules/service-requests/schemas/input-validation';
 import { useState } from 'react';
+import { RepairTimeline } from '@/modules/service-requests/components/repair-timeline';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const unitId = '5a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -128,6 +129,74 @@ export default function ServiceRequestsFixturePage() {
               <p>{request.description}</p>
             </div>
           </Card>
+          <RepairTimeline
+            canCreatePass={false}
+            canInvite={false}
+            canParticipate={false}
+            inviteOptions={[]}
+            repair={{
+              id: '7a696d6f-774c-41d1-ae47-6254d4a8f4cf',
+              responsibility: 'private',
+              state: 'active',
+              version: 3,
+              current_estimate_revision: 1,
+              primary_request_id: '8a696d6f-774c-41d1-ae47-6254d4a8f4cf',
+              warranty_terms: null,
+              warranty_end_date: null,
+              linked_reports: [],
+              participants: [
+                {
+                  id: '9a696d6f-774c-41d1-ae47-6254d4a8f4cf',
+                  occupancy_id: unitId,
+                  membership_id: 'aa696d6f-774c-41d1-ae47-6254d4a8f4cf',
+                  kind: 'original',
+                  relationship: 'owner',
+                  name: 'Synthetic Resident',
+                  family_permission: false,
+                },
+              ],
+              estimates: [
+                {
+                  id: 'ab696d6f-774c-41d1-ae47-6254d4a8f4cf',
+                  revision: 1,
+                  payer: 'private',
+                  scope: 'Replace the leaking kitchen valve.',
+                  labour_paise: 15000,
+                  material_ceiling_paise: 5000,
+                  total_paise: 20000,
+                  state: 'accepted',
+                  proposed_at: '2026-12-18T09:00:00.000Z',
+                },
+              ],
+              stages: [
+                {
+                  id: 'ac696d6f-774c-41d1-ae47-6254d4a8f4cf',
+                  ordinal: 1,
+                  title: 'Replace valve',
+                  checkpoint_required: true,
+                  final_required: true,
+                  state: 'active',
+                },
+              ],
+              visits: [],
+              attempts: [],
+              checks: [],
+              stock: [],
+              costs: [],
+              sources: [],
+              events: [
+                {
+                  id: 'ad696d6f-774c-41d1-ae47-6254d4a8f4cf',
+                  event_type: 'estimate_answered',
+                  actor_id: null,
+                  actor_name: 'Synthetic Resident',
+                  note: null,
+                  data: { decision: 'accepted' },
+                  created_at: '2026-12-18T09:30:00.000Z',
+                },
+              ],
+            }}
+          />
           {request.status === 'open' ? (
             <ServiceRequestActionForm
               action={statusAction}

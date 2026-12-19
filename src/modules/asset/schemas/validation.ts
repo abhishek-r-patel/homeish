@@ -110,6 +110,61 @@ export const assetMaintenanceRemoveInputSchema = z
   .object({ entryId: z.uuid() })
   .strict();
 
+export const assetIncidentInputSchema = z
+  .object({
+    assetId: z.uuid(),
+    defect: requiredText(1000, 'Describe the interruption.'),
+    startedAt: z.iso.datetime({ offset: true }),
+    revisitOfId: z.uuid().nullable(),
+    visitKind: z.enum(['defect', 'repeat', 'warranty_revisit']),
+    maintenanceEntryId: z.uuid().nullable(),
+    replacementEstimatePaise: paise.nullable(),
+    replacementEstimateOn: dateOnly.nullable(),
+    clientRequestId: z.uuid(),
+  })
+  .strict()
+  .superRefine((value, context) => {
+    if ((value.visitKind === 'defect') !== (value.revisitOfId === null)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['revisitOfId'],
+        message: 'Link repeat or warranty revisits to an earlier incident.',
+      });
+    }
+    if (
+      (value.replacementEstimatePaise === null) !==
+      (value.replacementEstimateOn === null)
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['replacementEstimatePaise'],
+        message: 'Add both the replacement estimate and its date.',
+      });
+    }
+  });
+
+export const assetIncidentRestoreInputSchema = z
+  .object({
+    incidentId: z.uuid(),
+    restoredAt: z.iso.datetime({ offset: true }),
+  })
+  .strict();
+
+export const assetIncidentSchema = z.object({
+  id: z.uuid(),
+  society_id: z.uuid(),
+  asset_id: z.uuid(),
+  defect: z.string(),
+  started_at: timestamp,
+  restored_at: timestamp.nullable(),
+  revisit_of_id: z.uuid().nullable(),
+  visit_kind: z.enum(['defect', 'repeat', 'warranty_revisit']),
+  maintenance_entry_id: z.uuid().nullable(),
+  replacement_estimate_paise: paise.nullable(),
+  replacement_estimate_on: dateOnly.nullable(),
+  created_at: timestamp,
+});
+
 const statusSchema = z.enum(ASSET_STATUSES);
 const categoryOption = z
   .object({ id: z.uuid(), name: z.string(), active: z.boolean() })
@@ -225,6 +280,38 @@ export const assetDetailSchema = z
         .strict(),
     ),
     amc_contracts: z.array(contractOption),
+    incidents: z
+      .object({
+        id: z.uuid(),
+        defect: z.string(),
+        started_at: timestamp,
+        restored_at: timestamp.nullable(),
+        revisit_of_id: z.uuid().nullable(),
+        visit_kind: z.enum(['defect', 'repeat', 'warranty_revisit']),
+        maintenance_entry_id: z.uuid().nullable(),
+        replacement_estimate_paise: paise.nullable(),
+        replacement_estimate_on: dateOnly.nullable(),
+        downtime_seconds: z.number().int().nonnegative(),
+      })
+      .array()
+      .default([]),
+    downtime_seconds: z.number().int().nonnegative().default(0),
+    linked_cost_paise: paise.default(0),
+    fixed_attempts: z
+      .array(
+        z.object({
+          id: z.uuid(),
+          visit_id: z.uuid(),
+          stop_id: z.uuid(),
+          visit_date: dateOnly,
+          summary: z.string(),
+          technician: z.string(),
+          work_state: z.enum(['attempted', 'partial', 'completed']),
+          decision: z.enum(['accepted', 'disputed', 'invalidated']).nullable(),
+          recorded_at: timestamp,
+        }),
+      )
+      .default([]),
   })
   .strict();
 export type AssetDetail = z.infer<typeof assetDetailSchema>;

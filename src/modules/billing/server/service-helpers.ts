@@ -20,7 +20,9 @@ type BillingPermission =
   | 'billing:payments:manage'
   | 'billing:payments:submit'
   | 'billing:payment_details:read'
-  | 'billing:payment_details:manage';
+  | 'billing:payment_details:manage'
+  | 'billing:dues_follow_up:read'
+  | 'billing:waivers:review';
 
 export async function getContext(
   permission: BillingPermission,

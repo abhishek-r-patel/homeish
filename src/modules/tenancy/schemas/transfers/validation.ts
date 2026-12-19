@@ -38,6 +38,20 @@ export const certificateKindSchema = z.enum([
   'conditional',
   'not_checked',
 ]);
+export const transferRecordModeSchema = z.enum(['formal', 'record_only']);
+export const ownershipReportInputSchema = z
+  .object({
+    caseId: z.uuid(),
+    expectedVersion: version,
+    actualDate: z.iso.date(),
+    documentReference: z.string().trim().min(1).max(160),
+    attestation: z.string().trim().min(1).max(1000),
+    clientRequestId: z.uuid(),
+  })
+  .strict();
+export const finishTransferInputSchema = z
+  .object({ caseId: z.uuid(), expectedVersion: version })
+  .strict();
 
 export const transferSellerInputSchema = z
   .object({ membershipId: z.uuid() })
@@ -292,6 +306,22 @@ export const transferCaseDetailSchema = z
         rejected_on: z.iso.date().nullable(),
         withdrawn_on: z.iso.date().nullable(),
         closing_reason: z.string().max(500).nullable(),
+        transfer_record_mode: transferRecordModeSchema.default('formal'),
+        handover_final_noc_required: z.boolean().default(false),
+        ownership_reported_on: z.iso.date().nullable().default(null),
+        ownership_document_reference: z
+          .string()
+          .max(160)
+          .nullable()
+          .default(null),
+        ownership_admin_attestation: z
+          .string()
+          .max(1000)
+          .nullable()
+          .default(null),
+        internal_checklist_completed_at: timestamp.nullable().default(null),
+        internal_checklist_completed_by: nullableUuid.default(null),
+        internal_checklist_certificate_id: nullableUuid.default(null),
         version,
       })
       .strip(),
@@ -313,6 +343,28 @@ export const transferCaseDetailSchema = z
         })
         .strip(),
     ),
+  })
+  .strict();
+
+const ownershipPartySchema = z
+  .object({
+    membership_id: nullableUuid,
+    name: z.string().min(1).max(200),
+  })
+  .strict();
+export const ownershipComparisonSchema = z
+  .object({
+    case_id: z.uuid(),
+    case_version: version,
+    transfer_record_mode: transferRecordModeSchema,
+    handover_final_noc_required: z.boolean(),
+    current_owners: z.array(ownershipPartySchema),
+    active_tenants: z.array(ownershipPartySchema),
+    expected_sellers: z.array(ownershipPartySchema),
+    expected_buyer: ownershipPartySchema
+      .extend({ has_verified_link: z.boolean() })
+      .nullable(),
+    seller_access_mismatch: z.boolean(),
   })
   .strict();
 export const clearanceHandoverPageSchema = z
@@ -469,6 +521,7 @@ export type TransferCaseInput = z.infer<typeof transferCaseInputSchema>;
 export type TransferCaseDetail = z.infer<typeof transferCaseDetailSchema>;
 export type TransferCaseSummary = z.infer<typeof transferCaseSummarySchema>;
 export type TransferCasesPage = z.infer<typeof transferCasesPageSchema>;
+export type OwnershipComparison = z.infer<typeof ownershipComparisonSchema>;
 export type TenancyCertificate = z.infer<typeof certificateSchema>;
 export type ClearanceDues = z.infer<typeof clearanceDuesSchema>;
 export type ClearanceHandover = z.infer<typeof clearanceHandoverSchema>;

@@ -12,16 +12,19 @@ import {
   runRetentionPrivileged,
   runServiceRequestAutoClosePrivileged,
   runServiceRequestEscalationPrivileged,
+  runServiceRequestRepairRemindersPrivileged,
   runVisitorExpirationPrivileged,
   runInventoryRemindersPrivileged,
   runAmcRemindersPrivileged,
   runVendorContractRemindersPrivileged,
   runTenancyRemindersPrivileged,
+  runTenancyTransitionRemindersPrivileged,
   runPollReconcilePrivileged,
   runPollRetentionPrivileged,
   runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged,
   runNoticeScheduledPublishPrivileged,
+  runNoticeAcknowledgementFollowupPrivileged,
   runDocumentExpiryRemindersPrivileged,
   runMajorWorksAuditRemindersPrivileged,
   runMajorWorksRetentionPrivileged,
@@ -87,6 +90,7 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
   billingTask('billing.interest'),
   billingTask('billing.reminders'),
   billingTask('billing.stale_payments'),
+  billingTask('billing.cheque_follow_up'),
   {
     name: 'billing.bill_email',
     run: async (societyId) => {
@@ -130,6 +134,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     },
   },
   {
+    name: 'service_request.repair_reminders',
+    run: async (societyId: string, periodKey: string) => {
+      await runServiceRequestRepairRemindersPrivileged(societyId, periodKey);
+    },
+  },
+  {
     name: 'housekeeping.low_stock',
     run: async (societyId: string) => {
       await runInventoryRemindersPrivileged(societyId);
@@ -151,6 +161,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'tenancy.reminders',
     run: async (societyId: string) => {
       await runTenancyRemindersPrivileged(societyId);
+    },
+  },
+  {
+    name: 'tenancy.transition_followups',
+    run: async (societyId: string) => {
+      await runTenancyTransitionRemindersPrivileged(societyId);
     },
   },
   {
@@ -193,6 +209,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'notice.scheduled_publish',
     run: async (societyId: string, periodKey: string) => {
       await runNoticeScheduledPublishPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'notice.acknowledgement_followup',
+    run: async (societyId, periodKey) => {
+      await runNoticeAcknowledgementFollowupPrivileged(societyId, periodKey);
     },
   },
   {

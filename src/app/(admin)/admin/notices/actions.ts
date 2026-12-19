@@ -17,6 +17,14 @@ import {
   reviewNoticePlan,
   saveNoticePlan,
 } from '@/modules/notices/server/planning-operations';
+import {
+  closeNoticeSuggestion,
+  publishNoticeSuggestionOutcome,
+  releaseNoticeSuggestionAnswer,
+  reviewNoticeSuggestion,
+  saveNoticeSuggestionAnswer,
+} from '@/modules/notices/server/suggestions';
+import { sendNotificationPushesForRequest } from '@/core/privileged/notification-delivery';
 
 function refreshNoticeViews(noticeId?: string) {
   revalidatePath('/notices');
@@ -133,4 +141,72 @@ export async function reviewNoticePlanAction(formData: FormData) {
           : 'Proposal rejected. The official planning details are unchanged.',
     };
   });
+}
+
+export async function reviewNoticeSuggestionAction(formData: FormData) {
+  return runServerAction('notice.suggestion_review', async (requestId) => {
+    const result = await reviewNoticeSuggestion(
+      parseInput(formData),
+      requestId,
+    );
+    refreshNoticeViews();
+    return { data: result, message: 'The suggestion is now under review.' };
+  });
+}
+
+export async function saveNoticeSuggestionAnswerAction(formData: FormData) {
+  return runServerAction('notice.suggestion_answer_save', async (requestId) => {
+    const result = await saveNoticeSuggestionAnswer(
+      parseInput(formData),
+      requestId,
+    );
+    refreshNoticeViews();
+    return { data: result, message: 'The private draft answer was saved.' };
+  });
+}
+
+export async function releaseNoticeSuggestionAnswerAction(formData: FormData) {
+  return runServerAction(
+    'notice.suggestion_answer_release',
+    async (requestId) => {
+      const result = await releaseNoticeSuggestionAnswer(
+        parseInput(formData),
+        requestId,
+      );
+      refreshNoticeViews();
+      return {
+        data: result,
+        message: 'The private answer was released to the original resident.',
+      };
+    },
+  );
+}
+
+export async function closeNoticeSuggestionAction(formData: FormData) {
+  return runServerAction('notice.suggestion_close', async (requestId) => {
+    const result = await closeNoticeSuggestion(parseInput(formData), requestId);
+    refreshNoticeViews();
+    return {
+      data: result,
+      message: 'The suggestion was closed with an internal reason.',
+    };
+  });
+}
+
+export async function publishNoticeSuggestionOutcomeAction(formData: FormData) {
+  return runServerAction(
+    'notice.suggestion_outcome_publish',
+    async (requestId) => {
+      const result = await publishNoticeSuggestionOutcome(
+        parseInput(formData),
+        requestId,
+      );
+      await sendNotificationPushesForRequest(requestId);
+      refreshNoticeViews(result.id);
+      return {
+        data: result,
+        message: 'The separate anonymous outcome was published.',
+      };
+    },
+  );
 }

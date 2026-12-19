@@ -7,6 +7,7 @@ import {
   ValidationError,
 } from '../../../core/errors';
 import { callModuleRpc } from '../../../core/db/validated-rpc';
+import { tenancySettingsSchema } from '../schemas/moves/validation';
 import {
   buildRequestContext,
   type RequestContext,
@@ -16,6 +17,17 @@ const managingBodySchema = z
   .string()
   .trim()
   .regex(/^[A-Za-z ]{1,24}$/, 'Use 1 to 24 letters or spaces.');
+
+export async function getTenancyProcessSettings(context: RequestContext) {
+  if (!context.societyId) throw new AppError('FORBIDDEN');
+  return callModuleRpc(
+    context,
+    'tenancy_transition_settings_get',
+    { p_society_id: context.societyId },
+    tenancySettingsSchema,
+    'Could not load the current Tenancy settings.',
+  );
+}
 
 export async function getManagingBodyName(context?: RequestContext) {
   const resolvedContext =

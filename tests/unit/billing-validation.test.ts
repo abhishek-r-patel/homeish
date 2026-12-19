@@ -18,6 +18,8 @@ import {
   billingPaymentRejectInputSchema,
   billingPaymentSubmitInputSchema,
   billingPaymentSchema,
+  billingPaymentCorrectionInputSchema,
+  billingChequeReportInputSchema,
 } from '../../src/modules/billing/schemas/payment-validation';
 import {
   billingPaymentPlanCancelInputSchema,
@@ -293,6 +295,7 @@ describe('billing money and setup validation', () => {
       mode: 'interest',
       ratePercent: '12.50',
       effectiveDate: '2026-12-01',
+      societyDecisionReference: 'AGM resolution 4',
       clientRequestId: '4a696d6f-774c-41d1-ae47-6254d4a8f4cf',
     };
     expect(billingInterestRateInputSchema.parse(input).ratePercent).toBe(1250);
@@ -315,6 +318,37 @@ describe('billing money and setup validation', () => {
         ratePercent: null,
       }).success,
     ).toBe(true);
+    expect(
+      billingInterestRateInputSchema.safeParse({
+        ...input,
+        societyDecisionReference: '   ',
+      }).success,
+    ).toBe(false);
+  });
+
+  it('validates correction authority evidence and cheque intake money', () => {
+    const correction = {
+      paymentId: '00000000-0000-4000-8000-000000000001',
+      replacementUnitId: '00000000-0000-4000-8000-000000000002',
+      replacementAmountRupees: '800.00',
+      effectiveOn: '2026-12-01',
+      reason: 'Wrong flat',
+      evidenceReference: 'bank case 42',
+      previewHash: 'a'.repeat(32),
+      clientRequestId: '00000000-0000-4000-8000-000000000003',
+    };
+    expect(billingPaymentCorrectionInputSchema.parse(correction)).toMatchObject(
+      { replacement_amount_paise: 80000 },
+    );
+    expect(
+      billingChequeReportInputSchema.parse({
+        unitId: correction.paymentId,
+        amountRupees: '800.00',
+        chequeNumber: ' ab123 ',
+        chequeDate: '2026-12-01',
+        clientRequestId: correction.clientRequestId,
+      }),
+    ).toMatchObject({ amount_paise: 80000, cheque_number: 'AB123' });
   });
 
   it('validates resident payment submissions and converts rupees exactly', () => {

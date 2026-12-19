@@ -141,7 +141,6 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
     'housekeeping_retention_run',
     { p_today: today, p_request_trace: createRequestId() },
   );
-
   const staffResult = await invokeUntypedRpc<unknown>(
     privilegedClient,
     'staff_retention_run',
@@ -187,6 +186,13 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
       .object({
         documents_deleted: z.number().int().nonnegative(),
         preparations_cleared: z.number().int().nonnegative(),
+        renewal_documents_deleted: z.number().int().nonnegative().optional(),
+        application_documents_deleted: z
+          .number()
+          .int()
+          .nonnegative()
+          .optional(),
+        permit_documents_deleted: z.number().int().nonnegative().optional(),
       })
       .strict()
       .safeParse(tenancyResult).success
@@ -338,6 +344,16 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
   ) {
     throw new Error('Communication retention returned an invalid response.');
   }
+  const suggestionResult = await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'notice_suggestion_retention_run',
+    { p_today: today, p_request_trace: createRequestId() },
+  );
+  if (!z.number().int().nonnegative().safeParse(suggestionResult).success) {
+    throw new Error(
+      'Notice suggestion retention returned an invalid response.',
+    );
+  }
   const vacancyResult = await invokeUntypedRpc<unknown>(
     privilegedClient,
     'unit_vacancy_retention_run',
@@ -459,4 +475,9 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
   ) {
     throw new Error('Duty access retention returned an invalid response.');
   }
+  await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'request_repair_retention_run',
+    { p_today: today, p_request_trace: createRequestId() },
+  );
 }

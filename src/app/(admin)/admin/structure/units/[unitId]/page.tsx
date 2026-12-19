@@ -196,7 +196,12 @@ export default async function UnitWorkspacePage({
           canWrite={canWrite}
         />
       ) : null}
-      <UnitRecordPanels unit={unit} records={records} canWrite={canWrite} />
+      <UnitRecordPanels
+        unit={unit}
+        records={records}
+        canWrite={canWrite}
+        transfer={workspace.transfer}
+      />
       <UnitHandoversPanel
         unitId={unit.id}
         workspace={workspace.handovers}

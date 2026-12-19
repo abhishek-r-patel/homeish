@@ -16,6 +16,11 @@ import type {
   ClearanceHandover,
   ClearanceHandoverDetail,
 } from '@/modules/tenancy/schemas/transfers/validation';
+import type {
+  TransitionFollowup,
+  TransitionRenewal,
+  TransitionReview,
+} from '@/modules/tenancy/schemas/moves/transition-validation';
 import {
   TENANCY_DOCUMENT_LABELS,
   TENANCY_EVENT_LABELS,
@@ -28,7 +33,9 @@ import { TenancyDecisionControl } from './decision-control';
 import { TenancyDocumentLink, TenancyProofUpload } from './documents';
 import { TenancyMetadataControls } from './metadata';
 import { MoveClearancePanel } from './move-clearance';
+import { LeaseRenewal } from './lease-renewal';
 import { TenancyMoveOverview } from './move-overview';
+import { TransitionReview as TransitionReviewPanel } from './transition-review';
 import { useTenancyPresentation } from './presentation';
 import type { TenancyAudience } from './route-state';
 
@@ -93,6 +100,10 @@ export function TenancyMoveView({
   handovers = [],
   handoverDetails = [],
   unitHandovers,
+  transitionReview,
+  transitionFollowups = [],
+  renewalOccupancyId,
+  renewals = [],
 }: {
   detail: TenancyMoveDetail;
   progress: TenancyMoveProgress;
@@ -106,6 +117,10 @@ export function TenancyMoveView({
   handovers?: ClearanceHandover[];
   handoverDetails?: ClearanceHandoverDetail[];
   unitHandovers?: UnitHandoverWorkspace;
+  transitionReview?: TransitionReview;
+  transitionFollowups?: TransitionFollowup[];
+  renewalOccupancyId?: string;
+  renewals?: TransitionRenewal[];
 }) {
   const { t, date, time } = useTenancyPresentation();
   const move = detail.move;
@@ -148,6 +163,27 @@ export function TenancyMoveView({
         progress={progress}
         workspace={workspace}
       />
+      {transitionReview ? (
+        <TransitionReviewPanel
+          caseId={null}
+          followups={transitionFollowups}
+          moveId={move.id}
+          review={transitionReview}
+        />
+      ) : null}
+      {move.kind === 'move_in' &&
+      move.status === 'completed' &&
+      renewalOccupancyId ? (
+        <LeaseRenewal
+          audience={audience}
+          canWrite={workspace.can_write}
+          detail={detail}
+          occupancyId={renewalOccupancyId}
+          renewals={renewals}
+          request={fileRequest}
+          today={workspace.today}
+        />
+      ) : null}
       {move.status === 'approved' ? (
         <Banner tone="info" title={t('Scheduled, Not Completed')}>
           {t(

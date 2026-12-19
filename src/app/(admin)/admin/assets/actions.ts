@@ -11,6 +11,10 @@ import {
   saveAssetCategory,
   setAssetCategoryActive,
 } from '@/modules/asset/server/operations';
+import {
+  recordAssetIncident,
+  restoreAssetIncident,
+} from '@/modules/asset/server/incidents';
 
 const ROUTE = '/admin/assets';
 
@@ -47,4 +51,18 @@ export async function removeAssetMaintenanceAction(form: FormData) {
     await removeAssetMaintenance(readModuleActionInput(form), requestId);
     return 'Maintenance entry removed. The change is kept in the audit log.';
   });
+}
+
+export async function recordAssetIncidentAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await recordAssetIncident(readModuleActionInput(form), requestId),
+    message: 'Asset interruption recorded.',
+  }));
+}
+
+export async function restoreAssetIncidentAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await restoreAssetIncident(readModuleActionInput(form), requestId),
+    message: 'Asset restoration recorded.',
+  }));
 }

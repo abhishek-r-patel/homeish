@@ -6,11 +6,23 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-The [P69–P86 acceptance scenarios](./IMPLEMENTATION_PLAN.md#overview-connected) are proposals, not steps in this script or evidence from P67. Add each selected journey here only after its scope is approved and it is available to test. Keep prior results separate from new runs.
+P69–P71 are on beta/TestDB. P72–P80 are implemented and verified locally, including focused disposable PostgreSQL and browser checks; they are not on beta/TestDB and have no owner UAT. The synthetic checks below are separate from P67 and are not signed-in beta results or owner acceptance. The [P76 financial examples](./IMPLEMENTATION_PLAN.md#p76-review) and [P77 financial examples](./IMPLEMENTATION_PLAN.md#p77) are local regression checks, not owner UAT or professional certification. P81–P86 remain proposals.
+
+**P72 local verification examples:** a notice was replaced without carrying the old acknowledgement, a resident in two flats counted once, private suggestions enforced the daily race limit, an anonymous poll response reused result visibility, and a changed SOS phone invalidated the prior readiness check. These are disposable synthetic checks, not owner acceptance or hosted verification.
+
+**P73 local verification examples:** the fixed four-date plan survived a late visit, one disputed stop remained unresolved, a later accepted recheck became a late completion, and a changed report invalidated only its linked decisions. Incident downtime merged overlapping periods and counted each manual cost once. These are disposable synthetic checks, not owner acceptance or hosted verification.
+
+**P75 local verification examples:** one household member answered a private estimate while another later confirmed a visit; a family answer required current permission and the adult declaration; a fixer could not self-verify shared work; an unused pass and return followed the recorded visit and issue; and changed or disabled P73/P74 sources showed review or Not checked without changing source money or status. These are disposable synthetic checks, not owner acceptance or hosted verification.
+
+**P77 local verification examples:** three flats divided 1,000 paise as 334, 333 and 333 in stable unit order; saving and approving a comparison created no bill; dated transfer blocked preview before communication, produced the frozen amounts after external attestation and left unrelated ordinary charges unchanged; expiry blocked only the mapped charge until an explicit, communicated return. The resident breakdown was restricted to the own bill. These are disposable synthetic checks, not owner acceptance or hosted verification.
+
+**P78 local verification, not owner UAT:** synthetic CSV import, exact/partial/replayed allocations, a multi-account/part-year close review, reopening and resident-total withdrawal passed local disposable database and focused browser checks. Password-protected text PDF extraction is covered by the local parser/worker implementation but physical bank PDFs and owner UAT remain separate.
+
+**P79 local verification, not owner UAT:** a future visitor, parcel, helper, vehicle, parking allocation, booking and open request remain with their authorised source; a move continues with a named admin, reason and follow-up date. A record-only sale leaves the co-owner and tenant intact, an unlinked buyer stays unresolved and no committee decision is invented. An amended renewal invalidates earlier confirmations, while a successful approval changes only the agreement dates.
+
+**P80 local verification, not owner UAT:** an address letter does not check dues, while disabled-Billing clearance is blocked; one refusal allows one review; a permit without a passing before-check cannot issue; a suspended permit makes a prepared pass unavailable without affecting checkout history. An excess refund is blocked, while work can close independently of external settlement. Phone/desktop fixture journeys pass axe. Physical devices, screen readers, signed-in beta, owner walkthrough and rollout remain separate.
 
 ## P71B local synthetic verification
-
-Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
 
 | Check       | Synthetic journey                                                                                                | Expected result                                                                                                     |
 | ----------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -20,14 +32,7 @@ Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
 | P71B-LOCAL4 | Use a review Duty and try to accept before a pass, then accept after a pass                                      | Named review is unavailable before the pass and remains independently enforced afterwards                           |
 | P71B-LOCAL5 | Turn inspection push off/on, run catch-up twice, and check English/Hindi at 320px and desktop with axe           | Inbox remains intact, push follows the personal choice, reminders deduplicate, and both layouts pass axe            |
 
-Focused local unit, disposable PostgreSQL and Playwright/axe evidence is
-recorded in the P71 plan notes. No hosted migration, reset or owner acceptance
-is implied by this table.
-
 ## P71A local synthetic verification
-
-Local implementation only, 2026-12-18; not owner acceptance or hosted
-evidence.
 
 | Check       | Synthetic journey                                                                                       | Expected result                                                                                              |
 | ----------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -39,13 +44,7 @@ evidence.
 | P71A-LOCAL6 | Compare one agency worker-day and two attended shifts without creating a bill or deduction              | Both counts are visible and only the selected contract basis feeds the comparison                            |
 | P71A-LOCAL7 | Turn one personal Staff push topic off, run English/Hindi at 320px and desktop with axe                 | Inbox still contains the update; unrelated topics and another user are unchanged; axe passes                 |
 
-Focused local unit, disposable PostgreSQL and Playwright/axe evidence is
-recorded in the P71A plan notes. No hosted migration, reset or owner acceptance
-is implied by this table.
-
 ## P70 local synthetic verification
-
-Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
 
 | Check      | Synthetic journey                                                                   | Expected result                                                              |
 | ---------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -55,8 +54,6 @@ Local implementation only, 2026-12-18; not owner acceptance or hosted evidence.
 | P70-LOCAL4 | Start a count, mark one missing and add one unexpected reference, then sign         | Changed lines reconcile; missing/extra investigations exist                  |
 | P70-LOCAL5 | Record visible damage, Keep/Return, household return, food disposal and handback    | Pickup stays blocked until one permitted terminal outcome                    |
 | P70-LOCAL6 | Run at 320px in English and Hindi with keyboard/axe                                 | No accessibility violation; no number appears in Home, URL or push text      |
-
-Focused local unit, disposable PostgreSQL and Playwright/axe evidence is recorded in the P70 status notes; this checklist remains for a later owner walkthrough.
 
 ## P69 local synthetic verification
 

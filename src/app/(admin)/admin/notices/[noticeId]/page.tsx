@@ -106,6 +106,38 @@ export default async function AdminNoticeDetailPage({
           </div>
         </dl>
       </Card>
+      {notice.acknowledgement_summary ? (
+        <Card className="min-w-0" title={t('Acknowledgements')}>
+          <dl className="grid gap-space-2 text-body">
+            <div className="flex flex-wrap gap-space-2">
+              <dt className="text-body-strong">{t('Acknowledged:')}</dt>
+              <dd>{notice.acknowledgement_summary.acknowledged}</dd>
+            </div>
+            <div className="flex flex-wrap gap-space-2">
+              <dt className="text-body-strong">{t('Outstanding now:')}</dt>
+              <dd>{notice.acknowledgement_summary.outstanding}</dd>
+            </div>
+            <div className="flex flex-wrap gap-space-2">
+              <dt className="text-body-strong">{t('No longer eligible:')}</dt>
+              <dd>{notice.acknowledgement_summary.no_longer_eligible}</dd>
+            </div>
+          </dl>
+          {notice.outstanding_names.length > 0 ? (
+            <div className="mt-space-3 grid gap-space-2">
+              <p className="text-body-strong">
+                {t('Current outstanding residents')}
+              </p>
+              <ul className="list-disc pl-space-5 text-body">
+                {notice.outstanding_names.map((resident) => (
+                  <li key={resident.user_id}>
+                    {resident.name ?? t('Name unavailable')}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </Card>
+      ) : null}
       <Card className="min-w-0" title={t('Notice')}>
         <div className="grid gap-space-3">
           <p className="whitespace-pre-wrap break-words text-body">

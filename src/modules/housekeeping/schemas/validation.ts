@@ -130,5 +130,14 @@ export const inventoryReportRangeSchema = z
     'The report start date must not follow its end date.',
   );
 
+export const repairStockChoiceSchema = z
+  .object({
+    repair_id: z.uuid(),
+    version: z.number().int().positive(),
+    summary: z.string(),
+  })
+  .strict();
+
 export type InventoryItem = z.infer<typeof inventoryItemSchema>;
 export type InventoryTransaction = z.infer<typeof inventoryTransactionSchema>;
+export type RepairStockChoice = z.infer<typeof repairStockChoiceSchema>;

@@ -25,6 +25,9 @@ import {
   statementItemCancelInputSchema,
   statementItemInputSchema,
   statementItemMatchInputSchema,
+  statementAllocationInputSchema,
+  statementAllocationUndoInputSchema,
+  statementCandidatesSchema,
 } from '@/modules/expense/schemas/reconciliation-validation';
 
 export async function getReconciliation(accountId: string, page: number) {
@@ -97,6 +100,66 @@ export async function cancelStatementItem(input: unknown, requestId: string) {
     },
     z.null(),
     'Give a reason for cancelling.',
+  );
+}
+
+export async function getStatementMatchCandidates(accountId: string) {
+  const { context, societyId } = await expenseContext('read');
+  const account = parseModuleInput(z.uuid(), accountId);
+  return callModuleRpc(
+    context,
+    'expense_statement_match_candidates',
+    { p_society_id: societyId, p_account_id: account },
+    statementCandidatesSchema,
+    'Could not load statement match candidates.',
+  );
+}
+
+export async function allocateStatementMatches(
+  input: unknown,
+  requestId: string,
+) {
+  const { context, societyId } = await expenseContext('manage', requestId);
+  const value = parseModuleInput(statementAllocationInputSchema, input);
+  return callModuleRpc(
+    context,
+    'expense_statement_allocations_confirm',
+    {
+      p_society_id: societyId,
+      p_account_id: value.accountId,
+      p_allocations: value.allocations.map((allocation) => ({
+        statement_item_id: allocation.statementItemId,
+        book_entry_id: allocation.bookEntryId,
+        amount_paise: allocation.amountRupees,
+      })),
+      p_client_request_id: value.clientRequestId,
+      p_request_trace: requestId,
+    },
+    z.object({
+      allocation_ids: z.array(z.uuid()),
+      replayed: z.boolean(),
+    }),
+    'Check each statement and book remainder. No allocations were changed.',
+  );
+}
+
+export async function undoStatementAllocation(
+  input: unknown,
+  requestId: string,
+) {
+  const { context, societyId } = await expenseContext('manage', requestId);
+  const value = parseModuleInput(statementAllocationUndoInputSchema, input);
+  await callModuleRpc(
+    context,
+    'expense_statement_allocation_undo',
+    {
+      p_society_id: societyId,
+      p_allocation_id: value.allocationId,
+      p_reason: value.reason,
+      p_request_trace: requestId,
+    },
+    z.null(),
+    'Give a reason before undoing this allocation.',
   );
 }
 

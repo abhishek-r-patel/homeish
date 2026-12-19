@@ -38,9 +38,28 @@ unattached or 30-day-expired `delivery-damage` objects before marking their
 metadata removed, then clears pickup names/details after one year. A Storage
 failure must leave the metadata retryable; never delete the metadata first.
 
+The P72 notice follow-up job is locally implemented as
+`notice.acknowledgement_followup`. It runs after scheduled notice publication,
+closes expired or 90-day requests, sends at most two neutral in-app reminders
+and keeps reminder markers atomically with each send. It does not re-send the
+original publish push. Global retention runs even while Notices is disabled:
+it removes acknowledgement identities 90 days after closure and private
+suggestions and answers three years after closure. A failed reminder or cleanup
+is retryable; do not recreate deleted recipient rows or extend access to a
+former occupant to recover them. SOS contact readiness does not affect existing
+tap-to-call contacts or alerts; a changed number invalidates its prior check.
+
+P73 fixed-plan work runs through normal AMC actions. No new daily job is used:
+unconfirmed contracts retain the legacy last-visit estimate, while confirmed
+plans derive outstanding rounds from immutable dates and effective stop
+decisions. A corrected report appends a retained revision and invalidates only
+linked decisions. Inspect failed service writes in the normal audit and error
+surfaces; do not move fixed dates manually, delete prior attempts or restore an
+old writer to bypass the fixed-plan state.
+
 `staff.followup` is registered for every active society and runs independently
-of Duties. It is implemented locally with P71A but remains default-off behind
-the existing Staff module rollout. While Staff is enabled it extends the
+of Duties. On beta/TestDB it uses the existing Staff module switch. While
+Staff is enabled it extends the
 five-week schedule, expires ended helper arrangements, and sends deduplicated
 verification, coverage and workforce notices. Its retention branch still runs
 when Staff is disabled: it removes closed one-year helper facts, keeps
@@ -132,6 +151,23 @@ Beta email, 2026-11-11:
 
 ### Daily job failure
 
+P79 adds `tenancy.transition_followups` after `tenancy.reminders`. It sends
+one in-app reminder on the local due date and one on day seven. Overdue work
+remains visible. If the assigned administrator is inactive, it becomes
+**Needs reassignment** and no notification is sent to that person. Diagnose by
+checking the action's due date, assignment, reminder milestones and the
+`tenancy_transition_move` or `tenancy_transition_case` notification link. Do not
+manually clear the item to restore the run; reassign it with a reason and date.
+
+P80 uses the existing Tenancy retention runner for private application and
+permit evidence. Open review or settlement holds files; refused or withdrawn
+application support is deleted after 30 days, issued application evidence and
+closed-permit evidence after their applicable one-year period. `tenancy_permit`
+notifications mean an owner was notified, not that the owner approved payment
+or consented to work. Diagnose permit admission from the Visitor entry and
+permit-pass state, never by converting a failed worker pass to an ordinary
+visitor approval.
+
 1. Review the `Database Integrity`/daily-job and application workflow histories
    and hosting logs for the affected time.
 2. Open the developer console's Platform Health and Error Logs pages. Search
@@ -217,20 +253,11 @@ cleanup completed once and will refuse a second run.
   - Open Error Logs and fix the cause, then use **Reset now**.
   - Do not delete the run key to force a scheduled retry; use **Reset now**
     instead.
-- **Opening the public demo** (P61.10; opened 2026-12-08 with owner approval
-  before full owner UAT):
-  1. Resume `homeish-demo`. The free plan keeps only two projects running;
-     since 2026-12-08 that is live and demo, and testdb is paused.
-  2. Apply migrations to `homeish-demo`.
-  3. Run the seed. If the demo societies already exist, the seed refuses;
-     run the reset instead.
-  4. Connect the `demo-homeish` Vercel project to Git (branch `main`) and add
-     its variables with `homeish-demo` values (DEPLOYMENT 5).
-  5. Check `demo-homeish.vercel.app`.
-
-  After go-live, testdb and `homeish-demo` cannot both be active on the free
-  plan. Plan any beta UAT for a time when the public demo can be paused, or
-  upgrade Supabase (a billing change only; no app settings change).
+- **Project availability.** See [deployment environments](./DEPLOYMENT.md#1-environments)
+  for the last verified TestDB state. If the current Supabase plan limits how
+  many projects can run, confirm availability in the dashboard and coordinate
+  any pause or resume with the owner before beta UAT. Plan upgrades are separate
+  billing decisions.
 
 - **Abuse.** Visitors can upload files to the demo. They are deleted at the
   next reset. If something harmful is uploaded before then, run **Reset now**.
@@ -623,6 +650,26 @@ recheck and deduplicates retries. Inbox delivery is independent of personal
 push switches. Disabling Service Requests hides the source and pauses its Duty
 connection without closing an open issue or Duty. Re-enable and reconcile
 before editing linked work; never mark a waived or cancelled Duty as repaired.
+
+## Explainable maintenance diagnostics (P77)
+
+P77 is local-only. It has no automatic bill job. Diagnose scheduled billing in
+the audit order approval → prepared schedule → communication → manual
+preview/generation. Query the migration-backed schedule review through the
+authorised Billing screen; do not read or repair private audience JSON directly.
+
+- A stale budget, changed comparison, changed unit scope, missing or invalid
+  communication, uncertain tenant occupancy or expired mapped rate blocks that
+  affected preview. It never silently uses the ordinary rate.
+- Saving, approval or transfer creates no bill. A bill-line link to one
+  `maintenance_unit_amounts` row proves the frozen amount used by an issued bill.
+- Returning one charge to the current setup does not alter another scheduled
+  charge. The return requires recorded communication and retains both adopted
+  and normal-rate snapshots.
+- For a discrepancy, reproduce with synthetic paise, compare the exact
+  numerator, denominator, fractional rank, funding gap and frozen source
+  versions. Do not edit issued bills or the append-only scenario evidence;
+  resolve through a new comparison, approval, transfer and communication.
 
 ## Security re-check (P10.1)
 

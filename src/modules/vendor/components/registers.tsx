@@ -8,11 +8,18 @@ import type {
   VendorSummary,
   VendorWorkOrders,
 } from '@/modules/vendor/schemas/register-read-models';
+import type { VendorInvoiceReview } from '@/modules/vendor/schemas/invoice-match';
+import type { VendorSupplierReview } from '@/modules/vendor/schemas/supplier-review';
 import { AgencyChecksView } from './agency-checks-register';
 import { BillsView } from './bills-register';
 import { ContractsView } from './contracts-register';
 import { WorkOrdersView } from './work-orders-register';
-import type { RegisterLoad, VendorOption } from './register-shared';
+import { SupplierReviewView } from './supplier-review';
+import {
+  RegisterError,
+  type RegisterLoad,
+  type VendorOption,
+} from './register-shared';
 import type { VendorActions } from './shared';
 
 export type VendorRegisterLoads = {
@@ -22,6 +29,8 @@ export type VendorRegisterLoads = {
   workOrders: RegisterLoad<VendorWorkOrders>;
   bills: RegisterLoad<VendorBills>;
   attendanceComparisons: RegisterLoad<VendorAttendanceComparison[]>;
+  invoiceReview: RegisterLoad<VendorInvoiceReview>;
+  supplierReview: RegisterLoad<VendorSupplierReview>;
 };
 
 export function VendorRegisters({
@@ -62,7 +71,17 @@ export function VendorRegisters({
         vendors={vendors}
         vendorId={vendorId}
         actions={actions}
+        workOrders={registers.workOrders}
+        invoiceReview={registers.invoiceReview}
       />
+      {registers.supplierReview.ok ? (
+        <SupplierReviewView data={registers.supplierReview.data} />
+      ) : (
+        <RegisterError
+          title="Supplier review"
+          load={registers.supplierReview}
+        />
+      )}
     </>
   );
 }

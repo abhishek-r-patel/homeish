@@ -6,6 +6,7 @@ import type { ExpenseStatements } from '@/modules/expense/schemas/report-validat
 import type { ExpenseVendorSpend } from '@/modules/expense/schemas/vendor-savings-validation';
 import type { ExpenseBudgetReport as BudgetReport } from '@/modules/expense/schemas/budget-read-validation';
 import { entrySourceLabel, incomeSourceLabel } from './export-format';
+import type { ExpenseCloseReview } from '@/modules/expense/schemas/close-review';
 export function expenseEntriesCsv(rows: ExpenseEntry[]): string {
   return toCsv(
     [
@@ -261,5 +262,69 @@ export function expenseBudgetCsv(report: BudgetReport): string {
       rupeesFromPaise(month.running_paise),
       month.is_estimate ? 'Estimate' : '',
     ]);
+  return toCsv(rows[0], rows.slice(1));
+}
+
+export function expenseCloseReviewCsv(review: ExpenseCloseReview): string {
+  const rows: string[][] = [
+    [
+      'Section',
+      'Review ID',
+      'Kind',
+      'Period start',
+      'Period end',
+      'Revision',
+      'Status',
+      'Code or voucher',
+      'Amount (Rs.)',
+      'Explanation or result',
+    ],
+    [
+      'Review',
+      review.id,
+      review.review_kind,
+      review.period_start,
+      review.period_end,
+      String(review.revision),
+      review.status,
+      '',
+      '',
+      review.invalidated_at
+        ? `Invalidated: ${review.invalidation_reason ?? ''}`
+        : `Reviewed at ${review.reviewed_at} by ${review.reviewed_by}`,
+    ],
+  ];
+  for (const exception of review.exceptions)
+    rows.push([
+      'Exception',
+      review.id,
+      review.review_kind,
+      review.period_start,
+      review.period_end,
+      String(review.revision),
+      review.status,
+      exception.code,
+      exception.amount_paise === undefined
+        ? ''
+        : rupeesFromPaise(exception.amount_paise),
+      review.explanations[exception.code] ??
+        review.explanations.general ??
+        exception.label,
+    ]);
+  const vouchers = review.frozen_inputs.voucher_cutoff;
+  if (Array.isArray(vouchers))
+    for (const voucher of vouchers)
+      rows.push([
+        'Voucher index',
+        review.id,
+        review.review_kind,
+        review.period_start,
+        review.period_end,
+        String(review.revision),
+        review.status,
+        String(voucher),
+        '',
+        '',
+      ]);
   return toCsv(rows[0], rows.slice(1));
 }

@@ -71,6 +71,7 @@ export { runUserErasurePrivileged } from './user-erasure';
 export {
   runServiceRequestAutoClosePrivileged,
   runServiceRequestEscalationPrivileged,
+  runServiceRequestRepairRemindersPrivileged,
 } from './service-requests';
 export { runInventoryRemindersPrivileged } from './housekeeping';
 export type { TransactionalEmail } from '../notifications/email';
@@ -80,6 +81,7 @@ export {
   attestTenancyCertificatePrivileged,
   attestTenancyNocPrivileged,
   runTenancyRemindersPrivileged,
+  runTenancyTransitionRemindersPrivileged,
 } from './tenancy';
 export { runPollReconcilePrivileged, runPollRetentionPrivileged } from './poll';
 export { runMeetingActionRemindersPrivileged } from './meeting';
@@ -88,7 +90,10 @@ export { runDutiesDailyTaskPrivileged } from './duties';
 export { sendNotificationPushesForRequest } from './notification-delivery';
 export { runStaffFollowupDailyTaskPrivileged } from './staff-followup';
 export { runEventRemindersPrivileged } from './event';
-export { runNoticeScheduledPublishPrivileged } from './communication';
+export {
+  runNoticeAcknowledgementFollowupPrivileged,
+  runNoticeScheduledPublishPrivileged,
+} from './communication';
 export { runDocumentExpiryRemindersPrivileged } from './document';
 export {
   runMajorWorksAuditRemindersPrivileged,

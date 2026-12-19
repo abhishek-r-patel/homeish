@@ -70,6 +70,7 @@ describe('retention privileged task', () => {
         repliesDeleted: 2,
       })
       .mockResolvedValueOnce({ contactLogsDeleted: 3 })
+      .mockResolvedValueOnce(0)
       .mockResolvedValueOnce(2)
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce({ purged: true })
@@ -129,11 +130,13 @@ describe('retention privileged task', () => {
       'community_retention_files_list',
       'community_retention_run',
       'communication_retention_run',
+      'notice_suggestion_retention_run',
       'unit_vacancy_retention_run',
       'delivery_damage_retention_files_list',
       'delivery_retention_run',
       'duties_file_retention_list',
       'duties_access_retention_run',
+      'request_repair_retention_run',
     ]);
   });
 

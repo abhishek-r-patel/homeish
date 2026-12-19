@@ -18,6 +18,10 @@ import { Pagination, type PageSize } from '@/components/ui/table-controls';
 import { TextInput } from '@/components/ui/text-input';
 import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import type { TenancyWorkspace } from '@/modules/tenancy/schemas/moves/validation';
+import type {
+  TransitionFollowup,
+  TransitionReview,
+} from '@/modules/tenancy/schemas/moves/transition-validation';
 import type { ClearanceDues } from '@/modules/tenancy/schemas/transfers/validation';
 import {
   CLEARANCE_WARNING,
@@ -27,6 +31,7 @@ import {
   type TenancyCertificate,
   type TransferCaseDetail,
   type TransferCasesPage,
+  type OwnershipComparison,
 } from '@/modules/tenancy/schemas/transfers/validation';
 import {
   CERTIFICATE_KIND_LABELS,
@@ -208,6 +213,9 @@ export function TransferWorkspaceView({
   stage: appliedStage = null,
   action = acknowledgeClearanceWarningAction,
   unitHandovers,
+  ownershipComparison,
+  transitionReview,
+  transitionFollowups = [],
 }: {
   workspace: TenancyWorkspace;
   page: TransferCasesPage;
@@ -230,6 +238,9 @@ export function TransferWorkspaceView({
     | null;
   action?: ModuleFormAction;
   unitHandovers?: UnitHandoverWorkspace;
+  ownershipComparison?: OwnershipComparison;
+  transitionReview?: TransitionReview;
+  transitionFollowups?: TransitionFollowup[];
 }) {
   const { t, date } = useTenancyPresentation();
   const router = useRouter();
@@ -343,6 +354,9 @@ export function TransferWorkspaceView({
           mode={mode === 'own' ? 'own' : 'committee'}
           workspace={workspace}
           unitHandovers={unitHandovers}
+          ownershipComparison={ownershipComparison}
+          transitionReview={transitionReview}
+          transitionFollowups={transitionFollowups}
         />
       ) : (
         <Card title={t('Cases')}>

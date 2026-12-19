@@ -30,6 +30,7 @@ const publicResults: PollResults = {
   ],
   offices: null,
   responses: null,
+  advisoryResponse: null,
 };
 
 describe('poll results projection', () => {
@@ -109,6 +110,7 @@ describe('poll results projection', () => {
         },
       ],
       responses: null,
+      advisoryResponse: null,
     };
     const projection = projectPollResults(result);
     expect(projection.votingType).toBe('private');
