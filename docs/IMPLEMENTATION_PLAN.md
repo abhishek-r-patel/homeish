@@ -3,7 +3,7 @@
 | Field      | Value                                                                                                                                                                                                                                                                                                          |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Product    | Homeish (PRD D-01 approved 2026-11-09)                                                                                                                                                                                                                                                                         |
-| Version    | 0.58. P72–P80 verified locally, not on beta/TestDB or released. P69–P71 are on beta/TestDB; owner UAT and `main` promotion remain separate. P61.10 opened the public demo. P65, P67 and P68 are accepted. P66 reached `main` through PR #30; production and demo health passed on 2026-12-09.                  |
+| Version    | 0.59. P72–P80 are on beta/TestDB; owner UAT and `main` promotion remain separate. P69–P71 are also on beta/TestDB. P61.10 opened the public demo. P65, P67 and P68 are accepted. P66 reached `main` through PR #30; production and demo health passed on 2026-12-09.                                           |
 | Date       | 2026-12-19 (first draft 2026-11-09)                                                                                                                                                                                                                                                                            |
 | Depends on | [PRD.md](./PRD.md), [DESIGN.md](./DESIGN.md), [ARCHITECTURE.md](./ARCHITECTURE.md), [DATABASE.md](./DATABASE.md), [API.md](./API.md), [AGENTS.md](./AGENTS.md)                                                                                                                                                 |
 | Scope      | MVP (P0–P10), post-MVP modules (P11–P15), expansion (P16–P34), approved housing-toolkit additions (P35–P53), redesign and demo (P54–P64), support tickets (P65), help-centre articles and production fixes (P66), module acceptance testing (P67), subscription plans (P68) and connected workflows (P69–P86). |
@@ -333,7 +333,7 @@ Status: P54–P60, P62–P64 and [P66](#p66) are released on `main`; owner sign-
 
 **Planning direction, 2026-12-17:** prioritise features that can be demonstrated with made-up data without waiting for a customer. Start with [P69](#p69): let a manager assign a recurring duty, see it missed, arrange cover and verify the result. Then follow a real job across existing modules instead of building another set of registers. [Migration from competing apps is deferred](./roadmap/deferred-features.md#competitor-migration); ordinary imports and exports stay available.
 
-**Status:** [P69](#p69), [P70](#p70) and [P71](#p71) are on beta/TestDB. Duties is opt-in, parcel custody requires per-society cutover, and P71 extends existing modules with an optional Duties connection. Owner UAT and `main` promotion remain separate. [P72–P80](#p72-build-boundaries) are verified locally, not deployed; P78–P80 completed A–C. P81–P86 remain unselected. The [decision list](#connected-decisions), [future Away Mode brief](#future-away-mode) and [live-readiness checks](#connected-readiness) are separate from the feature estimates.
+**Status:** [P69](#p69)–[P80](#p80) are on beta/TestDB. Duties is opt-in, parcel custody requires per-society cutover, and P71 extends existing modules with an optional Duties connection. Owner UAT, signed-in beta checks, Sentry/daily-job observation and `main` promotion remain separate. P81–P86 remain unselected. The [decision list](#connected-decisions), [future Away Mode brief](#future-away-mode) and [live-readiness checks](#connected-readiness) are separate from the feature estimates.
 
 ```mermaid
 flowchart TD
@@ -350,28 +350,28 @@ Arrows show **suggested reading order**, not prerequisites. For example, a parce
 
 Sources: M01–M62 and S01–S06 refer to the [SocietyOS work cards](./refs/societyos-v3-2/Module-backlog-v3.2.csv) and [worked cases](./refs/societyos-v3-2/SocietyOS-v3.2.md); OP numbers refer to the [91 operating duties](./refs/societyos-v3-2/Operating-calendar-v3.2.csv). Q codes such as BGT and HOV refer to the [Qwen proposals](./refs/qwen/PRD_NEXT_Qwen.md), **not** their proposed phase numbers. The [eight-phase blueprint](./refs/roadmap.txt) is a source of scenarios, not a replacement stack, design or dispatch queue.
 
-| Phase       | Name                                 | Key                                          | PRD                                                                  | Size      | Blocks | Builds on                                                        | Source                    | Status              |
-| ----------- | ------------------------------------ | -------------------------------------------- | -------------------------------------------------------------------- | --------- | ------ | ---------------------------------------------------------------- | ------------------------- | ------------------- |
-| [P69](#p69) | Society Operations Calendar          | Core                                         | [CORE-57–64](./PRD.md#prd-duties)                                    | 6 M, 7 L  | 33     | [P35](#p35), [P55](#p55)                                         | M45, OP001–091            | 🟠 On Beta/TestDB   |
-| [P70](#p70) | Gate and parcel custody              | `visitor`, `delivery`, `patrol`              | [VIS-12, DEL-8–16](./PRD.md#prd-custody)                             | 6 M, 10 L | 42     | [P5](#p5), [P6](#p6), [P25](#p25)                                | M09–10, M13, M62          | 🟠 On Beta/TestDB   |
-| [P71](#p71) | Staff cover and inspection follow-up | `staff`, `service_request`, `vendor`, Core   | [STF-16–24, SRQ-21–22, VEN-12, CORE-65](./PRD.md#prd-staff-cover)    | 8 M, 10 L | 46     | [P48](#p48), [P49](#p49), [P47](#p47); B only: [P69](#p69)       | M11, M14–15, M58          | 🟠 On Beta/TestDB   |
-| [P72](#p72) | Important communications             | `notice`, `poll`, `sos`, Core                | [NTC-7–11, POL-12, SOS-6](./PRD.md#prd-important-communications)     | 6 M, 6 L  | 30     | [P11](#p11), [P21](#p21), [P22](#p22), [P53](#p53)               | M04, M07, M32             | 🟡 Verified locally |
-| [P73](#p73) | Preventive maintenance               | `amc`, `asset`, `vendor`                     | [AMC-8–11, AST-1](./PRD.md#prd-preventive-maintenance)               | 5 M, 7 L  | 31     | [P14](#p14), [P28](#p28), [P47](#p47)                            | M18, M46                  | 🟡 Verified locally |
-| [P74](#p74) | Order, receipt and invoice checks    | `vendor`, `expense`, `major_works`           | [VEN-13–17, MWK-9](./PRD.md#prd-order-checks)                        | 5 M, 10 L | 40     | [P16](#p16), [P24](#p24), [P47](#p47), [P50](#p50)               | M25, M47, M57             | ⬜ Planned          |
-| [P75](#p75) | Complaint to verified repair         | `service_request`, `housekeeping`, `visitor` | [SRQ-23–28, HKP-8](./PRD.md#prd-verified-repairs)                    | 6 M, 9 L  | 39     | [P49](#p49), [P13](#p13), [P5](#p5); B: [P73](#p73), [P74](#p74) | M05, M16, M19, M49        | 🟡 Verified locally |
-| [P76](#p76) | Payment corrections and cheques      | `billing`, `expense`                         | [BIL-28–34, BIL-39–41](./PRD.md#prd-payment-corrections)             | 9 M, 15 L | 63     | [P7](#p7), [P16](#p16), [P38](#p38)                              | M22, M24, FIX-12          | 🟡 Verified locally |
-| [P77](#p77) | Explainable maintenance              | `expense`, `billing`                         | [EXP-37–38, BIL-35–38](./PRD.md#prd-maintenance-rates)               | 6 M, 8 L  | 36     | [P37](#p37), [P42](#p42)                                         | M26, M48, BGT             | 🟡 Verified locally |
-| [P78](#p78) | Bank entry and month close           | `expense`                                    | [EXP-39–45](./PRD.md#prd-bank-close)                                 | 7 M, 13 L | 53     | [P39](#p39), [P40](#p40), [P41](#p41)                            | M24, M28, M50, CSV        | 🟡 Verified locally |
-| [P79](#p79) | Household transition                 | Core, `tenancy`                              | [TEN-14–19](./PRD.md#prd-household-transition)                       | 5 M, 10 L | 40     | [P18](#p18), [P36](#p36), [P51](#p51), [P52](#p52)               | M02, M20, M51             | 🟡 Verified locally |
-| [P80](#p80) | Certificate requests and renovation  | `tenancy`, `visitor`                         | [TEN-20–27, VIS-13](./PRD.md#prd-certificate-permit)                 | 5 M, 13 L | 49     | [P18](#p18), [P51](#p51), [P5](#p5)                              | M20, M55, NOC             | 🟡 Verified locally |
-| [P81](#p81) | Committee succession                 | Core, `meeting`, `document`                  | [MTG-4](./PRD.md#prd-meeting), [CORE-20, CORE-23](./PRD.md#prd-core) | 2 M, 2 L  | 10     | [P35](#p35), [P45](#p45), [P46](#p46)                            | M30, M56, HOV             | ⛔ Blocked          |
-| [P82](#p82) | Shared facilities                    | `amenity`                                    | [AMN-1](./PRD.md#prd-amenity)                                        | 3 M, 1 L  | 9      | [P15](#p15), [P52](#p52)                                         | M17, M54                  | ⛔ Blocked          |
-| [P83](#p83) | Utilities and seasonal work          | `metering`, Core                             | [MTR-1](./PRD.md#prd-metering), [CORE-33](./PRD.md#prd-core)         | 4 M       | 8      | [P26](#p26), [P43](#p43), [P69](#p69)                            | M29, M40, M60             | ⛔ Blocked          |
-| [P84](#p84) | Events and voluntary funds           | `event`, `expense`                           | [Events](./PRD.md#prd-event), [EXP-12](./PRD.md#prd-expense)         | 2 M, 2 L  | 10     | [P30](#p30), [P40](#p40)                                         | M53, DON                  | ⛔ Blocked          |
-| [P85](#p85) | Classes and venue hire               | `amenity`, `expense`                         | [AMN-1](./PRD.md#prd-amenity), [EXP](./PRD.md#prd-expense)           | 3 M, 1 L  | 9      | [P82](#p82), [P16](#p16)                                         | M54, M61, TRN             | ⛔ Blocked          |
-| [P86](#p86) | Storage, privacy and exit            | Core, `document`                             | [LOG-4, CORE-15](./PRD.md#prd-core), DAT-4–8                         | 2 M, 2 L  | 10     | [P9](#p9), [P19](#p19), [P60](#p60)                              | M08, OP084–091, FIX-02/07 | ⛔ Blocked          |
+| Phase       | Name                                 | Key                                          | PRD                                                                  | Size      | Blocks | Builds on                                                        | Source                    | Status            |
+| ----------- | ------------------------------------ | -------------------------------------------- | -------------------------------------------------------------------- | --------- | ------ | ---------------------------------------------------------------- | ------------------------- | ----------------- |
+| [P69](#p69) | Society Operations Calendar          | Core                                         | [CORE-57–64](./PRD.md#prd-duties)                                    | 6 M, 7 L  | 33     | [P35](#p35), [P55](#p55)                                         | M45, OP001–091            | 🟠 On Beta/TestDB |
+| [P70](#p70) | Gate and parcel custody              | `visitor`, `delivery`, `patrol`              | [VIS-12, DEL-8–16](./PRD.md#prd-custody)                             | 6 M, 10 L | 42     | [P5](#p5), [P6](#p6), [P25](#p25)                                | M09–10, M13, M62          | 🟠 On Beta/TestDB |
+| [P71](#p71) | Staff cover and inspection follow-up | `staff`, `service_request`, `vendor`, Core   | [STF-16–24, SRQ-21–22, VEN-12, CORE-65](./PRD.md#prd-staff-cover)    | 8 M, 10 L | 46     | [P48](#p48), [P49](#p49), [P47](#p47); B only: [P69](#p69)       | M11, M14–15, M58          | 🟠 On Beta/TestDB |
+| [P72](#p72) | Important communications             | `notice`, `poll`, `sos`, Core                | [NTC-7–11, POL-12, SOS-6](./PRD.md#prd-important-communications)     | 6 M, 6 L  | 30     | [P11](#p11), [P21](#p21), [P22](#p22), [P53](#p53)               | M04, M07, M32             | 🟠 On Beta/TestDB |
+| [P73](#p73) | Preventive maintenance               | `amc`, `asset`, `vendor`                     | [AMC-8–11, AST-1](./PRD.md#prd-preventive-maintenance)               | 5 M, 7 L  | 31     | [P14](#p14), [P28](#p28), [P47](#p47)                            | M18, M46                  | 🟠 On Beta/TestDB |
+| [P74](#p74) | Order, receipt and invoice checks    | `vendor`, `expense`, `major_works`           | [VEN-13–17, MWK-9](./PRD.md#prd-order-checks)                        | 5 M, 10 L | 40     | [P16](#p16), [P24](#p24), [P47](#p47), [P50](#p50)               | M25, M47, M57             | 🟠 On Beta/TestDB |
+| [P75](#p75) | Complaint to verified repair         | `service_request`, `housekeeping`, `visitor` | [SRQ-23–28, HKP-8](./PRD.md#prd-verified-repairs)                    | 6 M, 9 L  | 39     | [P49](#p49), [P13](#p13), [P5](#p5); B: [P73](#p73), [P74](#p74) | M05, M16, M19, M49        | 🟠 On Beta/TestDB |
+| [P76](#p76) | Payment corrections and cheques      | `billing`, `expense`                         | [BIL-28–34, BIL-39–41](./PRD.md#prd-payment-corrections)             | 9 M, 15 L | 63     | [P7](#p7), [P16](#p16), [P38](#p38)                              | M22, M24, FIX-12          | 🟠 On Beta/TestDB |
+| [P77](#p77) | Explainable maintenance              | `expense`, `billing`                         | [EXP-37–38, BIL-35–38](./PRD.md#prd-maintenance-rates)               | 6 M, 8 L  | 36     | [P37](#p37), [P42](#p42)                                         | M26, M48, BGT             | 🟠 On Beta/TestDB |
+| [P78](#p78) | Bank entry and month close           | `expense`                                    | [EXP-39–45](./PRD.md#prd-bank-close)                                 | 7 M, 13 L | 53     | [P39](#p39), [P40](#p40), [P41](#p41)                            | M24, M28, M50, CSV        | 🟠 On Beta/TestDB |
+| [P79](#p79) | Household transition                 | Core, `tenancy`                              | [TEN-14–19](./PRD.md#prd-household-transition)                       | 5 M, 10 L | 40     | [P18](#p18), [P36](#p36), [P51](#p51), [P52](#p52)               | M02, M20, M51             | 🟠 On Beta/TestDB |
+| [P80](#p80) | Certificate requests and renovation  | `tenancy`, `visitor`                         | [TEN-20–27, VIS-13](./PRD.md#prd-certificate-permit)                 | 5 M, 13 L | 49     | [P18](#p18), [P51](#p51), [P5](#p5)                              | M20, M55, NOC             | 🟠 On Beta/TestDB |
+| [P81](#p81) | Committee succession                 | Core, `meeting`, `document`                  | [MTG-4](./PRD.md#prd-meeting), [CORE-20, CORE-23](./PRD.md#prd-core) | 2 M, 2 L  | 10     | [P35](#p35), [P45](#p45), [P46](#p46)                            | M30, M56, HOV             | ⛔ Blocked        |
+| [P82](#p82) | Shared facilities                    | `amenity`                                    | [AMN-1](./PRD.md#prd-amenity)                                        | 3 M, 1 L  | 9      | [P15](#p15), [P52](#p52)                                         | M17, M54                  | ⛔ Blocked        |
+| [P83](#p83) | Utilities and seasonal work          | `metering`, Core                             | [MTR-1](./PRD.md#prd-metering), [CORE-33](./PRD.md#prd-core)         | 4 M       | 8      | [P26](#p26), [P43](#p43), [P69](#p69)                            | M29, M40, M60             | ⛔ Blocked        |
+| [P84](#p84) | Events and voluntary funds           | `event`, `expense`                           | [Events](./PRD.md#prd-event), [EXP-12](./PRD.md#prd-expense)         | 2 M, 2 L  | 10     | [P30](#p30), [P40](#p40)                                         | M53, DON                  | ⛔ Blocked        |
+| [P85](#p85) | Classes and venue hire               | `amenity`, `expense`                         | [AMN-1](./PRD.md#prd-amenity), [EXP](./PRD.md#prd-expense)           | 3 M, 1 L  | 9      | [P82](#p82), [P16](#p16)                                         | M54, M61, TRN             | ⛔ Blocked        |
+| [P86](#p86) | Storage, privacy and exit            | Core, `document`                             | [LOG-4, CORE-15](./PRD.md#prd-core), DAT-4–8                         | 2 M, 2 L  | 10     | [P9](#p9), [P19](#p19), [P60](#p60)                              | M08, OP084–091, FIX-02/07 | ⛔ Blocked        |
 
-**Status notes:** P75 completed local verification using the P73.5 and P74.7 source contracts. P76 uses [documented rules and financial test cases](#p76-review), not a professional sign-off prerequisite.
+**Status notes:** P72–P80 reached beta/TestDB through PR #45. P75 completed verification using the P73.5 and P74.7 source contracts. P76 uses [documented rules and financial test cases](#p76-review), not a professional sign-off prerequisite.
 
 Planning estimates (Section 2.5; includes delivered P69–P71): **18 phases, 216 tasks (90 M, 126 L), 558 six-hour blocks**. Daily work 151; repairs 110; money 152; transitions 99; facilities 36; records 10. P72–P74 account for 39 tasks and 101 blocks (606 focused hours); P75–P77 for 53 tasks and 138 blocks (828 hours); P78–P80 for 53 tasks and 142 blocks (852 hours), replacing 12 tasks and 28 blocks. These are estimates, not actual time or a commitment. They exclude separate policy options, provider work, live operations and previously deferred features.
 
@@ -4392,7 +4392,7 @@ In Zoho, the sample article was deleted, FAQ and troubleshooting were placed las
 
 [Back to Section 1.4](#overview-connected) · [Decisions and future ideas](#connected-decisions) · [Live readiness](#connected-readiness)
 
-**Common prerequisites and status:** P69–P71 are on beta/TestDB; P72–P80 are verified locally and not hosted. P81–P86 are comparison briefs, **not build-ready specifications**. Before seeking approval for one of those briefs, verify what still needs doing, resolve its open decisions, agree the relevant PRD, design, data and API changes, and list exact repository paths for implementation, tests and documentation. Re-estimate any task that cannot be verified independently in its allotted blocks. Do not start the next phase automatically.
+**Common prerequisites and status:** P69–P80 are on beta/TestDB. P81–P86 are comparison briefs, **not build-ready specifications**. Before seeking approval for one of those briefs, verify what still needs doing, resolve its open decisions, agree the relevant PRD, design, data and API changes, and list exact repository paths for implementation, tests and documentation. Re-estimate any task that cannot be verified independently in its allotted blocks. Do not start the next phase automatically.
 
 **How to demonstrate each proposal:** use synthetic records in two societies. Follow the named roles from input through server validation and permission checks to saved history and the recipient's view. Use existing module operations, Core services or authorised links, not direct imports between modules or parallel registers. Hide disabled source data; where a check is expected, show "Not checked" rather than zero or cleared. Recheck permissions when opening a link. A rejected or interrupted operation must explain what was saved or how to check; retry must not duplicate work or money. Keep new modules off by default. No new login role, provider, public file access or financial authority is implied.
 
@@ -4676,7 +4676,7 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 ## P72–P74: how to build one phase later
 
-**P72–P73 are implemented locally; P74 remains planning only.** Three separate comprehension reviews informed the decisions below. The owner selected the larger scope and approved the plans. Suggested order P72 → P73 → P74; none requires either of the other two. Each phase ends at its own local verification gate. Hosted changes and release remain separately authorised.
+**P72–P74 are on beta/TestDB.** Three separate comprehension reviews informed the decisions below. The owner selected the larger scope and approved the plans. Suggested order P72 → P73 → P74; none requires either of the other two. Each phase passed its own local verification gate before PR #45 and the hosted TestDB rollout.
 
 **Shared build contract.** Use [requirements](./PRD.md#prd-important-communications), [screen states](./DESIGN.md#design-connected-plans), [module boundaries](./ARCHITECTURE.md#96-connected-workflows-p72p74-planning-only), [data rules](./DATABASE.md#db-connected-plans) and [operation contracts](./API.md#api-connected-plans). Each phase map below is repository-relative. No moves, deletions, new folders, routes, dependencies, provider, storage bucket, entitlement or society switch. Proposed migration filenames follow the current head; use new forward files, never overwrite a committed migration. Apply in listed order to disposable PostgreSQL, regenerate `src/core/db/database.types.ts` locally and never hand-edit it.
 
@@ -4692,24 +4692,24 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 Verified locally.** [D-111: Important communications](./PRD.md#d-111). **Goal:** distinguish who acknowledged a particular message, follow up privately and show what happened to suggestions. **Prerequisites:** P11, P21, P22, P53 and P58 reach preview. The seven-block brief omitted versioning, inbox privacy, cleanup and independent module tests. Revised to **6 M, 6 L = 30 blocks, about 180 focused hours**. All 12 tasks passed focused local unit, disposable PostgreSQL, browser and phase gates. This is not beta/TestDB, owner UAT or release.
+**Status: 🟠 On Beta/TestDB.** [D-111: Important communications](./PRD.md#d-111). **Goal:** distinguish who acknowledged a particular message, follow up privately and show what happened to suggestions. **Prerequisites:** P11, P21, P22, P53 and P58 reach preview. The seven-block brief omitted versioning, inbox privacy, cleanup and independent module tests. Revised to **6 M, 6 L = 30 blocks, about 180 focused hours**. All 12 tasks passed focused local unit, disposable PostgreSQL, browser and phase gates, then PR #45 and TestDB rollout. Owner UAT and release remain separate.
 
 **Alternatives considered:** open counts cannot prove acknowledgement; one reply per flat misses individual recipients. Use explicit personal acknowledgement and a private inbox, not public discussion, chat or a new delivery channel.
 
-| ID     | Task                                                                                                                   | Size | Depends on                        | Sources               | Status              |
-| ------ | ---------------------------------------------------------------------------------------------------------------------- | ---- | --------------------------------- | --------------------- | ------------------- |
-| P72.1  | Add opt-in content versions, bilingual validation and a single publication path for live, draft and scheduled notices. | L    | None                              | NTC-4, NTC-7, D-111   | 🟡 Verified locally |
-| P72.2  | Freeze qualifying people, reconcile continuing occupancy and record one explicit answer per person/version.            | L    | P72.1                             | NTC-8, M04            | 🟡 Verified locally |
-| P72.3  | Add permission entries, author preview and resident detail with stale-version recovery.                                | M    | P72.2                             | NTC-7–9, DESIGN 12.30 | 🟡 Verified locally |
-| P72.4  | Add admin outstanding list, author totals, closure, deduplicated reminders and personal tracking cleanup.              | L    | P72.3                             | NTC-8–9, S06          | 🟡 Verified locally |
-| P72.5  | Build private suggestion intake, own history, local-day limit and membership checks.                                   | L    | P72.3                             | NTC-10, M32           | 🟡 Verified locally |
-| P72.6  | Build review queue, draft, private answer, closure, separate anonymous outcome and retention.                          | L    | P72.1, P72.5                      | NTC-10–11, OP071      | 🟡 Verified locally |
-| P72.7  | Add monthly acknowledgement totals and permitted drill-down to Communication.                                          | M    | P72.4                             | NTC-11, CORE-28       | 🟡 Verified locally |
-| P72.8  | Draft, publish and withdraw responses on completed public advisory polls only.                                         | L    | None                              | POL-12, D-60          | 🟡 Verified locally |
-| P72.9  | Record emergency contact and fallback checks; distinguish stale from failed without changing alerts.                   | M    | None                              | SOS-6, M07, OP056     | 🟡 Verified locally |
-| P72.10 | Exercise all publication paths, reminder races, retention, permission generation and disabled modules.                 | M    | P72.3, P72.4, P72.6, P72.8, P72.9 | D-111, NTC-9          | 🟡 Verified locally |
-| P72.11 | Deliver bilingual examples, accessible screen journeys and help across all four surfaces.                              | M    | P72.3, P72.6, P72.7, P72.8, P72.9 | DESIGN 12.30, D-111   | 🟡 Verified locally |
-| P72.12 | Verify historical notice compatibility, job recovery, documentation and the phase gate.                                | M    | P72.10, P72.11                    | D-111, NTC-7–11       | 🟡 Verified locally |
+| ID     | Task                                                                                                                   | Size | Depends on                        | Sources               | Status            |
+| ------ | ---------------------------------------------------------------------------------------------------------------------- | ---- | --------------------------------- | --------------------- | ----------------- |
+| P72.1  | Add opt-in content versions, bilingual validation and a single publication path for live, draft and scheduled notices. | L    | None                              | NTC-4, NTC-7, D-111   | 🟠 On Beta/TestDB |
+| P72.2  | Freeze qualifying people, reconcile continuing occupancy and record one explicit answer per person/version.            | L    | P72.1                             | NTC-8, M04            | 🟠 On Beta/TestDB |
+| P72.3  | Add permission entries, author preview and resident detail with stale-version recovery.                                | M    | P72.2                             | NTC-7–9, DESIGN 12.30 | 🟠 On Beta/TestDB |
+| P72.4  | Add admin outstanding list, author totals, closure, deduplicated reminders and personal tracking cleanup.              | L    | P72.3                             | NTC-8–9, S06          | 🟠 On Beta/TestDB |
+| P72.5  | Build private suggestion intake, own history, local-day limit and membership checks.                                   | L    | P72.3                             | NTC-10, M32           | 🟠 On Beta/TestDB |
+| P72.6  | Build review queue, draft, private answer, closure, separate anonymous outcome and retention.                          | L    | P72.1, P72.5                      | NTC-10–11, OP071      | 🟠 On Beta/TestDB |
+| P72.7  | Add monthly acknowledgement totals and permitted drill-down to Communication.                                          | M    | P72.4                             | NTC-11, CORE-28       | 🟠 On Beta/TestDB |
+| P72.8  | Draft, publish and withdraw responses on completed public advisory polls only.                                         | L    | None                              | POL-12, D-60          | 🟠 On Beta/TestDB |
+| P72.9  | Record emergency contact and fallback checks; distinguish stale from failed without changing alerts.                   | M    | None                              | SOS-6, M07, OP056     | 🟠 On Beta/TestDB |
+| P72.10 | Exercise all publication paths, reminder races, retention, permission generation and disabled modules.                 | M    | P72.3, P72.4, P72.6, P72.8, P72.9 | D-111, NTC-9          | 🟠 On Beta/TestDB |
+| P72.11 | Deliver bilingual examples, accessible screen journeys and help across all four surfaces.                              | M    | P72.3, P72.6, P72.7, P72.8, P72.9 | DESIGN 12.30, D-111   | 🟠 On Beta/TestDB |
+| P72.12 | Verify historical notice compatibility, job recovery, documentation and the phase gate.                                | M    | P72.10, P72.11                    | D-111, NTC-7–11       | 🟠 On Beta/TestDB |
 
 **Database/API flow.** Publish → issue version and audience together → resident opens (P11 read only) → acknowledge current version → outstanding list and daily reminder recheck. Never count a scheduled preview as a recipient list. Suggestion → private review → one private answer → optional freshly composed public outcome. Poll response and SOS check are independent paths. See [5.37](./API.md#api-connected-plans).
 
@@ -4736,24 +4736,24 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 Verified locally.** [D-112: Preventive maintenance](./PRD.md#d-112). **Goal:** compare promised rounds with accepted work before renewal, down to each asset. **Prerequisites:** P14, P28 and P47. The nine-block brief did not cover multi-asset stops, corrections, retirement or historical attribution. Revised to **5 M, 7 L = 31 blocks, about 186 focused hours**. Focused local checks cover all 12 tasks. This is not beta/TestDB, owner UAT or release.
+**Status: 🟠 On Beta/TestDB.** [D-112: Preventive maintenance](./PRD.md#d-112). **Goal:** compare promised rounds with accepted work before renewal, down to each asset. **Prerequisites:** P14, P28 and P47. The nine-block brief did not cover multi-asset stops, corrections, retirement or historical attribution. Revised to **5 M, 7 L = 31 blocks, about 186 focused hours**. All 12 tasks passed focused local checks, PR #45 and TestDB rollout. Owner UAT and release remain separate.
 
 **Alternatives considered:** sliding dates hide lateness and manual entry alone repeats setup. Keep last-visit estimates for existing contracts, preview anchored dates and explicitly confirm obligations for opted-in terms.
 
-| ID     | Task                                                                                               | Size | Depends on    | Sources              | Status              |
-| ------ | -------------------------------------------------------------------------------------------------- | ---- | ------------- | -------------------- | ------------------- |
-| P73.1  | Add fixed-plan preview, local date generation, boundaries and the legacy estimate branch.          | L    | None          | AMC-8, VEN-7         | 🟡 Verified locally |
-| P73.2  | Confirm rounds and asset stops with warranty/coverage warnings or a contract-wide stop.            | L    | P73.1         | AMC-8–9, M46         | 🟡 Verified locally |
-| P73.3  | Lock history and permit reasoned future revisions, contract edits and successor setup.             | L    | P73.2         | AMC-8, D-112         | 🟡 Verified locally |
-| P73.4  | Record one report across a subset of stops; append partial and repeat attempts.                    | L    | P73.2         | AMC-4, AMC-9         | 🟡 Verified locally |
-| P73.5  | Accept or dispute individual results, reassign follow-up and invalidate corrected evidence.        | L    | P73.4         | AMC-10, M46          | 🟡 Verified locally |
-| P73.6  | Derive due, missed, late, unresolved and fulfilled counts and consistent next-service dates.       | M    | P73.3, P73.5  | AMC-11, VEN-11       | 🟡 Verified locally |
-| P73.7  | Track asset downtime, repeat defects, warranty revisits, distinct costs and replacement estimates. | L    | None          | AST-1, M18, OP065    | 🟡 Verified locally |
-| P73.8  | Merge attributed stop results with legacy asset history across renewals without duplicate visits.  | L    | P73.5, P73.7  | AMC-9, AST-1         | 🟡 Verified locally |
-| P73.9  | Present schedule comparison, confirmation, round entry and follow-up screens.                      | M    | P73.3, P73.5  | DESIGN 12.31, AMC-10 | 🟡 Verified locally |
-| P73.10 | Add notice deadline, renewal comparison, expiry checks, export and vendor summary consistency.     | M    | P73.6, P73.8  | AMC-11, VEN-6, OP041 | 🟡 Verified locally |
-| P73.11 | Exercise schedule races, privacy, attributed history, accessibility and bilingual walkthroughs.    | M    | P73.9, P73.10 | DESIGN 12.31, D-112  | 🟡 Verified locally |
-| P73.12 | Verify legacy contracts, renewal and disabled-source recovery, documentation and the phase gate.   | M    | P73.11        | D-112, AMC-8–11      | 🟡 Verified locally |
+| ID     | Task                                                                                               | Size | Depends on    | Sources              | Status            |
+| ------ | -------------------------------------------------------------------------------------------------- | ---- | ------------- | -------------------- | ----------------- |
+| P73.1  | Add fixed-plan preview, local date generation, boundaries and the legacy estimate branch.          | L    | None          | AMC-8, VEN-7         | 🟠 On Beta/TestDB |
+| P73.2  | Confirm rounds and asset stops with warranty/coverage warnings or a contract-wide stop.            | L    | P73.1         | AMC-8–9, M46         | 🟠 On Beta/TestDB |
+| P73.3  | Lock history and permit reasoned future revisions, contract edits and successor setup.             | L    | P73.2         | AMC-8, D-112         | 🟠 On Beta/TestDB |
+| P73.4  | Record one report across a subset of stops; append partial and repeat attempts.                    | L    | P73.2         | AMC-4, AMC-9         | 🟠 On Beta/TestDB |
+| P73.5  | Accept or dispute individual results, reassign follow-up and invalidate corrected evidence.        | L    | P73.4         | AMC-10, M46          | 🟠 On Beta/TestDB |
+| P73.6  | Derive due, missed, late, unresolved and fulfilled counts and consistent next-service dates.       | M    | P73.3, P73.5  | AMC-11, VEN-11       | 🟠 On Beta/TestDB |
+| P73.7  | Track asset downtime, repeat defects, warranty revisits, distinct costs and replacement estimates. | L    | None          | AST-1, M18, OP065    | 🟠 On Beta/TestDB |
+| P73.8  | Merge attributed stop results with legacy asset history across renewals without duplicate visits.  | L    | P73.5, P73.7  | AMC-9, AST-1         | 🟠 On Beta/TestDB |
+| P73.9  | Present schedule comparison, confirmation, round entry and follow-up screens.                      | M    | P73.3, P73.5  | DESIGN 12.31, AMC-10 | 🟠 On Beta/TestDB |
+| P73.10 | Add notice deadline, renewal comparison, expiry checks, export and vendor summary consistency.     | M    | P73.6, P73.8  | AMC-11, VEN-6, OP041 | 🟠 On Beta/TestDB |
+| P73.11 | Exercise schedule races, privacy, attributed history, accessibility and bilingual walkthroughs.    | M    | P73.9, P73.10 | DESIGN 12.31, D-112  | 🟠 On Beta/TestDB |
+| P73.12 | Verify legacy contracts, renewal and disabled-source recovery, documentation and the phase gate.   | M    | P73.11        | D-112, AMC-8–11      | 🟠 On Beta/TestDB |
 
 **Database/API flow.** Contract → preview dates and eligible assets → confirm revision → rounds with required stops → shared visit/report → separate stop decisions → fulfilment and renewal. Asset incidents are independent; a permitted link adds evidence, not another cost. See [5.38](./API.md#api-connected-plans).
 
@@ -4777,27 +4777,27 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 100% implemented and verified locally.** [D-113: Order and invoice checks](./PRD.md#d-113). **Goal:** explain what was ordered, accepted, billed, paid and still disputed. **Prerequisites:** P24/P47 Vendors, P16 Accounts and P50 Major Works. The ten-block brief omitted multi-order allocation, evidence reversals, independent acceptance and concurrent changes. Revised to **5 M, 10 L = 40 blocks, about 240 focused hours**.
+**Status: 🟠 On Beta/TestDB.** [D-113: Order and invoice checks](./PRD.md#d-113). **Goal:** explain what was ordered, accepted, billed, paid and still disputed. **Prerequisites:** P24/P47 Vendors, P16 Accounts and P50 Major Works. The ten-block brief omitted multi-order allocation, evidence reversals, independent acceptance and concurrent changes. Revised to **5 M, 10 L = 40 blocks, about 240 focused hours**.
 
 **Alternatives considered:** blocking payment links can misstate an already-paid invoice; warnings alone lose accountability. Preserve payment matching and require reasons and evidence to resolve exceptions. Use existing orders, bills and project funding, not a supplier login, another cash book or new spending approval.
 
-| ID     | Task                                                                                                    | Size | Depends on             | Sources                 | Status              |
-| ------ | ------------------------------------------------------------------------------------------------------- | ---- | ---------------------- | ----------------------- | ------------------- |
-| P74.1  | Itemise fixed approved orders; validate inclusive amounts, quantities and legacy handling.              | L    | None                   | VEN-9, VEN-13, M25      | 🟡 Verified locally |
-| P74.2  | Record partial goods, rejects, replacements, linked returns and corrections.                            | L    | P74.1                  | VEN-14, OP027           | 🟡 Verified locally |
-| P74.3  | Submit milestone evidence, enforce independent review and retain pending work.                          | L    | P74.1                  | VEN-14, D-113           | 🟡 Verified locally |
-| P74.4  | Preview and save complete same-vendor invoice splits across orders, including non-order portions.       | L    | P74.1                  | VEN-15, M47             | 🟡 Verified locally |
-| P74.5  | Compare cumulative quantities and prices; handle rounding, duplicate warnings and source changes.       | L    | P74.2, P74.3, P74.4    | VEN-15, M25             | 🟡 Verified locally |
-| P74.6  | Project partial settlement, payee differences, reversals and supplier ageing without altering payments. | L    | None                   | VEN-10, VEN-17, OP047   | 🟡 Verified locally |
-| P74.7  | Review and resolve differences against current evidence; reopen when the basis changes.                 | L    | P74.5, P74.6           | VEN-16, M47             | 🟡 Verified locally |
-| P74.8  | Add supplier on-time counts, exception totals and authorised source links.                              | M    | P74.7                  | VEN-17, VEN-11          | 🟡 Verified locally |
-| P74.9  | Link project commitments, externally evidenced variations and funding warnings.                         | L    | P74.1                  | MWK-2, MWK-9, M57       | 🟡 Verified locally |
-| P74.10 | Record certificates, cancellation balances, holdbacks, releases, corrections and warranty obligations.  | L    | P74.2, P74.3, P74.9    | MWK-9, OP076            | 🟡 Verified locally |
-| P74.11 | Extend order and receipt screens, pending service and reversal history.                                 | M    | P74.2, P74.3           | DESIGN 12.32, VEN-14    | 🟡 Verified locally |
-| P74.12 | Deliver multi-order bill comparison, review history, ageing and unchanged payment actions.              | L    | P74.6, P74.8           | DESIGN 12.32, VEN-15–17 | 🟡 Verified locally |
-| P74.13 | Add internal project funding breakdown; verify resident projection unchanged.                           | M    | P74.10                 | DESIGN 12.32, MWK-9     | 🟡 Verified locally |
-| P74.14 | Exercise races, historical cases, bilingual examples, accessibility and ledger invariants.              | M    | P74.11, P74.12, P74.13 | D-113, VEN-16           | 🟡 Verified locally |
-| P74.15 | Verify rollout and recovery, legacy approvals, documentation and the phase gate.                        | M    | P74.14                 | D-113, MWK-9            | 🟡 Verified locally |
+| ID     | Task                                                                                                    | Size | Depends on             | Sources                 | Status            |
+| ------ | ------------------------------------------------------------------------------------------------------- | ---- | ---------------------- | ----------------------- | ----------------- |
+| P74.1  | Itemise fixed approved orders; validate inclusive amounts, quantities and legacy handling.              | L    | None                   | VEN-9, VEN-13, M25      | 🟠 On Beta/TestDB |
+| P74.2  | Record partial goods, rejects, replacements, linked returns and corrections.                            | L    | P74.1                  | VEN-14, OP027           | 🟠 On Beta/TestDB |
+| P74.3  | Submit milestone evidence, enforce independent review and retain pending work.                          | L    | P74.1                  | VEN-14, D-113           | 🟠 On Beta/TestDB |
+| P74.4  | Preview and save complete same-vendor invoice splits across orders, including non-order portions.       | L    | P74.1                  | VEN-15, M47             | 🟠 On Beta/TestDB |
+| P74.5  | Compare cumulative quantities and prices; handle rounding, duplicate warnings and source changes.       | L    | P74.2, P74.3, P74.4    | VEN-15, M25             | 🟠 On Beta/TestDB |
+| P74.6  | Project partial settlement, payee differences, reversals and supplier ageing without altering payments. | L    | None                   | VEN-10, VEN-17, OP047   | 🟠 On Beta/TestDB |
+| P74.7  | Review and resolve differences against current evidence; reopen when the basis changes.                 | L    | P74.5, P74.6           | VEN-16, M47             | 🟠 On Beta/TestDB |
+| P74.8  | Add supplier on-time counts, exception totals and authorised source links.                              | M    | P74.7                  | VEN-17, VEN-11          | 🟠 On Beta/TestDB |
+| P74.9  | Link project commitments, externally evidenced variations and funding warnings.                         | L    | P74.1                  | MWK-2, MWK-9, M57       | 🟠 On Beta/TestDB |
+| P74.10 | Record certificates, cancellation balances, holdbacks, releases, corrections and warranty obligations.  | L    | P74.2, P74.3, P74.9    | MWK-9, OP076            | 🟠 On Beta/TestDB |
+| P74.11 | Extend order and receipt screens, pending service and reversal history.                                 | M    | P74.2, P74.3           | DESIGN 12.32, VEN-14    | 🟠 On Beta/TestDB |
+| P74.12 | Deliver multi-order bill comparison, review history, ageing and unchanged payment actions.              | L    | P74.6, P74.8           | DESIGN 12.32, VEN-15–17 | 🟠 On Beta/TestDB |
+| P74.13 | Add internal project funding breakdown; verify resident projection unchanged.                           | M    | P74.10                 | DESIGN 12.32, MWK-9     | 🟠 On Beta/TestDB |
+| P74.14 | Exercise races, historical cases, bilingual examples, accessibility and ledger invariants.              | M    | P74.11, P74.12, P74.13 | D-113, VEN-16           | 🟠 On Beta/TestDB |
+| P74.15 | Verify rollout and recovery, legacy approvals, documentation and the phase gate.                        | M    | P74.14                 | D-113, MWK-9            | 🟠 On Beta/TestDB |
 
 **Database/API flow.** Approved request → fixed order → lines → net receipts. Bill → same-vendor splits → compare against those receipts → exception review. Existing Accounts payments feed a separate balance. Project links feed a separate funding comparison. Neither review changes the other two records. See [5.39](./API.md#api-connected-plans).
 
@@ -4829,7 +4829,7 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 ## P75–P77: independent builds and review gates
 
-**Status:** P75–P77 are implemented and verified locally. No hosted migration, accountant sign-off, release or acceptance is implied. Follow the [shared paths, checks and rollout](#p72-build-boundaries) **per requested slice**, not all three together. Apply the same rules except for the two audited Billing settings below. No new routes, roles, plans, packages, folders, external services, file stores, moves or deletions.
+**Status:** P75–P77 are on beta/TestDB through PR #45. Accountant sign-off, owner UAT, signed-in operational checks, release and acceptance remain separate. Follow the [shared paths, checks and rollout](#p72-build-boundaries) **per requested slice**, not all three together. Apply the same rules except for the two audited Billing settings below. No new routes, roles, plans, packages, folders, external services, file stores, moves or deletions.
 
 **Dependencies, not a release sequence:**
 
@@ -4847,27 +4847,27 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 Verified locally.** [D-114: Verified repairs](./PRD.md#d-114). **Goal:** finish one repair across several visits without making residents chase an administrator for each handoff. **Prerequisites:** P49 requests, existing P5 pass and P13 inventory paths where enabled. P75A (1–12): 32 blocks / 192 hours. P75B (13–15): 7 blocks / 42 hours. **6 M, 9 L = 39 blocks / 234 focused hours.**
+**Status: 🟠 On Beta/TestDB.** [D-114: Verified repairs](./PRD.md#d-114). **Goal:** finish one repair across several visits without making residents chase an administrator for each handoff. **Prerequisites:** P49 requests, existing P5 pass and P13 inventory paths where enabled. P75A (1–12): 32 blocks / 192 hours. P75B (13–15): 7 blocks / 42 hours. **6 M, 9 L = 39 blocks / 234 focused hours.**
 
 **Alternatives considered:** one named handler cannot cover changing availability. Share household steps, not authority to spend for others. Use selected checkpoints rather than approving every task. Extend Requests, not D-58 provider bookings or another stock ledger.
 
-| ID     | Task                                                                                                           | Size | Depends on           | Sources                   | Status              |
-| ------ | -------------------------------------------------------------------------------------------------------------- | ---- | -------------------- | ------------------------- | ------------------- |
-| P75.1  | Triage private, common, contract and disputed work; link common reports manually without merging threads.      | L    | None                 | SRQ-23, M49               | 🟡 Verified locally |
-| P75.2  | Bind original occupants, invitation boundaries and loss of access across requests, files and notifications.    | L    | P75.1                | SRQ-24, D-17              | 🟡 Verified locally |
-| P75.3  | Version estimates and family permission; require personal consent and pause on changed responsibility.         | L    | P75.2                | SRQ-25                    | 🟡 Verified locally |
-| P75.4  | Order stages, freeze promised checkpoints and record attempts, defects and mandatory final checks.             | L    | P75.3                | SRQ-26                    | 🟡 Verified locally |
-| P75.5  | Book repeat windows, confirm privately and invalidate linked unused passes on changes.                         | L    | P75.3                | SRQ-26, VIS-5             | 🟡 Verified locally |
-| P75.6  | Link society issues, returns and adjustments under existing stock locks; keep contractor parts separate.       | L    | P75.3                | HKP-8, OP021              | 🟡 Verified locally |
-| P75.7  | Enforce independent shared checks and private decisions across all status, hold, closure and escalation paths. | L    | P75.4                | SRQ-27, SRQ-22            | 🟡 Verified locally |
-| P75.8  | Add reminders, reasoned unverified endings, warranty follow-ups and extended request/file retention.           | L    | P75.5, P75.7         | SRQ-28                    | 🟡 Verified locally |
-| P75.9  | Add admin desk, supervisor check queue and separate actual labour and stock evidence.                          | M    | P75.6, P75.7         | HKP-8, DESIGN 12.33       | 🟡 Verified locally |
-| P75.10 | Add household timeline, visit handoff, cost controls and conflict recovery.                                    | M    | P75.8                | SRQ-24–28, DESIGN 12.33   | 🟡 Verified locally |
-| P75.11 | Test turnover, duplicate submissions, independent checks, stock limits and expiring evidence.                  | M    | P75.9, P75.10        | D-114                     | 🟡 Verified locally |
-| P75.12 | Run A journeys and gate including ordinary requests without repairs, Visitor or stock.                         | M    | P75.11               | SRQ-3, D-114              | 🟡 Verified locally |
-| P75.13 | Link a contract stop or order line and its matched invoice evidence with both source permissions.              | L    | P75.12, P73.5, P74.7 | AMC-10, VEN-15–16, SRQ-28 | 🟡 Verified locally |
-| P75.14 | Show disputed, changed or unavailable evidence and prevent overlapping cost totals.                            | M    | P75.13               | HKP-8, VEN-16             | 🟡 Verified locally |
-| P75.15 | Verify B independently with changed and disabled sources; check no source status or money changes.             | M    | P75.14               | D-114                     | 🟡 Verified locally |
+| ID     | Task                                                                                                           | Size | Depends on           | Sources                   | Status            |
+| ------ | -------------------------------------------------------------------------------------------------------------- | ---- | -------------------- | ------------------------- | ----------------- |
+| P75.1  | Triage private, common, contract and disputed work; link common reports manually without merging threads.      | L    | None                 | SRQ-23, M49               | 🟠 On Beta/TestDB |
+| P75.2  | Bind original occupants, invitation boundaries and loss of access across requests, files and notifications.    | L    | P75.1                | SRQ-24, D-17              | 🟠 On Beta/TestDB |
+| P75.3  | Version estimates and family permission; require personal consent and pause on changed responsibility.         | L    | P75.2                | SRQ-25                    | 🟠 On Beta/TestDB |
+| P75.4  | Order stages, freeze promised checkpoints and record attempts, defects and mandatory final checks.             | L    | P75.3                | SRQ-26                    | 🟠 On Beta/TestDB |
+| P75.5  | Book repeat windows, confirm privately and invalidate linked unused passes on changes.                         | L    | P75.3                | SRQ-26, VIS-5             | 🟠 On Beta/TestDB |
+| P75.6  | Link society issues, returns and adjustments under existing stock locks; keep contractor parts separate.       | L    | P75.3                | HKP-8, OP021              | 🟠 On Beta/TestDB |
+| P75.7  | Enforce independent shared checks and private decisions across all status, hold, closure and escalation paths. | L    | P75.4                | SRQ-27, SRQ-22            | 🟠 On Beta/TestDB |
+| P75.8  | Add reminders, reasoned unverified endings, warranty follow-ups and extended request/file retention.           | L    | P75.5, P75.7         | SRQ-28                    | 🟠 On Beta/TestDB |
+| P75.9  | Add admin desk, supervisor check queue and separate actual labour and stock evidence.                          | M    | P75.6, P75.7         | HKP-8, DESIGN 12.33       | 🟠 On Beta/TestDB |
+| P75.10 | Add household timeline, visit handoff, cost controls and conflict recovery.                                    | M    | P75.8                | SRQ-24–28, DESIGN 12.33   | 🟠 On Beta/TestDB |
+| P75.11 | Test turnover, duplicate submissions, independent checks, stock limits and expiring evidence.                  | M    | P75.9, P75.10        | D-114                     | 🟠 On Beta/TestDB |
+| P75.12 | Run A journeys and gate including ordinary requests without repairs, Visitor or stock.                         | M    | P75.11               | SRQ-3, D-114              | 🟠 On Beta/TestDB |
+| P75.13 | Link a contract stop or order line and its matched invoice evidence with both source permissions.              | L    | P75.12, P73.5, P74.7 | AMC-10, VEN-15–16, SRQ-28 | 🟠 On Beta/TestDB |
+| P75.14 | Show disputed, changed or unavailable evidence and prevent overlapping cost totals.                            | M    | P75.13               | HKP-8, VEN-16             | 🟠 On Beta/TestDB |
+| P75.15 | Verify B independently with changed and disabled sources; check no source status or money changes.             | M    | P75.14               | D-114                     | 🟠 On Beta/TestDB |
 
 **Status notes:** P75: local migration replay, focused disposable PostgreSQL and browser journeys, `npm run check` and `npm run build` passed; hosted migration, beta, release and owner acceptance remain separate.
 
@@ -4889,7 +4889,7 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 Verified locally.** [D-115: Corrections and cheques](./PRD.md#d-115) with [D-117: Evidence and disputed delays](./PRD.md#d-117). **Goal:** distinguish money received, money pending, an incorrect entry and debt forgiven. **Prerequisites:** P7, P16 and P38. A investigation (1–3): 7 blocks / 42 hours. B corrections (4–10): 19 / 114. C cheques (11–18 including 11a, 12a and 14a): 29 / 174. D waiver approvals (19–21): 8 / 48. **9 M, 15 L = 63 blocks / 378 focused hours.**
+**Status: 🟠 On Beta/TestDB.** [D-115: Corrections and cheques](./PRD.md#d-115) with [D-117: Evidence and disputed delays](./PRD.md#d-117). **Goal:** distinguish money received, money pending, an incorrect entry and debt forgiven. **Prerequisites:** P7, P16 and P38. A investigation (1–3): 7 blocks / 42 hours. B corrections (4–10): 19 / 114. C cheques (11–18 including 11a, 12a and 14a): 29 / 174. D waiver approvals (19–21): 8 / 48. **9 M, 15 L = 63 blocks / 378 focused hours.**
 
 **Alternatives considered:** editing receipts loses the audit trail; a waiver hides a bad payment; a seven-day fee cutoff penalises slow clearance. Use linked reversals, a bank-confirmed outcome and separate administrator controls for oversight and waiver approval.
 
@@ -4904,32 +4904,32 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 **If a society flags a discrepancy:** reproduce it with synthetic figures, compare the recorded authority and effective rules with expected and actual entries, isolate disputed charges and keep ordinary dues visible. Agree the correction, add a regression test and update the contracts. Use traced corrections or adjustments for affected records; never silently rewrite history. No automatic change based on a complaint.
 
-| ID      | Task                                                                                                               | Size | Depends on      | Sources                            | Status              |
-| ------- | ------------------------------------------------------------------------------------------------------------------ | ---- | --------------- | ---------------------------------- | ------------------- |
-| P76.1   | Trace original receipt, allocations including spent advances, open credit, plans, books, funds and closed periods. | L    | None            | BIL-28, EXP-7                      | 🟡 Verified locally |
-| P76.2   | Display read-only trace, projected differences and refusal reasons without revealing private proof.                | M    | P76.1           | BIL-28, DESIGN 12.34               | 🟡 Verified locally |
-| P76.3   | Verify A with missing postings and ambiguous credit; prove no financial writes or new approval rights.             | M    | P76.2           | BIL-28                             | 🟡 Verified locally |
-| P76.4   | Introduce bank event identity, immutable receipt chain, scoped proof access and replay protection.                 | L    | P76.3           | BIL-16, BIL-29                     | 🟡 Verified locally |
-| P76.5   | Lock and reverse all affected allocations and residual credit, then replace once when required.                    | L    | P76.4           | BIL-8–9, BIL-29                    | 🟡 Verified locally |
-| P76.6   | Coordinate actual Accounts entries, reopening checks, fund links and reconciliation in the same transaction.       | L    | P76.5           | BIL-30, EXP-36                     | 🟡 Verified locally |
-| P76.7   | Reconcile ledger, receipts, plans, home, analytics, reports, cutoffs and exports against effective events.         | L    | P76.6           | BIL-19, BIL-21, BIL-24–26          | 🟡 Verified locally |
-| P76.8   | Add fresh admin preview, reason and reference, household notices and optional committee alert.                     | L    | P76.7           | BIL-29–30, DESIGN 12.34            | 🟡 Verified locally |
-| P76.9   | Catch duplicate effects, inconsistent books, orphan credit, stale plans and cross-unit proof leaks.                | M    | P76.8           | BIL-30, FIX-12                     | 🟡 Verified locally |
-| P76.10  | Verify B races, closed months, statement accuracy and compatible old payment reads.                                | M    | P76.9           | D-115                              | 🟡 Verified locally |
-| P76.11  | Add resident report, withdrawal, office receipt, duplicate handling and evidenced non-credit outcomes.             | L    | P76.10          | BIL-31                             | 🟡 Verified locally |
-| P76.11a | Record deposit attempts, bank reasons, responsibility reviews and repeat presentation of one cheque.               | L    | P76.11          | BIL-39                             | 🟡 Verified locally |
-| P76.12  | Snapshot fee rules and allocate on-time coverage without payment effects; handle overlapping payments.             | L    | P76.11          | BIL-32, BIL-3                      | 🟡 Verified locally |
-| P76.12a | Require a society decision reference on new or changed interest rules; preserve previous rates and history.        | M    | P76.12          | BIL-18, BIL-41                     | 🟡 Verified locally |
-| P76.13  | Confirm at bank date after current allocation preview; flag missing deposit dates without inventing them.          | L    | P76.11a, P76.12 | BIL-31–32, BIL-39                  | 🟡 Verified locally |
-| P76.14  | Adjust reminders, late-fee and interest jobs; escalate on day seven without assuming a return.                     | L    | P76.12a         | BIL-10, BIL-18, BIL-32             | 🟡 Verified locally |
-| P76.14a | Preserve protection during technical delays and disputes; handle replacement deadlines, grace and late settlement. | L    | P76.11a, P76.14 | BIL-39–40                          | 🟡 Verified locally |
-| P76.15  | Reconstruct missed charges through intervening settlements and confirm separate open-period adjustments.           | L    | P76.13, P76.14a | BIL-33, BIL-40                     | 🟡 Verified locally |
-| P76.16  | Replace immediate cheque inputs; show deposit history, return review, deadlines and fee previews.                  | M    | P76.15          | BIL-31–33, BIL-39–40, DESIGN 12.34 | 🟡 Verified locally |
-| P76.17  | Verify grace, rate history, responsibility decisions, overlapping payments, job retries and real dishonour.        | M    | P76.16          | BIL-32–33, BIL-39–41               | 🟡 Verified locally |
-| P76.18  | Verify C cutover, legacy confirmations, other modes and bank-date reporting end to end.                            | M    | P76.17          | BIL-7, D-117                       | 🟡 Verified locally |
-| P76.19  | Gate existing waiver and cancellation operations on the audited setting and any pending request.                   | L    | None            | BIL-4, BIL-34                      | 🟡 Verified locally |
-| P76.20  | Add admin preview, request and withdrawal plus independent committee decision with fresh balance checks.           | L    | P76.19          | BIL-34, DESIGN 12.34               | 🟡 Verified locally |
-| P76.21  | Verify D with reviewer loss, changed balances, disabled setting, competing decisions and direct mode.              | M    | P76.20          | D-26, BIL-34                       | 🟡 Verified locally |
+| ID      | Task                                                                                                               | Size | Depends on      | Sources                            | Status            |
+| ------- | ------------------------------------------------------------------------------------------------------------------ | ---- | --------------- | ---------------------------------- | ----------------- |
+| P76.1   | Trace original receipt, allocations including spent advances, open credit, plans, books, funds and closed periods. | L    | None            | BIL-28, EXP-7                      | 🟠 On Beta/TestDB |
+| P76.2   | Display read-only trace, projected differences and refusal reasons without revealing private proof.                | M    | P76.1           | BIL-28, DESIGN 12.34               | 🟠 On Beta/TestDB |
+| P76.3   | Verify A with missing postings and ambiguous credit; prove no financial writes or new approval rights.             | M    | P76.2           | BIL-28                             | 🟠 On Beta/TestDB |
+| P76.4   | Introduce bank event identity, immutable receipt chain, scoped proof access and replay protection.                 | L    | P76.3           | BIL-16, BIL-29                     | 🟠 On Beta/TestDB |
+| P76.5   | Lock and reverse all affected allocations and residual credit, then replace once when required.                    | L    | P76.4           | BIL-8–9, BIL-29                    | 🟠 On Beta/TestDB |
+| P76.6   | Coordinate actual Accounts entries, reopening checks, fund links and reconciliation in the same transaction.       | L    | P76.5           | BIL-30, EXP-36                     | 🟠 On Beta/TestDB |
+| P76.7   | Reconcile ledger, receipts, plans, home, analytics, reports, cutoffs and exports against effective events.         | L    | P76.6           | BIL-19, BIL-21, BIL-24–26          | 🟠 On Beta/TestDB |
+| P76.8   | Add fresh admin preview, reason and reference, household notices and optional committee alert.                     | L    | P76.7           | BIL-29–30, DESIGN 12.34            | 🟠 On Beta/TestDB |
+| P76.9   | Catch duplicate effects, inconsistent books, orphan credit, stale plans and cross-unit proof leaks.                | M    | P76.8           | BIL-30, FIX-12                     | 🟠 On Beta/TestDB |
+| P76.10  | Verify B races, closed months, statement accuracy and compatible old payment reads.                                | M    | P76.9           | D-115                              | 🟠 On Beta/TestDB |
+| P76.11  | Add resident report, withdrawal, office receipt, duplicate handling and evidenced non-credit outcomes.             | L    | P76.10          | BIL-31                             | 🟠 On Beta/TestDB |
+| P76.11a | Record deposit attempts, bank reasons, responsibility reviews and repeat presentation of one cheque.               | L    | P76.11          | BIL-39                             | 🟠 On Beta/TestDB |
+| P76.12  | Snapshot fee rules and allocate on-time coverage without payment effects; handle overlapping payments.             | L    | P76.11          | BIL-32, BIL-3                      | 🟠 On Beta/TestDB |
+| P76.12a | Require a society decision reference on new or changed interest rules; preserve previous rates and history.        | M    | P76.12          | BIL-18, BIL-41                     | 🟠 On Beta/TestDB |
+| P76.13  | Confirm at bank date after current allocation preview; flag missing deposit dates without inventing them.          | L    | P76.11a, P76.12 | BIL-31–32, BIL-39                  | 🟠 On Beta/TestDB |
+| P76.14  | Adjust reminders, late-fee and interest jobs; escalate on day seven without assuming a return.                     | L    | P76.12a         | BIL-10, BIL-18, BIL-32             | 🟠 On Beta/TestDB |
+| P76.14a | Preserve protection during technical delays and disputes; handle replacement deadlines, grace and late settlement. | L    | P76.11a, P76.14 | BIL-39–40                          | 🟠 On Beta/TestDB |
+| P76.15  | Reconstruct missed charges through intervening settlements and confirm separate open-period adjustments.           | L    | P76.13, P76.14a | BIL-33, BIL-40                     | 🟠 On Beta/TestDB |
+| P76.16  | Replace immediate cheque inputs; show deposit history, return review, deadlines and fee previews.                  | M    | P76.15          | BIL-31–33, BIL-39–40, DESIGN 12.34 | 🟠 On Beta/TestDB |
+| P76.17  | Verify grace, rate history, responsibility decisions, overlapping payments, job retries and real dishonour.        | M    | P76.16          | BIL-32–33, BIL-39–41               | 🟠 On Beta/TestDB |
+| P76.18  | Verify C cutover, legacy confirmations, other modes and bank-date reporting end to end.                            | M    | P76.17          | BIL-7, D-117                       | 🟠 On Beta/TestDB |
+| P76.19  | Gate existing waiver and cancellation operations on the audited setting and any pending request.                   | L    | None            | BIL-4, BIL-34                      | 🟠 On Beta/TestDB |
+| P76.20  | Add admin preview, request and withdrawal plus independent committee decision with fresh balance checks.           | L    | P76.19          | BIL-34, DESIGN 12.34               | 🟠 On Beta/TestDB |
+| P76.21  | Verify D with reviewer loss, changed balances, disabled setting, competing decisions and direct mode.              | M    | P76.20          | D-26, BIL-34                       | 🟠 On Beta/TestDB |
 
 **Status notes:** All P76A–D tasks are implemented and verified locally. Focused disposable PostgreSQL scenarios cover traces, linked corrections, cheque pending/clearance and independent waiver decisions; focused Browser tests cover cheque pending copy and Billing setup. Hosted migration, beta, release and owner acceptance remain separate. P77 was implemented separately after this verification.
 
@@ -4961,26 +4961,26 @@ Repository-relative delivery paths. P71A covers Staff, agency comparison and Sta
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 Verified locally.** [D-116: Explainable maintenance](./PRD.md#d-116). **Goal:** explain a household's share before it is billed. **Prerequisites:** P42 approved budget and P37 charge engine. A comparison (1–7): 18 blocks / 108 hours. B adoption and billing (8–14): 18 / 108. **6 M, 8 L = 36 blocks / 216 focused hours.**
+**Status: 🟠 On Beta/TestDB.** [D-116: Explainable maintenance](./PRD.md#d-116). **Goal:** explain a household's share before it is billed. **Prerequisites:** P42 approved budget and P37 charge engine. A comparison (1–7): 18 blocks / 108 hours. B adoption and billing (8–14): 18 / 108. **6 M, 8 L = 36 blocks / 216 focused hours.**
 
 **Alternatives considered:** spreading all expenses ignores other funding. Editing permanent rates loses the decision and can silently revive old amounts. Use saved comparisons and dated overrides, with separate approval, transfer, communication and manual generation.
 
-| ID     | Task                                                                                                         | Size | Depends on     | Sources              | Status              |
-| ------ | ------------------------------------------------------------------------------------------------------------ | ---- | -------------- | -------------------- | ------------------- |
-| P77.1  | Classify approved heads and validate reserves, offsets, funded exemptions and unused surplus once.           | L    | None           | EXP-37, M48          | 🟡 Verified locally |
-| P77.2  | Save named alternatives and revisions; support equal, area, mixed, custom and percentage inputs.             | L    | P77.1          | EXP-38, BIL-1        | 🟡 Verified locally |
-| P77.3  | Allocate across selected unbilled months and eligible units, balancing rounding transparently.               | L    | P77.2          | BIL-35, BIL-22       | 🟡 Verified locally |
-| P77.4  | Reconcile exemptions, gaps, redistribution and remaining midyear target against source versions.             | L    | P77.3          | EXP-37, BIL-35       | 🟡 Verified locally |
-| P77.5  | Compare up to three alternatives beside current rates and show missing inputs on Budget.                     | M    | P77.4          | EXP-38, DESIGN 12.35 | 🟡 Verified locally |
-| P77.6  | Exercise arithmetic, permissions, competing edits and approved budget revisions.                             | M    | P77.5          | EXP-37–38, BIL-35    | 🟡 Verified locally |
-| P77.7  | Verify A with no changes to charges, estimates, cash or issued bills.                                        | M    | P77.6          | D-116                | 🟡 Verified locally |
-| P77.8  | Record approval and freeze the version; confirm separate future charge mappings and dates.                   | L    | P77.7          | BIL-36               | 🟡 Verified locally |
-| P77.9  | Record scoped in-app announcement or external attestation, coverage and invalidation.                        | L    | P77.8          | BIL-37               | 🟡 Verified locally |
-| P77.10 | Apply the same dated calculation to preview, estimate and generation; revalidate month, coverage and source. | L    | P77.9          | BIL-22–23, BIL-36–38 | 🟡 Verified locally |
-| P77.11 | Manage partially billed months, replacements, expiry, renewal and explicit return to normal.                 | L    | P77.10         | BIL-38               | 🟡 Verified locally |
-| P77.12 | Show each authorised household its breakdown with the bill and permitted year-end actuals.                   | M    | P77.10         | BIL-37, EXP-35       | 🟡 Verified locally |
-| P77.13 | Test privacy, changed eligibility, stale transfers, interrupted runs and unchanged unrelated charges.        | M    | P77.11, P77.12 | BIL-35–38            | 🟡 Verified locally |
-| P77.14 | Verify B end to end with both communication paths, expiry and ordinary legacy billing.                       | M    | P77.13         | D-116, DESIGN 12.35  | 🟡 Verified locally |
+| ID     | Task                                                                                                         | Size | Depends on     | Sources              | Status            |
+| ------ | ------------------------------------------------------------------------------------------------------------ | ---- | -------------- | -------------------- | ----------------- |
+| P77.1  | Classify approved heads and validate reserves, offsets, funded exemptions and unused surplus once.           | L    | None           | EXP-37, M48          | 🟠 On Beta/TestDB |
+| P77.2  | Save named alternatives and revisions; support equal, area, mixed, custom and percentage inputs.             | L    | P77.1          | EXP-38, BIL-1        | 🟠 On Beta/TestDB |
+| P77.3  | Allocate across selected unbilled months and eligible units, balancing rounding transparently.               | L    | P77.2          | BIL-35, BIL-22       | 🟠 On Beta/TestDB |
+| P77.4  | Reconcile exemptions, gaps, redistribution and remaining midyear target against source versions.             | L    | P77.3          | EXP-37, BIL-35       | 🟠 On Beta/TestDB |
+| P77.5  | Compare up to three alternatives beside current rates and show missing inputs on Budget.                     | M    | P77.4          | EXP-38, DESIGN 12.35 | 🟠 On Beta/TestDB |
+| P77.6  | Exercise arithmetic, permissions, competing edits and approved budget revisions.                             | M    | P77.5          | EXP-37–38, BIL-35    | 🟠 On Beta/TestDB |
+| P77.7  | Verify A with no changes to charges, estimates, cash or issued bills.                                        | M    | P77.6          | D-116                | 🟠 On Beta/TestDB |
+| P77.8  | Record approval and freeze the version; confirm separate future charge mappings and dates.                   | L    | P77.7          | BIL-36               | 🟠 On Beta/TestDB |
+| P77.9  | Record scoped in-app announcement or external attestation, coverage and invalidation.                        | L    | P77.8          | BIL-37               | 🟠 On Beta/TestDB |
+| P77.10 | Apply the same dated calculation to preview, estimate and generation; revalidate month, coverage and source. | L    | P77.9          | BIL-22–23, BIL-36–38 | 🟠 On Beta/TestDB |
+| P77.11 | Manage partially billed months, replacements, expiry, renewal and explicit return to normal.                 | L    | P77.10         | BIL-38               | 🟠 On Beta/TestDB |
+| P77.12 | Show each authorised household its breakdown with the bill and permitted year-end actuals.                   | M    | P77.10         | BIL-37, EXP-35       | 🟠 On Beta/TestDB |
+| P77.13 | Test privacy, changed eligibility, stale transfers, interrupted runs and unchanged unrelated charges.        | M    | P77.11, P77.12 | BIL-35–38            | 🟠 On Beta/TestDB |
+| P77.14 | Verify B end to end with both communication paths, expiry and ordinary legacy billing.                       | M    | P77.13         | D-116, DESIGN 12.35  | 🟠 On Beta/TestDB |
 
 **Status notes:** P77A and P77B passed focused exact-arithmetic unit tests, disposable PostgreSQL scenarios and focused browser journeys, then the local application gate. Approval, transfer, communication and manual generation remain separate. Hosted migration, beta, release and owner acceptance remain separate; no P78 work started.
 
@@ -5015,34 +5015,34 @@ Three independent draft reviews informed the owner choices. P78–P80 A–C are 
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 Verified locally.** [D-118: Bank review](./PRD.md#d-118). **Goal:** explain every difference between bank and books without guessing which household paid. **Prerequisites:** existing Accounts, reconciliation, funds and statements. A (1–7) 19 blocks / 114 hours; B (8–13) 16 / 96; C (14–20) 18 / 108. **7 M, 13 L = 53 blocks / 318 focused hours.**
+**Status: 🟠 On Beta/TestDB.** [D-118: Bank review](./PRD.md#d-118). **Goal:** explain every difference between bank and books without guessing which household paid. **Prerequisites:** existing Accounts, reconciliation, funds and statements. A (1–7) 19 blocks / 114 hours; B (8–13) 16 / 96; C (14–20) 18 / 108. **7 M, 13 L = 53 blocks / 318 focused hours.**
 
 **Alternatives considered:** CSV alone excludes many bank customers. Read selectable text locally with [Mozilla PDF.js](https://github.com/mozilla/pdf.js) (`pdfjs-dist`, Apache-2.0, Mozilla/community maintained). Existing `pdf-lib` [cannot extract ordinary page text or handle encryption](https://github.com/Hopding/pdf-lib#limitations). Load only on demand, bundle a matching local worker, maintain security updates. No OCR, third-party conversion, bank credentials, native spreadsheet import, automatic matching or new accounting system.
 
-| ID     | Task                                                                                                      | Size | Depends on    | Sources             | Status              |
-| ------ | --------------------------------------------------------------------------------------------------------- | ---- | ------------- | ------------------- | ------------------- |
-| P78.1  | Extend statement intake with account layouts, confirmed batch metadata and row identities.                | L    | None          | EXP-9, EXP-39       | 🟡 Verified locally |
-| P78.2  | Map CSV columns, dates, debit/credit or signed amounts and show a sample.                                 | M    | P78.1         | EXP-39, CSV         | 🟡 Verified locally |
-| P78.3  | Read local text PDFs and encrypted statements page by page with private password handling.                | L    | P78.1         | EXP-39              | 🟡 Verified locally |
-| P78.4  | Align columns, flag uncertain rows and reconcile all PDF pages and control balances before exclusions.    | L    | P78.3         | EXP-40              | 🟡 Verified locally |
-| P78.5  | Compare exact replays, verified transaction IDs and ambiguous duplicates, including manual rows.          | L    | P78.2, P78.4  | EXP-40, M24         | 🟡 Verified locally |
-| P78.6  | Confirm selected rows atomically, preserve exclusions as totals and support later completion.             | L    | P78.5         | EXP-40              | 🟡 Verified locally |
-| P78.7  | Verify A privacy, limits, stale month locks, wrong passwords, scans and interrupted imports.              | M    | P78.6         | D-118, DESIGN 12.36 | 🟡 Verified locally |
-| P78.8  | Represent legacy matches once and calculate remaining money on both sides.                                | L    | P78.7         | EXP-9, EXP-41       | 🟡 Verified locally |
-| P78.9  | Suggest exact candidates; explain ties and ambiguous same-amount payments.                                | M    | P78.8         | EXP-41              | 🟡 Verified locally |
-| P78.10 | Confirm partial and grouped allocations under ordered locks; reject reuse, wrong direction or account.    | L    | P78.8         | EXP-41              | 🟡 Verified locally |
-| P78.11 | Undo links with reasons and retain evidence of post-close matches without changing books.                 | L    | P78.10        | EXP-41–42           | 🟡 Verified locally |
-| P78.12 | Show remainders, age and exceptions, prefill existing income/expense forms and match only posted results. | L    | P78.9, P78.11 | EXP-42, EXP-6       | 🟡 Verified locally |
-| P78.13 | Verify B legacy/manual paths, simultaneous allocation, reversal and month crossing.                       | M    | P78.12        | EXP-41–42           | 🟡 Verified locally |
-| P78.14 | Build multi-account exception view, including cash counts, funds, advances and unresolved suppliers.      | L    | P78.13        | EXP-43, EXP-36      | 🟡 Verified locally |
-| P78.15 | Snapshot the month, require explanations and preserve close/reopen history at the existing lock.          | L    | P78.14        | EXP-43, OP036–039   | 🟡 Verified locally |
-| P78.16 | Review April–March and next openings; invalidate affected reviews after reopening.                        | L    | P78.15        | EXP-44, M50         | 🟡 Verified locally |
-| P78.17 | Export versioned private PDF and CSV schedules with voucher index; screen committee totals.               | L    | P78.16        | EXP-45, M28         | 🟡 Verified locally |
-| P78.18 | Preview, publish and withdraw approved resident totals under Budget sharing.                              | M    | P78.17        | EXP-35, EXP-45      | 🟡 Verified locally |
-| P78.19 | Test failed and disabled sources, restricted exports, redaction and historical reproduction.              | M    | P78.18        | EXP-43–45           | 🟡 Verified locally |
-| P78.20 | Verify C across multiple accounts, part-years, later evidence, reopening and republishing.                | M    | P78.19        | D-118               | 🟡 Verified locally |
+| ID     | Task                                                                                                      | Size | Depends on    | Sources             | Status            |
+| ------ | --------------------------------------------------------------------------------------------------------- | ---- | ------------- | ------------------- | ----------------- |
+| P78.1  | Extend statement intake with account layouts, confirmed batch metadata and row identities.                | L    | None          | EXP-9, EXP-39       | 🟠 On Beta/TestDB |
+| P78.2  | Map CSV columns, dates, debit/credit or signed amounts and show a sample.                                 | M    | P78.1         | EXP-39, CSV         | 🟠 On Beta/TestDB |
+| P78.3  | Read local text PDFs and encrypted statements page by page with private password handling.                | L    | P78.1         | EXP-39              | 🟠 On Beta/TestDB |
+| P78.4  | Align columns, flag uncertain rows and reconcile all PDF pages and control balances before exclusions.    | L    | P78.3         | EXP-40              | 🟠 On Beta/TestDB |
+| P78.5  | Compare exact replays, verified transaction IDs and ambiguous duplicates, including manual rows.          | L    | P78.2, P78.4  | EXP-40, M24         | 🟠 On Beta/TestDB |
+| P78.6  | Confirm selected rows atomically, preserve exclusions as totals and support later completion.             | L    | P78.5         | EXP-40              | 🟠 On Beta/TestDB |
+| P78.7  | Verify A privacy, limits, stale month locks, wrong passwords, scans and interrupted imports.              | M    | P78.6         | D-118, DESIGN 12.36 | 🟠 On Beta/TestDB |
+| P78.8  | Represent legacy matches once and calculate remaining money on both sides.                                | L    | P78.7         | EXP-9, EXP-41       | 🟠 On Beta/TestDB |
+| P78.9  | Suggest exact candidates; explain ties and ambiguous same-amount payments.                                | M    | P78.8         | EXP-41              | 🟠 On Beta/TestDB |
+| P78.10 | Confirm partial and grouped allocations under ordered locks; reject reuse, wrong direction or account.    | L    | P78.8         | EXP-41              | 🟠 On Beta/TestDB |
+| P78.11 | Undo links with reasons and retain evidence of post-close matches without changing books.                 | L    | P78.10        | EXP-41–42           | 🟠 On Beta/TestDB |
+| P78.12 | Show remainders, age and exceptions, prefill existing income/expense forms and match only posted results. | L    | P78.9, P78.11 | EXP-42, EXP-6       | 🟠 On Beta/TestDB |
+| P78.13 | Verify B legacy/manual paths, simultaneous allocation, reversal and month crossing.                       | M    | P78.12        | EXP-41–42           | 🟠 On Beta/TestDB |
+| P78.14 | Build multi-account exception view, including cash counts, funds, advances and unresolved suppliers.      | L    | P78.13        | EXP-43, EXP-36      | 🟠 On Beta/TestDB |
+| P78.15 | Snapshot the month, require explanations and preserve close/reopen history at the existing lock.          | L    | P78.14        | EXP-43, OP036–039   | 🟠 On Beta/TestDB |
+| P78.16 | Review April–March and next openings; invalidate affected reviews after reopening.                        | L    | P78.15        | EXP-44, M50         | 🟠 On Beta/TestDB |
+| P78.17 | Export versioned private PDF and CSV schedules with voucher index; screen committee totals.               | L    | P78.16        | EXP-45, M28         | 🟠 On Beta/TestDB |
+| P78.18 | Preview, publish and withdraw approved resident totals under Budget sharing.                              | M    | P78.17        | EXP-35, EXP-45      | 🟠 On Beta/TestDB |
+| P78.19 | Test failed and disabled sources, restricted exports, redaction and historical reproduction.              | M    | P78.18        | EXP-43–45           | 🟠 On Beta/TestDB |
+| P78.20 | Verify C across multiple accounts, part-years, later evidence, reopening and republishing.                | M    | P78.19        | D-118               | 🟠 On Beta/TestDB |
 
-**Status notes:** P78: A–C passed focused unit tests, three disposable PostgreSQL scenarios, the existing expense database suite and a focused mobile/desktop Playwright plus axe journey. `npm run check` and `npm run build` passed on 2026-12-19. No hosted migration, commit, push, beta, release or owner acceptance occurred.
+**Status notes:** P78 A–C passed focused unit tests, disposable PostgreSQL and expense database suites plus focused mobile/desktop Playwright and axe journeys. `npm run check`, `npm run build`, PR #45 and the hosted TestDB rollout passed. Release and owner acceptance remain separate.
 
 **Flow:** local statement → reviewed minimal fields → admin confirmation into EXP-9 → suggested and confirmed evidence links → exception list → versioned close → separate optional publication.
 
@@ -5061,29 +5061,29 @@ Three independent draft reviews informed the owner choices. P78–P80 A–C are 
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 Verified locally.** [D-119: Household transition](./PRD.md#d-119). **Goal:** make unfinished obligations visible without transferring private history. **Prerequisites:** P18 moves, P36 unit records and handovers, P51 transfers, P52 tenancy checks. A (1–7) 19 blocks / 114 hours; B (8–12) 13 / 78; C (13–15) 8 / 48. **5 M, 10 L = 40 blocks / 240 focused hours.**
+**Status: 🟠 On Beta/TestDB.** [D-119: Household transition](./PRD.md#d-119). **Goal:** make unfinished obligations visible without transferring private history. **Prerequisites:** P18 moves, P36 unit records and handovers, P51 transfers, P52 tenancy checks. A (1–7) 19 blocks / 114 hours; B (8–12) 13 / 78; C (13–15) 8 / 48. **5 M, 10 L = 40 blocks / 240 focused hours.**
 
 **Alternatives considered:** do not combine sale paperwork with granting access, force a meeting for every society, or make a certificate permission to sell. [Maharashtra's model bye-laws](https://sahakarayukta.maharashtra.gov.in/SITE/PDF/Rules_Acts_Bylaws/Model_Bye_Laws_of_Coop_Housing_Society_New_Flatowner_Type_%282-9-14%29%20%281%29.pdf) illustrate the distinction, not a universal rule. Keep the internal checklist separate from actual completion and certificate issue.
 
-| ID     | Task                                                                                                       | Size | Depends on   | Sources                 | Status              |
-| ------ | ---------------------------------------------------------------------------------------------------------- | ---- | ------------ | ----------------------- | ------------------- |
-| P79.1  | Bind move reviews to the right occupancy, parties, handover and live source permissions.                   | L    | None         | TEN-14, CORE-32         | 🟡 Verified locally |
-| P79.2  | Assemble move-in evidence, physical condition, keys, slots and approved readings.                          | L    | P79.1        | TEN-2, TEN-14           | 🟡 Verified locally |
-| P79.3  | Check move-out obligations, source availability, dues, shared links and private items.                     | L    | P79.1        | TEN-14, TEN-9           | 🟡 Verified locally |
-| P79.4  | Create reasoned admin follow-ups with owner and date alongside existing completion checks.                 | L    | P79.2, P79.3 | TEN-15, OP067           | 🟡 Verified locally |
-| P79.5  | Deliver due and overdue reminders and show reassignment without a Duties dependency.                       | M    | P79.4        | TEN-15                  | 🟡 Verified locally |
-| P79.6  | Add scoped move summaries and selected handover acknowledgements, including offline reference.             | L    | P79.4        | TEN-15–16, DESIGN 12.37 | 🟡 Verified locally |
-| P79.7  | Verify A turnover, consent loss, disabled modules, live dues races and reminder retries.                   | M    | P79.5, P79.6 | TEN-14–16               | 🟡 Verified locally |
-| P79.8  | Freeze formal or record-only mode and internal NOC requirement on new transfer cases.                      | L    | P79.7        | TEN-17, TEN-8           | 🟡 Verified locally |
-| P79.9  | Compare parties to actual Core ownership, preserving tenants, co-owners and unresolved mismatches.         | L    | P79.8        | TEN-18, CORE-30, M51    | 🟡 Verified locally |
-| P79.10 | Separate case completion, certificate issue, final checklist and ownership update; recheck stale evidence. | L    | P79.9        | TEN-9–11, TEN-18        | 🟡 Verified locally |
-| P79.11 | Show remaining actions, dated NOC outcomes and party-specific acknowledgement on Transfers.                | M    | P79.10       | TEN-16–18               | 🟡 Verified locally |
-| P79.12 | Verify B sale with retained tenant, absent buyer, changed dues and attempted mode bypass.                  | M    | P79.11       | D-119, OP068            | 🟡 Verified locally |
-| P79.13 | Submit a same-tenant renewal and new agreement, validate dates, record both parties' confirmation.         | L    | P79.1        | TEN-19, TEN-2           | 🟡 Verified locally |
-| P79.14 | Review and approve renewals, retain prior evidence and refresh reminders without changing occupancy.       | L    | P79.13       | TEN-19, TEN-5           | 🟡 Verified locally |
-| P79.15 | Verify C concurrent departure, changed owner, rejected renewal and original agreement visibility.          | M    | P79.14       | TEN-19                  | 🟡 Verified locally |
+| ID     | Task                                                                                                       | Size | Depends on   | Sources                 | Status            |
+| ------ | ---------------------------------------------------------------------------------------------------------- | ---- | ------------ | ----------------------- | ----------------- |
+| P79.1  | Bind move reviews to the right occupancy, parties, handover and live source permissions.                   | L    | None         | TEN-14, CORE-32         | 🟠 On Beta/TestDB |
+| P79.2  | Assemble move-in evidence, physical condition, keys, slots and approved readings.                          | L    | P79.1        | TEN-2, TEN-14           | 🟠 On Beta/TestDB |
+| P79.3  | Check move-out obligations, source availability, dues, shared links and private items.                     | L    | P79.1        | TEN-14, TEN-9           | 🟠 On Beta/TestDB |
+| P79.4  | Create reasoned admin follow-ups with owner and date alongside existing completion checks.                 | L    | P79.2, P79.3 | TEN-15, OP067           | 🟠 On Beta/TestDB |
+| P79.5  | Deliver due and overdue reminders and show reassignment without a Duties dependency.                       | M    | P79.4        | TEN-15                  | 🟠 On Beta/TestDB |
+| P79.6  | Add scoped move summaries and selected handover acknowledgements, including offline reference.             | L    | P79.4        | TEN-15–16, DESIGN 12.37 | 🟠 On Beta/TestDB |
+| P79.7  | Verify A turnover, consent loss, disabled modules, live dues races and reminder retries.                   | M    | P79.5, P79.6 | TEN-14–16               | 🟠 On Beta/TestDB |
+| P79.8  | Freeze formal or record-only mode and internal NOC requirement on new transfer cases.                      | L    | P79.7        | TEN-17, TEN-8           | 🟠 On Beta/TestDB |
+| P79.9  | Compare parties to actual Core ownership, preserving tenants, co-owners and unresolved mismatches.         | L    | P79.8        | TEN-18, CORE-30, M51    | 🟠 On Beta/TestDB |
+| P79.10 | Separate case completion, certificate issue, final checklist and ownership update; recheck stale evidence. | L    | P79.9        | TEN-9–11, TEN-18        | 🟠 On Beta/TestDB |
+| P79.11 | Show remaining actions, dated NOC outcomes and party-specific acknowledgement on Transfers.                | M    | P79.10       | TEN-16–18               | 🟠 On Beta/TestDB |
+| P79.12 | Verify B sale with retained tenant, absent buyer, changed dues and attempted mode bypass.                  | M    | P79.11       | D-119, OP068            | 🟠 On Beta/TestDB |
+| P79.13 | Submit a same-tenant renewal and new agreement, validate dates, record both parties' confirmation.         | L    | P79.1        | TEN-19, TEN-2           | 🟠 On Beta/TestDB |
+| P79.14 | Review and approve renewals, retain prior evidence and refresh reminders without changing occupancy.       | L    | P79.13       | TEN-19, TEN-5           | 🟠 On Beta/TestDB |
+| P79.15 | Verify C concurrent departure, changed owner, rejected renewal and original agreement visibility.          | M    | P79.14       | TEN-19                  | 🟠 On Beta/TestDB |
 
-**Status notes:** P79 A–C passed focused unit tests, disposable PostgreSQL scenarios including existing Tenancy/Structure/Delivery/Staff/retention suites, focused mobile/desktop Playwright plus axe journeys, then `npm run check` and `npm run build` on 2026-12-19. No hosted migration, commit, push, beta, release or owner acceptance occurred. P80 was not started.
+**Status notes:** P79 A–C passed focused unit tests, disposable PostgreSQL scenarios including existing Tenancy/Structure/Delivery/Staff/retention suites, focused mobile/desktop Playwright plus axe journeys, then `npm run check`, `npm run build`, PR #45 and the hosted TestDB rollout. Release and owner acceptance remain separate.
 
 **Flow:** authorised live review → existing move completion or society record → assigned follow-ups and separate access comparison → internal handover summary. Renewal → matching tenant and owner confirmations → admin approval → update agreement dates only.
 
@@ -5102,32 +5102,32 @@ Three independent draft reviews informed the owner choices. P78–P80 A–C are 
 
 [Back to phase overview](#overview-connected)
 
-**Status: 🟡 Verified locally.** [D-120: Certificates and renovation](./PRD.md#d-120). **Goal:** request a document privately or manage work from permission to inspection. **Prerequisites:** P18/P51 private files and numbering, P5 where enabled. A (1–7) 19 blocks / 114 hours; B (8–13) 16 / 96; C (14–18) 14 / 84. **5 M, 13 L = 49 blocks / 294 focused hours.**
+**Status: 🟠 On Beta/TestDB.** [D-120: Certificates and renovation](./PRD.md#d-120). **Goal:** request a document privately or manage work from permission to inspection. **Prerequisites:** P18/P51 private files and numbering, P5 where enabled. A (1–7) 19 blocks / 114 hours; B (8–13) 16 / 96; C (14–18) 14 / 84. **5 M, 13 L = 49 blocks / 294 focused hours.**
 
 **Alternatives considered:** a downloadable CORE-25 letter lacks an immutable issue record. Extend Tenancy and its private certificate controls rather than a public lookup, another register or wider P19 access. A single reusable contractor pass risks admission after suspension. Use revocable individual visits. Separate payment responsibility from permission to alter property.
 
-| ID     | Task                                                                                                        | Size | Depends on     | Sources                 | Status              |
-| ------ | ----------------------------------------------------------------------------------------------------------- | ---- | -------------- | ----------------------- | ------------------- |
-| P80.1  | Version purpose, permitted applicants, required evidence and expiry with restricted Other.                  | L    | None           | TEN-20, M55             | 🟡 Verified locally |
-| P80.2  | Submit private applications and authorised evidence with retention and eligibility checks.                  | L    | P80.1          | TEN-21                  | 🟡 Verified locally |
-| P80.3  | Request missing details, withdraw, refuse, review once per refusal and resubmit with history.               | L    | P80.2          | TEN-21                  | 🟡 Verified locally |
-| P80.4  | Issue attested numbered PDFs, separate address, status, clearance and existing move NOCs.                   | L    | P80.3          | TEN-10, TEN-22          | 🟡 Verified locally |
-| P80.5  | Add dated expiry, reasoned revocation, replacement chains and private access rechecks.                      | L    | P80.4          | TEN-23                  | 🟡 Verified locally |
-| P80.6  | Deliver request, review, preview and document views with limited committee status.                          | M    | P80.5          | DESIGN 12.38, TEN-20–23 | 🟡 Verified locally |
-| P80.7  | Verify A legacy NOCs, stale dues, interrupted issue, role changes, disputes and cleanup.                    | M    | P80.6          | D-120                   | 🟡 Verified locally |
-| P80.8  | Capture scope, payer shares, owner notification or consent, work evidence and tenant schedule confirmation. | L    | P80.7          | TEN-24                  | 🟡 Verified locally |
-| P80.9  | Enforce local hours, exclusions, dated exceptions, pre-check, issue, extension, pause and resume.           | L    | P80.8          | TEN-25, OP077           | 🟡 Verified locally |
-| P80.10 | Approve roster and create bounded batches of one-use passes for eligible workers.                           | L    | P80.9          | VIS-5, VIS-13           | 🟡 Verified locally |
-| P80.11 | Recheck at the gate, invalidate stale passes on every relevant change and preserve checkout.                | L    | P80.10         | VIS-13, TEN-25          | 🟡 Verified locally |
-| P80.12 | Deliver permit, roster and narrow gate and supervisor views, showing manual handling if Visitor is off.     | M    | P80.11         | DESIGN 12.38, VIS-12    | 🟡 Verified locally |
-| P80.13 | Verify B suspension races, payer changes, tenant turnover, substituted workers and stricter hours.          | M    | P80.12         | TEN-24–25, VIS-13       | 🟡 Verified locally |
-| P80.14 | Compare before/after condition and assign outstanding corrective work and rechecks.                         | L    | P80.13         | TEN-26                  | 🟡 Verified locally |
-| P80.15 | Resolve disputes and close work explicitly, separately from expiry or settlement.                           | L    | P80.14         | TEN-26                  | 🟡 Verified locally |
-| P80.16 | Record external receipts, authorised retention and refunds with evidence and remaining balance.             | L    | P80.13         | TEN-27                  | 🟡 Verified locally |
-| P80.17 | Deliver private inspection, dispute and deposit history with independent outstanding states.                | L    | P80.15, P80.16 | TEN-26–27               | 🟡 Verified locally |
-| P80.18 | Verify C unresolved damage, expired visits, refund races, closure and file cleanup.                         | M    | P80.17         | D-120                   | 🟡 Verified locally |
+| ID     | Task                                                                                                        | Size | Depends on     | Sources                 | Status            |
+| ------ | ----------------------------------------------------------------------------------------------------------- | ---- | -------------- | ----------------------- | ----------------- |
+| P80.1  | Version purpose, permitted applicants, required evidence and expiry with restricted Other.                  | L    | None           | TEN-20, M55             | 🟠 On Beta/TestDB |
+| P80.2  | Submit private applications and authorised evidence with retention and eligibility checks.                  | L    | P80.1          | TEN-21                  | 🟠 On Beta/TestDB |
+| P80.3  | Request missing details, withdraw, refuse, review once per refusal and resubmit with history.               | L    | P80.2          | TEN-21                  | 🟠 On Beta/TestDB |
+| P80.4  | Issue attested numbered PDFs, separate address, status, clearance and existing move NOCs.                   | L    | P80.3          | TEN-10, TEN-22          | 🟠 On Beta/TestDB |
+| P80.5  | Add dated expiry, reasoned revocation, replacement chains and private access rechecks.                      | L    | P80.4          | TEN-23                  | 🟠 On Beta/TestDB |
+| P80.6  | Deliver request, review, preview and document views with limited committee status.                          | M    | P80.5          | DESIGN 12.38, TEN-20–23 | 🟠 On Beta/TestDB |
+| P80.7  | Verify A legacy NOCs, stale dues, interrupted issue, role changes, disputes and cleanup.                    | M    | P80.6          | D-120                   | 🟠 On Beta/TestDB |
+| P80.8  | Capture scope, payer shares, owner notification or consent, work evidence and tenant schedule confirmation. | L    | P80.7          | TEN-24                  | 🟠 On Beta/TestDB |
+| P80.9  | Enforce local hours, exclusions, dated exceptions, pre-check, issue, extension, pause and resume.           | L    | P80.8          | TEN-25, OP077           | 🟠 On Beta/TestDB |
+| P80.10 | Approve roster and create bounded batches of one-use passes for eligible workers.                           | L    | P80.9          | VIS-5, VIS-13           | 🟠 On Beta/TestDB |
+| P80.11 | Recheck at the gate, invalidate stale passes on every relevant change and preserve checkout.                | L    | P80.10         | VIS-13, TEN-25          | 🟠 On Beta/TestDB |
+| P80.12 | Deliver permit, roster and narrow gate and supervisor views, showing manual handling if Visitor is off.     | M    | P80.11         | DESIGN 12.38, VIS-12    | 🟠 On Beta/TestDB |
+| P80.13 | Verify B suspension races, payer changes, tenant turnover, substituted workers and stricter hours.          | M    | P80.12         | TEN-24–25, VIS-13       | 🟠 On Beta/TestDB |
+| P80.14 | Compare before/after condition and assign outstanding corrective work and rechecks.                         | L    | P80.13         | TEN-26                  | 🟠 On Beta/TestDB |
+| P80.15 | Resolve disputes and close work explicitly, separately from expiry or settlement.                           | L    | P80.14         | TEN-26                  | 🟠 On Beta/TestDB |
+| P80.16 | Record external receipts, authorised retention and refunds with evidence and remaining balance.             | L    | P80.13         | TEN-27                  | 🟠 On Beta/TestDB |
+| P80.17 | Deliver private inspection, dispute and deposit history with independent outstanding states.                | L    | P80.15, P80.16 | TEN-26–27               | 🟠 On Beta/TestDB |
+| P80.18 | Verify C unresolved damage, expired visits, refund races, closure and file cleanup.                         | M    | P80.17         | D-120                   | 🟠 On Beta/TestDB |
 
-**Status notes:** P80 A–C passed focused unit and disposable PostgreSQL scenarios, regenerated database types, focused mobile/desktop Playwright plus axe journeys, then the local application gate. No hosted migration, commit, push, beta, release or owner acceptance occurred.
+**Status notes:** P80 A–C passed focused unit and disposable PostgreSQL scenarios, regenerated database types, focused mobile/desktop Playwright plus axe journeys, the local application gate, PR #45 and the hosted TestDB rollout. Release and owner acceptance remain separate.
 
 **Flow:** eligible applicant → private evidence and decision → immutable issue. For renovation: payer and schedule confirmation → pre-check and dated permit → guarded visits → inspection and corrective review → work outcome, with external deposit evidence tracked separately.
 
@@ -5679,12 +5679,7 @@ The audit is not build, hosted access or release approval and does not change ex
 
 # Current Next Steps
 
-- **[P72](#p72):** 🟡 Verified locally. No hosted migration, beta deployment, owner acceptance or release is implied.
-- **[P73](#p73):** 🟡 Verified locally. No hosted migration, beta deployment, owner acceptance or release is implied.
-- **[P74](#p74):** ⬜ Planned. Build only after separate work starts. Follow its [local gate and release boundaries](#p72-build-boundaries); no automatic start.
-- **[P75](#p75), [P76](#p76), [P77](#p77), [P78](#p78):** 🟡 Verified locally. P78 completed A–C with PDF.js and a local worker; no hosted migration, commit, push, beta or owner acceptance occurred.
-- **[P79](#p79):** 🟡 Verified locally. A–C completed; no hosted migration, beta deployment, owner acceptance or release is implied.
-- **[P80](#p80):** 🟡 Verified locally. A–C are complete locally; hosted rollout and owner acceptance remain separate. P81–P86 remain comparison briefs.
+- **[P72](#p72)–[P80](#p80):** 🟠 On Beta/TestDB. PR #45 passed checks, all four database shards, all four e2e shards, CodeQL and `release-path`; 292/292 local and TestDB migration versions match; beta health and security headers passed. Owner UAT, signed-in per-module checks, Sentry/daily-job observation, `main` promotion and acceptance remain separate. P81–P86 remain comparison briefs.
 - **[P69 — Society Operations Calendar](#p69):** 🟠 On Beta/TestDB, default off. PR #44 and the hosted migrations are green. Owner UAT, `main` promotion and real-society enablement remain separate. Competitor migration remains deferred.
 - **[P70 — Gate and parcel custody](#p70):** 🟠 On Beta/TestDB, default off. PR #44, all CI shards and the TestDB migration checks are green. Owner UAT, `main` promotion and activation remain separate. P69 is independent.
 - **[P71 — Staff cover and inspection follow-up](#p71):** 🟠 On Beta/TestDB. Staff and Daily Checks use existing module switches; the Duties connection is optional. Owner UAT and `main` promotion remain separate. [Away Mode](#future-away-mode) is not a P71 prerequisite.
