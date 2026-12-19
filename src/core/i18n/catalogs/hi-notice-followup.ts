@@ -119,7 +119,7 @@ export const HI_NOTICE_FOLLOWUP = {
   'Checked {date}, needs attention': '{date} को जाँचा, ध्यान चाहिए',
   'Check is stale': 'जाँच पुरानी है',
   Checked: 'जाँचा',
-  'Needs attention': 'ध्यान चाहिए',
+  'Needs attention': 'ध्यान देने योग्य',
   Passed: 'पास',
   'Society fallback procedure': 'समिति की वैकल्पिक प्रक्रिया',
   'Last checked {date}: {result}': 'अंतिम जाँच {date}: {result}',

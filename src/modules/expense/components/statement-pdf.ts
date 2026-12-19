@@ -87,7 +87,7 @@ export async function extractStatementPdf(
     if (rows.length === 0)
       throw new StatementPdfError(
         'unsupported',
-        'No selectable transaction lines were found. Use CSV or enter the rows manually.',
+        'The selectable text in this PDF could not be read. Use CSV or enter the rows manually.',
       );
     return { pageCount: document.numPages, pages, rows };
   } catch (error) {

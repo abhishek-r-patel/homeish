@@ -60,7 +60,7 @@ test('manager publishes a pinned block notice that tops the board', async ({
   await page.setViewportSize({ width: 390, height: 900 });
   await expect(page.getByText('Will reach 6 people in 4 flats')).toBeVisible();
 
-  await page.getByLabel('Title').fill('Lift maintenance');
+  await page.getByLabel('Title', { exact: true }).fill('Lift maintenance');
   await page
     .getByLabel('Notice', { exact: true })
     .fill('The lifts in your block will be serviced on Saturday.');
@@ -112,7 +112,7 @@ test('manager saves a draft, schedules a notice and keeps planning details priva
     .getByRole('region', { name: 'Current notices' })
     .locator('li');
 
-  await page.getByLabel('Title').fill('Garden clean-up');
+  await page.getByLabel('Title', { exact: true }).fill('Garden clean-up');
   await page
     .getByLabel('Notice', { exact: true })
     .fill('Volunteers meet at the garden gate.');
