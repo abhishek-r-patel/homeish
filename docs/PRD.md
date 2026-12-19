@@ -1200,7 +1200,7 @@ New customer support tickets start only in the signed-in Homeish app. The public
 
 ### Connected workflows: current local availability and accepted plans
 
-These requirements extend existing modules, not subscription plans or roles. P72–P73 are implemented and verified locally on the feature branch, not on beta/TestDB, `main` or production. P74–P80 remain future plans. The proposed financial operations below are not current payment authority. See [delivery order and estimates](./IMPLEMENTATION_PLAN.md#overview-connected).
+These requirements extend existing modules, not subscription plans or roles. P72–P80 are implemented and verified locally on the feature branch, not on beta/TestDB, `main` or production. The proposed financial operations below are not current payment authority. See [delivery order and estimates](./IMPLEMENTATION_PLAN.md#overview-connected).
 
 <a id="prd-important-communications"></a>
 
@@ -2386,7 +2386,7 @@ Guard gate and SOS stay unchanged. Other form-dialog candidates, wide-screen sid
 
 **<a id="d-119"></a>D-119 — Household changes without automatic ownership (planning approved 2026-12-18; P79 implemented and verified locally 2026-12-19).** [P79](./IMPLEMENTATION_PLAN.md#p79) selects [TEN-14–19](#prd-household-transition). Extend [D-78](#d-78) with an optional society-wide record-only process for new cases. Keep formal processing as default, conditional evidence, actual move and Core ownership separate. A required final NOC affects only the internal checklist. Local verification does not imply hosted migration, beta deployment, release or owner acceptance.
 
-**<a id="d-120"></a>D-120 — Private certificates and work permits (planning approved 2026-12-18).** [P80](./IMPLEMENTATION_PLAN.md#p80) selects [TEN-20–27 and VIS-13](#prd-certificate-permit). Reuse numbered issue and normal gate controls. Tenant-funded renovation requires owner notification, not payment consent. Work authority, payer agreement, access, closure and external settlement are separate. D-118–120 do not authorise implementation, installation, hosted changes or release.
+**<a id="d-120"></a>D-120 — Private certificates and work permits (planning approved 2026-12-18; implemented and verified locally 2026-12-19).** [P80](./IMPLEMENTATION_PLAN.md#p80) selects [TEN-20–27 and VIS-13](#prd-certificate-permit). Reuse numbered issue and normal gate controls. Tenant-funded renovation requires owner notification, not payment consent. Work authority, payer agreement, access, closure and external settlement are separate. Local verification does not authorise hosted migration, beta deployment, release or owner acceptance.
 
 ## 18. Glossary
 
@@ -2397,6 +2397,3 @@ Guard gate and SOS stay unchanged. Other form-dialog candidates, wide-screen sid
 - **AMC**: Annual Maintenance Contract.
 - **Module**: independently enableable feature area.
 - **Reference ID**: code shown on an error to find its log entry.
-
-
-

@@ -1327,7 +1327,7 @@ Use existing pages and Server Actions, no new public endpoint. See [slice gates]
 
 <a id="api-close-transition"></a>
 
-### 5.43–5.45 Bank close, household changes and permits (P78–P79 verified locally; P80 planned)
+### 5.43–5.45 Bank close, household changes and permits (P78–P80 verified locally)
 
 Use existing pages, actions, export endpoint and private file flow. Apply [data boundaries](./DATABASE.md#db-close-transition), authenticated context, live society/module/role and source checks, and writable state for changes. Validate on the server, recompute amounts and recheck versions under lock. Mutations take a stable request ID; exact retries return the saved outcome. No direct access to raw drafts, file paths or private decisions from a wider role.
 
@@ -1345,7 +1345,7 @@ Use existing pages, actions, export endpoint and private file flow. Apply [data 
 - Extend existing settings and case operations with frozen admin-selected mode and checklist rule. `tenancy.recordOwnershipReport` requires `tenancy:manage`, a record-only case, actual date, document reference and attestation. `tenancy.compareOwnership` compares verified party links and current Core data without writes. `tenancy.finishTransition` rechecks parties, dues and required final NOC after case completion. A stale certificate needs review, not relabelling. Ownership access remains a separate authorised Core operation.
 - `tenancy.proposeRenewal` uses `tenancy:create` for the relevant active owner, tenant or admin. `tenancy.confirmRenewal` requires the actual tenant and one current owner separately against the same submitted version. `tenancy.decideRenewal` requires admin, valid dates, no conflicting move, complete evidence and current confirmations for approval. Rejection needs a reason. Return current agreement and reminder dates without creating a move.
 
-**5.45 [D-120: Certificates and renovation](./PRD.md#d-120)**
+**5.45 [D-120: Certificates and renovation](./PRD.md#d-120) (implemented locally)**
 
 - Admin `tenancy:manage` controls `tenancy.saveApplicationRules`, `tenancy.requestEvidence`, `tenancy.decideApplication` and `tenancy.reviewRefusal`. New resident `tenancy:applications:own` gates `tenancy.submitApplication`, `tenancy.withdrawApplication`, `tenancy.requestReview` and updates to own returned submissions. Validate purpose-specific relationship, evidence and exact revision. Submitted → Needs information → Resubmitted, Refused → Review requested → Reopened or Upheld, or Approved → Issued. Withdrawal or reasoned closure ends an unissued case. Never auto-approve.
 - `tenancy.issueApplicationCertificate` uses the existing prepare → private render/store → privileged byte attestation → caller-authorised issue sequence. Recheck active purpose authority, exact facts, dates and any required dues immediately before issue. Prevent duplicates after upload timeouts; stale preparations cannot issue. `tenancy.revokeCertificate` and existing supersession require admin reasons. `tenancy:files` additionally checks parties and source eligibility for short-lived downloads. No public lookup.

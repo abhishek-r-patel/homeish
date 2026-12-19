@@ -159,6 +159,15 @@ checking the action's due date, assignment, reminder milestones and the
 `tenancy_transition_move` or `tenancy_transition_case` notification link. Do not
 manually clear the item to restore the run; reassign it with a reason and date.
 
+P80 uses the existing Tenancy retention runner for private application and
+permit evidence. Open review or settlement holds files; refused or withdrawn
+application support is deleted after 30 days, issued application evidence and
+closed-permit evidence after their applicable one-year period. `tenancy_permit`
+notifications mean an owner was notified, not that the owner approved payment
+or consented to work. Diagnose permit admission from the Visitor entry and
+permit-pass state, never by converting a failed worker pass to an ordinary
+visitor approval.
+
 1. Review the `Database Integrity`/daily-job and application workflow histories
    and hosting logs for the affected time.
 2. Open the developer console's Platform Health and Error Logs pages. Search

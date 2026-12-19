@@ -6,7 +6,7 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-P69–P71 are on beta/TestDB. P72–P79 are implemented and verified locally, including focused disposable PostgreSQL and browser checks; they are not on beta/TestDB and have no owner UAT. The synthetic checks below are separate from P67 and are not signed-in beta results or owner acceptance. P80 is planned only. The [P76 financial examples](./IMPLEMENTATION_PLAN.md#p76-review) and [P77 financial examples](./IMPLEMENTATION_PLAN.md#p77) are local regression checks, not owner UAT or professional certification. P81–P86 remain proposals.
+P69–P71 are on beta/TestDB. P72–P80 are implemented and verified locally, including focused disposable PostgreSQL and browser checks; they are not on beta/TestDB and have no owner UAT. The synthetic checks below are separate from P67 and are not signed-in beta results or owner acceptance. The [P76 financial examples](./IMPLEMENTATION_PLAN.md#p76-review) and [P77 financial examples](./IMPLEMENTATION_PLAN.md#p77) are local regression checks, not owner UAT or professional certification. P81–P86 remain proposals.
 
 **P72 local verification examples:** a notice was replaced without carrying the old acknowledgement, a resident in two flats counted once, private suggestions enforced the daily race limit, an anonymous poll response reused result visibility, and a changed SOS phone invalidated the prior readiness check. These are disposable synthetic checks, not owner acceptance or hosted verification.
 
@@ -18,7 +18,9 @@ P69–P71 are on beta/TestDB. P72–P79 are implemented and verified locally, in
 
 **P78 local verification, not owner UAT:** synthetic CSV import, exact/partial/replayed allocations, a multi-account/part-year close review, reopening and resident-total withdrawal passed local disposable database and focused browser checks. Password-protected text PDF extraction is covered by the local parser/worker implementation but physical bank PDFs and owner UAT remain separate.
 
-**P79 local verification, not owner UAT:** a future visitor, parcel, helper, vehicle, parking allocation, booking and open request remain with their authorised source; a move continues with a named admin, reason and follow-up date. A record-only sale leaves the co-owner and tenant intact, an unlinked buyer stays unresolved and no committee decision is invented. An amended renewal invalidates earlier confirmations, while a successful approval changes only the agreement dates. **Planned acceptance example, not run:** [P80](./IMPLEMENTATION_PLAN.md#p80) distinguishes address letters from clearance, tenant-funded work from owner payment consent, and suspended visits from checkout.
+**P79 local verification, not owner UAT:** a future visitor, parcel, helper, vehicle, parking allocation, booking and open request remain with their authorised source; a move continues with a named admin, reason and follow-up date. A record-only sale leaves the co-owner and tenant intact, an unlinked buyer stays unresolved and no committee decision is invented. An amended renewal invalidates earlier confirmations, while a successful approval changes only the agreement dates.
+
+**P80 local verification, not owner UAT:** an address letter does not check dues, while disabled-Billing clearance is blocked; one refusal allows one review; a permit without a passing before-check cannot issue; a suspended permit makes a prepared pass unavailable without affecting checkout history. An excess refund is blocked, while work can close independently of external settlement. Phone/desktop fixture journeys pass axe. Physical devices, screen readers, signed-in beta, owner walkthrough and rollout remain separate.
 
 ## P71B local synthetic verification
 
