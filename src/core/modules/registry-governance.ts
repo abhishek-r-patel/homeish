@@ -111,7 +111,9 @@ export const GovernanceModules: Readonly<
       'tenancy:create': ['admin', 'resident'],
       'tenancy:consent': ['resident'],
       'tenancy:manage': ['admin'],
+      'tenancy:applications:own': ['resident'],
       'tenancy:files': ['admin', 'resident'],
+      'tenancy:permits:inspect': ['admin', 'hk_supervisor'],
       'tenancy:guard': ['guard'],
     },
     settingsAccess: {

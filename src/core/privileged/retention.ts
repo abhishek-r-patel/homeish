@@ -187,6 +187,12 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
         documents_deleted: z.number().int().nonnegative(),
         preparations_cleared: z.number().int().nonnegative(),
         renewal_documents_deleted: z.number().int().nonnegative().optional(),
+        application_documents_deleted: z
+          .number()
+          .int()
+          .nonnegative()
+          .optional(),
+        permit_documents_deleted: z.number().int().nonnegative().optional(),
       })
       .strict()
       .safeParse(tenancyResult).success

@@ -17,6 +17,8 @@ import {
 import { tenancyDocumentPathSchema } from '@/modules/tenancy/schemas/moves/validation';
 import { tenancyRenewalPathSchema } from '@/modules/tenancy/schemas/moves/transition-validation';
 import { authoriseTransferDocumentView } from '@/modules/tenancy/server/transfers/files';
+import { applicationEvidencePathSchema } from '@/modules/tenancy/schemas/transfers/application-validation';
+import { permitEvidencePathSchema } from '@/modules/tenancy/schemas/transfers/permit-validation';
 import { transferFilePathSchema } from '@/modules/tenancy/schemas/transfers/validation';
 import { authoriseParkingPhotoView } from '@/modules/parking/server/files';
 import { parkingPhotoPathSchema } from '@/modules/parking/schemas/validation';
@@ -74,6 +76,8 @@ const viewSchema = z.discriminatedUnion('bucket', [
         tenancyDocumentPathSchema,
         tenancyRenewalPathSchema,
         transferFilePathSchema,
+        applicationEvidencePathSchema,
+        permitEvidencePathSchema,
       ]),
     })
     .strict(),

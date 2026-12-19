@@ -1,4 +1,4 @@
-// Generated database types from npm run db:types; do not edit by hand.
+// Generated database types from `npm run db:types`; do not edit by hand.
 
 export type Json =
   | string
@@ -25746,6 +25746,314 @@ export type Database = {
           },
         ];
       };
+      tenancy_application_events: {
+        Row: {
+          action: string;
+          application_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          reason: string | null;
+          society_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          application_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          reason?: string | null;
+          society_id: string;
+          version: number;
+        };
+        Update: {
+          action?: string;
+          application_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          reason?: string | null;
+          society_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_application_events_application_fkey';
+            columns: ['society_id', 'application_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_applications';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_application_events_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_application_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_application_files: {
+        Row: {
+          application_id: string;
+          content_type: string;
+          created_at: string;
+          created_by: string;
+          deleted_at: string | null;
+          id: string;
+          path: string;
+          purge_after: string | null;
+          size_bytes: number;
+          society_id: string;
+          submission_version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          application_id: string;
+          content_type: string;
+          created_at?: string;
+          created_by: string;
+          deleted_at?: string | null;
+          id?: string;
+          path: string;
+          purge_after?: string | null;
+          size_bytes: number;
+          society_id: string;
+          submission_version: number;
+        };
+        Update: {
+          application_id?: string;
+          content_type?: string;
+          created_at?: string;
+          created_by?: string;
+          deleted_at?: string | null;
+          id?: string;
+          path?: string;
+          purge_after?: string | null;
+          size_bytes?: number;
+          society_id?: string;
+          submission_version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_application_files_application_fkey';
+            columns: ['society_id', 'application_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_applications';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_application_files_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_application_rules: {
+        Row: {
+          active: boolean;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          eligible_applicants: string[];
+          evidence_checklist: string[];
+          expires_in_days: number | null;
+          id: string;
+          purpose: string;
+          rule_version: number;
+          society_id: string;
+          updated_at: string;
+          updated_by: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          eligible_applicants?: string[];
+          evidence_checklist?: string[];
+          expires_in_days?: number | null;
+          id?: string;
+          purpose: string;
+          rule_version?: number;
+          society_id: string;
+          updated_at?: string;
+          updated_by: string;
+        };
+        Update: {
+          active?: boolean;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          eligible_applicants?: string[];
+          evidence_checklist?: string[];
+          expires_in_days?: number | null;
+          id?: string;
+          purpose?: string;
+          rule_version?: number;
+          society_id?: string;
+          updated_at?: string;
+          updated_by?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_application_rules_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_application_rules_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_application_rules_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_applications: {
+        Row: {
+          applicant_membership_id: string;
+          certificate_preparation: Json | null;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          evidence_references: string | null;
+          explanation: string | null;
+          id: string;
+          occupancy_id: string;
+          policy_snapshot: NonNullable<Json>;
+          purge_after: string | null;
+          purpose: string;
+          reason: string | null;
+          rule_id: string;
+          society_id: string;
+          status: string;
+          submission_version: number;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          applicant_membership_id: string;
+          certificate_preparation?: Json | null;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          evidence_references?: string | null;
+          explanation?: string | null;
+          id?: string;
+          occupancy_id: string;
+          policy_snapshot: NonNullable<Json>;
+          purge_after?: string | null;
+          purpose: string;
+          reason?: string | null;
+          rule_id: string;
+          society_id: string;
+          status?: string;
+          submission_version?: number;
+          unit_id: string;
+          updated_at?: string;
+          updated_by: string;
+          version?: number;
+        };
+        Update: {
+          applicant_membership_id?: string;
+          certificate_preparation?: Json | null;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          evidence_references?: string | null;
+          explanation?: string | null;
+          id?: string;
+          occupancy_id?: string;
+          policy_snapshot?: NonNullable<Json>;
+          purge_after?: string | null;
+          purpose?: string;
+          reason?: string | null;
+          rule_id?: string;
+          society_id?: string;
+          status?: string;
+          submission_version?: number;
+          unit_id?: string;
+          updated_at?: string;
+          updated_by?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_applications_applicant_fkey';
+            columns: ['society_id', 'applicant_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_applications_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_applications_occupancy_fkey';
+            columns: ['society_id', 'occupancy_id'];
+            isOneToOne: false;
+            referencedRelation: 'unit_occupants';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_applications_rule_fkey';
+            columns: ['society_id', 'rule_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_application_rules';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_applications_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_applications_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_applications_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       tenancy_certificate_counters: {
         Row: {
           financial_year: string;
@@ -25775,6 +26083,7 @@ export type Database = {
       };
       tenancy_certificates: {
         Row: {
+          application_id: string | null;
           byte_hash: string;
           case_id: string | null;
           client_request_id: string;
@@ -25790,6 +26099,9 @@ export type Database = {
           parties_snapshot: NonNullable<Json>;
           path: string;
           purpose: string;
+          revoke_reason: string | null;
+          revoked_at: string | null;
+          revoked_by: string | null;
           sequence_number: number;
           signatory_designation: string;
           signatory_name: string;
@@ -25799,9 +26111,11 @@ export type Database = {
           supersede_reason: string | null;
           superseded_by: string | null;
           unit_snapshot: NonNullable<Json>;
+          valid_until: string | null;
         };
         ComputedFields: never;
         Insert: {
+          application_id?: string | null;
           byte_hash: string;
           case_id?: string | null;
           client_request_id: string;
@@ -25817,6 +26131,9 @@ export type Database = {
           parties_snapshot: NonNullable<Json>;
           path: string;
           purpose: string;
+          revoke_reason?: string | null;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
           sequence_number: number;
           signatory_designation: string;
           signatory_name: string;
@@ -25826,8 +26143,10 @@ export type Database = {
           supersede_reason?: string | null;
           superseded_by?: string | null;
           unit_snapshot: NonNullable<Json>;
+          valid_until?: string | null;
         };
         Update: {
+          application_id?: string | null;
           byte_hash?: string;
           case_id?: string | null;
           client_request_id?: string;
@@ -25843,6 +26162,9 @@ export type Database = {
           parties_snapshot?: NonNullable<Json>;
           path?: string;
           purpose?: string;
+          revoke_reason?: string | null;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
           sequence_number?: number;
           signatory_designation?: string;
           signatory_name?: string;
@@ -25852,8 +26174,16 @@ export type Database = {
           supersede_reason?: string | null;
           superseded_by?: string | null;
           unit_snapshot?: NonNullable<Json>;
+          valid_until?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'tenancy_certificates_application_fkey';
+            columns: ['society_id', 'application_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_applications';
+            referencedColumns: ['society_id', 'id'];
+          },
           {
             foreignKeyName: 'tenancy_certificates_case_fkey';
             columns: ['society_id', 'case_id'];
@@ -25881,6 +26211,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'tenancy_moves';
             referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_certificates_revoked_by_fkey';
+            columns: ['revoked_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
           {
             foreignKeyName: 'tenancy_certificates_society_id_fkey';
@@ -26545,6 +26882,514 @@ export type Database = {
             columns: ['updated_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_permit_decisions: {
+        Row: {
+          accepted: boolean;
+          amount_paise: number | null;
+          created_at: string;
+          created_by: string;
+          id: string;
+          kind: string;
+          membership_id: string | null;
+          outside_reference: string | null;
+          permit_id: string;
+          society_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted?: boolean;
+          amount_paise?: number | null;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          kind: string;
+          membership_id?: string | null;
+          outside_reference?: string | null;
+          permit_id: string;
+          society_id: string;
+          version: number;
+        };
+        Update: {
+          accepted?: boolean;
+          amount_paise?: number | null;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          kind?: string;
+          membership_id?: string | null;
+          outside_reference?: string | null;
+          permit_id?: string;
+          society_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_permit_decisions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_decisions_member_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_decisions_permit_fkey';
+            columns: ['society_id', 'permit_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_work_permits';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_decisions_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_permit_deposit_events: {
+        Row: {
+          amount_paise: number;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          effective_on: string;
+          evidence_deleted_at: string | null;
+          evidence_path: string | null;
+          external_reference: string;
+          id: string;
+          kind: string;
+          permit_id: string;
+          reason: string | null;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          effective_on: string;
+          evidence_deleted_at?: string | null;
+          evidence_path?: string | null;
+          external_reference: string;
+          id?: string;
+          kind: string;
+          permit_id: string;
+          reason?: string | null;
+          society_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          effective_on?: string;
+          evidence_deleted_at?: string | null;
+          evidence_path?: string | null;
+          external_reference?: string;
+          id?: string;
+          kind?: string;
+          permit_id?: string;
+          reason?: string | null;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_permit_deposit_events_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_deposit_events_permit_fkey';
+            columns: ['society_id', 'permit_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_work_permits';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_deposit_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_permit_disputes: {
+        Row: {
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          evidence_deleted_at: string | null;
+          evidence_path: string | null;
+          id: string;
+          outcome: string | null;
+          permit_id: string;
+          resolved_at: string | null;
+          resolved_by: string | null;
+          society_id: string;
+          status: string;
+          summary: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          evidence_deleted_at?: string | null;
+          evidence_path?: string | null;
+          id?: string;
+          outcome?: string | null;
+          permit_id: string;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id: string;
+          status?: string;
+          summary: string;
+          version?: number;
+        };
+        Update: {
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          evidence_deleted_at?: string | null;
+          evidence_path?: string | null;
+          id?: string;
+          outcome?: string | null;
+          permit_id?: string;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id?: string;
+          status?: string;
+          summary?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_permit_disputes_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_disputes_permit_fkey';
+            columns: ['society_id', 'permit_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_work_permits';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_disputes_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_disputes_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_permit_events: {
+        Row: {
+          action: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          permit_id: string;
+          reason: string | null;
+          society_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          permit_id: string;
+          reason?: string | null;
+          society_id: string;
+          version: number;
+        };
+        Update: {
+          action?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          permit_id?: string;
+          reason?: string | null;
+          society_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_permit_events_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_events_permit_fkey';
+            columns: ['society_id', 'permit_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_work_permits';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_permit_inspections: {
+        Row: {
+          assigned_membership_id: string | null;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          evidence_deleted_at: string | null;
+          evidence_path: string | null;
+          id: string;
+          notes: string;
+          permit_id: string;
+          phase: string;
+          result: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          assigned_membership_id?: string | null;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          evidence_deleted_at?: string | null;
+          evidence_path?: string | null;
+          id?: string;
+          notes: string;
+          permit_id: string;
+          phase: string;
+          result: string;
+          society_id: string;
+        };
+        Update: {
+          assigned_membership_id?: string | null;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          evidence_deleted_at?: string | null;
+          evidence_path?: string | null;
+          id?: string;
+          notes?: string;
+          permit_id?: string;
+          phase?: string;
+          result?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_permit_inspections_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_inspections_member_fkey';
+            columns: ['society_id', 'assigned_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_inspections_permit_fkey';
+            columns: ['society_id', 'permit_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_work_permits';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_inspections_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_permit_visits: {
+        Row: {
+          approval_id: string;
+          checked_in_at: string | null;
+          checked_out_at: string | null;
+          created_at: string;
+          created_by: string;
+          id: string;
+          invalidated_at: string | null;
+          permit_id: string;
+          permit_version: number;
+          roster_version: number;
+          society_id: string;
+          state: string;
+          visit_on: string;
+          worker_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          approval_id: string;
+          checked_in_at?: string | null;
+          checked_out_at?: string | null;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          invalidated_at?: string | null;
+          permit_id: string;
+          permit_version: number;
+          roster_version: number;
+          society_id: string;
+          state?: string;
+          visit_on: string;
+          worker_id: string;
+        };
+        Update: {
+          approval_id?: string;
+          checked_in_at?: string | null;
+          checked_out_at?: string | null;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          invalidated_at?: string | null;
+          permit_id?: string;
+          permit_version?: number;
+          roster_version?: number;
+          society_id?: string;
+          state?: string;
+          visit_on?: string;
+          worker_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_permit_visits_approval_fkey';
+            columns: ['society_id', 'approval_id'];
+            isOneToOne: true;
+            referencedRelation: 'visitor_pre_approvals';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_visits_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_visits_permit_fkey';
+            columns: ['society_id', 'permit_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_work_permits';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_visits_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_visits_worker_fkey';
+            columns: ['society_id', 'worker_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_permit_workers';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      tenancy_permit_workers: {
+        Row: {
+          active: boolean;
+          approved_at: string | null;
+          created_at: string;
+          created_by: string;
+          id: string;
+          name: string;
+          permit_id: string;
+          removed_at: string | null;
+          society_id: string;
+          trade: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          approved_at?: string | null;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          name: string;
+          permit_id: string;
+          removed_at?: string | null;
+          society_id: string;
+          trade: string;
+          version?: number;
+        };
+        Update: {
+          active?: boolean;
+          approved_at?: string | null;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          name?: string;
+          permit_id?: string;
+          removed_at?: string | null;
+          society_id?: string;
+          trade?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_permit_workers_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_workers_permit_fkey';
+            columns: ['society_id', 'permit_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_work_permits';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_permit_workers_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
             referencedColumns: ['id'];
           },
         ];
@@ -27378,6 +28223,153 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'units';
             referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      tenancy_work_permits: {
+        Row: {
+          allowed_end_time: string;
+          allowed_start_time: string;
+          allowed_weekdays: number[];
+          applicant_membership_id: string;
+          application_id: string;
+          before_inspection_passed: boolean;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          debris_terms: string;
+          ends_on: string;
+          excluded_dates: string[];
+          id: string;
+          occupancy_id: string;
+          owner_notification_reference: string | null;
+          payer_shares: NonNullable<Json>;
+          reason: string | null;
+          restrictions: string | null;
+          scope: string;
+          society_id: string;
+          starts_on: string;
+          status: string;
+          tenant_schedule_confirmed: boolean;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string;
+          version: number;
+          work_closed: boolean;
+          work_evidence_reference: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_end_time: string;
+          allowed_start_time: string;
+          allowed_weekdays: number[];
+          applicant_membership_id: string;
+          application_id: string;
+          before_inspection_passed?: boolean;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          debris_terms: string;
+          ends_on: string;
+          excluded_dates?: string[];
+          id?: string;
+          occupancy_id: string;
+          owner_notification_reference?: string | null;
+          payer_shares: NonNullable<Json>;
+          reason?: string | null;
+          restrictions?: string | null;
+          scope: string;
+          society_id: string;
+          starts_on: string;
+          status?: string;
+          tenant_schedule_confirmed?: boolean;
+          unit_id: string;
+          updated_at?: string;
+          updated_by: string;
+          version?: number;
+          work_closed?: boolean;
+          work_evidence_reference: string;
+        };
+        Update: {
+          allowed_end_time?: string;
+          allowed_start_time?: string;
+          allowed_weekdays?: number[];
+          applicant_membership_id?: string;
+          application_id?: string;
+          before_inspection_passed?: boolean;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          debris_terms?: string;
+          ends_on?: string;
+          excluded_dates?: string[];
+          id?: string;
+          occupancy_id?: string;
+          owner_notification_reference?: string | null;
+          payer_shares?: NonNullable<Json>;
+          reason?: string | null;
+          restrictions?: string | null;
+          scope?: string;
+          society_id?: string;
+          starts_on?: string;
+          status?: string;
+          tenant_schedule_confirmed?: boolean;
+          unit_id?: string;
+          updated_at?: string;
+          updated_by?: string;
+          version?: number;
+          work_closed?: boolean;
+          work_evidence_reference?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_work_permits_applicant_fkey';
+            columns: ['society_id', 'applicant_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_work_permits_application_fkey';
+            columns: ['society_id', 'application_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_applications';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_work_permits_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_work_permits_occupancy_fkey';
+            columns: ['society_id', 'occupancy_id'];
+            isOneToOne: false;
+            referencedRelation: 'unit_occupants';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_work_permits_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_work_permits_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_work_permits_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -39725,6 +40717,128 @@ export type Database = {
         };
         Returns: undefined;
       };
+      tenancy_application_certificate_attest: {
+        Args: {
+          p_application_id: string;
+          p_byte_hash: string;
+          p_issuer_id: string;
+          p_path: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      tenancy_application_certificate_issue: {
+        Args: {
+          p_application_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_application_certificate_prepare: {
+        Args: {
+          p_application_id: string;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_signatory_designation: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      tenancy_application_certificate_revoke: {
+        Args: {
+          p_application_id: string;
+          p_certificate_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      tenancy_application_cleanup: {
+        Args: { p_now: string; p_society_id: string };
+        Returns: number;
+      };
+      tenancy_application_decide: {
+        Args: {
+          p_application_id: string;
+          p_decision: string;
+          p_expected_version: number;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_application_review: {
+        Args: {
+          p_action: string;
+          p_application_id: string;
+          p_expected_version: number;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_application_rule_save: {
+        Args: {
+          p_active: boolean;
+          p_client_request_id: string;
+          p_eligible_applicants: string[];
+          p_evidence_checklist: string[];
+          p_expires_in_days: number;
+          p_purpose: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_application_submit: {
+        Args: {
+          p_application_id: string;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_explanation: string;
+          p_occupancy_id: string;
+          p_paths: string[];
+          p_purpose: string;
+          p_references: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_application_upload_path: {
+        Args: {
+          p_content_type: string;
+          p_occupancy_id: string;
+          p_size_bytes: number;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_application_withdraw: {
+        Args: {
+          p_application_id: string;
+          p_expected_version: number;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_applications_workspace: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      tenancy_applications_workspace_base: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
       tenancy_certificate_attest: {
         Args: {
           p_byte_hash: string;
@@ -39975,6 +41089,159 @@ export type Database = {
           p_request_id: string;
           p_society_id: string;
         };
+        Returns: Json;
+      };
+      tenancy_permit_change: {
+        Args: {
+          p_action: string;
+          p_allowed_end_time: string;
+          p_allowed_start_time: string;
+          p_ends_on: string;
+          p_expected_version: number;
+          p_permit_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_starts_on: string;
+          p_workers: Json;
+        };
+        Returns: string;
+      };
+      tenancy_permit_close: {
+        Args: {
+          p_expected_version: number;
+          p_outcome: string;
+          p_permit_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_permit_confirm: {
+        Args: {
+          p_accepted: boolean;
+          p_expected_version: number;
+          p_kind: string;
+          p_outside_reference: string;
+          p_permit_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_permit_decide: {
+        Args: {
+          p_decision: string;
+          p_expected_version: number;
+          p_permit_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_permit_deposit_record: {
+        Args: {
+          p_amount_paise: number;
+          p_client_request_id: string;
+          p_effective_on: string;
+          p_evidence_path: string;
+          p_external_reference: string;
+          p_kind: string;
+          p_permit_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_permit_dispute_raise: {
+        Args: {
+          p_client_request_id: string;
+          p_evidence_path: string;
+          p_expected_version: number;
+          p_permit_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_summary: string;
+        };
+        Returns: string;
+      };
+      tenancy_permit_dispute_resolve: {
+        Args: {
+          p_dispute_id: string;
+          p_expected_version: number;
+          p_outcome: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_permit_evidence_upload_path: {
+        Args: {
+          p_content_type: string;
+          p_permit_id: string;
+          p_size_bytes: number;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_permit_inspection_record: {
+        Args: {
+          p_assigned_membership_id: string;
+          p_client_request_id: string;
+          p_evidence_path: string;
+          p_notes: string;
+          p_permit_id: string;
+          p_phase: string;
+          p_request_id: string;
+          p_result: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_permit_outcomes_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      tenancy_permit_passes_prepare: {
+        Args: {
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_permit_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_visit_on: string;
+          p_worker_ids: string[];
+        };
+        Returns: Json;
+      };
+      tenancy_permit_propose: {
+        Args: {
+          p_allowed_end_time: string;
+          p_allowed_start_time: string;
+          p_allowed_weekdays: number[];
+          p_application_id: string;
+          p_before_inspection_passed: boolean;
+          p_client_request_id: string;
+          p_debris_terms: string;
+          p_ends_on: string;
+          p_excluded_dates: string[];
+          p_owner_notification_reference: string;
+          p_payer_shares: Json;
+          p_request_id: string;
+          p_restrictions: string;
+          p_scope: string;
+          p_society_id: string;
+          p_starts_on: string;
+          p_work_evidence_reference: string;
+          p_workers: Json;
+        };
+        Returns: string;
+      };
+      tenancy_permits_get: { Args: { p_society_id: string }; Returns: Json };
+      tenancy_permits_get_base: {
+        Args: { p_society_id: string };
         Returns: Json;
       };
       tenancy_proof_upload_path: {

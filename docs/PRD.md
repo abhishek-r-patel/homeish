@@ -1615,7 +1615,9 @@ How to read it:
 | `tenancy` | `tenancy:create` | ✓ | – | – | – | ✓ |
 | `tenancy` | `tenancy:consent` | – | – | – | – | ✓ |
 | `tenancy` | `tenancy:manage` | ✓ | – | – | – | – |
+| `tenancy` | `tenancy:applications:own` | – | – | – | – | ✓ |
 | `tenancy` | `tenancy:files` | ✓ | – | – | – | ✓ |
+| `tenancy` | `tenancy:permits:inspect` | ✓ | – | – | ✓ | – |
 | `tenancy` | `tenancy:guard` | – | – | ✓ | – | – |
 | `document` | `document:list` | ✓ | ✓ | – | – | ✓ |
 | `document` | `document:manage` | ✓ | – | – | – | – |

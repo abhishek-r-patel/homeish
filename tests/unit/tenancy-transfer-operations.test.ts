@@ -8,13 +8,20 @@ import {
   clearanceHandoverDraftInputSchema,
   transferCaseInputSchema,
 } from '../../src/modules/tenancy/schemas/transfers/validation';
+import {
+  applicationDecisionInputSchema,
+  applicationIssueInputSchema,
+} from '../../src/modules/tenancy/schemas/transfers/application-validation';
+import { permitPassBatchInputSchema } from '../../src/modules/tenancy/schemas/transfers/permit-validation';
 
 const mocks = vi.hoisted(() => ({
   buildRequestContext: vi.fn(),
   invokeUntypedRpc: vi.fn(),
   enforceRateLimit: vi.fn(),
   attest: vi.fn(),
+  applicationAttest: vi.fn(),
   store: vi.fn(),
+  applicationStore: vi.fn(),
 }));
 vi.mock('server-only', () => ({}));
 vi.mock('../../src/core/tenancy/request-context', () => ({
@@ -29,8 +36,12 @@ vi.mock('../../src/core/rate-limit', () => ({
 vi.mock('../../src/core/privileged', () => ({
   attestTenancyCertificatePrivileged: mocks.attest,
 }));
+vi.mock('../../src/core/privileged/tenancy', () => ({
+  attestTenancyApplicationCertificatePrivileged: mocks.applicationAttest,
+}));
 vi.mock('../../src/modules/tenancy/server/transfers/files', () => ({
   storePreparedTenancyCertificate: mocks.store,
+  storePreparedTenancyApplicationCertificate: mocks.applicationStore,
   prepareClearanceFileUpload: vi.fn(),
 }));
 
@@ -41,6 +52,7 @@ import {
   saveTransferCase,
 } from '../../src/modules/tenancy/server/transfers/case-operations';
 import { issueTenancyCertificate } from '../../src/modules/tenancy/server/transfers/certificate-operations';
+import { issueTenancyApplicationCertificate } from '../../src/modules/tenancy/server/transfers/application-operations';
 
 const societyId = 'c0d55fc3-0751-4b79-86c1-5b3e25942392';
 const userId = 'b0d55fc3-0751-4b79-86c1-5b3e25942392';
@@ -78,6 +90,88 @@ beforeEach(() => {
   mocks.enforceRateLimit.mockResolvedValue(undefined);
   mocks.invokeUntypedRpc.mockResolvedValue(null);
   mocks.store.mockResolvedValue(new Uint8Array([37, 80, 68, 70]));
+  mocks.applicationStore.mockResolvedValue(new Uint8Array([37, 80, 68, 70]));
+});
+
+describe('P80 private certificate and permit boundaries', () => {
+  it('requires a reason for refusal and bounds one pass batch to twenty', () => {
+    expect(
+      applicationDecisionInputSchema.safeParse({
+        applicationId: caseId,
+        expectedVersion: 1,
+        decision: 'refused',
+        reason: null,
+      }).success,
+    ).toBe(false);
+    expect(
+      permitPassBatchInputSchema.safeParse({
+        permitId: caseId,
+        visitDate: '2026-12-20',
+        workerIds: Array.from(
+          { length: 21 },
+          (_, index) =>
+            `00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+        ),
+        expectedVersion: 1,
+        clientRequestId: requestId,
+      }).success,
+    ).toBe(false);
+  });
+
+  it('prepares, attests and issues application PDFs without accepting client facts', async () => {
+    const preparation = {
+      status: 'prepared',
+      application_id: caseId,
+      path: `${societyId}/tenancy-certificates/f0d55fc3-0751-4b79-86c1-5b3e25942392.pdf`,
+      purpose: 'address',
+      issuer_name: 'Synthetic Admin',
+      issuer_designation: 'Secretary',
+      as_of_date: '2026-12-19',
+      expires_on: null,
+      expected_version: 3,
+      policy_snapshot: {
+        rule_id: caseId,
+        rule_version: 1,
+        eligible_applicants: ['owner', 'tenant'],
+        evidence_checklist: [],
+        expires_in_days: null,
+      },
+      unit: {
+        unit_id: unitId,
+        number: 'A-101',
+        society_name: 'Synthetic Society',
+      },
+      applicant: { membership_id: userId, name: 'Synthetic Resident' },
+      dues: null,
+      prepared_at: '2026-12-19T12:00:00+05:30',
+    };
+    mocks.invokeUntypedRpc
+      .mockResolvedValueOnce(preparation)
+      .mockResolvedValueOnce(caseId);
+    const input = applicationIssueInputSchema.parse({
+      applicationId: caseId,
+      expectedVersion: 2,
+      signatoryDesignation: 'Secretary',
+      clientRequestId: requestId,
+    });
+    await issueTenancyApplicationCertificate(input, requestId);
+    expect(mocks.applicationStore).toHaveBeenCalledWith(
+      expect.any(Object),
+      preparation,
+    );
+    expect(mocks.applicationAttest).toHaveBeenCalledWith(
+      expect.objectContaining({
+        societyId,
+        applicationId: caseId,
+        path: preparation.path,
+      }),
+    );
+    expect(mocks.invokeUntypedRpc).toHaveBeenLastCalledWith(
+      expect.any(Object),
+      'tenancy_application_certificate_issue',
+      expect.objectContaining({ p_expected_version: 3 }),
+    );
+  });
 });
 
 describe('P51 operations', () => {

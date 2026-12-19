@@ -31,6 +31,7 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   billing_payment_review: '/admin/billing?tab=payments',
   staff_arrangement: '/staff',
   tenancy_schedule: '/guard/tenancy',
+  tenancy_permit: '/tenancy',
   parking: '/parking',
   parking_admin: '/admin/parking',
   parking_guard: '/guard/parking',

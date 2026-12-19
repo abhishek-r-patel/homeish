@@ -30,6 +30,14 @@ export const HI_COMPONENTS: Readonly<Record<string, string>> = {
   'Pay or view my bill': 'मेरा बिल दें या देखें',
   'View meetings': 'बैठकें देखें',
   'Pre-approve a guest': 'मेहमान को पहले से अनुमति दें',
+  'Worker Roster and Passes': 'मज़दूर सूची और पास',
+  'No worker is approved for this permit.':
+    'इस अनुमति के लिए कोई मज़दूर स्वीकृत नहीं है।',
+  'Prepare Individual Worker Passes': 'हर मज़दूर का अलग पास तैयार करें',
+  'Permitted Work Date': 'अनुमत काम की तारीख',
+  'Each worker receives an individual one-use pass. Checkout is required before re-entry. Never use a team code.':
+    'हर मज़दूर को एकल उपयोग वाला अलग पास मिलता है। दोबारा प्रवेश से पहले बाहर निकलने की जाँच आवश्यक है। टीम कोड का उपयोग कभी न करें।',
+  'Individual Passes Prepared': 'अलग-अलग पास तैयार हैं',
   'Raise a request': 'अनुरोध दर्ज करें',
   'My household': 'मेरा परिवार',
   'Manage visitors': 'आगंतुक प्रबंधित करें',
