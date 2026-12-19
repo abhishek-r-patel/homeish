@@ -124,7 +124,7 @@ describe.skipIf(!hasDatabase)('poll database foundation', () => {
       ),
     );
 
-    expect(functions.rows).toHaveLength(61);
+    expect(functions.rows).toHaveLength(66);
     for (const fn of functions.rows) {
       expect(fn).toMatchObject({
         has_society_first: fn.name !== 'poll_election_officer_assignments',

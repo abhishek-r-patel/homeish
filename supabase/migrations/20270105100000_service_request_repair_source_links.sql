@@ -330,6 +330,9 @@ DECLARE
   boundary timestamptz;
   is_admin boolean;
 BEGIN
+  IF NOT private.repair_request_visible(p_society_id, p_request_id) THEN
+    RAISE EXCEPTION 'Repair not found.' USING ERRCODE = 'P0002';
+  END IF;
   SELECT requested_repair.* INTO repair
   FROM public.request_repairs AS requested_repair
   JOIN public.repair_report_links AS link
@@ -340,9 +343,6 @@ BEGIN
   WHERE requested_repair.society_id = p_society_id;
   IF NOT FOUND THEN
     RETURN NULL;
-  END IF;
-  IF NOT private.repair_request_visible(p_society_id, p_request_id) THEN
-    RAISE EXCEPTION 'Repair not found.' USING ERRCODE = 'P0002';
   END IF;
   is_admin := private.has_role(p_society_id, ARRAY['admin']::text[]);
   boundary := private.repair_history_boundary(p_society_id, repair.id);

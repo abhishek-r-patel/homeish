@@ -464,7 +464,9 @@ describe.skipIf(!hasDatabase)(
         );
         return result.rows[0]!.body;
       });
-      expect(body).toMatch(/^Rs\. 15\.00 was due on /);
+      expect(body).toBe(
+        'Rs. 15.00 is currently uncovered. Open Billing to pay.',
+      );
     });
 
     it('alerts administrators once when a submission becomes stale', async () => {

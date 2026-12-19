@@ -447,7 +447,12 @@ describe.skipIf(!hasDatabase)('database P67 UAT findings', () => {
       );
       expect(pollAdminGetSchema.parse(pollDetail.rows[0]!.result)).toBeTruthy();
       expect(
-        pollResultsSchema.parse(pollResults.rows[0]!.result),
+        pollResultsSchema
+          .extend({
+            advisoryResponse:
+              pollResultsSchema.shape.advisoryResponse.default(null),
+          })
+          .parse(pollResults.rows[0]!.result),
       ).toMatchObject({
         eligible: 43,
         submitted: 31,

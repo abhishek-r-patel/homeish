@@ -502,6 +502,7 @@ DECLARE
   bill public.billing_bills;
   uncovered bigint;
   amount numeric;
+  mode text;
   new_bill_id uuid;
   charged integer := 0;
   charged_total bigint := 0;
@@ -514,6 +515,15 @@ BEGIN
   FOR SHARE;
   fee := settings -> 'late_fee';
   IF fee IS NULL OR jsonb_typeof(fee) <> 'object' THEN
+    RETURN jsonb_build_object('charged_count', 0, 'total_paise', '0');
+  END IF;
+  SELECT rate.mode INTO mode
+  FROM public.billing_interest_rates rate
+  WHERE rate.society_id = p_society_id
+    AND rate.effective_on <= p_today
+  ORDER BY rate.effective_on DESC, rate.created_at DESC
+  LIMIT 1;
+  IF mode = 'interest' THEN
     RETURN jsonb_build_object('charged_count', 0, 'total_paise', '0');
   END IF;
   grace := coalesce((settings ->> 'grace_days')::integer, 5);
@@ -573,9 +583,28 @@ BEGIN
       p_society_id, bill.unit_id, 'bill', 'debit', amount::bigint,
       new_bill_id, NULL
     );
+    PERFORM private.billing_notify_unit(
+      p_society_id, bill.unit_id, 'billing_late_fee_added',
+      'A late fee was added',
+      'A late fee was added because a bill is overdue. View Billing for details.',
+      'billing_bill', new_bill_id, p_request_id
+    );
     charged := charged + 1;
     charged_total := charged_total + amount::bigint;
   END LOOP;
+  IF charged > 0 THEN
+    INSERT INTO public.audit_logs (
+      society_id, actor_id, actor_role, action, entity_type, entity_id,
+      "before", "after", request_id
+    ) VALUES (
+      p_society_id, NULL, 'system', 'billing.late_fees.apply',
+      'billing_late_fee_run', p_today::text, NULL,
+      jsonb_build_object(
+        'period_start', period, 'charged_count', charged,
+        'total_paise', charged_total::text
+      ), p_request_id
+    );
+  END IF;
   RETURN jsonb_build_object(
     'charged_count', charged, 'total_paise', charged_total::text
   );

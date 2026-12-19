@@ -113,6 +113,9 @@ SET search_path = ''
 AS $$
 BEGIN
   IF TG_OP = 'DELETE' THEN
+    IF private.demo_reset_delete_allowed(OLD.society_id) THEN
+      RETURN OLD;
+    END IF;
     RAISE EXCEPTION 'Payment history is immutable.' USING ERRCODE = '42501';
   END IF;
   IF OLD.status = 'confirmed' AND NEW.status = 'corrected'

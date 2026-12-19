@@ -140,8 +140,13 @@ DECLARE
   verifier_kind text;
   next_stage public.repair_stages;
 BEGIN
-  IF auth.uid() IS NULL
-    OR NOT private.module_enabled(p_society_id, 'service_request')
+  IF auth.uid() IS NULL OR NOT private.has_role(
+    p_society_id, ARRAY['resident', 'admin', 'hk_supervisor']::text[]
+  ) THEN
+    RAISE EXCEPTION 'Repair verification access is required.'
+      USING ERRCODE = '42501';
+  END IF;
+  IF NOT private.module_enabled(p_society_id, 'service_request')
     OR NOT private.society_writable(p_society_id)
     OR p_result NOT IN ('pass', 'fail')
     OR (p_result = 'fail' AND char_length(btrim(p_defects)) NOT BETWEEN 2 AND 1000)

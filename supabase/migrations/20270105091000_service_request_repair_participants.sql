@@ -158,6 +158,12 @@ SET search_path = ''
 AS $$
 DECLARE repair public.request_repairs;
 BEGIN
+  IF NOT private.has_role(
+    p_society_id,
+    ARRAY['resident', 'admin', 'committee', 'hk_supervisor']::text[]
+  ) THEN
+    RETURN false;
+  END IF;
   SELECT requested_repair.* INTO repair
   FROM public.request_repairs AS requested_repair
   JOIN public.repair_report_links AS link

@@ -292,16 +292,16 @@ BEGIN
       NULL::timestamptz, NULL::timestamptz, NULL::text, NULL::uuid;
     RETURN;
   END IF;
-  IF approval.status <> 'active' THEN
-    RETURN QUERY SELECT 'expired'::text, NULL::text, NULL::uuid,
-      NULL::timestamptz, NULL::timestamptz, NULL::text, NULL::uuid;
-    RETURN;
-  END IF;
   IF EXISTS (
     SELECT 1 FROM public.tenancy_permit_visits AS visit
     WHERE visit.society_id = p_society_id AND visit.approval_id = approval.id
   ) AND NOT private.tenancy_permit_pass_valid(approval, clock_timestamp()) THEN
     RETURN QUERY SELECT 'permit_unavailable'::text, NULL::text, NULL::uuid,
+      NULL::timestamptz, NULL::timestamptz, NULL::text, NULL::uuid;
+    RETURN;
+  END IF;
+  IF approval.status <> 'active' THEN
+    RETURN QUERY SELECT 'expired'::text, NULL::text, NULL::uuid,
       NULL::timestamptz, NULL::timestamptz, NULL::text, NULL::uuid;
     RETURN;
   END IF;
