@@ -1327,7 +1327,7 @@ Use existing pages and Server Actions, no new public endpoint. See [slice gates]
 
 <a id="api-close-transition"></a>
 
-### 5.43–5.45 Bank close, household changes and permits (P78 verified locally; P79–P80 planned)
+### 5.43–5.45 Bank close, household changes and permits (P78–P79 verified locally; P80 planned)
 
 Use existing pages, actions, export endpoint and private file flow. Apply [data boundaries](./DATABASE.md#db-close-transition), authenticated context, live society/module/role and source checks, and writable state for changes. Validate on the server, recompute amounts and recheck versions under lock. Mutations take a stable request ID; exact retries return the saved outcome. No direct access to raw drafts, file paths or private decisions from a wider role.
 
@@ -1338,7 +1338,7 @@ Use existing pages, actions, export endpoint and private file flow. Apply [data 
 - `expense.matchCandidates` returns scoped open amounts and suggested pairs under `expense:list`. Admin `expense.allocateMatches` accepts a list of statement/entry/amount triples, rechecks both remainders and returns new balances. `expense.undoMatch` requires reason and allocation ID. Route old exact-match operations through the same checks. Missing bank charges and income link to existing forms, not new posting endpoints. Later evidence is distinct from altering a closed month.
 - `expense.closeChecks` and `expense.reviewHistory` return screened account, period and exception results. Extend the existing close/reopen actions with a fresh review basis and required explanations. `expense.reviewYear` verifies applicable locks, opening comparisons and current revisions, without locking the year. Admin-only `expense.exportReview` re-authorises each PDF or CSV schedule, identifies the revision and audits the download. `expense.publishReview` and `expense.withdrawReview` require admin and exact version. `expense.residentReview` uses `expense:budget:read` plus EXP-35 and an active publication; return totals only.
 
-**5.44 [D-119: Household changes](./PRD.md#d-119)**
+**5.44 [D-119: Household changes](./PRD.md#d-119) (implemented locally)**
 
 - `tenancy.transitionReview` uses `tenancy:list` with separate admin, committee and party projections. Return allowed source links, timestamps, blockers, warnings and unavailable checks. Recheck permissions at destination. A new occupant gets no old review. `tenancy:manage` gates `tenancy.assignFollowup`, `tenancy.resolveFollowup` and existing move completion. Validate named admin, date and reason for continuing with warnings. Preserve existing move and clearance requirements. The daily runner sends only outstanding due and day-seven reminders.
 - `tenancy.acknowledgeItem` requires the named party under `tenancy:consent` on that version. An admin may record an outside reference for someone without an account, not approve on their behalf. Neither path accepts a private handover by default, modifies financial liability or satisfies TEN-9.

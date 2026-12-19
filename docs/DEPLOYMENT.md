@@ -91,6 +91,13 @@ when every shard passes.
    suites instead when CI is unavailable or the change touches
    `scripts/test-integration-local.ps1` or `playwright.config.ts`.
 
+   P79 requires the four transition migrations in order. Keep the new writers
+   disabled until the additive schema and compatible readers are available.
+   A rollback forward-fix may stop new reviews, record-only reports or renewals;
+   it must retain existing cases, named follow-ups, certificates, agreements and
+   the original move and ownership controls. Never replace that rollback with a
+   Core ownership or occupancy write.
+
    Stop the local testdb dev server first and load `.env.example` values for
    Playwright, as CI does (`cp .env.example .env.local`). Push only the feature
    branch, then open a pull request to `beta`. Feature-branch pushes do not run

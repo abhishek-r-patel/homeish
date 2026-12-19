@@ -1830,7 +1830,7 @@ The P72–P74 additive records are implemented in forward migrations and verifie
 
 <a id="db-close-transition"></a>
 
-### 9.29 Bank review, household transitions and permits (P78 verified locally; P79–P80 proposed)
+### 9.29 Bank review, household transitions and permits (P78–P79 verified locally; P80 proposed)
 
 See [forward build order](./IMPLEMENTATION_PLAN.md#p78-build-boundaries). No schema applied by planning. Use same-society UUID keys and composite references, checked states, integer paise, local dates for business periods and timestamped actor history. Index source IDs, outstanding work and due dates within each society. Enable row-level security, revoke direct mutation, restrict private reads and use caller-authorised functions. Bind retries to actor, operation and input, locking all affected versions in deterministic order. No free text, passwords, personal evidence or payment references in general logs.
 
@@ -1843,6 +1843,8 @@ See [forward build order](./IMPLEMENTATION_PLAN.md#p78-build-boundaries). No sch
 - `expense_review_releases`: year review revision, three authorised society totals only, publishing admin/time and withdrawal history. At most one active version per year. Withdraw on invalidation; check active residency, existing Budget eligibility and sharing on every read. No direct resident projection of review data. Keep review and release history with financial records.
 
 **[D-119: Household transition](./PRD.md#d-119)**
+
+P79 migrations `20270109090000_tenancy_transition_reviews`, `20270109091000_tenancy_transition_followups`, `20270109092000_tenancy_transfer_record_modes` and `20270109093000_tenancy_renewals` are implemented for disposable local verification, not hosted.
 
 - `tenancy_transition_reviews` links a move or ownership case, optional related handover, current party keys, source versions, check outcomes and dated review state. Keep immutable decision history; never copy private source contents, access codes or old household activity. Partition party views by original continuing authority, not just unit ID. Tie move completion and follow-up creation to the existing occupancy and ledger locks. A reported sale never writes occupancy.
 - `tenancy_transition_actions` and `tenancy_transition_events`: source reference, safe action label, responsible admin, local due date, override reason, state, reminder milestones, reassignment and outcome. Record selected party acknowledgement against the precise item version or outside evidence reference. Changed parties or obligations invalidate prior agreement. Deduplicate reminders per action, due revision and milestone; reassignment must not accidentally notify an inactive person. Retain with handover history; a deleted or unavailable source must not expose private data through the link.

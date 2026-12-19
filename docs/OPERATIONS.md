@@ -151,6 +151,14 @@ Beta email, 2026-11-11:
 
 ### Daily job failure
 
+P79 adds `tenancy.transition_followups` after `tenancy.reminders`. It sends
+one in-app reminder on the local due date and one on day seven. Overdue work
+remains visible. If the assigned administrator is inactive, it becomes
+**Needs reassignment** and no notification is sent to that person. Diagnose by
+checking the action's due date, assignment, reminder milestones and the
+`tenancy_transition_move` or `tenancy_transition_case` notification link. Do not
+manually clear the item to restore the run; reassign it with a reason and date.
+
 1. Review the `Database Integrity`/daily-job and application workflow histories
    and hosting logs for the affected time.
 2. Open the developer console's Platform Health and Error Logs pages. Search

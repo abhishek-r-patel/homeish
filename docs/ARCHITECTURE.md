@@ -654,7 +654,7 @@ Deploy each additive schema before compatible readers, then enable its validated
 
 <a id="arch-close-transition"></a>
 
-### 9.8 Bank close, transitions and permits (P78 verified locally; P79–P80 planned)
+### 9.8 Bank close, transitions and permits (P78–P79 verified locally; P80 planned)
 
 Follow the [slice maps](./IMPLEMENTATION_PLAN.md#p78-build-boundaries), [data contracts](./DATABASE.md#db-close-transition) and [operation boundaries](./API.md#api-close-transition). Extend existing screens, validated actions and caller-session transactions. No new role, public endpoint, environment variable, external provider or general-purpose workflow engine. Each phase starts independently. Check current entitlements and source permissions through Core or narrow same-society database projections, not direct imports between product modules.
 

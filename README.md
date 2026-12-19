@@ -62,6 +62,8 @@ The homepage uses one **Try demo** entry at each call to action. Visitors choose
 
 **Tenancy (P18 T1–T3, 2026-11-15):** the disabled-by-default move workflow, private proofs/NOC, Core occupancy integration and authenticated screens are implemented and verified locally. Owner UAT, real Storage/Auth-provider checks and an approved release remain pending. The development-only `/fixtures/tenancy` uses synthetic records and in-memory file transport by default; it is not present in production. Local implementation does not change public roadmap availability. See [the implementation plan](docs/IMPLEMENTATION_PLAN.md#phase-p18--tenancy-move-in-and-move-out-tenancy) for evidence and remaining gates.
 
+**P79 household transition (2026-12-19):** live move checks, reasoned follow-ups, item acknowledgements, record-only ownership reporting, separate final-checklist completion and same-occupancy lease renewal are implemented and verified on disposable local infrastructure. They do not change ownership or occupancy automatically, and do not expose a prior household's private history. Hosted migration, beta, owner acceptance and release remain separate.
+
 For local beta, stop the shared dev server, set `$env:APP_DEPLOYMENT='beta'` and run `npm run dev`; visit http://beta.localhost:3000. Remove that variable to return to the shared site. Do not run both dev modes against the same Next.js output directory.
 
 ### Release and hosting setup
