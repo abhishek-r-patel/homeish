@@ -30,6 +30,7 @@ test('measured-area fields share a row on desktop and stack on a narrow screen',
   const outdoor = area.getByRole('textbox', {
     name: 'Balcony or Terrace (Sq Ft)',
   });
+
   const fieldPositions = () =>
     Promise.all(
       [carpet, builtUp, outdoor].map((field) =>
@@ -56,6 +57,25 @@ test('measured-area fields share a row on desktop and stack on a narrow screen',
   expect(Math.abs(middle!.x - bottom!.x)).toBeLessThanOrEqual(1);
   expect(top!.y).toBeLessThan(middle!.y);
   expect(middle!.y).toBeLessThan(bottom!.y);
+});
+
+test('Unit 360 keeps record-only transfer facts separate from Core owners', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/fixtures/unit-records');
+  await expect(
+    page.getByRole('region', { name: 'Ownership Transfer Record' }),
+  ).toContainText('Synthetic Owner, Unaffected Co-owner');
+  await expect(
+    page.getByText('Active tenants retained: 1', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('The expected buyer has no verified membership link.', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText(/never changes Core ownership/)).toBeVisible();
 });
 
 test('an admin places the unit on a free spot and only free spots can be chosen', async ({

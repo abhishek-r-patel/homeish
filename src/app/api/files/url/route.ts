@@ -10,8 +10,12 @@ import { readBillingPaymentDetails } from '@/modules/billing/server/queries';
 import { runFileRoute } from '../../../../core/files/http';
 import { authorizeRequest } from '../../../../core/permissions/authorize';
 import type { RequestContext } from '../../../../core/tenancy/request-context';
-import { authoriseTenancyDocumentView } from '@/modules/tenancy/server/moves/files';
+import {
+  authoriseTenancyDocumentView,
+  authoriseTenancyRenewalView,
+} from '@/modules/tenancy/server/moves/files';
 import { tenancyDocumentPathSchema } from '@/modules/tenancy/schemas/moves/validation';
+import { tenancyRenewalPathSchema } from '@/modules/tenancy/schemas/moves/transition-validation';
 import { authoriseTransferDocumentView } from '@/modules/tenancy/server/transfers/files';
 import { transferFilePathSchema } from '@/modules/tenancy/schemas/transfers/validation';
 import { authoriseParkingPhotoView } from '@/modules/parking/server/files';
@@ -66,7 +70,11 @@ const viewSchema = z.discriminatedUnion('bucket', [
   z
     .object({
       bucket: z.literal('tenancy-files'),
-      path: z.union([tenancyDocumentPathSchema, transferFilePathSchema]),
+      path: z.union([
+        tenancyDocumentPathSchema,
+        tenancyRenewalPathSchema,
+        transferFilePathSchema,
+      ]),
     })
     .strict(),
   z
@@ -180,6 +188,8 @@ export async function POST(request: Request) {
     } else if (input.bucket === 'tenancy-files') {
       if (input.path.split('/')[1] === 'moves') {
         await authoriseTenancyDocumentView(context, input.path);
+      } else if (input.path.split('/')[1] === 'renewals') {
+        await authoriseTenancyRenewalView(context, input.path);
       } else {
         await authoriseTransferDocumentView(context, input.path);
       }

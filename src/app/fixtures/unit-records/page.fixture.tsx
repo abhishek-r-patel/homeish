@@ -47,6 +47,16 @@ export default async function UnitRecordsFixture({
           areas: [],
           followups: [],
         }}
+        transfer={{
+          case_id: 'f0d55fc3-0751-4b79-86c1-5b3e25942392',
+          stage: 'completed',
+          transfer_record_mode: 'record_only',
+          handover_final_noc_required: false,
+          buyer_linked: false,
+          current_owner_names: ['Synthetic Owner', 'Unaffected Co-owner'],
+          active_tenant_count: 1,
+          internal_checklist_finished: false,
+        }}
       />
       <UnitHandoverFixture />
     </main>

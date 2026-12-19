@@ -68,6 +68,24 @@ export async function runTenancyRemindersPrivileged(
     );
 }
 
+export async function runTenancyTransitionRemindersPrivileged(
+  societyId: string,
+): Promise<void> {
+  z.number()
+    .int()
+    .nonnegative()
+    .parse(
+      await invokeUntypedRpc<unknown>(
+        privilegedClient,
+        'tenancy_transition_reminders_run',
+        {
+          p_society_id: societyId,
+          p_request_trace: createRequestId(),
+        },
+      ),
+    );
+}
+
 export async function attestTenancyCertificatePrivileged(input: {
   societyId: string;
   moveId: string | null;

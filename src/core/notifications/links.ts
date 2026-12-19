@@ -7,6 +7,8 @@ const ENTITY_PATHS: Readonly<Record<string, string>> = {
   visitor_entry: '/visitors',
   tenancy_move: '/tenancy',
   tenancy_admin: '/admin/tenancy',
+  tenancy_transition_move: '/admin/tenancy',
+  tenancy_transition_case: '/admin/tenancy/transfers',
   vendor_purchase_request: '/admin/vendors/requests',
   poll: '/polls',
   meeting: '/meetings',

@@ -10,6 +10,9 @@ const mocks = vi.hoisted(() => ({
   certificates: vi.fn(),
   acknowledgement: vi.fn(),
   unitHandovers: vi.fn(),
+  ownership: vi.fn(),
+  transitionReview: vi.fn(),
+  transitionFollowups: vi.fn(),
   view: vi.fn(() => null),
 }));
 vi.mock('server-only', () => ({}));
@@ -30,6 +33,14 @@ vi.mock(
 );
 vi.mock('../../src/modules/structure/server/handover-operations', () => ({
   getUnitHandoverWorkspace: mocks.unitHandovers,
+}));
+vi.mock(
+  '../../src/modules/tenancy/server/transfers/ownership-comparison',
+  () => ({ compareTransferOwnership: mocks.ownership }),
+);
+vi.mock('../../src/modules/tenancy/server/moves/transition-operations', () => ({
+  getTransitionReview: mocks.transitionReview,
+  getTransitionFollowups: mocks.transitionFollowups,
 }));
 vi.mock('../../src/modules/tenancy/components/transfer-workspace', () => ({
   TransferWorkspaceView: mocks.view,
@@ -90,6 +101,9 @@ beforeEach(() => {
     readings: [],
     handovers: [],
   });
+  mocks.ownership.mockResolvedValue({});
+  mocks.transitionReview.mockResolvedValue({});
+  mocks.transitionFollowups.mockResolvedValue([]);
 });
 
 describe('transfer page boundaries', () => {

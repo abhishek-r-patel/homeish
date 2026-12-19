@@ -58,3 +58,36 @@ test('transfer tab reflows and stays accessible at supported widths', async ({
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });
+
+for (const width of [390, 1280]) {
+  test(`record-only ownership stays separate from Core and tenants at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/fixtures/tenancy');
+    await page.getByLabel('Fixture role').selectOption('owner');
+    await page.getByLabel('Fixture scenario').selectOption('record_transfer');
+    await expect(
+      page.getByRole('heading', {
+        name: 'Ownership and Transfer Boundary',
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        'The buyer has no verified membership link. A typed name is not proof of ownership.',
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        'Active tenants remain intact. A sale does not automatically end their tenancy or remove household access.',
+        { exact: true },
+      ),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  });
+}

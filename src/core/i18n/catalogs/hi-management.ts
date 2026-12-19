@@ -1717,6 +1717,64 @@ export const HI_MANAGEMENT: Readonly<Record<string, string>> = {
   'Move-out NOC issued. Open it from the private documents.':
     'घर खाली करने का NOC जारी हुआ। इसे निजी दस्तावेज़ों से खोलें।',
   'Tenant proof requirement saved.': 'किरायेदार के प्रमाण की ज़रूरत सहेजी गई।',
+  'Move-in, Move-out & Tenancy': 'आना, जाना और किरायेदारी',
+  'How do move reviews, ownership records and renewals stay separate?':
+    'आने-जाने की समीक्षा, मालिकाना रिकॉर्ड और नवीनीकरण अलग कैसे रहते हैं?',
+  'Open Move-in / Move-out to see the live authorised checks and any named follow-ups. A parcel, visitor or booking remains with its original source; it is not cancelled or transferred. Transfer cases separate the society record, final NOC and internal checklist from actual Core ownership. Renewal confirms the same active tenant and a current owner, then changes the agreement dates only.':
+    'लाइव अधिकृत जाँच और नाम सहित आगे के काम देखने के लिए आना / जाना खोलें। पार्सल, अतिथि या बुकिंग अपने मूल स्रोत में रहती है; उसे रद्द या स्थानांतरित नहीं किया जाता। हस्तांतरण मामला सोसाइटी रिकॉर्ड, अंतिम NOC और आंतरिक सूची को वास्तविक Core मालिकाने से अलग रखता है। नवीनीकरण में वही सक्रिय किरायेदार और एक मौजूदा मालिक पुष्टि करते हैं, फिर केवल समझौते की तारीखें बदलती हैं।',
+  'Transfer Cases': 'हस्तांतरण मामले',
+  'Household Transition Review': 'परिवार बदलाव की समीक्षा',
+  'Future Invitations': 'भविष्य के आमंत्रण',
+  Parcels: 'पार्सल',
+  'Helper Links': 'सहायक की लिंक',
+  Parking: 'पार्किंग',
+  Bookings: 'बुकिंग',
+  'Open Requests': 'खुले अनुरोध',
+  'Handover Items': 'सुपुर्दगी के काम',
+  'Named Follow-ups': 'नाम सहित आगे के काम',
+  'Assign Follow-up': 'आगे का काम तय करें',
+  'Responsible Administrator': 'ज़िम्मेदार व्यवस्थापक',
+  'Follow-up Date': 'आगे की कार्यवाही की तारीख',
+  'Follow-up Outcome': 'आगे की कार्यवाही का नतीजा',
+  'Mark Follow-up Done': 'आगे का काम पूरा बताएँ',
+  'Reassign Follow-up': 'आगे का काम फिर तय करें',
+  'Ownership and Transfer Boundary': 'मालिकाना और हस्तांतरण की सीमा',
+  'Ownership Transfer Record': 'मालिकाना हस्तांतरण का रिकॉर्ड',
+  'The society case and current Core ownership are shown separately.':
+    'सोसाइटी का मामला और मौजूदा Core मालिकाना अलग दिखाए गए हैं।',
+  'This record never changes Core ownership, occupancy or access automatically.':
+    'यह रिकॉर्ड Core मालिकाना, कब्ज़ा या पहुँच अपने-आप कभी नहीं बदलता।',
+  'Open Transfer Case': 'हस्तांतरण मामला खोलें',
+  'The expected buyer has a verified membership link.':
+    'उम्मीद किए गए खरीदार की सदस्यता का सत्यापित लिंक है।',
+  'The expected buyer has no verified membership link.':
+    'उम्मीद किए गए खरीदार की सदस्यता का सत्यापित लिंक नहीं है।',
+  'The internal checklist is finished.': 'आंतरिक जाँच-सूची पूरी हो चुकी है।',
+  'The separate internal checklist is still open.':
+    'अलग आंतरिक जाँच-सूची अभी खुली है।',
+  'A current final NOC is required before checklist finish.':
+    'जाँच-सूची पूरी करने से पहले मौजूदा अंतिम NOC ज़रूरी है।',
+  'Committee Decision': 'समिति का निर्णय',
+  'Record Only': 'केवल अभिलेख',
+  'Expected sellers': 'उम्मीद किए गए विक्रेता',
+  'Current Core owners': 'Core में मौजूदा मालिक',
+  'Active tenants retained': 'सक्रिय किरायेदार बने हुए हैं',
+  'Expected buyer': 'उम्मीद किया गया खरीदार',
+  'Finish Internal Checklist': 'आंतरिक जाँच-सूची पूरी करें',
+  'The buyer has no verified membership link. A typed name is not proof of ownership.':
+    'खरीदार की सदस्यता का सत्यापित लिंक नहीं है। केवल टाइप किया नाम मालिकाना प्रमाण नहीं है।',
+  'The linked buyer is not yet a current Core owner. This comparison does not grant ownership or access.':
+    'लिंक किया खरीदार अभी मौजूदा Core मालिक नहीं है। यह तुलना मालिकाना या पहुँच नहीं देती।',
+  'Core shows this unit with no active owner. Resolve that separately before relying on access.':
+    'Core में इस यूनिट का कोई सक्रिय मालिक नहीं दिखता। पहुँच पर भरोसा करने से पहले इसे अलग से ठीक करें।',
+  'Active tenants remain intact. A sale does not automatically end their tenancy or remove household access.':
+    'सक्रिय किरायेदार बने रहते हैं। बिक्री से उनकी किरायेदारी या परिवार की पहुँच अपने-आप समाप्त नहीं होती।',
+  'Lease Renewal': 'किरायानामे का नवीनीकरण',
+  'Propose Renewal': 'नवीनीकरण प्रस्तावित करें',
+  'Approve Renewal': 'नवीनीकरण मंज़ूर करें',
+  'Reject Renewal': 'नवीनीकरण अस्वीकार करें',
+  'Confirm Exact Agreement Version': 'इसी समझौते वाले संस्करण की पुष्टि करें',
+  'Private Renewal Agreement': 'निजी नवीनीकरण समझौता',
 
   'Choose a folder or a unit.': 'फ़ोल्डर या यूनिट चुनें।',
   'Choose who in the unit can see this document.':

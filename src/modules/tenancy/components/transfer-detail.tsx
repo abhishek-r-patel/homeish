@@ -13,12 +13,17 @@ import { UnitHandoverSummary } from '@/modules/structure/components/unit-handove
 import { UnitHandoversPanel } from '@/modules/structure/components/unit-handovers';
 import type { UnitHandoverWorkspace } from '@/modules/structure/schemas/handover-validation';
 import type { TenancyWorkspace } from '@/modules/tenancy/schemas/moves/validation';
+import type {
+  TransitionFollowup,
+  TransitionReview,
+} from '@/modules/tenancy/schemas/moves/transition-validation';
 import {
   advanceTransferCaseInputSchema,
   clearanceConsentInputSchema,
   clearanceHandoverActionInputSchema,
   transferStageSchema,
   type ClearanceDues,
+  type OwnershipComparison as OwnershipComparisonValue,
   type TransferCaseDetail,
 } from '@/modules/tenancy/schemas/transfers/validation';
 import {
@@ -39,6 +44,8 @@ import {
   ClearanceAgreementUpload,
   TransferDocumentLink,
 } from './transfer-files';
+import { OwnershipComparison } from './ownership-comparison';
+import { TransitionReview as TransitionReviewPanel } from './transition-review';
 
 export function ClearanceDuesPanel({
   dues,
@@ -93,6 +100,9 @@ export function TransferCaseView({
   mode,
   baseHref,
   unitHandovers,
+  ownershipComparison,
+  transitionReview,
+  transitionFollowups = [],
 }: {
   detail: TransferCaseDetail;
   dues: ClearanceDues | null;
@@ -100,13 +110,19 @@ export function TransferCaseView({
   mode: 'admin' | 'committee' | 'own';
   baseHref: string;
   unitHandovers?: UnitHandoverWorkspace;
+  ownershipComparison?: OwnershipComparisonValue;
+  transitionReview?: TransitionReview;
+  transitionFollowups?: TransitionFollowup[];
 }) {
   const { t, date } = useTenancyPresentation();
   const activeParties = detail.parties.filter((party) => party.active);
   const editable = mode === 'admin' && workspace.can_write;
   const nextStages: Record<string, string> = {
     received: 'documents_checked',
-    documents_checked: 'committee_decision',
+    documents_checked:
+      detail.case.transfer_record_mode === 'record_only'
+        ? 'dues_settled'
+        : 'committee_decision',
     committee_decision: 'dues_settled',
     dues_settled: 'completed',
   };
@@ -132,6 +148,21 @@ export function TransferCaseView({
           })}
         </p>
       </header>
+      {ownershipComparison ? (
+        <OwnershipComparison
+          canWrite={editable}
+          comparison={ownershipComparison}
+          detail={detail}
+        />
+      ) : null}
+      {transitionReview ? (
+        <TransitionReviewPanel
+          caseId={detail.case.id}
+          followups={transitionFollowups}
+          moveId={null}
+          review={transitionReview}
+        />
+      ) : null}
       <Card title={t('Stage Tracker')}>
         <ol className="grid gap-space-2">
           {transferStageSchema.options
@@ -209,7 +240,20 @@ export function TransferCaseView({
         ))}
       </Card>
       <ClearanceDuesPanel dues={dues} timezone={workspace.timezone} />
-      <Card title={t('Committee Decision')}>
+      <Card
+        title={t(
+          detail.case.transfer_record_mode === 'record_only'
+            ? 'Society Process'
+            : 'Committee Decision',
+        )}
+      >
+        {detail.case.transfer_record_mode === 'record_only' ? (
+          <Banner tone="neutral">
+            {t(
+              'Record-only mode omits only the committee step. It still keeps party, dues, document and handover checks.',
+            )}
+          </Banner>
+        ) : null}
         {detail.decision ? (
           <div className="grid gap-space-2">
             <p className="text-body-strong">
@@ -234,7 +278,9 @@ export function TransferCaseView({
             {t('No committee decision recorded.')}
           </p>
         )}
-        {editable ? <DecisionForm detail={detail} /> : null}
+        {editable && detail.case.transfer_record_mode === 'formal' ? (
+          <DecisionForm detail={detail} />
+        ) : null}
       </Card>
       <Card title={t('Conditional Handovers')}>
         {dues?.status === 'owed' ? (

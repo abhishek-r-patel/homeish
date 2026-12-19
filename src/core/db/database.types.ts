@@ -1,4 +1,4 @@
-// Generated database types from `npm run db:types`; do not edit by hand.
+// Generated database types from npm run db:types; do not edit by hand.
 
 export type Json =
   | string
@@ -26549,6 +26549,217 @@ export type Database = {
           },
         ];
       };
+      tenancy_renewal_events: {
+        Row: {
+          action: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          membership_id: string | null;
+          reason: string | null;
+          renewal_id: string;
+          society_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          membership_id?: string | null;
+          reason?: string | null;
+          renewal_id: string;
+          society_id: string;
+          version: number;
+        };
+        Update: {
+          action?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          membership_id?: string | null;
+          reason?: string | null;
+          renewal_id?: string;
+          society_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_renewal_events_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewal_events_member_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewal_events_renewal_fkey';
+            columns: ['society_id', 'renewal_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_renewals';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewal_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_renewals: {
+        Row: {
+          agreement_path: string;
+          agreement_type: string;
+          approved_at: string | null;
+          approved_by: string | null;
+          client_request_id: string;
+          content_type: string;
+          created_at: string;
+          created_by: string;
+          file_deleted_at: string | null;
+          id: string;
+          occupancy_id: string;
+          party_membership_ids: string[];
+          proposed_expires_on: string;
+          proposed_starts_on: string;
+          purge_after: string | null;
+          reason: string | null;
+          required_evidence: string;
+          size_bytes: number;
+          society_id: string;
+          source_move_id: string;
+          status: string;
+          tenant_membership_id: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          agreement_path: string;
+          agreement_type: string;
+          approved_at?: string | null;
+          approved_by?: string | null;
+          client_request_id: string;
+          content_type: string;
+          created_at?: string;
+          created_by: string;
+          file_deleted_at?: string | null;
+          id?: string;
+          occupancy_id: string;
+          party_membership_ids?: string[];
+          proposed_expires_on: string;
+          proposed_starts_on: string;
+          purge_after?: string | null;
+          reason?: string | null;
+          required_evidence?: string;
+          size_bytes: number;
+          society_id: string;
+          source_move_id: string;
+          status?: string;
+          tenant_membership_id: string;
+          unit_id: string;
+          updated_at?: string;
+          updated_by: string;
+          version?: number;
+        };
+        Update: {
+          agreement_path?: string;
+          agreement_type?: string;
+          approved_at?: string | null;
+          approved_by?: string | null;
+          client_request_id?: string;
+          content_type?: string;
+          created_at?: string;
+          created_by?: string;
+          file_deleted_at?: string | null;
+          id?: string;
+          occupancy_id?: string;
+          party_membership_ids?: string[];
+          proposed_expires_on?: string;
+          proposed_starts_on?: string;
+          purge_after?: string | null;
+          reason?: string | null;
+          required_evidence?: string;
+          size_bytes?: number;
+          society_id?: string;
+          source_move_id?: string;
+          status?: string;
+          tenant_membership_id?: string;
+          unit_id?: string;
+          updated_at?: string;
+          updated_by?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_renewals_approved_by_fkey';
+            columns: ['approved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewals_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewals_move_fkey';
+            columns: ['society_id', 'source_move_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_moves';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewals_occupancy_fkey';
+            columns: ['society_id', 'occupancy_id'];
+            isOneToOne: false;
+            referencedRelation: 'unit_occupants';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewals_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewals_tenant_fkey';
+            columns: ['society_id', 'tenant_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewals_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_renewals_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       tenancy_transfer_cases: {
         Row: {
           certificate_preparation: Json | null;
@@ -26560,11 +26771,19 @@ export type Database = {
           created_by: string;
           documents_checked_on: string | null;
           dues_settled_on: string | null;
+          handover_final_noc_required: boolean;
           id: string;
+          internal_checklist_certificate_id: string | null;
+          internal_checklist_completed_at: string | null;
+          internal_checklist_completed_by: string | null;
+          ownership_admin_attestation: string | null;
+          ownership_document_reference: string | null;
+          ownership_reported_on: string | null;
           received_on: string;
           rejected_on: string | null;
           society_id: string;
           stage: string;
+          transfer_record_mode: string;
           unit_id: string;
           updated_at: string;
           updated_by: string;
@@ -26582,11 +26801,19 @@ export type Database = {
           created_by: string;
           documents_checked_on?: string | null;
           dues_settled_on?: string | null;
+          handover_final_noc_required?: boolean;
           id?: string;
+          internal_checklist_certificate_id?: string | null;
+          internal_checklist_completed_at?: string | null;
+          internal_checklist_completed_by?: string | null;
+          ownership_admin_attestation?: string | null;
+          ownership_document_reference?: string | null;
+          ownership_reported_on?: string | null;
           received_on: string;
           rejected_on?: string | null;
           society_id: string;
           stage: string;
+          transfer_record_mode?: string;
           unit_id: string;
           updated_at?: string;
           updated_by: string;
@@ -26603,11 +26830,19 @@ export type Database = {
           created_by?: string;
           documents_checked_on?: string | null;
           dues_settled_on?: string | null;
+          handover_final_noc_required?: boolean;
           id?: string;
+          internal_checklist_certificate_id?: string | null;
+          internal_checklist_completed_at?: string | null;
+          internal_checklist_completed_by?: string | null;
+          ownership_admin_attestation?: string | null;
+          ownership_document_reference?: string | null;
+          ownership_reported_on?: string | null;
           received_on?: string;
           rejected_on?: string | null;
           society_id?: string;
           stage?: string;
+          transfer_record_mode?: string;
           unit_id?: string;
           updated_at?: string;
           updated_by?: string;
@@ -26618,6 +26853,20 @@ export type Database = {
           {
             foreignKeyName: 'tenancy_transfer_cases_created_by_fkey';
             columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transfer_cases_internal_certificate_fkey';
+            columns: ['society_id', 'internal_checklist_certificate_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_certificates';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transfer_cases_internal_checklist_completed_by_fkey';
+            columns: ['internal_checklist_completed_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -26849,6 +27098,286 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'societies';
             referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_transition_actions: {
+        Row: {
+          assigned_membership_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          due_on: string;
+          due_reminded_at: string | null;
+          due_revision: number;
+          id: string;
+          move_id: string | null;
+          outcome: string | null;
+          overdue_reminded_at: string | null;
+          reason: string;
+          reassigned_at: string | null;
+          resolved_at: string | null;
+          safe_label: string;
+          society_id: string;
+          source_id: string | null;
+          source_type: string;
+          status: string;
+          transfer_case_id: string | null;
+          updated_at: string;
+          updated_by: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          assigned_membership_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          due_on: string;
+          due_reminded_at?: string | null;
+          due_revision?: number;
+          id?: string;
+          move_id?: string | null;
+          outcome?: string | null;
+          overdue_reminded_at?: string | null;
+          reason: string;
+          reassigned_at?: string | null;
+          resolved_at?: string | null;
+          safe_label: string;
+          society_id: string;
+          source_id?: string | null;
+          source_type: string;
+          status?: string;
+          transfer_case_id?: string | null;
+          updated_at?: string;
+          updated_by: string;
+          version?: number;
+        };
+        Update: {
+          assigned_membership_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          due_on?: string;
+          due_reminded_at?: string | null;
+          due_revision?: number;
+          id?: string;
+          move_id?: string | null;
+          outcome?: string | null;
+          overdue_reminded_at?: string | null;
+          reason?: string;
+          reassigned_at?: string | null;
+          resolved_at?: string | null;
+          safe_label?: string;
+          society_id?: string;
+          source_id?: string | null;
+          source_type?: string;
+          status?: string;
+          transfer_case_id?: string | null;
+          updated_at?: string;
+          updated_by?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_transition_actions_assignee_fkey';
+            columns: ['society_id', 'assigned_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_actions_case_fkey';
+            columns: ['society_id', 'transfer_case_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_transfer_cases';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_actions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_actions_move_fkey';
+            columns: ['society_id', 'move_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_moves';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_actions_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_actions_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_transition_events: {
+        Row: {
+          action: string;
+          action_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          membership_id: string | null;
+          outside_reference: string | null;
+          reason: string | null;
+          society_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          action_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          membership_id?: string | null;
+          outside_reference?: string | null;
+          reason?: string | null;
+          society_id: string;
+          version: number;
+        };
+        Update: {
+          action?: string;
+          action_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          membership_id?: string | null;
+          outside_reference?: string | null;
+          reason?: string | null;
+          society_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_transition_events_action_fkey';
+            columns: ['society_id', 'action_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_transition_actions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_events_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_events_member_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tenancy_transition_reviews: {
+        Row: {
+          created_at: string;
+          created_by: string;
+          handover_id: string | null;
+          id: string;
+          move_id: string | null;
+          party_membership_ids: string[];
+          review_version: number;
+          society_id: string;
+          source_snapshot: NonNullable<Json>;
+          state: string;
+          transfer_case_id: string | null;
+          unit_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by: string;
+          handover_id?: string | null;
+          id?: string;
+          move_id?: string | null;
+          party_membership_ids?: string[];
+          review_version?: number;
+          society_id: string;
+          source_snapshot?: NonNullable<Json>;
+          state: string;
+          transfer_case_id?: string | null;
+          unit_id: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string;
+          handover_id?: string | null;
+          id?: string;
+          move_id?: string | null;
+          party_membership_ids?: string[];
+          review_version?: number;
+          society_id?: string;
+          source_snapshot?: NonNullable<Json>;
+          state?: string;
+          transfer_case_id?: string | null;
+          unit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tenancy_transition_reviews_case_fkey';
+            columns: ['society_id', 'transfer_case_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_transfer_cases';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_reviews_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_reviews_handover_fkey';
+            columns: ['society_id', 'handover_id'];
+            isOneToOne: false;
+            referencedRelation: 'unit_handovers';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_reviews_move_fkey';
+            columns: ['society_id', 'move_id'];
+            isOneToOne: false;
+            referencedRelation: 'tenancy_moves';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_reviews_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tenancy_transition_reviews_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
           },
         ];
       };
@@ -39405,6 +39934,10 @@ export type Database = {
         Args: { p_move_id: string; p_society_id: string };
         Returns: Json;
       };
+      tenancy_move_renewals_get: {
+        Args: { p_move_id: string; p_society_id: string };
+        Returns: Json;
+      };
       tenancy_moves_page: {
         Args: {
           p_limit?: number;
@@ -39458,6 +39991,67 @@ export type Database = {
         Args: { p_request_trace: string; p_society_id: string };
         Returns: number;
       };
+      tenancy_renewal_confirm: {
+        Args: {
+          p_expected_version: number;
+          p_renewal_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_renewal_decide: {
+        Args: {
+          p_decision: string;
+          p_expected_version: number;
+          p_reason: string;
+          p_renewal_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_renewal_propose: {
+        Args: {
+          p_agreement_path: string;
+          p_agreement_type: string;
+          p_client_request_id: string;
+          p_content_type: string;
+          p_expected_version: number;
+          p_expires_on: string;
+          p_occupancy_id: string;
+          p_renewal_id: string;
+          p_request_id: string;
+          p_size_bytes: number;
+          p_society_id: string;
+          p_starts_on: string;
+        };
+        Returns: string;
+      };
+      tenancy_renewal_retention_files_list: {
+        Args: { p_today: string };
+        Returns: {
+          bucket: string;
+          path: string;
+        }[];
+      };
+      tenancy_renewal_retention_run: {
+        Args: { p_request_trace: string; p_today: string };
+        Returns: number;
+      };
+      tenancy_renewal_upload_path: {
+        Args: {
+          p_content_type: string;
+          p_occupancy_id: string;
+          p_size_bytes: number;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_renewals_get: {
+        Args: { p_occupancy_id: string; p_society_id: string };
+        Returns: Json;
+      };
       tenancy_retention_files_list: {
         Args: { p_today: string };
         Returns: {
@@ -39496,6 +40090,19 @@ export type Database = {
               p_police_verification_required: boolean;
               p_request_id: string;
               p_society_id: string;
+            };
+            Returns: undefined;
+          }
+        | {
+            Args: {
+              p_clearance_agreement_evidence: string;
+              p_clearance_handover_basis: string;
+              p_handover_final_noc_required: boolean;
+              p_police_verification_required: boolean;
+              p_request_id: string;
+              p_society_id: string;
+              p_transfer_record_mode: string;
+              p_verification_tracking_enabled: boolean;
             };
             Returns: undefined;
           };
@@ -39564,6 +40171,86 @@ export type Database = {
           p_society_id: string;
         };
         Returns: string;
+      };
+      tenancy_transfer_finish: {
+        Args: {
+          p_case_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_transfer_ownership_compare: {
+        Args: { p_case_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      tenancy_transfer_record_only_report: {
+        Args: {
+          p_actual_date: string;
+          p_attestation: string;
+          p_case_id: string;
+          p_client_request_id: string;
+          p_document_reference: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      tenancy_transition_acknowledge: {
+        Args: {
+          p_action_id: string;
+          p_expected_version: number;
+          p_membership_id: string;
+          p_outside_reference: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_transition_followup_assign: {
+        Args: {
+          p_action_id: string;
+          p_assigned_membership_id: string;
+          p_case_id: string;
+          p_client_request_id: string;
+          p_due_on: string;
+          p_expected_version: number;
+          p_move_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_source_id: string;
+          p_source_type: string;
+        };
+        Returns: string;
+      };
+      tenancy_transition_followup_resolve: {
+        Args: {
+          p_action_id: string;
+          p_expected_version: number;
+          p_outcome: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      tenancy_transition_followups_get: {
+        Args: { p_case_id?: string; p_move_id?: string; p_society_id: string };
+        Returns: Json;
+      };
+      tenancy_transition_reminders_run: {
+        Args: { p_request_trace: string; p_society_id: string };
+        Returns: number;
+      };
+      tenancy_transition_review_get: {
+        Args: { p_case_id?: string; p_move_id?: string; p_society_id: string };
+        Returns: Json;
+      };
+      tenancy_transition_settings_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
       };
       tenancy_verification_save: {
         Args: {
@@ -39696,6 +40383,10 @@ export type Database = {
           p_values: Json;
         };
         Returns: boolean;
+      };
+      unit_tenancy_transfer_summary_get: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
       };
       unit_vacancy_retention_run: {
         Args: { p_request_trace: string; p_today: string };

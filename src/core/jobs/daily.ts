@@ -18,6 +18,7 @@ import {
   runAmcRemindersPrivileged,
   runVendorContractRemindersPrivileged,
   runTenancyRemindersPrivileged,
+  runTenancyTransitionRemindersPrivileged,
   runPollReconcilePrivileged,
   runPollRetentionPrivileged,
   runMeetingActionRemindersPrivileged,
@@ -160,6 +161,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'tenancy.reminders',
     run: async (societyId: string) => {
       await runTenancyRemindersPrivileged(societyId);
+    },
+  },
+  {
+    name: 'tenancy.transition_followups',
+    run: async (societyId: string) => {
+      await runTenancyTransitionRemindersPrivileged(societyId);
     },
   },
   {

@@ -115,4 +115,19 @@ export const unitRecordsSchema = z
     ),
   })
   .strict();
+export const unitTenancyTransferSummarySchema = z
+  .object({
+    case_id: id,
+    stage: z.string().min(1),
+    transfer_record_mode: z.enum(['formal', 'record_only']),
+    handover_final_noc_required: z.boolean(),
+    buyer_linked: z.boolean(),
+    current_owner_names: z.array(z.string().min(1)),
+    active_tenant_count: z.number().int().nonnegative(),
+    internal_checklist_finished: z.boolean(),
+  })
+  .strict();
 export type UnitRecords = z.infer<typeof unitRecordsSchema>;
+export type UnitTenancyTransferSummary = z.infer<
+  typeof unitTenancyTransferSummarySchema
+>;

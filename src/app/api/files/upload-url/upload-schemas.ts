@@ -61,6 +61,7 @@ export const issueSchema = z.discriminatedUnion('bucket', [
       handoverId: z.uuid().optional(),
       coveredTransferPartyId: z.uuid().nullable().optional(),
       coveredMembershipId: z.uuid().nullable().optional(),
+      occupancyId: z.uuid().optional(),
       contentType: z.enum(FILE_CONTENT_TYPES),
       sizeBytes: z.number().int().positive().max(MAX_FILE_BYTES),
     })
@@ -71,14 +72,16 @@ export const issueSchema = z.discriminatedUnion('bucket', [
         value.handoverId !== undefined ||
         value.coveredTransferPartyId !== undefined ||
         value.coveredMembershipId !== undefined;
+      const renewal = value.occupancyId !== undefined;
       if (
         (proof && (value.moveId === undefined || value.kind === undefined)) ||
-        (!proof && !clearance) ||
-        (proof && clearance)
+        (!proof && !clearance && !renewal) ||
+        [proof, clearance, renewal].filter(Boolean).length !== 1
       ) {
         context.addIssue({
           code: 'custom',
-          message: 'Choose one tenancy proof or clearance agreement upload.',
+          message:
+            'Choose one tenancy proof, clearance agreement or renewal agreement upload.',
         });
       }
     }),

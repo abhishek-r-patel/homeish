@@ -20,6 +20,7 @@ const mocks = vi.hoisted(() => ({
   runAmcRemindersPrivileged: vi.fn(),
   runVendorContractRemindersPrivileged: vi.fn(),
   runTenancyRemindersPrivileged: vi.fn(),
+  runTenancyTransitionRemindersPrivileged: vi.fn(),
   runPollReconcilePrivileged: vi.fn(),
   runPollRetentionPrivileged: vi.fn(),
   runMeetingActionRemindersPrivileged: vi.fn(),
@@ -56,6 +57,8 @@ vi.mock('../../src/core/privileged', () => ({
   runVendorContractRemindersPrivileged:
     mocks.runVendorContractRemindersPrivileged,
   runTenancyRemindersPrivileged: mocks.runTenancyRemindersPrivileged,
+  runTenancyTransitionRemindersPrivileged:
+    mocks.runTenancyTransitionRemindersPrivileged,
   runPollReconcilePrivileged: mocks.runPollReconcilePrivileged,
   runPollRetentionPrivileged: mocks.runPollRetentionPrivileged,
   runMeetingActionRemindersPrivileged:
@@ -247,6 +250,7 @@ describe('daily jobs', () => {
       'amc.reminders',
       'vendor.contract_reminders',
       'tenancy.reminders',
+      'tenancy.transition_followups',
       'document.expiry_reminders',
       'major_works.audit_reminders',
       'major_works.retention',
@@ -306,6 +310,10 @@ describe('daily jobs', () => {
       ['society-2'],
     ]);
     expect(mocks.runTenancyRemindersPrivileged.mock.calls).toEqual([
+      ['society-1'],
+      ['society-2'],
+    ]);
+    expect(mocks.runTenancyTransitionRemindersPrivileged.mock.calls).toEqual([
       ['society-1'],
       ['society-2'],
     ]);

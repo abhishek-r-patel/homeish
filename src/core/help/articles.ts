@@ -133,6 +133,20 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     links: [{ href: '/admin/letters', label: 'Letters' }],
   },
   {
+    id: 'tenancy-transition',
+    category: 'operations',
+    level: 'intermediate',
+    roles: ['admin', 'committee', 'resident'],
+    modules: ['tenancy'],
+    title: 'How do move reviews, ownership records and renewals stay separate?',
+    answer:
+      'Open Move-in / Move-out to see the live authorised checks and any named follow-ups. A parcel, visitor or booking remains with its original source; it is not cancelled or transferred. Transfer cases separate the society record, final NOC and internal checklist from actual Core ownership. Renewal confirms the same active tenant and a current owner, then changes the agreement dates only.',
+    links: [
+      { href: '/tenancy', label: 'Move-in / Move-out' },
+      { href: '/admin/tenancy?tab=transfers', label: 'Transfer Cases' },
+    ],
+  },
+  {
     id: 'staff-helper-arrangement',
     category: 'operations',
     level: 'beginner',

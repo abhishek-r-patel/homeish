@@ -14,6 +14,9 @@ const mocks = vi.hoisted(() => ({
   handovers: vi.fn(),
   handoverDetail: vi.fn(),
   unitHandovers: vi.fn(),
+  transitionReview: vi.fn(),
+  transitionFollowups: vi.fn(),
+  renewals: vi.fn(),
   routeState: vi.fn(() => null),
   workspaceView: vi.fn(() => null),
   moveView: vi.fn(() => null),
@@ -34,6 +37,13 @@ vi.mock(
 );
 vi.mock('../../src/modules/structure/server/handover-operations', () => ({
   getUnitHandoverWorkspace: mocks.unitHandovers,
+}));
+vi.mock('../../src/modules/tenancy/server/moves/transition-operations', () => ({
+  getTransitionReview: mocks.transitionReview,
+  getTransitionFollowups: mocks.transitionFollowups,
+}));
+vi.mock('../../src/modules/tenancy/server/moves/renewal-operations', () => ({
+  getMoveTenancyRenewals: mocks.renewals,
 }));
 vi.mock('../../src/modules/tenancy/components/workspace', () => ({
   TenancyMoveView: mocks.moveView,
@@ -92,6 +102,9 @@ beforeEach(() => {
     readings: [],
     handovers: [],
   });
+  mocks.transitionReview.mockResolvedValue({ review_id: null });
+  mocks.transitionFollowups.mockResolvedValue([]);
+  mocks.renewals.mockResolvedValue({ occupancy_id: moveId, renewals: [] });
 });
 
 describe('moving screen boundaries', () => {

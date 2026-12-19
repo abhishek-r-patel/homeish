@@ -1112,6 +1112,7 @@ describe.skipIf(!hasDatabase)('database tenancy moves', () => {
       expect(await purge()).toEqual({
         documents_deleted: 2,
         preparations_cleared: 0,
+        renewal_documents_deleted: 0,
       });
       expect(await list()).toEqual([]);
       expect((await purge()).documents_deleted).toBe(0);

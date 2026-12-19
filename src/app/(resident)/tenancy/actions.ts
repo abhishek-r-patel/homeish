@@ -33,6 +33,20 @@ import {
   supersedeTenancyCertificate,
 } from '@/modules/tenancy/server/transfers/certificate-operations';
 import { acknowledgeUnitHandover } from '@/modules/structure/server/handover-operations';
+import {
+  acknowledgeTransitionItem,
+  assignTransitionFollowup,
+  resolveTransitionFollowup,
+} from '@/modules/tenancy/server/moves/transition-operations';
+import {
+  confirmTenancyRenewal,
+  decideTenancyRenewal,
+  proposeTenancyRenewal,
+} from '@/modules/tenancy/server/moves/renewal-operations';
+import {
+  finishTransferTransition,
+  recordTransferOwnershipReport,
+} from '@/modules/tenancy/server/transfers/ownership-comparison';
 
 export async function createTenancyAction(form: FormData) {
   return runServerAction<string>('/tenancy', async (requestId) => ({
@@ -193,5 +207,64 @@ export async function supersedeTenancyCertificateAction(form: FormData) {
   return runServerAction('/admin/tenancy/transfers', async (requestId) => {
     await supersedeTenancyCertificate(readModuleActionInput(form), requestId);
     return 'Certificate superseded. The original PDF remains unchanged.';
+  });
+}
+
+export async function assignTransitionFollowupAction(form: FormData) {
+  return runServerAction<string>('/admin/tenancy', async (requestId) => ({
+    data: await assignTransitionFollowup(
+      readModuleActionInput(form),
+      requestId,
+    ),
+    message: 'Follow-up assigned. The source item remains unchanged.',
+  }));
+}
+
+export async function resolveTransitionFollowupAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await resolveTransitionFollowup(readModuleActionInput(form), requestId);
+    return 'Follow-up outcome saved.';
+  });
+}
+
+export async function acknowledgeTransitionItemAction(form: FormData) {
+  return runServerAction('/tenancy', async (requestId) => {
+    await acknowledgeTransitionItem(readModuleActionInput(form), requestId);
+    return 'The selected handover item acknowledgement was recorded.';
+  });
+}
+
+export async function recordTransferOwnershipReportAction(form: FormData) {
+  return runServerAction('/admin/tenancy/transfers', async (requestId) => {
+    await recordTransferOwnershipReport(readModuleActionInput(form), requestId);
+    return 'Record-only ownership report saved. Core ownership is unchanged.';
+  });
+}
+
+export async function finishTransferTransitionAction(form: FormData) {
+  return runServerAction('/admin/tenancy/transfers', async (requestId) => {
+    await finishTransferTransition(readModuleActionInput(form), requestId);
+    return 'Internal checklist finished. No Core ownership was changed.';
+  });
+}
+
+export async function proposeTenancyRenewalAction(form: FormData) {
+  return runServerAction<string>('/tenancy', async (requestId) => ({
+    data: await proposeTenancyRenewal(readModuleActionInput(form), requestId),
+    message: 'Renewal proposed. The tenant and a current owner must confirm.',
+  }));
+}
+
+export async function confirmTenancyRenewalAction(form: FormData) {
+  return runServerAction('/tenancy', async (requestId) => {
+    await confirmTenancyRenewal(readModuleActionInput(form), requestId);
+    return 'Renewal confirmation recorded for this exact version.';
+  });
+}
+
+export async function decideTenancyRenewalAction(form: FormData) {
+  return runServerAction('/admin/tenancy', async (requestId) => {
+    await decideTenancyRenewal(readModuleActionInput(form), requestId);
+    return 'Renewal decision saved. Occupancy and access remain unchanged.';
   });
 }

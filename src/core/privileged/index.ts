@@ -81,6 +81,7 @@ export {
   attestTenancyCertificatePrivileged,
   attestTenancyNocPrivileged,
   runTenancyRemindersPrivileged,
+  runTenancyTransitionRemindersPrivileged,
 } from './tenancy';
 export { runPollReconcilePrivileged, runPollRetentionPrivileged } from './poll';
 export { runMeetingActionRemindersPrivileged } from './meeting';

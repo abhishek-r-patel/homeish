@@ -13,7 +13,11 @@ import { authorizeRequest } from '../../../core/permissions/authorize';
 import { enforceRateLimit } from '../../../core/rate-limit';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { loadBuildingLayout } from './building-layout-operations';
-import { unitRecordEdit, unitRecordsSchema } from './unit-records';
+import {
+  unitRecordEdit,
+  unitRecordsSchema,
+  unitTenancyTransferSummarySchema,
+} from './unit-records';
 import { getUnitHandoverWorkspace } from './handover-operations';
 
 async function optionalSource<T>(load: () => Promise<T>) {
@@ -52,52 +56,67 @@ export async function getUnitWorkspace(input: unknown, building?: unknown) {
   if (!unit.data) throw new AppError('NOT_FOUND');
   const blockId = unit.data.block_id;
 
-  const [block, occupants, billing, parking, documents, records, handovers] =
-    await Promise.all([
-      blockId === null
-        ? null
-        : db
-            .from('blocks')
-            .select('name')
-            .eq('society_id', societyId)
-            .eq('id', blockId)
-            .maybeSingle(),
-      db
-        .from('unit_occupants')
-        .select('relationship')
-        .eq('society_id', societyId)
-        .eq('unit_id', unitId)
-        .eq('status', 'active'),
-      optionalSource(async () => {
-        const entries = await getBillingLedger(unitId);
-        return entries.at(-1)?.balance_paise ?? '0';
-      }),
-      optionalSource(async () => {
-        const { slots } = await getParkingAdminWorkspace();
-        return slots
-          .filter((slot) => slot.allocation?.unit_id === unitId)
-          .map(({ id, label }) => ({ id, label }));
-      }),
-      optionalSource(async () => {
-        const { items, total } = await listDocuments({
-          folderId: null,
-          unitId,
-          limit: 10,
-        });
-        return {
-          items: items.map(({ id, title }) => ({ id, title })),
-          total,
-        };
-      }),
-      callModuleRpc(
-        context,
-        'unit_records_get',
-        { p_society_id: societyId, p_unit_id: unitId },
-        unitRecordsSchema,
-        'Could not load unit records.',
-      ),
-      getUnitHandoverWorkspace(unitId),
-    ]);
+  const [
+    block,
+    occupants,
+    billing,
+    parking,
+    documents,
+    records,
+    transfer,
+    handovers,
+  ] = await Promise.all([
+    blockId === null
+      ? null
+      : db
+          .from('blocks')
+          .select('name')
+          .eq('society_id', societyId)
+          .eq('id', blockId)
+          .maybeSingle(),
+    db
+      .from('unit_occupants')
+      .select('relationship')
+      .eq('society_id', societyId)
+      .eq('unit_id', unitId)
+      .eq('status', 'active'),
+    optionalSource(async () => {
+      const entries = await getBillingLedger(unitId);
+      return entries.at(-1)?.balance_paise ?? '0';
+    }),
+    optionalSource(async () => {
+      const { slots } = await getParkingAdminWorkspace();
+      return slots
+        .filter((slot) => slot.allocation?.unit_id === unitId)
+        .map(({ id, label }) => ({ id, label }));
+    }),
+    optionalSource(async () => {
+      const { items, total } = await listDocuments({
+        folderId: null,
+        unitId,
+        limit: 10,
+      });
+      return {
+        items: items.map(({ id, title }) => ({ id, title })),
+        total,
+      };
+    }),
+    callModuleRpc(
+      context,
+      'unit_records_get',
+      { p_society_id: societyId, p_unit_id: unitId },
+      unitRecordsSchema,
+      'Could not load unit records.',
+    ),
+    callModuleRpc(
+      context,
+      'unit_tenancy_transfer_summary_get',
+      { p_society_id: societyId, p_unit_id: unitId },
+      unitTenancyTransferSummarySchema.nullable(),
+      'Could not load the unit transfer record.',
+    ),
+    getUnitHandoverWorkspace(unitId),
+  ]);
   if (block?.error || occupants.error) {
     throw new Error('Could not load current unit records.', {
       cause: block?.error ?? occupants.error,
@@ -124,6 +143,7 @@ export async function getUnitWorkspace(input: unknown, building?: unknown) {
     parking,
     documents,
     records,
+    transfer,
     handovers,
     layout,
     canWrite:

@@ -10,6 +10,8 @@ export const DEFAULT_TENANCY_SETTINGS = {
   verification_tracking_enabled: false,
   clearance_handover_basis: 'bills',
   clearance_agreement_evidence: 'admin_note',
+  transfer_record_mode: 'formal',
+  handover_final_noc_required: false,
 } as const;
 
 export const tenancySettingsSchema = z
@@ -20,6 +22,8 @@ export const tenancySettingsSchema = z
     clearance_agreement_evidence: z
       .enum(['admin_note', 'signed_upload', 'in_app_and_upload'])
       .optional(),
+    transfer_record_mode: z.enum(['formal', 'record_only']).optional(),
+    handover_final_noc_required: z.boolean().optional(),
   })
   .strict();
 
@@ -33,6 +37,8 @@ export const tenancySettingsInputSchema = z
       'signed_upload',
       'in_app_and_upload',
     ]),
+    transferRecordMode: z.enum(['formal', 'record_only']),
+    handoverFinalNocRequired: z.boolean(),
   })
   .strict();
 
@@ -214,6 +220,8 @@ export const tenancyWorkspaceSchema = z
     clearance_agreement_evidence: z
       .enum(['admin_note', 'signed_upload', 'in_app_and_upload'])
       .optional(),
+    transfer_record_mode: z.enum(['formal', 'record_only']).optional(),
+    handover_final_noc_required: z.boolean().optional(),
     amenity_enabled: z.boolean(),
     units: z.array(z.object({ id: z.uuid(), number: z.string() }).strict()),
     tenants: z.array(
