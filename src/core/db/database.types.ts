@@ -674,6 +674,7 @@ export type Database = {
           lead_minutes: number;
           name: string;
           parent_amenity_id: string | null;
+          programme_guest_limit: number;
           rolling_limit: number | null;
           rules: string;
           setup_minutes: number;
@@ -701,6 +702,7 @@ export type Database = {
           lead_minutes?: number;
           name: string;
           parent_amenity_id?: string | null;
+          programme_guest_limit?: number;
           rolling_limit?: number | null;
           rules?: string;
           setup_minutes?: number;
@@ -727,6 +729,7 @@ export type Database = {
           lead_minutes?: number;
           name?: string;
           parent_amenity_id?: string | null;
+          programme_guest_limit?: number;
           rolling_limit?: number | null;
           rules?: string;
           setup_minutes?: number;
@@ -855,6 +858,148 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'service_requests';
             referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amenity_attendance: {
+        Row: {
+          attendance_kind: string;
+          attended_seats: number;
+          client_request_id: string;
+          enrolment_id: string;
+          id: string;
+          note: string | null;
+          recorded_at: string;
+          recorded_by: string;
+          session_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attendance_kind: string;
+          attended_seats: number;
+          client_request_id: string;
+          enrolment_id: string;
+          id?: string;
+          note?: string | null;
+          recorded_at?: string;
+          recorded_by: string;
+          session_id: string;
+          society_id: string;
+        };
+        Update: {
+          attendance_kind?: string;
+          attended_seats?: number;
+          client_request_id?: string;
+          enrolment_id?: string;
+          id?: string;
+          note?: string | null;
+          recorded_at?: string;
+          recorded_by?: string;
+          session_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_attendance_enrolment_fkey';
+            columns: ['society_id', 'enrolment_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_enrolments';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_attendance_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_attendance_session_fkey';
+            columns: ['society_id', 'session_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_sessions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amenity_batches: {
+        Row: {
+          agreement_id: string;
+          booking_mode: string;
+          client_request_id: string;
+          closed_at: string | null;
+          created_at: string;
+          created_by: string;
+          id: string;
+          seat_capacity: number;
+          society_id: string;
+          status: string;
+          suspended_at: string | null;
+          title: string;
+          trial_enabled: boolean;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          agreement_id: string;
+          booking_mode: string;
+          client_request_id: string;
+          closed_at?: string | null;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          seat_capacity: number;
+          society_id: string;
+          status?: string;
+          suspended_at?: string | null;
+          title: string;
+          trial_enabled?: boolean;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          agreement_id?: string;
+          booking_mode?: string;
+          client_request_id?: string;
+          closed_at?: string | null;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          seat_capacity?: number;
+          society_id?: string;
+          status?: string;
+          suspended_at?: string | null;
+          title?: string;
+          trial_enabled?: boolean;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_batches_agreement_fkey';
+            columns: ['society_id', 'agreement_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_hire_agreements';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_batches_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_batches_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -1485,6 +1630,126 @@ export type Database = {
           },
         ];
       };
+      amenity_enrolments: {
+        Row: {
+          batch_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          dependent_seats: number;
+          enrolment_mode: string;
+          guardian_confirmed_at: string | null;
+          guardian_confirmed_by: string | null;
+          id: string;
+          membership_id: string;
+          organiser_guest_seats: number;
+          resident_seats: number;
+          seat_count: number | null;
+          session_id: string | null;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          batch_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          dependent_seats?: number;
+          enrolment_mode: string;
+          guardian_confirmed_at?: string | null;
+          guardian_confirmed_by?: string | null;
+          id?: string;
+          membership_id: string;
+          organiser_guest_seats?: number;
+          resident_seats?: number;
+          seat_count?: never;
+          session_id?: string | null;
+          society_id: string;
+          status?: string;
+          unit_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          batch_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          dependent_seats?: number;
+          enrolment_mode?: string;
+          guardian_confirmed_at?: string | null;
+          guardian_confirmed_by?: string | null;
+          id?: string;
+          membership_id?: string;
+          organiser_guest_seats?: number;
+          resident_seats?: number;
+          seat_count?: never;
+          session_id?: string | null;
+          society_id?: string;
+          status?: string;
+          unit_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_enrolments_batch_fkey';
+            columns: ['society_id', 'batch_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_batches';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_enrolments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_enrolments_guardian_confirmed_by_fkey';
+            columns: ['guardian_confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_enrolments_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_enrolments_session_fkey';
+            columns: ['society_id', 'session_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_sessions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_enrolments_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_enrolments_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       amenity_equipment: {
         Row: {
           active: boolean;
@@ -1898,6 +2163,448 @@ export type Database = {
           },
         ];
       };
+      amenity_hire_agreements: {
+        Row: {
+          cancellation_fee_paise: number;
+          client_request_id: string;
+          closed_at: string | null;
+          created_at: string;
+          created_by: string;
+          deposit_paise: number;
+          due_days: number;
+          ends_on: string;
+          id: string;
+          monthly_mode: string;
+          organiser_id: string;
+          programme_kind: string;
+          rate_basis: string;
+          rate_paise: number;
+          sales_rate_bps: number | null;
+          society_id: string;
+          starts_on: string;
+          status: string;
+          suspended_at: string | null;
+          terms: string;
+          title: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          cancellation_fee_paise?: number;
+          client_request_id: string;
+          closed_at?: string | null;
+          created_at?: string;
+          created_by: string;
+          deposit_paise?: number;
+          due_days?: number;
+          ends_on: string;
+          id?: string;
+          monthly_mode?: string;
+          organiser_id: string;
+          programme_kind: string;
+          rate_basis: string;
+          rate_paise?: number;
+          sales_rate_bps?: number | null;
+          society_id: string;
+          starts_on: string;
+          status?: string;
+          suspended_at?: string | null;
+          terms: string;
+          title: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          cancellation_fee_paise?: number;
+          client_request_id?: string;
+          closed_at?: string | null;
+          created_at?: string;
+          created_by?: string;
+          deposit_paise?: number;
+          due_days?: number;
+          ends_on?: string;
+          id?: string;
+          monthly_mode?: string;
+          organiser_id?: string;
+          programme_kind?: string;
+          rate_basis?: string;
+          rate_paise?: number;
+          sales_rate_bps?: number | null;
+          society_id?: string;
+          starts_on?: string;
+          status?: string;
+          suspended_at?: string | null;
+          terms?: string;
+          title?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_hire_agreements_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_hire_agreements_organiser_fkey';
+            columns: ['society_id', 'organiser_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_organisers';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_hire_agreements_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      amenity_hire_deposit_events: {
+        Row: {
+          agreement_id: string;
+          amount_paise: number;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          event_kind: string;
+          evidence_reference: string;
+          external_reference: string;
+          id: string;
+          occurred_on: string;
+          reason: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          agreement_id: string;
+          amount_paise: number;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          event_kind: string;
+          evidence_reference: string;
+          external_reference: string;
+          id?: string;
+          occurred_on: string;
+          reason: string;
+          society_id: string;
+        };
+        Update: {
+          agreement_id?: string;
+          amount_paise?: number;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          event_kind?: string;
+          evidence_reference?: string;
+          external_reference?: string;
+          id?: string;
+          occurred_on?: string;
+          reason?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_hire_deposit_events_agreement_fkey';
+            columns: ['society_id', 'agreement_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_hire_agreements';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_hire_deposit_events_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      amenity_hire_receipts: {
+        Row: {
+          amount_paise: number;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          expense_entry_id: string;
+          id: string;
+          society_id: string;
+          statement_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          expense_entry_id: string;
+          id?: string;
+          society_id: string;
+          statement_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          expense_entry_id?: string;
+          id?: string;
+          society_id?: string;
+          statement_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_hire_receipts_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_hire_receipts_entry_fkey';
+            columns: ['society_id', 'expense_entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_book_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_hire_receipts_statement_fkey';
+            columns: ['society_id', 'statement_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_venue_statements';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amenity_makeups: {
+        Row: {
+          client_request_id: string;
+          enrolment_id: string;
+          expires_on: string;
+          granted_at: string;
+          granted_by: string;
+          id: string;
+          original_session_id: string;
+          reason: string;
+          replacement_session_id: string | null;
+          seat_count: number;
+          society_id: string;
+          status: string;
+          used_at: string | null;
+          used_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          enrolment_id: string;
+          expires_on: string;
+          granted_at?: string;
+          granted_by: string;
+          id?: string;
+          original_session_id: string;
+          reason: string;
+          replacement_session_id?: string | null;
+          seat_count: number;
+          society_id: string;
+          status?: string;
+          used_at?: string | null;
+          used_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          client_request_id?: string;
+          enrolment_id?: string;
+          expires_on?: string;
+          granted_at?: string;
+          granted_by?: string;
+          id?: string;
+          original_session_id?: string;
+          reason?: string;
+          replacement_session_id?: string | null;
+          seat_count?: number;
+          society_id?: string;
+          status?: string;
+          used_at?: string | null;
+          used_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_makeups_enrolment_fkey';
+            columns: ['society_id', 'enrolment_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_enrolments';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_makeups_granted_by_fkey';
+            columns: ['granted_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_makeups_original_session_fkey';
+            columns: ['society_id', 'original_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_sessions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_makeups_replacement_session_fkey';
+            columns: ['society_id', 'replacement_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_sessions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_makeups_used_by_fkey';
+            columns: ['used_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      amenity_organisers: {
+        Row: {
+          active: boolean;
+          client_request_id: string;
+          contact_reference: string | null;
+          created_at: string;
+          created_by: string;
+          id: string;
+          name: string;
+          organiser_kind: string;
+          society_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          client_request_id: string;
+          contact_reference?: string | null;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          name: string;
+          organiser_kind: string;
+          society_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          active?: boolean;
+          client_request_id?: string;
+          contact_reference?: string | null;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          name?: string;
+          organiser_kind?: string;
+          society_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_organisers_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_organisers_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_organisers_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      amenity_programme_alerts: {
+        Row: {
+          client_request_id: string;
+          created_at: string;
+          id: string;
+          membership_id: string;
+          notified_at: string | null;
+          requested_seats: number;
+          session_id: string;
+          society_id: string;
+          status: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          created_at?: string;
+          id?: string;
+          membership_id: string;
+          notified_at?: string | null;
+          requested_seats: number;
+          session_id: string;
+          society_id: string;
+          status?: string;
+          user_id: string;
+        };
+        Update: {
+          client_request_id?: string;
+          created_at?: string;
+          id?: string;
+          membership_id?: string;
+          notified_at?: string | null;
+          requested_seats?: number;
+          session_id?: string;
+          society_id?: string;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_programme_alerts_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_programme_alerts_session_fkey';
+            columns: ['society_id', 'session_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_sessions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_programme_alerts_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       amenity_request_items: {
         Row: {
           amenity_id: string;
@@ -2224,6 +2931,96 @@ export type Database = {
           },
         ];
       };
+      amenity_sales_declarations: {
+        Row: {
+          agreement_id: string;
+          client_request_id: string;
+          collected_sales_paise: number;
+          created_at: string;
+          created_by: string;
+          eligible_refunds_paise: number;
+          id: string;
+          period_month: string;
+          reference: string;
+          review_reason: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          society_id: string;
+          status: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          agreement_id: string;
+          client_request_id: string;
+          collected_sales_paise: number;
+          created_at?: string;
+          created_by: string;
+          eligible_refunds_paise?: number;
+          id?: string;
+          period_month: string;
+          reference: string;
+          review_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id: string;
+          status?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          agreement_id?: string;
+          client_request_id?: string;
+          collected_sales_paise?: number;
+          created_at?: string;
+          created_by?: string;
+          eligible_refunds_paise?: number;
+          id?: string;
+          period_month?: string;
+          reference?: string;
+          review_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id?: string;
+          status?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_sales_declarations_agreement_fkey';
+            columns: ['society_id', 'agreement_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_hire_agreements';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_sales_declarations_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_sales_declarations_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_sales_declarations_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       amenity_series: {
         Row: {
           amenity_id: string;
@@ -2434,6 +3231,170 @@ export type Database = {
           },
         ];
       };
+      amenity_session_equipment: {
+        Row: {
+          equipment_id: string;
+          quantity: number;
+          session_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          equipment_id: string;
+          quantity: number;
+          session_id: string;
+          society_id: string;
+        };
+        Update: {
+          equipment_id?: string;
+          quantity?: number;
+          session_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_session_equipment_equipment_fkey';
+            columns: ['society_id', 'equipment_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_equipment';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_session_equipment_session_fkey';
+            columns: ['society_id', 'session_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_sessions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amenity_session_reservations: {
+        Row: {
+          reservation_id: string;
+          session_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          reservation_id: string;
+          session_id: string;
+          society_id: string;
+        };
+        Update: {
+          reservation_id?: string;
+          session_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_session_reservations_reservation_fkey';
+            columns: ['society_id', 'reservation_id'];
+            isOneToOne: true;
+            referencedRelation: 'amenity_reservations';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_session_reservations_session_fkey';
+            columns: ['society_id', 'session_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_sessions';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amenity_sessions: {
+        Row: {
+          batch_id: string;
+          cancelled_fee_paise: number;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          delivered_at: string | null;
+          delivered_minutes: number | null;
+          ends_at: string;
+          id: string;
+          organiser_guest_count: number;
+          primary_reservation_id: string;
+          seat_capacity: number;
+          society_id: string;
+          starts_at: string;
+          status: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          batch_id: string;
+          cancelled_fee_paise?: number;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          delivered_at?: string | null;
+          delivered_minutes?: number | null;
+          ends_at: string;
+          id?: string;
+          organiser_guest_count?: number;
+          primary_reservation_id: string;
+          seat_capacity: number;
+          society_id: string;
+          starts_at: string;
+          status?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          batch_id?: string;
+          cancelled_fee_paise?: number;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          delivered_at?: string | null;
+          delivered_minutes?: number | null;
+          ends_at?: string;
+          id?: string;
+          organiser_guest_count?: number;
+          primary_reservation_id?: string;
+          seat_capacity?: number;
+          society_id?: string;
+          starts_at?: string;
+          status?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_sessions_batch_fkey';
+            columns: ['society_id', 'batch_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_batches';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_sessions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_sessions_reservation_fkey';
+            columns: ['society_id', 'primary_reservation_id'];
+            isOneToOne: true;
+            referencedRelation: 'amenity_reservations';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_sessions_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       amenity_slots: {
         Row: {
           active: boolean;
@@ -2476,6 +3437,231 @@ export type Database = {
             columns: ['society_id'];
             isOneToOne: false;
             referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      amenity_statement_disputes: {
+        Row: {
+          amount_paise: number;
+          client_request_id: string;
+          id: string;
+          line_id: string | null;
+          opened_at: string;
+          opened_by: string;
+          reason: string;
+          resolution: string | null;
+          resolved_at: string | null;
+          resolved_by: string | null;
+          society_id: string;
+          statement_id: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          client_request_id: string;
+          id?: string;
+          line_id?: string | null;
+          opened_at?: string;
+          opened_by: string;
+          reason: string;
+          resolution?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id: string;
+          statement_id: string;
+          status?: string;
+        };
+        Update: {
+          amount_paise?: number;
+          client_request_id?: string;
+          id?: string;
+          line_id?: string | null;
+          opened_at?: string;
+          opened_by?: string;
+          reason?: string;
+          resolution?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id?: string;
+          statement_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_statement_disputes_line_fkey';
+            columns: ['society_id', 'line_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_venue_statement_lines';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_statement_disputes_opened_by_fkey';
+            columns: ['opened_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_statement_disputes_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_statement_disputes_statement_fkey';
+            columns: ['society_id', 'statement_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_venue_statements';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amenity_venue_statement_lines: {
+        Row: {
+          amount_paise: number;
+          basis: string;
+          description: string;
+          id: string;
+          line_kind: string;
+          quantity: number;
+          rate_paise: number;
+          session_id: string | null;
+          society_id: string;
+          statement_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          basis: string;
+          description: string;
+          id?: string;
+          line_kind: string;
+          quantity: number;
+          rate_paise: number;
+          session_id?: string | null;
+          society_id: string;
+          statement_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          basis?: string;
+          description?: string;
+          id?: string;
+          line_kind?: string;
+          quantity?: number;
+          rate_paise?: number;
+          session_id?: string | null;
+          society_id?: string;
+          statement_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_venue_statement_lines_session_fkey';
+            columns: ['society_id', 'session_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_sessions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_venue_statement_lines_statement_fkey';
+            columns: ['society_id', 'statement_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_venue_statements';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      amenity_venue_statements: {
+        Row: {
+          agreement_id: string;
+          amount_due_paise: number;
+          credit_paise: number;
+          dispute_paise: number;
+          due_date: string;
+          equipment_paise: number;
+          id: string;
+          issued_at: string;
+          issued_by: string;
+          paid_paise: number;
+          pdf_path: string | null;
+          period_month: string;
+          rate_snapshot: NonNullable<Json>;
+          request_id: string;
+          society_id: string;
+          status: string;
+          subtotal_paise: number;
+          superseded_at: string | null;
+          superseded_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          agreement_id: string;
+          amount_due_paise: number;
+          credit_paise?: number;
+          dispute_paise?: number;
+          due_date: string;
+          equipment_paise?: number;
+          id?: string;
+          issued_at?: string;
+          issued_by: string;
+          paid_paise?: number;
+          pdf_path?: string | null;
+          period_month: string;
+          rate_snapshot: NonNullable<Json>;
+          request_id: string;
+          society_id: string;
+          status?: string;
+          subtotal_paise: number;
+          superseded_at?: string | null;
+          superseded_by?: string | null;
+          version: number;
+        };
+        Update: {
+          agreement_id?: string;
+          amount_due_paise?: number;
+          credit_paise?: number;
+          dispute_paise?: number;
+          due_date?: string;
+          equipment_paise?: number;
+          id?: string;
+          issued_at?: string;
+          issued_by?: string;
+          paid_paise?: number;
+          pdf_path?: string | null;
+          period_month?: string;
+          rate_snapshot?: NonNullable<Json>;
+          request_id?: string;
+          society_id?: string;
+          status?: string;
+          subtotal_paise?: number;
+          superseded_at?: string | null;
+          superseded_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'amenity_venue_statements_agreement_fkey';
+            columns: ['society_id', 'agreement_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_hire_agreements';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'amenity_venue_statements_issued_by_fkey';
+            columns: ['issued_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'amenity_venue_statements_superseded_by_fkey';
+            columns: ['superseded_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
         ];
@@ -35838,6 +37024,19 @@ export type Database = {
         };
         Returns: string;
       };
+      amenity_attendance_record: {
+        Args: {
+          p_attendance_kind: string;
+          p_attended_seats: number;
+          p_client_request_id: string;
+          p_enrolment_id: string;
+          p_note: string;
+          p_request_id: string;
+          p_session_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
       amenity_availability_alerts_run: {
         Args: {
           p_amenity_id: string;
@@ -35847,6 +37046,22 @@ export type Database = {
           p_society_id: string;
         };
         Returns: number;
+      };
+      amenity_batch_save: {
+        Args: {
+          p_agreement_id: string;
+          p_batch_id: string;
+          p_booking_mode: string;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_open: boolean;
+          p_request_id: string;
+          p_seat_capacity: number;
+          p_society_id: string;
+          p_title: string;
+          p_trial_enabled: boolean;
+        };
+        Returns: string;
       };
       amenity_book: {
         Args: {
@@ -36076,6 +37291,22 @@ export type Database = {
         Args: { p_policy: string; p_request_id: string; p_society_id: string };
         Returns: undefined;
       };
+      amenity_enrolment_save: {
+        Args: {
+          p_batch_id: string;
+          p_client_request_id: string;
+          p_dependent_seats: number;
+          p_guardian_confirmed: boolean;
+          p_organiser_guest_seats: number;
+          p_request_id: string;
+          p_resident_seats: number;
+          p_session_id: string;
+          p_society_id: string;
+          p_trial: boolean;
+          p_unit_id: string;
+        };
+        Returns: string;
+      };
       amenity_equipment_get: { Args: { p_society_id: string }; Returns: Json };
       amenity_equipment_hire_assignment_save: {
         Args: {
@@ -36184,6 +37415,67 @@ export type Database = {
         Args: { p_society_id: string };
         Returns: Json;
       };
+      amenity_hire_agreement_save: {
+        Args: {
+          p_activate: boolean;
+          p_agreement_id: string;
+          p_cancellation_fee_paise: number;
+          p_client_request_id: string;
+          p_deposit_paise: number;
+          p_due_days: number;
+          p_ends_on: string;
+          p_expected_version: number;
+          p_monthly_mode: string;
+          p_organiser_id: string;
+          p_programme_kind: string;
+          p_rate_basis: string;
+          p_rate_paise: number;
+          p_request_id: string;
+          p_sales_rate_bps: number;
+          p_society_id: string;
+          p_starts_on: string;
+          p_terms: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
+      amenity_hire_agreement_state: {
+        Args: {
+          p_agreement_id: string;
+          p_expected_version: number;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_state: string;
+        };
+        Returns: number;
+      };
+      amenity_hire_deposit_record: {
+        Args: {
+          p_agreement_id: string;
+          p_amount_paise: number;
+          p_client_request_id: string;
+          p_event_kind: string;
+          p_evidence_reference: string;
+          p_external_reference: string;
+          p_occurred_on: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      amenity_hire_receipt_link: {
+        Args: {
+          p_amount_paise: number;
+          p_client_request_id: string;
+          p_expense_entry_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_statement_id: string;
+        };
+        Returns: string;
+      };
       amenity_inspection_assignment_save: {
         Args: {
           p_membership_id: string;
@@ -36197,6 +37489,80 @@ export type Database = {
         Args: { p_society_id: string };
         Returns: Json;
       };
+      amenity_makeup_grant: {
+        Args: {
+          p_client_request_id: string;
+          p_enrolment_id: string;
+          p_expires_on: string;
+          p_original_session_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_seat_count: number;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      amenity_makeup_redeem: {
+        Args: {
+          p_expected_version: number;
+          p_makeup_id: string;
+          p_request_id: string;
+          p_session_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      amenity_organiser_save: {
+        Args: {
+          p_active: boolean;
+          p_client_request_id: string;
+          p_contact_reference: string;
+          p_expected_version: number;
+          p_kind: string;
+          p_name: string;
+          p_organiser_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      amenity_programme_alert_set: {
+        Args: {
+          p_client_request_id: string;
+          p_request_id: string;
+          p_requested_seats: number;
+          p_session_id: string;
+          p_society_id: string;
+          p_stop: boolean;
+        };
+        Returns: string;
+      };
+      amenity_programme_guest_limit_set: {
+        Args: {
+          p_amenity_id: string;
+          p_expected_updated_at: string;
+          p_limit: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      amenity_programme_session_save: {
+        Args: {
+          p_amenity_ids: string[];
+          p_batch_id: string;
+          p_client_request_id: string;
+          p_ends_at: string;
+          p_equipment: Json;
+          p_organiser_guest_count: number;
+          p_request_id: string;
+          p_seat_capacity: number;
+          p_society_id: string;
+          p_starts_at: string;
+        };
+        Returns: string;
+      };
+      amenity_programmes_get: { Args: { p_society_id: string }; Returns: Json };
       amenity_request_approval_preview: {
         Args: { p_request_id: string; p_society_id: string };
         Returns: Json;
@@ -36242,6 +37608,21 @@ export type Database = {
       amenity_reservations_get: {
         Args: { p_date: string; p_society_id: string };
         Returns: Json;
+      };
+      amenity_sales_declaration_save: {
+        Args: {
+          p_agreement_id: string;
+          p_client_request_id: string;
+          p_collected_sales_paise: number;
+          p_confirm: boolean;
+          p_eligible_refunds_paise: number;
+          p_expected_version: number;
+          p_period_month: string;
+          p_reference: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
       };
       amenity_save:
         | {
@@ -36306,6 +37687,64 @@ export type Database = {
           p_unit_id: string;
         };
         Returns: string;
+      };
+      amenity_session_transition: {
+        Args: {
+          p_action: string;
+          p_cancelled_fee_paise: number;
+          p_delivered_minutes: number;
+          p_expected_version: number;
+          p_new_ends_at: string;
+          p_new_starts_at: string;
+          p_request_id: string;
+          p_session_id: string;
+          p_society_id: string;
+        };
+        Returns: number;
+      };
+      amenity_statement_dispute_open: {
+        Args: {
+          p_amount_paise: number;
+          p_client_request_id: string;
+          p_line_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_statement_id: string;
+        };
+        Returns: string;
+      };
+      amenity_statement_dispute_resolve: {
+        Args: {
+          p_decision: string;
+          p_dispute_id: string;
+          p_request_id: string;
+          p_resolution: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      amenity_venue_statement_issue: {
+        Args: {
+          p_agreement_id: string;
+          p_pdf_path: string;
+          p_period_month: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      amenity_venue_statement_pdf_get: {
+        Args: { p_society_id: string; p_statement_id: string };
+        Returns: Json;
+      };
+      amenity_venue_statement_preview: {
+        Args: {
+          p_agreement_id: string;
+          p_period_month: string;
+          p_society_id: string;
+        };
+        Returns: Json;
       };
       amenity_watch_save:
         | {
