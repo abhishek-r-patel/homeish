@@ -266,7 +266,7 @@ cleanup completed once and will refuse a second run.
 
 ## Database backups and restore
 
-The [live-readiness checks](./IMPLEMENTATION_PLAN.md#connected-readiness) apply independently of feature expansion. This runbook covers the operator's encrypted database copies. Neither a society's proposed [P86 export](./IMPLEMENTATION_PLAN.md#p86) nor a possible society-managed Drive vault replaces a tested database restore and separate recovery of Storage files.
+The [live-readiness checks](./IMPLEMENTATION_PLAN.md#connected-readiness) apply independently of feature expansion. This runbook covers the operator's encrypted database copies. Neither the local [P86 export](./IMPLEMENTATION_PLAN.md#completion-86) nor a possible society-managed Drive vault replaces a tested database restore and separate recovery of Storage files.
 
 Google Drive replaces the disabled R2 implementation. The encrypted
 homeish-testdb backup and disposable compatible restore drill passed in GitHub
@@ -673,11 +673,11 @@ authorised Billing screen; do not read or repair private audience JSON directly.
   versions. Do not edit issued bills or the append-only scenario evidence;
   resolve through a new comparison, approval, transfer and communication.
 
-## Proposed operations for P81–P89
+## Local operations and pending checks for P81–P89
 
-These are [planning requirements](./IMPLEMENTATION_PLAN.md#overview-connected), not active jobs or incident instructions. They do not authorise changes to access, retention or money.
+These are [local build and completion checks](./IMPLEMENTATION_PLAN.md#completion), not evidence of hosted jobs or authorisation to change access, retention or money. Verify the actual effect and retry behaviour separately from job registration. Record hosted observation only after an approved rollout.
 
-**P81 (implemented and verified locally; not hosted).** `core.committee_followups` uses existing daily claims and
+**P81 (local build, completion pending; not hosted).** `core.committee_followups` uses existing daily claims and
 deduplicated in-app notices. Check quarterly custody and holder changes,
 unassigned gaps, due/+7/weekly exceptions and access reviews seven days before,
 on the end date and weekly overdue. Catch up the latest missed reminder, not
@@ -685,27 +685,35 @@ a burst. Escalate unassigned work to admins. Never revoke roles by date.
 For a blocked release check source rights, revision, independent admin and
 seven-day expiry; revoke and reissue after review rather than forwarding files.
 
-**P82 (implemented and verified locally; not hosted).** Check the actual local slot, deposit state, stock, closures,
+**P82 (local build, completion pending; not hosted).** Check the actual local slot, deposit state, stock, closures,
 lead time and current eligibility before diagnosing an absent availability
 alert. Release unpaid reservations only after an admin verifies and cancels.
 Reconcile the flat fee credit and external deposit return separately. Never
 deduct and fine for the same amount. Pause contested damage collection.
+An offer is not consent. Verify the booking household accepted the substitute
+at the original fee and deposit before counting it as allocated.
 
-**P83 (proposed).** Check coverage, site, units, corrections and meter resets before interpreting a discrepancy. `metering.seasonal_followups` reminds on due date and +7 once each. Route missing assignments to admins. Never force a forecast or post a balancing charge.
+**P83 (local build, completion pending, not hosted).** Check coverage, site, units, corrections and meter resets before interpreting a discrepancy. `metering.seasonal_followups` reminds the current assignee on the due date and again at +7 once each; a lost assignment waits for admin reassignment and is not silently rerouted. Pause imports and new follow-ups after a failure, retaining confirmed records and existing utility billing. Never force a forecast, infer a charge or post a balancing amount. The daily job is shipped dark with Metering and only writes replay-safe in-app reminders.
 
-**P84 (proposed).** Trace confirmed shares, not promises. On reversal flag the campaign for review. Reconcile withdrawal credits, actual refunds and restricted balances separately before issuing a replacement report.
+**P84 (local build, completion pending, not hosted).** Trace confirmed Accounts shares, not promises or flat balances. On reversal flag the campaign for review. Reconcile cash, unpaid pledges, commitments, linked spend and actual refunds separately before issuing a replacement report. Never publish a final statement with an open venue, unresolved proof, open commitment or undisposed restricted balance. Cancellation closes unpaid intent only after explicit venue release; confirmed money stays available for the separately evidenced refund/disposition process.
 
-**P85 (proposed).** Missing sales declarations block percentage statements. Recheck original month and rate on refunds. Trace reversals to the organiser balance, never the flat. Review future reservations before suspension.
+**P85 (local build, completion pending, not hosted).** Missing sales declarations block percentage statements. Recheck the original month and rate on refunds; trace reversals to the organiser statement, never a flat. Keep organiser deposits external and separate from rent. Pause new enrolment or statement issue on a lock, source or Accounts failure; retain existing sessions, attendance, credits and proof. Review and explicitly cancel or move every future reservation before suspension, then notify affected households. Resume only after a fresh availability check.
 
-**P86 (proposed).** Record provider capacity and next review date, investigate 80%/95% crossings; never delete to meet a target. Daily `core.privacy_followups` covers holds at 14/3 days before expiry, cases at days 7/21, due cleanup verification and retry. Confirm each hold separately, preserve the original cutoff and review failed removals. Run monthly metadata checks and quarterly/custodian-change synthetic drills. Verify current admin identity for self-service society copies, separate contact approval, protected destination, counts and every local checksum. Log downloads and notify other admins. No developer approval. Revoke on changed authority and reconcile a new inventory. Never restore access to deliver a copy, acknowledge a partial package, or initiate deletion from an export.
+**P86 (local build, completion pending, not hosted).** Record provider capacity and next review date, investigate 80%/95% crossings and unknown ownership; never delete to meet a target. Daily `core.privacy_followups` covers holds at 14/3 days before expiry, cases at days 7/21, closed narrative expiry and expired release minimisation. `storage.inventory` records aggregate monthly counts. Confirm each hold separately, preserve the original cutoff and review failed removals. Run quarterly/custodian-change drills with synthetic items and synthetic original/saved image bytes; never treat the result as production savings. For society copies verify current admin identity, contact consent, protected destination, counts and every live SHA-256 checksum; custodian replacement revokes prior live releases. Private ZIP parts are bounded to 25 files/25 MB. Never acknowledge a partial package or initiate deletion from an export.
 
-**[Shared checks for P87–P89](./PRD.md#d-131) (proposed).** Review unresolved owner links per flat in Unit 360. Verify the active link, effective dates and supporting reference before accepting an earlier start. For self-confirmation check the audit and private notices to other admins and current occupants. A move-out report or dispute pauses affected rights at once, not on the next daily run. Resolve with evidence and notices even if there is only one admin. Recheck tenant access and require fresh sharing. Never treat a paused decision as vacancy, remove another occupant's rights or disclose evidence in support logs. A missing 18+ declaration belongs in Profile, not a Directory override.
+**P89 (local build, completion pending, not hosted).** Confirm an owner-residence decision and active tenancy before resident history or sharing; a reported move-out immediately pauses access. Adult withdrawal revokes current adult-only shares. Compare daily gate facts with source counts before relying on reports. `gate.weekly_summary` sends only an opt-in private Monday link, while `gate.retention` expires old shares and removes ordinary detail after one year but keeps pending corrections. Stop reporting on a source mismatch; retain gate operations and repair evidence forward.
 
-**P87 (proposed).** Use the existing daily job for day-before reminders at effective start and end, draft warnings and 30-day cleanup, not enforcement. Deduplicate by household, recipient, boundary and revision. Skip outdated alerts after changes. Retry failed cleanup without reactivating rights. Use reference IDs and aggregate failure counts for support; no travel lists, visit hours or vacancy details. Preserve normal checkout and receipt evidence.
+**P88 (local build, completion pending, not hosted).** Confirm adult and residence eligibility before Directory review. A pending protection immediately masks only the selected scope, and refusals never restore names before the seven-day private notice. Review `directory.followups` for annual reminders, overdue removals and the one-time phone-retirement notice. On mismatch suspend the affected listing while retaining the protection, ticket and operational access; never fall back to broad reads.
 
-**P88 (proposed).** Apply [D-129](./PRD.md#d-129) only to directory cases. Resident reminders on days 1 and 14; day 30 assign unanswered annual reviews. Remind at 7 days and escalate within society at 21 after assignment, not to the platform developer. Check nominee expiry separately. Record insufficient evidence or failed nomination for 90-day follow-up. Never restore through a missed job, failed notice or open dispute. Recheck current protection before any release. Expire unrenewed manual occupancy confirmations at 90 days independent of job timing.
+**P87 (local build, completion pending, not hosted).** Keep the society switch off until the source gate checks are approved. Verify effective pass choices, linked visits, timing-only prompts and verified desk eligibility at the point of action. Neither an extension nor a job retry renews access. Investigate `away.daily` failures without inferring admission, and never disclose trip details through gate reports or notices.
 
-**P89 (proposed).** Send opted-in current admins one private previous-week link on Monday using the daily job. No attachment. Deduplicate by admin, society and covered week. Recheck access at delivery and opening. Reconcile source and event counts without logging identities or codes. Pause unreliable comparisons or downloads; preserve source activity. Verify revoked delegations, retained evidence and cleanup across derived records. Correct by appending decisions, never by silently rewriting gate actions.
+**[Shared checks for P87–P89](./PRD.md#d-131) (completion checks).** Review unresolved owner links per flat in Unit 360. Verify the active link, effective dates and supporting reference before accepting an earlier start. For self-confirmation check the audit and private notices to other admins and current occupants. A move-out report or dispute pauses affected rights at once, not on the next daily run. Resolve with evidence and notices even if there is only one admin. Recheck tenant access and require fresh sharing. Never treat a paused decision as vacancy, remove another occupant's rights or disclose evidence in support logs. A missing 18+ declaration belongs in Profile, not a Directory override.
+
+**P87 (pending job changes).** Add day-before reminders for effective start and return, plus draft warnings. Deduplicate by household, recipient, boundary and revision. Skip outdated alerts after changes. Count 30 days from each occurrence's end or cancellation, or draft conversion, not the visit creation date. Retry failed cleanup without reactivating rights. Use reference IDs and aggregate failure counts for support; no travel lists, visit hours or vacancy details. Preserve normal checkout and receipt evidence.
+
+**P88 (completion checks).** Apply [D-129](./PRD.md#d-129) only to directory cases. Resident reminders on days 1 and 14; day 30 assign unanswered annual reviews. Remind at 7 days and escalate within society at 21 after assignment, not to the platform developer. Check nominee expiry separately. Record insufficient evidence or failed nomination for 90-day follow-up. Never restore through a missed job, failed notice or open dispute. Recheck current protection before any release. Expire unrenewed manual occupancy confirmations at 90 days independent of job timing.
+
+**P89 (completion checks).** Send opted-in current admins one private previous-week link on Monday using the daily job. No attachment. Deduplicate by admin, society and covered week. Recheck access at delivery and opening. Reconcile source and event counts without logging identities or codes. Pause unreliable comparisons or downloads; preserve source activity. Verify revoked delegations, retained evidence and cleanup across derived records. Correct by appending decisions, never by silently rewriting gate actions.
 
 ## Security re-check (P10.1)
 

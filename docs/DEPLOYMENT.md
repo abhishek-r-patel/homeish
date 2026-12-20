@@ -97,44 +97,61 @@ when every shard passes.
    the original move and ownership controls. Never replace that rollback with a
    Core ownership or occupancy write.
 
-   **P81 verified locally:** the [five additive migrations](./IMPLEMENTATION_PLAN.md#p81)
-   before readers, review controls, writes, reminders and downloads. Verify the
+   **P81–P89 are not hosted.** Earlier focused passes are not a release gate.
+   Reproduce the [reported shared checks](./IMPLEMENTATION_PLAN.md#completion)
+   on disposable PostgreSQL, complete affected workflows and record the
+   [phase exit checks](./IMPLEMENTATION_PLAN.md#completion-close). Do not
+   infer permission for a hosted migration from a local result.
+
+   **P81 local build:** apply the [five original migrations](./IMPLEMENTATION_PLAN.md#p81),
+   the committee review fix and the later gap-reassignment migration in order before readers, review
+   controls, writes, reminders and downloads. Verify the
    default-off review switch, both reviewer paths, manual access removal and
    ZIP failure with individual retry. Local disposable PostgreSQL and focused
    browser checks passed. Beta/TestDB, hosted migration and owner UAT remain
    separate. On failure pause affected writes/downloads and preserve revocation,
    live source checks, history and manual role controls.
 
-   **P82 verified locally, not hosted:** its migrations backfill existing reservations and route every booking
+   **P82 local verification complete, not hosted:** its migrations backfill existing reservations and route every booking
    through shared locks before enabling opt-in shared capacity or hire. Verify
-   concurrent last-seat, approval and replan recovery. Pause new requests on
+   concurrent last-seat, explicit household replacement consent at the original
+   fee and deposit, approval and replan recovery. Pause new requests on
    failure; never revert to an exclusive-only writer over shared reservations.
-   Keep returns, credits, disputes and outstanding refunds available.
+   Keep returns, credits, disputes and outstanding refunds available. Focused
+   disposable PostgreSQL and isolated-port browser checks passed for
+   accessibility search, affected linked/standalone stock, explicit
+   replacement decisions, repeated incidents and the final-item race.
 
-   **P83 planning only:** verify role-scoped entry and imports on disposable
-   data before enabling seasonal reminders. Stop new imports and follow-ups
-   on failure; preserve reviewed readings and ordinary utility billing.
+   **P83 local build, not hosted:** verify role-scoped entry, 500-row
+   imports and seasonal reminders on disposable data before enabling any write
+   path. Stop new imports and follow-ups on failure; preserve reviewed readings,
+   existing utility billing and all evidence. The four additive migrations are
+   not applied to beta/TestDB by the local build.
 
-   **P84 planning only:** verify P82 reservations before connecting venues,
-   and historical RSVP credits and fund boundaries before accepting campaign money.
-   If necessary stop new collections and publication; keep refunds, source
-   history and existing RSVP rights.
+   **P84 local build, not hosted:** verify the P82 programme reservation,
+   historical RSVP credits and Accounts fund boundaries before accepting campaign
+   money. If necessary stop new collections and publication; keep refunds, source
+   history, published statements and existing RSVP rights. No P84 migration is
+   applied to beta/TestDB by the local build.
 
-   **P85 planning only:** require the P82 reservation, stock and alert contracts.
+   **P85 local build, not hosted:** require the P82 reservation, stock and alert contracts.
    Verify zero guests by default, last-seat races, disabled Accounts and
    bounded receipt links. Pause new enrolment or statements on error,
-   retaining credits and paid history.
+   retaining credits, existing sessions and paid history. The five programme
+   migrations and private statement endpoint are not hosted by the local build.
 
-   **P86 planning only:** ship inventory/preview before hold-aware cleanup,
+   **P86 local build, not hosted:** ship inventory/preview before hold-aware cleanup,
    and P81 archive handling before society packages. Cases are independent.
    Verify two-society isolation, a synthetic drill, concurrent holds,
    explicit revocation and missing-file recovery locally.
    On failure stop affected releases or unsafe removal claims. Never revert
-   to cleanup that ignores active holds. Export does not trigger account closure.
+   to cleanup that ignores active holds. Export does not trigger account closure,
+   and no P86 storage or privacy migration is hosted by the local build.
 
-   **P86–P89 planning only:** assign migration timestamps in actual build order.
    Verify P86 self-service downloads with fresh admin authentication, accurate
-   cutoff, other-admin notices and revoked access. The private case component
+   cutoff, other-admin notices, ZIP part limits and revoked access.
+
+   **P88 local build, not hosted:** the private case component
    (P86.10–10c) can precede unrelated exports. Before P88 verify nominee isolation
    and [P89.1a–1f](./IMPLEMENTATION_PLAN.md#p89-residence) without Directory or
    gate reports. Never infer existing declarations or owner residence. Check
@@ -144,10 +161,12 @@ when every shard passes.
    client protections before enabling P88 views across enabled directories.
    On failure suspend affected listings, never restore wider contact access.
 
-   Complete P89 through P89.27 before P87. Compare synthetic counts, unknown
-   movements, tenant withdrawal and export limits before reporting. Pause
+   **P89 local build, not hosted:** before P87 or hosted release compare synthetic counts,
+   unknown movements, tenant withdrawal and export limits. Pause
    broken reporting or sharing without stopping ordinary gate operations.
-   Deploy P87 checks before controls, initially off. Verify overlapping trips,
+
+   **P87 local build, not hosted:** deploy checks before controls, initially off.
+   Verify linked visitor/helper admission, parcel desk policy, reviewed extensions, overlapping trips,
    occupancy changes, disabled services and exact gate boundaries without the
    daily job. Stop new scheduling on faults, preserve active restrictions,
    return and checkout, and fix forward. No hosted action is authorised here.
