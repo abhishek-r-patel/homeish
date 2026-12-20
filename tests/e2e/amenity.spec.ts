@@ -150,6 +150,23 @@ test('P82 shared capacity, repeat, watch and operations controls stay usable on 
   await expect(page.getByText('Repeated Facility Dates')).toBeVisible();
   await expect(page.getByText('Requests and Availability')).toBeVisible();
   await expect(page.getByText('Equipment and Condition')).toBeVisible();
+  const replacement = page.getByRole('region', {
+    name: 'Equipment replacement work',
+  });
+  await replacement
+    .getByLabel('Equivalent equipment')
+    .selectOption({ label: 'Folding chairs' });
+  await replacement
+    .getByRole('button', { name: 'Offer Equivalent Equipment' })
+    .click();
+  await expect(
+    page.getByText('Equivalent equipment offered in the synthetic fixture.'),
+  ).toBeVisible();
+  await page.getByLabel('Equipment replacement role').selectOption('resident');
+  await replacement.getByRole('button', { name: 'Accept Replacement' }).click();
+  await expect(
+    page.getByText('Equivalent equipment accepted in the synthetic fixture.'),
+  ).toBeVisible();
   await expect(
     page.getByLabel('One date per line, or separated by commas'),
   ).toBeVisible();

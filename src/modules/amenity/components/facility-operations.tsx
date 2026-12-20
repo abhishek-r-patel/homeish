@@ -4,6 +4,7 @@ import { useId } from 'react';
 import {
   assignAmenityInspectionAction,
   assignStandaloneAmenityEquipmentAction,
+  decideAmenityEquipmentReplacementAction,
   openAmenityDamageAction,
   recordAmenityCheckAction,
   reserveAmenityEquipmentAction,
@@ -14,6 +15,7 @@ import {
   reserveStandaloneAmenityEquipmentAction,
   transitionStandaloneAmenityEquipmentAction,
   recordStandaloneEquipmentDepositEventAction,
+  offerAmenityEquipmentReplacementAction,
   transitionAmenityEquipmentAction,
 } from '@/app/(resident)/amenities/actions';
 import { Card } from '@/components/ui/record-display';
@@ -37,7 +39,10 @@ import {
   amenityStandaloneEquipmentTransitionInputSchema,
   amenityStandaloneEquipmentAssignmentInputSchema,
   amenityStandaloneEquipmentDepositEventInputSchema,
+  amenityEquipmentReplacementDecisionInputSchema,
+  amenityEquipmentReplacementOfferInputSchema,
   amenityInspectionAssignmentInputSchema,
+  type AmenityEquipmentReplacementWork,
 } from '@/modules/amenity/schemas/validation';
 
 type Equipment = {
@@ -120,6 +125,7 @@ export function AmenityFacilityOperations({
   damageCases,
   supervisors = [],
   equipmentHires = [],
+  replacementWork = [],
   units = [],
   canManage,
   canInspect,
@@ -137,6 +143,8 @@ export function AmenityFacilityOperations({
   transitionStandaloneAction = transitionStandaloneAmenityEquipmentAction,
   assignStandaloneAction = assignStandaloneAmenityEquipmentAction,
   recordStandaloneDepositAction = recordStandaloneEquipmentDepositEventAction,
+  offerReplacementAction = offerAmenityEquipmentReplacementAction,
+  decideReplacementAction = decideAmenityEquipmentReplacementAction,
 }: {
   amenities: { id: string; name: string }[];
   equipment: Equipment[];
@@ -144,6 +152,7 @@ export function AmenityFacilityOperations({
   damageCases: DamageCase[];
   supervisors?: { membership_id: string; name: string }[];
   equipmentHires?: StandaloneHire[];
+  replacementWork?: AmenityEquipmentReplacementWork[];
   units?: { id: string; number: string }[];
   canManage: boolean;
   canInspect: boolean;
@@ -161,6 +170,8 @@ export function AmenityFacilityOperations({
   transitionStandaloneAction?: ModuleFormAction;
   assignStandaloneAction?: ModuleFormAction;
   recordStandaloneDepositAction?: ModuleFormAction;
+  offerReplacementAction?: ModuleFormAction;
+  decideReplacementAction?: ModuleFormAction;
 }) {
   const id = useId();
   const { translate: t } = useUiTranslator();
@@ -336,6 +347,121 @@ export function AmenityFacilityOperations({
           ))}
         </div>
       </Card>
+
+      {replacementWork.length ? (
+        <Card
+          title={t('Equipment replacement work')}
+          description={t(
+            'An offer keeps the original item, quantity, interval, fee and deposit until the booking household decides.',
+          )}
+        >
+          <div className="grid gap-space-4">
+            {replacementWork.map((work) => {
+              const replacementChoices = equipment.filter(
+                (item) =>
+                  item.id !== work.original_equipment_id &&
+                  item.active &&
+                  item.quantity >= work.quantity,
+              );
+              return (
+                <div
+                  className="grid gap-space-3 border-b border-rule pb-space-4"
+                  key={work.id}
+                >
+                  <p className="text-body-strong">
+                    {work.original_equipment_name} · {work.unit_number} ·{' '}
+                    {t(work.status)}
+                  </p>
+                  <p className="text-caption text-ink-muted">
+                    {t('Quantity')}: {work.quantity} · {work.starts_at}{' '}
+                    {t('to')} {work.ends_at}
+                  </p>
+                  <p className="text-caption text-ink-muted">
+                    {t('Original fee {amount}', {
+                      amount: work.original_fee_paise,
+                    })}{' '}
+                    ·{' '}
+                    {t('Original deposit {amount}', {
+                      amount: work.original_deposit_paise,
+                    })}
+                  </p>
+                  {canManage && ['open', 'offered'].includes(work.status) ? (
+                    replacementChoices.length ? (
+                      <ModuleActionForm
+                        action={offerReplacementAction}
+                        submitLabel={t('Offer Equivalent Equipment')}
+                        input={(form) =>
+                          amenityEquipmentReplacementOfferInputSchema.parse({
+                            workId: work.id,
+                            replacementEquipmentId: String(
+                              form.get('replacementEquipmentId') ?? '',
+                            ),
+                            expectedVersion: work.version,
+                            clientRequestId: uuid(),
+                          })
+                        }
+                      >
+                        <SelectInput
+                          id={`${id}-${work.id}-replacement`}
+                          label={t('Equivalent equipment')}
+                          name="replacementEquipmentId"
+                          options={replacementChoices.map((item) => ({
+                            value: item.id,
+                            label: item.name,
+                          }))}
+                          required
+                        />
+                      </ModuleActionForm>
+                    ) : (
+                      <p>{t('No equivalent active equipment is available.')}</p>
+                    )
+                  ) : null}
+                  {work.can_decide &&
+                  work.status === 'offered' &&
+                  work.replacement_equipment_name ? (
+                    <div className="grid gap-space-3">
+                      <p className="font-semibold">
+                        {t(
+                          'Offered: {current} → {replacement}. Choose before the interval changes.',
+                          {
+                            current: work.original_equipment_name,
+                            replacement: work.replacement_equipment_name,
+                          },
+                        )}
+                      </p>
+                      {(
+                        [
+                          ['accept', t('Accept Replacement')],
+                          ['replan', t('Replan')],
+                          ['cancel', t('Cancel Booking')],
+                        ] as const
+                      ).map(([decision, submitLabel]) => (
+                        <ModuleActionForm
+                          action={decideReplacementAction}
+                          key={decision}
+                          submitLabel={submitLabel}
+                          input={() =>
+                            amenityEquipmentReplacementDecisionInputSchema.parse(
+                              {
+                                workId: work.id,
+                                decision,
+                                expectedVersion: work.version,
+                                clientRequestId: uuid(),
+                              },
+                            )
+                          }
+                        >
+                          <span className="sr-only">{submitLabel}</span>
+                        </ModuleActionForm>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+      ) : null}
 
       <Card title={t('Issue, Return and Condition Checks')}>
         <div className="grid gap-space-4">

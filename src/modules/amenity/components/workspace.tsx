@@ -16,6 +16,7 @@ import {
   getAmenityRequests,
   getAmenityWatches,
   getAmenityEquipment,
+  getAmenityEquipmentReplacementWork,
   getAmenityReservations,
   getAmenityDamageCases,
   getAmenityInspectionSupervisors,
@@ -40,6 +41,13 @@ import { AmenityCapacityControls } from './capacity-controls';
 import { AmenitySeriesControls } from './series-controls';
 import { AmenityAvailabilityControls } from './availability-controls';
 import { AmenityFacilityOperations } from './facility-operations';
+import { AmenityProgrammes } from './programmes';
+import { getAmenityProgrammes } from '../server/programmes';
+import { selectAccessibleAmenityIds } from '../accessibility-search';
+import {
+  AMENITY_ACCESSIBILITY_FEATURES,
+  amenityAccessibilityFilterSchema,
+} from '../schemas/validation';
 
 function amenityFee(paise: number, locale: 'en' | 'hi') {
   return locale === 'hi'
@@ -58,10 +66,12 @@ function amenityDateTime(value: string, timeZone: string, locale: 'en' | 'hi') {
 }
 
 export async function AmenityWorkspace({
+  accessibilityFeatures,
   date,
   month,
   audience = 'resident',
 }: {
+  accessibilityFeatures?: string | string[];
   date?: string;
   month?: string;
   audience?: 'resident' | 'management';
@@ -75,11 +85,13 @@ export async function AmenityWorkspace({
     requests,
     watches,
     equipment,
+    equipmentReplacementWork,
     reservations,
     damageCases,
     supervisors,
     equipmentHires,
     facilitySummary,
+    programmes,
   ] = await Promise.all([
     getAmenityCalendarMonth(month),
     audience === 'management'
@@ -90,16 +102,40 @@ export async function AmenityWorkspace({
     getAmenityRequests(),
     getAmenityWatches(),
     getAmenityEquipment(),
+    getAmenityEquipmentReplacementWork(),
     getAmenityReservations(w.date),
     getAmenityDamageCases(),
     w.can_manage ? getAmenityInspectionSupervisors() : Promise.resolve([]),
     getStandaloneAmenityEquipmentHires(),
     w.can_manage ? getAmenityFacilitySummary() : Promise.resolve(null),
+    getAmenityProgrammes(),
   ]);
   const locale = await getRequestLocale();
   const t = createComponentTranslator(locale, (source, values) =>
     translateMessage(locale, source, values),
   );
+  const selectedAccessibility = amenityAccessibilityFilterSchema.parse(
+    accessibilityFeatures === undefined
+      ? []
+      : Array.isArray(accessibilityFeatures)
+        ? accessibilityFeatures
+        : [accessibilityFeatures],
+  );
+  const visibleAmenityIds = selectAccessibleAmenityIds(
+    capacity.amenities,
+    selectedAccessibility,
+  );
+  const visibleAmenities = w.amenities.filter((amenity) =>
+    visibleAmenityIds.has(amenity.id),
+  );
+  const filteredWorkspace = {
+    ...w,
+    amenities: visibleAmenities,
+    slots: w.slots.filter((slot) => visibleAmenityIds.has(slot.amenity_id)),
+    occurrences: w.occurrences.filter((occurrence) =>
+      visibleAmenityIds.has(occurrence.amenity_id),
+    ),
+  };
   const formatTime = (value: string) =>
     amenityDateTime(value, w.timezone, locale);
   return (
@@ -111,7 +147,7 @@ export async function AmenityWorkspace({
           { timezone: w.timezone },
         )}
       </p>
-      <form method="get" className="grid min-w-0 gap-space-2">
+      <form method="get" className="grid min-w-0 gap-space-3">
         <label htmlFor="amenity-date">{t('Booking Date')}</label>
         <input
           className="min-h-12 w-full min-w-0 rounded-md border border-rule px-space-3"
@@ -121,6 +157,27 @@ export async function AmenityWorkspace({
           required
           defaultValue={w.date}
         />
+        <fieldset className="grid gap-space-2">
+          <legend className="font-semibold">
+            {t('Accessibility features')}
+          </legend>
+          <div className="grid gap-space-2 medium:grid-cols-2">
+            {AMENITY_ACCESSIBILITY_FEATURES.map((feature) => (
+              <label
+                className="inline-flex min-h-11 items-center gap-space-2"
+                key={feature}
+              >
+                <input
+                  defaultChecked={selectedAccessibility.includes(feature)}
+                  name="accessibility"
+                  type="checkbox"
+                  value={feature}
+                />
+                {t(feature.replaceAll('_', ' '))}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <button
           type="submit"
           className="min-h-12 rounded-md border border-rule"
@@ -137,6 +194,20 @@ export async function AmenityWorkspace({
           <AmenityForm />
         </Card>
       ) : null}
+      {!visibleAmenities.length && selectedAccessibility.length ? (
+        <Card title={t('No matching spaces')}>
+          <p>
+            {t(
+              'No spaces match all selected accessibility features. Change the filters and search again.',
+            )}
+          </p>
+        </Card>
+      ) : null}
+      <AmenityProgrammes
+        workspace={programmes}
+        amenities={w.amenities.map(({ id, name }) => ({ id, name }))}
+        units={w.units.map(({ id, number }) => ({ id, number }))}
+      />
       {!w.billing_enabled ? (
         <p>
           {t(
@@ -144,7 +215,7 @@ export async function AmenityWorkspace({
           )}
         </p>
       ) : null}
-      {w.amenities.map((a) => (
+      {visibleAmenities.map((a) => (
         <Card key={a.id} title={a.name}>
           <div className="grid min-w-0 gap-space-3">
             <p>
@@ -315,13 +386,13 @@ export async function AmenityWorkspace({
       ) : null}
       {w.can_manage ? <AmenityCapacityControls capacity={capacity} /> : null}
       {w.can_book ? (
-        <AmenitySeriesControls series={series} workspace={w} />
+        <AmenitySeriesControls series={series} workspace={filteredWorkspace} />
       ) : null}
       {w.can_book ? (
         <AmenityAvailabilityControls
           requests={requests}
           watches={watches}
-          workspace={w}
+          workspace={filteredWorkspace}
         />
       ) : null}
       <AmenityFacilityOperations
@@ -331,6 +402,7 @@ export async function AmenityWorkspace({
         damageCases={damageCases}
         amenities={w.amenities}
         equipment={equipment}
+        replacementWork={equipmentReplacementWork}
         reservations={reservations}
         supervisors={supervisors}
         equipmentHires={equipmentHires}
