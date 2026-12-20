@@ -13,6 +13,10 @@ import {
   getOwnPrivacyWorkspace,
 } from '@/core/toolkit/privacy-exit';
 import { buildRequestContext } from '@/core/tenancy/request-context';
+import {
+  getOwnAdultDeclaration,
+  getOwnOwnerResidenceLinks,
+} from '@/core/toolkit/household-eligibility';
 
 export const metadata = {
   title: 'Profile | Homeish',
@@ -46,15 +50,21 @@ export default async function ProfilePage() {
     throw new Error('The saved language preference is unsupported.');
   }
   const context = await buildRequestContext(createRequestId());
-  const [privacy, exitRequests, memberDirectory] = context.roles.includes(
-    'resident',
-  )
+  const [
+    privacy,
+    exitRequests,
+    memberDirectory,
+    adultDeclaration,
+    ownerResidence,
+  ] = context.roles.includes('resident')
     ? await Promise.all([
         getOwnPrivacyWorkspace(),
         getOwnExitRequests(),
         listSocietyMembers(),
+        getOwnAdultDeclaration(),
+        getOwnOwnerResidenceLinks(),
       ])
-    : [undefined, [], null];
+    : [undefined, [], null, undefined, []];
   return (
     <LanguageProvider
       hindiEnabled={profile.isHindiEnabled}
@@ -66,6 +76,8 @@ export default async function ProfilePage() {
         privacy={privacy}
         exitRequests={exitRequests}
         reviewers={memberDirectory?.members}
+        adultDeclaration={adultDeclaration}
+        ownerResidence={ownerResidence}
       />
     </LanguageProvider>
   );

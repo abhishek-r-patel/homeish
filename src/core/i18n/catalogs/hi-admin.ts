@@ -1,6 +1,86 @@
 // Hindi translations for admin and committee screens; expanded with P33 screen work.
 export const HI_ADMIN: Readonly<Record<string, string>> = {
   'Privacy Requests': 'गोपनीयता अनुरोध',
+  'My Flat Activity': 'मेरी फ्लैट गतिविधि',
+  'Gate activity reports': 'गेट गतिविधि रिपोर्ट',
+  'Purpose-bound society comparisons and audited CSV exports.':
+    'उद्देश्य-युक्त सोसाइटी तुलना और लेखा-परीक्षित CSV निर्यात।',
+  'Gate Fact Corrections': 'गेट तथ्य सुधार',
+  'Save Correction Decision': 'सुधार निर्णय सहेजें',
+  'Correction decision': 'सुधार निर्णय',
+  'No correction requests.': 'कोई सुधार अनुरोध नहीं।',
+  'Share Earlier Flat Activity': 'पुरानी फ्लैट गतिविधि साझा करें',
+  'One named declared adult receives a bounded read-only range. Any current declared adult can revoke it immediately.':
+    'एक नामित घोषित वयस्क को सीमित केवल-पढ़ें अवधि मिलती है। कोई वर्तमान घोषित वयस्क इसे तुरंत निरस्त कर सकता है।',
+  'Share Earlier Activity': 'पुरानी गतिविधि साझा करें',
+  'Declared adult recipient': 'घोषित वयस्क प्राप्तकर्ता',
+  'Declared adult family member': 'घोषित वयस्क परिवार सदस्य',
+  'First visible date': 'पहली दृश्य तारीख',
+  'Last visible date': 'अंतिम दृश्य तारीख',
+  'Declared adult': 'घोषित वयस्क',
+  'Revoke Immediately': 'तुरंत निरस्त करें',
+  'Revocation takes effect on the next read.':
+    'निरस्तीकरण अगली पढ़ाई से लागू होता है।',
+  'No earlier gate activity is shared.': 'कोई पुरानी गेट गतिविधि साझा नहीं है।',
+  'Gate Activity Timeline': 'गेट गतिविधि टाइमलाइन',
+  'Gate Activity Filters': 'गेट गतिविधि फ़िल्टर',
+  'Local window': 'स्थानीय अवधि',
+  '90 days': '90 दिन',
+  'All sources': 'सभी स्रोत',
+  Helpers: 'सहायक',
+  'Gate Activity Comparison': 'गेट गतिविधि तुलना',
+  'The current local window is compared with the immediately preceding equal window.':
+    'वर्तमान स्थानीय अवधि की तुलना तुरंत पिछली समान अवधि से की जाती है।',
+  'recorded entries': 'दर्ज प्रवेश',
+  refusals: 'अस्वीकृतियाँ',
+  unanswered: 'अनुत्तरित',
+  'Mean decision': 'औसत निर्णय',
+  'Audited Gate Event CSV': 'लेखा-परीक्षित गेट घटना CSV',
+  'First local date': 'पहली स्थानीय तारीख',
+  'Last local date': 'अंतिम स्थानीय तारीख',
+  'Create Audited CSV': 'लेखा-परीक्षित CSV बनाएं',
+  'Monday Gate Summary': 'सोमवार गेट सारांश',
+  'Send a private in-app link each Monday': 'हर सोमवार निजी इन-ऐप लिंक भेजें',
+  'Approval, refusal and actual entry or exit are separate facts. Not recorded does not mean no movement occurred.':
+    'मंजूरी, अस्वीकृति और वास्तविक प्रवेश या निकास अलग तथ्य हैं। दर्ज नहीं का अर्थ है कि आंदोलन हुआ या नहीं हुआ, यह अज्ञात है।',
+  'Participant not available': 'प्रतिभागी उपलब्ध नहीं',
+  Participant: 'प्रतिभागी',
+  'Decision by': 'निर्णयकर्ता',
+  Correction: 'सुधार',
+  'Flag This Fact': 'इस तथ्य की रिपोर्ट करें',
+  'Send Gate Fact Flag': 'गेट तथ्य रिपोर्ट भेजें',
+  'What needs review?': 'क्या समीक्षा चाहिए?',
+  'No gate facts are available for this range.':
+    'इस अवधि के लिए कोई गेट तथ्य उपलब्ध नहीं है।',
+  'Private Adult Declaration': 'निजी वयस्क घोषणा',
+  'This private declaration confirms only that this active membership is 18 or older. It is not Directory consent, visit permission or access sharing.':
+    'यह निजी घोषणा केवल पुष्टि करती है कि सक्रिय सदस्यता 18 वर्ष या उससे अधिक है। यह डायरेक्टरी सहमति, मुलाकात अनुमति या पहुँच साझा करना नहीं है।',
+  'Save Adult Declaration': 'वयस्क घोषणा सहेजें',
+  'I am 18 or older for this current society membership.':
+    'मैं वर्तमान सोसाइटी सदस्यता के लिए 18 वर्ष या उससे अधिक हूँ।',
+  'Withdrawal stops adult-only listing and access immediately. A later declaration never restores earlier grants.':
+    'वापसी से केवल-वयस्क सूची और पहुँच तुरंत रुकती है। बाद की घोषणा पुरानी अनुमति वापस नहीं करती।',
+  'My Owner Residence Links': 'मेरे मालिक निवास लिंक',
+  'Ownership identifies the flat relationship only. A society admin must verify resident or off-site status before resident-only access changes.':
+    'मालिकाना केवल फ्लैट संबंध बताता है। निवास-विशेष पहुँच बदलने से पहले एडमिन को निवासी या बाहरी स्थिति सत्यापित करनी होगी।',
+  Unconfirmed: 'अपुष्ट',
+  'Submit for Admin Verification': 'एडमिन सत्यापन के लिए भेजें',
+  'Reported status': 'बताई गई स्थिति',
+  'Off-site': 'बाहरी निवास',
+  'Dated evidence reference (if earlier)':
+    'दिनांकित प्रमाण संदर्भ (यदि पहले की तारीख है)',
+  'Report Residence Error': 'निवास त्रुटि रिपोर्ट करें',
+  'Reason for immediate pause': 'तत्काल रोक का कारण',
+  'No active owner links for this membership.':
+    'इस सदस्यता के लिए कोई सक्रिय मालिक लिंक नहीं है।',
+  'Owner Residence Review': 'मालिक निवास समीक्षा',
+  'Confirm a dated owner decision without treating ownership as title, vacancy or tenancy proof.':
+    'मालिकाना को स्वामित्व, रिक्तता या किरायेदारी प्रमाण माने बिना दिनांकित निर्णय पुष्टि करें।',
+  'Save Residence Decision': 'निवास निर्णय सहेजें',
+  'Verified residence status': 'सत्यापित निवास स्थिति',
+  'No active owner links need review.':
+    'कोई सक्रिय मालिक लिंक समीक्षा नहीं मांगता है।',
+  'Left Without Entering': 'प्रवेश किए बिना चले गए',
   'Ask for your permitted records, report protected identity concerns or request manual erasure review. One society is handled at a time.':
     'अपनी अनुमत रिकॉर्ड मांगें, संरक्षित पहचान की चिंता बताएं या हस्त-चालित मिटाने की समीक्षा मांगें। एक समय में एक सोसाइटी संभाली जाएगी।',
   'Open Privacy Request': 'गोपनीयता अनुरोध खोलें',

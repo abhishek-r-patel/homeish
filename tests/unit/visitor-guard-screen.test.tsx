@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
     createVisitorEntryAction: vi.fn(),
     overrideVisitorAction: vi.fn(),
     validateVisitorCodeAction: vi.fn(),
+    recordVisitorLeftAtGateAction: vi.fn(),
   },
   listVisitorEntries: vi.fn(),
 }));

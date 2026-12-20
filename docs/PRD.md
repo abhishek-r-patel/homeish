@@ -1520,6 +1520,13 @@ How to read it:
 | `core` | `privacy:manage` | ✓ | ✓ | – | – | – |
 | `core` | `exit:manage` | ✓ | – | – | – | – |
 | `core` | `storage:read` | ✓ | – | – | – | – |
+| `core` | `household:own` | – | – | – | – | ✓ |
+| `core` | `household:residence` | ✓ | – | – | – | – |
+| `core` | `gate:read` | ✓ | – | – | – | ✓ |
+| `core` | `gate:share` | – | – | – | – | ✓ |
+| `core` | `gate:flag` | – | – | ✓ | – | ✓ |
+| `core` | `gate:manage` | ✓ | – | – | – | – |
+| `core` | `gate:report` | ✓ | – | – | – | – |
 | `visitor` | `visitor:list` | ✓ | ✓ | ✓ | – | ✓ |
 | `visitor` | `visitor:create` | ✓ | – | ✓ | – | – |
 | `visitor` | `visitor:decide` | – | – | – | – | ✓ |

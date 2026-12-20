@@ -6,6 +6,7 @@ import {
   createVisitorEntryAction,
   overrideVisitorAction,
   validateVisitorCodeAction,
+  recordVisitorLeftAtGateAction,
 } from '@/app/(guard)/guard/visitors/actions';
 import { Card } from '@/components/ui/record-display';
 import { formatLocalizedTime } from '@/core/i18n/format';
@@ -273,6 +274,18 @@ export async function GuardVisitorsScreen() {
                     type="submit"
                   >
                     {t('Check In')}
+                  </button>
+                </VisitorActionForm>
+                <VisitorActionForm
+                  action={recordVisitorLeftAtGateAction}
+                  protectUnsavedChanges={false}
+                >
+                  <input name="entryId" type="hidden" value={entry.id} />
+                  <button
+                    className="min-h-12 rounded-md border border-rule px-space-4 font-semibold"
+                    type="submit"
+                  >
+                    {t('Left Without Entering')}
                   </button>
                 </VisitorActionForm>
               </li>

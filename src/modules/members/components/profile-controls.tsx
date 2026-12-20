@@ -30,8 +30,15 @@ import {
   nominatePrivacyReviewerAction,
   respondPrivacyNominationAction,
   saveExitContactConsentAction,
+  saveAdultDeclarationAction,
+  submitOwnerResidenceAction,
+  reportOwnerResidenceAction,
 } from '@/app/profile/actions';
-
+import { OwnerResidenceProfileControls } from '@/components/toolkit/owner-residence';
+import type {
+  AdultDeclaration,
+  OwnerResidenceLink,
+} from '@/core/schemas/household-eligibility';
 type Profile = Awaited<ReturnType<typeof getProfile>>;
 
 export function ProfileForm({ profile }: { profile: Profile }) {
@@ -125,11 +132,15 @@ export function ProfileContent({
   privacy,
   exitRequests,
   reviewers,
+  adultDeclaration,
+  ownerResidence,
 }: {
   profile: Profile;
   privacy?: PrivacyWorkspace;
   exitRequests?: readonly ExitRequest[];
   reviewers?: readonly PrivacyReviewerCandidate[];
+  adultDeclaration?: AdultDeclaration;
+  ownerResidence?: readonly OwnerResidenceLink[];
 }) {
   const { locale, translate } = useLanguage();
   return (
@@ -176,6 +187,17 @@ export function ProfileContent({
             saveContactConsent: saveExitContactConsentAction,
             nominateReviewer: nominatePrivacyReviewerAction,
             respondNomination: respondPrivacyNominationAction,
+          }}
+        />
+      ) : null}
+      {adultDeclaration && ownerResidence ? (
+        <OwnerResidenceProfileControls
+          declaration={adultDeclaration}
+          links={ownerResidence}
+          actions={{
+            saveAdult: saveAdultDeclarationAction,
+            submitResidence: submitOwnerResidenceAction,
+            reportResidence: reportOwnerResidenceAction,
           }}
         />
       ) : null}

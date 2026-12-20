@@ -21,7 +21,9 @@ import {
   linkUnitHandoverReadingAction,
   saveUnitHandoverItemsAction,
   saveUnitHandoverTemplateAction,
+  decideOwnerResidenceAction,
 } from '../../actions';
+import { UnitOwnerResidenceControls } from '@/components/toolkit/owner-residence';
 
 export const metadata = {
   title: 'Unit 360 | Homeish',
@@ -118,6 +120,10 @@ export default async function UnitWorkspacePage({
           {t('Core occupancy is not proof of title or vacancy.')}
         </p>
       </Card>
+      <UnitOwnerResidenceControls
+        links={workspace.ownerResidence}
+        action={decideOwnerResidenceAction.bind(null, unit.id)}
+      />
       <Card title={t('Billing')}>
         {billing.kind === 'unavailable' ? (
           <p>{t('Unavailable')}</p>
