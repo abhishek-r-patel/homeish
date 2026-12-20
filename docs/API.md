@@ -1406,7 +1406,9 @@ Private `/away`. `away.preview` accepts a flat, local intervals, repeat rules an
 
 `away.invite`, `claim`, `confirmNeighbour`, `respond`, `withdraw` and `revoke` check person, flat, purpose, validity and window version. Single-use private claim requires sign-in, no date disclosure before confirmation, no raw invitation in logs. Use existing VIS-5, SRQ-26 and VIS-13 issue and cancellation checks. Identified guard `requestHelperOnce` requires only a timing failure; `answerHelper` accepts the first eligible response within three minutes. Revalidate the unused five-minute grant at actual entry. Current delivery and staff operations recheck D-128 independently of reminders.
 
-### 5.53 [P88 directory privacy](./PRD.md#d-129) — proposed
+### 5.53 [P88 directory privacy](./PRD.md#d-129) — verified locally
+
+Resident `directory.flatList` returns one masked row per active flat after eligibility, adult declaration and private protections are applied. Protected names become one `***` marker and identifiers/counts are not returned; phone and email are excluded. `directory.protect`, `object` and `renew` bind one linked flat/scope to a P86 private case, while admin `occupancy` records dated evidence only. Vehicle browsing is admin-configured; exact guard lookup remains operational. All actions use bounded versions and replay-safe request IDs.
 
 Extend current Directory actions with `previewVisibility`, `requestProtection`, `renew`, `object` and `restore`. Derive eligible flats server-side using shared checks, not a second adult declaration. Return grouped flat rows and distinct flat total using existing page limits. Omit hidden values and identifiers, returning a single protected marker. Admin `confirmOccupancy` updates only dated directory evidence. `setVehicleListing` defaults on; off permits verified exact lookup only. A protected match discloses no flat. Reject older phone-sharing writes. Management view checks admin versus committee independently of the resident list. Emergency contacts require active household or admin.
 

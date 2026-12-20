@@ -697,9 +697,9 @@ Society copies are self-service for a current admin after fresh identity confirm
 
 Core owns temporary flat schedules, not permanent module preferences. Combine time coverage without merging trip identities or granting additional visits. Evaluate active intervals using database time on each gate read and final write, including interrupted requests spanning an activation. Lock the affected flat before rechecking occupancy, effective coverage, revision and source eligibility. Module-owned operations enforce visitor, helper and delivery decisions. P89 records permitted gate facts, never vacancy or itinerary. Deny uncertain new entry; checkout remains independent. Reminder failure cannot change admission.
 
-### 9.16 [P88 directory privacy](./IMPLEMENTATION_PLAN.md#p88) — proposed
+### 9.16 [P88 directory privacy](./IMPLEMENTATION_PLAN.md#p88) — verified locally
 
-Reuse P86 private case access; separate temporary and approved masks from case narrative. Commit the protection and ticket together. A nominee has only the accepted case, never general admin access. The server projects active flats and permitted fields before matching, ordering, counting and paging; never send hidden data for client masking. Use resident visibility for previews, calendars and neighbour invitations even with a second role. Unit 360 confirmations describe directory status only. Neither they nor a building vacancy follow-up determine tenancy, gate rights or billing.
+Reuse P86 private case access; separate temporary and approved masks from case narrative. The database commits the protection and ticket together, then the server projects active flats and permitted fields before matching, ordering, counting and paging. A nominee has only the accepted case, never general admin access. Unit 360 confirmations describe directory status only. Adult and owner-residence checks come from Core. Vehicle list switching does not affect exact authorised guard lookup, and all resident phone sharing is retired.
 
 ### 9.17 [P89 gate activity](./IMPLEMENTATION_PLAN.md#p89) — verified locally
 

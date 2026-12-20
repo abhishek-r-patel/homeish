@@ -1898,7 +1898,9 @@ One hold covers one record. Closed-case narrative is cleared after 30 days; rele
 
 Expire rights at event time. Purge per-occurrence private details and invitation links after 30 days from end or cancellation, inactive drafts 30 days from conversion after warning. Remove reconstructable repeat rules when no longer needed. Keep minimal non-itinerary action evidence one year. Do not alter P89 gate evidence or parcel custody.
 
-### 9.37 [P88 directory privacy](./PRD.md#d-129) — proposed
+### 9.37 [P88 directory privacy](./PRD.md#d-129) — verified locally
+
+`directory_protections` binds one active flat/scope or vehicle to a private case; `directory_occupancy_confirmations` is append-only and expires after 90 days. `directory_vehicle_settings` controls resident browsing, not guard exact lookup. Protection cases, objections, annual reminders and same-society move copies are transactional. The resident query projects protected flat JSON before search, count or paging, and strips protected membership identifiers.
 
 Read [Core eligibility](./PRD.md#d-131) independently of `directory_preferences`. Convert existing hidden names or units to equivalent identity protection before changing reads. Retire phone sharing. `directory_protections` binds subject, society, unit, protected field, case reference, state, category, decision, revision and review/notice deadlines. No duplicate active grant for the same scope. Case cleanup cannot delete live protections. `directory_occupancy_confirmations` records unit, admin, classification and date; expire manual evidence at 90 days and supersede on confirmed moves. This flat label is not an owner's residence decision. No automatic vacancy from lack of occupants. Directory `list_verified_vehicles` defaults true, admin-editable. No employee or resident access to private case tables by virtue of directory visibility.
 

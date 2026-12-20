@@ -137,7 +137,7 @@ when every shard passes.
    to cleanup that ignores active holds. Export does not trigger account closure,
    and no P86 storage or privacy migration is hosted by the local build.
 
-   **P87–P88 planning only:** assign migration timestamps in actual build order.
+   **P87 planning only:** assign migration timestamps in actual build order.
    Verify P86 self-service downloads with fresh admin authentication, accurate
    cutoff, other-admin notices and revoked access. The private case component
    (P86.10–10c) can precede unrelated exports. Before P88 verify nominee isolation
