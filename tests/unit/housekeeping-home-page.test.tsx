@@ -36,6 +36,15 @@ vi.mock('../../src/core/duties/operations', () => ({
     settings: { enabled: false },
   }),
 }));
+vi.mock('../../src/modules/amenity/server/operations', () => ({
+  getAmenityDamageCases: async () => [],
+  getAmenityEquipment: async () => [],
+  getAmenityReservations: async () => [],
+  getStandaloneAmenityEquipmentHires: async () => [],
+}));
+vi.mock('../../src/modules/amenity/components/facility-operations', () => ({
+  AmenityFacilityOperations: () => null,
+}));
 
 import HousekeepingPage from '../../src/app/(housekeeping)/housekeeping/page';
 

@@ -10,7 +10,17 @@ import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import {
   getAmenityCalendarMonth,
+  getAmenityCapacitySettings,
   getAmenityFacilitiesReport,
+  getAmenitySeries,
+  getAmenityRequests,
+  getAmenityWatches,
+  getAmenityEquipment,
+  getAmenityReservations,
+  getAmenityDamageCases,
+  getAmenityInspectionSupervisors,
+  getStandaloneAmenityEquipmentHires,
+  getAmenityFacilitySummary,
   getAmenityWorkspace,
 } from '@/modules/amenity/server/operations';
 import {
@@ -26,6 +36,10 @@ import {
 } from './controls';
 import { AmenityDepositControls } from './deposit-controls';
 import { AmenityFacilitiesView } from './facilities';
+import { AmenityCapacityControls } from './capacity-controls';
+import { AmenitySeriesControls } from './series-controls';
+import { AmenityAvailabilityControls } from './availability-controls';
+import { AmenityFacilityOperations } from './facility-operations';
 
 function amenityFee(paise: number, locale: 'en' | 'hi') {
   return locale === 'hi'
@@ -52,12 +66,35 @@ export async function AmenityWorkspace({
   month?: string;
   audience?: 'resident' | 'management';
 }) {
-  const [w, calendar, facilities] = await Promise.all([
-    getAmenityWorkspace(date),
+  const w = await getAmenityWorkspace(date);
+  const [
+    calendar,
+    facilities,
+    capacity,
+    series,
+    requests,
+    watches,
+    equipment,
+    reservations,
+    damageCases,
+    supervisors,
+    equipmentHires,
+    facilitySummary,
+  ] = await Promise.all([
     getAmenityCalendarMonth(month),
     audience === 'management'
       ? getAmenityFacilitiesReport()
       : Promise.resolve(null),
+    getAmenityCapacitySettings(),
+    getAmenitySeries(),
+    getAmenityRequests(),
+    getAmenityWatches(),
+    getAmenityEquipment(),
+    getAmenityReservations(w.date),
+    getAmenityDamageCases(),
+    w.can_manage ? getAmenityInspectionSupervisors() : Promise.resolve([]),
+    getStandaloneAmenityEquipmentHires(),
+    w.can_manage ? getAmenityFacilitySummary() : Promise.resolve(null),
   ]);
   const locale = await getRequestLocale();
   const t = createComponentTranslator(locale, (source, values) =>
@@ -141,39 +178,51 @@ export async function AmenityWorkspace({
             ) : null}
             {w.occurrences
               .filter((o) => o.amenity_id === a.id)
-              .map((o) => (
-                <div
-                  key={o.slot_id}
-                  className={`grid min-w-0 gap-space-2 rounded-lg border bg-surface p-space-3 shadow-card ${o.available ? 'border-brand/40 border-l-4 border-l-brand' : 'border-rule'}`}
-                >
-                  <p className="flex items-center gap-space-2 text-body-strong">
-                    <RiTimeLine
-                      aria-hidden="true"
-                      className="size-5 shrink-0 text-brand"
-                    />
-                    {formatTime(o.starts_at)} {t('to')} {formatTime(o.ends_at)}
-                  </p>
-                  {o.available && w.can_book && w.units.length ? (
-                    <AmenityBookingForm
-                      key={`${o.slot_id}:${w.date}:${a.updated_at}`}
-                      amenity={a}
-                      occurrence={o}
-                      date={w.date}
-                      units={w.units}
-                    />
-                  ) : (
-                    <p>
-                      {!w.can_book
-                        ? t('Read-only access.')
-                        : o.available
-                          ? t('Active occupancy is required to book.')
-                          : t(
-                              'Booked or unavailable: check the 24-hour lead and billing status.',
-                            )}
-                    </p>
-                  )}
-                </div>
-              ))}
+              .map((o) =>
+                (() => {
+                  const capacityMode = capacity.amenities.find(
+                    (item) => item.id === a.id,
+                  )?.booking_mode;
+                  const canAttempt =
+                    (o.available || capacityMode === 'shared') &&
+                    w.can_book &&
+                    w.units.length > 0;
+                  return (
+                    <div
+                      key={o.slot_id}
+                      className={`grid min-w-0 gap-space-2 rounded-lg border bg-surface p-space-3 shadow-card ${o.available ? 'border-brand/40 border-l-4 border-l-brand' : 'border-rule'}`}
+                    >
+                      <p className="flex items-center gap-space-2 text-body-strong">
+                        <RiTimeLine
+                          aria-hidden="true"
+                          className="size-5 shrink-0 text-brand"
+                        />
+                        {formatTime(o.starts_at)} {t('to')}{' '}
+                        {formatTime(o.ends_at)}
+                      </p>
+                      {canAttempt ? (
+                        <AmenityBookingForm
+                          key={`${o.slot_id}:${w.date}:${a.updated_at}`}
+                          amenity={a}
+                          occurrence={o}
+                          date={w.date}
+                          units={w.units}
+                        />
+                      ) : (
+                        <p>
+                          {!w.can_book
+                            ? t('Read-only access.')
+                            : o.available
+                              ? t('Active occupancy is required to book.')
+                              : t(
+                                  'Booked or unavailable: check the 24-hour lead and billing status.',
+                                )}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })(),
+              )}
             {!w.occurrences.some((o) => o.amenity_id === a.id) ? (
               <p>{t('No recurring slots on this date.')}</p>
             ) : null}
@@ -238,6 +287,55 @@ export async function AmenityWorkspace({
         )}
       </Card>
       {facilities ? <AmenityFacilitiesView report={facilities} /> : null}
+      {facilitySummary ? (
+        <Card title={t('Shared Facility Summary')}>
+          <ul className="grid gap-space-2">
+            <li>
+              {t('{count} upcoming reservations', {
+                count: facilitySummary.upcoming_reservations,
+              })}
+            </li>
+            <li>
+              {t('{count} equipment returns due', {
+                count: facilitySummary.equipment_returns_due,
+              })}
+            </li>
+            <li>
+              {t('{count} open damage reviews', {
+                count: facilitySummary.open_damage_reviews,
+              })}
+            </li>
+            <li>
+              {t('{count} reservations today', {
+                count: facilitySummary.today_reservations,
+              })}
+            </li>
+          </ul>
+        </Card>
+      ) : null}
+      {w.can_manage ? <AmenityCapacityControls capacity={capacity} /> : null}
+      {w.can_book ? (
+        <AmenitySeriesControls series={series} workspace={w} />
+      ) : null}
+      {w.can_book ? (
+        <AmenityAvailabilityControls
+          requests={requests}
+          watches={watches}
+          workspace={w}
+        />
+      ) : null}
+      <AmenityFacilityOperations
+        canInspect={w.can_manage}
+        canManage={w.can_manage}
+        canReserve={w.can_book}
+        damageCases={damageCases}
+        amenities={w.amenities}
+        equipment={equipment}
+        reservations={reservations}
+        supervisors={supervisors}
+        equipmentHires={equipmentHires}
+        units={w.units}
+      />
     </section>
   );
 }

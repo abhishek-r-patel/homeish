@@ -140,3 +140,23 @@ test('P52 calendar and facility controls preserve privacy and source boundaries'
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });
+
+test('P82 shared capacity, repeat, watch and operations controls stay usable on phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/fixtures/amenity');
+  await expect(page.getByText('Shared Capacity and Access')).toBeVisible();
+  await expect(page.getByText('Repeated Facility Dates')).toBeVisible();
+  await expect(page.getByText('Requests and Availability')).toBeVisible();
+  await expect(page.getByText('Equipment and Condition')).toBeVisible();
+  await expect(
+    page.getByLabel('One date per line, or separated by commas'),
+  ).toBeVisible();
+  await page.getByText('Hall · shared', { exact: true }).click();
+  await expect(page.getByLabel('Whole-space parent')).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});

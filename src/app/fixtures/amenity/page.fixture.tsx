@@ -9,6 +9,10 @@ import {
 import { AmenityCalendarView } from '@/modules/amenity/components/calendar';
 import { AmenityFacilitiesView } from '@/modules/amenity/components/facilities';
 import { AmenityCalendarSettings } from '@/modules/amenity/components/settings';
+import { AmenityCapacityControls } from '@/modules/amenity/components/capacity-controls';
+import { AmenitySeriesControls } from '@/modules/amenity/components/series-controls';
+import { AmenityAvailabilityControls } from '@/modules/amenity/components/availability-controls';
+import { AmenityFacilityOperations } from '@/modules/amenity/components/facility-operations';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
@@ -159,6 +163,40 @@ export default function AmenityFixturePage() {
           message: parsed.error.issues[0]?.message ?? 'Check the activity.',
         };
   };
+  const fixtureAction: ModuleFormAction = async () => ({
+    ok: true,
+    message: 'Facility action saved in the synthetic fixture.',
+  });
+  const facilityWorkspace = {
+    today: date,
+    date,
+    timezone: 'Asia/Kolkata',
+    can_manage: true,
+    can_book: true,
+    billing_enabled: true,
+    expense_enabled: true,
+    deposit_confirmation_policy: 'per_amenity' as const,
+    amenities: [
+      {
+        id,
+        name: amenity?.name ?? 'Hall',
+        capacity: amenity?.capacity ?? 10,
+        fee_paise: amenity?.fee_paise ?? 0,
+        deposit_paise: amenity?.deposit_paise ?? null,
+        deposit_required_before_confirmation:
+          amenity?.deposit_required_before_confirmation ?? false,
+        rules: amenity?.rules ?? 'Keep the hall clean',
+        active: true,
+        updated_at: amenity?.updated_at ?? '2026-12-19T10:00:00.000Z',
+      },
+    ],
+    slots,
+    occurrences: [],
+    units: [{ id: unitId, number: 'A-101' }],
+    expense_accounts: [],
+    busy: [],
+    bookings: booking ? [booking] : [],
+  };
   return (
     <main className="mx-auto grid min-h-dvh w-full max-w-content-default gap-space-5 px-space-4 py-space-6 text-ink">
       <Banner title="Synthetic amenity fixture" tone="info">
@@ -221,6 +259,78 @@ export default function AmenityFixturePage() {
           ],
           items: [],
         }}
+      />
+      <AmenityCapacityControls
+        action={fixtureAction}
+        capacity={{
+          can_manage: true,
+          equipment_hire_enabled: true,
+          damage_mode: 'deposit_first',
+          amenities: [
+            {
+              id,
+              name: amenity?.name ?? 'Hall',
+              capacity: amenity?.capacity ?? 10,
+              parent_amenity_id: null,
+              guest_capacity: amenity?.capacity ?? 10,
+              booking_mode: 'shared',
+              setup_minutes: 30,
+              cleanup_minutes: 15,
+              lead_minutes: 1440,
+              horizon_days: 90,
+              daily_limit: 1,
+              rolling_limit: 3,
+              weekly_peak_limit: 2,
+              accessibility_features: ['wheelchair_access'],
+              updated_at: amenity?.updated_at ?? '2026-12-19T10:00:00.000Z',
+            },
+          ],
+        }}
+        settingsAction={fixtureAction}
+      />
+      <AmenitySeriesControls
+        changeAction={fixtureAction}
+        saveAction={fixtureAction}
+        series={[]}
+        workspace={facilityWorkspace}
+      />
+      <AmenityAvailabilityControls
+        createAction={fixtureAction}
+        decideAction={fixtureAction}
+        requests={[]}
+        stopAction={fixtureAction}
+        watchAction={fixtureAction}
+        watches={[]}
+        workspace={facilityWorkspace}
+      />
+      <AmenityFacilityOperations
+        amenities={facilityWorkspace.amenities}
+        canInspect
+        canManage
+        canReserve
+        checkAction={fixtureAction}
+        damageCases={[]}
+        equipment={[
+          {
+            id,
+            amenity_id: id,
+            name: 'Stackable chairs',
+            quantity: 12,
+            unavailable_quantity: 1,
+            fee_paise: 2000,
+            deposit_paise: 5000,
+            active: true,
+            version: 1,
+            updated_at: '2026-12-19T10:00:00.000Z',
+          },
+        ]}
+        openDamageAction={fixtureAction}
+        reserveAction={fixtureAction}
+        reservations={[]}
+        respondDamageAction={fixtureAction}
+        saveEquipmentAction={fixtureAction}
+        settleDamageAction={fixtureAction}
+        transitionAction={fixtureAction}
       />
       <section
         aria-label="Amenity definition"
