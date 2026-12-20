@@ -17,7 +17,37 @@ import { getAmenityCalendarSettings } from '@/modules/amenity/server/operations'
 import { DataCleanupControls } from '@/modules/compliance/components/data-cleanup';
 import { getDataCleanupRules } from '@/modules/compliance/server/operations';
 import { getManagingBodyName } from '@/modules/tenancy/server/workspace-settings';
+import { listSocietyMembers } from '@/modules/members/server/operations';
 import Link from 'next/link';
+import {
+  getExitRequests,
+  getExitInventory,
+  getExitReleases,
+  getPreservationHolds,
+  getPrivacyWorkspace,
+  getSocietyStorageSummary,
+} from '@/core/toolkit/privacy-exit';
+import {
+  SocietyExitControls,
+  PrivacyNominationControls,
+  StoragePrivacyControls,
+  type PrivacyAdminActions,
+} from '@/components/toolkit/privacy-exit';
+import {
+  createExitReleaseAction,
+  createPreservationHoldAction,
+  extendPreservationHoldAction,
+  decidePrivacyCaseAction,
+  assignPrivacyCaseAction,
+  recordExitDrillAction,
+  prepareExitInventoryAction,
+  recheckExitInventoryAction,
+  revokeExitReleaseAction,
+  recordExitReceiptAction,
+  replaceExitCustodianAction,
+  respondPrivacyNominationAction,
+  saveExitRequestAction,
+} from './actions';
 
 export const metadata = {
   title: 'Society Settings | Homeish',
@@ -40,6 +70,12 @@ export default async function SocietySettingsPage() {
     amenitySettings,
     cleanupRules,
     managingBodyName,
+    storage,
+    holds,
+    privacy,
+    exitRequests,
+    exitReleases,
+    members,
   ] = await Promise.all([
     canManage ? getJoinCodeSettings(context) : Promise.resolve(null),
     context.enabledModules.has('language')
@@ -50,7 +86,35 @@ export default async function SocietySettingsPage() {
       : Promise.resolve(null),
     getDataCleanupRules(),
     getManagingBodyName(context),
+    canManage ? getSocietyStorageSummary() : Promise.resolve(null),
+    canManage ? getPreservationHolds() : Promise.resolve([]),
+    getPrivacyWorkspace(),
+    canManage ? getExitRequests() : Promise.resolve([]),
+    canManage ? getExitReleases() : Promise.resolve([]),
+    canManage ? listSocietyMembers() : Promise.resolve(null),
   ]);
+  const privacyActions: PrivacyAdminActions = {
+    hold: createPreservationHoldAction,
+    extendHold: extendPreservationHoldAction,
+    decideCase: decidePrivacyCaseAction,
+    assignCase: assignPrivacyCaseAction,
+    saveExit: saveExitRequestAction,
+    releaseExit: createExitReleaseAction,
+    prepareInventory: prepareExitInventoryAction,
+    recheckInventory: recheckExitInventoryAction,
+    revokeRelease: revokeExitReleaseAction,
+    recordReceipt: recordExitReceiptAction,
+    replaceCustodian: replaceExitCustodianAction,
+    drill: recordExitDrillAction,
+  };
+  const exitInventories = Object.fromEntries(
+    await Promise.all(
+      exitRequests.map(async (request) => [
+        request.id,
+        await getExitInventory(request.id),
+      ]),
+    ),
+  );
   if (!canManage && !languageSettings && !amenitySettings && !canViewFunds) {
     return (
       <ErrorPanel
@@ -192,6 +256,29 @@ export default async function SocietySettingsPage() {
       >
         <DataCleanupControls canManage={canManage} rules={cleanupRules} />
       </Card>
+      {canManage && storage ? (
+        <StoragePrivacyControls
+          storage={storage}
+          holds={holds}
+          workspace={privacy}
+          candidates={members?.members}
+          actions={privacyActions}
+        />
+      ) : null}
+      {!canManage && context.roles.includes('committee') ? (
+        <PrivacyNominationControls
+          workspace={privacy}
+          action={respondPrivacyNominationAction}
+        />
+      ) : null}
+      {canManage ? (
+        <SocietyExitControls
+          requests={exitRequests}
+          inventories={exitInventories}
+          releases={exitReleases}
+          actions={privacyActions}
+        />
+      ) : null}
     </section>
   );
 }

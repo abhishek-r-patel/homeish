@@ -2,9 +2,17 @@
 import { ErrorPanel } from '@/components/ui/feedback';
 import { ProfileContent } from '@/modules/members/components/profile-controls';
 import { LanguageProvider } from '@/components/language-provider';
-import { AppError } from '@/core/errors';
+import { AppError, createRequestId } from '@/core/errors';
 import { isLocale } from '@/core/i18n/locale';
-import { getProfile } from '@/modules/members/server/operations';
+import {
+  getProfile,
+  listSocietyMembers,
+} from '@/modules/members/server/operations';
+import {
+  getOwnExitRequests,
+  getOwnPrivacyWorkspace,
+} from '@/core/toolkit/privacy-exit';
+import { buildRequestContext } from '@/core/tenancy/request-context';
 
 export const metadata = {
   title: 'Profile | Homeish',
@@ -37,13 +45,28 @@ export default async function ProfilePage() {
   if (!isLocale(profile.language_preference)) {
     throw new Error('The saved language preference is unsupported.');
   }
+  const context = await buildRequestContext(createRequestId());
+  const [privacy, exitRequests, memberDirectory] = context.roles.includes(
+    'resident',
+  )
+    ? await Promise.all([
+        getOwnPrivacyWorkspace(),
+        getOwnExitRequests(),
+        listSocietyMembers(),
+      ])
+    : [undefined, [], null];
   return (
     <LanguageProvider
       hindiEnabled={profile.isHindiEnabled}
       initialLocale={profile.language_preference}
       mode="account"
     >
-      <ProfileContent profile={profile} />
+      <ProfileContent
+        profile={profile}
+        privacy={privacy}
+        exitRequests={exitRequests}
+        reviewers={memberDirectory?.members}
+      />
     </LanguageProvider>
   );
 }

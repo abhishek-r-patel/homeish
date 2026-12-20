@@ -19,6 +19,18 @@ import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { useState, useTransition } from 'react';
 import { ThemePreferenceControl } from './theme-preference';
+import { PrivacyOwnControls } from '@/components/toolkit/privacy-exit';
+import type {
+  ExitRequest,
+  PrivacyWorkspace,
+} from '@/core/schemas/privacy-exit';
+import type { PrivacyReviewerCandidate } from '@/components/toolkit/privacy-exit';
+import {
+  openPrivacyCaseAction,
+  nominatePrivacyReviewerAction,
+  respondPrivacyNominationAction,
+  saveExitContactConsentAction,
+} from '@/app/profile/actions';
 
 type Profile = Awaited<ReturnType<typeof getProfile>>;
 
@@ -108,7 +120,17 @@ export function ProfileForm({ profile }: { profile: Profile }) {
   );
 }
 
-export function ProfileContent({ profile }: { profile: Profile }) {
+export function ProfileContent({
+  profile,
+  privacy,
+  exitRequests,
+  reviewers,
+}: {
+  profile: Profile;
+  privacy?: PrivacyWorkspace;
+  exitRequests?: readonly ExitRequest[];
+  reviewers?: readonly PrivacyReviewerCandidate[];
+}) {
   const { locale, translate } = useLanguage();
   return (
     <main
@@ -143,6 +165,19 @@ export function ProfileContent({ profile }: { profile: Profile }) {
         <Card title={translate('Default Flat View')}>
           <FlatPreferenceForm profile={profile} />
         </Card>
+      ) : null}
+      {privacy ? (
+        <PrivacyOwnControls
+          workspace={privacy}
+          exitRequests={exitRequests}
+          candidates={reviewers}
+          actions={{
+            openCase: openPrivacyCaseAction,
+            saveContactConsent: saveExitContactConsentAction,
+            nominateReviewer: nominatePrivacyReviewerAction,
+            respondNomination: respondPrivacyNominationAction,
+          }}
+        />
       ) : null}
     </main>
   );
