@@ -26,6 +26,7 @@ import {
   runMeteringSeasonalRemindersPrivileged,
   runGateRetentionPrivileged,
   runGateWeeklySummaryPrivileged,
+  runDirectoryFollowupsPrivileged,
   runPrivacyFollowupsPrivileged,
   runStorageInventoryPrivileged,
   runNoticeScheduledPublishPrivileged,
@@ -233,6 +234,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'gate.weekly_summary',
     run: async (societyId, periodKey) => {
       await runGateWeeklySummaryPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'directory.followups',
+    run: async (societyId, periodKey) => {
+      await runDirectoryFollowupsPrivileged(societyId, periodKey);
     },
   },
   {

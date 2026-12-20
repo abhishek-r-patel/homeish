@@ -30,6 +30,7 @@ const mocks = vi.hoisted(() => ({
   runStorageInventoryPrivileged: vi.fn(),
   runGateRetentionPrivileged: vi.fn(),
   runGateWeeklySummaryPrivileged: vi.fn(),
+  runDirectoryFollowupsPrivileged: vi.fn(),
   runNoticeScheduledPublishPrivileged: vi.fn(),
   runDocumentExpiryRemindersPrivileged: vi.fn(),
   runSupportDailyTaskPrivileged: vi.fn(),
@@ -76,6 +77,7 @@ vi.mock('../../src/core/privileged', () => ({
   runStorageInventoryPrivileged: mocks.runStorageInventoryPrivileged,
   runGateRetentionPrivileged: mocks.runGateRetentionPrivileged,
   runGateWeeklySummaryPrivileged: mocks.runGateWeeklySummaryPrivileged,
+  runDirectoryFollowupsPrivileged: mocks.runDirectoryFollowupsPrivileged,
   runNoticeScheduledPublishPrivileged:
     mocks.runNoticeScheduledPublishPrivileged,
   runDocumentExpiryRemindersPrivileged:
@@ -288,6 +290,7 @@ describe('daily jobs', () => {
       'metering.seasonal_followups',
       'core.privacy_followups',
       'gate.weekly_summary',
+      'directory.followups',
       'notice.scheduled_publish',
       'notice.acknowledgement_followup',
       'support.tickets',

@@ -11,6 +11,103 @@ export const directoryResidentSchema = z.object({
   phone: z.string().nullable(),
 });
 
+export const directoryFlatPersonSchema = z
+  .object({
+    membershipId: uuid.nullable(),
+    name: z.string().nullable(),
+    relationship: z.string(),
+    protected: z.boolean(),
+  })
+  .strict();
+
+export const directoryFlatSchema = z
+  .object({
+    unit_id: uuid,
+    unit_number: z.string(),
+    occupancy_label: z.string(),
+    people: z.array(directoryFlatPersonSchema),
+    non_resident_owners: z.array(directoryFlatPersonSchema),
+  })
+  .strict();
+
+export const directoryProtectionInputSchema = z
+  .object({
+    unitId: uuid,
+    scopeKind: z.enum(['identity', 'relationship', 'vehicle']),
+    subjectType: z.enum(['identity', 'relationship', 'vehicle']),
+    vehicleId: uuid.nullable(),
+    reasonCategory: z
+      .enum(['privacy', 'safety', 'accuracy', 'account', 'other'])
+      .nullable(),
+    clientRequestId: uuid,
+  })
+  .strict()
+  .refine(
+    (input) => (input.scopeKind === 'vehicle') === (input.vehicleId !== null),
+    'Choose a vehicle only for a vehicle protection.',
+  );
+
+export const directoryProtectionSchema = z
+  .object({
+    id: uuid,
+    unitId: uuid,
+    unitNumber: z.string(),
+    scopeKind: z.enum(['identity', 'relationship', 'vehicle']),
+    vehicleId: uuid.nullable(),
+    caseId: uuid,
+    status: z.enum(['protected', 'removal_pending', 'removed']),
+    reviewOn: z.iso.date(),
+    removalOn: z.iso.date().nullable(),
+    version: z.number().int().positive(),
+  })
+  .strict();
+
+export const directoryObjectionInputSchema = z
+  .object({
+    protectionId: uuid,
+    reason: z.string().trim().min(3).max(1000),
+    clientRequestId: uuid,
+  })
+  .strict();
+
+export const directoryProtectionRenewInputSchema = z
+  .object({
+    protectionId: uuid,
+    expectedVersion: z.number().int().positive(),
+  })
+  .strict();
+
+export const directoryOccupancyInputSchema = z
+  .object({
+    unitId: uuid,
+    state: z.enum(['vacant', 'occupied', 'not_verified']),
+    evidenceReference: z
+      .string()
+      .trim()
+      .max(500)
+      .nullable()
+      .transform((value) => value || null),
+    expectedVersion: z.number().int().nonnegative(),
+  })
+  .strict();
+
+export const directoryVehicleSettingSchema = z
+  .object({
+    listVerifiedVehicles: z.boolean(),
+    version: z.number().int().nonnegative(),
+  })
+  .strict();
+
+export const directoryOccupancySchema = z
+  .object({
+    unitId: uuid,
+    state: z.enum(['vacant', 'occupied', 'not_verified']).nullable(),
+    confirmedOn: z.iso.date().nullable(),
+    expiresOn: z.iso.date().nullable(),
+    version: z.number().int().nonnegative(),
+  })
+  .strict();
+
 export const directoryVehicleSchema = z.object({
   id: uuid,
   unit_id: uuid,
@@ -136,6 +233,8 @@ export const directoryEmergencyContactIdInputSchema = z
   .strict();
 
 export type DirectoryResident = z.infer<typeof directoryResidentSchema>;
+export type DirectoryFlat = z.infer<typeof directoryFlatSchema>;
+export type DirectoryProtection = z.infer<typeof directoryProtectionSchema>;
 export type DirectoryVisibility = z.infer<typeof directoryVisibilitySchema>;
 export type DirectoryHousehold = z.infer<typeof directoryHouseholdSchema>;
 export type DirectoryPage<T> = {

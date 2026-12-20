@@ -63,6 +63,7 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   gate_activity_share: '/gate-activity',
   gate_activity_weekly: '/admin/gate-activity?days=7',
   gate_activity_correction: '/gate-activity',
+  directory_privacy_case: '/directory',
 };
 
 export function notificationPath(

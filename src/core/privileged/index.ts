@@ -96,6 +96,7 @@ export {
   runGateRetentionPrivileged,
   runGateWeeklySummaryPrivileged,
 } from './gate-activity';
+export { runDirectoryFollowupsPrivileged } from './directory';
 export {
   runPrivacyFollowupsPrivileged,
   runStorageInventoryPrivileged,
