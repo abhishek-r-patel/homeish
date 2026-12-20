@@ -18474,6 +18474,77 @@ export type Database = {
           },
         ];
       };
+      metering_findings: {
+        Row: {
+          check_id: string;
+          client_request_id: string;
+          created_at: string;
+          evidence_reference: string | null;
+          id: string;
+          note: string;
+          result: string;
+          review_reason: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          society_id: string;
+          status: string;
+          submitted_by: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          check_id: string;
+          client_request_id: string;
+          created_at?: string;
+          evidence_reference?: string | null;
+          id?: string;
+          note: string;
+          result: string;
+          review_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id: string;
+          status?: string;
+          submitted_by: string;
+        };
+        Update: {
+          check_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          evidence_reference?: string | null;
+          id?: string;
+          note?: string;
+          result?: string;
+          review_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id?: string;
+          status?: string;
+          submitted_by?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_findings_check_fkey';
+            columns: ['society_id', 'check_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_seasonal_checks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_findings_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_findings_submitted_by_fkey';
+            columns: ['submitted_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       metering_meters: {
         Row: {
           active: boolean;
@@ -18720,6 +18791,618 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'units';
             referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      metering_resource_assignments: {
+        Row: {
+          active: boolean;
+          assignee_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          resource_id: string;
+          scope_role: string;
+          society_id: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          assignee_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          resource_id: string;
+          scope_role: string;
+          society_id: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          active?: boolean;
+          assignee_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          resource_id?: string;
+          scope_role?: string;
+          society_id?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_resource_assignments_assignee_id_fkey';
+            columns: ['assignee_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_assignments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_assignments_resource_fkey';
+            columns: ['society_id', 'resource_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_resources';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_assignments_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      metering_resource_imports: {
+        Row: {
+          client_request_id: string;
+          confirmed_at: string;
+          confirmed_by: string;
+          created_at: string;
+          id: string;
+          previewed_at: string;
+          request_id: string;
+          row_count: number;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          confirmed_at?: string;
+          confirmed_by: string;
+          created_at?: string;
+          id?: string;
+          previewed_at: string;
+          request_id: string;
+          row_count: number;
+          society_id: string;
+        };
+        Update: {
+          client_request_id?: string;
+          confirmed_at?: string;
+          confirmed_by?: string;
+          created_at?: string;
+          id?: string;
+          previewed_at?: string;
+          request_id?: string;
+          row_count?: number;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_resource_imports_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_imports_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      metering_resource_logs: {
+        Row: {
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          entry_kind: string;
+          evidence_reference: string | null;
+          id: string;
+          import_id: string | null;
+          local_date: string;
+          measurement_mode: string;
+          occurred_at: string;
+          quantity: number;
+          reference: string | null;
+          reset_reason: string | null;
+          resource_id: string;
+          resource_unit: string;
+          review_version: number | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          society_id: string;
+          source_reading_id: string | null;
+          status: string;
+          supersedes_log_id: string | null;
+          supplier_reference: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          entry_kind: string;
+          evidence_reference?: string | null;
+          id?: string;
+          import_id?: string | null;
+          local_date: string;
+          measurement_mode: string;
+          occurred_at: string;
+          quantity: number;
+          reference?: string | null;
+          reset_reason?: string | null;
+          resource_id: string;
+          resource_unit: string;
+          review_version?: number | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id: string;
+          source_reading_id?: string | null;
+          status?: string;
+          supersedes_log_id?: string | null;
+          supplier_reference?: string | null;
+        };
+        Update: {
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          entry_kind?: string;
+          evidence_reference?: string | null;
+          id?: string;
+          import_id?: string | null;
+          local_date?: string;
+          measurement_mode?: string;
+          occurred_at?: string;
+          quantity?: number;
+          reference?: string | null;
+          reset_reason?: string | null;
+          resource_id?: string;
+          resource_unit?: string;
+          review_version?: number | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id?: string;
+          source_reading_id?: string | null;
+          status?: string;
+          supersedes_log_id?: string | null;
+          supplier_reference?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_resource_logs_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_logs_import_fkey';
+            columns: ['society_id', 'import_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_resource_imports';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_logs_reading_fkey';
+            columns: ['society_id', 'source_reading_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_readings';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_logs_resource_fkey';
+            columns: ['society_id', 'resource_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_resources';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_logs_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_logs_supersedes_fkey';
+            columns: ['society_id', 'supersedes_log_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_resource_logs';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      metering_resource_reviews: {
+        Row: {
+          actor_id: string;
+          created_at: string;
+          decision: string;
+          id: string;
+          log_id: string;
+          reason: string | null;
+          request_id: string;
+          society_id: string;
+          source_version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_id: string;
+          created_at?: string;
+          decision: string;
+          id?: string;
+          log_id: string;
+          reason?: string | null;
+          request_id: string;
+          society_id: string;
+          source_version: number;
+        };
+        Update: {
+          actor_id?: string;
+          created_at?: string;
+          decision?: string;
+          id?: string;
+          log_id?: string;
+          reason?: string | null;
+          request_id?: string;
+          society_id?: string;
+          source_version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_resource_reviews_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_resource_reviews_log_fkey';
+            columns: ['society_id', 'log_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_resource_logs';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      metering_resources: {
+        Row: {
+          active: boolean;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          label: string;
+          resource_kind: string;
+          site: string;
+          society_id: string;
+          source_kind: string;
+          source_reference: string | null;
+          tank_capacity: number | null;
+          threshold_kind: string;
+          threshold_value: number | null;
+          unit: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          label: string;
+          resource_kind: string;
+          site: string;
+          society_id: string;
+          source_kind: string;
+          source_reference?: string | null;
+          tank_capacity?: number | null;
+          threshold_kind?: string;
+          threshold_value?: number | null;
+          unit: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          active?: boolean;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          label?: string;
+          resource_kind?: string;
+          site?: string;
+          society_id?: string;
+          source_kind?: string;
+          source_reference?: string | null;
+          tank_capacity?: number | null;
+          threshold_kind?: string;
+          threshold_value?: number | null;
+          unit?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_resources_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_resources_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_resources_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      metering_seasonal_checks: {
+        Row: {
+          assigned_at: string;
+          assignee_id: string;
+          client_request_id: string;
+          closed_at: string | null;
+          created_by: string;
+          due_date: string;
+          id: string;
+          instructions: string;
+          linked_duty_occurrence_id: string | null;
+          linked_repair_id: string | null;
+          resource_id: string | null;
+          society_id: string;
+          status: string;
+          template_id: string;
+          title: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          assigned_at?: string;
+          assignee_id: string;
+          client_request_id: string;
+          closed_at?: string | null;
+          created_by: string;
+          due_date: string;
+          id?: string;
+          instructions: string;
+          linked_duty_occurrence_id?: string | null;
+          linked_repair_id?: string | null;
+          resource_id?: string | null;
+          society_id: string;
+          status?: string;
+          template_id: string;
+          title: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          assigned_at?: string;
+          assignee_id?: string;
+          client_request_id?: string;
+          closed_at?: string | null;
+          created_by?: string;
+          due_date?: string;
+          id?: string;
+          instructions?: string;
+          linked_duty_occurrence_id?: string | null;
+          linked_repair_id?: string | null;
+          resource_id?: string | null;
+          society_id?: string;
+          status?: string;
+          template_id?: string;
+          title?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_seasonal_checks_assignee_id_fkey';
+            columns: ['assignee_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_checks_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_checks_duty_fkey';
+            columns: ['society_id', 'linked_duty_occurrence_id'];
+            isOneToOne: false;
+            referencedRelation: 'duty_occurrences';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_checks_repair_fkey';
+            columns: ['society_id', 'linked_repair_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_requests';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_checks_resource_fkey';
+            columns: ['society_id', 'resource_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_resources';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_checks_template_fkey';
+            columns: ['society_id', 'template_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_seasonal_templates';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_checks_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      metering_seasonal_notice_keys: {
+        Row: {
+          check_id: string;
+          created_at: string;
+          id: string;
+          milestone: string;
+          recipient_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          check_id: string;
+          created_at?: string;
+          id?: string;
+          milestone: string;
+          recipient_id: string;
+          society_id: string;
+        };
+        Update: {
+          check_id?: string;
+          created_at?: string;
+          id?: string;
+          milestone?: string;
+          recipient_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_seasonal_notice_keys_check_fkey';
+            columns: ['society_id', 'check_id'];
+            isOneToOne: false;
+            referencedRelation: 'metering_seasonal_checks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_notice_keys_recipient_id_fkey';
+            columns: ['recipient_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      metering_seasonal_templates: {
+        Row: {
+          active: boolean;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          instructions: string;
+          society_id: string;
+          template_kind: string;
+          title: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          instructions: string;
+          society_id: string;
+          template_kind: string;
+          title: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          active?: boolean;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          instructions?: string;
+          society_id?: string;
+          template_kind?: string;
+          title?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'metering_seasonal_templates_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_templates_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'metering_seasonal_templates_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -34678,6 +35361,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      amenity_facility_summary_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
       amenity_inspection_assignment_save: {
         Args: {
           p_membership_id: string;
@@ -40516,6 +41203,28 @@ export type Database = {
         };
         Returns: Json;
       };
+      metering_finding_review: {
+        Args: {
+          p_decision: string;
+          p_finding_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      metering_finding_submit: {
+        Args: {
+          p_check_id: string;
+          p_client_request_id: string;
+          p_evidence_reference: string;
+          p_note: string;
+          p_request_id: string;
+          p_result: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
       metering_guard_board: {
         Args: { p_query: string; p_society_id: string };
         Returns: Json;
@@ -40599,12 +41308,126 @@ export type Database = {
         Args: { p_society_id: string };
         Returns: Json;
       };
+      metering_resource_assignment_save: {
+        Args: {
+          p_active: boolean;
+          p_assignee_id: string;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_resource_id: string;
+          p_scope_role: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      metering_resource_import_confirm: {
+        Args: {
+          p_client_request_id: string;
+          p_previewed_at: string;
+          p_request_id: string;
+          p_rows: Json;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      metering_resource_log_review: {
+        Args: {
+          p_decision: string;
+          p_expected_version: number;
+          p_log_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      metering_resource_log_save: {
+        Args: {
+          p_client_request_id: string;
+          p_entry_kind: string;
+          p_evidence_reference: string;
+          p_measurement_mode: string;
+          p_occurred_at: string;
+          p_quantity: number;
+          p_reference: string;
+          p_request_id: string;
+          p_reset_reason: string;
+          p_resource_id: string;
+          p_society_id: string;
+          p_source_reading_id: string;
+          p_supersedes_log_id: string;
+          p_supplier_reference: string;
+        };
+        Returns: string;
+      };
+      metering_resource_logs_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      metering_resource_registry_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      metering_resource_save: {
+        Args: {
+          p_active: boolean;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_label: string;
+          p_request_id: string;
+          p_resource_id: string;
+          p_resource_kind: string;
+          p_site: string;
+          p_society_id: string;
+          p_source_kind: string;
+          p_source_reference: string;
+          p_tank_capacity: number;
+          p_threshold_kind: string;
+          p_threshold_value: number;
+          p_unit: string;
+        };
+        Returns: string;
+      };
       metering_retention_files_list: {
         Args: { p_today: string };
         Returns: {
           bucket: string;
           path: string;
         }[];
+      };
+      metering_seasonal_check_save: {
+        Args: {
+          p_assignee_id: string;
+          p_client_request_id: string;
+          p_due_date: string;
+          p_linked_duty_occurrence_id: string;
+          p_linked_repair_id: string;
+          p_request_id: string;
+          p_resource_id: string;
+          p_society_id: string;
+          p_template_id: string;
+        };
+        Returns: string;
+      };
+      metering_seasonal_get: { Args: { p_society_id: string }; Returns: Json };
+      metering_seasonal_reminders_run: {
+        Args: { p_period_key: string; p_society_id: string };
+        Returns: number;
+      };
+      metering_seasonal_template_save: {
+        Args: {
+          p_active: boolean;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_instructions: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_template_id: string;
+          p_template_kind: string;
+          p_title: string;
+        };
+        Returns: string;
       };
       module_setting_access_list: {
         Args: { p_society_id: string };
