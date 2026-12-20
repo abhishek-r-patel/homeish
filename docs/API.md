@@ -1393,15 +1393,15 @@ Sponsorship submission is admin-only and recognition starts off. The submitter o
 
 Validate organiser guest counts against both the society cap (zero means none) and the session's remaining capacity, including concurrent resident enrolments. Reject the whole change on conflict.
 
-### 5.51 [P86 privacy and exit](./PRD.md#d-126) — local build, completion pending
+### 5.51 [P86 privacy and exit](./PRD.md#d-126) — verified locally, not hosted
 
-**Pending limits:** recheck the single admin extension against the original hold start. Partition private downloads by both count and bytes, including ZIP overhead, before offering parts. A missing or changed item invalidates completion; unchanged verified parts alone are resumable.
+The one-record hold extension is bounded from its original start, and private downloads are partitioned by both count and bytes. A failed source recheck makes the request incomplete; finished ZIP overhead is also bounded. Unchanged verified parts alone are resumable.
 
 Core `privacy:own` (signed-in personal account, own case only), `privacy:manage` (eligible society admin) and `exit:manage` (society admin). No shared identity. Developer operations require existing MFA and audit. Use existing read/write/export limits and standard envelope; mutations take expected revision, request ID and bounded fields.
 
 - `storage.summary` returns only authorised counts, bytes, periods and freshness. Developer `setCapacity` takes positive bytes and review date. `holdEntry`/`extendHold` take one eligible ordinary record, reason, end date, version and replay ID; the database rejects 90/180-day excess and duplicate active holds.
 - `privacy.open`, `assign`, `nominate`, `respond` and `decide` enforce subject, society, reviewer conflict and the Directory-only nomination exception. Narrative expires after 30 days closed. Returning a case never restores role or source access.
-- `exit.request`, `prepareInventory`, `recheckInventory`, `replaceCustodian`, `release`, `revoke`, `receipt` and `drill` use an admin custodian, cutoff, bounded source/version/checksum items and explicit encrypted-destination acknowledgement. Custodian replacement revokes prior live releases. `GET /api/privacy/download?releaseId=<uuid>&part=<n>` returns one private, no-store ZIP of at most 25 files/25 MB after the live release lookup; it rejects stale bytes/checksums, missing files, expiry and revocation. A verified receipt is unique and requires every file checksum.
+- `exit.request`, `prepareInventory`, `recheckInventory`, `replaceCustodian`, `release`, `revoke`, `receipt` and `drill` use the current active admin custodian, cutoff, bounded source/version/checksum items and explicit encrypted-destination acknowledgement. Failed rechecks invalidate release readiness. Custodian replacement revokes prior live releases. `GET /api/privacy/download?releaseId=<uuid>&part=<n>` returns one private, no-store ZIP of at most 25 files and 25 MB in source and finished bytes after the live authority lookup; it rejects stale bytes/checksums, missing files, expiry and revocation. A verified receipt is replay-safe and requires every file checksum.
 - `contactConsent` remains separate from Directory visibility and the normal exit scope. No export action closes a society, deletes a source or triggers erasure.
 
 ### Shared [P89.1a–1f household eligibility](./PRD.md#d-131) for §§5.52–5.54 — local build, completion pending

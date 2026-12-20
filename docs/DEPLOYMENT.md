@@ -149,16 +149,16 @@ when every shard passes.
    migrations and the private statement endpoint are not hosted by the local
    build.
 
-   **P86 local build, not hosted:** ship inventory/preview before hold-aware cleanup,
-   and P81 archive handling before society packages. Cases are independent.
-   Verify two-society isolation, a synthetic drill, concurrent holds,
-   explicit revocation and missing-file recovery locally.
-   On failure stop affected releases or unsafe removal claims. Never revert
-   to cleanup that ignores active holds. Export does not trigger account closure,
-   and no P86 storage or privacy migration is hosted by the local build.
+   **P86 local verification complete, not hosted:** inventory/preview and P81
+   archive handling remain prerequisites for society packages. Disposable
+   PostgreSQL covers two-society isolation, concurrent holds, threshold
+   deduplication, stale inventory, replayed receipts and byte-bounded releases;
+   focused browser checks cover resident/admin journeys. On failure stop affected
+   releases or unsafe removal claims. Never revert to cleanup that ignores
+   active holds. No P86 migration is hosted by the local build.
 
    Verify P86 self-service downloads with fresh admin authentication, accurate
-   cutoff, other-admin notices, ZIP part limits and revoked access.
+   cutoff, other-admin notices, source and finished ZIP limits and revoked access.
 
    **P88 local build, not hosted:** the private case component
    (P86.10–10c) can precede unrelated exports. Before P88 verify nominee isolation
