@@ -24,6 +24,8 @@ import {
   runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged,
   runMeteringSeasonalRemindersPrivileged,
+  runGateRetentionPrivileged,
+  runGateWeeklySummaryPrivileged,
   runPrivacyFollowupsPrivileged,
   runStorageInventoryPrivileged,
   runNoticeScheduledPublishPrivileged,
@@ -228,6 +230,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     },
   },
   {
+    name: 'gate.weekly_summary',
+    run: async (societyId, periodKey) => {
+      await runGateWeeklySummaryPrivileged(societyId, periodKey);
+    },
+  },
+  {
     name: 'notice.scheduled_publish',
     run: async (societyId: string, periodKey: string) => {
       await runNoticeScheduledPublishPrivileged(societyId, periodKey);
@@ -267,6 +275,13 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
       if (periodKey.endsWith('-01')) {
         await runStorageInventoryPrivileged(periodKey);
       }
+    },
+  },
+  {
+    name: 'gate.retention',
+    scope: 'global',
+    run: async (periodKey) => {
+      await runGateRetentionPrivileged(periodKey);
     },
   },
 ];

@@ -93,6 +93,10 @@ export { runCommitteeFollowupDailyTaskPrivileged } from './committee';
 export { runEventRemindersPrivileged } from './event';
 export { runMeteringSeasonalRemindersPrivileged } from './metering';
 export {
+  runGateRetentionPrivileged,
+  runGateWeeklySummaryPrivileged,
+} from './gate-activity';
+export {
   runPrivacyFollowupsPrivileged,
   runStorageInventoryPrivileged,
 } from './storage-inventory';

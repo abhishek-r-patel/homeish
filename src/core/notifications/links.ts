@@ -59,6 +59,10 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   committee_custody: '/admin/society-profile',
   preservation_hold: '/admin/settings#data-cleanup',
   privacy_case: '/profile#privacy-requests',
+  owner_residence_decision: '/admin/structure',
+  gate_activity_share: '/gate-activity',
+  gate_activity_weekly: '/admin/gate-activity?days=7',
+  gate_activity_correction: '/gate-activity',
 };
 
 export function notificationPath(

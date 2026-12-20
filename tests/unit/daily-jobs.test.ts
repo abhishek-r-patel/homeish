@@ -28,6 +28,8 @@ const mocks = vi.hoisted(() => ({
   runMeteringSeasonalRemindersPrivileged: vi.fn(),
   runPrivacyFollowupsPrivileged: vi.fn(),
   runStorageInventoryPrivileged: vi.fn(),
+  runGateRetentionPrivileged: vi.fn(),
+  runGateWeeklySummaryPrivileged: vi.fn(),
   runNoticeScheduledPublishPrivileged: vi.fn(),
   runDocumentExpiryRemindersPrivileged: vi.fn(),
   runSupportDailyTaskPrivileged: vi.fn(),
@@ -72,6 +74,8 @@ vi.mock('../../src/core/privileged', () => ({
     mocks.runMeteringSeasonalRemindersPrivileged,
   runPrivacyFollowupsPrivileged: mocks.runPrivacyFollowupsPrivileged,
   runStorageInventoryPrivileged: mocks.runStorageInventoryPrivileged,
+  runGateRetentionPrivileged: mocks.runGateRetentionPrivileged,
+  runGateWeeklySummaryPrivileged: mocks.runGateWeeklySummaryPrivileged,
   runNoticeScheduledPublishPrivileged:
     mocks.runNoticeScheduledPublishPrivileged,
   runDocumentExpiryRemindersPrivileged:
@@ -283,12 +287,14 @@ describe('daily jobs', () => {
       'event.reminders',
       'metering.seasonal_followups',
       'core.privacy_followups',
+      'gate.weekly_summary',
       'notice.scheduled_publish',
       'notice.acknowledgement_followup',
       'support.tickets',
       'poll.retention',
       'housekeeping.retention',
       'storage.inventory',
+      'gate.retention',
     ]);
 
     await runDailyJobs({ now: new Date('2026-11-10T00:00:00.000Z') });

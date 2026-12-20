@@ -15,6 +15,15 @@ export type ReportCatalogueItem = {
 
 export const REPORTS_CATALOGUE: readonly ReportCatalogueItem[] = [
   {
+    id: 'gate-activity-report',
+    name: 'Gate activity reports',
+    description: 'Purpose-bound society comparisons and audited CSV exports.',
+    moduleKey: 'core',
+    permission: 'gate:report',
+    href: '/admin/gate-activity',
+    topic: 'Gate & Security',
+  },
+  {
     id: 'billing-reports',
     name: 'Billing reports',
     description: 'Collection totals and CSV/PDF maintenance exports.',
