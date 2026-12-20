@@ -57,6 +57,8 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   committee_action_plan: '/action-plans',
   committee_handover_gap: '/admin/society-profile',
   committee_custody: '/admin/society-profile',
+  preservation_hold: '/admin/settings#data-cleanup',
+  privacy_case: '/profile#privacy-requests',
 };
 
 export function notificationPath(

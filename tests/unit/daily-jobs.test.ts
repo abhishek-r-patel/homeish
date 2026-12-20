@@ -26,6 +26,8 @@ const mocks = vi.hoisted(() => ({
   runMeetingActionRemindersPrivileged: vi.fn(),
   runEventRemindersPrivileged: vi.fn(),
   runMeteringSeasonalRemindersPrivileged: vi.fn(),
+  runPrivacyFollowupsPrivileged: vi.fn(),
+  runStorageInventoryPrivileged: vi.fn(),
   runNoticeScheduledPublishPrivileged: vi.fn(),
   runDocumentExpiryRemindersPrivileged: vi.fn(),
   runSupportDailyTaskPrivileged: vi.fn(),
@@ -68,6 +70,8 @@ vi.mock('../../src/core/privileged', () => ({
   runEventRemindersPrivileged: mocks.runEventRemindersPrivileged,
   runMeteringSeasonalRemindersPrivileged:
     mocks.runMeteringSeasonalRemindersPrivileged,
+  runPrivacyFollowupsPrivileged: mocks.runPrivacyFollowupsPrivileged,
+  runStorageInventoryPrivileged: mocks.runStorageInventoryPrivileged,
   runNoticeScheduledPublishPrivileged:
     mocks.runNoticeScheduledPublishPrivileged,
   runDocumentExpiryRemindersPrivileged:
@@ -104,6 +108,19 @@ describe('daily jobs', () => {
     );
     expect(dailyPeriodKey(new Date('2026-11-10T18:29:00.000Z'))).toBe(
       '2026-11-10',
+    );
+  });
+
+  it('runs aggregate storage only on the first day of a month', async () => {
+    const task = dailyJobTasks.find(({ name }) => name === 'storage.inventory');
+    if (!task || task.scope !== 'global') {
+      throw new Error('Missing global storage inventory task.');
+    }
+    await task.run('2026-11-10');
+    await task.run('2026-12-01');
+    expect(mocks.runStorageInventoryPrivileged).toHaveBeenCalledTimes(1);
+    expect(mocks.runStorageInventoryPrivileged).toHaveBeenCalledWith(
+      '2026-12-01',
     );
   });
 
@@ -265,11 +282,13 @@ describe('daily jobs', () => {
       'meeting.action_reminders',
       'event.reminders',
       'metering.seasonal_followups',
+      'core.privacy_followups',
       'notice.scheduled_publish',
       'notice.acknowledgement_followup',
       'support.tickets',
       'poll.retention',
       'housekeeping.retention',
+      'storage.inventory',
     ]);
 
     await runDailyJobs({ now: new Date('2026-11-10T00:00:00.000Z') });

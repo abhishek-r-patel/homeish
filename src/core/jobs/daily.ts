@@ -24,6 +24,8 @@ import {
   runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged,
   runMeteringSeasonalRemindersPrivileged,
+  runPrivacyFollowupsPrivileged,
+  runStorageInventoryPrivileged,
   runNoticeScheduledPublishPrivileged,
   runNoticeAcknowledgementFollowupPrivileged,
   runDocumentExpiryRemindersPrivileged,
@@ -220,6 +222,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     },
   },
   {
+    name: 'core.privacy_followups',
+    run: async (societyId, periodKey) => {
+      await runPrivacyFollowupsPrivileged(societyId, periodKey);
+    },
+  },
+  {
     name: 'notice.scheduled_publish',
     run: async (societyId: string, periodKey: string) => {
       await runNoticeScheduledPublishPrivileged(societyId, periodKey);
@@ -250,6 +258,15 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     scope: 'global',
     run: async (periodKey) => {
       await runRetentionPrivileged(periodKey);
+    },
+  },
+  {
+    name: 'storage.inventory',
+    scope: 'global',
+    run: async (periodKey) => {
+      if (periodKey.endsWith('-01')) {
+        await runStorageInventoryPrivileged(periodKey);
+      }
     },
   },
 ];

@@ -110,6 +110,26 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
   }
 
   const pathsByBucket = new Map<RetentionBucket, Set<string>>();
+  const heldFiles = await invokeUntypedRpc<unknown>(
+    privilegedClient,
+    'preservation_active_files_get',
+    { p_today: today },
+  );
+  const heldFileSchema = z
+    .object({
+      bucket: z.enum(['visitor-photos', 'delivery-photos']),
+      path: z.string().min(1),
+    })
+    .strict();
+  const parsedHeldFiles = z.array(heldFileSchema).safeParse(heldFiles);
+  if (!parsedHeldFiles.success) {
+    throw new Error(
+      'Preservation hold file list returned an invalid response.',
+    );
+  }
+  const heldPaths = new Set(
+    parsedHeldFiles.data.map(({ bucket, path }) => `${bucket}\u0000${path}`),
+  );
   for (const { bucket, path } of [
     ...files,
     ...tenancyFiles,
@@ -123,7 +143,9 @@ export async function runRetentionPrivileged(today: string): Promise<void> {
   }
 
   for (const [bucket, paths] of pathsByBucket) {
-    const filePaths = [...paths];
+    const filePaths = [...paths].filter(
+      (path) => !heldPaths.has(`${bucket}\u0000${path}`),
+    );
     for (let offset = 0; offset < filePaths.length; offset += 100) {
       const { error } = await privilegedClient.storage
         .from(bucket)
