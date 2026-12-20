@@ -1610,6 +1610,7 @@ How to read it:
 | `amenity` | `amenity:manage` | ✓ | – | – | – | – |
 | `amenity` | `amenity:book` | ✓ | – | – | – | ✓ |
 | `amenity` | `amenity:cancel` | ✓ | – | – | – | ✓ |
+| `amenity` | `amenity:inspect` | ✓ | – | – | ✓ | – |
 | `directory` | `directory:list` | ✓ | ✓ | – | – | ✓ |
 | `directory` | `directory:manage` | ✓ | – | – | – | – |
 | `directory` | `directory:manage_household` | – | – | – | – | ✓ |

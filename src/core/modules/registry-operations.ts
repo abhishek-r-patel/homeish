@@ -134,8 +134,14 @@ export const OperationsModules: Readonly<
       'amenity:manage': ['admin'],
       'amenity:book': ['admin', 'resident'],
       'amenity:cancel': ['admin', 'resident'],
+      'amenity:inspect': ['admin', 'hk_supervisor'],
     },
-    settingsAccess: { resident_calendar_identity: 'admin' },
+    settingsAccess: {
+      resident_calendar_identity: 'admin',
+      deposit_confirmation_policy: 'admin',
+      equipment_hire_enabled: 'admin',
+      damage_mode: 'admin',
+    },
     settingsSchema: amenitySettingsSchema,
   },
   directory: {
