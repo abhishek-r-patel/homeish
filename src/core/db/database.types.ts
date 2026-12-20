@@ -17557,6 +17557,362 @@ export type Database = {
           },
         ];
       };
+      gate_activity_corrections: {
+        Row: {
+          event_id: string;
+          flagged_at: string;
+          flagged_by: string;
+          id: string;
+          reason: string;
+          request_id: string;
+          resolution: string | null;
+          resolved_at: string | null;
+          resolved_by: string | null;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          event_id: string;
+          flagged_at?: string;
+          flagged_by: string;
+          id?: string;
+          reason: string;
+          request_id: string;
+          resolution?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id: string;
+          status?: string;
+          unit_id: string;
+          version?: number;
+        };
+        Update: {
+          event_id?: string;
+          flagged_at?: string;
+          flagged_by?: string;
+          id?: string;
+          reason?: string;
+          request_id?: string;
+          resolution?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id?: string;
+          status?: string;
+          unit_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'gate_activity_corrections_flagged_by_fkey';
+            columns: ['flagged_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_corrections_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_corrections_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_correction_event_fkey';
+            columns: ['society_id', 'event_id'];
+            isOneToOne: false;
+            referencedRelation: 'gate_activity_events';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'gate_correction_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      gate_activity_events: {
+        Row: {
+          actor_user_id: string | null;
+          decision_maker_id: string | null;
+          fact_key: string;
+          fact_kind: string;
+          guard_id: string | null;
+          id: string;
+          occurred_at: string;
+          outcome: string;
+          recorded_at: string;
+          request_id: string | null;
+          society_id: string;
+          source_id: string;
+          source_kind: string;
+          unit_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_user_id?: string | null;
+          decision_maker_id?: string | null;
+          fact_key: string;
+          fact_kind: string;
+          guard_id?: string | null;
+          id?: string;
+          occurred_at: string;
+          outcome: string;
+          recorded_at?: string;
+          request_id?: string | null;
+          society_id: string;
+          source_id: string;
+          source_kind: string;
+          unit_id: string;
+        };
+        Update: {
+          actor_user_id?: string | null;
+          decision_maker_id?: string | null;
+          fact_key?: string;
+          fact_kind?: string;
+          guard_id?: string | null;
+          id?: string;
+          occurred_at?: string;
+          outcome?: string;
+          recorded_at?: string;
+          request_id?: string | null;
+          society_id?: string;
+          source_id?: string;
+          source_kind?: string;
+          unit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'gate_activity_events_actor_user_id_fkey';
+            columns: ['actor_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_events_decision_maker_id_fkey';
+            columns: ['decision_maker_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_events_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_guard_fkey';
+            columns: ['society_id', 'guard_id'];
+            isOneToOne: false;
+            referencedRelation: 'guard_roster';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      gate_activity_shares: {
+        Row: {
+          client_request_id: string;
+          created_at: string;
+          ends_on: string;
+          grantor_membership_id: string;
+          id: string;
+          recipient_membership_id: string;
+          request_id: string;
+          revoked_at: string | null;
+          revoked_by: string | null;
+          society_id: string;
+          starts_on: string;
+          status: string;
+          unit_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          created_at?: string;
+          ends_on: string;
+          grantor_membership_id: string;
+          id?: string;
+          recipient_membership_id: string;
+          request_id: string;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
+          society_id: string;
+          starts_on: string;
+          status?: string;
+          unit_id: string;
+          version?: number;
+        };
+        Update: {
+          client_request_id?: string;
+          created_at?: string;
+          ends_on?: string;
+          grantor_membership_id?: string;
+          id?: string;
+          recipient_membership_id?: string;
+          request_id?: string;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
+          society_id?: string;
+          starts_on?: string;
+          status?: string;
+          unit_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'gate_activity_shares_revoked_by_fkey';
+            columns: ['revoked_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_shares_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_share_grantor_fkey';
+            columns: ['society_id', 'grantor_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'gate_share_recipient_fkey';
+            columns: ['society_id', 'recipient_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'gate_share_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      gate_report_audits: {
+        Row: {
+          actor_id: string;
+          created_at: string;
+          ends_on: string;
+          id: string;
+          purpose: string;
+          request_id: string;
+          row_count: number;
+          society_id: string;
+          source_kind: string | null;
+          starts_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_id: string;
+          created_at?: string;
+          ends_on: string;
+          id?: string;
+          purpose: string;
+          request_id: string;
+          row_count: number;
+          society_id: string;
+          source_kind?: string | null;
+          starts_on: string;
+        };
+        Update: {
+          actor_id?: string;
+          created_at?: string;
+          ends_on?: string;
+          id?: string;
+          purpose?: string;
+          request_id?: string;
+          row_count?: number;
+          society_id?: string;
+          source_kind?: string | null;
+          starts_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'gate_report_audits_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_report_audits_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      gate_report_preferences: {
+        Row: {
+          membership_id: string;
+          society_id: string;
+          updated_at: string;
+          version: number;
+          weekly_summary: boolean;
+        };
+        ComputedFields: never;
+        Insert: {
+          membership_id: string;
+          society_id: string;
+          updated_at?: string;
+          version?: number;
+          weekly_summary?: boolean;
+        };
+        Update: {
+          membership_id?: string;
+          society_id?: string;
+          updated_at?: string;
+          version?: number;
+          weekly_summary?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'gate_report_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: true;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'gate_report_preferences_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       guard_roster: {
         Row: {
           active: boolean;
@@ -20809,6 +21165,9 @@ export type Database = {
       };
       memberships: {
         Row: {
+          adult_declaration_request_id: string | null;
+          adult_declaration_version: number;
+          adult_declared_at: string | null;
           approved_by: string | null;
           created_at: string;
           id: string;
@@ -20824,6 +21183,9 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          adult_declaration_request_id?: string | null;
+          adult_declaration_version?: number;
+          adult_declared_at?: string | null;
           approved_by?: string | null;
           created_at?: string;
           id?: string;
@@ -20838,6 +21200,9 @@ export type Database = {
           user_id?: string | null;
         };
         Update: {
+          adult_declaration_request_id?: string | null;
+          adult_declaration_version?: number;
+          adult_declared_at?: string | null;
           approved_by?: string | null;
           created_at?: string;
           id?: string;
@@ -22921,6 +23286,110 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+        ];
+      };
+      owner_residence_decisions: {
+        Row: {
+          client_request_id: string | null;
+          decided_at: string;
+          decided_by: string | null;
+          effective_on: string;
+          evidence_reference: string | null;
+          id: string;
+          membership_id: string;
+          occupant_link_id: string;
+          proposed_state: string | null;
+          reported_reason: string | null;
+          request_id: string;
+          society_id: string;
+          source: string;
+          state: string;
+          submitted_by: string;
+          unit_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id?: string | null;
+          decided_at?: string;
+          decided_by?: string | null;
+          effective_on: string;
+          evidence_reference?: string | null;
+          id?: string;
+          membership_id: string;
+          occupant_link_id: string;
+          proposed_state?: string | null;
+          reported_reason?: string | null;
+          request_id: string;
+          society_id: string;
+          source: string;
+          state: string;
+          submitted_by: string;
+          unit_id: string;
+          version: number;
+        };
+        Update: {
+          client_request_id?: string | null;
+          decided_at?: string;
+          decided_by?: string | null;
+          effective_on?: string;
+          evidence_reference?: string | null;
+          id?: string;
+          membership_id?: string;
+          occupant_link_id?: string;
+          proposed_state?: string | null;
+          reported_reason?: string | null;
+          request_id?: string;
+          society_id?: string;
+          source?: string;
+          state?: string;
+          submitted_by?: string;
+          unit_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'owner_residence_decisions_decided_by_fkey';
+            columns: ['decided_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'owner_residence_decisions_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'owner_residence_decisions_submitted_by_fkey';
+            columns: ['submitted_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'owner_residence_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'owner_residence_occupant_fkey';
+            columns: ['society_id', 'occupant_link_id'];
+            isOneToOne: false;
+            referencedRelation: 'unit_occupants';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'owner_residence_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
           },
         ];
       };
@@ -41371,6 +41840,9 @@ export type Database = {
       developer_create_first_admin: {
         Args: { p_email: string; p_request_id: string; p_society_id: string };
         Returns: {
+          adult_declaration_request_id: string | null;
+          adult_declaration_version: number;
+          adult_declared_at: string | null;
           approved_by: string | null;
           created_at: string;
           id: string;
@@ -43841,6 +44313,118 @@ export type Database = {
         };
         Returns: boolean;
       };
+      gate_activity_correction_decide: {
+        Args: {
+          p_accept: boolean;
+          p_correction_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_resolution: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      gate_activity_correction_flag: {
+        Args: {
+          p_event_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      gate_activity_corrections_list: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      gate_activity_list: {
+        Args: {
+          p_from: string;
+          p_limit: number;
+          p_offset: number;
+          p_society_id: string;
+          p_source_kind: string;
+          p_to: string;
+          p_unit_id: string;
+        };
+        Returns: Json;
+      };
+      gate_activity_movement_record: {
+        Args: {
+          p_movement: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_source_id: string;
+          p_source_kind: string;
+        };
+        Returns: string;
+      };
+      gate_activity_report_rows: {
+        Args: {
+          p_from: string;
+          p_purpose: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_source_kind: string;
+          p_to: string;
+        };
+        Returns: Json;
+      };
+      gate_activity_retention_run: {
+        Args: { p_request_id: string; p_today: string };
+        Returns: Json;
+      };
+      gate_activity_share_candidates_get: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      gate_activity_share_create: {
+        Args: {
+          p_client_request_id: string;
+          p_ends_on: string;
+          p_recipient_membership_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_starts_on: string;
+          p_unit_id: string;
+        };
+        Returns: string;
+      };
+      gate_activity_share_list: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      gate_activity_share_revoke: {
+        Args: {
+          p_expected_version: number;
+          p_request_id: string;
+          p_share_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      gate_activity_summary: {
+        Args: {
+          p_days: number;
+          p_society_id: string;
+          p_source_kind: string;
+          p_unit_id: string;
+        };
+        Returns: Json;
+      };
+      gate_report_preference_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      gate_report_preference_save: {
+        Args: {
+          p_enabled: boolean;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: number;
+      };
       gate_shift_briefing: {
         Args: {
           p_actor_id: string;
@@ -43850,6 +44434,14 @@ export type Database = {
           p_society_id: string;
         };
         Returns: Json;
+      };
+      gate_weekly_summary_run: {
+        Args: {
+          p_period_key: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: number;
       };
       get_society_join_code: {
         Args: { p_society_id: string };
@@ -43950,6 +44542,10 @@ export type Database = {
           p_society_id: string;
         };
         Returns: undefined;
+      };
+      household_flat_eligibility_get: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
       };
       housekeeping_item_save: {
         Args: {
@@ -44739,6 +45335,20 @@ export type Database = {
         Args: { p_society_id: string; p_status?: string };
         Returns: Json;
       };
+      membership_adult_declaration_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      membership_adult_declaration_set: {
+        Args: {
+          p_active: boolean;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
       metering_admin_workspace: {
         Args: { p_society_id: string };
         Returns: Json;
@@ -45312,6 +45922,44 @@ export type Database = {
       notifications_staff_topics: {
         Args: { p_society_id: string };
         Returns: Json;
+      };
+      owner_residence_decide: {
+        Args: {
+          p_effective_on: string;
+          p_evidence_reference: string;
+          p_expected_version: number;
+          p_occupant_link_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_state: string;
+        };
+        Returns: string;
+      };
+      owner_residence_links_get: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      owner_residence_report: {
+        Args: {
+          p_expected_version: number;
+          p_occupant_link_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      owner_residence_submit: {
+        Args: {
+          p_client_request_id: string;
+          p_effective_on: string;
+          p_evidence_reference: string;
+          p_occupant_link_id: string;
+          p_proposed_state: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
       };
       parking_admin_workspace: {
         Args: { p_society_id: string };
