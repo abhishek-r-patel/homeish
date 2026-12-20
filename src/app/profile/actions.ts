@@ -25,6 +25,11 @@ import {
   respondPrivacyNomination,
   saveExitContactConsent,
 } from '@/core/toolkit/privacy-exit';
+import {
+  reportOwnerResidence,
+  saveAdultDeclaration,
+  submitOwnerResidence,
+} from '@/core/toolkit/household-eligibility';
 
 export async function updateProfileAction(formData: FormData) {
   return runServerAction('profile.update', async () => {
@@ -119,5 +124,35 @@ export async function saveExitContactConsentAction(formData: FormData) {
       requestId,
     ),
     message: 'Contact export consent saved for this current copy.',
+  }));
+}
+
+export async function saveAdultDeclarationAction(formData: FormData) {
+  return runServerAction('/profile', async (requestId) => ({
+    data: await saveAdultDeclaration(
+      readModuleActionInput(formData),
+      requestId,
+    ),
+    message: 'Private adult declaration saved for this membership.',
+  }));
+}
+
+export async function submitOwnerResidenceAction(formData: FormData) {
+  return runServerAction('/profile', async (requestId) => ({
+    data: await submitOwnerResidence(
+      readModuleActionInput(formData),
+      requestId,
+    ),
+    message: 'Owner-residence status submitted for admin verification.',
+  }));
+}
+
+export async function reportOwnerResidenceAction(formData: FormData) {
+  return runServerAction('/profile', async (requestId) => ({
+    data: await reportOwnerResidence(
+      readModuleActionInput(formData),
+      requestId,
+    ),
+    message: 'Residence access paused for admin resolution.',
   }));
 }
