@@ -681,9 +681,9 @@ One reservation authority protects rooms, partitions, shared seats, linked equip
 
 Keep the diary inside Metering but separate from unit charge generation. P83 reads approved common measurements and bounded supplier/evidence references. Core records explicit Duty/Repair links; there is no parallel scheduler or credential store. Existing CSV parsing produces editable, bounded previews before one locked database commit. Deferred database comparison state covers the final direct/reviewed/import/correction set, while forecasts remain exact client calculations over complete reviewed data, never stored forecasts, orders or financial inputs. Configured tank capacity is descriptive, not current stock. The browser validates again at the shared schema boundary and every database writer rechecks roles, society, module state and live history.
 
-### 9.12 [P84 campaigns](./IMPLEMENTATION_PLAN.md#p84) — local build, completion pending
+### 9.12 [P84 campaigns](./IMPLEMENTATION_PLAN.md#p84) — verified locally, not hosted
 
-Events owns voluntary intent, not money. P82 supplies the locked room-reservation bridge; the campaign holds only the programme reservation reference. Keep D-63 attendance charges in Billing, actual money in Accounts and P40 fund splits authoritative. Campaign receipt allocations and spend links share the same locked transaction but do not create a second cash book. One verified source can explain a proven share once, never two receipts. Private acknowledgements and explicit aggregate projections keep resident, committee and admin audiences separate.
+Events owns voluntary intent, not money. P82 supplies the locked room-reservation bridge; the campaign holds only the programme reservation reference. Keep D-63 attendance charges in Billing, actual money in Accounts and P40 fund splits authoritative. Campaign receipt allocations and spend links share the same locked transaction but do not create a second cash book. One verified source can explain a proven share once, never two receipts; reversed sources reopen review from immutable allocation history. Private acknowledgements, revocable recognition and explicit aggregate projections keep resident, committee and admin audiences separate.
 
 ### 9.13 [P85 venue programmes](./IMPLEMENTATION_PLAN.md#p85) — local build, completion pending
 

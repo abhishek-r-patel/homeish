@@ -131,11 +131,14 @@ when every shard passes.
    transitions, one notice per breach, reset baselines, assignment loss and
    dated unsaved supply scenarios.
 
-   **P84 local build, not hosted:** verify the P82 programme reservation,
+   **P84 local verification complete, not hosted:** verify the P82 programme reservation,
    historical RSVP credits and Accounts fund boundaries before accepting campaign
    money. If necessary stop new collections and publication; keep refunds, source
    history, published statements and existing RSVP rights. No P84 migration is
-   applied to beta/TestDB by the local build.
+   applied to beta/TestDB by the local build. Focused disposable PostgreSQL and
+   isolated-port browser checks cover sponsorship consent, recognition
+   withdrawal, Accounts-off retry, private acknowledgement, receipt races,
+   ticket caps and reversal reopening.
 
    **P85 local build, not hosted:** require the P82 reservation, stock and alert contracts.
    Verify zero guests by default, last-seat races, disabled Accounts and
