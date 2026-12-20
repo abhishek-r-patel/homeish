@@ -2111,7 +2111,7 @@ export type Database = {
           assigned_supervisor_membership_id: string | null;
           attendee_count: number | null;
           booked_by: string;
-          booking_id: string;
+          booking_id: string | null;
           booking_mode: string;
           capacity: number;
           cleanup_minutes: number;
@@ -2128,7 +2128,7 @@ export type Database = {
           society_id: string;
           source_kind: string;
           status: string;
-          unit_id: string;
+          unit_id: string | null;
           version: number;
         };
         ComputedFields: never;
@@ -2139,7 +2139,7 @@ export type Database = {
           assigned_supervisor_membership_id?: string | null;
           attendee_count?: never;
           booked_by: string;
-          booking_id: string;
+          booking_id?: string | null;
           booking_mode: string;
           capacity: number;
           cleanup_minutes: number;
@@ -2156,7 +2156,7 @@ export type Database = {
           society_id: string;
           source_kind: string;
           status?: string;
-          unit_id: string;
+          unit_id?: string | null;
           version?: number;
         };
         Update: {
@@ -2166,7 +2166,7 @@ export type Database = {
           assigned_supervisor_membership_id?: string | null;
           attendee_count?: never;
           booked_by?: string;
-          booking_id?: string;
+          booking_id?: string | null;
           booking_mode?: string;
           capacity?: number;
           cleanup_minutes?: number;
@@ -2183,7 +2183,7 @@ export type Database = {
           society_id?: string;
           source_kind?: string;
           status?: string;
-          unit_id?: string;
+          unit_id?: string | null;
           version?: number;
         };
         Relationships: [
@@ -11081,6 +11081,675 @@ export type Database = {
           },
         ];
       };
+      event_campaign_audience_blocks: {
+        Row: {
+          block_id: string;
+          campaign_id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          block_id: string;
+          campaign_id: string;
+          society_id: string;
+        };
+        Update: {
+          block_id?: string;
+          campaign_id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_campaign_audience_blocks_block_fkey';
+            columns: ['society_id', 'block_id'];
+            isOneToOne: false;
+            referencedRelation: 'blocks';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_audience_blocks_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      event_campaign_dispositions: {
+        Row: {
+          amount_paise: number;
+          authority_reference: string;
+          campaign_id: string;
+          client_request_id: string;
+          consent_reference: string | null;
+          created_at: string;
+          created_by: string;
+          disposition_kind: string;
+          id: string;
+          reason: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          authority_reference: string;
+          campaign_id: string;
+          client_request_id: string;
+          consent_reference?: string | null;
+          created_at?: string;
+          created_by: string;
+          disposition_kind: string;
+          id?: string;
+          reason: string;
+          society_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          authority_reference?: string;
+          campaign_id?: string;
+          client_request_id?: string;
+          consent_reference?: string | null;
+          created_at?: string;
+          created_by?: string;
+          disposition_kind?: string;
+          id?: string;
+          reason?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_campaign_dispositions_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_dispositions_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      event_campaign_receipt_allocations: {
+        Row: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          contribution_id: string;
+          created_at: string;
+          created_by: string;
+          expense_entry_id: string;
+          id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          contribution_id: string;
+          created_at?: string;
+          created_by: string;
+          expense_entry_id: string;
+          id?: string;
+          society_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          campaign_id?: string;
+          client_request_id?: string;
+          contribution_id?: string;
+          created_at?: string;
+          created_by?: string;
+          expense_entry_id?: string;
+          id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_campaign_receipt_allocations_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_receipt_allocations_contribution_fkey';
+            columns: ['society_id', 'contribution_id'];
+            isOneToOne: true;
+            referencedRelation: 'event_contributions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_receipt_allocations_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_receipt_allocations_entry_fkey';
+            columns: ['society_id', 'expense_entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_book_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      event_campaign_refunds: {
+        Row: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          contribution_id: string | null;
+          created_at: string;
+          created_by: string;
+          evidence_reference: string;
+          external_reference: string;
+          id: string;
+          reason: string;
+          refunded_on: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          contribution_id?: string | null;
+          created_at?: string;
+          created_by: string;
+          evidence_reference: string;
+          external_reference: string;
+          id?: string;
+          reason: string;
+          refunded_on: string;
+          society_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          campaign_id?: string;
+          client_request_id?: string;
+          contribution_id?: string | null;
+          created_at?: string;
+          created_by?: string;
+          evidence_reference?: string;
+          external_reference?: string;
+          id?: string;
+          reason?: string;
+          refunded_on?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_campaign_refunds_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_refunds_contribution_fkey';
+            columns: ['society_id', 'contribution_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_contributions';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_refunds_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      event_campaign_spend_links: {
+        Row: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          commitment_id: string | null;
+          created_at: string;
+          created_by: string;
+          expense_entry_id: string;
+          id: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          commitment_id?: string | null;
+          created_at?: string;
+          created_by: string;
+          expense_entry_id: string;
+          id?: string;
+          society_id: string;
+        };
+        Update: {
+          amount_paise?: number;
+          campaign_id?: string;
+          client_request_id?: string;
+          commitment_id?: string | null;
+          created_at?: string;
+          created_by?: string;
+          expense_entry_id?: string;
+          id?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_campaign_spend_links_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_spend_links_commitment_fkey';
+            columns: ['society_id', 'commitment_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaign_supplier_commitments';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_spend_links_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_spend_links_entry_fkey';
+            columns: ['society_id', 'expense_entry_id'];
+            isOneToOne: false;
+            referencedRelation: 'expense_book_entries';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      event_campaign_supplier_commitments: {
+        Row: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          description: string;
+          due_date: string | null;
+          id: string;
+          society_id: string;
+          status: string;
+          supplier_name: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          description: string;
+          due_date?: string | null;
+          id?: string;
+          society_id: string;
+          status?: string;
+          supplier_name: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          amount_paise?: number;
+          campaign_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          description?: string;
+          due_date?: string | null;
+          id?: string;
+          society_id?: string;
+          status?: string;
+          supplier_name?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_campaign_supplier_commitments_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_supplier_commitments_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_campaign_supplier_commitments_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      event_campaigns: {
+        Row: {
+          audience_scope: string;
+          budget_paise: number;
+          client_request_id: string;
+          closed_at: string | null;
+          created_at: string;
+          created_by: string;
+          event_id: string | null;
+          id: string;
+          published_at: string | null;
+          purpose: string;
+          restricted_terms: string;
+          society_id: string;
+          status: string;
+          target_paise: number | null;
+          title: string;
+          updated_at: string;
+          updated_by: string | null;
+          venue_label: string | null;
+          venue_reservation_id: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          audience_scope: string;
+          budget_paise: number;
+          client_request_id: string;
+          closed_at?: string | null;
+          created_at?: string;
+          created_by: string;
+          event_id?: string | null;
+          id?: string;
+          published_at?: string | null;
+          purpose: string;
+          restricted_terms: string;
+          society_id: string;
+          status?: string;
+          target_paise?: number | null;
+          title: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          venue_label?: string | null;
+          venue_reservation_id?: string | null;
+          version?: number;
+        };
+        Update: {
+          audience_scope?: string;
+          budget_paise?: number;
+          client_request_id?: string;
+          closed_at?: string | null;
+          created_at?: string;
+          created_by?: string;
+          event_id?: string | null;
+          id?: string;
+          published_at?: string | null;
+          purpose?: string;
+          restricted_terms?: string;
+          society_id?: string;
+          status?: string;
+          target_paise?: number | null;
+          title?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          venue_label?: string | null;
+          venue_reservation_id?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_campaigns_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_campaigns_event_fkey';
+            columns: ['society_id', 'event_id'];
+            isOneToOne: false;
+            referencedRelation: 'events';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaigns_reservation_fkey';
+            columns: ['society_id', 'venue_reservation_id'];
+            isOneToOne: false;
+            referencedRelation: 'amenity_reservations';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_campaigns_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_campaigns_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      event_contributions: {
+        Row: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          counterparty: string;
+          created_at: string;
+          description: string;
+          evidence_reference: string | null;
+          external_reference: string | null;
+          id: string;
+          membership_id: string | null;
+          recognition_enabled: boolean;
+          review_reason: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          society_id: string;
+          status: string;
+          submitted_by: string;
+          support_kind: string;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          counterparty: string;
+          created_at?: string;
+          description: string;
+          evidence_reference?: string | null;
+          external_reference?: string | null;
+          id?: string;
+          membership_id?: string | null;
+          recognition_enabled?: boolean;
+          review_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id: string;
+          status?: string;
+          submitted_by: string;
+          support_kind: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          amount_paise?: number;
+          campaign_id?: string;
+          client_request_id?: string;
+          counterparty?: string;
+          created_at?: string;
+          description?: string;
+          evidence_reference?: string | null;
+          external_reference?: string | null;
+          id?: string;
+          membership_id?: string | null;
+          recognition_enabled?: boolean;
+          review_reason?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          society_id?: string;
+          status?: string;
+          submitted_by?: string;
+          support_kind?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_contributions_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_contributions_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_contributions_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_contributions_submitted_by_fkey';
+            columns: ['submitted_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_contributions_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      event_pledges: {
+        Row: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          membership_id: string;
+          recognition_enabled: boolean;
+          society_id: string;
+          status: string;
+          unit_id: string | null;
+          updated_at: string;
+          updated_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_paise: number;
+          campaign_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          membership_id: string;
+          recognition_enabled?: boolean;
+          society_id: string;
+          status?: string;
+          unit_id?: string | null;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Update: {
+          amount_paise?: number;
+          campaign_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          membership_id?: string;
+          recognition_enabled?: boolean;
+          society_id?: string;
+          status?: string;
+          unit_id?: string | null;
+          updated_at?: string;
+          updated_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_pledges_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_pledges_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_pledges_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_pledges_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_pledges_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       event_rsvp_charges: {
         Row: {
           amount_paise: number;
@@ -11219,6 +11888,156 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'units';
             referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
+      event_utilisation_versions: {
+        Row: {
+          campaign_id: string;
+          id: string;
+          publication_kind: string;
+          published_at: string;
+          published_by: string;
+          request_id: string;
+          snapshot: NonNullable<Json>;
+          society_id: string;
+          superseded_at: string | null;
+          superseded_by: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          campaign_id: string;
+          id?: string;
+          publication_kind: string;
+          published_at?: string;
+          published_by: string;
+          request_id: string;
+          snapshot: NonNullable<Json>;
+          society_id: string;
+          superseded_at?: string | null;
+          superseded_by?: string | null;
+          version: number;
+        };
+        Update: {
+          campaign_id?: string;
+          id?: string;
+          publication_kind?: string;
+          published_at?: string;
+          published_by?: string;
+          request_id?: string;
+          snapshot?: NonNullable<Json>;
+          society_id?: string;
+          superseded_at?: string | null;
+          superseded_by?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_utilisation_versions_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_utilisation_versions_published_by_fkey';
+            columns: ['published_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_utilisation_versions_superseded_by_fkey';
+            columns: ['superseded_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      event_volunteers: {
+        Row: {
+          assigned_work: string | null;
+          campaign_id: string;
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          membership_id: string;
+          society_id: string;
+          status: string;
+          updated_at: string;
+          updated_by: string | null;
+          user_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          assigned_work?: string | null;
+          campaign_id: string;
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          membership_id: string;
+          society_id: string;
+          status?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          user_id: string;
+          version?: number;
+        };
+        Update: {
+          assigned_work?: string | null;
+          campaign_id?: string;
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          membership_id?: string;
+          society_id?: string;
+          status?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          user_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'event_volunteers_campaign_fkey';
+            columns: ['society_id', 'campaign_id'];
+            isOneToOne: false;
+            referencedRelation: 'event_campaigns';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_volunteers_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_volunteers_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'event_volunteers_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'event_volunteers_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -39208,6 +40027,202 @@ export type Database = {
         Returns: Json;
       };
       event_block_options: { Args: { p_society_id: string }; Returns: Json };
+      event_campaign_cancel: {
+        Args: {
+          p_campaign_id: string;
+          p_expected_version: number;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: number;
+      };
+      event_campaign_contribution_review: {
+        Args: {
+          p_account_id: string;
+          p_allocation_paise: number;
+          p_client_request_id: string;
+          p_contribution_id: string;
+          p_decision: string;
+          p_expected_version: number;
+          p_expense_entry_id: string;
+          p_reason: string;
+          p_received_on: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      event_campaign_contribution_submit: {
+        Args: {
+          p_amount_paise: number;
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_counterparty: string;
+          p_description: string;
+          p_evidence_reference: string;
+          p_external_reference: string;
+          p_recognition_enabled: boolean;
+          p_request_id: string;
+          p_society_id: string;
+          p_support_kind: string;
+        };
+        Returns: string;
+      };
+      event_campaign_disposition_save: {
+        Args: {
+          p_amount_paise: number;
+          p_authority_reference: string;
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_consent_reference: string;
+          p_disposition_kind: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      event_campaign_pledge_save: {
+        Args: {
+          p_active: boolean;
+          p_amount_paise: number;
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_recognition_enabled: boolean;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      event_campaign_publish: {
+        Args: {
+          p_campaign_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: number;
+      };
+      event_campaign_refund_record: {
+        Args: {
+          p_amount_paise: number;
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_contribution_id: string;
+          p_evidence_reference: string;
+          p_external_reference: string;
+          p_reason: string;
+          p_refunded_on: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      event_campaign_save: {
+        Args: {
+          p_audience_scope: string;
+          p_block_ids: string[];
+          p_budget_paise: number;
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_event_id: string;
+          p_expected_version: number;
+          p_purpose: string;
+          p_request_id: string;
+          p_restricted_terms: string;
+          p_society_id: string;
+          p_target_paise: number;
+          p_title: string;
+          p_venue_label: string;
+        };
+        Returns: string;
+      };
+      event_campaign_spend_link: {
+        Args: {
+          p_amount_paise: number;
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_commitment_id: string;
+          p_expense_entry_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      event_campaign_summary_get: {
+        Args: { p_campaign_id: string; p_society_id: string };
+        Returns: Json;
+      };
+      event_campaign_supplier_save: {
+        Args: {
+          p_amount_paise: number;
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_description: string;
+          p_due_date: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+          p_status: string;
+          p_supplier_id: string;
+          p_supplier_name: string;
+        };
+        Returns: string;
+      };
+      event_campaign_utilisation_publish: {
+        Args: {
+          p_campaign_id: string;
+          p_publication_kind: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      event_campaign_venue_release: {
+        Args: {
+          p_campaign_id: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      event_campaign_venue_reserve: {
+        Args: {
+          p_amenity_id: string;
+          p_attendance: number;
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_ends_at: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_starts_at: string;
+        };
+        Returns: string;
+      };
+      event_campaign_volunteer_assign: {
+        Args: {
+          p_assigned_work: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+          p_volunteer_id: string;
+        };
+        Returns: number;
+      };
+      event_campaign_volunteer_opt: {
+        Args: {
+          p_campaign_id: string;
+          p_client_request_id: string;
+          p_opt_in: boolean;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      event_campaigns_get: { Args: { p_society_id: string }; Returns: Json };
       event_cancel: {
         Args: {
           p_event_id: string;
