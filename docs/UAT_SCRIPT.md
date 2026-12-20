@@ -6,11 +6,19 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-[P69–P80 are on beta/TestDB](./IMPLEMENTATION_PLAN.md#overview-connected), not on production. P67 acceptance does not cover these additions. P81–P89 are verified only on local synthetic data and must not enter owner beta walkthroughs until separately hosted.
+[P69–P80 are on beta/TestDB](./IMPLEMENTATION_PLAN.md#overview-connected), not on production. P67 acceptance does not cover these additions. P81–P89 have local builds with [outstanding workflows and checks](./IMPLEMENTATION_PLAN.md#completion). Do not start their owner beta walkthroughs until separately hosted.
 
 ## Future connected workflows
 
 **Planning/local examples only — all Not run.** These are not part of the beta walkthrough below. Follow the [dependency order](./IMPLEMENTATION_PLAN.md#overview-connected) after each separately approved build and rollout.
+
+**Additional completion scenarios — owner results: Not run.** Use separate synthetic accounts. Refresh after each save and verify what a different role can see.
+
+- **Committee and facilities:** edit an existing term without creating a duplicate. Replace a vacant post with an acting then permanent holder. Reject a stale edit. For damaged equipment, ignore the offer first, then accept at the original fee and deposit. A competing acceptance must refresh, not charge. Try replan and cancellation separately.
+- **Utilities:** at 5% tolerance, compare 600 expected with 550 measured. Confirm one admin notice, none on retry, then another only after recovery and a fresh breach.
+- **Campaign and hire:** reconcile ₹15,000 donated + ₹10,000 sponsored + ₹5,000 proven tickets − ₹24,000 spent − ₹1,000 refunded to ₹5,000 restricted. Withdraw public recognition without changing receipts. In venue hire, resolve future sessions before suspension and check a disputed amount is not overdue.
+- **Privacy and Directory:** extend a 90-day hold once, reject day 181. Verify a multi-part export offline; a changed file blocks receipt. Use dated fixtures for an unanswered day-30 review and a failed private notice. Neither reveals a protected name.
+- **Gate history and Away:** find a record beyond the first 100. Compare gate/category charts with text and exclude shared dates from resident totals. Extend 90 continuous days only after another resident review; no renewed passes. With Directory off, claim a private invitation and confirm that hours appear only after the requesting household confirms the neighbour and flat. Let a helper prompt expire; original hours still apply.
 
 | Phase     | Synthetic example and expected result                                                                                                                                                                                                                                                |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
