@@ -1400,7 +1400,9 @@ Core actions, independent of Directory and gate reporting. `household.declareAdu
 
 `residence.submit` accepts a linked owner’s own flat and reported status; `reviewList` returns unresolved links to current society admins only. `confirm` accepts direct or submitted decisions from an admin, including their own residence, with effective dates and a reference for earlier evidence. Privately notify other admins and affected current occupants on self-confirmation. `flag` lets affected occupants report an error. A challenge or reported move-out immediately pauses affected rights and dependent grants. Admin `resolve` requires evidence, decision and notices; never restore sharing. Any active tenancy blocks owner-resident access, not verified off-site status. Without a primary resident tenant deny rental sharing and delegation. Return permitted status, revision and next action, not a household history or evidence to neighbours. Apply the same scoped read/write limits, version, replay and error rules as below.
 
-### 5.52 [P87 Away Mode](./PRD.md#d-128) — proposed
+### 5.52 [P87 Away Mode](./PRD.md#d-128) — verified locally
+
+`away.settings`, `away.schedule`, `away.visit`, `away.reply`, `away.invite`, `away.cancel` and `away.return` use current household eligibility, exact finite occurrences and version/replay checks. Private invitations store only a SHA-256 token hash. Source admission rechecks active periods inside Visitor, Staff and Delivery transactions; denied Away outcomes do not disclose trip details. Existing daily-job infrastructure advances, expires and prunes private occurrences.
 
 Private `/away`. `away.preview` accepts a flat, local intervals, repeat rules and skips; return exact coverage, next start, affected decisions, unavailable sources and revision. `save`, `cancel`, `returnEarly` and `reconfirm` require active resident occupancy and an unchanged preview; confirm nobody will be home on save or reconfirmation. Admin `setEnabled` defaults off; reject disable with live or scheduled periods. Never return trip data to staff.
 

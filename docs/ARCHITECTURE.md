@@ -691,11 +691,11 @@ Core owns scope and release decisions. Privileged storage inventory is aggregate
 
 Society copies are self-service for a current admin after fresh identity confirmation, not a developer approval queue. Scope and cutoff → preview → private release → recheck each retrieval, audit and notify other admins. No effect on current contact consent, erasure or account status. The private case component can ship separately from export. Directory cases use D-129 instead of developer fallback.
 
-### 9.15 [P87 Away Mode](./IMPLEMENTATION_PLAN.md#p87) — proposed
+### 9.15 [P87 Away Mode](./IMPLEMENTATION_PLAN.md#p87) — verified locally
 
 **Shared Core boundary for P87–P89.** Deliver [P89.1a–1f](./IMPLEMENTATION_PLAN.md#p89-residence) independently before Directory or gate readers. Profile and Unit 360 → Core verifies the current owner link, decision and effective period → restricted result for the requesting feature. The private membership declaration is independent of Directory. Return only the eligibility needed, never the evidence or other memberships. No callback to a module that may not exist yet. Each consumer must recheck the live decision before disclosing or granting access, including when serving a previously created grant. Keep grant authority, actual residence, unit labels and administrative access distinct.
 
-Core owns temporary flat schedules, not permanent module preferences. Combine time coverage without merging trip identities or granting additional visits. Evaluate active intervals using database time on each gate read and final write, including interrupted requests spanning an activation. Lock the affected flat before rechecking occupancy, effective coverage, revision and source eligibility. Module-owned operations enforce visitor, helper and delivery decisions. P89 records permitted gate facts, never vacancy or itinerary. Deny uncertain new entry; checkout remains independent. Reminder failure cannot change admission.
+Core owns temporary flat schedules, not permanent module preferences. The database evaluates active intervals on every gate transaction, locks the affected source and allows only exact linked helper/outside visits. A turnover revokes pending/future access without granting a replacement household. P89 records neutral gate facts, never vacancy or itinerary. Checkout remains independent. Reminder failure cannot change admission; the existing daily job only advances, expires and prunes.
 
 ### 9.16 [P88 directory privacy](./IMPLEMENTATION_PLAN.md#p88) — verified locally
 

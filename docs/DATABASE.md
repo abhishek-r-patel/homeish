@@ -1892,7 +1892,9 @@ Six additive migrations add a developer-only capacity row (`storage_capacity_rev
 
 One hold covers one record. Closed-case narrative is cleared after 30 days; release manifests, destination and receipt acknowledgement are reduced after two years. Source records and protected audit rules remain independent. Nomination access is revoked on role loss, case closure or replacement; exports do not create erasure or account closure.
 
-### 9.36 [P87 Away Mode](./PRD.md#d-128) — proposed
+### 9.36 [P87 Away Mode](./PRD.md#d-128) — verified locally
+
+`away_settings` is off by default. `away_schedules` and `away_periods` store the original membership boundary and finite exact occurrences. `away_visits` binds helper/neighbour/outside windows to one period, while `away_invitations` stores only one-use token hashes. `away_helper_requests` bounds timing prompts to three minutes. `away_actions` retains minimal non-itinerary evidence. Source triggers enforce linked guest/helper admission and desk parcel policy in the source transaction. Turnover revokes future visits, and the daily job expires/purges private detail.
 
 `away_enabled` on society settings defaults false. `away_schedules`, `away_periods`, `away_members`, `away_visits`, `away_invitations`, `away_pass_choices`, `away_helper_requests` and `away_actions` are private Core records. Expand finite local schedules into separately versioned half-open intervals; retain original continuous occupancy references. Index society, flat and time. Serialize changes per flat; overlapping coverage is intentional, overlapping helper slots or two simultaneous non-helper appointments are not. Include optional early minutes in clash checks. Bind every permission to one period. Unique invitation claim, one prompt per helper appointment, one first reply and at most one actual entry. Store no reusable invitation secret in history.
 
