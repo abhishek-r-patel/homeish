@@ -1516,6 +1516,10 @@ How to read it:
 | `core` | `duties:overview` | ✓ | ✓ | – | – | – |
 | `core` | `duties:review` | ✓ | ✓ | – | – | – |
 | `core` | `duties:work` | ✓ | ✓ | ✓ | ✓ | – |
+| `core` | `privacy:own` | – | – | – | – | ✓ |
+| `core` | `privacy:manage` | ✓ | ✓ | – | – | – |
+| `core` | `exit:manage` | ✓ | – | – | – | – |
+| `core` | `storage:read` | ✓ | – | – | – | – |
 | `visitor` | `visitor:list` | ✓ | ✓ | ✓ | – | ✓ |
 | `visitor` | `visitor:create` | ✓ | – | ✓ | – | – |
 | `visitor` | `visitor:decide` | – | – | – | – | ✓ |
