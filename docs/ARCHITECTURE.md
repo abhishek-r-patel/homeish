@@ -685,9 +685,9 @@ Keep the diary inside Metering but separate from unit charge generation. P83 rea
 
 Events owns voluntary intent, not money. P82 supplies the locked room-reservation bridge; the campaign holds only the programme reservation reference. Keep D-63 attendance charges in Billing, actual money in Accounts and P40 fund splits authoritative. Campaign receipt allocations and spend links share the same locked transaction but do not create a second cash book. One verified source can explain a proven share once, never two receipts; reversed sources reopen review from immutable allocation history. Private acknowledgements, revocable recognition and explicit aggregate projections keep resident, committee and admin audiences separate.
 
-### 9.13 [P85 venue programmes](./IMPLEMENTATION_PLAN.md#p85) — local build, completion pending
+### 9.13 [P85 venue programmes](./IMPLEMENTATION_PLAN.md#p85) — verified locally, not hosted
 
-Reuse P82 room/equipment inventory and conflict locks. Each batch has dated sessions, and each session owns its complete P82 programme reservation set; seats are not a second room booking. Amenity service code holds strict programme schemas and exact paise pricing, while Accounts alone confirms money and existing PDF tooling renders the authorised versioned statement. Only the society share, not declared turnover, can be matched to income. Programme membership and organiser data grant no Visitor, gate or account authority.
+Reuse P82 room/equipment inventory and conflict locks. Each batch has dated sessions, and each session owns its complete P82 programme reservation set; seats are not a second room booking. Agreement, session and money controls call existing programme operations with strict schemas and explicit version checks. Accounts alone confirms money and existing PDF tooling renders the authorised immutable statement. Receipt links follow a superseded statement to its replacement, while reversal history restores outstanding. Only the society share, not declared turnover, can be matched to income. Programme membership and organiser data grant no Visitor, gate or account authority.
 
 ### 9.14 [P86 privacy and exit](./IMPLEMENTATION_PLAN.md#p86) — local build, completion pending
 

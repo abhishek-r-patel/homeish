@@ -140,11 +140,14 @@ when every shard passes.
    withdrawal, Accounts-off retry, private acknowledgement, receipt races,
    ticket caps and reversal reopening.
 
-   **P85 local build, not hosted:** require the P82 reservation, stock and alert contracts.
-   Verify zero guests by default, last-seat races, disabled Accounts and
-   bounded receipt links. Pause new enrolment or statements on error,
-   retaining credits, existing sessions and paid history. The five programme
-   migrations and private statement endpoint are not hosted by the local build.
+   **P85 local verification complete, not hosted:** require the P82 reservation,
+   stock and alert contracts. Disposable PostgreSQL covers suspension, session
+   changes, duplicate receipt links, reversal after statement adjustment and
+   superseded disputes; focused browser checks cover manager-only lifecycle,
+   preview, receipt and dispute controls. Pause new enrolment or statements on
+   error, retaining credits, existing sessions and paid history. Six programme
+   migrations and the private statement endpoint are not hosted by the local
+   build.
 
    **P86 local build, not hosted:** ship inventory/preview before hold-aware cleanup,
    and P81 archive handling before society packages. Cases are independent.
