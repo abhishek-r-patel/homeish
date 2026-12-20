@@ -23,6 +23,7 @@ import {
   runPollRetentionPrivileged,
   runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged,
+  runMeteringSeasonalRemindersPrivileged,
   runNoticeScheduledPublishPrivileged,
   runNoticeAcknowledgementFollowupPrivileged,
   runDocumentExpiryRemindersPrivileged,
@@ -210,6 +211,12 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     name: 'event.reminders',
     run: async (societyId: string) => {
       await runEventRemindersPrivileged(societyId);
+    },
+  },
+  {
+    name: 'metering.seasonal_followups',
+    run: async (societyId, periodKey) => {
+      await runMeteringSeasonalRemindersPrivileged(societyId, periodKey);
     },
   },
   {

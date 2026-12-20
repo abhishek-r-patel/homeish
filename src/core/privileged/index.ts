@@ -91,6 +91,7 @@ export { sendNotificationPushesForRequest } from './notification-delivery';
 export { runStaffFollowupDailyTaskPrivileged } from './staff-followup';
 export { runCommitteeFollowupDailyTaskPrivileged } from './committee';
 export { runEventRemindersPrivileged } from './event';
+export { runMeteringSeasonalRemindersPrivileged } from './metering';
 export {
   runNoticeAcknowledgementFollowupPrivileged,
   runNoticeScheduledPublishPrivileged,
