@@ -32,6 +32,7 @@ import {
   saveUnitHandoverTemplate,
 } from '@/modules/structure/server/handover-operations';
 import { decideOwnerResidence } from '@/core/toolkit/household-eligibility';
+import { saveDirectoryOccupancy } from '@/modules/directory/server/privacy-operations';
 
 export async function saveBuildingLayoutAction(
   blockId: string | null,
@@ -87,6 +88,17 @@ export async function decideOwnerResidenceAction(
       return 'Owner-residence decision saved and notices sent.';
     },
   );
+}
+
+export async function saveDirectoryOccupancyAction(
+  unitId: string,
+  formData: FormData,
+) {
+  return runServerAction('directory.occupancy.save', async (requestId) => {
+    await saveDirectoryOccupancy(readModuleActionInput(formData), requestId);
+    revalidatePath(`/admin/structure/units/${unitId}`);
+    return 'Directory occupancy evidence saved.';
+  });
 }
 
 export async function saveUnitHandoverTemplateAction(

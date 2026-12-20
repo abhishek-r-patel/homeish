@@ -20,6 +20,7 @@ import {
 } from './unit-records';
 import { getUnitHandoverWorkspace } from './handover-operations';
 import { getUnitOwnerResidenceLinks } from '@/core/toolkit/household-eligibility';
+import { getDirectoryOccupancy } from '@/modules/directory/server/read-operations';
 
 async function optionalSource<T>(load: () => Promise<T>) {
   try {
@@ -67,6 +68,7 @@ export async function getUnitWorkspace(input: unknown, building?: unknown) {
     transfer,
     handovers,
     ownerResidence,
+    directoryOccupancy,
   ] = await Promise.all([
     blockId === null
       ? null
@@ -119,6 +121,7 @@ export async function getUnitWorkspace(input: unknown, building?: unknown) {
     ),
     getUnitHandoverWorkspace(unitId),
     getUnitOwnerResidenceLinks(unitId),
+    optionalSource(() => getDirectoryOccupancy(unitId)),
   ]);
   if (block?.error || occupants.error) {
     throw new Error('Could not load current unit records.', {
@@ -149,6 +152,7 @@ export async function getUnitWorkspace(input: unknown, building?: unknown) {
     transfer,
     handovers,
     ownerResidence,
+    directoryOccupancy,
     layout,
     canWrite:
       context.societyStatus === 'active' || context.societyStatus === 'trial',
