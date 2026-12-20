@@ -27,6 +27,7 @@ import {
   runGateRetentionPrivileged,
   runGateWeeklySummaryPrivileged,
   runDirectoryFollowupsPrivileged,
+  runAwayDailyPrivileged,
   runPrivacyFollowupsPrivileged,
   runStorageInventoryPrivileged,
   runNoticeScheduledPublishPrivileged,
@@ -289,6 +290,13 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     scope: 'global',
     run: async (periodKey) => {
       await runGateRetentionPrivileged(periodKey);
+    },
+  },
+  {
+    name: 'away.daily',
+    scope: 'global',
+    run: async (periodKey) => {
+      await runAwayDailyPrivileged(periodKey);
     },
   },
 ];

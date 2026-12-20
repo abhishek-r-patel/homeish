@@ -64,6 +64,9 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   gate_activity_weekly: '/admin/gate-activity?days=7',
   gate_activity_correction: '/gate-activity',
   directory_privacy_case: '/directory',
+  away_schedule: '/away',
+  away_helper_request: '/away',
+  away_turnover: '/away',
 };
 
 export function notificationPath(

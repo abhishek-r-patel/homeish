@@ -31,6 +31,7 @@ const mocks = vi.hoisted(() => ({
   runGateRetentionPrivileged: vi.fn(),
   runGateWeeklySummaryPrivileged: vi.fn(),
   runDirectoryFollowupsPrivileged: vi.fn(),
+  runAwayDailyPrivileged: vi.fn(),
   runNoticeScheduledPublishPrivileged: vi.fn(),
   runDocumentExpiryRemindersPrivileged: vi.fn(),
   runSupportDailyTaskPrivileged: vi.fn(),
@@ -78,6 +79,7 @@ vi.mock('../../src/core/privileged', () => ({
   runGateRetentionPrivileged: mocks.runGateRetentionPrivileged,
   runGateWeeklySummaryPrivileged: mocks.runGateWeeklySummaryPrivileged,
   runDirectoryFollowupsPrivileged: mocks.runDirectoryFollowupsPrivileged,
+  runAwayDailyPrivileged: mocks.runAwayDailyPrivileged,
   runNoticeScheduledPublishPrivileged:
     mocks.runNoticeScheduledPublishPrivileged,
   runDocumentExpiryRemindersPrivileged:
@@ -298,6 +300,7 @@ describe('daily jobs', () => {
       'housekeeping.retention',
       'storage.inventory',
       'gate.retention',
+      'away.daily',
     ]);
 
     await runDailyJobs({ now: new Date('2026-11-10T00:00:00.000Z') });
