@@ -1611,6 +1611,9 @@ How to read it:
 | `amenity` | `amenity:book` | ✓ | – | – | – | ✓ |
 | `amenity` | `amenity:cancel` | ✓ | – | – | – | ✓ |
 | `amenity` | `amenity:inspect` | ✓ | – | – | ✓ | – |
+| `amenity` | `amenity:programme:manage` | ✓ | – | – | – | – |
+| `amenity` | `amenity:programme:enrol` | – | – | – | – | ✓ |
+| `amenity` | `amenity:programme:read` | ✓ | ✓ | – | – | ✓ |
 | `directory` | `directory:list` | ✓ | ✓ | – | – | ✓ |
 | `directory` | `directory:manage` | ✓ | – | – | – | – |
 | `directory` | `directory:manage_household` | – | – | – | – | ✓ |

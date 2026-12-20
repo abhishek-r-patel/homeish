@@ -39,6 +39,27 @@ import {
   cancelAmenity,
   voidAmenityDepositEvent,
 } from '@/modules/amenity/server/operations';
+import {
+  changeAmenityProgrammeSession,
+  grantAmenityMakeup,
+  issueAmenityVenueStatement,
+  linkAmenityHireReceipt,
+  openAmenityStatementDispute,
+  previewAmenityVenueStatement,
+  recordAmenityHireDeposit,
+  recordAmenityProgrammeAttendance,
+  redeemAmenityMakeup,
+  resolveAmenityStatementDispute,
+  saveAmenityHireAgreement,
+  saveAmenityOrganiser,
+  saveAmenityProgrammeBatch,
+  saveAmenityProgrammeEnrolment,
+  saveAmenityProgrammeSession,
+  saveAmenitySalesDeclaration,
+  setAmenityHireAgreementState,
+  setAmenityProgrammeGuestLimit,
+  setAmenityProgrammeAlert,
+} from '@/modules/amenity/server/programmes';
 import { ValidationError } from '@/core/errors';
 function input(form: FormData): unknown {
   const raw = form.get('input');
@@ -318,4 +339,138 @@ export async function voidAmenityDepositEventAction(form: FormData) {
     data: await voidAmenityDepositEvent(input(form), id),
     message: 'Deposit event voided and correction history preserved.',
   }));
+}
+
+export async function saveAmenityOrganiserAction(form: FormData) {
+  return runServerAction<string>('/admin/amenities', async (id) => ({
+    data: await saveAmenityOrganiser(input(form), id),
+    message: 'Organiser saved.',
+  }));
+}
+
+export async function setAmenityProgrammeGuestLimitAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => ({
+    data: await setAmenityProgrammeGuestLimit(input(form), id),
+    message: 'Programme guest cap saved.',
+  }));
+}
+
+export async function saveAmenityHireAgreementAction(form: FormData) {
+  return runServerAction<string>('/admin/amenities', async (id) => ({
+    data: await saveAmenityHireAgreement(input(form), id),
+    message: 'Hire agreement saved.',
+  }));
+}
+
+export async function setAmenityHireAgreementStateAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => {
+    await setAmenityHireAgreementState(input(form), id);
+    return 'Agreement state saved after affected-date checks.';
+  });
+}
+
+export async function saveAmenityProgrammeBatchAction(form: FormData) {
+  return runServerAction<string>('/admin/amenities', async (id) => ({
+    data: await saveAmenityProgrammeBatch(input(form), id),
+    message: 'Programme batch saved.',
+  }));
+}
+
+export async function saveAmenityProgrammeSessionAction(form: FormData) {
+  return runServerAction<string>('/admin/amenities', async (id) => ({
+    data: await saveAmenityProgrammeSession(input(form), id),
+    message:
+      'Programme session reserved across the selected rooms and equipment.',
+  }));
+}
+
+export async function changeAmenityProgrammeSessionAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => {
+    await changeAmenityProgrammeSession(input(form), id);
+    return 'Programme session updated without changing unaffected dates.';
+  });
+}
+
+export async function saveAmenityProgrammeEnrolmentAction(form: FormData) {
+  return runServerAction('/amenities', async (id) => ({
+    data: await saveAmenityProgrammeEnrolment(input(form), id),
+    message: 'Programme enrolment saved against the live seat limit.',
+  }));
+}
+
+export async function recordAmenityProgrammeAttendanceAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => ({
+    data: await recordAmenityProgrammeAttendance(input(form), id),
+    message: 'Attendance saved.',
+  }));
+}
+
+export async function grantAmenityMakeupAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => ({
+    data: await grantAmenityMakeup(input(form), id),
+    message: 'Make-up credit granted once.',
+  }));
+}
+
+export async function redeemAmenityMakeupAction(form: FormData) {
+  return runServerAction('/amenities', async (id) => ({
+    data: await redeemAmenityMakeup(input(form), id),
+    message: 'Make-up credit used for the available session.',
+  }));
+}
+
+export async function setAmenityProgrammeAlertAction(form: FormData) {
+  return runServerAction('/amenities', async (id) => ({
+    data: await setAmenityProgrammeAlert(input(form), id),
+    message: 'Seat alert saved without priority or hold.',
+  }));
+}
+
+export async function saveAmenitySalesDeclarationAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => ({
+    data: await saveAmenitySalesDeclaration(input(form), id),
+    message: 'Private aggregate sales declaration saved.',
+  }));
+}
+
+export async function issueAmenityVenueStatementAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => ({
+    data: await issueAmenityVenueStatement(input(form), id),
+    message: 'Versioned venue statement issued.',
+  }));
+}
+
+export async function previewAmenityVenueStatementAction(form: FormData) {
+  return runServerAction('/admin/amenities', async () => ({
+    data: await previewAmenityVenueStatement(input(form)),
+    message: 'Venue statement preview ready for review.',
+  }));
+}
+
+export async function recordAmenityHireDepositAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => ({
+    data: await recordAmenityHireDeposit(input(form), id),
+    message: 'External deposit movement recorded separately from rent.',
+  }));
+}
+
+export async function linkAmenityHireReceiptAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => ({
+    data: await linkAmenityHireReceipt(input(form), id),
+    message: 'Verified Accounts share linked to the venue statement.',
+  }));
+}
+
+export async function openAmenityStatementDisputeAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => ({
+    data: await openAmenityStatementDispute(input(form), id),
+    message: 'Disputed amount paused on the statement.',
+  }));
+}
+
+export async function resolveAmenityStatementDisputeAction(form: FormData) {
+  return runServerAction('/admin/amenities', async (id) => {
+    await resolveAmenityStatementDispute(input(form), id);
+    return 'Statement dispute resolved with the recorded reason.';
+  });
 }

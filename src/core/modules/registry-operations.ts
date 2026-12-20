@@ -135,6 +135,9 @@ export const OperationsModules: Readonly<
       'amenity:book': ['admin', 'resident'],
       'amenity:cancel': ['admin', 'resident'],
       'amenity:inspect': ['admin', 'hk_supervisor'],
+      'amenity:programme:manage': ['admin'],
+      'amenity:programme:enrol': ['resident'],
+      'amenity:programme:read': ['admin', 'committee', 'resident'],
     },
     settingsAccess: {
       resident_calendar_identity: 'admin',

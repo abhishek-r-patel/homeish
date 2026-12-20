@@ -472,6 +472,20 @@ export const venueProgrammesSchema = z
     enrolments: z.array(enrolmentSchema),
     makeups: z.array(makeupSchema),
     statements: z.array(statementSchema),
+    disputes: z.array(
+      z
+        .object({
+          id: z.uuid(),
+          statement_id: z.uuid(),
+          line_id: z.uuid().nullable(),
+          amount_paise: z.string().regex(/^\d+$/),
+          reason: z.string(),
+          status: z.enum(['open', 'resolved', 'rejected']),
+          resolution: z.string().nullable(),
+          opened_at: timestamp,
+        })
+        .strict(),
+    ),
   })
   .strict();
 
