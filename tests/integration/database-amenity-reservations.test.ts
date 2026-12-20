@@ -416,7 +416,10 @@ describe.skipIf(!hasDatabase)(
           .query<{ id: string }>(
             `select public.amenity_series_save(
               $1,$2,$3,$4,'weekly',2,true,
-              '["2030-01-07","2030-01-14"]'::jsonb,$5,$6,$7
+              '[
+                "2030-01-07","2030-01-14","2030-01-21","2030-01-28",
+                "2030-02-04","2030-02-11","2030-02-18","2030-02-25"
+              ]'::jsonb,$5,$6,$7
             ) as id`,
             [
               societyId,
@@ -447,7 +450,7 @@ describe.skipIf(!hasDatabase)(
             result.rows[0]!.result.find((entry) => entry.id === seriesId)!,
           ),
       );
-      expect(series.dates).toHaveLength(2);
+      expect(series.dates).toHaveLength(8);
       const first = series.dates[0]!;
       const watchId = await asResident(async (client) =>
         client
@@ -503,10 +506,26 @@ describe.skipIf(!hasDatabase)(
           [second.booking_id, societyId, admin],
         ),
       );
+      expect(
+        (
+          await dbError(
+            asResident((client) =>
+              client.query(
+                `select public.amenity_series_date_change(
+                  $1,$2,'move','2030-02-04',
+                  'The selected date clashes with another repeat',
+                  $3,$4
+                )`,
+                [societyId, second.id, second.version, randomUUID()],
+              ),
+            ),
+          )
+        ).code,
+      ).toBe('23P01');
       await asResident((client) =>
         client.query(
           `select public.amenity_series_date_change(
-            $1,$2,'move','2030-01-21','Preserve the held deposit',$3,$4
+            $1,$2,'move','2030-03-04','Preserve the held deposit',$3,$4
           )`,
           [societyId, second.id, second.version, randomUUID()],
         ),
@@ -521,12 +540,21 @@ describe.skipIf(!hasDatabase)(
             .then((result) => result.rows[0]!.count),
         ),
       ).toBe('1');
+      const third = series.dates[2]!;
+      await asResident((client) =>
+        client.query(
+          `select public.amenity_series_date_change(
+            $1,$2,'cancel',null,'Household cannot attend this repeat',$3,$4
+          )`,
+          [societyId, third.id, third.version, randomUUID()],
+        ),
+      );
 
       const requestId = await asResident(async (client) =>
         client
           .query<{ id: string }>(
             `select public.amenity_request_create(
-              $1,$2,$3,'2030-01-28',$4,2,true,$5,$6
+              $1,$2,$3,'2030-03-11',$4,2,true,$5,$6
             ) as id`,
             [societyId, sectionAId, slotId, unitId, randomUUID(), randomUUID()],
           )
@@ -853,6 +881,532 @@ describe.skipIf(!hasDatabase)(
           [societyId, hireId, randomUUID()],
         ),
       );
+    });
+
+    it('serializes equivalent equipment acceptance and keeps original prices', async () => {
+      const transitionDefinitions = await database.asSuperuser((client) =>
+        client
+          .query<{ private_source: string; public_source: string }>(
+            `select
+               pg_get_functiondef(
+                 'private.amenity_equipment_transition(
+                   uuid,uuid,text,integer,text,text,integer,text
+                 )'::regprocedure
+               ) as private_source,
+               pg_get_functiondef(
+                 'public.amenity_equipment_transition(
+                   uuid,uuid,text,integer,text,text,integer,text
+                 )'::regprocedure
+               ) as public_source`,
+          )
+          .then((result) => result.rows[0]!),
+      );
+      expect(transitionDefinitions.private_source).not.toContain(
+        'private.create_notification',
+      );
+      expect(transitionDefinitions.public_source).toContain(
+        'private.amenity_equipment_transition',
+      );
+      await database.asSuperuser(async (client) => {
+        await client.query(
+          `insert into public.module_configs(society_id,module_key,enabled,settings)
+           values ($1,'billing',true,'{}'),($1,'expense',true,'{}')
+           on conflict (society_id,module_key)
+           do update set enabled=true`,
+          [societyId],
+        );
+        await client.query(
+          `update public.module_configs
+           set settings=settings || '{"equipment_hire_enabled":true}'::jsonb
+           where society_id=$1 and module_key='amenity'`,
+          [societyId],
+        );
+      });
+      const saveEquipment = (name: string, fee: number, deposit: number) =>
+        asAdmin(async (client) =>
+          client
+            .query<{ id: string }>(
+              `select public.amenity_equipment_save(
+                $1,null,null,$2,1,$3,$4,true,null,$5,$6
+              ) as id`,
+              [societyId, name, fee, deposit, randomUUID(), randomUUID()],
+            )
+            .then((result) => result.rows[0]!.id),
+        );
+      const firstOriginalId = await saveEquipment(
+        'Original projector A',
+        100,
+        200,
+      );
+      const secondOriginalId = await saveEquipment(
+        'Original projector B',
+        100,
+        200,
+      );
+      const replacementId = await saveEquipment(
+        'Equivalent projector',
+        350,
+        900,
+      );
+      const reserve = (equipmentId: string) =>
+        asResident(async (client) =>
+          client
+            .query<{ id: string }>(
+              `select public.amenity_equipment_standalone_reserve(
+                $1,$2,$3,'2031-04-01T09:00','2031-04-01T11:00',
+                1,$4,$5
+              ) as id`,
+              [societyId, equipmentId, unitId, randomUUID(), randomUUID()],
+            )
+            .then((result) => result.rows[0]!.id),
+        );
+      const firstHireId = await reserve(firstOriginalId);
+      const secondHireId = await reserve(secondOriginalId);
+      const linkedBookingDate = await database.asSuperuser((client) =>
+        client
+          .query<{ value: string }>(
+            `select (
+              current_date + CASE
+                WHEN (8 - extract(dow from current_date)::integer) % 7 = 0
+                  THEN 7
+                ELSE (8 - extract(dow from current_date)::integer) % 7
+              END
+            )::date::text as value`,
+          )
+          .then((result) => result.rows[0]!.value),
+      );
+      const linkedBookingId = await database.asSuperuser(async (client) =>
+        client
+          .query<{ id: string }>(
+            `insert into public.amenity_bookings (
+              society_id,amenity_id,slot_id,unit_id,booked_by,
+              starts_at,ends_at,amenity_name,capacity,guest_count,fee_paise,
+              rules_snapshot,rules_accepted,status,client_request_id
+            )
+            select $1,$2,$3,$4,$5,
+              ($6::date + '09:00'::time)
+                at time zone (select timezone from public.societies where id=$1),
+              ($6::date + '11:00'::time)
+                at time zone (select timezone from public.societies where id=$1),
+              'Hall A',5,1,0,'Keep clean',true,'confirmed',$7
+            returning id`,
+            [
+              societyId,
+              sectionAId,
+              slotId,
+              unitId,
+              resident,
+              linkedBookingDate,
+              randomUUID(),
+            ],
+          )
+          .then((result) => result.rows[0]!.id),
+      );
+      const linkedReservationId = await database.asSuperuser((client) =>
+        client
+          .query<{ id: string }>(
+            `insert into public.amenity_reservations (
+              society_id,amenity_id,booking_id,unit_id,booked_by,slot_id,
+              actual_starts_at,actual_ends_at,setup_minutes,cleanup_minutes,
+              reserved_starts_at,reserved_ends_at,guest_count,booking_mode,
+              capacity,status,source_kind,client_request_id
+            )
+            select booking.society_id,booking.amenity_id,booking.id,
+              booking.unit_id,booking.booked_by,$2,booking.starts_at,
+              booking.ends_at,0,0,booking.starts_at,booking.ends_at,1,
+              'shared',5,'confirmed','booking',$3
+            from public.amenity_bookings as booking
+            where booking.id=$1
+            returning id`,
+            [linkedBookingId, slotId, randomUUID()],
+          )
+          .then((result) => result.rows[0]!.id),
+      );
+      const linkedItemId = await asResident(async (client) =>
+        client
+          .query<{ id: string }>(
+            `select public.amenity_equipment_reserve(
+              $1,$2,$3,1,$4,$5
+            ) as id`,
+            [
+              societyId,
+              firstOriginalId,
+              linkedReservationId,
+              randomUUID(),
+              randomUUID(),
+            ],
+          )
+          .then((result) => result.rows[0]!.id),
+      );
+      await database.asSuperuser(async (client) => {
+        await client.query('begin');
+        await client.query(
+          `update public.amenity_equipment
+           set unavailable_quantity=1
+           where society_id=$1 and id=$2`,
+          [societyId, firstOriginalId],
+        );
+        await client.query(
+          `update public.amenity_equipment
+           set unavailable_quantity=0
+           where society_id=$1 and id=$2`,
+          [societyId, firstOriginalId],
+        );
+        await client.query('commit');
+      });
+      expect(
+        await database.asSuperuser((client) =>
+          client
+            .query<{ count: string }>(
+              `select count(*)::text as count
+               from public.amenity_equipment_replacement_work
+               where original_equipment_id=$1`,
+              [firstOriginalId],
+            )
+            .then((result) => result.rows[0]!.count),
+        ),
+      ).toBe('0');
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.amenity_equipment
+           set unavailable_quantity=1
+           where society_id=$1 and id in ($2,$3)`,
+          [societyId, firstOriginalId, secondOriginalId],
+        ),
+      );
+      await database.asSuperuser(async (client) => {
+        await client.query(
+          `update public.amenity_equipment
+           set unavailable_quantity=0
+           where society_id=$1 and id in ($2,$3)`,
+          [societyId, firstOriginalId, secondOriginalId],
+        );
+        await client.query(
+          `update public.amenity_equipment
+           set unavailable_quantity=1
+           where society_id=$1 and id in ($2,$3)`,
+          [societyId, firstOriginalId, secondOriginalId],
+        );
+      });
+      const allWork = await asAdmin(async (client) =>
+        client
+          .query<{
+            result: { id: string; source_id: string; status: string }[];
+          }>('select public.amenity_equipment_replacements_get($1) as result', [
+            societyId,
+          ])
+          .then((result) => result.rows[0]!.result),
+      );
+      const affected = allWork.filter((work) =>
+        [firstHireId, secondHireId].includes(work.source_id),
+      );
+      expect(affected).toHaveLength(2);
+      expect(affected.every((work) => work.status === 'open')).toBe(true);
+      expect(
+        await asResident(async (client) =>
+          client
+            .query<{ result: unknown[] }>(
+              'select public.amenity_equipment_replacements_get($1) as result',
+              [societyId],
+            )
+            .then((result) => result.rows[0]!.result),
+        ),
+      ).toEqual([]);
+      const linkedWork = allWork.find(
+        (work) => work.source_id === linkedItemId,
+      );
+      expect(linkedWork?.status).toBe('open');
+      expect(
+        await database.asSuperuser((client) =>
+          client
+            .query<{ count: string }>(
+              `select count(*)::text as count
+               from public.notifications
+               where entity_id=$1 and request_id='amenity-equipment-impact'`,
+              [linkedWork!.id],
+            )
+            .then((result) => result.rows[0]!.count),
+        ),
+      ).toBe('1');
+
+      for (const work of affected) {
+        await asAdmin((client) =>
+          client.query(
+            `select public.amenity_equipment_replacement_offer(
+              $1,$2,$3,1,$4,$5
+            )`,
+            [societyId, work.id, replacementId, randomUUID(), randomUUID()],
+          ),
+        );
+      }
+      const decisionIds = [randomUUID(), randomUUID()];
+      const attempts = await Promise.allSettled(
+        affected.map((work, index) =>
+          asResident(async (client) =>
+            client
+              .query<{
+                result: {
+                  id: string;
+                  decision: string;
+                  status: string;
+                  version: number;
+                };
+              }>(
+                `select public.amenity_equipment_replacement_decide(
+                  $1,$2,'accept',2,$3,$4
+                ) as result`,
+                [societyId, work.id, decisionIds[index], randomUUID()],
+              )
+              .then((result) => result.rows[0]!.result),
+          ),
+        ),
+      );
+      const accepted = attempts.filter(
+        (attempt) => attempt.status === 'fulfilled',
+      );
+      const rejected = attempts.filter(
+        (attempt) => attempt.status === 'rejected',
+      );
+      expect(accepted).toHaveLength(1);
+      expect(rejected).toHaveLength(1);
+      expect((rejected[0] as PromiseRejectedResult).reason.code).toBe('23P01');
+      const winner = attempts.findIndex(
+        (attempt) => attempt.status === 'fulfilled',
+      );
+      expect(
+        await asResident(async (client) =>
+          client
+            .query<{ result: { id: string; status: string } }>(
+              `select public.amenity_equipment_replacement_decide(
+                $1,$2,'accept',2,$3,$4
+              ) as result`,
+              [
+                societyId,
+                affected[winner]!.id,
+                decisionIds[winner],
+                randomUUID(),
+              ],
+            )
+            .then((result) => result.rows[0]!.result),
+        ),
+      ).toMatchObject({ id: affected[winner]!.id, status: 'accepted' });
+      expect(
+        (
+          await dbError(
+            asResident((client) =>
+              client.query(
+                `select public.amenity_equipment_replacement_decide(
+                  $1,$2,'replan',2,$3,$4
+                )`,
+                [
+                  societyId,
+                  affected[winner]!.id,
+                  decisionIds[winner],
+                  randomUUID(),
+                ],
+              ),
+            ),
+          )
+        ).code,
+      ).toBe('23505');
+
+      const replacementDamageHireId = await asResident(async (client) =>
+        client
+          .query<{ id: string }>(
+            `select public.amenity_equipment_standalone_reserve(
+              $1,$2,$3,'2031-03-01T09:00','2031-03-01T11:00',
+              1,$4,$5
+            ) as id`,
+            [societyId, replacementId, unitId, randomUUID(), randomUUID()],
+          )
+          .then((result) => result.rows[0]!.id),
+      );
+      await asAdmin((client) =>
+        client.query(
+          `select public.amenity_equipment_hire_deposit_event_record(
+            $1,$2,'receipt',900,'2030-12-01',
+            $3,'Replacement stock deposit evidence',$4
+          )`,
+          [
+            societyId,
+            replacementDamageHireId,
+            `${societyId}/amenity-equipment/replacement-receipt.pdf`,
+            randomUUID(),
+          ],
+        ),
+      );
+      await asAdmin((client) =>
+        client.query(
+          `select public.amenity_equipment_hire_transition(
+            $1,$2,'damaged',$3,1,$4
+          )`,
+          [
+            societyId,
+            replacementDamageHireId,
+            `${societyId}/amenity-equipment/damage.pdf`,
+            randomUUID(),
+          ],
+        ),
+      );
+      expect(
+        await database.asSuperuser((client) =>
+          client
+            .query<{ count: string }>(
+              `select count(*)::text as count
+               from public.amenity_equipment_replacement_work
+               where equipment_hire_id=$1`,
+              [affected[winner]!.source_id],
+            )
+            .then((result) => result.rows[0]!.count),
+        ),
+      ).toBe('2');
+
+      const loser = winner === 0 ? 1 : 0;
+      await asAdmin((client) =>
+        client.query(
+          `select public.amenity_equipment_hire_transition(
+            $1,$2,'cancelled',null,1,$3
+          )`,
+          [societyId, affected[loser]!.source_id, randomUUID()],
+        ),
+      );
+      expect(
+        await database.asSuperuser((client) =>
+          client
+            .query<{ status: string }>(
+              `select status
+               from public.amenity_equipment_replacement_work
+               where id=$1`,
+              [affected[loser]!.id],
+            )
+            .then((result) => result.rows[0]!.status),
+        ),
+      ).toBe('source_closed');
+      await asAdmin((client) =>
+        client.query(
+          `select public.amenity_equipment_replacement_offer(
+            $1,$2,$3,1,$4,$5
+          )`,
+          [
+            societyId,
+            linkedWork!.id,
+            replacementId,
+            randomUUID(),
+            randomUUID(),
+          ],
+        ),
+      );
+      await asResident((client) =>
+        client.query(
+          `select public.amenity_equipment_replacement_decide(
+            $1,$2,'cancel',2,$3,$4
+          )`,
+          [societyId, linkedWork!.id, randomUUID(), randomUUID()],
+        ),
+      );
+      const linkedItem = await database.asSuperuser((client) =>
+        client
+          .query<{
+            status: string;
+            credit_ledger_id: string | null;
+            credit_amount_paise: string | null;
+          }>(
+            `select item.status,item.credit_ledger_id::text as credit_ledger_id,
+                    credit.amount_paise::text as credit_amount_paise
+             from public.amenity_equipment_reservations as item
+             left join public.billing_ledger_entries as credit
+               on credit.id=item.credit_ledger_id
+             where item.id=$1`,
+            [linkedItemId],
+          )
+          .then((result) => result.rows[0]!),
+      );
+      expect(linkedItem.status).toBe('cancelled');
+      expect(linkedItem.credit_ledger_id).toEqual(expect.any(String));
+      expect(linkedItem.credit_amount_paise).toBe('100');
+      const hires = await database.asSuperuser((client) =>
+        client
+          .query<{
+            id: string;
+            equipment_id: string;
+            fee_total_paise: string;
+            deposit_total_paise: string;
+            status: string;
+          }>(
+            `select id,equipment_id,fee_total_paise::text,
+                    deposit_total_paise::text,status
+             from public.amenity_equipment_hires
+             where id=any($1::uuid[])
+             order by id`,
+            [[firstHireId, secondHireId]],
+          )
+          .then((result) => result.rows),
+      );
+      expect(
+        hires.filter((hire) => hire.equipment_id === replacementId),
+      ).toHaveLength(1);
+      for (const hire of hires) {
+        expect(hire.fee_total_paise).toBe('100');
+        expect(hire.deposit_total_paise).toBe('200');
+      }
+      expect(hires.filter((hire) => hire.status === 'cancelled')).toHaveLength(
+        1,
+      );
+      const nextIncident = await database.asSuperuser((client) =>
+        client
+          .query<{ id: string; version: number }>(
+            `select id,version
+             from public.amenity_equipment_replacement_work
+             where equipment_hire_id=$1 and status='open'
+             order by created_at desc
+             limit 1`,
+            [affected[winner]!.source_id],
+          )
+          .then((result) => result.rows[0]!),
+      );
+      await asAdmin((client) =>
+        client.query(
+          `select public.amenity_equipment_replacement_offer(
+            $1,$2,$3,$4,$5,$6
+          )`,
+          [
+            societyId,
+            nextIncident.id,
+            firstOriginalId,
+            nextIncident.version,
+            randomUUID(),
+            randomUUID(),
+          ],
+        ),
+      );
+      expect(
+        await asResident(async (client) =>
+          client
+            .query<{ result: { id: string }[] }>(
+              'select public.amenity_equipment_replacements_get($1) as result',
+              [societyId],
+            )
+            .then((result) => result.rows[0]!.result),
+        ),
+      ).toHaveLength(1);
+      await database.asSuperuser((client) =>
+        client.query(
+          `update public.unit_occupants
+           set status='ended'
+           where society_id=$1 and unit_id=$2 and membership_id=$3`,
+          [societyId, unitId, membershipId],
+        ),
+      );
+      expect(
+        await asResident(async (client) =>
+          client
+            .query<{ result: { id: string }[] }>(
+              'select public.amenity_equipment_replacements_get($1) as result',
+              [societyId],
+            )
+            .then((result) => result.rows[0]!.result),
+        ),
+      ).toEqual([]);
     });
   },
 );

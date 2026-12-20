@@ -127,8 +127,9 @@ describe.skipIf(!hasDatabase)('cross-society RPC isolation', () => {
             const tables = await client.query<{ table_name: string }>(
               `select c.table_name from information_schema.columns c
                where c.table_schema = 'public' and c.column_name = 'society_id'
-                 and has_table_privilege('authenticated',
-                   format('%I.%I', c.table_schema, c.table_name), 'SELECT')
+                 and has_column_privilege('authenticated',
+                   format('%I.%I', c.table_schema, c.table_name),
+                   c.column_name, 'SELECT')
                order by c.table_name`,
             );
             const showing: string[] = [];
