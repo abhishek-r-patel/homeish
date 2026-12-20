@@ -27,6 +27,7 @@ import {
   recordExitReceipt,
   saveExitRequest,
 } from '@/core/toolkit/privacy-exit';
+import { setAwaySettings } from '@/core/away/operations';
 
 export async function rotateJoinCodeAction() {
   return runServerAction<string>(
@@ -171,4 +172,12 @@ export async function recordExitDrillAction(formData: FormData) {
     data: await recordExitDrill(readModuleActionInput(formData), requestId),
     message: 'Synthetic export drill recorded.',
   }));
+}
+
+export async function setAwaySettingsAction(formData: FormData) {
+  return runServerAction('/admin/settings', async (requestId) => {
+    await setAwaySettings(readModuleActionInput(formData), requestId);
+    revalidatePath('/admin/settings');
+    return 'Away Mode setting saved.';
+  });
 }
