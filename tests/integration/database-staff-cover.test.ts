@@ -435,7 +435,9 @@ describe.skipIf(!hasDatabase)('database staff cover P71A', () => {
                 shift.id,
                 fixture.societyStaff[1],
                 shift.starts_at,
-                shift.ends_at,
+                new Date(
+                  (Date.parse(shift.starts_at) + Date.parse(shift.ends_at)) / 2,
+                ).toISOString(),
               ],
             )
           ).rows[0]!.id,
@@ -452,6 +454,30 @@ describe.skipIf(!hasDatabase)('database staff cover P71A', () => {
           ]),
         { commit: true },
       );
+      const partialCover = await database.asSuperuser((client) =>
+        client.query<{
+          state: string;
+          exact_start: boolean;
+          exact_end: boolean;
+        }>(
+          `select state,
+                  starts_at = $2::timestamptz as exact_start,
+                  ends_at = $3::timestamptz as exact_end
+           from public.staff_cover_links where id = $1`,
+          [
+            proposed,
+            shift.starts_at,
+            new Date(
+              (Date.parse(shift.starts_at) + Date.parse(shift.ends_at)) / 2,
+            ).toISOString(),
+          ],
+        ),
+      );
+      expect(partialCover.rows[0]).toEqual({
+        state: 'confirmed',
+        exact_start: true,
+        exact_end: true,
+      });
     } finally {
       await database.drop();
     }
