@@ -10031,6 +10031,71 @@ export type Database = {
           },
         ];
       };
+      directory_occupancy_confirmations: {
+        Row: {
+          confirmed_by: string;
+          confirmed_on: string;
+          created_at: string;
+          evidence_reference: string | null;
+          expires_on: string;
+          id: string;
+          request_id: string;
+          society_id: string;
+          state: string;
+          unit_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          confirmed_by: string;
+          confirmed_on?: string;
+          created_at?: string;
+          evidence_reference?: string | null;
+          expires_on?: string;
+          id?: string;
+          request_id: string;
+          society_id: string;
+          state: string;
+          unit_id: string;
+          version: number;
+        };
+        Update: {
+          confirmed_by?: string;
+          confirmed_on?: string;
+          created_at?: string;
+          evidence_reference?: string | null;
+          expires_on?: string;
+          id?: string;
+          request_id?: string;
+          society_id?: string;
+          state?: string;
+          unit_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'directory_occupancy_confirmations_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'directory_occupancy_confirmations_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'directory_occupancy_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
       directory_preferences: {
         Row: {
           membership_id: string;
@@ -10080,6 +10145,256 @@ export type Database = {
           },
           {
             foreignKeyName: 'directory_preferences_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      directory_protection_objections: {
+        Row: {
+          case_id: string;
+          created_at: string;
+          id: string;
+          membership_id: string;
+          protection_id: string;
+          reason: string;
+          request_id: string;
+          resolved_at: string | null;
+          resolved_by: string | null;
+          society_id: string;
+          status: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          case_id: string;
+          created_at?: string;
+          id?: string;
+          membership_id: string;
+          protection_id: string;
+          reason: string;
+          request_id: string;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id: string;
+          status?: string;
+          version?: number;
+        };
+        Update: {
+          case_id?: string;
+          created_at?: string;
+          id?: string;
+          membership_id?: string;
+          protection_id?: string;
+          reason?: string;
+          request_id?: string;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          society_id?: string;
+          status?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'directory_objection_case_fkey';
+            columns: ['society_id', 'case_id'];
+            isOneToOne: true;
+            referencedRelation: 'privacy_cases';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_objection_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_objection_protection_fkey';
+            columns: ['society_id', 'protection_id'];
+            isOneToOne: false;
+            referencedRelation: 'directory_protections';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_protection_objections_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'directory_protection_objections_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      directory_protections: {
+        Row: {
+          case_id: string;
+          client_request_id: string;
+          id: string;
+          membership_id: string;
+          protected_at: string;
+          removal_on: string | null;
+          removed_at: string | null;
+          request_id: string;
+          review_on: string;
+          scope_kind: string;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          vehicle_id: string | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          case_id: string;
+          client_request_id: string;
+          id?: string;
+          membership_id: string;
+          protected_at?: string;
+          removal_on?: string | null;
+          removed_at?: string | null;
+          request_id: string;
+          review_on?: string;
+          scope_kind: string;
+          society_id: string;
+          status?: string;
+          unit_id: string;
+          vehicle_id?: string | null;
+          version?: number;
+        };
+        Update: {
+          case_id?: string;
+          client_request_id?: string;
+          id?: string;
+          membership_id?: string;
+          protected_at?: string;
+          removal_on?: string | null;
+          removed_at?: string | null;
+          request_id?: string;
+          review_on?: string;
+          scope_kind?: string;
+          society_id?: string;
+          status?: string;
+          unit_id?: string;
+          vehicle_id?: string | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'directory_protection_case_fkey';
+            columns: ['society_id', 'case_id'];
+            isOneToOne: false;
+            referencedRelation: 'privacy_cases';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_protection_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_protection_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_protection_vehicle_fkey';
+            columns: ['society_id', 'vehicle_id'];
+            isOneToOne: false;
+            referencedRelation: 'directory_vehicles';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_protections_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      directory_rollout_notices: {
+        Row: {
+          membership_id: string;
+          sent_at: string;
+          society_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          membership_id: string;
+          sent_at?: string;
+          society_id: string;
+        };
+        Update: {
+          membership_id?: string;
+          sent_at?: string;
+          society_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'directory_rollout_membership_fkey';
+            columns: ['society_id', 'membership_id'];
+            isOneToOne: true;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_rollout_notices_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      directory_vehicle_settings: {
+        Row: {
+          list_verified_vehicles: boolean;
+          request_id: string;
+          society_id: string;
+          updated_at: string;
+          updated_by: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          list_verified_vehicles?: boolean;
+          request_id: string;
+          society_id: string;
+          updated_at?: string;
+          updated_by: string;
+          version?: number;
+        };
+        Update: {
+          list_verified_vehicles?: boolean;
+          request_id?: string;
+          society_id?: string;
+          updated_at?: string;
+          updated_by?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'directory_vehicle_settings_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: true;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'directory_vehicle_settings_updated_by_fkey';
             columns: ['updated_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -42375,12 +42690,38 @@ export type Database = {
         };
         Returns: Json;
       };
+      directory_flat_list: {
+        Args: {
+          p_limit?: number;
+          p_offset?: number;
+          p_search?: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      directory_followups_run: {
+        Args: {
+          p_period_key: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
       directory_guard_vehicle_lookup: {
         Args: { p_registration_number: string; p_society_id: string };
         Returns: {
           unit_number: string;
           vehicle_type: string;
         }[];
+      };
+      directory_management_list: {
+        Args: {
+          p_limit: number;
+          p_offset: number;
+          p_search: string;
+          p_society_id: string;
+        };
+        Returns: Json;
       };
       directory_my_households: {
         Args: { p_society_id: string };
@@ -42397,6 +42738,67 @@ export type Database = {
           phone_visible: boolean;
           unit_visible: boolean;
         }[];
+      };
+      directory_occupancy_confirm: {
+        Args: {
+          p_evidence_reference: string;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+          p_state: string;
+          p_unit_id: string;
+        };
+        Returns: string;
+      };
+      directory_occupancy_get: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      directory_protection_objection_open: {
+        Args: {
+          p_client_request_id: string;
+          p_protection_id: string;
+          p_reason: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      directory_protection_renew: {
+        Args: {
+          p_expected_version: number;
+          p_protection_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      directory_protection_request: {
+        Args: {
+          p_client_request_id: string;
+          p_reason_category: string;
+          p_request_id: string;
+          p_scope_kind: string;
+          p_society_id: string;
+          p_subject_type: string;
+          p_unit_id: string;
+          p_vehicle_id: string;
+        };
+        Returns: string;
+      };
+      directory_protection_review: {
+        Args: {
+          p_expected_version: number;
+          p_keep: boolean;
+          p_protection_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
+      };
+      directory_protections_own_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
       };
       directory_resident_list: {
         Args: {
@@ -42440,6 +42842,19 @@ export type Database = {
           p_vehicle_type: string;
         };
         Returns: string;
+      };
+      directory_vehicle_setting_get: {
+        Args: { p_society_id: string };
+        Returns: Json;
+      };
+      directory_vehicle_setting_set: {
+        Args: {
+          p_enabled: boolean;
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: number;
       };
       directory_vehicle_verify: {
         Args: {

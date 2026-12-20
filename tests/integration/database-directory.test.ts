@@ -99,6 +99,24 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
           ],
         );
         await client.query(
+          `update public.memberships
+           set adult_declared_at=now(),adult_declaration_version=1
+           where id in ($1,$2)`,
+          [membershipOf('residentA'), membershipOf('residentB')],
+        );
+        await client.query(
+          `insert into public.owner_residence_decisions(
+             society_id,unit_id,occupant_link_id,membership_id,state,
+             effective_on,source,submitted_by,decided_by,version,request_id
+           )
+           select occupant.society_id,occupant.unit_id,occupant.id,
+                  occupant.membership_id,'resident',current_date,'admin',
+                  $3,$3,1,$4
+           from public.unit_occupants as occupant
+           where occupant.society_id=$1 and occupant.unit_id in ($2,$5)`,
+          [societyId, unitA, users.admin, crypto.randomUUID(), unitB],
+        );
+        await client.query(
           `insert into public.module_configs(society_id,module_key,enabled,settings)
            values($1,'core',true,'{}'),($1,'directory',true,'{}')`,
           [societyId],
@@ -133,7 +151,7 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
         database.asRole('authenticated', { sub: fixture.users[user] }, run, {
           commit: true,
         });
-      const listResidents = async (
+      const listFlats = async (
         user: User,
         search: string | null = null,
         limit = 25,
@@ -142,13 +160,14 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
         const result = await asUser(user, (client) =>
           client.query<{
             page: Page<{
-              membership_id: string;
-              unit_id: string | null;
-              full_name: string;
-              unit_number: string | null;
-              phone: string | null;
+              unit_id: string;
+              unit_number: string;
+              people: {
+                membershipId: string | null;
+                name: string | null;
+              }[];
             }>;
-          }>('select public.directory_resident_list($1,$2,$3,$4) as page', [
+          }>('select public.directory_flat_list($1,$2,$3,$4) as page', [
             fixture.societyId,
             search,
             limit,
@@ -157,6 +176,17 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
         );
         return result.rows[0]!.page;
       };
+      const listManagement = async (user: User) =>
+        asUser(user, (client) =>
+          client.query<{
+            page: Page<{
+              membership_id: string;
+              phone: string | null;
+            }>;
+          }>('select public.directory_management_list($1,null,25,0) as page', [
+            fixture.societyId,
+          ]),
+        ).then(({ rows }) => rows[0]!.page);
       const duplicateRegistration = await dbError(
         database.asSuperuser((client) =>
           client.query(
@@ -186,10 +216,9 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
       expect(
         await dbError(
           asUser('residentA', (client) =>
-            client.query(
-              'select public.directory_resident_list($1,null,25,0)',
-              [fixture.societyId],
-            ),
+            client.query('select public.directory_flat_list($1,null,25,0)', [
+              fixture.societyId,
+            ]),
           ),
         ),
       ).toMatchObject({ code: '42501' });
@@ -201,32 +230,33 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
         ),
       );
 
-      const defaultRows = await listResidents('residentA');
+      const defaultRows = await listFlats('residentA');
       expect(defaultRows.items).toHaveLength(2);
       expect(
-        defaultRows.items.find(
-          (row) => row.membership_id === fixture.membershipB,
-        ),
+        defaultRows.items.find((row) => row.unit_id === fixture.unitB),
       ).toMatchObject({
-        full_name: 'Directory residentB',
+        people: [
+          expect.objectContaining({
+            membershipId: fixture.membershipB,
+            name: 'Directory residentB',
+          }),
+        ],
         unit_number: '1B',
-        phone: null,
       });
-      const firstPage = await listResidents('residentA', null, 1, 0);
+      const firstPage = await listFlats('residentA', null, 1, 0);
       expect(firstPage).toMatchObject({ total: 2, limit: 1, offset: 0 });
       expect(firstPage.items).toHaveLength(1);
       expect(
-        (await listResidents('residentA', '1B')).items.map(
-          ({ membership_id }) => membership_id,
+        (await listFlats('residentA', '1B')).items.map(
+          ({ unit_id }) => unit_id,
         ),
-      ).toEqual([fixture.membershipB]);
+      ).toEqual([fixture.unitB]);
       expect(
         await dbError(
           asUser('residentA', (client) =>
-            client.query(
-              'select public.directory_resident_list($1,null,101,0)',
-              [fixture.societyId],
-            ),
+            client.query('select public.directory_flat_list($1,null,101,0)', [
+              fixture.societyId,
+            ]),
           ),
         ),
       ).toMatchObject({ code: '22023' });
@@ -259,12 +289,11 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
           unit_number: '1A',
         },
       ]);
-      const optedInRows = await listResidents('residentA');
+      const optedInRows = await listFlats('residentA');
       expect(
-        optedInRows.items.find(
-          (row) => row.membership_id === fixture.membershipB,
-        )?.phone,
-      ).toBe('+919876543210');
+        optedInRows.items.find((row) => row.unit_id === fixture.unitB)
+          ?.people[0]?.membershipId,
+      ).toBe(fixture.membershipB);
 
       await asUser('residentB', (client) =>
         client.query(
@@ -272,12 +301,11 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
           [fixture.societyId],
         ),
       );
-      expect((await listResidents('residentA', '1B')).items).toEqual([]);
       expect(
-        (await listResidents('residentA')).items.find(
-          ({ membership_id }) => membership_id === fixture.membershipB,
+        (await listFlats('residentA', '1B')).items.map(
+          ({ unit_id }) => unit_id,
         ),
-      ).toMatchObject({ unit_id: null, unit_number: null });
+      ).toEqual([fixture.unitB]);
 
       await asUser('residentB', (client) =>
         client.query(
@@ -285,18 +313,19 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
           [fixture.societyId],
         ),
       );
-      const hiddenRows = await listResidents('residentA');
+      const hiddenRows = await listFlats('residentA');
       expect(
-        hiddenRows.items.map(({ membership_id }) => membership_id),
-      ).toEqual([fixture.membershipA]);
+        hiddenRows.items.find(({ unit_id }) => unit_id === fixture.unitB)
+          ?.people[0],
+      ).toMatchObject({ membershipId: null, name: '***' });
 
-      const managerRows = await listResidents('committee');
+      const managerRows = await listManagement('committee');
       expect(managerRows.items).toHaveLength(2);
       expect(
         managerRows.items.find(
           (row) => row.membership_id === fixture.membershipB,
         )?.phone,
-      ).toBe('+919876543210');
+      ).toBeNull();
 
       const guardResult = await asUser('guard', (client) =>
         client.query<{ vehicle_type: string; unit_number: string }>(
@@ -384,7 +413,7 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
         ),
       );
       expect(firstVehiclePage.rows[0]?.page).toMatchObject({
-        total: 2,
+        total: 1,
         limit: 1,
         offset: 0,
       });
@@ -415,13 +444,16 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
           ),
         ),
       ).toMatchObject({ code: '42501' });
-      const committeeContacts = await asUser('committee', (client) =>
-        client.query<{ page: Page<{ id: string }> }>(
-          'select public.directory_emergency_contacts_list($1,$2,25,0) as page',
-          [fixture.societyId, fixture.unitA],
+      expect(
+        await dbError(
+          asUser('committee', (client) =>
+            client.query(
+              'select public.directory_emergency_contacts_list($1,$2,25,0)',
+              [fixture.societyId, fixture.unitA],
+            ),
+          ),
         ),
-      );
-      expect(committeeContacts.rows[0]?.page.items).toHaveLength(1);
+      ).toMatchObject({ code: '42501' });
       expect(
         await dbError(
           asUser('guard', (client) =>
@@ -466,10 +498,9 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
       expect(
         await dbError(
           asUser('guard', (client) =>
-            client.query(
-              'select public.directory_resident_list($1,null,25,0)',
-              [fixture.societyId],
-            ),
+            client.query('select public.directory_flat_list($1,null,25,0)', [
+              fixture.societyId,
+            ]),
           ),
         ),
       ).toMatchObject({ code: '42501' });
@@ -489,10 +520,9 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
       expect(
         await dbError(
           asUser('unassigned', (client) =>
-            client.query(
-              'select public.directory_resident_list($1,null,25,0)',
-              [fixture.societyId],
-            ),
+            client.query('select public.directory_flat_list($1,null,25,0)', [
+              fixture.societyId,
+            ]),
           ),
         ),
       ).toMatchObject({ code: '42501' });
@@ -617,9 +647,9 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
         },
       ]);
       expect(
-        (await listResidents('residentB')).items.map(
-          ({ membership_id }) => membership_id,
-        ),
+        (await listFlats('residentB')).items
+          .flatMap(({ people }) => people)
+          .map(({ membershipId }) => membershipId),
       ).not.toContain(fixture.membershipA);
       const transferAudit = await database.asSuperuser((client) =>
         client.query<{ action: string; before: unknown; after: unknown }>(
@@ -939,10 +969,30 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
         );
         const membershipId = member.rows[0]!.id;
         const unitId = unit.rows[0]!.id;
-        await client.query(
+        const occupantLink = await client.query<{ id: string }>(
           `insert into public.unit_occupants(society_id,unit_id,membership_id,relationship,status,created_by)
-            values($1,$2,$3,'owner','active',$4)`,
+            values($1,$2,$3,'owner','active',$4) returning id`,
           [societyId, unitId, membershipId, fixture.users.admin],
+        );
+        await client.query(
+          `update public.memberships
+           set adult_declared_at=now(),adult_declaration_version=1
+           where id=$1`,
+          [membershipId],
+        );
+        await client.query(
+          `insert into public.owner_residence_decisions(
+             society_id,unit_id,occupant_link_id,membership_id,state,
+             effective_on,source,submitted_by,decided_by,version,request_id
+           ) values($1,$2,$3,$4,'resident',current_date,'admin',$5,$5,1,$6)`,
+          [
+            societyId,
+            unitId,
+            occupantLink.rows[0]!.id,
+            membershipId,
+            fixture.users.admin,
+            crypto.randomUUID(),
+          ],
         );
         await client.query(
           `insert into public.module_configs(society_id,module_key,enabled)
@@ -967,7 +1017,7 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
       for (const [user, sql, args] of [
         [
           'residentA',
-          'select public.directory_resident_list($1,null,25,0)',
+          'select public.directory_flat_list($1,null,25,0)',
           [otherSociety.societyId],
         ],
         [
@@ -1002,14 +1052,16 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
       }
       const otherResidents = await asUser('unassigned', (client) =>
         client.query<{
-          page: Page<{ membership_id: string }>;
-        }>('select public.directory_resident_list($1,null,25,0) as page', [
+          page: Page<{
+            people: { membershipId: string | null }[];
+          }>;
+        }>('select public.directory_flat_list($1,null,25,0) as page', [
           otherSociety.societyId,
         ]),
       );
       expect(
-        otherResidents.rows[0]?.page.items.map(
-          ({ membership_id }) => membership_id,
+        otherResidents.rows[0]?.page.items.flatMap(({ people }) =>
+          people.map(({ membershipId }) => membershipId),
         ),
       ).toEqual([otherSociety.membershipId]);
     } finally {
