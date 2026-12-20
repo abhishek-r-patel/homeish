@@ -4,9 +4,11 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/record-display';
 import { TextInput } from '@/components/ui/text-input';
 import type { MeteringGuardBoard } from '@/modules/metering/schemas/validation';
+import type { MeteringResourceWorkspace } from '@/modules/metering/schemas/resources';
 import { METERING_UNIT_LABELS } from '@/modules/metering/server/presentation';
 import { useId, useState, type FormEvent } from 'react';
 import { MeteringReadingForm, meteringMeterName } from './reading-controls';
+import { MeteringResourceLog } from './resource-log';
 import {
   METERING_ACTIONS,
   meteringDisplayDate,
@@ -22,12 +24,14 @@ export function MeteringGuardView({
   actions = METERING_ACTIONS,
   fileRequest,
   onSearch,
+  resourceWorkspace,
 }: {
   board: MeteringGuardBoard;
   baseHref: string;
   actions?: MeteringActions;
   fileRequest?: typeof fetch;
   onSearch?: (query: string) => void;
+  resourceWorkspace?: MeteringResourceWorkspace;
 }) {
   const { locale, t } = useMeteringCopy();
   const id = useId();
@@ -42,6 +46,10 @@ export function MeteringGuardView({
   return (
     <section className="grid min-w-0 gap-space-5">
       <h1 className="text-title font-semibold">{t('Meter Readings')}</h1>
+
+      {resourceWorkspace ? (
+        <MeteringResourceLog workspace={resourceWorkspace} actions={actions} />
+      ) : null}
 
       <Card
         title={t('Find a Meter')}

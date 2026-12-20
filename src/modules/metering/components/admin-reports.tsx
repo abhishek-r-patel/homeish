@@ -154,7 +154,12 @@ export function ReportCard({
           })}
         </p>
       ) : (
-        <div className="overflow-x-auto">
+        <div
+          className="overflow-x-auto"
+          role="region"
+          tabIndex={0}
+          aria-label={t('Usage per meter table')}
+        >
           <table className="w-full min-w-[40rem] border-collapse text-left text-body">
             <caption className="sr-only">
               {t('Usage per meter for the last {count} months', {

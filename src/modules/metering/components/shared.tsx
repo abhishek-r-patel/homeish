@@ -1,13 +1,24 @@
 // Shared Utility Metering route states, actions, private photo upload, signed photo links and reading form.
 'use client';
 import {
+  confirmMeteringResourceImportAction,
+  previewMeteringResourceImportAction,
   recordMeteringReadingAction,
+  reviewMeteringFindingAction,
+  reviewMeteringResourceLogAction,
   reviewMeteringReadingAction,
   runMeteringBillingAction,
   saveMeteringMeterAction,
+  saveMeteringResourceAction,
+  saveMeteringResourceAssignmentAction,
+  saveMeteringResourceLogAction,
+  saveMeteringSeasonalCheckAction,
+  saveMeteringSeasonalTemplateAction,
   setMeteringRateAction,
+  submitMeteringFindingAction,
   submitMeteringReadingAction,
 } from '@/app/(resident)/metering/actions';
+import type { ServerActionResult } from '@/core/actions/server-action';
 import { ErrorPanel, Skeleton } from '@/components/ui/feedback';
 import { useUiTranslator } from '@/components/ui/language';
 import { type ModuleFormAction } from '@/components/ui/module-action-form';
@@ -21,6 +32,7 @@ import {
 import type { Locale } from '@/core/i18n/locale';
 import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
 import { type MeteringMeter } from '@/modules/metering/schemas/validation';
+import type { MeteringResourceImportPreview } from '@/modules/metering/server/resource-imports';
 import {
   METERING_TIME_ZONE,
   METERING_UNIT_LABELS,
@@ -36,6 +48,20 @@ export type MeteringActions = {
   submit: ModuleFormAction;
   review: ModuleFormAction;
   runBilling: ModuleFormAction;
+  saveResource: ModuleFormAction;
+  assignResource: ModuleFormAction;
+  saveResourceLog: ModuleFormAction;
+  reviewResourceLog: ModuleFormAction;
+  confirmResourceImport: ModuleFormAction;
+  saveSeasonalTemplate: ModuleFormAction;
+  saveSeasonalCheck: ModuleFormAction;
+  submitFinding: ModuleFormAction;
+  reviewFinding: ModuleFormAction;
+  previewResourceImport: (
+    input: unknown,
+  ) => Promise<
+    ServerActionResult<MeteringResourceImportPreview & { previewedAt: string }>
+  >;
 };
 
 export const METERING_ACTIONS: MeteringActions = {
@@ -45,6 +71,16 @@ export const METERING_ACTIONS: MeteringActions = {
   submit: submitMeteringReadingAction,
   review: reviewMeteringReadingAction,
   runBilling: runMeteringBillingAction,
+  saveResource: saveMeteringResourceAction,
+  assignResource: saveMeteringResourceAssignmentAction,
+  saveResourceLog: saveMeteringResourceLogAction,
+  reviewResourceLog: reviewMeteringResourceLogAction,
+  confirmResourceImport: confirmMeteringResourceImportAction,
+  saveSeasonalTemplate: saveMeteringSeasonalTemplateAction,
+  saveSeasonalCheck: saveMeteringSeasonalCheckAction,
+  submitFinding: submitMeteringFindingAction,
+  reviewFinding: reviewMeteringFindingAction,
+  previewResourceImport: previewMeteringResourceImportAction,
 };
 
 export function useMeteringCopy() {
@@ -62,7 +98,11 @@ export function useMeteringCopy() {
 }
 
 export function meteringDisplayValue(value: string, locale: Locale) {
-  return formatLocalizedNumber(Number(formatMeterValue(value)), locale, {
+  const negative = value.startsWith('-');
+  const normalized = Number(
+    formatMeterValue(negative ? value.slice(1) : value),
+  );
+  return formatLocalizedNumber(negative ? -normalized : normalized, locale, {
     maximumFractionDigits: 3,
   });
 }

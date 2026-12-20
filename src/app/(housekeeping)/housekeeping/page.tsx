@@ -27,6 +27,9 @@ import {
 } from '@/modules/amenity/server/operations';
 import { AmenityFacilityOperations } from '@/modules/amenity/components/facility-operations';
 import { todayInTimeZone } from '@/modules/billing/server/format';
+import { getMeteringResourceWorkspace } from '@/modules/metering/server/resources';
+import { MeteringResourceLog } from '@/modules/metering/components/resource-log';
+import { MeteringSeasonal } from '@/modules/metering/components/seasonal';
 export const metadata = {
   title: 'Housekeeping Inventory | Homeish',
   robots: { index: false, follow: false },
@@ -69,6 +72,12 @@ export default async function HousekeepingPage({
         getStandaloneAmenityEquipmentHires('amenity:inspect'),
       ])
     : [[], [], [], []];
+  const showMeteringResources =
+    context.enabledModules.has('metering') &&
+    hasPermission(context.roles, 'metering', 'metering:resources:read');
+  const meteringResources = showMeteringResources
+    ? await getMeteringResourceWorkspace()
+    : null;
   const locale =
     context.languagePreference === 'hi' && context.isHindiEnabled ? 'hi' : 'en';
   const t = (source: string) => translateMessage(locale, source);
@@ -118,6 +127,12 @@ export default async function HousekeepingPage({
           reservations={amenityReservations}
           equipmentHires={amenityEquipmentHires}
         />
+      ) : null}
+      {meteringResources ? (
+        <>
+          <MeteringResourceLog workspace={meteringResources} />
+          <MeteringSeasonal workspace={meteringResources} />
+        </>
       ) : null}
     </section>
   );

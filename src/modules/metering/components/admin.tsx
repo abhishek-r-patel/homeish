@@ -4,6 +4,7 @@ import { Banner } from '@/components/ui/feedback';
 import { Card } from '@/components/ui/record-display';
 import { formatLocalizedNumber } from '@/core/i18n/format';
 import { type MeteringAdminWorkspace } from '@/modules/metering/schemas/validation';
+import type { MeteringResourceWorkspace } from '@/modules/metering/schemas/resources';
 import {
   METERING_CHARGE_LABELS,
   METERING_SOURCE_LABELS,
@@ -12,6 +13,9 @@ import {
 } from '@/modules/metering/server/presentation';
 import { MeterForm, QueueItem, RateForm } from './admin-forms';
 import { BillingCard, ReportCard } from './admin-reports';
+import { MeteringResourceImport } from './resource-import';
+import { MeteringResourceLog } from './resource-log';
+import { MeteringSeasonal } from './seasonal';
 import {
   MeteringPhotoLink,
   MeteringReadingForm,
@@ -32,10 +36,12 @@ export function MeteringAdminView({
   workspace,
   actions = METERING_ACTIONS,
   fileRequest,
+  resourceWorkspace,
 }: {
   workspace: MeteringAdminWorkspace;
   actions?: MeteringActions;
   fileRequest?: typeof fetch;
+  resourceWorkspace?: MeteringResourceWorkspace;
 }) {
   const { locale, t } = useMeteringCopy();
   const activeMeters = workspace.meters.filter((meter) => meter.active);
@@ -51,6 +57,19 @@ export function MeteringAdminView({
           )}
         </Banner>
       )}
+
+      {resourceWorkspace ? (
+        <>
+          <MeteringResourceLog
+            workspace={resourceWorkspace}
+            actions={actions}
+          />
+          {resourceWorkspace.can_manage ? (
+            <MeteringResourceImport actions={actions} />
+          ) : null}
+          <MeteringSeasonal workspace={resourceWorkspace} actions={actions} />
+        </>
+      ) : null}
 
       <Card
         title={t('Readings to Review ({count})', {
