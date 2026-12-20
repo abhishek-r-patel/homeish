@@ -22,8 +22,10 @@ import {
   saveUnitHandoverItemsAction,
   saveUnitHandoverTemplateAction,
   decideOwnerResidenceAction,
+  saveDirectoryOccupancyAction,
 } from '../../actions';
 import { UnitOwnerResidenceControls } from '@/components/toolkit/owner-residence';
+import { DirectoryOccupancyControls } from '@/modules/directory/components/privacy-settings';
 
 export const metadata = {
   title: 'Unit 360 | Homeish',
@@ -124,6 +126,13 @@ export default async function UnitWorkspacePage({
         links={workspace.ownerResidence}
         action={decideOwnerResidenceAction.bind(null, unit.id)}
       />
+      {workspace.directoryOccupancy.kind === 'available' ? (
+        <DirectoryOccupancyControls
+          unitId={unit.id}
+          occupancy={workspace.directoryOccupancy.data}
+          action={saveDirectoryOccupancyAction.bind(null, unit.id)}
+        />
+      ) : null}
       <Card title={t('Billing')}>
         {billing.kind === 'unavailable' ? (
           <p>{t('Unavailable')}</p>

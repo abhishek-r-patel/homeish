@@ -8,10 +8,18 @@ const mocks = vi.hoisted(() => ({
   getRequestLocale: vi.fn(),
 }));
 vi.mock('../../src/modules/directory/server/read-operations', () => ({
-  getDirectoryResidents: vi.fn(),
+  getDirectoryFlats: vi.fn(),
+  getDirectoryProtections: vi.fn(),
+  getDirectoryEmergencyContacts: vi.fn(),
+  getDirectoryMyHouseholds: vi.fn(),
+  getDirectoryMyPreferences: vi.fn(),
+  getDirectoryVehicles: vi.fn(),
 }));
 vi.mock('../../src/app/directory/actions', () => ({
-  getDirectoryResidentsPageAction: vi.fn(),
+  getDirectoryFlatsPageAction: vi.fn(),
+  requestDirectoryProtectionAction: vi.fn(),
+  objectToDirectoryRemovalAction: vi.fn(),
+  renewDirectoryProtectionAction: vi.fn(),
 }));
 vi.mock('../../src/core/tenancy/request-context', () => ({
   buildRequestContext: mocks.buildRequestContext,
@@ -21,7 +29,7 @@ vi.mock('../../src/core/i18n/request-locale', () => ({
 }));
 
 import ResidentDirectoryPage from '../../src/app/(resident)/directory/page';
-import { getDirectoryResidents } from '../../src/modules/directory/server/read-operations';
+import { getDirectoryFlats } from '../../src/modules/directory/server/read-operations';
 
 describe('resident directory page', () => {
   beforeEach(() => {
@@ -30,22 +38,36 @@ describe('resident directory page', () => {
     mocks.getRequestLocale.mockResolvedValue('en');
   });
 
-  it('renders only the returned contact details with permitted phone links', async () => {
-    vi.mocked(getDirectoryResidents).mockResolvedValue({
+  it('renders grouped flat facts without phone links', async () => {
+    vi.mocked(getDirectoryFlats).mockResolvedValue({
       items: [
         {
-          membership_id: 'a0d55fc3-0751-4b79-86c1-5b3e25942392',
-          unit_id: null,
-          full_name: 'Resident Alpha',
-          unit_number: null,
-          phone: null,
+          unit_id: 'a0d55fc3-0751-4b79-86c1-5b3e25942393',
+          unit_number: 'A-101',
+          occupancy_label: 'Occupied',
+          people: [
+            {
+              membershipId: 'a0d55fc3-0751-4b79-86c1-5b3e25942392',
+              name: 'Resident Alpha',
+              relationship: 'Owner',
+              protected: false,
+            },
+          ],
+          non_resident_owners: [],
         },
         {
-          membership_id: 'b0d55fc3-0751-4b79-86c1-5b3e25942392',
           unit_id: 'b0d55fc3-0751-4b79-86c1-5b3e25942393',
-          full_name: 'Resident Bravo',
           unit_number: 'B-204',
-          phone: '+12025550123',
+          occupancy_label: 'Occupied · no public listing',
+          people: [
+            {
+              membershipId: null,
+              name: '***',
+              relationship: '***',
+              protected: true,
+            },
+          ],
+          non_resident_owners: [],
         },
       ],
       total: 2,
@@ -55,20 +77,20 @@ describe('resident directory page', () => {
 
     const markup = renderToStaticMarkup(await ResidentDirectoryPage());
 
-    expect(getDirectoryResidents).toHaveBeenCalledWith({
+    expect(getDirectoryFlats).toHaveBeenCalledWith({
       limit: 10,
       offset: 0,
     });
     expect(markup).toContain('Resident Alpha');
     expect(markup).toContain('B-204');
     expect(markup).toContain('Not shared');
-    expect(markup).toContain('href="tel:+12025550123"');
-    expect(markup.match(/href="tel:/g)).toHaveLength(1);
+    expect(markup).toContain('***');
+    expect(markup).not.toContain('href="tel:');
     expect(markup).toContain('Search by Name or Unit');
   });
 
   it('distinguishes an empty directory from a failed read', async () => {
-    vi.mocked(getDirectoryResidents).mockResolvedValue({
+    vi.mocked(getDirectoryFlats).mockResolvedValue({
       items: [],
       total: 0,
       limit: 10,
@@ -82,7 +104,7 @@ describe('resident directory page', () => {
   });
 
   it('shows the standard module-disabled page for a disabled directory', async () => {
-    vi.mocked(getDirectoryResidents).mockRejectedValue(
+    vi.mocked(getDirectoryFlats).mockRejectedValue(
       new AppError('MODULE_DISABLED'),
     );
 
@@ -94,9 +116,7 @@ describe('resident directory page', () => {
   });
 
   it('shows denied household access explicitly rather than an empty list', async () => {
-    vi.mocked(getDirectoryResidents).mockRejectedValue(
-      new AppError('FORBIDDEN'),
-    );
+    vi.mocked(getDirectoryFlats).mockRejectedValue(new AppError('FORBIDDEN'));
 
     const markup = renderToStaticMarkup(await ResidentDirectoryPage());
 
@@ -107,7 +127,7 @@ describe('resident directory page', () => {
 
   it('propagates unexpected failures to the reporting and retry boundary', async () => {
     const failure = new Error('The directory read failed.');
-    vi.mocked(getDirectoryResidents).mockRejectedValue(failure);
+    vi.mocked(getDirectoryFlats).mockRejectedValue(failure);
 
     await expect(ResidentDirectoryPage()).rejects.toBe(failure);
   });

@@ -187,6 +187,12 @@ export const HI_RESIDENT: Readonly<Record<string, string>> = {
   'Requests you submit will appear here with their latest status.':
     'आपके भेजे अनुरोध उनकी नवीनतम स्थिति के साथ यहाँ दिखाई देंगे।',
   'Resident directory': 'निवासी डायरेक्टरी',
+  Occupied: 'कब्ज़ा किया हुआ',
+  'Occupied · not registered': 'अधिभोग · पंजीकृत नहीं',
+  'Occupied · no public listing': 'अधिभोग · सार्वजनिक सूची नहीं',
+  'People in flat {unit}': '{unit} फ्लैट के लोग',
+  '***': '***',
+  'Directory Privacy Help': 'डायरेक्टरी गोपनीयता मदद',
   'Respond by {date}': '{date} तक जवाब दें',
   'Respond to deliveries at the gate and track parcels left for collection.':
     'गेट पर आई डिलीवरी का जवाब दें और लेने के लिए छोड़े गए पार्सल देखें।',

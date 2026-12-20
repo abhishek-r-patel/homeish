@@ -6,7 +6,8 @@ import {
   getDirectoryEmergencyContacts,
   getDirectoryMyHouseholds,
   getDirectoryMyPreferences,
-  getDirectoryResidents,
+  getDirectoryFlats,
+  getDirectoryProtections,
   getDirectoryVehicles,
 } from '@/modules/directory/server/read-operations';
 import { AppError, createRequestId } from '../../../core/errors';
@@ -23,7 +24,8 @@ export const metadata = {
 export default async function ResidentDirectoryPage() {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
-  let residents: Awaited<ReturnType<typeof getDirectoryResidents>>;
+  let residents: Awaited<ReturnType<typeof getDirectoryFlats>>;
+  let protections: Awaited<ReturnType<typeof getDirectoryProtections>> = [];
   let householdControls: {
     contacts: {
       unitId: string;
@@ -35,17 +37,20 @@ export default async function ResidentDirectoryPage() {
   } | null = null;
   try {
     const context = await buildRequestContext(createRequestId());
-    residents = await getDirectoryResidents({ limit: 10, offset: 0 });
+    residents = await getDirectoryFlats({ limit: 10, offset: 0 });
     if (
       context.roles.includes('resident') &&
       !context.roles.includes('admin') &&
       !context.roles.includes('committee')
     ) {
-      const [preferences, households, vehicles] = await Promise.all([
-        getDirectoryMyPreferences(),
-        getDirectoryMyHouseholds(),
-        getDirectoryVehicles({ limit: 10, offset: 0 }),
-      ]);
+      const [preferences, households, vehicles, ownProtections] =
+        await Promise.all([
+          getDirectoryMyPreferences(),
+          getDirectoryMyHouseholds(),
+          getDirectoryVehicles({ limit: 10, offset: 0 }),
+          getDirectoryProtections(),
+        ]);
+      protections = ownProtections;
       const contacts = await Promise.all(
         households.map(async ({ unit_id: unitId }) => ({
           unitId,
@@ -88,6 +93,8 @@ export default async function ResidentDirectoryPage() {
       <ResidentDirectory
         key={JSON.stringify(residents)}
         residents={residents}
+        protections={protections}
+        households={householdControls?.households ?? []}
       />
       {householdControls ? (
         <HouseholdDirectoryControls

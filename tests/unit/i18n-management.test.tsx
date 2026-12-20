@@ -26,6 +26,10 @@ import {
 
 vi.mock('../../src/app/directory/actions', () => ({
   getDirectoryResidentsPageAction: vi.fn(),
+  getDirectoryFlatsPageAction: vi.fn(),
+  requestDirectoryProtectionAction: vi.fn(),
+  objectToDirectoryRemovalAction: vi.fn(),
+  renewDirectoryProtectionAction: vi.fn(),
 }));
 
 const hindi: LanguageContextValue = {
@@ -51,11 +55,18 @@ function render(content: ReactNode, language?: LanguageContextValue) {
 const directory = {
   items: [
     {
-      membership_id: 'a0d55fc3-0751-4b79-86c1-5b3e25942392',
       unit_id: 'a0d55fc3-0751-4b79-86c1-5b3e25942393',
-      full_name: 'Resident Alpha',
       unit_number: 'A-101',
-      phone: '+12025550123',
+      occupancy_label: 'Occupied',
+      people: [
+        {
+          membershipId: 'a0d55fc3-0751-4b79-86c1-5b3e25942392',
+          name: 'Resident Alpha',
+          relationship: 'Owner',
+          protected: false,
+        },
+      ],
+      non_resident_owners: [],
     },
   ],
   total: 1,
@@ -68,8 +79,7 @@ describe('management Hindi interfaces', () => {
     const markup = render(<ResidentDirectory residents={directory} />, hindi);
     expect(markup).toContain('निवासी डायरेक्टरी');
     expect(markup).toContain('नाम या यूनिट से खोजें');
-    expect(markup).toContain('Resident Alpha को +12025550123 पर कॉल करें');
-    expect(markup).toContain('href="tel:+12025550123"');
+    expect(markup).toContain('Resident Alpha');
     expect(markup).toContain('A-101');
     expect(markup).not.toContain('Search by Name or Unit');
   });

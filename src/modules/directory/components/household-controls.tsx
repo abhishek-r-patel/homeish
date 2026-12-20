@@ -151,25 +151,9 @@ export function HouseholdDirectoryControls({
               />
               {t('Show My Name to Residents')}
             </label>
-            <label className="inline-flex min-h-12 items-center gap-space-2">
-              <input
-                defaultChecked={preferences.unit_visible}
-                name="unitVisible"
-                type="checkbox"
-              />
-              {t('Show My Unit to Residents')}
-            </label>
-            <label className="inline-flex min-h-12 items-center gap-space-2">
-              <input
-                defaultChecked={preferences.phone_visible}
-                name="phoneVisible"
-                type="checkbox"
-              />
-              {t('Share My Phone Number with Residents')}
-            </label>
             <p className="text-caption text-ink-muted">
               {t(
-                'Society administrators and committee members can view verified profile phone numbers regardless of this preference.',
+                'Flat numbers stay visible. Phone numbers and email addresses are not shared in the resident Directory.',
               )}
             </p>
             <Button

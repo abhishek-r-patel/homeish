@@ -2,8 +2,13 @@
 'use client';
 
 import { useRef, useState, useTransition } from 'react';
-import { getDirectoryResidentsPageAction } from '../../../app/directory/actions';
-import type { DirectoryPage, DirectoryResident } from '../schemas/validation';
+import { getDirectoryFlatsPageAction } from '../../../app/directory/actions';
+import type {
+  DirectoryFlat,
+  DirectoryHousehold,
+  DirectoryPage,
+  DirectoryProtection,
+} from '../schemas/validation';
 import { Button } from '../../../components/ui/button';
 import { EmptyState, ErrorPanel } from '../../../components/ui/feedback';
 import { SearchInput } from '../../../components/ui/specialized-inputs';
@@ -13,6 +18,22 @@ import {
 } from '../../../components/ui/table-controls';
 import { useUiTranslator } from '../../../components/ui/language';
 import { formatLocalizedNumber } from '../../../core/i18n/format';
+import {
+  ModuleActionForm,
+  type ModuleFormAction,
+} from '@/components/ui/module-action-form';
+import { SelectInput } from '@/components/ui/select-input';
+import { TextAreaInput } from '@/components/ui/specialized-inputs';
+import {
+  directoryProtectionInputSchema,
+  directoryObjectionInputSchema,
+  directoryProtectionRenewInputSchema,
+} from '../schemas/validation';
+import {
+  objectToDirectoryRemovalAction,
+  requestDirectoryProtectionAction,
+  renewDirectoryProtectionAction,
+} from '@/app/directory/actions';
 
 export type DirectoryPageRequest = {
   search: string;
@@ -21,7 +42,7 @@ export type DirectoryPageRequest = {
 };
 
 export type DirectoryPageLoadResult =
-  | { ok: true; data?: DirectoryPage<DirectoryResident> }
+  | { ok: true; data?: DirectoryPage<DirectoryFlat> }
   | { ok: false; message: string; referenceId?: string };
 
 export type DirectoryPageLoader = (
@@ -29,11 +50,21 @@ export type DirectoryPageLoader = (
 ) => Promise<DirectoryPageLoadResult>;
 
 export function ResidentDirectory({
-  loadResidents = getDirectoryResidentsPageAction,
+  loadResidents = getDirectoryFlatsPageAction,
   residents,
+  protections = [],
+  households = [],
+  requestProtection = requestDirectoryProtectionAction,
+  objectRemoval = objectToDirectoryRemovalAction,
+  renewProtection = renewDirectoryProtectionAction,
 }: {
   loadResidents?: DirectoryPageLoader;
-  residents: DirectoryPage<DirectoryResident>;
+  residents: DirectoryPage<DirectoryFlat>;
+  protections?: readonly DirectoryProtection[];
+  households?: readonly DirectoryHousehold[];
+  requestProtection?: ModuleFormAction;
+  objectRemoval?: ModuleFormAction;
+  renewProtection?: ModuleFormAction;
 }) {
   const { locale, translate: t, translateFeedback } = useUiTranslator();
   const [query, setQuery] = useState('');
@@ -92,10 +123,7 @@ export function ResidentDirectory({
     });
   }
 
-  const pageResidents = pageData.items.map((resident, index) => ({
-    ...resident,
-    entryKey: `${resident.membership_id}-${index}`,
-  }));
+  const pageResidents = pageData.items;
   const totalPages = Math.max(1, Math.ceil(pageData.total / pageSize));
 
   return (
@@ -181,21 +209,24 @@ export function ResidentDirectory({
                   aria-label={t('Residents')}
                   className="grid min-w-0 gap-space-3 medium:grid-cols-2"
                 >
-                  {pageResidents.map((resident) => (
+                  {pageResidents.map((flat) => (
                     <li
                       className="grid min-w-0 content-start gap-space-3 rounded-md border border-rule bg-surface p-space-4"
-                      key={resident.entryKey}
+                      key={flat.unit_id}
                     >
                       <h2 className="break-words text-heading font-semibold">
-                        {resident.full_name || t('Resident')}
+                        {flat.unit_number}
                       </h2>
+                      <p className="text-caption text-ink-muted">
+                        {t(flat.occupancy_label)}
+                      </p>
                       <dl className="grid min-w-0 gap-space-3">
                         <div className="grid min-w-0 gap-space-1">
                           <dt className="text-caption text-ink-muted">
                             {t('Unit')}
                           </dt>
                           <dd className="break-words text-body">
-                            {resident.unit_number ?? t('Not shared')}
+                            {flat.unit_number}
                           </dd>
                         </div>
                         <div className="grid min-w-0 gap-space-1">
@@ -203,25 +234,37 @@ export function ResidentDirectory({
                             {t('Phone')}
                           </dt>
                           <dd className="min-w-0 break-words text-body">
-                            {resident.phone ? (
-                              <a
-                                aria-label={t('Call {name} on {phone}', {
-                                  name: resident.full_name || t('Resident'),
-                                  phone: resident.phone,
-                                })}
-                                className="inline-flex min-h-12 max-w-full items-center rounded-sm text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                                href={`tel:${resident.phone}`}
-                              >
-                                {resident.phone}
-                              </a>
-                            ) : (
-                              <span className="text-ink-muted">
-                                {t('Not shared')}
-                              </span>
-                            )}
+                            <span className="text-ink-muted">
+                              {t('Not shared')}
+                            </span>
                           </dd>
                         </div>
                       </dl>
+                      <ul
+                        aria-label={t('People in flat {unit}', {
+                          unit: flat.unit_number,
+                        })}
+                        className="grid gap-space-2"
+                      >
+                        {flat.people.map((person, index) => (
+                          <li
+                            key={`${person.membershipId ?? 'protected'}-${index}`}
+                          >
+                            <span className="font-semibold">
+                              {person.name ?? t('Resident')}
+                            </span>{' '}
+                            · {t(person.relationship)}
+                          </li>
+                        ))}
+                        {flat.non_resident_owners.map((owner, index) => (
+                          <li
+                            key={`owner-${owner.membershipId ?? 'protected'}-${index}`}
+                          >
+                            {owner.name ?? t('Non-resident owner')} ·{' '}
+                            {t('Non-resident owner')}
+                          </li>
+                        ))}
+                      </ul>
                     </li>
                   ))}
                 </ul>
@@ -245,6 +288,100 @@ export function ResidentDirectory({
           </>
         ) : null}
       </fieldset>
+      <section className="grid gap-space-4">
+        <h2 className="text-heading font-semibold">
+          {t('Directory Privacy Help')}
+        </h2>
+        {households.map((household) => (
+          <ModuleActionForm
+            key={household.unit_id}
+            action={requestProtection}
+            idempotent
+            submitLabel={t('Protect This Flat Identity')}
+            input={(form, clientRequestId) =>
+              directoryProtectionInputSchema.parse({
+                unitId: household.unit_id,
+                scopeKind: form.get('scopeKind'),
+                subjectType: form.get('scopeKind'),
+                vehicleId: null,
+                reasonCategory:
+                  String(form.get('reasonCategory') ?? '') || null,
+                clientRequestId,
+              })
+            }
+          >
+            <p className="font-semibold">{household.unit_number}</p>
+            <SelectInput
+              id={`directory-scope-${household.unit_id}`}
+              name="scopeKind"
+              label={t('Protected scope')}
+              options={[
+                { value: 'identity', label: t('Full identity') },
+                { value: 'relationship', label: t('Relationship only') },
+              ]}
+              required
+            />
+            <SelectInput
+              id={`directory-reason-${household.unit_id}`}
+              name="reasonCategory"
+              label={t('Reason category (optional)')}
+              options={[
+                { value: '', label: t('No category') },
+                { value: 'privacy', label: t('Privacy') },
+                { value: 'safety', label: t('Safety') },
+                { value: 'accuracy', label: t('Accuracy') },
+                { value: 'account', label: t('Account') },
+                { value: 'other', label: t('Other') },
+              ]}
+            />
+          </ModuleActionForm>
+        ))}
+        {protections.map((protection) => (
+          <section key={protection.id} className="grid gap-space-2">
+            <p>
+              {protection.unitNumber} · {t(protection.scopeKind)} ·{' '}
+              {t(protection.status)}
+            </p>
+            {protection.status === 'protected' ? (
+              <ModuleActionForm
+                action={renewProtection}
+                submitLabel={t('Keep Protection for Another Year')}
+                input={() =>
+                  directoryProtectionRenewInputSchema.parse({
+                    protectionId: protection.id,
+                    expectedVersion: protection.version,
+                  })
+                }
+              >
+                <p className="text-caption text-ink-muted">
+                  {t('Review due {date}', { date: protection.reviewOn })}
+                </p>
+              </ModuleActionForm>
+            ) : null}
+            {protection.status === 'removal_pending' ? (
+              <ModuleActionForm
+                action={objectRemoval}
+                submitLabel={t('Pause Directory Removal')}
+                idempotent
+                input={(form, clientRequestId) =>
+                  directoryObjectionInputSchema.parse({
+                    protectionId: protection.id,
+                    reason: String(form.get('reason') ?? ''),
+                    clientRequestId,
+                  })
+                }
+              >
+                <TextAreaInput
+                  id={`directory-objection-${protection.id}`}
+                  name="reason"
+                  label={t('Reason for private review')}
+                  required
+                />
+              </ModuleActionForm>
+            ) : null}
+          </section>
+        ))}
+      </section>
     </section>
   );
 }

@@ -80,6 +80,29 @@ export const HI_ADMIN: Readonly<Record<string, string>> = {
   'Verified residence status': 'सत्यापित निवास स्थिति',
   'No active owner links need review.':
     'कोई सक्रिय मालिक लिंक समीक्षा नहीं मांगता है।',
+  'Flat numbers stay visible. Phone numbers and email addresses are not shared in the resident Directory.':
+    'फ्लैट नंबर दिखाई देते रहेंगे। निवासी डायरेक्टरी में फ़ोन और ईमेल साझा नहीं होते।',
+  'Verified Vehicle Listing': 'सत्यापित वाहन सूची',
+  'Off still permits an authorised exact registration lookup but hides the vehicle list.':
+    'बंद होने पर अधिकृत सटीक पंजीकरण खोज रहती है, लेकिन वाहन सूची नहीं दिखती।',
+  'Save Vehicle Listing Setting': 'वाहन सूची सेटिंग सहेजें',
+  'Show verified vehicles under flats by default':
+    'डिफ़ॉल्ट रूप से फ्लैट के नीचे सत्यापित वाहन दिखाएं',
+  'Directory Occupancy Evidence': 'डायरेक्टरी अधिभोग प्रमाण',
+  'A dated label does not prove title, tenancy, access or vacancy. Contradictory Core occupancy overrides this label.':
+    'दिनांकित लेबल स्वामित्व, किरायेदारी, पहुँच या रिक्तता सिद्ध नहीं करता। विरोधी Core अधिभोग इस लेबल को पीछे करता है।',
+  'Save Directory Occupancy': 'डायरेक्टरी अधिभोग सहेजें',
+  'Directory occupancy label': 'डायरेक्टरी अधिभोग लेबल',
+  'Not verified': 'सत्यापित नहीं',
+  'Dated evidence reference': 'दिनांकित प्रमाण संदर्भ',
+  'Non-resident owner': 'गैर-निवासी मालिक',
+  'Protect This Flat Identity': 'इस फ्लैट की पहचान सुरक्षित करें',
+  'Full identity': 'पूरी पहचान',
+  'Relationship only': 'केवल संबंध',
+  'Pause Directory Removal': 'डायरेक्टरी हटाना रोकें',
+  'Reason for private review': 'निजी समीक्षा का कारण',
+  'Keep Protection for Another Year': 'सुरक्षा एक वर्ष और रखें',
+  'Review due {date}': 'समीक्षा {date} को देय',
   'Left Without Entering': 'प्रवेश किए बिना चले गए',
   'Ask for your permitted records, report protected identity concerns or request manual erasure review. One society is handled at a time.':
     'अपनी अनुमत रिकॉर्ड मांगें, संरक्षित पहचान की चिंता बताएं या हस्त-चालित मिटाने की समीक्षा मांगें। एक समय में एक सोसाइटी संभाली जाएगी।',
