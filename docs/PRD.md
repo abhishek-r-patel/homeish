@@ -1651,6 +1651,9 @@ How to read it:
 | `metering` | `metering:manage` | ✓ | – | – | – | – |
 | `metering` | `metering:record` | ✓ | – | ✓ | – | – |
 | `metering` | `metering:submit` | – | – | – | – | ✓ |
+| `metering` | `metering:resources:read` | ✓ | ✓ | ✓ | ✓ | – |
+| `metering` | `metering:resources:manage` | ✓ | – | – | – | – |
+| `metering` | `metering:resources:submit` | ✓ | – | ✓ | ✓ | – |
 | `asset` | `asset:list` | ✓ | ✓ | – | – | – |
 | `asset` | `asset:manage` | ✓ | – | – | – | – |
 | `home_services` | `home_services:list` | ✓ | ✓ | – | – | ✓ |
