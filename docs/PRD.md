@@ -1527,6 +1527,9 @@ How to read it:
 | `core` | `gate:flag` | – | – | ✓ | – | ✓ |
 | `core` | `gate:manage` | ✓ | – | – | – | – |
 | `core` | `gate:report` | ✓ | – | – | – | – |
+| `core` | `away:manage` | ✓ | – | – | – | – |
+| `core` | `away:flag` | – | – | ✓ | – | – |
+| `core` | `away:own` | – | – | – | – | ✓ |
 | `visitor` | `visitor:list` | ✓ | ✓ | ✓ | – | ✓ |
 | `visitor` | `visitor:create` | ✓ | – | ✓ | – | – |
 | `visitor` | `visitor:decide` | – | – | – | – | ✓ |

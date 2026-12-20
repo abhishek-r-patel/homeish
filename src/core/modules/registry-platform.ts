@@ -309,6 +309,12 @@ export const PlatformModules: Readonly<
           section: 'Home',
         },
         {
+          href: '/away',
+          label: 'Away',
+          permission: 'away:own',
+          section: 'Home',
+        },
+        {
           href: '/action-plans',
           label: 'My Tasks',
           permission: 'action_plan:own',
@@ -395,6 +401,9 @@ export const PlatformModules: Readonly<
       'gate:flag': ['guard', 'resident'],
       'gate:manage': ['admin'],
       'gate:report': ['admin'],
+      'away:manage': ['admin'],
+      'away:flag': ['guard'],
+      'away:own': ['resident'],
     },
     settingsAccess: emptySettingsAccess,
     settingsSchema: emptySettingsSchema,

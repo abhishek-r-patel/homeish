@@ -18,6 +18,8 @@ import { DataCleanupControls } from '@/modules/compliance/components/data-cleanu
 import { getDataCleanupRules } from '@/modules/compliance/server/operations';
 import { getManagingBodyName } from '@/modules/tenancy/server/workspace-settings';
 import { listSocietyMembers } from '@/modules/members/server/operations';
+import { getAdminAwaySettings } from '@/core/away/operations';
+import { AwaySettingsControls } from '@/components/away/settings';
 import Link from 'next/link';
 import {
   getExitRequests,
@@ -46,6 +48,7 @@ import {
   recordExitReceiptAction,
   replaceExitCustodianAction,
   respondPrivacyNominationAction,
+  setAwaySettingsAction,
   saveExitRequestAction,
 } from './actions';
 
@@ -76,6 +79,7 @@ export default async function SocietySettingsPage() {
     exitRequests,
     exitReleases,
     members,
+    awaySettings,
   ] = await Promise.all([
     canManage ? getJoinCodeSettings(context) : Promise.resolve(null),
     context.enabledModules.has('language')
@@ -92,6 +96,7 @@ export default async function SocietySettingsPage() {
     canManage ? getExitRequests() : Promise.resolve([]),
     canManage ? getExitReleases() : Promise.resolve([]),
     canManage ? listSocietyMembers() : Promise.resolve(null),
+    canManage ? getAdminAwaySettings() : Promise.resolve(null),
   ]);
   const privacyActions: PrivacyAdminActions = {
     hold: createPreservationHoldAction,
@@ -175,6 +180,12 @@ export default async function SocietySettingsPage() {
         >
           <GettingStartedControl />
         </Card>
+      ) : null}
+      {canManage && awaySettings ? (
+        <AwaySettingsControls
+          setting={awaySettings}
+          action={setAwaySettingsAction}
+        />
       ) : null}
       {canManage ? (
         <Card
