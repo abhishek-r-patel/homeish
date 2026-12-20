@@ -38,7 +38,7 @@ unattached or 30-day-expired `delivery-damage` objects before marking their
 metadata removed, then clears pickup names/details after one year. A Storage
 failure must leave the metadata retryable; never delete the metadata first.
 
-The P72 notice follow-up job is locally implemented as
+On beta/TestDB the P72 notice follow-up job is
 `notice.acknowledgement_followup`. It runs after scheduled notice publication,
 closes expired or 90-day requests, sends at most two neutral in-app reminders
 and keeps reminder markers atomically with each send. It does not re-send the
@@ -151,23 +151,6 @@ Beta email, 2026-11-11:
 
 ### Daily job failure
 
-P79 adds `tenancy.transition_followups` after `tenancy.reminders`. It sends
-one in-app reminder on the local due date and one on day seven. Overdue work
-remains visible. If the assigned administrator is inactive, it becomes
-**Needs reassignment** and no notification is sent to that person. Diagnose by
-checking the action's due date, assignment, reminder milestones and the
-`tenancy_transition_move` or `tenancy_transition_case` notification link. Do not
-manually clear the item to restore the run; reassign it with a reason and date.
-
-P80 uses the existing Tenancy retention runner for private application and
-permit evidence. Open review or settlement holds files; refused or withdrawn
-application support is deleted after 30 days, issued application evidence and
-closed-permit evidence after their applicable one-year period. `tenancy_permit`
-notifications mean an owner was notified, not that the owner approved payment
-or consented to work. Diagnose permit admission from the Visitor entry and
-permit-pass state, never by converting a failed worker pass to an ordinary
-visitor approval.
-
 1. Review the `Database Integrity`/daily-job and application workflow histories
    and hosting logs for the affected time.
 2. Open the developer console's Platform Health and Error Logs pages. Search
@@ -184,6 +167,25 @@ visitor approval.
    warnings; the in-app notification has already been created, so the
    escalation is not lost. Escalation email uses the same transactional email
    setup as the other alerts.
+
+#### Tenancy checks on beta/TestDB
+
+P79 adds `tenancy.transition_followups` after `tenancy.reminders`. It sends
+one in-app reminder on the local due date and one on day seven. Overdue work
+remains visible. If the assigned administrator is inactive, it becomes
+**Needs reassignment** and no notification is sent to that person. Diagnose by
+checking the action's due date, assignment, reminder milestones and the
+`tenancy_transition_move` or `tenancy_transition_case` notification link. Do not
+manually clear the item to restore the run; reassign it with a reason and date.
+
+P80 uses the existing Tenancy retention runner for private application and
+permit evidence. Open review or settlement holds files; refused or withdrawn
+application support is deleted after 30 days, issued application evidence and
+closed-permit evidence after their applicable one-year period. `tenancy_permit`
+notifications mean an owner was notified, not that the owner approved payment
+or consented to work. Diagnose permit admission from the Visitor entry and
+permit-pass state, never by converting a failed worker pass to an ordinary
+visitor approval.
 
 ### Demo data reset
 
@@ -653,7 +655,7 @@ before editing linked work; never mark a waived or cancelled Duty as repaired.
 
 ## Explainable maintenance diagnostics (P77)
 
-P77 is local-only. It has no automatic bill job. Diagnose scheduled billing in
+P77 is on beta/TestDB. It has no automatic bill job. Diagnose scheduled billing in
 the audit order approval → prepared schedule → communication → manual
 preview/generation. Query the migration-backed schedule review through the
 authorised Billing screen; do not read or repair private audience JSON directly.
@@ -670,6 +672,40 @@ authorised Billing screen; do not read or repair private audience JSON directly.
   numerator, denominator, fractional rank, funding gap and frozen source
   versions. Do not edit issued bills or the append-only scenario evidence;
   resolve through a new comparison, approval, transfer and communication.
+
+## Proposed operations for P81–P89
+
+These are [planning requirements](./IMPLEMENTATION_PLAN.md#overview-connected), not active jobs or incident instructions. They do not authorise changes to access, retention or money.
+
+**P81 (proposed).** `core.committee_followups` uses existing daily claims and
+deduplicated in-app notices. Check quarterly custody and holder changes,
+unassigned gaps, due/+7/weekly exceptions and access reviews seven days before,
+on the end date and weekly overdue. Catch up the latest missed reminder, not
+a burst. Escalate unassigned work to admins. Never revoke roles by date.
+For a blocked release check source rights, revision, independent admin and
+seven-day expiry; revoke and reissue after review rather than forwarding files.
+
+**P82 (proposed).** Check the actual local slot, deposit state, stock, closures,
+lead time and current eligibility before diagnosing an absent availability
+alert. Release unpaid reservations only after an admin verifies and cancels.
+Reconcile the flat fee credit and external deposit return separately. Never
+deduct and fine for the same amount. Pause contested damage collection.
+
+**P83 (proposed).** Check coverage, site, units, corrections and meter resets before interpreting a discrepancy. `metering.seasonal_followups` reminds on due date and +7 once each. Route missing assignments to admins. Never force a forecast or post a balancing charge.
+
+**P84 (proposed).** Trace confirmed shares, not promises. On reversal flag the campaign for review. Reconcile withdrawal credits, actual refunds and restricted balances separately before issuing a replacement report.
+
+**P85 (proposed).** Missing sales declarations block percentage statements. Recheck original month and rate on refunds. Trace reversals to the organiser balance, never the flat. Review future reservations before suspension.
+
+**P86 (proposed).** Record provider capacity and next review date, investigate 80%/95% crossings; never delete to meet a target. Daily `core.privacy_followups` covers holds at 14/3 days before expiry, cases at days 7/21, due cleanup verification and retry. Confirm each hold separately, preserve the original cutoff and review failed removals. Run monthly metadata checks and quarterly/custodian-change synthetic drills. Verify current admin identity for self-service society copies, separate contact approval, protected destination, counts and every local checksum. Log downloads and notify other admins. No developer approval. Revoke on changed authority and reconcile a new inventory. Never restore access to deliver a copy, acknowledge a partial package, or initiate deletion from an export.
+
+**[Shared checks for P87–P89](./PRD.md#d-131) (proposed).** Review unresolved owner links per flat in Unit 360. Verify the active link, effective dates and supporting reference before accepting an earlier start. For self-confirmation check the audit and private notices to other admins and current occupants. A move-out report or dispute pauses affected rights at once, not on the next daily run. Resolve with evidence and notices even if there is only one admin. Recheck tenant access and require fresh sharing. Never treat a paused decision as vacancy, remove another occupant's rights or disclose evidence in support logs. A missing 18+ declaration belongs in Profile, not a Directory override.
+
+**P87 (proposed).** Use the existing daily job for day-before reminders at effective start and end, draft warnings and 30-day cleanup, not enforcement. Deduplicate by household, recipient, boundary and revision. Skip outdated alerts after changes. Retry failed cleanup without reactivating rights. Use reference IDs and aggregate failure counts for support; no travel lists, visit hours or vacancy details. Preserve normal checkout and receipt evidence.
+
+**P88 (proposed).** Apply [D-129](./PRD.md#d-129) only to directory cases. Resident reminders on days 1 and 14; day 30 assign unanswered annual reviews. Remind at 7 days and escalate within society at 21 after assignment, not to the platform developer. Check nominee expiry separately. Record insufficient evidence or failed nomination for 90-day follow-up. Never restore through a missed job, failed notice or open dispute. Recheck current protection before any release. Expire unrenewed manual occupancy confirmations at 90 days independent of job timing.
+
+**P89 (proposed).** Send opted-in current admins one private previous-week link on Monday using the daily job. No attachment. Deduplicate by admin, society and covered week. Recheck access at delivery and opening. Reconcile source and event counts without logging identities or codes. Pause unreliable comparisons or downloads; preserve source activity. Verify revoked delegations, retained evidence and cleanup across derived records. Correct by appending decisions, never by silently rewriting gate actions.
 
 ## Security re-check (P10.1)
 
