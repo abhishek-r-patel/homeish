@@ -7,6 +7,10 @@ export const metadata = {
   title: 'Society Profile | Homeish',
   robots: TOOLKIT_PAGE_ROBOTS,
 };
-export default function Page() {
-  return <SocietyProfilePage />;
+export default function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return <SocietyProfilePage searchParams={searchParams} />;
 }

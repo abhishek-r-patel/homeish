@@ -8,6 +8,29 @@ import {
 } from '@/app/(admin)/admin/action-plans/actions';
 import { saveCapabilityAdoptionAction } from '@/app/(admin)/admin/adoption/actions';
 import { saveSocietyProfileAction } from '@/app/(admin)/admin/society-profile/actions';
+import {
+  circulateCommitteeTransferAction,
+  completeCommitteeTransferAction,
+  confirmCommitteeAccessAction,
+  decideCommitteeReviewAction,
+  issueCommitteeReceiptAction,
+  openCommitteeGapAction,
+  openCommitteeTransferAction,
+  prepareCommitteeInventoryAction,
+  reassignCommitteeGapAction,
+  prepareCommitteeReleaseAction,
+  previewCommitteeSettingAction,
+  recordCommitteeCustodyAction,
+  replyCommitteeTransferAction,
+  resolveCommitteeGapAction,
+  revokeCommitteeReleaseAction,
+  saveCommitteeAppointmentAction,
+  saveCommitteeInventoryItemAction,
+  saveCommitteeSectionAction,
+  saveCommitteeSettingAction,
+  saveCommitteeTermAction,
+  startCommitteeReleaseAction,
+} from '@/app/(admin)/admin/society-profile/actions';
 import { AppError } from '@/core/errors';
 import {
   getActionPlans,
@@ -21,6 +44,19 @@ import { ActionPlansWorkspace } from './action-plan-workspace';
 import { AdoptionScreen } from './adoption';
 import { ToolkitRouteState } from './shared';
 import { SocietyProfileScreen } from './society-profile';
+import { CommitteeWorkspace } from './committee-workspace';
+import {
+  getCommitteeRegister,
+  getCommitteeReleases,
+  getCommitteeTransfer,
+  getCommitteeTransferReceipts,
+  getCommitteeTransfers,
+} from '@/core/toolkit/committee-operations';
+import {
+  getCommitteeCustodyChecks,
+  getCommitteeSettings,
+} from '@/core/toolkit/committee-review-operations';
+import { getCommitteeSourceOptions } from '@/core/toolkit/committee-inventory';
 
 export const TOOLKIT_PAGE_ROBOTS = { index: false, follow: false };
 export const SOCIETY_PROFILE_HREF = '/admin/society-profile';
@@ -59,18 +95,110 @@ async function optionalList<T>(read: () => Promise<T[]>): Promise<T[]> {
   }
 }
 
-export async function SocietyProfilePage() {
+export async function SocietyProfilePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   let view;
   try {
     view = await getSocietyProfile();
   } catch (error) {
     return toolkitPageFailure(error, 'Society profile', SOCIETY_PROFILE_HREF);
   }
+  let register;
+  let transfers;
+  let settings;
+  let custody;
+  let sourceOptions;
+  try {
+    [register, transfers, settings, custody, sourceOptions] = await Promise.all(
+      [
+        getCommitteeRegister(),
+        getCommitteeTransfers(),
+        getCommitteeSettings(),
+        getCommitteeCustodyChecks(),
+        getCommitteeSourceOptions(),
+      ],
+    );
+  } catch (error) {
+    return toolkitPageFailure(
+      error,
+      'Committee continuity',
+      SOCIETY_PROFILE_HREF,
+    );
+  }
+  const params = await searchParams;
+  const transferId =
+    typeof params.handover === 'string' ? params.handover : undefined;
+  let selected = null;
+  let receipts: Awaited<ReturnType<typeof getCommitteeTransferReceipts>> = [];
+  let releases: Awaited<ReturnType<typeof getCommitteeReleases>> = [];
+  if (transferId) {
+    try {
+      [selected, receipts, releases] = await Promise.all([
+        getCommitteeTransfer(transferId),
+        getCommitteeTransferReceipts(transferId),
+        getCommitteeReleases(transferId),
+      ]);
+    } catch (error) {
+      return toolkitPageFailure(
+        error,
+        'Committee handover',
+        SOCIETY_PROFILE_HREF,
+      );
+    }
+  }
   return (
-    <SocietyProfileScreen
-      view={view}
-      actions={{ saveProfile: saveSocietyProfileAction }}
-    />
+    <>
+      <SocietyProfileScreen
+        view={view}
+        actions={{ saveProfile: saveSocietyProfileAction }}
+      />
+      <CommitteeWorkspace
+        actions={{
+          register: {
+            saveTerm: saveCommitteeTermAction,
+            saveAppointment: saveCommitteeAppointmentAction,
+            openTransfer: openCommitteeTransferAction,
+          },
+          handover: {
+            saveSection: saveCommitteeSectionAction,
+            saveItem: saveCommitteeInventoryItemAction,
+            prepare: prepareCommitteeInventoryAction,
+            circulate: circulateCommitteeTransferAction,
+            reply: replyCommitteeTransferAction,
+            openGap: openCommitteeGapAction,
+            resolveGap: resolveCommitteeGapAction,
+            reassignGap: reassignCommitteeGapAction,
+            confirmAccess: confirmCommitteeAccessAction,
+            complete: completeCommitteeTransferAction,
+            issueReceipt: issueCommitteeReceiptAction,
+          },
+          review: {
+            previewSetting: previewCommitteeSettingAction,
+            saveSetting: saveCommitteeSettingAction,
+            decide: decideCommitteeReviewAction,
+            recordCustody: recordCommitteeCustodyAction,
+          },
+          downloads: {
+            prepare: prepareCommitteeReleaseAction,
+            start: startCommitteeReleaseAction,
+            revoke: revokeCommitteeReleaseAction,
+          },
+        }}
+        custody={custody}
+        documents={sourceOptions.documents}
+        meetingActions={sourceOptions.meetingActions}
+        members={sourceOptions.members}
+        receipts={receipts}
+        register={register}
+        releases={releases}
+        selected={selected}
+        settings={settings}
+        transfers={transfers}
+      />
+    </>
   );
 }
 
