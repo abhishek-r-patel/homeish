@@ -677,9 +677,9 @@ An equivalent replacement is an auditable work item and offer, not an allocation
 
 One reservation authority protects rooms, partitions, shared seats, linked equipment and standalone equipment intervals. Core bridges authorised event and class reservations; source modules never import one another. D-122 extends Amenities, not the plan catalogue. The same transaction protects old and new booking paths, P15 credits, external deposit evidence and BIL-4 fines. Supervisors see only explicitly assigned reservations/hires. Availability alerts follow a fresh complete booking quote, not timers or exclusive offers. Move operations retain immutable booking/receipt snapshots while changing the live reservation.
 
-### 9.11 [P83 utility operations](./IMPLEMENTATION_PLAN.md#p83) — local build, completion pending
+### 9.11 [P83 utility operations](./IMPLEMENTATION_PLAN.md#p83) — verified locally, not hosted
 
-Keep the diary inside Metering but separate from unit charge generation. P83 reads approved common measurements and bounded supplier/evidence references. Core records explicit Duty/Repair links; there is no parallel scheduler or credential store. Existing CSV parsing produces editable, bounded previews before one locked database commit. Forecasts are exact client/server calculations over complete reviewed data, never stored readings, orders or financial inputs. The browser validates again at the shared schema boundary and every database writer rechecks roles, society, module state and live history.
+Keep the diary inside Metering but separate from unit charge generation. P83 reads approved common measurements and bounded supplier/evidence references. Core records explicit Duty/Repair links; there is no parallel scheduler or credential store. Existing CSV parsing produces editable, bounded previews before one locked database commit. Deferred database comparison state covers the final direct/reviewed/import/correction set, while forecasts remain exact client calculations over complete reviewed data, never stored forecasts, orders or financial inputs. Configured tank capacity is descriptive, not current stock. The browser validates again at the shared schema boundary and every database writer rechecks roles, society, module state and live history.
 
 ### 9.12 [P84 campaigns](./IMPLEMENTATION_PLAN.md#p84) — local build, completion pending
 

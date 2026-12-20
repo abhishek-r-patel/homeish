@@ -122,11 +122,14 @@ when every shard passes.
    accessibility search, affected linked/standalone stock, explicit
    replacement decisions, repeated incidents and the final-item race.
 
-   **P83 local build, not hosted:** verify role-scoped entry, 500-row
+   **P83 local verification complete, not hosted:** verify role-scoped entry, 500-row
    imports and seasonal reminders on disposable data before enabling any write
    path. Stop new imports and follow-ups on failure; preserve reviewed readings,
    existing utility billing and all evidence. The four additive migrations are
-   not applied to beta/TestDB by the local build.
+   not applied to beta/TestDB by the local build. Focused disposable
+   PostgreSQL and isolated-port browser checks cover exact direct/review/import
+   transitions, one notice per breach, reset baselines, assignment loss and
+   dated unsaved supply scenarios.
 
    **P84 local build, not hosted:** verify the P82 programme reservation,
    historical RSVP credits and Accounts fund boundaries before accepting campaign
