@@ -403,6 +403,16 @@ describe.skipIf(!hasDatabase)('parking database contracts', () => {
         )
       ).code,
     ).toBe('23514');
+    const raced = await createSlot('RACE-ALLOC', 'car');
+    const raceResults = await Promise.all(
+      ['A-101', 'B-201'].map((unitNumber) =>
+        allocate(raced, unitNumber).then(
+          () => 'allocated',
+          (error: { code?: string }) => error.code ?? 'unknown',
+        ),
+      ),
+    );
+    expect(raceResults.sort()).toEqual(['23505', 'allocated']);
   });
 
   it('allocates the waitlist in FIFO order and audits skip reasons', async () => {

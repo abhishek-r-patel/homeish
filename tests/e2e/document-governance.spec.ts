@@ -174,6 +174,78 @@ test('creates a factual governance record from paginated local sources', async (
   await expect(page.getByText('Governance record saved.')).toBeVisible();
 });
 
+test('publishes, versions and archives a document without deleting it', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/document');
+  await page.getByRole('button', { name: 'Publish Document' }).click();
+  const publish = page.getByRole('dialog');
+  await publish.getByLabel('Title').fill('Synthetic admin memo');
+  await publish.getByRole('button', { name: 'Document File' }).setInputFiles({
+    name: 'admin-memo.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('synthetic document'),
+  });
+  await expect(
+    publish.getByRole('button', { name: 'Publish Document' }),
+  ).toBeEnabled();
+  await publish.getByRole('button', { name: 'Publish Document' }).click();
+  await expect(page.getByText('Document published.')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Synthetic admin memo' }),
+  ).toBeVisible();
+
+  await page.goto(
+    '/fixtures/document?document=e1d55fc3-0751-4b79-86c1-5b3e25942392',
+  );
+  await page.getByRole('button', { name: 'Publish a New Version' }).click();
+  const version = page.getByRole('dialog');
+  await version
+    .getByRole('button', { name: 'New Version File' })
+    .setInputFiles({
+      name: 'admin-memo-v2.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('synthetic version two'),
+    });
+  await version.getByLabel('What Changed (Optional)').fill('Corrected wording');
+  await version.getByRole('button', { name: 'Publish New Version' }).click();
+  await expect(page.getByText('New version published.')).toBeVisible();
+  await expect(page.getByText('Version 3 (current)')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Archive Document' }).click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', {
+      name: 'Archive Document',
+    })
+    .click();
+  await expect(page.getByText('Document updated.')).toBeVisible();
+  await page.getByRole('button', { name: 'Restore Document' }).click();
+  await expect(page.getByText('Version 3 (current)')).toBeVisible();
+});
+
+test('hides unavailable audiences and retries a missing private file', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/document?downloadFailure=once');
+  await page.getByLabel('Viewer', { exact: true }).selectOption('resident');
+  await expect(page.getByRole('heading', { name: 'NOCs' })).toHaveCount(0);
+
+  const download = page.getByRole('button', {
+    name: 'Get Society bylaws 2026',
+  });
+  await download.click();
+  await expect(
+    page.getByText('The private file is unavailable. Nothing changed; retry.'),
+  ).toBeVisible();
+  await download.click();
+  await expect(
+    page.getByRole('link', {
+      name: 'Download Society bylaws 2026 (Private Link, Valid for Five Minutes)',
+    }),
+  ).toHaveAttribute('href', /document-files/);
+});
+
 test('keeps house-rule publication locked and committee controls read-only', async ({
   page,
 }) => {
