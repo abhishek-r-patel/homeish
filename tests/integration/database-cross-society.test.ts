@@ -196,5 +196,5 @@ describe.skipIf(!hasDatabase)('cross-society RPC isolation', () => {
       await database.drop();
     }
     // Calls every society-scoped RPC in turn, so it grows with each module.
-  }, 240_000);
+  }, 360_000);
 });
