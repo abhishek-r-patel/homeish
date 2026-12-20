@@ -665,13 +665,13 @@ Follow the [slice maps](./IMPLEMENTATION_PLAN.md#p78-build-boundaries), [data co
 
 Roll out additive data and compatible readers before guarded writers. Do not expose a permit for actual work until its required inspection and resolution paths are available. Preserve denial, checkout, privacy cleanup, previous issue history, allocations and month locks even if intake is paused.
 
-### 9.9 [P81 committee succession](./IMPLEMENTATION_PLAN.md#p81) — proposed
+### 9.9 [P81 committee succession](./IMPLEMENTATION_PLAN.md#p81) — verified locally
 
-Core toolkit owns appointments and handover, not election results, membership rights or account balances. Read permission-filtered source facts through Core. Use existing profile, settings, Members, private files and daily runner. Render scoped receipts with existing PDF tooling. Lazy-load `fflate` in the browser only for the optional ZIP (MIT; approved for planning, not installed). Verify licence, maintenance and compatibility before adoption. Recheck each version at retrieval; never pass a privileged download link, duplicate originals, cache private responses or send files to an outside archive service.
+Core toolkit owns appointments and handover, not election results, membership rights or account balances. Permission-filtered Core operations read source facts and use existing profile, settings, Members, private files and daily runner. Five additive migrations hold the term, transfer, review, custody and release records. The application renders scoped receipts and indexes with existing `pdf-lib`; `fflate` 0.8.4 is lazy-loaded in the browser after MIT, release, type and dependency checks. Every download is rechecked. The route never passes a privileged link, duplicates originals, caches private responses or sends files to an outside archive service.
 
-### 9.10 [P82 shared facilities](./IMPLEMENTATION_PLAN.md#p82) — proposed
+### 9.10 [P82 shared facilities](./IMPLEMENTATION_PLAN.md#p82) — verified locally
 
-One reservation authority for rooms, partitions, shared seats and equipment. Core bridges authorised event and class reservations; source modules never import one another. D-122 extends Amenities, not the plan catalogue. The same transaction protects old and new booking paths, P15 credits, D-84 external deposits and BIL-4 fines. Availability alerts follow real capacity changes, not timers or exclusive offers.
+One reservation authority protects rooms, partitions, shared seats, linked equipment and standalone equipment intervals. Core bridges authorised event and class reservations; source modules never import one another. D-122 extends Amenities, not the plan catalogue. The same transaction protects old and new booking paths, P15 credits, external deposit evidence and BIL-4 fines. Supervisors see only explicitly assigned reservations/hires. Availability alerts follow a fresh complete booking quote, not timers or exclusive offers. Move operations retain immutable booking/receipt snapshots while changing the live reservation.
 
 ### 9.11 [P83 utility operations](./IMPLEMENTATION_PLAN.md#p83) — proposed
 

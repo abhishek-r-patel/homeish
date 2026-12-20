@@ -677,7 +677,7 @@ authorised Billing screen; do not read or repair private audience JSON directly.
 
 These are [planning requirements](./IMPLEMENTATION_PLAN.md#overview-connected), not active jobs or incident instructions. They do not authorise changes to access, retention or money.
 
-**P81 (proposed).** `core.committee_followups` uses existing daily claims and
+**P81 (implemented and verified locally; not hosted).** `core.committee_followups` uses existing daily claims and
 deduplicated in-app notices. Check quarterly custody and holder changes,
 unassigned gaps, due/+7/weekly exceptions and access reviews seven days before,
 on the end date and weekly overdue. Catch up the latest missed reminder, not
@@ -685,7 +685,7 @@ a burst. Escalate unassigned work to admins. Never revoke roles by date.
 For a blocked release check source rights, revision, independent admin and
 seven-day expiry; revoke and reissue after review rather than forwarding files.
 
-**P82 (proposed).** Check the actual local slot, deposit state, stock, closures,
+**P82 (implemented and verified locally; not hosted).** Check the actual local slot, deposit state, stock, closures,
 lead time and current eligibility before diagnosing an absent availability
 alert. Release unpaid reservations only after an admin verifies and cancels.
 Reconcile the flat fee credit and external deposit return separately. Never

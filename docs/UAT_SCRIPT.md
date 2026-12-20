@@ -6,11 +6,11 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-[P69–P80 are on beta/TestDB](./IMPLEMENTATION_PLAN.md#overview-connected), not on production. P67 acceptance does not cover these additions. P81–P89 remain proposals, not walkthroughs to run.
+[P69–P80 are on beta/TestDB](./IMPLEMENTATION_PLAN.md#overview-connected), not on production. P67 acceptance does not cover these additions. P81 and P82 are verified only on local synthetic data and must not enter owner beta walkthroughs until separately hosted. P83–P89 remain proposals.
 
 ## Future connected workflows
 
-**Planning examples only — all Not run.** These are not part of the beta walkthrough below. Follow the [dependency order](./IMPLEMENTATION_PLAN.md#overview-connected) after each separately approved build and rollout.
+**Planning/local examples only — all Not run.** These are not part of the beta walkthrough below. Follow the [dependency order](./IMPLEMENTATION_PLAN.md#overview-connected) after each separately approved build and rollout.
 
 | Phase     | Synthetic example and expected result                                                                                                                                                                                                                                                |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

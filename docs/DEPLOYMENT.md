@@ -97,13 +97,15 @@ when every shard passes.
    the original move and ownership controls. Never replace that rollback with a
    Core ownership or occupancy write.
 
-   **P81 planning only:** follow the [five additive migrations](./IMPLEMENTATION_PLAN.md#p81)
+   **P81 verified locally:** the [five additive migrations](./IMPLEMENTATION_PLAN.md#p81)
    before readers, review controls, writes, reminders and downloads. Verify the
    default-off review switch, both reviewer paths, manual access removal and
-   ZIP failure with individual retry. On failure pause affected writes/downloads
-   and preserve revocation, live source checks, history and manual role controls.
+   ZIP failure with individual retry. Local disposable PostgreSQL and focused
+   browser checks passed. Beta/TestDB, hosted migration and owner UAT remain
+   separate. On failure pause affected writes/downloads and preserve revocation,
+   live source checks, history and manual role controls.
 
-   **P82 planning only:** backfill existing reservations and route every booking
+   **P82 verified locally, not hosted:** its migrations backfill existing reservations and route every booking
    through shared locks before enabling opt-in shared capacity or hire. Verify
    concurrent last-seat, approval and replan recovery. Pause new requests on
    failure; never revert to an exclusive-only writer over shared reservations.
