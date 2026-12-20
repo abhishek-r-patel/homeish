@@ -55,6 +55,8 @@ const FIXED_PATHS: Readonly<Record<string, string>> = {
   meeting_action_admin: '/admin/meetings/actions',
   community_admin: '/admin/community',
   committee_action_plan: '/action-plans',
+  committee_handover_gap: '/admin/society-profile',
+  committee_custody: '/admin/society-profile',
 };
 
 export function notificationPath(
@@ -64,6 +66,9 @@ export function notificationPath(
 ): string | null {
   if (entityType && FIXED_PATHS[entityType]) return FIXED_PATHS[entityType];
   if (!entityId || !isEntityId(entityId)) return null;
+  if (entityType === 'committee_handover') {
+    return `/admin/society-profile?handover=${encodeURIComponent(entityId)}`;
+  }
   const path = entityType ? ENTITY_PATHS[entityType] : undefined;
   return path ? `${path}/${encodeURIComponent(entityId)}` : null;
 }

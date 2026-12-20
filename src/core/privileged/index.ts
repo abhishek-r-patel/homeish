@@ -89,6 +89,7 @@ export { downloadDutyProofPrivileged } from './duty-files';
 export { runDutiesDailyTaskPrivileged } from './duties';
 export { sendNotificationPushesForRequest } from './notification-delivery';
 export { runStaffFollowupDailyTaskPrivileged } from './staff-followup';
+export { runCommitteeFollowupDailyTaskPrivileged } from './committee';
 export { runEventRemindersPrivileged } from './event';
 export {
   runNoticeAcknowledgementFollowupPrivileged,
