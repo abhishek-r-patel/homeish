@@ -1672,6 +1672,9 @@ How to read it:
 | `event` | `event:attend` | – | – | – | – | ✓ |
 | `event` | `event:list` | ✓ | ✓ | – | – | – |
 | `event` | `event:manage` | ✓ | ✓ | – | – | – |
+| `event` | `event:campaign:manage` | ✓ | – | – | – | – |
+| `event` | `event:campaign:own` | – | – | – | – | ✓ |
+| `event` | `event:campaign:summary` | ✓ | ✓ | – | – | ✓ |
 | `community` | `community:participate` | – | – | – | – | ✓ |
 | `community` | `community:moderate` | ✓ | – | – | – | – |
 | `language` | `language:read` | ✓ | ✓ | – | – | – |
