@@ -252,6 +252,60 @@ flowchart TD
 Until CI is green on the latest PR commit, report a change as "focused checks
 passed; full suite pending in CI", not as verified.
 
+### 2.2 Standard release sequence
+
+Owner-set procedure for every release (2026-12-22). Skip a step only when it is
+already completed and verified for the same commit and migration set. On any
+failure, stop and report the root cause before retrying.
+
+**Stage 1 – Beta**
+
+1. All required PR checks pass on the latest commit (§2.1).
+2. Apply all pending migrations to `homeish-testdb` (§3 testdb column).
+3. Merge the feature branch into `beta` and verify the deployment.
+4. Refresh the synthetic seed data in `homeish-testdb`:
+   `node scripts/with-env.mjs testdb node --use-system-ca scripts/demo-reset.mjs`
+   (dry run), then the same command with `--apply`.
+5. Verify database integrity (`npm run integrity:check:testdb`) and application
+   health (§6).
+
+**Stage 2 – Production preparation**
+
+1. Apply all pending migrations to `homeish-demo`:
+   `node scripts/with-env.mjs demo node scripts/db.mjs push --yes`.
+2. Verify migration parity (`db.mjs list` through the `testdb` and `demo`
+   profiles shows every repository migration applied and none extra) and
+   demo integrity (`node scripts/with-env.mjs demo node scripts/integrity-check.mjs`).
+3. Stop and tell the owner the release is ready for the `homeish-live`
+   migration.
+4. Wait for the owner to resume `homeish-live` in Supabase (rotating another
+   project under the free-plan active-project limit, AD-14) and confirm.
+5. Verify the production backup (§3 live column), then apply all pending
+   migrations to `homeish-live` only through the **Live Migrate** workflow.
+6. Verify production database integrity (the workflow's read-only checks).
+
+**Stage 3 – Main release**
+
+1. Merge `beta` into `main` through a pull request after all required checks
+   pass.
+2. Verify both the production (`homeish`) and public demo (`demo-homeish`)
+   deployments (§6).
+3. Refresh the synthetic seed data in `homeish-demo`:
+   `node scripts/with-env.mjs demo node --use-system-ca scripts/demo-reset.mjs --confirm-demo`
+   (dry run), then the same command with `--apply`.
+4. Verify application health, database integrity and synthetic data coverage
+   (both demo societies present with their expected flats and modules).
+5. Confirm that `beta`, `main` and the feature branch are in sync and that
+   every hosted database lists the same migrations as the repository.
+
+**Permanent rules**
+
+- `homeish-testdb` and `homeish-demo`: migrations and synthetic seed data.
+- `homeish-live`: migrations only. Never seed, reset, overwrite or delete
+  existing live society data as part of a release.
+- Always migrate a database before deploying application code that depends on
+  those migrations.
+
 ## 3. Database migrations
 
 Migrations live in `supabase/migrations`, are forward-only, and are never edited
