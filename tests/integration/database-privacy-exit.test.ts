@@ -376,6 +376,14 @@ describe.skipIf(!hasDatabase)('privacy and exit database contracts', () => {
         cases: unknown[];
       },
     ).toEqual({ cases: [], nominations: [] });
+    await database.asSuperuser((client) =>
+      client.query(
+        `update public.privacy_cases
+         set status='awaiting_nominee'
+         where society_id=$1 and id=$2`,
+        [society, privacyCase],
+      ),
+    );
     const nomination = (await call('resident', 'privacy_case_nominate', [
       society,
       privacyCase,
@@ -413,7 +421,7 @@ describe.skipIf(!hasDatabase)('privacy and exit database contracts', () => {
       privacyCase,
       'approved',
       'Protect the approved identity and keep it private.',
-      3,
+      2,
       crypto.randomUUID(),
     ]);
   });

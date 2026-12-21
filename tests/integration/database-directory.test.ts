@@ -263,10 +263,20 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
 
       await asUser('residentB', (client) =>
         client.query(
-          `select public.directory_set_visibility($1,true,true,true)`,
+          `select public.directory_set_visibility($1,true,true,false)`,
           [fixture.societyId],
         ),
       );
+      expect(
+        await dbError(
+          asUser('residentB', (client) =>
+            client.query(
+              `select public.directory_set_visibility($1,true,true,true)`,
+              [fixture.societyId],
+            ),
+          ),
+        ),
+      ).toMatchObject({ code: '22023' });
       const currentPreferences = await asUser('residentB', (client) =>
         client.query('select * from public.directory_my_preferences($1)', [
           fixture.societyId,
@@ -275,7 +285,7 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
       expect(currentPreferences.rows[0]).toMatchObject({
         name_visible: true,
         unit_visible: true,
-        phone_visible: true,
+        phone_visible: false,
       });
       const currentHouseholds = await asUser('residentA', (client) =>
         client.query('select * from public.directory_my_households($1)', [
@@ -297,7 +307,7 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
 
       await asUser('residentB', (client) =>
         client.query(
-          'select public.directory_set_visibility($1,true,false,true)',
+          'select public.directory_set_visibility($1,true,false,false)',
           [fixture.societyId],
         ),
       );
@@ -309,7 +319,7 @@ describe.skipIf(!hasDatabase)('database resident directory', () => {
 
       await asUser('residentB', (client) =>
         client.query(
-          `select public.directory_set_visibility($1,false,false,true)`,
+          `select public.directory_set_visibility($1,false,false,false)`,
           [fixture.societyId],
         ),
       );

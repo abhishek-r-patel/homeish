@@ -234,6 +234,8 @@ describe.skipIf(!hasDatabase)('event database foundation', () => {
       'event_campaign_disposition_save',
       'event_campaign_pledge_save',
       'event_campaign_publish',
+      'event_campaign_recognition_withdraw',
+      'event_campaign_recognitions_get',
       'event_campaign_refund_record',
       'event_campaign_save',
       'event_campaign_spend_link',
