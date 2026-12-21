@@ -8,7 +8,7 @@ import {
   type TestDatabase,
 } from './support/database';
 
-const ACTORS = ['admin', 'resident', 'guard'] as const;
+const ACTORS = ['admin', 'resident', 'neighbour', 'guard'] as const;
 type Actor = (typeof ACTORS)[number];
 
 describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
@@ -24,6 +24,7 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
   let periodId = '';
   let scheduleId = '';
   let preapprovalId = '';
+  let neighbourUnit = '';
 
   const user = (actor: Actor) => users.get(actor)!;
   const call = async (actor: Actor, name: string, args: unknown[]) => {
@@ -87,6 +88,13 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
           [society, user('admin')],
         )
       ).rows[0]!.id;
+      neighbourUnit = (
+        await client.query<{ id: string }>(
+          `insert into public.units(society_id,number,created_by)
+           values($1,'B-202',$2) returning id`,
+          [society, user('admin')],
+        )
+      ).rows[0]!.id;
       ownerLink = (
         await client.query<{ id: string }>(
           `insert into public.unit_occupants(
@@ -96,6 +104,13 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
           [society, unit, memberships.get('resident'), user('admin')],
         )
       ).rows[0]!.id;
+      await client.query(
+        `insert into public.unit_occupants(
+           society_id,unit_id,membership_id,relationship,is_primary,
+           status,created_by
+         ) values($1,$2,$3,'owner',true,'active',$4)`,
+        [society, neighbourUnit, memberships.get('neighbour'), user('admin')],
+      );
       guardId = (
         await client.query<{ id: string }>(
           `insert into public.guard_roster(
@@ -129,6 +144,12 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
          set adult_declared_at=now(),adult_declaration_version=1
          where id=$1`,
         [memberships.get('resident')],
+      );
+      await client.query(
+        `update public.memberships
+         set adult_declared_at=now(),adult_declaration_version=1
+         where id=$1`,
+        [memberships.get('neighbour')],
       );
     });
     localToday = await database.asSuperuser(async (client) => {
@@ -369,5 +390,70 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
         )
       ).code,
     ).toBe('23514');
+  });
+
+  it('revokes accepted adult-neighbour visits on declaration withdrawal', async () => {
+    const visit = await database.asSuperuser(
+      async (client) =>
+        (
+          await client.query<{ id: string }>(
+            `insert into public.away_visits(
+               society_id,schedule_id,period_id,unit_id,visit_kind,
+               target_membership_id,starts_at,ends_at,status,
+               created_by,client_request_id,request_id
+             ) values(
+               $1,$2,$3,$4,'neighbour',$5,now(),now()+interval '30 minutes',
+               'accepted',$6,$7,'synthetic-neighbour-visit'
+             ) returning id`,
+            [
+              society,
+              scheduleId,
+              periodId,
+              unit,
+              memberships.get('neighbour'),
+              user('resident'),
+              crypto.randomUUID(),
+            ],
+          )
+        ).rows[0]!.id,
+    );
+    await database.asSuperuser((client) =>
+      client.query(
+        `insert into public.away_invitations(
+           society_id,visit_id,token_hash,recipient_membership_id,status,
+           expires_at,created_by,request_id
+         ) values($1,$2,$3,$4,'claimed',now()+interval '30 minutes',$5,$6)`,
+        [
+          society,
+          visit,
+          'a'.repeat(64),
+          memberships.get('neighbour'),
+          user('resident'),
+          'synthetic-neighbour-invite',
+        ],
+      ),
+    );
+    await call('neighbour', 'membership_adult_declaration_set', [
+      society,
+      false,
+      1,
+      crypto.randomUUID(),
+      crypto.randomUUID(),
+    ]);
+    const revoked = await database.asSuperuser((client) =>
+      client.query<{ visit_status: string; invitation_status: string }>(
+        `select visit.status as visit_status, invitation.status as invitation_status
+         from public.away_visits as visit
+         join public.away_invitations as invitation
+           on invitation.society_id=visit.society_id
+          and invitation.visit_id=visit.id
+         where visit.id=$1`,
+        [visit],
+      ),
+    );
+    expect(revoked.rows[0]).toEqual({
+      visit_status: 'revoked',
+      invitation_status: 'withdrawn',
+    });
   });
 });

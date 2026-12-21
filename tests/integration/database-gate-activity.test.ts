@@ -28,6 +28,8 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
   let ownerLink = '';
   let guardId = '';
   let visitorId = '';
+  let rentalUnit = '';
+  let rentalOwner = '';
 
   const user = (actor: Actor) => users.get(actor)!;
   const call = async (actor: Actor, name: string, args: unknown[]) => {
@@ -109,6 +111,36 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
           [society, unit, memberships.get('owner'), user('admin')],
         )
       ).rows[0]!.id;
+      rentalUnit = (
+        await client.query<{ id: string }>(
+          `insert into public.units(society_id,number,created_by)
+           values($1,'B-202',$2) returning id`,
+          [society, user('admin')],
+        )
+      ).rows[0]!.id;
+      rentalOwner = (
+        await client.query<{ id: string }>(
+          `insert into public.unit_occupants(
+             society_id,unit_id,membership_id,relationship,is_primary,status,
+             started_at,created_by
+             ) values($1,$2,$3,'owner',false,'active',current_date-2,$4)
+           returning id`,
+          [society, rentalUnit, memberships.get('owner'), user('admin')],
+        )
+      ).rows[0]!.id;
+      await client.query(
+        `insert into public.unit_occupants(
+           society_id,unit_id,membership_id,relationship,is_primary,status,
+           started_at,created_by
+         ) values($1,$2,$3,'tenant',true,'active',current_date,$4)`,
+        [society, rentalUnit, memberships.get('other'), user('admin')],
+      );
+      await client.query(
+        `insert into public.unit_occupants(
+           society_id,unit_id,membership_id,relationship,status,started_at,created_by
+         ) values($1,$2,$3,'family','active',current_date,$4)`,
+        [society, rentalUnit, memberships.get('family'), user('admin')],
+      );
       await client.query(
         `insert into public.unit_occupants(
            society_id,unit_id,membership_id,relationship,status,started_at,created_by
@@ -179,7 +211,16 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
       0,
       crypto.randomUUID(),
     ]);
-    for (const actor of ['owner', 'family'] as const) {
+    await call('admin', 'owner_residence_decide', [
+      society,
+      rentalOwner,
+      'off_site',
+      new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10),
+      'Dated off-site owner evidence.',
+      0,
+      crypto.randomUUID(),
+    ]);
+    for (const actor of ['owner', 'family', 'other'] as const) {
       await call(actor, 'membership_adult_declaration_set', [
         society,
         true,
@@ -189,7 +230,7 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
       ]);
     }
     visitorId = await database.asSuperuser(async (client) => {
-      const happened = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      const happened = new Date(Date.now() - 36 * 60 * 60 * 1000);
       const row = (
         await client.query<{ id: string }>(
           `insert into public.visitor_entries(
@@ -375,6 +416,101 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
     ).toBe('40001');
   });
 
+  it('requires primary-tenant delegation for off-site owner sharing', async () => {
+    const adult = (await call('owner', 'membership_adult_declaration_get', [
+      society,
+    ])) as { version: number };
+    await call('owner', 'membership_adult_declaration_set', [
+      society,
+      true,
+      adult.version,
+      crypto.randomUUID(),
+      crypto.randomUUID(),
+    ]);
+    const candidates = (await call(
+      'other',
+      'gate_activity_delegation_candidates_get',
+      [society, rentalUnit],
+    )) as { membershipId: string }[];
+    expect(candidates.map(({ membershipId }) => membershipId)).toContain(
+      memberships.get('owner'),
+    );
+    const delegationRequest = crypto.randomUUID();
+    const delegation = (await call('other', 'gate_activity_delegation_save', [
+      society,
+      rentalUnit,
+      memberships.get('owner'),
+      true,
+      0,
+      delegationRequest,
+      crypto.randomUUID(),
+    ])) as string;
+    const localToday = await database.asSuperuser((client) =>
+      client.query<{ value: string }>(
+        'select private.housekeeping_local_date($1)::text as value',
+        [society],
+      ),
+    );
+    const share = (await call('owner', 'gate_activity_share_create', [
+      society,
+      rentalUnit,
+      memberships.get('family'),
+      localToday.rows[0]!.value,
+      localToday.rows[0]!.value,
+      crypto.randomUUID(),
+      crypto.randomUUID(),
+    ])) as string;
+    expect(share).toBeTruthy();
+    await call('other', 'gate_activity_delegation_save', [
+      society,
+      rentalUnit,
+      memberships.get('owner'),
+      false,
+      1,
+      crypto.randomUUID(),
+      delegation.toString(),
+    ]);
+    expect(
+      (
+        (await call('family', 'gate_activity_share_list', [society])) as {
+          id: string;
+          status: string;
+        }[]
+      ).find(({ id }) => id === share)?.status,
+    ).toBe('revoked');
+  });
+
+  it('keeps 101 tied facts stable across offset pages', async () => {
+    const occurredAt = new Date().toISOString();
+    await database.asSuperuser((client) =>
+      client.query(
+        `insert into public.gate_activity_events(
+           society_id,unit_id,source_kind,source_id,fact_key,fact_kind,
+           outcome,occurred_at
+         )
+         select $1,$2,'visitor',$3,'paging-' || value,'request',
+           'pending',$4::timestamptz
+         from generate_series(1,101) as value`,
+        [society, rentalUnit, visitorId, occurredAt],
+      ),
+    );
+    const read = async (offset: number) =>
+      (await call('admin', 'gate_activity_list', [
+        society,
+        rentalUnit,
+        new Date(Date.now() - 86400000).toISOString(),
+        new Date(Date.now() + 60000).toISOString(),
+        'visitor',
+        100,
+        offset,
+      ])) as { id: string }[];
+    const first = await read(0);
+    const second = await read(100);
+    expect(first).toHaveLength(100);
+    expect(second).toHaveLength(1);
+    expect(new Set([...first, ...second].map(({ id }) => id)).size).toBe(101);
+  });
+
   it('appends corrections and enforces bounded audited reports', async () => {
     const event = (
       (await call('owner', 'gate_activity_list', [
@@ -403,6 +539,16 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
     ]);
     const to = new Date().toISOString().slice(0, 10);
     const from = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
+    const reportRequest = crypto.randomUUID();
+    const report = await call('admin', 'gate_activity_report_rows', [
+      society,
+      'Investigate a reported gate fact.',
+      from,
+      to,
+      null,
+      reportRequest,
+    ]);
+    expect(report).toMatchObject({ rows: expect.any(Array) });
     expect(
       await call('admin', 'gate_activity_report_rows', [
         society,
@@ -410,9 +556,9 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
         from,
         to,
         null,
-        crypto.randomUUID(),
+        reportRequest,
       ]),
-    ).toMatchObject({ rows: expect.any(Array) });
+    ).toEqual(report);
     expect(
       (
         await dbError(

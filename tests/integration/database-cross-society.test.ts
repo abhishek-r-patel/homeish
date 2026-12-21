@@ -111,11 +111,18 @@ describe.skipIf(!hasDatabase)('cross-society RPC isolation', () => {
       expect(victim.requestId).toBeTruthy();
       const overrides: Record<string, string> = {
         'p_society_id uuid': `'${fixture.societyB}'::uuid`,
+        'p_unit_id uuid': 'gen_random_uuid()',
         'p_request_id uuid': `'${victim.requestId}'::uuid`,
         'p_phone text': `'${victim.phone}'`,
         'p_status text': "'in_progress'",
         'p_reason text': "'Synthetic outsider reason'",
         'p_rating integer': '5',
+        'p_from timestamp with time zone': "now() - interval '1 day'",
+        'p_to timestamp with time zone': 'now()',
+        'p_source_kind text': "'visitor'",
+        'p_limit integer': '10',
+        'p_offset integer': '0',
+        'p_days integer': '7',
       };
 
       expect(fixture.functions.length).toBeGreaterThan(20);

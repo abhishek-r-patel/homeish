@@ -21,6 +21,8 @@ describe.skipIf(!hasDatabase)(
     let foreignSociety = '';
     let unit = '';
     let ownerLink = '';
+    let selfOwnerLink = '';
+    let selfUnit = '';
 
     const user = (actor: Actor) => users.get(actor)!;
     const call = async (actor: Actor, name: string, args: unknown[]) => {
@@ -98,6 +100,22 @@ describe.skipIf(!hasDatabase)(
              status,created_by
            ) values($1,$2,$3,'owner',true,'active',$4) returning id`,
             [society, unit, memberships.get('owner'), user('admin')],
+          )
+        ).rows[0]!.id;
+        selfUnit = (
+          await client.query<{ id: string }>(
+            `insert into public.units(society_id,number,created_by)
+             values($1,'B-202',$2) returning id`,
+            [society, user('admin')],
+          )
+        ).rows[0]!.id;
+        selfOwnerLink = (
+          await client.query<{ id: string }>(
+            `insert into public.unit_occupants(
+               society_id,unit_id,membership_id,relationship,is_primary,status,
+               created_by
+             ) values($1,$2,$3,'owner',true,'active',$4) returning id`,
+            [society, selfUnit, memberships.get('admin'), user('admin')],
           )
         ).rows[0]!.id;
       });
@@ -211,6 +229,43 @@ describe.skipIf(!hasDatabase)(
           expect.objectContaining({ state: 'disputed', version: 3 }),
         ]),
       );
+    });
+
+    it('records an admin self-confirmation and its private audit outcome', async () => {
+      const effectiveOn = await database.asSuperuser((client) =>
+        client.query<{ value: string }>(
+          `select greatest(current_date, started_at)::text as value
+           from public.unit_occupants
+           where id=$1`,
+          [selfOwnerLink],
+        ),
+      );
+      await call('admin', 'owner_residence_decide', [
+        society,
+        selfOwnerLink,
+        'resident',
+        effectiveOn.rows[0]!.value,
+        null,
+        0,
+        crypto.randomUUID(),
+      ]);
+      const audit = await database.asSuperuser((client) =>
+        client.query<{ self_confirmed: boolean }>(
+          `select "after"->>'selfConfirmed' = 'true' as self_confirmed
+           from public.audit_logs
+           where society_id=$1
+             and action='privacy.owner_residence.decide'
+             and entity_id in (
+               select id::text
+               from public.owner_residence_decisions
+               where occupant_link_id=$2
+             )
+           order by created_at desc
+           limit 1`,
+          [society, selfOwnerLink],
+        ),
+      );
+      expect(audit.rows[0]?.self_confirmed).toBe(true);
     });
   },
 );

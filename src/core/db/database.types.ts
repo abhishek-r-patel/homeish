@@ -18823,6 +18823,98 @@ export type Database = {
           },
         ];
       };
+      gate_activity_delegations: {
+        Row: {
+          client_request_id: string;
+          created_at: string;
+          created_by: string;
+          id: string;
+          owner_membership_id: string;
+          request_id: string;
+          revoked_at: string | null;
+          revoked_by: string | null;
+          society_id: string;
+          status: string;
+          tenant_membership_id: string;
+          unit_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: string;
+          owner_membership_id: string;
+          request_id: string;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
+          society_id: string;
+          status?: string;
+          tenant_membership_id: string;
+          unit_id: string;
+          version?: number;
+        };
+        Update: {
+          client_request_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: string;
+          owner_membership_id?: string;
+          request_id?: string;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
+          society_id?: string;
+          status?: string;
+          tenant_membership_id?: string;
+          unit_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'gate_activity_delegations_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_delegations_owner_fkey';
+            columns: ['society_id', 'owner_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_delegations_revoked_by_fkey';
+            columns: ['revoked_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_delegations_society_id_fkey';
+            columns: ['society_id'];
+            isOneToOne: false;
+            referencedRelation: 'societies';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_delegations_tenant_fkey';
+            columns: ['society_id', 'tenant_membership_id'];
+            isOneToOne: false;
+            referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_delegations_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+        ];
+      };
       gate_activity_events: {
         Row: {
           actor_user_id: string | null;
@@ -18915,8 +19007,12 @@ export type Database = {
         Row: {
           client_request_id: string;
           created_at: string;
+          delegation_id: string | null;
           ends_on: string;
+          grantor_adult_version: number | null;
           grantor_membership_id: string;
+          grantor_occupant_id: string | null;
+          grantor_residence_version: number | null;
           id: string;
           recipient_membership_id: string;
           request_id: string;
@@ -18932,8 +19028,12 @@ export type Database = {
         Insert: {
           client_request_id: string;
           created_at?: string;
+          delegation_id?: string | null;
           ends_on: string;
+          grantor_adult_version?: number | null;
           grantor_membership_id: string;
+          grantor_occupant_id?: string | null;
+          grantor_residence_version?: number | null;
           id?: string;
           recipient_membership_id: string;
           request_id: string;
@@ -18948,8 +19048,12 @@ export type Database = {
         Update: {
           client_request_id?: string;
           created_at?: string;
+          delegation_id?: string | null;
           ends_on?: string;
+          grantor_adult_version?: number | null;
           grantor_membership_id?: string;
+          grantor_occupant_id?: string | null;
+          grantor_residence_version?: number | null;
           id?: string;
           recipient_membership_id?: string;
           request_id?: string;
@@ -18962,6 +19066,20 @@ export type Database = {
           version?: number;
         };
         Relationships: [
+          {
+            foreignKeyName: 'gate_activity_shares_delegation_fkey';
+            columns: ['society_id', 'delegation_id'];
+            isOneToOne: false;
+            referencedRelation: 'gate_activity_delegations';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'gate_activity_shares_grantor_occupant_fkey';
+            columns: ['society_id', 'grantor_occupant_id'];
+            isOneToOne: false;
+            referencedRelation: 'unit_occupants';
+            referencedColumns: ['society_id', 'id'];
+          },
           {
             foreignKeyName: 'gate_activity_shares_revoked_by_fkey';
             columns: ['revoked_by'];
@@ -19004,6 +19122,7 @@ export type Database = {
           actor_id: string;
           created_at: string;
           ends_on: string;
+          export_rows: Json | null;
           id: string;
           purpose: string;
           request_id: string;
@@ -19017,6 +19136,7 @@ export type Database = {
           actor_id: string;
           created_at?: string;
           ends_on: string;
+          export_rows?: Json | null;
           id?: string;
           purpose: string;
           request_id: string;
@@ -19029,6 +19149,7 @@ export type Database = {
           actor_id?: string;
           created_at?: string;
           ends_on?: string;
+          export_rows?: Json | null;
           id?: string;
           purpose?: string;
           request_id?: string;
@@ -45900,6 +46021,26 @@ export type Database = {
       };
       gate_activity_corrections_list: {
         Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      gate_activity_delegation_candidates_get: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      gate_activity_delegation_save: {
+        Args: {
+          p_active: boolean;
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_owner_membership_id: string;
+          p_request_id: string;
+          p_society_id: string;
+          p_unit_id: string;
+        };
+        Returns: string;
+      };
+      gate_activity_delegations_list: {
+        Args: { p_society_id: string };
         Returns: Json;
       };
       gate_activity_list: {
