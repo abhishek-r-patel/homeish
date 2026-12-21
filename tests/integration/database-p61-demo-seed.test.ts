@@ -21,6 +21,96 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         requestTrace: 'p61-seed-test',
       });
 
+      const expenseSettings = await database.asSuperuser((client) =>
+        client.query<{
+          thresholdPaise: number;
+          incomeAccountId: string | null;
+          developerManagedCount: number;
+          settingsAuditCount: number;
+        }>(`
+          select
+            private.expense_threshold(config.society_id)::integer as "thresholdPaise",
+            config.settings ->> 'billing_income_account_id' as "incomeAccountId",
+            (
+              select count(*)::integer
+              from public.module_setting_access as access
+              where access.society_id = config.society_id
+                and access.module_key = 'expense'
+                and access.setting_key in (
+                  'approval_threshold_paise',
+                  'billing_income_account_id'
+                )
+                and not access.admin_can_edit
+            ) as "developerManagedCount",
+            (
+              select count(*)::integer
+              from public.audit_logs as audit
+              where audit.society_id = config.society_id
+                and audit.action = 'expense.settings.update'
+            ) as "settingsAuditCount"
+          from public.module_configs as config
+          join public.societies as society on society.id = config.society_id
+          where society.slug = 'green-meadows'
+            and config.module_key = 'expense'
+        `),
+      );
+      expect(expenseSettings.rows).toEqual([
+        {
+          thresholdPaise: 5000000,
+          incomeAccountId: null,
+          developerManagedCount: 2,
+          settingsAuditCount: 0,
+        },
+      ]);
+
+      const amenitySettings = await database.asSuperuser((client) =>
+        client.query<{
+          equipmentHireEnabled: boolean;
+          damageMode: string;
+          settingsAuditCount: number;
+          paidReservationCount: number;
+          standaloneHireCount: number;
+        }>(`
+          select
+            coalesce((config.settings ->> 'equipment_hire_enabled')::boolean, false)
+              as "equipmentHireEnabled",
+            coalesce(config.settings ->> 'damage_mode', 'deposit_first') as "damageMode",
+            (
+              select count(*)::integer
+              from public.audit_logs as audit
+              where audit.society_id = config.society_id
+                and audit.action = 'amenity.facility_settings.update'
+            ) as "settingsAuditCount",
+            (
+              select count(*)::integer
+              from public.amenity_equipment_reservations as reservation
+              join public.amenity_equipment as equipment
+                on equipment.society_id = reservation.society_id
+                and equipment.id = reservation.equipment_id
+              where reservation.society_id = config.society_id
+                and (equipment.fee_paise > 0 or equipment.deposit_paise > 0)
+            ) as "paidReservationCount",
+            (
+              select count(*)::integer
+              from public.amenity_equipment_hires as hire
+              where hire.society_id = config.society_id
+            ) as "standaloneHireCount"
+          from public.module_configs as config
+          join public.societies as society on society.id = config.society_id
+          where society.slug = 'green-meadows'
+            and config.module_key = 'amenity'
+        `),
+      );
+      expect(amenitySettings.rows).toEqual([
+        {
+          equipmentHireEnabled: false,
+          damageMode: 'deposit_first',
+          settingsAuditCount: 0,
+          paidReservationCount: 0,
+          standaloneHireCount: 0,
+        },
+      ]);
+
       const plans = await database.asSuperuser((client) =>
         client.query<{ slug: string; plan: string | null }>(
           `select slug, plan from public.societies where is_demo order by slug`,
