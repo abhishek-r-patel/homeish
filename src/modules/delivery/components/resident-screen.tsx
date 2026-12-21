@@ -4,6 +4,7 @@ import {
   collectDeliveryAction,
   preAnnounceDeliveryAction,
   respondToDeliveryAction,
+  respondToAwayDeliveryAction,
   setDeliveryPreferenceAction,
 } from '@/app/(resident)/deliveries/actions';
 import { Card } from '@/components/ui/record-display';
@@ -15,6 +16,7 @@ import { DeliveryActionForm } from '@/modules/delivery/components/action-form';
 import { DeliveryRealtimeRefresh } from '@/modules/delivery/components/realtime-refresh';
 import { HouseholdPackage } from '@/modules/delivery/components/household-package';
 import { isDeliveryAwaitingResidentResponse } from '@/modules/delivery/presentation';
+import { getAwayHomeStatus } from '@/core/away/operations';
 import {
   getDeliveryPreference,
   getDeliveryCustodyState,
@@ -68,6 +70,15 @@ export async function ResidentDeliveriesScreen() {
   );
   const waiting = entries.filter(isDeliveryAwaitingResidentResponse);
   const custody = await getDeliveryCustodyState();
+  const awayUnitIds = new Set(
+    (
+      await Promise.all(
+        units.map(async (unit) =>
+          (await getAwayHomeStatus([unit.id])).current ? unit.id : null,
+        ),
+      )
+    ).filter((id): id is string => id !== null),
+  );
   const packages = custody.cutoverAt ? await listHouseholdPackages() : [];
   const responseOptions = [
     { decision: 'allowed', label: t('Send Inside') },
@@ -76,6 +87,17 @@ export async function ResidentDeliveriesScreen() {
       : []),
     { decision: 'denied', label: t('Deny / Return') },
   ] as const;
+  const awayResponseOptions = (deliveryType: string) =>
+    [
+      ...(deliveryType === 'food' || deliveryType === 'grocery'
+        ? [{ decision: 'allowed', label: t('Allow This Delivery') }]
+        : []),
+      { decision: 'wait', label: t('Wait While Courier Holds It') },
+      ...(custody.cutoverAt
+        ? [{ decision: 'desk', label: t('Receive at Verified Desk') }]
+        : []),
+      { decision: 'return', label: t('Ask Courier to Return') },
+    ] as const;
 
   return (
     <section className="grid gap-space-5">
@@ -366,9 +388,16 @@ export async function ResidentDeliveriesScreen() {
                 </div>
                 {approverUnitIds.has(entry.unit_id) ? (
                   <div className="flex flex-wrap gap-space-2">
-                    {responseOptions.map(({ decision, label }) => (
+                    {(awayUnitIds.has(entry.unit_id)
+                      ? awayResponseOptions(entry.delivery_type)
+                      : responseOptions
+                    ).map(({ decision, label }) => (
                       <DeliveryActionForm
-                        action={respondToDeliveryAction}
+                        action={
+                          awayUnitIds.has(entry.unit_id)
+                            ? respondToAwayDeliveryAction
+                            : respondToDeliveryAction
+                        }
                         className="inline"
                         key={decision}
                       >

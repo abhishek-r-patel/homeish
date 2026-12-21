@@ -8,10 +8,81 @@ import { AwayScheduleControls } from '@/components/away/schedule';
 import { AwayVisitControls } from '@/components/away/visits';
 import { AwayRequestControls } from '@/components/away/requests';
 import { AwaySettingsControls } from '@/components/away/settings';
+import { AwayScheduleReviewControls } from '@/components/away/review';
+import { AwayNeighbourInvitationControls } from '@/components/away/invitation';
 
 const action: ModuleFormAction = async () => ({
   ok: true,
   message: 'Synthetic Away action saved. Nothing left this fixture.',
+});
+const reviewAction: ModuleFormAction = async () => ({
+  ok: true,
+  message: 'Synthetic exact Away review is ready.',
+  data: {
+    periods: [
+      {
+        startsAt: '2027-01-20T09:00:00+05:30',
+        endsAt: '2027-01-22T18:00:00+05:30',
+      },
+    ],
+    existingPeriods: [],
+    continuousDays: 2.38,
+    proposedDays: 2.38,
+    requiresExtension: false,
+    current: false,
+    nextStart: '2027-01-20T09:00:00+05:30',
+    sources: {
+      visitorPasses: 1,
+      frequentVisitors: 0,
+      pendingDeliveries: 1,
+    },
+    sourceOptions: {
+      visitorPasses: [
+        {
+          id: 'f0000000-0000-4000-8000-000000001108',
+          name: 'Synthetic guest',
+          startsAt: '2027-01-20T08:00:00+05:30',
+          endsAt: '2027-01-21T20:00:00+05:30',
+        },
+      ],
+      frequentVisitors: [],
+      workerPasses: [],
+      pendingDeliveries: [
+        {
+          id: 'f0000000-0000-4000-8000-000000001109',
+          name: 'Synthetic courier',
+          deliveryType: 'parcel',
+          respondBy: '2027-01-20T10:00:00+05:30',
+        },
+      ],
+    },
+    sourceVersions: {},
+    fingerprint: '0123456789abcdef0123456789abcdef',
+  },
+});
+const returnReviewAction: ModuleFormAction = async () => ({
+  ok: true,
+  data: {
+    currentPeriods: [
+      {
+        id: 'f0000000-0000-4000-8000-000000001103',
+        scheduleId: 'f0000000-0000-4000-8000-000000001102',
+        startsAt: '2027-01-20T09:00:00+05:30',
+        endsAt: '2027-01-22T18:00:00+05:30',
+        version: 1,
+      },
+    ],
+    nextStart: null,
+    fingerprint: '0123456789abcdef0123456789abcdef',
+  },
+});
+const privateInvitationAction: ModuleFormAction = async () => ({
+  ok: true,
+  message: 'Synthetic private neighbour invitation created.',
+  data: {
+    invitationId: 'f0000000-0000-4000-8000-000000001110',
+    secret: 'synthetic-neighbour-secret',
+  },
 });
 const unitId = 'f0000000-0000-4000-8000-000000001101';
 const schedules = [
@@ -80,8 +151,18 @@ export default function AwayFixturePage() {
             unitId={unitId}
             timeZone="Asia/Kolkata"
             schedules={schedules}
+            reviewAction={reviewAction}
             saveAction={action}
             cancelAction={action}
+            returnAction={action}
+          />
+          <AwayScheduleReviewControls
+            unitId={unitId}
+            timeZone="Asia/Kolkata"
+            schedules={schedules}
+            reviewEditAction={reviewAction}
+            saveEditAction={action}
+            reviewReturnAction={returnReviewAction}
             returnAction={action}
           />
           <AwayVisitControls
@@ -120,9 +201,18 @@ export default function AwayFixturePage() {
               passes: [],
             }}
             saveAction={action}
+            saveBatchAction={action}
             revokeAction={action}
             confirmPrivacyAction={action}
             issueInvitationAction={action}
+          />
+          <AwayNeighbourInvitationControls
+            timeZone="Asia/Kolkata"
+            schedules={schedules}
+            invitations={[]}
+            issueAction={privateInvitationAction}
+            claimAction={action}
+            confirmAction={action}
           />
         </>
       )}

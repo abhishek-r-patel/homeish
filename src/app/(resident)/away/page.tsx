@@ -2,11 +2,14 @@
 import { ErrorPanel } from '@/components/ui/feedback';
 import { AwayScheduleControls } from '@/components/away/schedule';
 import { AwayVisitControls } from '@/components/away/visits';
+import { AwayScheduleReviewControls } from '@/components/away/review';
+import { AwayNeighbourInvitationControls } from '@/components/away/invitation';
 import { getAwaySchedules, getAwaySettings } from '@/core/away/operations';
 import {
   getAwayPendingRequests,
   getAwayVisitCandidates,
   getAwayVisits,
+  getAwayNeighbourInvitations,
 } from '@/core/away/visits';
 import { AwayRequestControls } from '@/components/away/requests';
 import { getResidentFlatOptions } from '@/core/home/workspace-operations';
@@ -22,6 +25,15 @@ import {
   saveAwayVisitAction,
   respondAwayHelperAction,
   confirmAwayVisitPrivacyAction,
+  reviewAwayScheduleAction,
+  reviewAwayScheduleEditAction,
+  saveAwayScheduleEditAction,
+  reviewAwayFlatReturnAction,
+  returnFromAllAwayAction,
+  issueAwayNeighbourInvitationAction,
+  claimAwayNeighbourInvitationAction,
+  confirmAwayNeighbourInvitationAction,
+  saveAwayVisitBatchAction,
 } from './actions';
 
 export const metadata = {
@@ -79,12 +91,14 @@ export default async function AwayPage({
       cause: society.error,
     });
   }
-  const [schedules, visits, candidates, pendingRequests] = await Promise.all([
-    getAwaySchedules(unitId),
-    getAwayVisits(unitId),
-    getAwayVisitCandidates(unitId),
-    getAwayPendingRequests(),
-  ]);
+  const [schedules, visits, candidates, pendingRequests, neighbourInvitations] =
+    await Promise.all([
+      getAwaySchedules(unitId),
+      getAwayVisits(unitId),
+      getAwayVisitCandidates(unitId),
+      getAwayPendingRequests(),
+      getAwayNeighbourInvitations(unitId),
+    ]);
   return (
     <section className="grid gap-space-5">
       <header>
@@ -103,9 +117,19 @@ export default async function AwayPage({
         unitId={unitId}
         timeZone={society.data.timezone}
         schedules={schedules}
+        reviewAction={reviewAwayScheduleAction}
         saveAction={saveAwayScheduleAction}
         cancelAction={cancelAwayScheduleAction}
         returnAction={returnFromAwayAction}
+      />
+      <AwayScheduleReviewControls
+        unitId={unitId}
+        timeZone={society.data.timezone}
+        schedules={schedules}
+        reviewEditAction={reviewAwayScheduleEditAction}
+        saveEditAction={saveAwayScheduleEditAction}
+        reviewReturnAction={reviewAwayFlatReturnAction}
+        returnAction={returnFromAllAwayAction}
       />
       <AwayVisitControls
         timeZone={society.data.timezone}
@@ -113,9 +137,18 @@ export default async function AwayPage({
         visits={visits}
         candidates={candidates}
         saveAction={saveAwayVisitAction}
+        saveBatchAction={saveAwayVisitBatchAction}
         revokeAction={revokeAwayVisitAction}
         confirmPrivacyAction={confirmAwayVisitPrivacyAction}
         issueInvitationAction={issueAwayInvitationAction}
+      />
+      <AwayNeighbourInvitationControls
+        timeZone={society.data.timezone}
+        schedules={schedules}
+        invitations={neighbourInvitations}
+        issueAction={issueAwayNeighbourInvitationAction}
+        claimAction={claimAwayNeighbourInvitationAction}
+        confirmAction={confirmAwayNeighbourInvitationAction}
       />
     </section>
   );

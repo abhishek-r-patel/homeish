@@ -17,6 +17,7 @@ import {
   requestDeliveryDisposal,
   requestDeliveryReturn,
   respondToDelivery,
+  respondToAwayDelivery,
   setDeliveryPreference,
   setDeliveryHelperWindow,
 } from '@/modules/delivery/server/operations';
@@ -38,6 +39,20 @@ export async function respondToDeliveryAction(formData: FormData) {
     revalidatePath('/guard/deliveries');
     revalidatePath('/admin/deliveries');
     return 'Your delivery response was recorded.';
+  });
+}
+
+export async function respondToAwayDeliveryAction(formData: FormData) {
+  return runServerAction('away.delivery.respond', async (requestId) => {
+    await respondToAwayDelivery(
+      value(formData, 'entryId'),
+      value(formData, 'decision'),
+      requestId,
+    );
+    revalidatePath('/deliveries');
+    revalidatePath('/guard/deliveries');
+    revalidatePath('/admin/deliveries');
+    return 'Your Away delivery decision was recorded.';
   });
 }
 
