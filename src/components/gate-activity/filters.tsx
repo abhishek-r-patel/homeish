@@ -4,6 +4,7 @@ import { SelectInput } from '@/components/ui/select-input';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/record-display';
 import { useUiTranslator } from '@/components/ui/language';
+import Link from 'next/link';
 
 export function GateActivityFilters({
   unitOptions,
@@ -59,5 +60,50 @@ export function GateActivityFilters({
         <Button type="submit">{t('Apply Filters')}</Button>
       </form>
     </Card>
+  );
+}
+
+export function GateActivityPagination({
+  offset,
+  hasNext,
+  selectedUnit,
+  days,
+  sourceKind,
+}: {
+  offset: number;
+  hasNext: boolean;
+  selectedUnit: string | null;
+  days: number;
+  sourceKind: string | null;
+}) {
+  const { translate: t } = useUiTranslator();
+  const query = (nextOffset: number) => {
+    const params = new URLSearchParams({
+      days: String(days),
+      offset: String(nextOffset),
+    });
+    if (selectedUnit) params.set('unit', selectedUnit);
+    if (sourceKind) params.set('source', sourceKind);
+    return `?${params.toString()}`;
+  };
+  return (
+    <nav aria-label={t('Gate activity pages')} className="flex gap-space-3">
+      {offset > 0 ? (
+        <Link
+          className="min-h-12 content-center text-brand underline"
+          href={query(Math.max(0, offset - 100))}
+        >
+          {t('Previous 100')}
+        </Link>
+      ) : null}
+      {hasNext ? (
+        <Link
+          className="min-h-12 content-center text-brand underline"
+          href={query(offset + 100)}
+        >
+          {t('Next 100')}
+        </Link>
+      ) : null}
+    </nav>
   );
 }

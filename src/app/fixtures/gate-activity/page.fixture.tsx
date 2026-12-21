@@ -5,6 +5,8 @@ import { Banner } from '@/components/ui/feedback';
 import { SelectInput } from '@/components/ui/select-input';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { GateActivityTimeline } from '@/components/gate-activity/timeline';
+import { GateActivityPagination } from '@/components/gate-activity/filters';
+import { GateDelegationControls } from '@/components/toolkit/owner-residence';
 import { GateSharingControls } from '@/components/gate-activity/sharing';
 import { GateCorrectionControls } from '@/components/gate-activity/corrections';
 import { GateActivityReports } from '@/components/gate-activity/reports';
@@ -108,20 +110,41 @@ export default function GateActivityFixturePage() {
         corrections={[correction]}
         flagAction={role === 'resident' ? syntheticAction : undefined}
       />
+      <GateActivityPagination
+        offset={0}
+        hasNext
+        selectedUnit={unit}
+        days={30}
+        sourceKind={null}
+      />
       {role === 'resident' ? (
-        <GateSharingControls
-          unitId={unit}
-          candidates={[
-            {
-              membershipId: share.recipientMembershipId,
-              name: share.recipientName,
-              relationship: 'family',
-            },
-          ]}
-          shares={[share]}
-          createAction={syntheticAction}
-          revokeAction={syntheticAction}
-        />
+        <>
+          <GateDelegationControls
+            unitId="f0000000-0000-4000-8000-000000000919"
+            unitNumber="B-202"
+            candidates={[
+              {
+                membershipId: 'f0000000-0000-4000-8000-000000000920',
+                name: 'Synthetic off-site owner',
+              },
+            ]}
+            delegations={[]}
+            action={syntheticAction}
+          />
+          <GateSharingControls
+            unitId={unit}
+            candidates={[
+              {
+                membershipId: share.recipientMembershipId,
+                name: share.recipientName,
+                relationship: 'family',
+              },
+            ]}
+            shares={[share]}
+            createAction={syntheticAction}
+            revokeAction={syntheticAction}
+          />
+        </>
       ) : (
         <>
           <GateCorrectionControls

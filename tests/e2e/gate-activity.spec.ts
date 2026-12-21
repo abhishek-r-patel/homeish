@@ -10,6 +10,10 @@ test('resident gate facts keep decisions and movements separate', async ({
   await expect(page.getByText('Gate Activity Timeline')).toBeVisible();
   await expect(page.getByText(/visitor · entered · entered/)).toBeVisible();
   await expect(page.getByText('Share Earlier Flat Activity')).toBeVisible();
+  await expect(
+    page.getByText('Delegated Gate History for B-202'),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Next 100' })).toBeVisible();
   const results = await new AxeBuilder({ page })
     .disableRules(['color-contrast'])
     .analyze();

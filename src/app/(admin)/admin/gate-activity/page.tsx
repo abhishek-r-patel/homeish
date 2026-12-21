@@ -1,5 +1,8 @@
 // Show society-wide gate facts, corrections and bounded audited comparison tools.
-import { GateActivityFilters } from '@/components/gate-activity/filters';
+import {
+  GateActivityFilters,
+  GateActivityPagination,
+} from '@/components/gate-activity/filters';
 import { GateActivityTimeline } from '@/components/gate-activity/timeline';
 import { GateCorrectionControls } from '@/components/gate-activity/corrections';
 import { GateActivityReports } from '@/components/gate-activity/reports';
@@ -27,6 +30,7 @@ export default async function AdminGateActivityPage({
     unit?: string | string[];
     days?: string | string[];
     source?: string | string[];
+    offset?: string | string[];
   }>;
 }) {
   const params = await searchParams;
@@ -58,6 +62,10 @@ export default async function AdminGateActivityPage({
       : null;
   const to = new Date();
   const from = new Date(to.getTime() - days * 24 * 60 * 60 * 1000);
+  const offset = Math.min(
+    10_000,
+    Math.max(0, Math.floor(Number(params.offset ?? 0)) || 0),
+  );
   const [events, corrections, summary, reportPreference] = await Promise.all([
     getGateActivity({
       unitId: requestedUnit,
@@ -65,7 +73,7 @@ export default async function AdminGateActivityPage({
       to: to.toISOString(),
       sourceKind: source,
       limit: 100,
-      offset: 0,
+      offset,
     }),
     getGateCorrections(requestedUnit),
     getGateSummary({
@@ -100,6 +108,13 @@ export default async function AdminGateActivityPage({
         action={decideGateCorrectionAction}
       />
       <GateActivityTimeline events={events} corrections={corrections} />
+      <GateActivityPagination
+        offset={offset}
+        hasNext={events.length === 100}
+        selectedUnit={requestedUnit}
+        days={days}
+        sourceKind={source}
+      />
     </section>
   );
 }

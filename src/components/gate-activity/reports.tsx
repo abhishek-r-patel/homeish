@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/module-action-form';
 import { gateReportPreferenceInputSchema } from '@/core/gate-activity/schemas';
 import { useUiTranslator } from '@/components/ui/language';
+import { ComparisonChart } from '@/components/ui/charts';
 
 type GateSummary = z.infer<typeof gateSummarySchema>;
 
@@ -59,6 +60,9 @@ export function GateActivityReports({
                 {summary[period].unanswered} {t('unanswered')}
               </dd>
               <dd>
+                {summary[period].notRecorded} {t('not recorded movements')}
+              </dd>
+              <dd>
                 {t('Mean decision')}:{' '}
                 {summary[period].meanDecisionMinutes ?? t('Not available')}{' '}
                 {t('minutes')}
@@ -66,6 +70,52 @@ export function GateActivityReports({
             </div>
           ))}
         </dl>
+        <div className="grid gap-space-4">
+          <div>
+            <h3 className="text-body-strong">{t('By category')}</h3>
+            <ComparisonChart
+              billedLabel={t('Previous')}
+              collectedLabel={t('Current')}
+              label={t('Gate activity by category')}
+              points={summary.bySource.map((row) => ({
+                label: t(row.label),
+                billed: row.previous,
+                collected: row.current,
+              }))}
+              value={(count) => String(count)}
+            />
+            <ul className="sr-only">
+              {summary.bySource.map((row) => (
+                <li key={row.label}>
+                  {t(row.label)}: {row.current} {t('current')}, {row.previous}{' '}
+                  {t('previous')}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-body-strong">{t('By identified gate')}</h3>
+            <ComparisonChart
+              billedLabel={t('Previous')}
+              collectedLabel={t('Current')}
+              label={t('Gate activity by identified guard')}
+              points={summary.byGuard.map((row) => ({
+                label: row.label,
+                billed: row.previous,
+                collected: row.current,
+              }))}
+              value={(count) => String(count)}
+            />
+            <ul className="sr-only">
+              {summary.byGuard.map((row) => (
+                <li key={row.label}>
+                  {row.label}: {row.current} {t('current')}, {row.previous}{' '}
+                  {t('previous')}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </Card>
       {allowExport ? (
         <Card title={t('Audited Gate Event CSV')}>

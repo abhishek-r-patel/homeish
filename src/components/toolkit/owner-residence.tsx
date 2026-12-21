@@ -19,11 +19,16 @@ import {
   type AdultDeclaration,
   type OwnerResidenceLink,
 } from '@/core/schemas/household-eligibility';
+import {
+  gateDelegationInputSchema,
+  type GateActivityDelegation,
+} from '@/core/gate-activity/schemas';
 
 export type OwnerResidenceProfileActions = {
   saveAdult: ModuleFormAction;
   submitResidence: ModuleFormAction;
   reportResidence: ModuleFormAction;
+  saveDelegation: ModuleFormAction;
 };
 
 export function OwnerResidenceProfileControls({
@@ -222,6 +227,91 @@ export function UnitOwnerResidenceControls({
         ))
       ) : (
         <p>{t('No active owner links need review.')}</p>
+      )}
+    </Card>
+  );
+}
+
+export function GateDelegationControls({
+  unitId,
+  unitNumber,
+  candidates,
+  delegations,
+  action,
+}: {
+  unitId: string;
+  unitNumber: string;
+  candidates: readonly {
+    membershipId: string;
+    name: string | null;
+  }[];
+  delegations: readonly GateActivityDelegation[];
+  action: ModuleFormAction;
+}) {
+  const { translate: t } = useUiTranslator();
+  const id = useId();
+  const unitDelegations = delegations.filter(
+    (delegation) => delegation.unitId === unitId,
+  );
+  return (
+    <Card
+      title={t('Delegated Gate History for {unit}', { unit: unitNumber })}
+      description={t(
+        'A current primary tenant may delegate bounded history sharing to a verified off-site owner. Revocation ends every share created from that authority.',
+      )}
+    >
+      {candidates.length ? (
+        <ModuleActionForm
+          action={action}
+          idempotent
+          submitLabel={t('Delegate Gate History')}
+          input={(form, clientRequestId) =>
+            gateDelegationInputSchema.parse({
+              unitId,
+              ownerMembershipId: form.get('ownerMembershipId'),
+              active: true,
+              expectedVersion: 0,
+              clientRequestId,
+            })
+          }
+        >
+          <SelectInput
+            id={`${id}-owner-${unitId}`}
+            name="ownerMembershipId"
+            label={t('Verified off-site owner')}
+            options={candidates.map((candidate) => ({
+              value: candidate.membershipId,
+              label: candidate.name ?? t('Owner'),
+            }))}
+            required
+          />
+        </ModuleActionForm>
+      ) : (
+        <p>{t('No verified off-site owner needs delegation.')}</p>
+      )}
+      {unitDelegations.map((delegation) =>
+        delegation.status === 'active' ? (
+          <ModuleActionForm
+            key={delegation.id}
+            action={action}
+            submitLabel={t('Revoke Gate History Delegation')}
+            input={(form, clientRequestId) =>
+              gateDelegationInputSchema.parse({
+                unitId,
+                ownerMembershipId: delegation.ownerMembershipId,
+                active: false,
+                expectedVersion: delegation.version,
+                clientRequestId,
+              })
+            }
+          >
+            <p className="text-caption text-ink-muted">
+              {t('Delegated to {name}', {
+                name: delegation.ownerName ?? t('Owner'),
+              })}
+            </p>
+          </ModuleActionForm>
+        ) : null,
       )}
     </Card>
   );

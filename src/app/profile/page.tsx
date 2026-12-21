@@ -16,7 +16,15 @@ import { buildRequestContext } from '@/core/tenancy/request-context';
 import {
   getOwnAdultDeclaration,
   getOwnOwnerResidenceLinks,
+  getHouseholdFlatEligibility,
 } from '@/core/toolkit/household-eligibility';
+import {
+  getGateDelegationCandidates,
+  getGateDelegations,
+  getGateShareCandidates,
+  getGateShares,
+} from '@/core/gate-activity/sharing';
+import { getResidentFlatOptions } from '@/core/home/workspace-operations';
 
 export const metadata = {
   title: 'Profile | Homeish',
@@ -56,6 +64,7 @@ export default async function ProfilePage() {
     memberDirectory,
     adultDeclaration,
     ownerResidence,
+    gateProfileUnits,
   ] = context.roles.includes('resident')
     ? await Promise.all([
         getOwnPrivacyWorkspace(),
@@ -63,8 +72,40 @@ export default async function ProfilePage() {
         listSocietyMembers(),
         getOwnAdultDeclaration(),
         getOwnOwnerResidenceLinks(),
+        (async () => {
+          const [flats, delegations, shares] = await Promise.all([
+            getResidentFlatOptions(context, context.societyId!),
+            getGateDelegations(),
+            getGateShares(),
+          ]);
+          return Promise.all(
+            flats
+              .filter((flat) => flat.unit_id !== null)
+              .map(async (flat) => {
+                const eligibility = await getHouseholdFlatEligibility(
+                  flat.unit_id!,
+                );
+                const [shareCandidates, delegationCandidates] =
+                  await Promise.all([
+                    eligibility?.canShare
+                      ? getGateShareCandidates(flat.unit_id!)
+                      : Promise.resolve([]),
+                    eligibility?.canDelegate
+                      ? getGateDelegationCandidates(flat.unit_id!)
+                      : Promise.resolve([]),
+                  ]);
+                return {
+                  unitId: flat.unit_id!,
+                  unitNumber: flat.label,
+                  eligibility,
+                  shareCandidates,
+                  delegationCandidates,
+                };
+              }),
+          ).then((units) => ({ units, delegations, shares }));
+        })(),
       ])
-    : [undefined, [], null, undefined, []];
+    : [undefined, [], null, undefined, [], undefined];
   return (
     <LanguageProvider
       hindiEnabled={profile.isHindiEnabled}
@@ -78,6 +119,7 @@ export default async function ProfilePage() {
         reviewers={memberDirectory?.members}
         adultDeclaration={adultDeclaration}
         ownerResidence={ownerResidence}
+        gateProfile={gateProfileUnits}
       />
     </LanguageProvider>
   );

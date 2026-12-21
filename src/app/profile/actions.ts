@@ -30,6 +30,7 @@ import {
   saveAdultDeclaration,
   submitOwnerResidence,
 } from '@/core/toolkit/household-eligibility';
+import { saveGateDelegation } from '@/core/gate-activity/sharing';
 
 export async function updateProfileAction(formData: FormData) {
   return runServerAction('profile.update', async () => {
@@ -154,5 +155,12 @@ export async function reportOwnerResidenceAction(formData: FormData) {
       requestId,
     ),
     message: 'Residence access paused for admin resolution.',
+  }));
+}
+
+export async function saveGateDelegationAction(formData: FormData) {
+  return runServerAction('/profile', async (requestId) => ({
+    data: await saveGateDelegation(readModuleActionInput(formData), requestId),
+    message: 'Verified gate-history delegation saved for this rental.',
   }));
 }

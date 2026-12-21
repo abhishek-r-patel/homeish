@@ -22,6 +22,9 @@ export const HI_ADMIN: Readonly<Record<string, string>> = {
   'Revocation takes effect on the next read.':
     'निरस्तीकरण अगली पढ़ाई से लागू होता है।',
   'No earlier gate activity is shared.': 'कोई पुरानी गेट गतिविधि साझा नहीं है।',
+  'Gate activity pages': 'गेट गतिविधि पृष्ठ',
+  'Previous 100': 'पिछले 100',
+  'Next 100': 'अगले 100',
   'Gate Activity Timeline': 'गेट गतिविधि टाइमलाइन',
   'Gate Activity Filters': 'गेट गतिविधि फ़िल्टर',
   'Local window': 'स्थानीय अवधि',
@@ -34,6 +37,11 @@ export const HI_ADMIN: Readonly<Record<string, string>> = {
   'recorded entries': 'दर्ज प्रवेश',
   refusals: 'अस्वीकृतियाँ',
   unanswered: 'अनुत्तरित',
+  'not recorded movements': 'दर्ज न की गई गतिविधियां',
+  'By category': 'श्रेणी के अनुसार',
+  'Gate activity by category': 'श्रेणी के अनुसार गेट गतिविधि',
+  'By identified gate': 'पहचाने गए गेट के अनुसार',
+  'Gate activity by identified guard': 'पहचाने गए गार्ड के अनुसार गेट गतिविधि',
   'Mean decision': 'औसत निर्णय',
   'Audited Gate Event CSV': 'लेखा-परीक्षित गेट घटना CSV',
   'First local date': 'पहली स्थानीय तारीख',
@@ -73,6 +81,15 @@ export const HI_ADMIN: Readonly<Record<string, string>> = {
   'Reason for immediate pause': 'तत्काल रोक का कारण',
   'No active owner links for this membership.':
     'इस सदस्यता के लिए कोई सक्रिय मालिक लिंक नहीं है।',
+  'Delegated Gate History for {unit}': '{unit} के लिए सौंपा गेट इतिहास',
+  'A current primary tenant may delegate bounded history sharing to a verified off-site owner. Revocation ends every share created from that authority.':
+    'वर्तमान मुख्य किरायेदार सत्यापित बाहरी मालिक को सीमित इतिहास साझा करने का अधिकार दे सकता है। निरस्तीकरण इस अधिकार से बनी हर साझेदारी समाप्त करता है।',
+  'Delegate Gate History': 'गेट इतिहास सौंपें',
+  'Verified off-site owner': 'सत्यापित बाहरी मालिक',
+  'No verified off-site owner needs delegation.':
+    'किसी सत्यापित बाहरी मालिक को सौंपने की आवश्यकता नहीं है।',
+  'Revoke Gate History Delegation': 'गेट इतिहास सौंपना निरस्त करें',
+  'Delegated to {name}': '{name} को सौंपा गया',
   'Owner Residence Review': 'मालिक निवास समीक्षा',
   'Confirm a dated owner decision without treating ownership as title, vacancy or tenancy proof.':
     'मालिकाना को स्वामित्व, रिक्तता या किरायेदारी प्रमाण माने बिना दिनांकित निर्णय पुष्टि करें।',

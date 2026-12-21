@@ -1,6 +1,9 @@
 // Show one resident's eligible flat gate activity and bounded family sharing.
 import { ErrorPanel } from '@/components/ui/feedback';
-import { GateActivityFilters } from '@/components/gate-activity/filters';
+import {
+  GateActivityFilters,
+  GateActivityPagination,
+} from '@/components/gate-activity/filters';
 import { GateSharingControls } from '@/components/gate-activity/sharing';
 import { GateActivityTimeline } from '@/components/gate-activity/timeline';
 import { getGateActivity } from '@/core/gate-activity/operations';
@@ -33,6 +36,7 @@ export default async function MyGateActivityPage({
     unit?: string | string[];
     days?: string | string[];
     source?: string | string[];
+    offset?: string | string[];
   }>;
 }) {
   const params = await searchParams;
@@ -71,6 +75,10 @@ export default async function MyGateActivityPage({
     : null;
   const to = new Date();
   const from = new Date(to.getTime() - days * 24 * 60 * 60 * 1000);
+  const offset = Math.min(
+    10_000,
+    Math.max(0, Math.floor(Number(params.offset ?? 0)) || 0),
+  );
   const [eligibility, shares] = await Promise.all([
     getHouseholdFlatEligibility(requestedUnit),
     getGateShares(),
@@ -96,7 +104,7 @@ export default async function MyGateActivityPage({
       to: to.toISOString(),
       sourceKind: source,
       limit: 100,
-      offset: 0,
+      offset,
     }),
     getGateCorrections(requestedUnit),
     eligibility?.canRead
@@ -128,6 +136,13 @@ export default async function MyGateActivityPage({
         events={events}
         corrections={corrections}
         flagAction={flagGateActivityAction}
+      />
+      <GateActivityPagination
+        offset={offset}
+        hasNext={events.length === 100}
+        selectedUnit={requestedUnit}
+        days={days}
+        sourceKind={source}
       />
       {summary ? <GateActivityReports summary={summary} /> : null}
       {eligibility?.canShare ? (
