@@ -87,6 +87,8 @@ export const householdFlatEligibilitySchema = z
     isAdult: z.boolean(),
     canRead: z.boolean(),
     canShare: z.boolean(),
+    canDelegate: z.boolean(),
+    delegated: z.boolean(),
     residenceState: z
       .enum(['pending', 'resident', 'off_site', 'disputed'])
       .nullable(),

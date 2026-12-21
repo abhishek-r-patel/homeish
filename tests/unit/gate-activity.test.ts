@@ -5,6 +5,7 @@ import {
   gateListInputSchema,
   gateReportInputSchema,
   gateShareInputSchema,
+  gateDelegationInputSchema,
 } from '../../src/core/gate-activity/schemas';
 
 const ID = '7f0b1c2d-3e4f-4a5b-8c6d-7e8f9a0b1c2d';
@@ -47,6 +48,27 @@ describe('gate activity boundaries', () => {
         recipientMembershipId: ID,
         startsOn: '2025-01-01',
         endsOn: '2026-12-31',
+        clientRequestId: ID,
+      }).success,
+    ).toBe(false);
+  });
+
+  it('requires a bounded owner delegation revision for profile actions', () => {
+    expect(
+      gateDelegationInputSchema.safeParse({
+        unitId: ID,
+        ownerMembershipId: ID,
+        active: true,
+        expectedVersion: 0,
+        clientRequestId: ID,
+      }).success,
+    ).toBe(true);
+    expect(
+      gateDelegationInputSchema.safeParse({
+        unitId: ID,
+        ownerMembershipId: ID,
+        active: false,
+        expectedVersion: -1,
         clientRequestId: ID,
       }).success,
     ).toBe(false);

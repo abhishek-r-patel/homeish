@@ -7,6 +7,8 @@ import {
   gateShareRevokeSchema,
   gateShareSchema,
   gateShareCandidateSchema,
+  gateDelegationInputSchema,
+  gateDelegationSchema,
 } from './schemas';
 import { gateContext } from './operations';
 
@@ -69,5 +71,50 @@ export async function revokeGateShare(input: unknown, requestId: string) {
     },
     z.null(),
     'The flat-history share changed. Refresh before revoking.',
+  );
+}
+
+export async function getGateDelegations() {
+  const access = await gateContext('gate:read');
+  return callModuleRpc(
+    access.context,
+    'gate_activity_delegations_list',
+    { p_society_id: access.societyId },
+    z.array(gateDelegationSchema),
+    'Could not load gate-history delegation.',
+  );
+}
+
+export async function getGateDelegationCandidates(unitId: string) {
+  const access = await gateContext('gate:read');
+  return callModuleRpc(
+    access.context,
+    'gate_activity_delegation_candidates_get',
+    {
+      p_society_id: access.societyId,
+      p_unit_id: parseModuleInput(z.uuid(), unitId),
+    },
+    z.array(gateShareCandidateSchema),
+    'Could not load verified off-site owners for delegation.',
+  );
+}
+
+export async function saveGateDelegation(input: unknown, requestId: string) {
+  const access = await gateContext('gate:share', requestId, true);
+  const delegation = parseModuleInput(gateDelegationInputSchema, input);
+  return callModuleRpc(
+    access.context,
+    'gate_activity_delegation_save',
+    {
+      p_society_id: access.societyId,
+      p_unit_id: delegation.unitId,
+      p_owner_membership_id: delegation.ownerMembershipId,
+      p_active: delegation.active,
+      p_expected_version: delegation.expectedVersion,
+      p_client_request_id: delegation.clientRequestId,
+      p_request_id: access.context.requestId,
+    },
+    z.uuid(),
+    'The flat-history delegation changed. Refresh the latest authority.',
   );
 }

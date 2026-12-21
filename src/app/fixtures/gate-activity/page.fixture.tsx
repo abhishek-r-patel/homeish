@@ -59,6 +59,7 @@ const summary = {
     entries: 10,
     refusals: 2,
     unanswered: 0,
+    notRecorded: 1,
     meanDecisionMinutes: 2.5,
   },
   previous: {
@@ -67,8 +68,17 @@ const summary = {
     entries: 9,
     refusals: 1,
     unanswered: 1,
+    notRecorded: 2,
     meanDecisionMinutes: 3,
   },
+  bySource: [
+    { label: 'visitor' as const, current: 12, previous: 10 },
+    { label: 'delivery' as const, current: 8, previous: 7 },
+  ],
+  byGuard: [
+    { label: 'Gate A', current: 14, previous: 11 },
+    { label: 'Not attributed', current: 2, previous: 1 },
+  ],
 };
 
 export default function GateActivityFixturePage() {

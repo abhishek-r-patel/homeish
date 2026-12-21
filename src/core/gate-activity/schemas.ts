@@ -139,6 +139,7 @@ export const gateSummarySchema = z
       entries: z.number().int().nonnegative(),
       refusals: z.number().int().nonnegative(),
       unanswered: z.number().int().nonnegative(),
+      notRecorded: z.number().int().nonnegative(),
       meanDecisionMinutes: z.number().nullable(),
     }),
     previous: z.object({
@@ -147,8 +148,23 @@ export const gateSummarySchema = z
       entries: z.number().int().nonnegative(),
       refusals: z.number().int().nonnegative(),
       unanswered: z.number().int().nonnegative(),
+      notRecorded: z.number().int().nonnegative(),
       meanDecisionMinutes: z.number().nullable(),
     }),
+    bySource: z.array(
+      z.object({
+        label: sourceKind,
+        current: z.number().int().nonnegative(),
+        previous: z.number().int().nonnegative(),
+      }),
+    ),
+    byGuard: z.array(
+      z.object({
+        label: z.string(),
+        current: z.number().int().nonnegative(),
+        previous: z.number().int().nonnegative(),
+      }),
+    ),
   })
   .strict();
 
@@ -210,3 +226,29 @@ export const gateShareCandidateSchema = z
     relationship: z.enum(['family', 'owner']),
   })
   .strict();
+
+export const gateDelegationInputSchema = z
+  .object({
+    unitId: z.uuid(),
+    ownerMembershipId: z.uuid(),
+    active: z.boolean(),
+    expectedVersion: version,
+    clientRequestId: z.uuid(),
+  })
+  .strict();
+
+export const gateDelegationSchema = z
+  .object({
+    id: z.uuid(),
+    unitId: z.uuid(),
+    unitNumber: z.string(),
+    tenantMembershipId: z.uuid(),
+    tenantName: z.string().nullable(),
+    ownerMembershipId: z.uuid(),
+    ownerName: z.string().nullable(),
+    status: z.enum(['active', 'revoked']),
+    version: version.refine((value) => value > 0),
+  })
+  .strict();
+
+export type GateActivityDelegation = z.infer<typeof gateDelegationSchema>;
