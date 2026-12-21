@@ -1,0 +1,350 @@
+<!doctype html>
+<!-- Standalone marketing direction proposal. Open this file directly in a browser. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <meta name="description" content="An alternative Homeish marketing page concept: a day made of handoffs." />
+    <title>Homeish — A day, held together</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f4f1e9;
+        --white: #fffdf8;
+        --ink: #17231f;
+        --muted: #66716a;
+        --line: #d7d9cd;
+        --green: #235d49;
+        --lime: #d9ee72;
+        --orange: #e7784f;
+        --blue: #5976ca;
+        /* Installed desktop fonts keep this standalone preview offline and distinctive. */
+        --serif: "Constantia", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+        --sans: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+      a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+      .skip { position: absolute; top: -5rem; left: 1rem; z-index: 9; background: var(--ink); color: white; padding: .8rem 1rem; }
+      .skip:focus { top: 1rem; }
+      .wrap { width: min(1320px, calc(100% - 64px)); margin-inline: auto; }
+      .topbar { display: flex; justify-content: space-between; align-items: center; min-height: 86px; border-bottom: 1px solid var(--line); gap: 2rem; }
+      .brand { display: inline-flex; align-items: center; gap: .72rem; font-weight: 800; letter-spacing: -.06em; text-decoration: none; font-size: 1.45rem; }
+      .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; background: var(--green); color: var(--lime); border-radius: 50% 50% 4px 50%; font: 700 17px var(--serif); transform: rotate(-9deg); }
+      .brand small { display: block; font-size: .62rem; letter-spacing: .01em; color: var(--muted); font-weight: 500; line-height: 1; margin-top: .1rem; }
+      nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.4rem); font-size: .82rem; }
+      nav a { text-decoration: none; }
+      nav a:hover { color: var(--green); }
+      .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .68rem 1.15rem; border: 1px solid var(--ink); border-radius: 99px; text-decoration: none; font-size: .82rem; font-weight: 700; transition: transform .22s ease, background .22s ease, color .22s ease; }
+      .nav-cta:hover, .button:hover { transform: translateY(-3px); background: var(--ink); color: var(--white); }
+      .button.primary { background: var(--green); color: white; border-color: var(--green); }
+      .button.primary:hover { background: var(--ink); border-color: var(--ink); }
+      .hero { padding: clamp(3.5rem, 8vw, 7.5rem) 0 4.5rem; display: grid; grid-template-columns: minmax(0, .92fr) minmax(420px, 1.08fr); align-items: center; gap: clamp(3rem, 7vw, 8rem); }
+      .eyebrow, .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .69rem; font-weight: 700; color: var(--green); }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 720px; margin: 1.4rem 0 1.45rem; font: 400 clamp(4rem, 7.4vw, 7.5rem)/.94 var(--serif); letter-spacing: -.075em; }
+      h1 em { color: var(--green); font-weight: 400; }
+      .hero-copy { max-width: 570px; color: #4f5b54; font-size: 1.07rem; }
+      .hero-actions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: 2rem; }
+      .subnote { font-size: .75rem; color: var(--muted); max-width: 430px; margin-top: .9rem; }
+      .hero-art { position: relative; min-height: 510px; display: grid; place-items: center; }
+      .sun-disc { position: absolute; width: min(35vw, 430px); aspect-ratio: 1; border-radius: 50%; background: var(--lime); right: 11%; top: 4%; }
+      .hero-arch { position: absolute; height: 440px; width: 330px; right: 18%; bottom: 1%; border: 1px solid rgba(35,93,73,.36); border-radius: 170px 170px 8px 8px; background: rgba(255,253,248,.58); overflow: hidden; }
+      .hero-arch::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(35,93,73,.2); border-radius: inherit; }
+      .hero-laptop { position: absolute; width: min(100%, 540px); top: 15%; left: 0; z-index: 2; transform: rotate(-3deg); filter: drop-shadow(0 24px 24px rgba(23,35,31,.14)); }
+      .hero-laptop img { display: block; width: 100%; border: 10px solid #202a25; border-bottom-width: 15px; border-radius: 13px; background: white; }
+      .hero-laptop::after { content: ""; display: block; margin: 0 auto; width: 111%; height: 14px; transform: perspective(50px) rotateX(5deg); background: #bfc5b7; border-radius: 0 0 8px 8px; }
+      .hero-phone { position: absolute; width: 153px; z-index: 3; right: 5%; bottom: 1%; padding: 7px; border-radius: 24px; background: #202a25; box-shadow: 0 18px 34px #17231f35; transform: rotate(5deg); }
+      .hero-phone img { width: 100%; display: block; border-radius: 18px; }
+      .hero-stamp { position: absolute; z-index: 4; left: 1%; bottom: 3%; width: 118px; aspect-ratio: 1; display: grid; place-items: center; text-align: center; border-radius: 50%; color: var(--white); background: var(--orange); font: 400 1.03rem/1.05 var(--serif); transform: rotate(-12deg); }
+      .hero-stamp b { display: block; font: 700 .58rem var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+      .margin-label { position: absolute; right: 1%; top: 8%; writing-mode: vertical-rl; font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+      .ticker { border-block: 1px solid var(--line); overflow: hidden; background: var(--green); color: var(--white); }
+      .ticker-inner { display: flex; justify-content: space-between; gap: 2rem; padding: 1rem 0; font-size: .7rem; letter-spacing: .11em; text-transform: uppercase; white-space: nowrap; }
+      .ticker b { color: var(--lime); }
+      section { scroll-margin-top: 24px; }
+      .section-head { display: grid; grid-template-columns: 1fr minmax(220px, 420px); gap: 2rem; align-items: end; margin-bottom: 3rem; }
+      h2 { font: 400 clamp(2.8rem, 5.2vw, 5rem)/.97 var(--serif); letter-spacing: -.065em; margin: .8rem 0 0; }
+      .section-head > p { margin: 0; color: var(--muted); max-width: 400px; }
+      .day { padding: 7rem 0 8rem; }
+      .day-layout { display: grid; grid-template-columns: 260px 1fr; gap: 5rem; }
+      .day-aside { border-top: 1px solid var(--ink); padding-top: 1rem; align-self: start; position: sticky; top: 30px; }
+      .day-aside strong { display: block; font: 400 2.2rem var(--serif); letter-spacing: -.04em; }
+      .day-aside p { color: var(--muted); font-size: .85rem; margin: .65rem 0 0; }
+      .timeline { position: relative; padding: .5rem 0 .5rem 86px; }
+      .timeline::before { content: ""; position: absolute; left: 24px; top: 0; bottom: 0; width: 1px; background: var(--green); }
+      .moment { position: relative; display: grid; grid-template-columns: 1fr 200px; align-items: center; gap: 2rem; min-height: 145px; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+      .moment::before { content: ""; position: absolute; left: -70px; width: 14px; height: 14px; border: 4px solid var(--paper); border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 1px var(--green); }
+      .moment:nth-child(even)::before { background: var(--lime); }
+      .moment time { display: block; color: var(--green); font-size: .69rem; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; }
+      .moment h3 { margin: .3rem 0 .35rem; font: 400 1.8rem var(--serif); letter-spacing: -.035em; }
+      .moment p { max-width: 470px; margin: 0; font-size: .87rem; color: var(--muted); }
+      .moment-tag { justify-self: end; border: 1px solid var(--line); padding: .45rem .7rem; border-radius: 99px; font-size: .67rem; text-transform: uppercase; letter-spacing: .08em; }
+      .friction { background: var(--ink); color: var(--white); padding: 7rem 0; }
+      .friction h2 { max-width: 820px; }
+      .friction .section-head > p { color: #b5c0b7; }
+      .compare-list { border-top: 1px solid #536159; margin-top: 3.5rem; }
+      .compare-row { display: grid; grid-template-columns: 56px 1fr 1.2fr; gap: 2rem; align-items: center; min-height: 94px; border-bottom: 1px solid #536159; }
+      .compare-row .number { color: var(--lime); font: 400 1.3rem var(--serif); }
+      .compare-row del { color: #a2aaa3; text-decoration-color: var(--orange); font: 400 1.14rem var(--serif); }
+      .compare-row strong { font: 400 1.25rem var(--serif); }
+      .compare-row strong::before { content: "↗"; color: var(--lime); margin-right: .9rem; font: 700 .85rem var(--sans); }
+      .work { padding: 7rem 0 8rem; }
+      .feature-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+      .feature { min-height: 340px; padding: 2rem; position: relative; overflow: hidden; background: var(--white); }
+      .feature:nth-child(1) { grid-column: span 7; background: #e7eadc; }
+      .feature:nth-child(2) { grid-column: span 5; background: #dfe5ef; }
+      .feature:nth-child(3) { grid-column: span 5; background: #ead9ce; }
+      .feature:nth-child(4) { grid-column: span 7; background: #dbe6d8; }
+      .feature .count { font-size: .68rem; color: var(--green); letter-spacing: .12em; }
+      .feature h3 { margin: 2.2rem 0 .5rem; font: 400 clamp(1.8rem, 3vw, 2.8rem)/1 var(--serif); letter-spacing: -.05em; max-width: 330px; }
+      .feature p { color: #56625b; font-size: .86rem; max-width: 360px; }
+      .feature .module-list { position: absolute; left: 2rem; bottom: 1.7rem; right: 1rem; color: var(--green); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+      .feature img { position: absolute; width: 37%; right: 3%; bottom: -10%; border-radius: 11px 11px 0 0; box-shadow: 0 14px 30px #1b2b2140; transform: rotate(3deg); }
+      .feature:nth-child(2) img { width: 42%; right: -2%; bottom: -3%; transform: rotate(-4deg); }
+      .feature:nth-child(3) img { width: 29%; right: 7%; bottom: -13%; }
+      .feature:nth-child(4) img { width: 40%; right: 3%; bottom: -10%; }
+      .feature.has-image h3, .feature.has-image p { max-width: 55%; }
+      .roles { background: var(--lime); padding: 6.7rem 0; }
+      .roles-top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
+      .roles-top h2 { max-width: 780px; }
+      .roles-note { max-width: 280px; margin-bottom: .2rem; font-size: .82rem; color: #46523a; }
+      .role-grid { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #8a9c45; border-bottom: 1px solid #8a9c45; }
+      .role { min-height: 200px; padding: 1.5rem 1.2rem 1.5rem 0; border-right: 1px solid #8a9c45; margin-right: 1.2rem; }
+      .role:last-child { border: 0; margin: 0; }
+      .role span { font-size: .68rem; color: #566333; }
+      .role h3 { margin: 2.5rem 0 .5rem; font: 400 1.55rem var(--serif); letter-spacing: -.035em; }
+      .role p { font-size: .77rem; line-height: 1.5; color: #46523a; }
+      .boundary { display: grid; grid-template-columns: .8fr 1.2fr; gap: 5rem; padding: 7rem 0; }
+      .boundary h2 { max-width: 510px; }
+      .boundary-list { border-top: 1px solid var(--ink); }
+      .boundary-item { display: grid; grid-template-columns: 42px 1fr; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+      .boundary-item b { color: var(--orange); font: 400 1.1rem var(--serif); }
+      .boundary-item strong { font: 400 1.35rem var(--serif); }
+      .boundary-item p { margin: .25rem 0 0; color: var(--muted); font-size: .83rem; }
+      .setup { background: var(--blue); color: white; padding: 7rem 0 7.5rem; }
+      .setup .kicker { color: #e4ecff; }
+      .setup .section-head > p { color: #e4ecff; }
+      .setup-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 3rem; border-top: 1px solid #aebceb; }
+      .setup-step { padding: 1.4rem 2rem 0 0; margin-right: 2rem; border-right: 1px solid #aebceb; }
+      .setup-step:last-child { border: 0; margin: 0; }
+      .setup-step span { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid white; border-radius: 50%; font-size: .7rem; }
+      .setup-step h3 { margin: 1.7rem 0 .5rem; font: 400 1.55rem var(--serif); }
+      .setup-step p { max-width: 310px; color: #e4ecff; font-size: .82rem; }
+      .plans { padding: 7rem 0; }
+      .plan-list { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-top: 3.2rem; }
+      .plan { padding: 1.1rem 1rem 1.5rem 0; margin-right: 1rem; border-right: 1px solid var(--line); }
+      .plan:last-child { border: 0; margin: 0; }
+      .plan .tier { color: var(--green); font-size: .67rem; letter-spacing: .12em; text-transform: uppercase; }
+      .plan h3 { margin: 2.4rem 0 .3rem; font: 400 1.8rem var(--serif); }
+      .plan p { margin-bottom: .5rem; font-size: .78rem; color: var(--muted); }
+      .plan strong { font-size: .76rem; }
+      .plan-foot { color: var(--muted); font-size: .78rem; margin: 1.3rem 0 0; }
+      .faq { padding: 6.5rem 0; background: #e7e4da; }
+      .faq-wrap { display: grid; grid-template-columns: .75fr 1.25fr; gap: 5rem; }
+      .faq-list { border-top: 1px solid #b6b7aa; }
+      details { border-bottom: 1px solid #b6b7aa; }
+      summary { list-style: none; cursor: pointer; padding: 1.15rem 2rem 1.15rem 0; font: 400 1.25rem var(--serif); position: relative; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; position: absolute; right: .2rem; top: 1rem; color: var(--green); font: 400 1.2rem var(--sans); }
+      details[open] summary::after { content: "−"; }
+      details p { margin: 0 2rem 1.2rem 0; color: #59645d; font-size: .85rem; }
+      .closing { padding: 7rem 0 2rem; }
+      .closing-panel { background: var(--green); color: white; padding: clamp(2.5rem, 6vw, 6rem); position: relative; overflow: hidden; }
+      .closing-panel::after { content: "H"; position: absolute; right: 3%; bottom: -1.7em; color: #ffffff12; font: 700 24rem/.9 var(--serif); }
+      .closing-panel h2 { max-width: 850px; position: relative; z-index: 1; }
+      .closing-panel p { position: relative; z-index: 1; max-width: 520px; color: #d4e3d8; margin: 1.2rem 0 2rem; }
+      .closing-panel .button { background: var(--lime); color: var(--ink); border-color: var(--lime); position: relative; z-index: 1; }
+      footer { padding: 2rem 0 3rem; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .75rem; }
+      footer .brand { color: var(--ink); }
+      .footer-links { display: flex; gap: 1.5rem; }
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; gap: 1rem; padding-top: 4rem; }
+        .hero-art { min-height: 470px; width: min(650px, 100%); margin-inline: auto; }
+        .sun-disc { width: 350px; right: 12%; }
+        .hero-arch { right: 21%; }
+        .hero-laptop { left: 5%; width: 80%; }
+        .section-head, .boundary, .faq-wrap { grid-template-columns: 1fr; gap: 1.5rem; }
+        .day-layout { grid-template-columns: 1fr; gap: 2rem; }
+        .day-aside { position: static; }
+        .role-grid { grid-template-columns: repeat(3, 1fr); row-gap: 1.3rem; }
+        .role:nth-child(3) { border: 0; }
+        .plan-list { grid-template-columns: repeat(3, 1fr); row-gap: 1rem; }
+      }
+      @media (max-width: 620px) {
+        .wrap { width: min(100% - 36px, 1320px); }
+        .topbar { min-height: 72px; }
+        nav a:not(.nav-cta) { display: none; }
+        .hero { padding: 3.5rem 0 2.5rem; }
+        h1 { font-size: clamp(3.7rem, 18vw, 6rem); }
+        .hero-art { min-height: 350px; }
+        .sun-disc { width: 250px; right: 9%; }
+        .hero-arch { height: 300px; width: 225px; right: 19%; }
+        .hero-laptop { width: 83%; top: 13%; }
+        .hero-laptop img { border-width: 6px; border-bottom-width: 10px; }
+        .hero-phone { width: 104px; right: 0; bottom: 1%; }
+        .hero-stamp { width: 83px; font-size: .77rem; left: 0; }
+        .hero-stamp b { font-size: .45rem; }
+        .margin-label { right: 0; font-size: .5rem; }
+        .ticker-inner { justify-content: flex-start; overflow: hidden; }
+        .ticker-inner span:nth-child(n+3) { display: none; }
+        .day, .work, .boundary, .plans { padding-block: 4.7rem; }
+        .friction, .setup, .faq { padding-block: 4.5rem; }
+        .moment { grid-template-columns: 1fr; gap: .8rem; padding-left: 0; }
+        .moment-tag { justify-self: start; }
+        .timeline { padding-left: 48px; }
+        .timeline::before { left: 10px; }
+        .moment::before { left: -44px; }
+        .compare-row { grid-template-columns: 30px 1fr; gap: .7rem; padding: 1rem 0; }
+        .compare-row strong { grid-column: 2; }
+        .compare-row del { font-size: 1rem; }
+        .feature-grid { display: block; }
+        .feature { margin-bottom: 12px; min-height: 310px; padding: 1.5rem; }
+        .feature.has-image h3, .feature.has-image p { max-width: 70%; }
+        .feature img { width: 34%; right: 2%; bottom: -7%; }
+        .feature:nth-child(2) img { width: 40%; }
+        .feature .module-list { left: 1.5rem; bottom: 1.2rem; }
+        .roles-top { display: block; }
+        .roles-note { margin-top: 1.2rem; }
+        .role-grid { grid-template-columns: repeat(2, 1fr); }
+        .role { min-height: 175px; }
+        .role:nth-child(2), .role:nth-child(4) { border-right: 0; margin-right: 0; }
+        .role:nth-child(3) { border-right: 1px solid #8a9c45; margin-right: 1.2rem; }
+        .role h3 { margin-top: 1.7rem; }
+        .boundary { gap: 2rem; }
+        .setup-steps { grid-template-columns: 1fr; }
+        .setup-step { border-right: 0; border-bottom: 1px solid #aebceb; margin: 0; padding: 1.2rem 0; }
+        .setup-step h3 { margin-top: 1rem; }
+        .plan-list { grid-template-columns: repeat(2, 1fr); }
+        .plan { border-bottom: 1px solid var(--line); min-height: 190px; }
+        .plan:nth-child(2n) { border-right: 0; }
+        .plan:last-child { border-bottom: 0; }
+        footer { align-items: flex-start; flex-direction: column; gap: 1.3rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to Content</a>
+    <header class="wrap topbar">
+      <a class="brand" href="#top" aria-label="Homeish, a little more like home"><span class="brand-mark">h</span><span>homeish<small>a little more like home.</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#day">A day</a><a href="#features">Features</a><a href="#people">People</a><a href="#plans">Plans</a>
+        <a class="nav-cta" href="../../#enquiry">Talk to us&nbsp; ↗</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="wrap hero" id="top" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">For societies and their managing committees</div>
+          <h1 id="hero-title">A day, held <em>together.</em></h1>
+          <p class="hero-copy">Keep society records, daily work and resident communication in one simple place, with the features your society chooses.</p>
+          <div class="hero-actions"><a class="button primary" href="../../demo">Try Demo&nbsp; ↗</a><a class="button" href="../../#enquiry">Talk to Us</a></div>
+          <p class="subnote">Explore the connected demo with made-up data. It resets on a schedule and never contains real society records.</p>
+        </div>
+        <div class="hero-art" aria-label="Homeish on an administrator laptop and a resident phone">
+          <div class="sun-disc" aria-hidden="true"></div><div class="hero-arch" aria-hidden="true"></div>
+          <div class="hero-laptop"><img src="../../public/homeish-gallery-admin-home.png" alt="Administrator dashboard showing visitors, requests and collections." /></div>
+          <div class="hero-phone"><img src="../../public/homeish-gallery-resident-home.png" alt="Resident Home showing dues, a visitor and deliveries waiting for a response." /></div>
+          <div class="hero-stamp"><span><b>One society</b>many<br />small<br />handoffs</span></div>
+          <div class="margin-label">The right view for every person</div>
+        </div>
+      </section>
+      <div class="ticker" aria-label="Homeish product facts"><div class="wrap ticker-inner"><span><b>01</b> &nbsp; Society features to choose from</span><span><b>02</b> &nbsp; The right view for every person</span><span><b>03</b> &nbsp; Phone or laptop browser</span><span><b>04</b> &nbsp; UPI goes to the society</span></div></div>
+
+      <section class="wrap day" id="day" aria-labelledby="day-title">
+        <div class="section-head"><div><div class="kicker">From first arrival to last notice</div><h2 id="day-title">A regular day.<br />Fewer loose ends.</h2></div><p>Society work is a chain of small handoffs. Homeish keeps each one visible to the person who can move it along.</p></div>
+        <div class="day-layout">
+          <aside class="day-aside"><strong>One day<br />in your society.</strong><p>Five small moments, from the morning gate to the evening notice board.</p></aside>
+          <div class="timeline">
+            <article class="moment"><div><time>8:00 AM · Visitor</time><h3>A guest is expected</h3><p>The resident approves the visitor, and the guard sees the right arrival at the gate.</p></div><span class="moment-tag">Resident → Guard</span></article>
+            <article class="moment"><div><time>11:30 AM · Delivery</time><h3>A parcel is recorded</h3><p>The delivery stays traceable until the resident responds and the gate closes the handover.</p></div><span class="moment-tag">Guard → Resident</span></article>
+            <article class="moment"><div><time>2:00 PM · Billing</time><h3>A bill is ready</h3><p>The resident sees the society bill and submits payment details for the society administrator to check.</p></div><span class="moment-tag">Resident → Admin</span></article>
+            <article class="moment"><div><time>5:00 PM · Service request</time><h3>A repair is resolved</h3><p>The repair moves from reported work to a clear resolved state without a separate chase thread.</p></div><span class="moment-tag">Resident → Team</span></article>
+            <article class="moment"><div><time>7:00 PM · Notice</time><h3>A notice is read</h3><p>The chosen audience can open the notice and managers can see the aggregate read count.</p></div><span class="moment-tag">Committee → Community</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="friction" aria-labelledby="friction-title"><div class="wrap">
+        <div class="section-head"><div><div class="kicker" style="color:var(--lime)">From scattered to findable</div><h2 id="friction-title">Less “did anyone…?”<br />More “it’s right here.”</h2></div><p>Everyday society work becomes easier to find, follow and close.</p></div>
+        <div class="compare-list">
+          <div class="compare-row"><span class="number">01</span><del>Paper visitor registers</del><strong>Visitor records stay linked to the right home.</strong></div>
+          <div class="compare-row"><span class="number">02</span><del>Chasing dues on WhatsApp</del><strong>Bills and payment checks stay together in Billing.</strong></div>
+          <div class="compare-row"><span class="number">03</span><del>Lost complaints</del><strong>Service requests stay visible from report to resolution.</strong></div>
+          <div class="compare-row"><span class="number">04</span><del>Missed delivery handovers</del><strong>Gate staff record parcels and residents can respond.</strong></div>
+          <div class="compare-row"><span class="number">05</span><del>Scattered notices</del><strong>Residents find selected society notices in one notice board.</strong></div>
+        </div>
+      </div></section>
+
+      <section class="wrap work" id="features" aria-labelledby="features-title">
+        <div class="section-head"><div><div class="kicker">Tools for the work already happening</div><h2 id="features-title">Features grouped around everyday society work.</h2></div><p>Available for beta testing. Go-live checks are separate, and each society uses only the features selected for it.</p></div>
+        <div class="feature-grid">
+          <article class="feature has-image"><span class="count">01 / THE GATE</span><h3>Know who’s arriving.</h3><p>Visitors, deliveries, rounds and vehicle checks, with gate actions kept clear.</p><div class="module-list">Visitor · Delivery · Patrol · Parking</div><img src="../../public/homeish-guard-preview.png" alt="Guard dashboard with visitor, delivery, round and vehicle actions." loading="lazy" /></article>
+          <article class="feature has-image"><span class="count">02 / THE HOME</span><h3>Keep your day close.</h3><p>Your bills, notices, bookings, visitors and requests in a flat-aware view.</p><div class="module-list">Notices · Amenities · Requests</div><img src="../../public/homeish-gallery-resident-guest.png" alt="Resident guest pass screen with a one-time entry code." loading="lazy" /></article>
+          <article class="feature has-image"><span class="count">03 / THE BOOKS</span><h3>Make the numbers clear.</h3><p>Review payments, follow expenses and keep society records ready to find.</p><div class="module-list">Billing · Expenses · Vendors · Reports</div><img src="../../public/homeish-gallery-admin-payment.png" alt="Administrator reviewing UPI payments for the society." loading="lazy" /></article>
+          <article class="feature has-image"><span class="count">04 / THE PEOPLE</span><h3>Keep the work moving.</h3><p>Give committees and housekeeping teams the tools for the work they own.</p><div class="module-list">Meetings · Housekeeping · Requests · Community</div><img src="../../public/homeish-housekeeping-preview.png" alt="Housekeeping workspace with inventory, requests and daily checks." loading="lazy" /></article>
+        </div>
+      </section>
+
+      <section class="roles" id="people" aria-labelledby="people-title"><div class="wrap">
+        <div class="roles-top"><div><div class="kicker">Different jobs, one connected place</div><h2 id="people-title">One app. The right view for every person.</h2></div><p class="roles-note">Names and figures in public screenshots are fictional. These previews are not a connected demo.</p></div>
+        <div class="role-grid">
+          <article class="role"><span>01 / AT HOME</span><h3>Residents</h3><p>See your bills, notices, visitors and requests.</p></article>
+          <article class="role"><span>02 / AT THE GATE</span><h3>Guards</h3><p>Keep visitor and delivery actions first, without unrelated society data.</p></article>
+          <article class="role"><span>03 / IN THE OFFICE</span><h3>Admins</h3><p>Manage bills, requests, people and everyday follow-through.</p></article>
+          <article class="role"><span>04 / IN THE COMMITTEE</span><h3>Committee</h3><p>Review society work, meetings and reports with clear limits.</p></article>
+          <article class="role"><span>05 / ON THE FLOOR</span><h3>Housekeeping</h3><p>Record stock, log issues and follow daily work.</p></article>
+        </div>
+      </div></section>
+
+      <section class="wrap boundary" aria-labelledby="boundary-title"><div><div class="kicker">A considered start</div><h2 id="boundary-title">Clear boundaries from the start.</h2></div>
+        <div class="boundary-list">
+          <article class="boundary-item"><b>01</b><div><strong>Separate society spaces</strong><p>Each society keeps its own records, settings and selected features.</p></div></article>
+          <article class="boundary-item"><b>02</b><div><strong>Access shaped by responsibility</strong><p>Residents, guards, committee members, administrators and housekeeping supervisors see only the work meant for them.</p></div></article>
+          <article class="boundary-item"><b>03</b><div><strong>Examples using fictional data</strong><p>Public screenshots use invented data. No real resident names, contacts, vehicles or society directory are published.</p></div></article>
+        </div>
+      </section>
+
+      <section class="setup" id="setup" aria-labelledby="setup-title"><div class="wrap">
+        <div class="section-head"><div><div class="kicker">Guided setup, together</div><h2 id="setup-title">Start with the society you have.</h2></div><p>Setup is guided by the Homeish team. New societies are not opened through open sign-up.</p></div>
+        <div class="setup-steps">
+          <article class="setup-step"><span>1</span><h3>Set up the society</h3><p>The Homeish team works with your committee to understand the society, flats and required features.</p></article>
+          <article class="setup-step"><span>2</span><h3>Switch on agreed tools</h3><p>Your committee and the Homeish team agree a plan, any add-ons and the settings needed.</p></article>
+          <article class="setup-step"><span>3</span><h3>Complete the checklist</h3><p>The society administrator follows the Getting started checklist for society details, people and payment setup.</p></article>
+        </div>
+      </div></section>
+
+      <section class="wrap plans" id="plans" aria-labelledby="plans-title"><div class="section-head"><div><div class="kicker">Room to grow</div><h2 id="plans-title">Plans that grow with your society.</h2></div><p>Each plan includes everything in the plans before it, and Hindi comes with every plan. Talk to us about which plan suits your society.</p></div>
+        <div class="plan-list">
+          <article class="plan"><span class="tier">01 / Gate and voice</span><h3>Basic</h3><p>Any society starting out, with or without guards.</p><strong>The gate, notices and complaints in one place.</strong></article>
+          <article class="plan"><span class="tier">02 / Collect and share</span><h3>Standard</h3><p>Societies that collect maintenance and share amenities.</p><strong>Money comes in and shared spaces are organised.</strong></article>
+          <article class="plan"><span class="tier">03 / Books and contracts</span><h3>Plus</h3><p>Mid-size societies with a treasurer or manager.</p><strong>The treasurer and manager run finances properly.</strong></article>
+          <article class="plan"><span class="tier">04 / Committee and community</span><h3>Pro</h3><p>Active committees with regular meetings and votes.</p><strong>The committee runs governance in the app.</strong></article>
+          <article class="plan"><span class="tier">05 / Large campus</span><h3>Ultra</h3><p>Large campuses with heavy operations.</p><strong>Keep operations under control, including redevelopment.</strong></article>
+        </div>
+        <p class="plan-foot">Add-ons are available for any plan: other features, record migration, priority support, your society’s own web address, extra storage and longer record keeping.</p>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title"><div class="wrap faq-wrap"><div><div class="kicker">Good to know</div><h2 id="faq-title">A few things worth knowing.</h2></div>
+        <div class="faq-list">
+          <details><summary>Can we use Homeish for our society today?</summary><p>Not yet through open sign-up. Homeish is currently in beta, and testing, guided setup and go-live checks remain separate steps.</p></details>
+          <details><summary>What can I try in the demo?</summary><p>Choose Green Meadows for English and every feature, or Gulmohar for Hindi and the core features. Try any of six roles; the data is made up and resets on a schedule.</p></details>
+          <details><summary>Does Homeish collect maintenance payments?</summary><p>No. Money goes directly to the society through its UPI details. A resident submits a reference, then the society administrator checks and confirms it.</p></details>
+          <details><summary>Will every society get every feature?</summary><p>No. Each society chooses a plan and can add any other feature. People still see only the information and actions meant for them.</p></details>
+          <details><summary>Do residents need to install an app?</summary><p>No. Homeish is an installable web app that works in a phone or laptop browser and can be added to the home screen. It requires a network connection.</p></details>
+          <details><summary>Is Homeish right for every society?</summary><p>Homeish needs an internet connection for society workflows. It never holds society money and is not accounting or legal advice. Features not selected for your society do not appear.</p></details>
+        </div>
+      </div></section>
+
+      <section class="wrap closing" id="enquiry"><div class="closing-panel"><div class="kicker" style="color:var(--lime)">Homeish · A little more like home</div><h2>Less chasing.<br />More clarity.</h2><p>Built to help every part of a society keep work moving, with clear limits and no claims about work that is not available yet.</p><a class="button" href="../../#enquiry">Tell us about your society&nbsp; ↗</a></div></section>
+    </main>
+    <footer class="wrap"><a class="brand" href="#top"><span class="brand-mark">h</span><span>homeish<small>a little more like home.</small></span></a><span>Society work, held together.</span><div class="footer-links"><a href="../../privacy">Privacy</a><a href="../../">Current Homeish page</a></div></footer>
+  </body>
+</html>
