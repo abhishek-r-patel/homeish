@@ -1,5 +1,5 @@
 /* Tailwind theme tokens and global document defaults from DESIGN.md. */
-@import 'tailwindcss';
+@import 'tailwindcss' source('..');
 
 @font-face {
   font-family: 'Noto Sans Devanagari';
