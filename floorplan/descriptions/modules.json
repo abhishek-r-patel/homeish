@@ -1,0 +1,36 @@
+{
+  "files": {
+    "src/modules/metering/components/forecast.tsx": {
+      "name": "Forecast",
+      "description": "Compare complete reviewed utility periods and show forecast assumptions without creating actuals."
+    },
+    "src/modules/metering/components/resource-import.tsx": {
+      "name": "Resource import",
+      "description": "Preview, edit and atomically confirm up to 500 operational resource rows."
+    },
+    "src/modules/metering/components/resource-log.tsx": {
+      "name": "Resource log",
+      "description": "Manage resource sources, assigned diary entries, review and operational forecasts."
+    },
+    "src/modules/metering/components/seasonal.tsx": {
+      "name": "Seasonal",
+      "description": "Assign editable seasonal checks, submit evidence and review findings."
+    },
+    "src/modules/metering/resource-math.ts": {
+      "name": "Resource math",
+      "description": "Keep resource balances, comparisons and forecasts exact to three decimal places."
+    },
+    "src/modules/metering/schemas/resources.ts": {
+      "name": "Resources",
+      "description": "Validate operational utility resources, assigned field logs, imports and seasonal findings."
+    },
+    "src/modules/metering/server/resource-imports.ts": {
+      "name": "Resource imports",
+      "description": "Preview bounded resource CSV rows and let the database recheck the live set at confirmation."
+    },
+    "src/modules/metering/server/resources.ts": {
+      "name": "Resources",
+      "description": "Authorise operational resource operations and validate their transactional database contracts."
+    }
+  }
+}

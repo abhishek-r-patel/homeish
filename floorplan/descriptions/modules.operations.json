@@ -1,0 +1,12 @@
+{
+  "files": {
+    "src/modules/delivery/schemas/delivery.ts": {
+      "name": "Delivery",
+      "description": "Delivery input schemas and read shapes shared by server workflows."
+    },
+    "src/modules/delivery/server/entry-operations.ts": {
+      "name": "Entry operations",
+      "description": "Run Delivery entry, resident decision, override and collection workflows."
+    }
+  }
+}

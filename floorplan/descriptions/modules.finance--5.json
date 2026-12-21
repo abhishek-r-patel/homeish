@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/expense/server/book-write-operations.ts": {
+      "name": "Book write operations",
+      "description": "Save P16 money entries, reversals, transfers and closed periods."
+    },
+    "src/modules/expense/server/budget-operations.ts": {
+      "name": "Budget operations",
+      "description": "Authorize and validate P42.5 yearly budget reads and mutations."
+    },
+    "src/modules/expense/server/business-pdf-exports.ts": {
+      "name": "Business PDF exports",
+      "description": "Render P42 vendor spend and budget PDF reports."
+    },
+    "src/modules/expense/server/close-review-operations.ts": {
+      "name": "Close review operations",
+      "description": "Authorize P78C close checks, immutable reviews and deliberate resident release."
+    },
+    "src/modules/expense/server/export-format.ts": {
+      "name": "Export format",
+      "description": "Share Accounts export labels, signed-money text and file names."
+    },
+    "src/modules/expense/server/export-operations.ts": {
+      "name": "Export operations",
+      "description": "Export authorized P16/P41/P40 Accounts, statement and fund files."
+    },
+    "src/modules/expense/server/fund-csv-exports.ts": {
+      "name": "Fund CSV exports",
+      "description": "Render the P40 fund reconciliation CSV export."
+    },
+    "src/modules/expense/server/fund-ledger-operations.ts": {
+      "name": "Fund ledger operations",
+      "description": "Read and save P40 deposit, interest, transfer, corpus and work records."
+    },
+    "src/modules/expense/server/fund-report-operations.ts": {
+      "name": "Fund report operations",
+      "description": "Read and write P40 fund reports, targets and reconciliation."
+    },
+    "src/modules/expense/server/fund-setup-operations.ts": {
+      "name": "Fund setup operations",
+      "description": "Save P40 fund setup, mappings, allocations and corrections."
+    },
+    "src/modules/expense/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share authorized Expense request context and small RPC display helpers."
+    },
+    "src/modules/expense/server/pdf-writer.ts": {
+      "name": "PDF writer",
+      "description": "Share the paged PDF writer used by authorized Accounts exports."
+    },
+    "src/modules/expense/server/reconciliation-operations.ts": {
+      "name": "Reconciliation operations",
+      "description": "Read and save P16 reconciliation, petty cash and cash counts."
+    },
+    "src/modules/expense/server/repair-forecast-operations.ts": {
+      "name": "Repair forecast operations",
+      "description": "Authorize and validate P40.9 repair forecast reads and mutations."
+    },
+    "src/modules/expense/server/report-pdf-exports.ts": {
+      "name": "Report PDF exports",
+      "description": "Render the P16 income, expenditure and book-entry PDF report."
+    },
+    "src/modules/expense/server/savings-operations.ts": {
+      "name": "Savings operations",
+      "description": "Save P42 savings initiatives, evidence and status history."
+    },
+    "src/modules/expense/server/scenario-operations.ts": {
+      "name": "Scenario operations",
+      "description": "Authorize P77 comparison reads and append-only scenario saves."
+    },
+    "src/modules/expense/server/statement-import-operations.ts": {
+      "name": "Statement import operations",
+      "description": "Authorize P78A layout saves and atomically confirm reviewed statement selections."
+    },
+    "src/modules/expense/server/statement-pdf-exports.ts": {
+      "name": "Statement PDF exports",
+      "description": "Render P41 statements, position and non-statutory AGM draft PDFs."
+    },
+    "src/modules/major-works/components/audit-file-upload.tsx": {
+      "name": "Audit file upload",
+      "description": "Upload one optional private P50.1b structural-audit report."
+    },
+    "src/modules/major-works/components/audit-forms.tsx": {
+      "name": "Audit forms",
+      "description": "Render P50.1b structural-audit create, edit and void controls."
+    },
+    "src/modules/major-works/components/commitments.tsx": {
+      "name": "Commitments",
+      "description": "Keep project commitments separate from posted spend and resident-visible project data."
+    },
+    "src/modules/major-works/components/consent-forms.tsx": {
+      "name": "Consent forms",
+      "description": "Render P50.5 consent-method, owner-unit consent, poll and milestone controls."
+    },
+    "src/modules/major-works/components/project-forms.tsx": {
+      "name": "Project forms",
+      "description": "Render P50.1 project, status, budget and spend forms."
+    },
+    "src/modules/major-works/components/project-labels.ts": {
+      "name": "Project labels",
+      "description": "Share project labels with server-rendered lists and client-side forms."
+    },
+    "src/modules/major-works/components/project-list.tsx": {
+      "name": "Project list",
+      "description": "Present P50.1 project, budget and spend details with role-gated controls."
+    },
+    "src/modules/major-works/components/proposal-forms.tsx": {
+      "name": "Proposal forms",
+      "description": "Render P50.4 redevelopment proposal, stage and private evidence forms."
+    },
+    "src/modules/major-works/components/proposal-labels.ts": {
+      "name": "Proposal labels",
+      "description": "Share proposal stage labels with server-rendered pages and client forms."
+    },
+    "src/modules/major-works/components/quote-forms.tsx": {
+      "name": "Quote forms",
+      "description": "Render P50.2 typed/vendor quotes, exclusions and chosen-quote records."
+    },
+    "src/modules/major-works/components/scenario-form.tsx": {
+      "name": "Scenario form",
+      "description": "Render P50.3 read-only what-if amount, deduction and unit-split inputs."
+    },
+    "src/modules/major-works/components/scoring-forms.tsx": {
+      "name": "Scoring forms",
+      "description": "Render P50.2 locked criteria, private scores and scoring-state controls."
+    },
+    "src/modules/major-works/components/spend-forms.tsx": {
+      "name": "Spend forms",
+      "description": "Render P50.1 Accounts spend-tag controls."
+    },
+    "src/modules/major-works/components/status-budget-forms.tsx": {
+      "name": "Status budget forms",
+      "description": "Render P50.1 project status and budget controls."
+    },
+    "src/modules/major-works/components/summary-view.tsx": {
+      "name": "Summary view",
+      "description": "Render the P50.6 summary for admins and committee without consent details."
+    },
+    "src/modules/major-works/index.ts": {
+      "name": "Major works",
+      "description": "Public major-works module exports."
+    },
+    "src/modules/major-works/schemas/audit-validation.ts": {
+      "name": "Audit validation",
+      "description": "Validate P50 structural audit inputs and read models."
+    },
+    "src/modules/major-works/schemas/commitments.ts": {
+      "name": "Commitments",
+      "description": "Validate internal project commitments backed by accepted supplier evidence."
+    },
+    "src/modules/major-works/schemas/consent-validation.ts": {
+      "name": "Consent validation",
+      "description": "Validate P50 consent, archive and milestone workflows."
+    },
+    "src/modules/major-works/schemas/project-validation.ts": {
+      "name": "Project validation",
+      "description": "Validate P50 project, status, budget and spend-tag inputs."
+    },
+    "src/modules/major-works/schemas/proposal-validation.ts": {
+      "name": "Proposal validation",
+      "description": "Validate P50 redevelopment proposals, stages and private files."
+    }
+  }
+}

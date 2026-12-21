@@ -1,0 +1,334 @@
+{
+  "files": {
+    "src/app/(admin)/admin-access-denied.tsx": {
+      "name": "Admin access denied",
+      "description": "Show a deliberate no-permission state when a non-management role opens an admin route."
+    },
+    "src/app/(admin)/admin/action-plans/actions.ts": {
+      "name": "Action Plans actions",
+      "description": "Create, edit and archive plans, and retain task history when admins remove tasks."
+    },
+    "src/app/(admin)/admin/action-plans/loading.tsx": {
+      "name": "Action plans loading state",
+      "description": "Keep action plans navigation responsive without showing placeholder records."
+    },
+    "src/app/(admin)/admin/action-plans/page.tsx": {
+      "name": "Action plans page",
+      "description": "Show the committee action-plan workspace to the admin and committee."
+    },
+    "src/app/(admin)/admin/adoption/actions.ts": {
+      "name": "Adoption actions",
+      "description": "Save capability adoption rows through the audited P35 operation."
+    },
+    "src/app/(admin)/admin/adoption/loading.tsx": {
+      "name": "Adoption loading state",
+      "description": "Keep adoption tracker navigation responsive without showing placeholder records."
+    },
+    "src/app/(admin)/admin/adoption/page.tsx": {
+      "name": "Adoption page",
+      "description": "Show the capability adoption tracker to the admin and committee."
+    },
+    "src/app/(admin)/admin/amc/actions.ts": {
+      "name": "Amc actions",
+      "description": "Run authorized AMC contract, visit and service-request linkage mutations."
+    },
+    "src/app/(admin)/admin/amc/page.tsx": {
+      "name": "Amc page",
+      "description": "Show administrator AMC management and committee read-only contract history."
+    },
+    "src/app/(admin)/admin/amenities/page.tsx": {
+      "name": "Amenities page",
+      "description": "Show administrator amenity definitions and committee read-only bookings."
+    },
+    "src/app/(admin)/admin/analytics/actions.ts": {
+      "name": "Analytics actions",
+      "description": "Expose the authorized analytics settings change to the admin settings screen."
+    },
+    "src/app/(admin)/admin/analytics/error.tsx": {
+      "name": "Analytics error state",
+      "description": "Show a retry path when the analytics page cannot load."
+    },
+    "src/app/(admin)/admin/analytics/loading.tsx": {
+      "name": "Analytics loading state",
+      "description": "Keep the analytics page responsive while live figures are worked out."
+    },
+    "src/app/(admin)/admin/analytics/page.tsx": {
+      "name": "Analytics page",
+      "description": "Show the live committee analytics dashboard for the active society."
+    },
+    "src/app/(admin)/admin/analytics/settings/loading.tsx": {
+      "name": "Settings loading state",
+      "description": "Keep the analytics settings responsive while the catalogue loads."
+    },
+    "src/app/(admin)/admin/analytics/settings/page.tsx": {
+      "name": "Settings page",
+      "description": "Let administrators choose which analytics the committee dashboard shows."
+    },
+    "src/app/(admin)/admin/assets/[assetId]/edit/page.tsx": {
+      "name": "Edit page",
+      "description": "Let an admin edit an asset's details."
+    },
+    "src/app/(admin)/admin/assets/[assetId]/page.tsx": {
+      "name": "Asset ID detail page",
+      "description": "Show one asset with its maintenance history."
+    },
+    "src/app/(admin)/admin/assets/actions.ts": {
+      "name": "Assets actions",
+      "description": "Run Asset Register changes through audited operations and the shared action envelope."
+    },
+    "src/app/(admin)/admin/assets/categories/page.tsx": {
+      "name": "Categories page",
+      "description": "Show asset categories; admins add, rename and deactivate them."
+    },
+    "src/app/(admin)/admin/assets/loading.tsx": {
+      "name": "Assets loading state",
+      "description": "Keep asset register navigation responsive without showing placeholder records."
+    },
+    "src/app/(admin)/admin/assets/new/page.tsx": {
+      "name": "New page",
+      "description": "Let an admin add an asset to the register."
+    },
+    "src/app/(admin)/admin/assets/page.tsx": {
+      "name": "Assets page",
+      "description": "Show the asset register to the admin and committee."
+    },
+    "src/app/(admin)/admin/billing/actions.ts": {
+      "name": "Billing actions",
+      "description": "Keep billing setup mutations behind the standard server-action error boundary."
+    },
+    "src/app/(admin)/admin/billing/bills/[billId]/page.tsx": {
+      "name": "Bill ID detail page",
+      "description": "Admin bill detail with PDF download and audited waive or cancel actions."
+    },
+    "src/app/(admin)/admin/billing/generate/[jobId]/complete/page.tsx": {
+      "name": "Complete page",
+      "description": "Show the stored bill-generation outcome without repeating the mutation."
+    },
+    "src/app/(admin)/admin/billing/generate/page.tsx": {
+      "name": "Generate page",
+      "description": "Load the authorized charge and unit choices for the bill generator."
+    },
+    "src/app/(admin)/admin/billing/page.tsx": {
+      "name": "Billing page",
+      "description": "Keep the Next.js route thin; the module owns the screen and data load."
+    },
+    "src/app/(admin)/admin/billing/units/[unitId]/page.tsx": {
+      "name": "Unit ID detail page",
+      "description": "Admin view of one unit's running billing ledger."
+    },
+    "src/app/(admin)/admin/calendar/page.tsx": {
+      "name": "Calendar page",
+      "description": "Show the society work calendar from existing meetings, events, bookings and dues."
+    },
+    "src/app/(admin)/admin/communication/loading.tsx": {
+      "name": "Communication loading state",
+      "description": "Keep communication dashboard navigation responsive without showing placeholder figures."
+    },
+    "src/app/(admin)/admin/communication/page.tsx": {
+      "name": "Communication page",
+      "description": "Show the monthly communication dashboard to admins and committee members."
+    },
+    "src/app/(admin)/admin/community/action-set.ts": {
+      "name": "Action set",
+      "description": "Bundle the administrator Community server actions for the screens."
+    },
+    "src/app/(admin)/admin/community/error.tsx": {
+      "name": "Community error state",
+      "description": "Show a retry path when an administrator Community screen cannot load."
+    },
+    "src/app/(admin)/admin/community/groups/page.tsx": {
+      "name": "Groups page",
+      "description": "Let the administrator create, rename, archive and bring back Community groups."
+    },
+    "src/app/(admin)/admin/community/items/[targetType]/[targetId]/page.tsx": {
+      "name": "Target ID detail page",
+      "description": "Show a post, listing or reply in full with its reports, decisions and the author's mute state."
+    },
+    "src/app/(admin)/admin/community/loading.tsx": {
+      "name": "Community loading state",
+      "description": "Keep the administrator Community screens responsive while authorized data loads."
+    },
+    "src/app/(admin)/admin/community/mutes/page.tsx": {
+      "name": "Mutes page",
+      "description": "List muted residents, lift mutes and find a resident to mute."
+    },
+    "src/app/(admin)/admin/community/page.tsx": {
+      "name": "Community page",
+      "description": "Show the Community review queues: waiting, hidden by reports, reported and removed."
+    },
+    "src/app/(admin)/admin/community/server-actions.ts": {
+      "name": "Server actions",
+      "description": "Expose administrator Community moderation, muting and group management."
+    },
+    "src/app/action-plans/loading.tsx": {
+      "name": "Action plans loading state",
+      "description": "Show a shared skeleton while action-plan data loads."
+    },
+    "src/app/action-plans/page.tsx": {
+      "name": "Action plans page",
+      "description": "\"My tasks\": read-only committee action-plan tasks for their owner; managers continue to the full workspace."
+    },
+    "src/app/apple-icon.tsx": {
+      "name": "Apple icon",
+      "description": "Generate the Apple home-screen icon from the shared brand mark."
+    },
+    "src/app/bulk-import-actions.ts": {
+      "name": "Bulk import actions",
+      "description": "Expose the shared P56 CSV preview and atomic save boundary."
+    },
+    "src/app/demo-actions.ts": {
+      "name": "Demo actions",
+      "description": "Host-locked server action for the public demo's six-role picker."
+    },
+    "src/app/developer/account-actions.ts": {
+      "name": "Account actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/action-context.ts": {
+      "name": "Action context",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/audit/page.tsx": {
+      "name": "Audit page",
+      "description": "Review audited platform changes across societies."
+    },
+    "src/app/developer/demo-actions.ts": {
+      "name": "Demo actions",
+      "description": "Validate and authorize developer-only demo schedule and reset actions."
+    },
+    "src/app/developer/errors/[errorId]/page.tsx": {
+      "name": "Error ID detail page",
+      "description": "Inspect one scrubbed error record by its internal record identifier."
+    },
+    "src/app/developer/errors/page.tsx": {
+      "name": "Errors page",
+      "description": "Search error records and resolve or ignore actionable diagnostics."
+    },
+    "src/app/developer/health/page.tsx": {
+      "name": "Health page",
+      "description": "Display the platform error summary for the preceding 24 hours."
+    },
+    "src/app/developer/layout.tsx": {
+      "name": "Developer layout",
+      "description": "Developer route boundary with its isolated dark shell."
+    },
+    "src/app/developer/loading.tsx": {
+      "name": "Developer loading state",
+      "description": "Show a shared skeleton while developer route data loads."
+    },
+    "src/app/developer/modules/page.tsx": {
+      "name": "Modules page",
+      "description": "Manage enabled modules for one society without changing stored module data."
+    },
+    "src/app/developer/onboarding-actions.ts": {
+      "name": "Onboarding actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/page.tsx": {
+      "name": "Developer page",
+      "description": "List societies and begin new Core Platform setup."
+    },
+    "src/app/developer/quick-action-actions.ts": {
+      "name": "Quick action actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/societies/[societyId]/page.tsx": {
+      "name": "Society ID detail page",
+      "description": "Review and update one society's Core Platform configuration."
+    },
+    "src/app/developer/societies/new/page.tsx": {
+      "name": "New page",
+      "description": "Create a society with the required Core Platform configuration."
+    },
+    "src/app/developer/society-actions.ts": {
+      "name": "Society actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/support/actions.ts": {
+      "name": "Support actions",
+      "description": "Handle audited developer support-ticket and settings actions."
+    },
+    "src/app/developer/support/page.tsx": {
+      "name": "Support page",
+      "description": "Review all Homeish support tickets and their audited platform controls."
+    },
+    "src/app/developer/usage/page.tsx": {
+      "name": "Usage page",
+      "description": "Show developer-only society usage counts without personal records."
+    },
+    "src/app/developer/users/erase/page.tsx": {
+      "name": "Erase page",
+      "description": "Provide an MFA-protected interface for account erasure."
+    },
+    "src/app/developer/website-actions.ts": {
+      "name": "Website actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/whats-new/page.tsx": {
+      "name": "Whats new page",
+      "description": "Write and withdraw platform release notes for society managers."
+    },
+    "src/app/directory/actions.ts": {
+      "name": "Directory actions",
+      "description": "Expose validated directory mutations through the shared server-action boundary."
+    },
+    "src/app/duties/actions.ts": {
+      "name": "Duties actions",
+      "description": "Run P69 Duty setup and workflow mutations through validated server actions."
+    },
+    "src/app/elections/[electionId]/officer/actions.ts": {
+      "name": "Officer actions",
+      "description": "Expose only P46 returning-officer operations on the election-only workspace."
+    },
+    "src/app/elections/[electionId]/officer/loading.tsx": {
+      "name": "Officer loading state",
+      "description": "Show a shared skeleton while officer-election data loads."
+    },
+    "src/app/elections/[electionId]/officer/page.tsx": {
+      "name": "Officer page",
+      "description": "Limit an outside returning officer to one assigned P46 election workspace."
+    },
+    "src/app/error.tsx": {
+      "name": "Error",
+      "description": "Show a safe fallback and request a server-side reference ID for client errors."
+    },
+    "src/app/help-centre/[section]/[article]/page.tsx": {
+      "name": "Article detail page",
+      "description": "Render one public article without treating its source markup as browser HTML."
+    },
+    "src/app/help-centre/layout.tsx": {
+      "name": "Help centre layout",
+      "description": "Share the public Help Centre frame and route enquiries to the right homepage."
+    },
+    "src/app/help-centre/page.tsx": {
+      "name": "Help centre page",
+      "description": "Browse all published Help Centre article titles and summaries by section."
+    },
+    "src/app/help/loading.tsx": {
+      "name": "Help loading state",
+      "description": "Show a shared skeleton while role-aware help data loads."
+    },
+    "src/app/help/page.tsx": {
+      "name": "Help page",
+      "description": "In-app help for every signed-in society role: articles and getting-started paths for enabled modules."
+    },
+    "src/app/icons/homeish-192.png/route.tsx": {
+      "name": "Homeish 192 route handler",
+      "description": "Generate the 192px PNG install icon from the shared brand mark."
+    },
+    "src/app/icons/homeish-512.png/route.tsx": {
+      "name": "Homeish 512 route handler",
+      "description": "Generate the 512px PNG install icon from the shared brand mark."
+    }
+  },
+  "routes": {
+    "GET /icons/homeish-192.png": {
+      "name": "Get icons homeish 192",
+      "description": "Generate the 192px PNG install icon from the shared brand mark."
+    },
+    "GET /icons/homeish-512.png": {
+      "name": "Get icons homeish 512",
+      "description": "Generate the 512px PNG install icon from the shared brand mark."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "files": {
+    "src/app/(resident)/tenancy/loading.tsx": {
+      "name": "Tenancy loading state",
+      "description": "Keep resident moving navigation responsive without showing placeholder records or balances."
+    },
+    "src/app/(resident)/tenancy/page.tsx": {
+      "name": "Tenancy page",
+      "description": "Show a resident's own moving requests and actively owned household contexts."
+    },
+    "src/app/(resident)/visitors/actions.ts": {
+      "name": "Visitors actions",
+      "description": "Handle resident approval decisions, pre-approvals and frequent visitors."
+    },
+    "src/app/(resident)/visitors/page.tsx": {
+      "name": "Visitors page",
+      "description": "Show resident visitor requests, history, pre-approvals and frequent visitors."
+    }
+  }
+}

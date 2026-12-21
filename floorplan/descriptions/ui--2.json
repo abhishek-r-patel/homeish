@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/components/duties/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Render management and own-work Duty queues without exposing another role's rows."
+    },
+    "src/components/help/help-browser.tsx": {
+      "name": "Help browser",
+      "description": "Searchable, filterable help articles and the getting-started path for the viewer's roles."
+    },
+    "src/components/help/help-centre-link.tsx": {
+      "name": "Help centre link",
+      "description": "Link to the public Homeish knowledge base from website and app help."
+    },
+    "src/components/home/admin-group-cards.tsx": {
+      "name": "Admin group cards",
+      "description": "Render enabled destinations for one admin workspace topic."
+    },
+    "src/components/home/admin-home-sections.tsx": {
+      "name": "Admin home sections",
+      "description": "Show the admin and committee dashboard (A-01): today's figures, the next meeting, items needing attention and recent activity, with each section loading or failing on its own."
+    },
+    "src/components/home/admin-home.tsx": {
+      "name": "Admin home",
+      "description": "Show the admin and committee dashboard (A-01): today's figures, the next meeting, items needing attention"
+    },
+    "src/components/home/bulk-import.tsx": {
+      "name": "Bulk import",
+      "description": "Render the shared P56 four-step, atomic CSV import flow."
+    },
+    "src/components/home/dashboard-graphs.tsx": {
+      "name": "Dashboard graphs",
+      "description": "Render shared P54 quick actions, Coming up rows and six-month graphs."
+    },
+    "src/components/home/dashboard-sections.tsx": {
+      "name": "Dashboard sections",
+      "description": "Render shared P54 quick actions, Coming up rows and six-month graphs."
+    },
+    "src/components/home/feature-list.tsx": {
+      "name": "Feature list",
+      "description": "Render the read-only P55 module list and admin request controls."
+    },
+    "src/components/home/feature-tabs.tsx": {
+      "name": "Feature tabs",
+      "description": "Show one address per P55 tab while preserving every existing route."
+    },
+    "src/components/home/gate-briefing.tsx": {
+      "name": "Gate briefing",
+      "description": "Show count-first gate arrivals without leaking names on name-only gates."
+    },
+    "src/components/home/realtime-refresh.tsx": {
+      "name": "Realtime refresh",
+      "description": "Refresh household actions when gate records or notifications change."
+    },
+    "src/components/home/reports-hub.tsx": {
+      "name": "Reports hub",
+      "description": "Render the filtered existing report catalogue as linked cards."
+    },
+    "src/components/home/resident-home-cards.tsx": {
+      "name": "Resident home cards",
+      "description": "Visual building blocks for the resident home: greeting, holographic dues card and pending rows."
+    },
+    "src/components/home/resident-home.tsx": {
+      "name": "Resident home",
+      "description": "Show the resident's household balance, enabled shortcuts and recent activity."
+    },
+    "src/components/home/society-calendar.tsx": {
+      "name": "Society calendar",
+      "description": "Render one read-only P55 society calendar as month grid and phone agenda."
+    },
+    "src/components/home/workspace-tools.tsx": {
+      "name": "Workspace tools",
+      "description": "Accessible P55 search and quick-create controls for the shared top bar."
+    },
+    "src/components/language-context.ts": {
+      "name": "Language context",
+      "description": "Share the active language without coupling generic controls to server actions."
+    },
+    "src/components/language-provider.tsx": {
+      "name": "Language provider",
+      "description": "Provide the active interface language and save explicit changes."
+    },
+    "src/components/language-selector.tsx": {
+      "name": "Language selector",
+      "description": "Let signed-in users and signed-out visitors choose the interface language."
+    },
+    "src/components/notifications/notification-bell.tsx": {
+      "name": "Notification bell",
+      "description": "Show the current user's unread count and refresh it from the RLS-protected channel."
+    },
+    "src/components/notifications/notification-realtime-refresh.tsx": {
+      "name": "Notification realtime refresh",
+      "description": "Refresh the server-rendered inbox after an RLS-filtered Realtime change."
+    },
+    "src/components/notifications/push-subscription-control.tsx": {
+      "name": "Push subscription control",
+      "description": "Let a signed-in user opt in to and out of Web Push on this device."
+    },
+    "src/components/notifications/staff-alerts.tsx": {
+      "name": "Staff alerts",
+      "description": "Change only the current person's P71A Staff push topics."
+    },
+    "src/components/shell-navigation.tsx": {
+      "name": "Shell navigation",
+      "description": "Responsive role shells and navigation for resident, staff, guard and developer routes."
+    },
+    "src/components/shell-topbar.tsx": {
+      "name": "Shell topbar",
+      "description": "Responsive role shells and navigation for resident, staff, guard and developer routes."
+    },
+    "src/components/shell-views.tsx": {
+      "name": "Shell views",
+      "description": "Responsive role shells and navigation for resident, staff, guard and developer routes."
+    },
+    "src/components/society/getting-started-control.tsx": {
+      "name": "Getting started control",
+      "description": "Restore the admin's dismissed P55 Getting started card."
+    },
+    "src/components/society/join-code-controls.tsx": {
+      "name": "Join code controls",
+      "description": "Admin controls for rotating or disabling the society's registration code."
+    },
+    "src/components/society/language-settings-controls.tsx": {
+      "name": "Language settings controls",
+      "description": "Let society admins allow Hindi and show committees the current availability."
+    },
+    "src/components/society/managing-body-name.tsx": {
+      "name": "Managing body name",
+      "description": "Let admins save the society's displayed managing-body name."
+    },
+    "src/components/support/contact-form.tsx": {
+      "name": "Contact form",
+      "description": "Collect an accessible Homeish support ticket without exposing Zoho in the browser."
+    },
+    "src/components/support/screenshot-upload.tsx": {
+      "name": "Screenshot upload",
+      "description": "Upload up to three private Homeish support screenshots before ticket creation."
+    },
+    "src/components/support/ticket-detail.tsx": {
+      "name": "Ticket detail",
+      "description": "Show the locally stored support ticket and technical details without an in-app reply box."
+    },
+    "src/components/support/ticket-list.tsx": {
+      "name": "Ticket list",
+      "description": "Show My support tickets and allowed society summaries without calling Zoho in the browser."
+    },
+    "src/components/theme-controller.tsx": {
+      "name": "Theme controller",
+      "description": "Keep the resolved theme in sync with the phone and device-local preference."
+    },
+    "src/components/toolkit/action-plan-tasks.tsx": {
+      "name": "Action plan tasks",
+      "description": "Committee action-plan workspace (plans, tasks, weekly timeline, summaries) and the read-only \"My tasks\" view."
+    },
+    "src/components/toolkit/action-plan-workspace.tsx": {
+      "name": "Action plan workspace",
+      "description": "Committee action-plan workspace (plans, tasks, weekly timeline, summaries) and the read-only \"My tasks\" view."
+    },
+    "src/components/toolkit/action-plans.tsx": {
+      "name": "Action plans",
+      "description": "Committee action-plan workspace (plans, tasks, weekly timeline, summaries) and the read-only \"My tasks\" view."
+    }
+  }
+}

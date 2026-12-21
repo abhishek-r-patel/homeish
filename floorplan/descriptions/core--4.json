@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/core/privileged/auth-invitations.ts": {
+      "name": "Auth invitations",
+      "description": "Check sign-in eligibility without exposing membership details."
+    },
+    "src/core/privileged/billing-email.ts": {
+      "name": "Billing email",
+      "description": "Render and send queued bill emails through the service-role boundary."
+    },
+    "src/core/privileged/billing.ts": {
+      "name": "Billing",
+      "description": "Run scheduled billing work and receipt email lookups through the service role."
+    },
+    "src/core/privileged/communication.ts": {
+      "name": "Communication",
+      "description": "Post scheduled notices that are due and deliver their push notifications."
+    },
+    "src/core/privileged/compliance.ts": {
+      "name": "Compliance",
+      "description": "Run service-only compliance reminders and opted-in cleanup."
+    },
+    "src/core/privileged/daily-jobs.ts": {
+      "name": "Daily jobs",
+      "description": "Provide narrow service-role operations for idempotent scheduled jobs."
+    },
+    "src/core/privileged/delivery.ts": {
+      "name": "Delivery",
+      "description": "Keep guard-sensitive delivery mutations behind the verified service client."
+    },
+    "src/core/privileged/demo-document.mjs": {
+      "name": "Demo document",
+      "description": "Upload the synthetic committee brief before either demo seed or reset can publish it."
+    },
+    "src/core/privileged/demo.ts": {
+      "name": "Demo",
+      "description": "Narrow privileged boundary for P61 Auth Admin, reset and Storage operations."
+    },
+    "src/core/privileged/document.ts": {
+      "name": "Document",
+      "description": "Run the narrow, in-app-only document-expiry reminder job with the service identity."
+    },
+    "src/core/privileged/duties.ts": {
+      "name": "Duties",
+      "description": "Run P69 Duty catch-up, source reconciliation and one daily summary per society."
+    },
+    "src/core/privileged/duty-files.ts": {
+      "name": "Duty files",
+      "description": "Stream one already-authorised Duty proof through the narrow server-only adapter."
+    },
+    "src/core/privileged/event.ts": {
+      "name": "Event",
+      "description": "Run the day-before event reminder job and deliver its push notifications."
+    },
+    "src/core/privileged/health-check.ts": {
+      "name": "Health check",
+      "description": "Check database availability without exposing operational table contents."
+    },
+    "src/core/privileged/housekeeping.ts": {
+      "name": "Housekeeping",
+      "description": "Run bounded inventory reminders and deliver the resulting minimal push notifications."
+    },
+    "src/core/privileged/index.ts": {
+      "name": "Privileged",
+      "description": "Expose narrow privileged operations without exposing the service-role client."
+    },
+    "src/core/privileged/log-writers.ts": {
+      "name": "Log writers",
+      "description": "Write scrubbed operational logs through the isolated service-role client."
+    },
+    "src/core/privileged/major-works.ts": {
+      "name": "Major works",
+      "description": "Run P50.1b structural-audit reminders and their notification delivery."
+    },
+    "src/core/privileged/meeting.ts": {
+      "name": "Meeting",
+      "description": "Run the bounded overdue action-item reminder job and deliver its push notifications."
+    },
+    "src/core/privileged/notification-delivery.ts": {
+      "name": "Notification delivery",
+      "description": "Send notifications via Node-only Web Push without loading it through the shared barrel."
+    },
+    "src/core/privileged/poll.ts": {
+      "name": "Poll",
+      "description": "Reconcile due polls and purge expired voter records through service-role RPCs."
+    },
+    "src/core/privileged/rate-limit-writer.ts": {
+      "name": "Rate limit writer",
+      "description": "Increment fixed-window counters atomically using the service-only database RPC."
+    },
+    "src/core/privileged/registration.ts": {
+      "name": "Registration",
+      "description": "Resolve a society only from an exact, active join code."
+    },
+    "src/core/privileged/retention.ts": {
+      "name": "Retention",
+      "description": "Delete expired private storage files before purging their database records."
+    },
+    "src/core/privileged/server-client.ts": {
+      "name": "Server client",
+      "description": "Create the service-role client exclusively inside the privileged boundary."
+    },
+    "src/core/privileged/service-requests.ts": {
+      "name": "Service requests",
+      "description": "Run automatic request closure and SLA escalation through the service role only."
+    },
+    "src/core/privileged/society-hosts.ts": {
+      "name": "Society hosts",
+      "description": "Match an active society host's slug to its society record (server-only, before sign-in)."
+    },
+    "src/core/privileged/staff-followup.ts": {
+      "name": "Staff followup",
+      "description": "Run P71A schedule catch-up and one-per-event Staff reminders with the service role."
+    },
+    "src/core/privileged/support.ts": {
+      "name": "Support",
+      "description": "Deliver, refresh, retain and erase Homeish support tickets through the narrow Zoho adapter."
+    },
+    "src/core/privileged/tenancy.ts": {
+      "name": "Tenancy",
+      "description": "Attest approved immutable NOC bytes and send scheduled in-app tenancy reminders."
+    },
+    "src/core/privileged/transactional-email.ts": {
+      "name": "Transactional email",
+      "description": "Send transactional mail and reserve its daily quota through the service role."
+    },
+    "src/core/privileged/user-erasure.ts": {
+      "name": "User erasure",
+      "description": "Remove auth access while keeping an anonymized profile for historical foreign keys."
+    },
+    "src/core/privileged/vendor.ts": {
+      "name": "Vendor",
+      "description": "Deliver deduplicated vendor-contract renewal reminders using the service-role job boundary."
+    },
+    "src/core/privileged/visitor.ts": {
+      "name": "Visitor",
+      "description": "Keep guard-sensitive visitor mutations behind server-verified guard sessions."
+    },
+    "src/core/pwa/app-icon.tsx": {
+      "name": "App icon",
+      "description": "Shared Homeish mark rendered into installable PNG icon sizes."
+    },
+    "src/core/rate-limit/index.ts": {
+      "name": "Rate limit",
+      "description": "Enforce named fixed-window policies without persisting raw identifiers."
+    },
+    "src/core/registration/operations.ts": {
+      "name": "Operations",
+      "description": "Resolve and submit registrations without exposing a society directory."
+    },
+    "src/core/request/client-ip.ts": {
+      "name": "Client IP",
+      "description": "Use the host-provided client IP headers consistently for rate limiting."
+    },
+    "src/core/security/headers.ts": {
+      "name": "Headers",
+      "description": "Build the per-request Content Security Policy and the static security headers (ARCHITECTURE security table)."
+    },
+    "src/core/society/operations.ts": {
+      "name": "Operations",
+      "description": "Manage the society code used by the self-registration flow."
+    }
+  }
+}

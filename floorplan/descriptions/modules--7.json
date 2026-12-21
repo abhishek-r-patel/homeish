@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/expense/components/book-workspace.tsx": {
+      "name": "Book workspace",
+      "description": "Load the P16 Accounts book data and compose module-owned sections."
+    },
+    "src/modules/expense/components/budget-approval-forms.tsx": {
+      "name": "Budget approval forms",
+      "description": "Render P42.5 budget approval, discard and change forms."
+    },
+    "src/modules/expense/components/budget-draft-controls.tsx": {
+      "name": "Budget draft controls",
+      "description": "Edit a P42.5 budget draft with explicit monthly phasing."
+    },
+    "src/modules/expense/components/budget-draft-section.tsx": {
+      "name": "Budget draft section",
+      "description": "Render P42.5 budget creation, copy preview and draft approval states."
+    },
+    "src/modules/expense/components/budget-governance-forms.tsx": {
+      "name": "Budget governance forms",
+      "description": "Render P42.5 budget-change cancellation and display settings."
+    },
+    "src/modules/expense/components/budget-plan.tsx": {
+      "name": "Budget plan",
+      "description": "Render the current P42.5 budget heads as a compact comparison table."
+    },
+    "src/modules/expense/components/budget-report-cards.tsx": {
+      "name": "Budget report cards",
+      "description": "Render P42.5 actuals, month-by-head and cash-flow report cards."
+    },
+    "src/modules/expense/components/budget-report-table.tsx": {
+      "name": "Budget report table",
+      "description": "Show P41.3 budget comparisons with P42.2 warning and projection signals."
+    },
+    "src/modules/expense/components/budget-workspace.tsx": {
+      "name": "Budget workspace",
+      "description": "Load and render the Society budget workspace from module-owned controls and data."
+    },
+    "src/modules/expense/components/close-review.tsx": {
+      "name": "Close review",
+      "description": "Review month exceptions, financial years and deliberate resident release."
+    },
+    "src/modules/expense/components/control-options.ts": {
+      "name": "Control options",
+      "description": "Share account display choices and signed-money formatting across expense forms."
+    },
+    "src/modules/expense/components/fund-activity-section.tsx": {
+      "name": "Fund activity section",
+      "description": "Render P40 balances, suggested mappings and entry allocations."
+    },
+    "src/modules/expense/components/fund-allocation-forms.tsx": {
+      "name": "Fund allocation forms",
+      "description": "Render fund-allocation and bulk-suggestion confirmations."
+    },
+    "src/modules/expense/components/fund-allocation-records-section.tsx": {
+      "name": "Fund allocation records section",
+      "description": "Render P40 fund transfers and manual corpus records."
+    },
+    "src/modules/expense/components/fund-corpus-forms.tsx": {
+      "name": "Fund corpus forms",
+      "description": "Render fund-corpus and billing-receipt link forms."
+    },
+    "src/modules/expense/components/fund-correction-forms.tsx": {
+      "name": "Fund correction forms",
+      "description": "Render fund-opening and entry-allocation correction forms."
+    },
+    "src/modules/expense/components/fund-deposit-forms.tsx": {
+      "name": "Fund deposit forms",
+      "description": "Render fixed-deposit and fund-interest forms."
+    },
+    "src/modules/expense/components/fund-display.ts": {
+      "name": "Fund display",
+      "description": "Share fund-page date formatting and the GET-filter field style."
+    },
+    "src/modules/expense/components/fund-investment-section.tsx": {
+      "name": "Fund investment section",
+      "description": "Render P40 fixed-deposit, interest and TDS registers."
+    },
+    "src/modules/expense/components/fund-reconciliation.tsx": {
+      "name": "Fund reconciliation",
+      "description": "Show P40.8b-c reconciliation evidence, account balances and fund targets."
+    },
+    "src/modules/expense/components/fund-report-section.tsx": {
+      "name": "Fund report section",
+      "description": "Render P40 fund totals, source movements and reconciliation evidence."
+    },
+    "src/modules/expense/components/fund-section-types.ts": {
+      "name": "Fund section types",
+      "description": "Share typed P40 fund workspace snapshots between extracted screen sections."
+    },
+    "src/modules/expense/components/fund-setup-forms.tsx": {
+      "name": "Fund setup forms",
+      "description": "Render P40 fund setup, activation, targets, statements and suggestions."
+    },
+    "src/modules/expense/components/fund-setup-section.tsx": {
+      "name": "Fund setup section",
+      "description": "Render P40 fund names, opening review and tracking activation."
+    },
+    "src/modules/expense/components/fund-transfer-forms.tsx": {
+      "name": "Fund transfer forms",
+      "description": "Render fund transfer rules, transfers and reversals."
+    },
+    "src/modules/expense/components/fund-work-forms.tsx": {
+      "name": "Fund work forms",
+      "description": "Render sanctioned-work and work-link forms."
+    },
+    "src/modules/expense/components/funds-workspace.tsx": {
+      "name": "Funds workspace",
+      "description": "Load the P40 fund data and compose the module-owned screen sections."
+    },
+    "src/modules/expense/components/nav.tsx": {
+      "name": "Nav",
+      "description": "Link between accounts views and page through long lists."
+    },
+    "src/modules/expense/components/period-forms.tsx": {
+      "name": "Period forms",
+      "description": "Render expense settings and closed-period forms."
+    },
+    "src/modules/expense/components/reconciliation-controls.tsx": {
+      "name": "Reconciliation controls",
+      "description": "Render P39 bank reconciliation, petty-cash custodian and cash-count forms."
+    },
+    "src/modules/expense/components/repair-forecast.tsx": {
+      "name": "Repair forecast",
+      "description": "Render P40.9 repair forecast forms and archive controls."
+    },
+    "src/modules/expense/components/savings-evidence-forms.tsx": {
+      "name": "Savings evidence forms",
+      "description": "Render P42 savings evidence and permanent voids."
+    },
+    "src/modules/expense/components/savings-labels.ts": {
+      "name": "Savings labels",
+      "description": "Name P42 savings kinds and statuses consistently across list and detail views."
+    },
+    "src/modules/expense/components/savings-plan-forms.tsx": {
+      "name": "Savings plan forms",
+      "description": "Render P42 savings initiatives and status changes."
+    },
+    "src/modules/expense/components/savings-workspace.tsx": {
+      "name": "Savings workspace",
+      "description": "Load P42 savings data and compose list, totals and selected-detail sections."
+    },
+    "src/modules/expense/components/scenario-comparison.tsx": {
+      "name": "Scenario comparison",
+      "description": "Compare P77 maintenance recovery alternatives without changing Billing."
+    },
+    "src/modules/expense/components/statement-heads-section.tsx": {
+      "name": "Statement heads section",
+      "description": "Render P41 receipts, payments, monthly heads and category shares."
+    },
+    "src/modules/expense/components/statement-import.tsx": {
+      "name": "Statement import",
+      "description": "Review local CSV or selectable-text PDF statement rows before atomic confirmation."
+    },
+    "src/modules/expense/components/statement-matching.tsx": {
+      "name": "Statement matching",
+      "description": "Explain and confirm partial or grouped P78B statement allocations."
+    },
+    "src/modules/expense/components/statement-pdf.ts": {
+      "name": "Statement PDF",
+      "description": "Extract selectable text from a local PDF with a matching local PDF.js worker."
+    }
+  }
+}

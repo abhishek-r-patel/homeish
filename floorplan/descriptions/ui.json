@@ -1,0 +1,84 @@
+{
+  "files": {
+    "src/components/away/invitation.tsx": {
+      "name": "Invitation",
+      "description": "Exchange one private neighbour claim without disclosing hours before household confirmation."
+    },
+    "src/components/away/requests.tsx": {
+      "name": "Requests",
+      "description": "Reply to one exact neighbour window or timed helper prompt."
+    },
+    "src/components/away/review.tsx": {
+      "name": "Review",
+      "description": "Review future edits and the flat-wide return before committing either change."
+    },
+    "src/components/away/schedule.tsx": {
+      "name": "Schedule",
+      "description": "Preview exact finite Away occurrences before one authoritative save."
+    },
+    "src/components/away/settings.tsx": {
+      "name": "Away settings",
+      "description": "Enable Away only after the society administrator confirms current demand."
+    },
+    "src/components/away/visits.tsx": {
+      "name": "Visits",
+      "description": "Select one exact helper, neighbour or outside visit without added household rights."
+    },
+    "src/components/developer/storage-capacity.tsx": {
+      "name": "Storage capacity",
+      "description": "Record developer-declared storage capacity and show aggregate warning states."
+    },
+    "src/components/gate-activity/corrections.tsx": {
+      "name": "Corrections",
+      "description": "Let admins append reasoned decisions without changing original gate facts."
+    },
+    "src/components/gate-activity/filters.tsx": {
+      "name": "Filters",
+      "description": "Filter one authorised gate-history view without client-side source access."
+    },
+    "src/components/gate-activity/reports.tsx": {
+      "name": "Reports",
+      "description": "Display comparable gate totals and the audited export controls."
+    },
+    "src/components/gate-activity/sharing.tsx": {
+      "name": "Sharing",
+      "description": "Show bounded flat-history shares and immediate adult revocation."
+    },
+    "src/components/gate-activity/timeline.tsx": {
+      "name": "Timeline",
+      "description": "Show gate facts separately from approvals, physical movement and corrections."
+    },
+    "src/components/toolkit/committee-downloads.tsx": {
+      "name": "Committee downloads",
+      "description": "Select, independently release and privately download P81 handover evidence."
+    },
+    "src/components/toolkit/committee-handover-forms.tsx": {
+      "name": "Committee handover forms",
+      "description": "Keep P81 section and inventory editing forms separate from the lifecycle screen."
+    },
+    "src/components/toolkit/committee-handover.tsx": {
+      "name": "Committee handover",
+      "description": "Manage one P81 handover's inventory, replies, gaps and lifecycle."
+    },
+    "src/components/toolkit/committee-register.tsx": {
+      "name": "Committee register",
+      "description": "Show the P81 term register and open a dated committee handover without changing roles."
+    },
+    "src/components/toolkit/committee-review.tsx": {
+      "name": "Committee review",
+      "description": "Show P81 independent-review controls, pending decisions and custody findings."
+    },
+    "src/components/toolkit/committee-workspace.tsx": {
+      "name": "Committee workspace",
+      "description": "Compose the P81 register, selected handover, reviews and private downloads."
+    },
+    "src/components/toolkit/owner-residence.tsx": {
+      "name": "Owner residence",
+      "description": "Show private adult and dated owner-residence controls."
+    },
+    "src/components/toolkit/privacy-exit.tsx": {
+      "name": "Privacy exit",
+      "description": "Show privacy requests, one-record holds and authorised society-copy controls."
+    }
+  }
+}

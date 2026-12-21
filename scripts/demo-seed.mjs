@@ -160,7 +160,7 @@ export function buildSeedPlan(target, input) {
     `Target: ${target.label}`,
     `Reference date: ${input.resetDay}`,
     `Request trace: ${input.requestTrace}`,
-    'Result: two labelled societies, reserved accounts, 80 flats and synthetic module records.',
+    'Result: Green Meadows Residency (90 flats) and Gulmohar Apartments (30 flats), with reserved accounts and synthetic module records.',
   ].join('\n');
 }
 

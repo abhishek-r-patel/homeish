@@ -1,0 +1,20 @@
+{
+  "files": {
+    "src/lib/clock.ts": {
+      "name": "Clock",
+      "description": "Injectable source of the current time so time-based rules can be tested with a controllable clock."
+    },
+    "src/lib/india-time.ts": {
+      "name": "India time",
+      "description": "Use India time for Homeish's business calendar and presentation."
+    },
+    "src/lib/local-time.ts": {
+      "name": "Local time",
+      "description": "Convert a datetime-local form value in the society time zone to an ISO instant."
+    },
+    "src/lib/money.ts": {
+      "name": "Money",
+      "description": "Format integer paise without losing precision for database bigint strings."
+    }
+  }
+}

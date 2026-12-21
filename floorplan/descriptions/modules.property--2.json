@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/structure/index.ts": {
+      "name": "Structure",
+      "description": "Public structure module exports."
+    },
+    "src/modules/structure/schemas/handover-validation.ts": {
+      "name": "Handover validation",
+      "description": "Validate D-85 unit handover templates, records, files and read models."
+    },
+    "src/modules/structure/server/building-layout-edits.ts": {
+      "name": "Building layout edits",
+      "description": "Apply guarded, behaviour-preserving edits to a building layout draft."
+    },
+    "src/modules/structure/server/building-layout-model.ts": {
+      "name": "Building layout model",
+      "description": "Define building layout contracts and create stable designer drafts."
+    },
+    "src/modules/structure/server/building-layout-operations.ts": {
+      "name": "Building layout operations",
+      "description": "Load, save and place units in building layouts through the audited layout RPCs."
+    },
+    "src/modules/structure/server/building-layout-validation.ts": {
+      "name": "Building layout validation",
+      "description": "Validate complete layout saves and unit placement requests."
+    },
+    "src/modules/structure/server/handover-files.ts": {
+      "name": "Handover files",
+      "description": "Issue and authorize private D-85 unit-handover file paths."
+    },
+    "src/modules/structure/server/handover-operations.ts": {
+      "name": "Handover operations",
+      "description": "Authorize D-85 unit handover reads and mutations through Core caller-session RPCs."
+    },
+    "src/modules/structure/server/operations.ts": {
+      "name": "Operations",
+      "description": "Tenant-scoped block and unit operations for the Core Platform."
+    },
+    "src/modules/structure/server/unit-records.ts": {
+      "name": "Unit records",
+      "description": "Validate the unit records RPC and matching edit forms."
+    },
+    "src/modules/structure/server/unit-workspace.ts": {
+      "name": "Unit workspace",
+      "description": "Compose a single unit's current records through existing module permissions."
+    },
+    "src/modules/structure/server/units-csv-constants.ts": {
+      "name": "Units CSV constants",
+      "description": "Shared client/server limits for safe unit CSV uploads."
+    },
+    "src/modules/structure/server/units-csv.ts": {
+      "name": "Units CSV",
+      "description": "Validate a bounded unit CSV without writing any records."
+    },
+    "src/modules/tenancy/components/action-config.ts": {
+      "name": "Action config",
+      "description": "Configure injectable tenancy mutations for screens and fixtures."
+    },
+    "src/modules/tenancy/components/certificate-applications.tsx": {
+      "name": "Certificate applications",
+      "description": "Request, review and issue private numbered certificates on existing tenancy screens."
+    },
+    "src/modules/tenancy/components/confirmation-control.tsx": {
+      "name": "Confirmation control",
+      "description": "Confirm access-changing tenancy decisions and report truthfully on failure."
+    },
+    "src/modules/tenancy/components/create-move-form.tsx": {
+      "name": "Create move form",
+      "description": "Collect one validated move request without changing household access."
+    },
+    "src/modules/tenancy/components/decision-control.tsx": {
+      "name": "Decision control",
+      "description": "Present explicit move consent, decision, completion and NOC controls."
+    },
+    "src/modules/tenancy/components/documents.tsx": {
+      "name": "Documents",
+      "description": "Upload immutable move proofs and request short-lived, parent-authorised document links."
+    },
+    "src/modules/tenancy/components/lease-renewal.tsx": {
+      "name": "Lease renewal",
+      "description": "Renew an active tenant term privately without creating another occupancy."
+    },
+    "src/modules/tenancy/components/metadata.tsx": {
+      "name": "Metadata",
+      "description": "Add limited, privacy-safe verification and agreement metadata to existing moves."
+    },
+    "src/modules/tenancy/components/move-clearance.tsx": {
+      "name": "Move clearance",
+      "description": "Extend P18 move detail with conditional handover and new numbered-certificate controls."
+    },
+    "src/modules/tenancy/components/move-overview.tsx": {
+      "name": "Move overview",
+      "description": "Show move request facts and progress without mixing in access-changing controls."
+    },
+    "src/modules/tenancy/components/ownership-comparison.tsx": {
+      "name": "Ownership comparison",
+      "description": "Keep transfer record, final certificate and Core ownership comparison separate."
+    },
+    "src/modules/tenancy/components/permit-inspection.tsx": {
+      "name": "Permit inspection",
+      "description": "Record private before, after and corrective renovation inspections."
+    },
+    "src/modules/tenancy/components/permit-outcomes.tsx": {
+      "name": "Permit outcomes",
+      "description": "Show independent work, dispute and external deposit states for each renovation permit."
+    },
+    "src/modules/tenancy/components/permit-review.tsx": {
+      "name": "Permit review",
+      "description": "Review renovation authority, party decisions and dated worker admission."
+    },
+    "src/modules/tenancy/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Localize moving dates and exact balances without changing document generation."
+    },
+    "src/modules/tenancy/components/route-state.tsx": {
+      "name": "Route state",
+      "description": "Render role-specific loading, disabled and denied moving states."
+    },
+    "src/modules/tenancy/components/schedule.tsx": {
+      "name": "Schedule",
+      "description": "Show the role-scoped moving schedule and optional creation/settings controls."
+    },
+    "src/modules/tenancy/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load moving screens through authorised operations while preserving each role's privacy boundary."
+    },
+    "src/modules/tenancy/components/settings-control.tsx": {
+      "name": "Settings control",
+      "description": "Edit tenancy proof and conditional-handover settings for authorized admins."
+    },
+    "src/modules/tenancy/components/transfer-case-forms.tsx": {
+      "name": "Transfer case forms",
+      "description": "Edit transfer case decisions, handovers, parties and certificate requests."
+    },
+    "src/modules/tenancy/components/transfer-detail.tsx": {
+      "name": "Transfer detail",
+      "description": "Present privacy-scoped case stages, decisions, dues, handovers and certificates."
+    },
+    "src/modules/tenancy/components/transfer-files.tsx": {
+      "name": "Transfer files",
+      "description": "Upload P51 agreement evidence and request short-lived links through the shared file routes."
+    },
+    "src/modules/tenancy/components/transfer-pages.tsx": {
+      "name": "Transfer pages",
+      "description": "Load transfer cases through the module boundary with role-specific privacy projections."
+    },
+    "src/modules/tenancy/components/transfer-tabs.tsx": {
+      "name": "Transfer tabs",
+      "description": "Switch between moving schedules and transfer cases in the admin workspace."
+    },
+    "src/modules/tenancy/components/transfer-workspace.tsx": {
+      "name": "Transfer workspace",
+      "description": "Present the transfer tab, one-society warning and privacy-scoped case list."
+    },
+    "src/modules/tenancy/components/transition-review.tsx": {
+      "name": "Transition review",
+      "description": "Show live, privacy-scoped move checks and reasoned follow-up work."
+    },
+    "src/modules/tenancy/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Present role-scoped schedules, private move history and truthful access-changing decisions."
+    }
+  }
+}

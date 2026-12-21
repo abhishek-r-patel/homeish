@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/app/(resident)/home/page.tsx": {
+      "name": "Home page",
+      "description": "Render the authorized resident home without turning access failures into empty data."
+    },
+    "src/app/(resident)/household/actions.ts": {
+      "name": "Household actions",
+      "description": "Authorize and validate household preference changes at the server boundary."
+    },
+    "src/app/(resident)/household/page.tsx": {
+      "name": "Household page",
+      "description": "Show the current resident's household and approver controls."
+    },
+    "src/app/(resident)/layout.tsx": {
+      "name": "Resident layout",
+      "description": "Resident route boundary with its responsive navigation shell."
+    },
+    "src/app/(resident)/loading.tsx": {
+      "name": "Resident loading state",
+      "description": "Show a shared skeleton while resident route data loads."
+    },
+    "src/app/(resident)/major-works/page.tsx": {
+      "name": "Major works page",
+      "description": "Show residents only the P50.1 simplified repair-project list."
+    },
+    "src/app/(resident)/meetings/[meetingId]/page.tsx": {
+      "name": "Meeting ID detail page",
+      "description": "Show an invited meeting with agenda, self check-in, outcomes and published minutes."
+    },
+    "src/app/(resident)/meetings/actions/page.tsx": {
+      "name": "Actions page",
+      "description": "List the resident's own meeting action items and let them mark progress."
+    },
+    "src/app/(resident)/meetings/error.tsx": {
+      "name": "Meetings error state",
+      "description": "Show a retry path when the resident meetings screen cannot load."
+    },
+    "src/app/(resident)/meetings/loading.tsx": {
+      "name": "Meetings loading state",
+      "description": "Keep the resident meetings screen responsive while authorized data loads."
+    },
+    "src/app/(resident)/meetings/page.tsx": {
+      "name": "Meetings page",
+      "description": "Show the resident's upcoming and past meetings with their own action items."
+    },
+    "src/app/(resident)/meetings/server-actions.ts": {
+      "name": "Server actions",
+      "description": "Expose resident meeting check-in and personal action-item updates."
+    },
+    "src/app/(resident)/metering/actions.ts": {
+      "name": "Metering actions",
+      "description": "Run Utility Metering mutations through current-role operations and the shared action envelope."
+    },
+    "src/app/(resident)/metering/loading.tsx": {
+      "name": "Metering loading state",
+      "description": "Keep metering navigation responsive without showing placeholder records."
+    },
+    "src/app/(resident)/metering/page.tsx": {
+      "name": "Metering page",
+      "description": "Let residents see their unit meters and send readings with a photo."
+    },
+    "src/app/(resident)/notices/[noticeId]/page.tsx": {
+      "name": "Notice ID detail page",
+      "description": "Resident notice detail; opening it records a read receipt."
+    },
+    "src/app/(resident)/notices/actions.ts": {
+      "name": "Notices actions",
+      "description": "Resident notice acknowledgement actions."
+    },
+    "src/app/(resident)/notices/page.tsx": {
+      "name": "Notices page",
+      "description": "Resident notice board: pinned notices first, then the newest."
+    },
+    "src/app/(resident)/parking/actions.ts": {
+      "name": "Parking actions",
+      "description": "Run Parking mutations through current-role operations and the shared action envelope."
+    },
+    "src/app/(resident)/parking/loading.tsx": {
+      "name": "Parking loading state",
+      "description": "Keep parking navigation responsive without showing placeholder records."
+    },
+    "src/app/(resident)/parking/page.tsx": {
+      "name": "Parking page",
+      "description": "Show a resident's parking slots, waitlist requests, visitor passes and reports."
+    },
+    "src/app/(resident)/polls/[voteId]/page.tsx": {
+      "name": "Vote ID detail page",
+      "description": "Show an authorized poll summary, representative ballot and permitted results."
+    },
+    "src/app/(resident)/polls/actions.ts": {
+      "name": "Polls actions",
+      "description": "Submit a resident's own-unit ballot or voting-representative designation."
+    },
+    "src/app/(resident)/polls/elections/[electionId]/page.tsx": {
+      "name": "Election ID detail page",
+      "description": "Let a listed resident nominate, vote, raise a dispute and read declared results."
+    },
+    "src/app/(resident)/polls/elections/page.tsx": {
+      "name": "Elections page",
+      "description": "List P46 official elections available to active resident members."
+    },
+    "src/app/(resident)/polls/error.tsx": {
+      "name": "Polls error state",
+      "description": "Show a retry path when a poll screen cannot load."
+    },
+    "src/app/(resident)/polls/loading.tsx": {
+      "name": "Polls loading state",
+      "description": "Keep poll navigation responsive while the authorized list loads."
+    },
+    "src/app/(resident)/polls/page.tsx": {
+      "name": "Polls page",
+      "description": "Show the resident's frozen-electorate poll list."
+    },
+    "src/app/(resident)/polls/representatives/page.tsx": {
+      "name": "Representatives page",
+      "description": "Let a resident owner choose eligible representatives for their own units."
+    },
+    "src/app/(resident)/requests/[requestId]/page.tsx": {
+      "name": "Request ID detail page",
+      "description": "Keep the Next.js route thin; the module owns the screen and data load."
+    },
+    "src/app/(resident)/requests/actions.ts": {
+      "name": "Requests actions",
+      "description": "Service request mutations shared by resident and administration screens."
+    },
+    "src/app/(resident)/requests/new/page.tsx": {
+      "name": "New page",
+      "description": "Resident form for submitting a service request with optional photos."
+    },
+    "src/app/(resident)/requests/page.tsx": {
+      "name": "Requests page",
+      "description": "Keep the Next.js route thin; the module owns the screen and data load."
+    },
+    "src/app/(resident)/sos/actions.ts": {
+      "name": "Sos actions",
+      "description": "Run emergency SOS mutations through current-role operations and the shared action envelope."
+    },
+    "src/app/(resident)/sos/loading.tsx": {
+      "name": "Sos loading state",
+      "description": "Keep emergency navigation responsive without placeholder alerts."
+    },
+    "src/app/(resident)/sos/page.tsx": {
+      "name": "Sos page",
+      "description": "Raise an SOS for the resident's unit, follow its status and call emergency contacts."
+    },
+    "src/app/(resident)/staff/actions.ts": {
+      "name": "Staff actions",
+      "description": "Handle resident staff registration and unit-scoped day blocks."
+    },
+    "src/app/(resident)/staff/page.tsx": {
+      "name": "Staff page",
+      "description": "Show resident-linked staff, registration state and gate attendance history."
+    },
+    "src/app/(resident)/tenancy/[id]/page.tsx": {
+      "name": "ID detail page",
+      "description": "Show one move only after private tenant or active-owner authorisation."
+    },
+    "src/app/(resident)/tenancy/actions.ts": {
+      "name": "Tenancy actions",
+      "description": "Run tenancy mutations through current-role operations and the shared action envelope."
+    }
+  }
+}

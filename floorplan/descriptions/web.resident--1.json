@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/app/(resident)/amenities/actions.ts": {
+      "name": "Amenities actions",
+      "description": "Run re-authorized amenity definition, booking and cancellation server actions."
+    },
+    "src/app/(resident)/amenities/page.tsx": {
+      "name": "Amenities page",
+      "description": "Show resident amenity availability and bookings for actively occupied units."
+    },
+    "src/app/(resident)/bills/[billId]/page.tsx": {
+      "name": "Bill ID detail page",
+      "description": "Resident bill detail with line items and PDF download."
+    },
+    "src/app/(resident)/bills/actions.ts": {
+      "name": "Bills actions",
+      "description": "Resident billing mutations behind the standard server-action error boundary."
+    },
+    "src/app/(resident)/bills/page.tsx": {
+      "name": "Bills page",
+      "description": "Keep the Next.js route thin; the module owns the screen and data load."
+    },
+    "src/app/(resident)/bills/pay/page.tsx": {
+      "name": "Pay page",
+      "description": "Keep the Next.js route thin; the module owns the screen and data load."
+    },
+    "src/app/(resident)/budget/loading.tsx": {
+      "name": "Budget loading state",
+      "description": "Stream the shared resident budget summary while it loads."
+    },
+    "src/app/(resident)/budget/page.tsx": {
+      "name": "Budget page",
+      "description": "Show the owner, tenant and family budget summary when the society shares it."
+    },
+    "src/app/(resident)/calendar/page.tsx": {
+      "name": "Calendar page",
+      "description": "Show the resident's society calendar with own bookings and dues only."
+    },
+    "src/app/(resident)/community/action-set.ts": {
+      "name": "Action set",
+      "description": "Bundle the resident Community server actions for the screens."
+    },
+    "src/app/(resident)/community/error.tsx": {
+      "name": "Community error state",
+      "description": "Show a retry path when a resident Community screen cannot load."
+    },
+    "src/app/(resident)/community/groups/[groupId]/page.tsx": {
+      "name": "Group ID detail page",
+      "description": "Show a group's approved posts and the new post form, or a join prompt for non-members."
+    },
+    "src/app/(resident)/community/loading.tsx": {
+      "name": "Community loading state",
+      "description": "Keep the resident Community screens responsive while authorized data loads."
+    },
+    "src/app/(resident)/community/marketplace/[listingId]/page.tsx": {
+      "name": "Listing ID detail page",
+      "description": "Show one marketplace listing with photos, the shared phone, replies and the poster's actions."
+    },
+    "src/app/(resident)/community/marketplace/new/page.tsx": {
+      "name": "New page",
+      "description": "Let a resident create a marketplace listing that waits for administrator review."
+    },
+    "src/app/(resident)/community/marketplace/page.tsx": {
+      "name": "Marketplace page",
+      "description": "List live marketplace listings with a type filter and search."
+    },
+    "src/app/(resident)/community/mine/page.tsx": {
+      "name": "Mine page",
+      "description": "Show the resident's own posts and listings in every review state."
+    },
+    "src/app/(resident)/community/page.tsx": {
+      "name": "Community page",
+      "description": "Show the resident's Community groups, mute status, marketplace links and alert setting."
+    },
+    "src/app/(resident)/community/posts/[postId]/page.tsx": {
+      "name": "Post ID detail page",
+      "description": "Show one community post with its photos, replies and the author's or reader's actions."
+    },
+    "src/app/(resident)/community/server-actions.ts": {
+      "name": "Server actions",
+      "description": "Expose resident Community & Marketplace writes and private photo upload links."
+    },
+    "src/app/(resident)/deliveries/actions.ts": {
+      "name": "Deliveries actions",
+      "description": "Handle resident delivery decisions, collection, preferences and expected deliveries."
+    },
+    "src/app/(resident)/deliveries/page.tsx": {
+      "name": "Deliveries page",
+      "description": "Keep the role route thin and delegate the domain screen to its module."
+    },
+    "src/app/(resident)/directory/loading.tsx": {
+      "name": "Directory loading state",
+      "description": "Announce directory loading while its authenticated server read is pending."
+    },
+    "src/app/(resident)/directory/page.tsx": {
+      "name": "Directory page",
+      "description": "Render the read-only resident directory without treating denied access as empty data."
+    },
+    "src/app/(resident)/documents/actions.ts": {
+      "name": "Documents actions",
+      "description": "Issue audited, short-lived document links through the shared action envelope."
+    },
+    "src/app/(resident)/documents/loading.tsx": {
+      "name": "Documents loading state",
+      "description": "Keep resident document navigation responsive without showing placeholder files."
+    },
+    "src/app/(resident)/documents/page.tsx": {
+      "name": "Documents page",
+      "description": "Show society folders and unit documents the signed-in resident is allowed to view."
+    },
+    "src/app/(resident)/error.tsx": {
+      "name": "Resident error state",
+      "description": "Keep unexpected resident failures inside the account language boundary."
+    },
+    "src/app/(resident)/events/[eventId]/page.tsx": {
+      "name": "Event ID detail page",
+      "description": "Show an event open to the resident's home with spots left and a per-home RSVP form."
+    },
+    "src/app/(resident)/events/error.tsx": {
+      "name": "Events error state",
+      "description": "Show a retry path when the resident events screen cannot load."
+    },
+    "src/app/(resident)/events/loading.tsx": {
+      "name": "Events loading state",
+      "description": "Keep the resident events screen responsive while authorized data loads."
+    },
+    "src/app/(resident)/events/page.tsx": {
+      "name": "Events page",
+      "description": "Show the resident's upcoming or past events with each home's RSVP state."
+    },
+    "src/app/(resident)/events/server-actions.ts": {
+      "name": "Server actions",
+      "description": "Expose the resident's per-home event RSVP update."
+    },
+    "src/app/(resident)/home-services/[providerId]/loading.tsx": {
+      "name": "Provider ID detail loading state",
+      "description": "Keep home-services navigation responsive without showing placeholder records."
+    },
+    "src/app/(resident)/home-services/[providerId]/page.tsx": {
+      "name": "Provider ID detail page",
+      "description": "Show one home-service provider with its ratings, comments and the resident's own rating."
+    },
+    "src/app/(resident)/home-services/actions.ts": {
+      "name": "Home Services actions",
+      "description": "Run Home-Services mutations through current-role operations and the shared action envelope."
+    },
+    "src/app/(resident)/home-services/loading.tsx": {
+      "name": "Home services loading state",
+      "description": "Keep home-services navigation responsive without showing placeholder records."
+    },
+    "src/app/(resident)/home-services/page.tsx": {
+      "name": "Home services page",
+      "description": "Show residents the society's listed home-service providers to browse, search and call."
+    },
+    "src/app/(resident)/home/actions.ts": {
+      "name": "Home actions",
+      "description": "Save the resident's chosen dashboard graph mode."
+    },
+    "src/app/(resident)/home/loading.tsx": {
+      "name": "Home loading state",
+      "description": "Announce the resident home while its authorized household read is pending."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "files": {
+    "src/app/fixtures/away/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise private Away scheduling and exact caretaker controls."
+    },
+    "src/app/fixtures/gate-activity/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise gate activity roles with synthetic bounded records."
+    },
+    "src/app/fixtures/privacy-exit/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise private cases, storage holds and society-copy controls with synthetic data."
+    }
+  }
+}

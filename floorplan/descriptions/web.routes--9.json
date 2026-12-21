@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/app/developer/onboarding-actions.ts": {
+      "name": "Onboarding actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/page.tsx": {
+      "name": "Developer page",
+      "description": "List societies and begin new Core Platform setup."
+    },
+    "src/app/developer/quick-action-actions.ts": {
+      "name": "Quick action actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/societies/[societyId]/page.tsx": {
+      "name": "Society ID detail page",
+      "description": "Review and update one society's Core Platform configuration."
+    },
+    "src/app/developer/societies/new/page.tsx": {
+      "name": "New page",
+      "description": "Create a society with the required Core Platform configuration."
+    },
+    "src/app/developer/society-actions.ts": {
+      "name": "Society actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/support/actions.ts": {
+      "name": "Support actions",
+      "description": "Handle audited developer support-ticket and settings actions."
+    },
+    "src/app/developer/support/page.tsx": {
+      "name": "Support page",
+      "description": "Review all Homeish support tickets and their audited platform controls."
+    },
+    "src/app/developer/usage/page.tsx": {
+      "name": "Usage page",
+      "description": "Show developer-only society usage counts without personal records."
+    },
+    "src/app/developer/users/erase/page.tsx": {
+      "name": "Erase page",
+      "description": "Provide an MFA-protected interface for account erasure."
+    },
+    "src/app/developer/website-actions.ts": {
+      "name": "Website actions",
+      "description": "Validate and authorize developer-console mutations at the server boundary."
+    },
+    "src/app/developer/whats-new/page.tsx": {
+      "name": "Whats new page",
+      "description": "Write and withdraw platform release notes for society managers."
+    },
+    "src/app/directory/actions.ts": {
+      "name": "Directory actions",
+      "description": "Expose validated directory mutations through the shared server-action boundary."
+    },
+    "src/app/duties/actions.ts": {
+      "name": "Duties actions",
+      "description": "Run P69 Duty setup and workflow mutations through validated server actions."
+    },
+    "src/app/elections/[electionId]/officer/actions.ts": {
+      "name": "Officer actions",
+      "description": "Expose only P46 returning-officer operations on the election-only workspace."
+    },
+    "src/app/elections/[electionId]/officer/loading.tsx": {
+      "name": "Officer loading state",
+      "description": "Show a shared skeleton while officer-election data loads."
+    },
+    "src/app/elections/[electionId]/officer/page.tsx": {
+      "name": "Officer page",
+      "description": "Limit an outside returning officer to one assigned P46 election workspace."
+    },
+    "src/app/error.tsx": {
+      "name": "Error",
+      "description": "Show a safe fallback and request a server-side reference ID for client errors."
+    },
+    "src/app/fixtures/admin-home/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the admin home (A-01) with synthetic data without accessing hosted services."
+    },
+    "src/app/fixtures/admin-reports/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the P43.2 monthly collection, P43.3 dues follow-up and P43.5 meeting summary views with synthetic data."
+    },
+    "src/app/fixtures/amc/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise AMC renewals and visit corrections with development-only in-memory history."
+    },
+    "src/app/fixtures/amenity/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise amenity definition, snapshot booking and full-credit cancellation without database writes."
+    },
+    "src/app/fixtures/analytics/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the analytics dashboard and settings with in-memory synthetic totals, never a database."
+    },
+    "src/app/fixtures/app-shell/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Preview the shared Holo app frame for browser and responsive checks."
+    },
+    "src/app/fixtures/asset/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Asset Register screens with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/billing-payments/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise UPI payment submission and admin review with in-memory synthetic data."
+    },
+    "src/app/fixtures/billing/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise billing setup with in-memory synthetic data, never a bank or database."
+    },
+    "src/app/fixtures/bills/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Preview the resident Bills holo total with exact synthetic money."
+    },
+    "src/app/fixtures/building-layout-designer/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Render the real building layout designer with synthetic data for local browser coverage only."
+    },
+    "src/app/fixtures/building-layout-designer/synthetic-layout.ts": {
+      "name": "Synthetic layout",
+      "description": "Build synthetic building layouts for local fixtures; no real society data."
+    },
+    "src/app/fixtures/calendar-requests-onboarding/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise calendar requests, feature discovery and onboarding with synthetic data."
+    },
+    "src/app/fixtures/communication/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the member contact log and the communication dashboard with synthetic in-memory data."
+    },
+    "src/app/fixtures/community/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Community & Marketplace screens with synthetic records and injected actions only."
+    },
+    "src/app/fixtures/compliance/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the read-only compliance register with synthetic, factual records."
+    },
+    "src/app/fixtures/delivery/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the P70 guard and household parcel states with synthetic in-memory data."
+    },
+    "src/app/fixtures/developer-controls/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise developer-only controls without a hosted society or database."
+    },
+    "src/app/fixtures/developer-demo/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the demo-data card without touching a hosted database."
+    },
+    "src/app/fixtures/developer-release-notes/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise developer release notes and counts-only usage with synthetic data."
+    },
+    "src/app/fixtures/developer-website-settings/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise developer website settings and private enquiry controls with synthetic data."
+    },
+    "src/app/fixtures/directory/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the read-only directory using synthetic, already privacy-filtered rows."
+    }
+  }
+}

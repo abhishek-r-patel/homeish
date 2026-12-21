@@ -1,0 +1,324 @@
+{
+  "files": {
+    "src/modules/asset/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Asset Register route states, action wiring and small helpers."
+    },
+    "src/modules/asset/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show the society's asset register with search and filters to the admin and committee."
+    },
+    "src/modules/asset/index.ts": {
+      "name": "Asset",
+      "description": "Public asset module exports."
+    },
+    "src/modules/asset/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Asset Register settings, form input and the database read models."
+    },
+    "src/modules/asset/server/incidents.ts": {
+      "name": "Incidents",
+      "description": "Record private asset interruptions, restoration and optional evidence references."
+    },
+    "src/modules/asset/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Asset Register operations and validate their transactional database contracts."
+    },
+    "src/modules/asset/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Format Asset Register values for screens without touching the database."
+    },
+    "src/modules/billing/components/action-state.tsx": {
+      "name": "Action state",
+      "description": "Run billing server actions with a single pending state and readable results."
+    },
+    "src/modules/billing/components/admin-list-sections.tsx": {
+      "name": "Admin list sections",
+      "description": "Render paginated Billing bill, payment and fine sections for admins."
+    },
+    "src/modules/billing/components/admin-report-section.tsx": {
+      "name": "Admin report section",
+      "description": "Render Billing collection reports and controlled CSV exports."
+    },
+    "src/modules/billing/components/admin-workspace.tsx": {
+      "name": "Admin workspace",
+      "description": "Admin billing workspace: bills, payment review, fines, reports and setup."
+    },
+    "src/modules/billing/components/bill-adjustments.tsx": {
+      "name": "Bill adjustments",
+      "description": "Adjust published bills through audited waiver and cancellation flows."
+    },
+    "src/modules/billing/components/bill-detail.tsx": {
+      "name": "Bill detail",
+      "description": "Show bill line items as a definition list with totals and a PDF download."
+    },
+    "src/modules/billing/components/bill-share.tsx": {
+      "name": "Bill share",
+      "description": "Start audited native, WhatsApp or email bill sharing without claiming delivery."
+    },
+    "src/modules/billing/components/cheque-review.tsx": {
+      "name": "Cheque review",
+      "description": "Show pending cheque evidence and the separate handover, deposit and bank steps."
+    },
+    "src/modules/billing/components/collection-efficiency.tsx": {
+      "name": "Collection efficiency",
+      "description": "Show read-only as-of Billing collection efficiency."
+    },
+    "src/modules/billing/components/collection-reports.tsx": {
+      "name": "Collection reports",
+      "description": "Show the P43.2 monthly collection report and the P43.3 admin-only dues follow-up list."
+    },
+    "src/modules/billing/components/estimate.tsx": {
+      "name": "Estimate",
+      "description": "Preview recurring charges without creating a unit or bill."
+    },
+    "src/modules/billing/components/generator-preview.tsx": {
+      "name": "Generator preview",
+      "description": "Render the exact Billing preview before the publish confirmation."
+    },
+    "src/modules/billing/components/generator-selection.tsx": {
+      "name": "Generator selection",
+      "description": "Render Billing generation period and unit/charge selection steps."
+    },
+    "src/modules/billing/components/generator.tsx": {
+      "name": "Generator",
+      "description": "Preview and confirm society bills without calculating money in the browser."
+    },
+    "src/modules/billing/components/interest-settings.tsx": {
+      "name": "Interest settings",
+      "description": "Gate and display append-only annual interest settings."
+    },
+    "src/modules/billing/components/maintenance-breakdown.tsx": {
+      "name": "Maintenance breakdown",
+      "description": "Explain only the current household's frozen maintenance calculation."
+    },
+    "src/modules/billing/components/pay-form.tsx": {
+      "name": "Pay form",
+      "description": "Resident UPI pay screen: society payee details plus payment-detail submission."
+    },
+    "src/modules/billing/components/payment-correction.tsx": {
+      "name": "Payment correction",
+      "description": "Preview and confirm one append-only correction without editing the receipt."
+    },
+    "src/modules/billing/components/payment-plans.tsx": {
+      "name": "Payment plans",
+      "description": "Track non-ledger payment plans without changing bill balances."
+    },
+    "src/modules/billing/components/payment-recording.tsx": {
+      "name": "Payment recording",
+      "description": "Record offline money and export Billing reports through admin actions."
+    },
+    "src/modules/billing/components/payment-review.tsx": {
+      "name": "Payment review",
+      "description": "Review resident-submitted payments before issuing confirmed receipts."
+    },
+    "src/modules/billing/components/payment-trace.tsx": {
+      "name": "Payment trace",
+      "description": "Show read-only receipt, credit and Accounts evidence for a unit payment."
+    },
+    "src/modules/billing/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Format billing interface values without changing English documents or stored amounts."
+    },
+    "src/modules/billing/components/qr-upload.tsx": {
+      "name": "Qr upload",
+      "description": "Upload one private society QR image with progress, retry and unused-file cleanup."
+    },
+    "src/modules/billing/components/recovery-actions.tsx": {
+      "name": "Recovery actions",
+      "description": "Record internal recovery follow-ups without sending messages or notices."
+    },
+    "src/modules/billing/components/resident-bills-screen.tsx": {
+      "name": "Resident bills screen",
+      "description": "Resident billing home: amount due, bills, unit ledger and receipts."
+    },
+    "src/modules/billing/components/resident-pay-screen.tsx": {
+      "name": "Resident pay screen",
+      "description": "Resident UPI payment screen with optional resubmission of a rejected payment."
+    },
+    "src/modules/billing/components/resident-total-card.tsx": {
+      "name": "Resident total card",
+      "description": "Show the resident's exact billing total on the one allowed Bills holo card."
+    },
+    "src/modules/billing/components/schedule-review.tsx": {
+      "name": "Schedule review",
+      "description": "Keep P77 approval, future-rate transfer, communication and return visibly separate."
+    },
+    "src/modules/billing/components/setup-charge-form.tsx": {
+      "name": "Setup charge form",
+      "description": "Create and edit one Billing charge type without touching published bills."
+    },
+    "src/modules/billing/components/setup-payment-form.tsx": {
+      "name": "Setup payment form",
+      "description": "Review and save audited society payment-account details."
+    },
+    "src/modules/billing/components/setup-preferences-form.tsx": {
+      "name": "Setup preferences form",
+      "description": "Save society-level Billing due-date, rounding and email preferences."
+    },
+    "src/modules/billing/components/setup-rules.tsx": {
+      "name": "Setup rules",
+      "description": "Show developer Billing rules and editable society preferences."
+    },
+    "src/modules/notices/components/manager-suggestions.tsx": {
+      "name": "Manager suggestions",
+      "description": "Review private suggestions, draft a private answer and publish a separate anonymous outcome."
+    },
+    "src/modules/notices/components/notice-form.tsx": {
+      "name": "Notice form",
+      "description": "Compose, plan or edit a notice with its audience, expiry, posting day and optional attachment."
+    },
+    "src/modules/notices/components/notice-list-item.tsx": {
+      "name": "Notice list item",
+      "description": "Summarize a notice in resident and manager lists."
+    },
+    "src/modules/notices/components/notice-reach.tsx": {
+      "name": "Notice reach",
+      "description": "Load and announce the current aggregate notice audience as form choices change."
+    },
+    "src/modules/notices/components/plan-form.tsx": {
+      "name": "Plan form",
+      "description": "Admin official planning fields and committee proposals, never shown to residents."
+    },
+    "src/modules/notices/components/suggestions.tsx": {
+      "name": "Suggestions",
+      "description": "Submit and review private resident suggestions without exposing them on the board."
+    },
+    "src/modules/notices/index.ts": {
+      "name": "Notices",
+      "description": "Public notices module exports."
+    },
+    "src/modules/notices/schemas/followup.ts": {
+      "name": "Followup",
+      "description": "Validate private notice suggestions and their status history."
+    },
+    "src/modules/notices/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Shared notice board contracts for database results and form inputs."
+    },
+    "src/modules/notices/server/content-operations.ts": {
+      "name": "Content operations",
+      "description": "Create, update, publish, pin and withdraw notices while preserving attachment behavior."
+    },
+    "src/modules/notices/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share notice permission checks, input parsing and attachment verification."
+    },
+    "src/modules/notices/server/planning-operations.ts": {
+      "name": "Planning operations",
+      "description": "Save and review official notice plans and committee planning proposals."
+    },
+    "src/modules/notices/server/queries.ts": {
+      "name": "Queries",
+      "description": "Read notice board data through permission-checked, schema-validated RPCs."
+    },
+    "src/modules/notices/server/reach.ts": {
+      "name": "Reach",
+      "description": "Format the notice audience aggregate without exposing recipient identities."
+    },
+    "src/modules/notices/server/reads.ts": {
+      "name": "Reads",
+      "description": "Read notice board, detail, reach and planned views through permission-checked queries."
+    },
+    "src/modules/notices/server/suggestions.ts": {
+      "name": "Suggestions",
+      "description": "Read and create private resident notice suggestions."
+    },
+    "src/modules/service-requests/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Keep request actions responsive and show expected server-action feedback."
+    },
+    "src/modules/service-requests/components/admin-screen.tsx": {
+      "name": "Admin screen",
+      "description": "Administration workspace for request triage, logging, categories, reports and daily checks."
+    },
+    "src/modules/service-requests/components/category-manager.tsx": {
+      "name": "Category manager",
+      "description": "Let society administrators maintain request categories, priority targets and escalation waits."
+    },
+    "src/modules/service-requests/components/create-form.tsx": {
+      "name": "Create form",
+      "description": "Collect a resident service request and attach verified private photos."
+    },
+    "src/modules/service-requests/components/detail-controls.tsx": {
+      "name": "Detail controls",
+      "description": "Render request actions permitted to the current requester or assignee."
+    },
+    "src/modules/service-requests/components/helpdesk-controls.tsx": {
+      "name": "Helpdesk controls",
+      "description": "Render admin helpdesk controls: priority, hold, feedback follow-up and escalation responses."
+    },
+    "src/modules/service-requests/components/log-form.tsx": {
+      "name": "Log form",
+      "description": "Let admins and housekeeping supervisors log a request for a unit or common area."
+    },
+    "src/modules/service-requests/components/photo-upload.tsx": {
+      "name": "Photo upload",
+      "description": "Upload up to three private request photos before submitting a request."
+    },
+    "src/modules/service-requests/components/priority-field.tsx": {
+      "name": "Priority field",
+      "description": "Let requesters pick one of the four request priorities with a one-line hint each."
+    },
+    "src/modules/service-requests/components/repair-checks.tsx": {
+      "name": "Repair checks",
+      "description": "Render administrator repair planning and the limited independent check queue."
+    },
+    "src/modules/service-requests/components/repair-evidence.tsx": {
+      "name": "Repair evidence",
+      "description": "Link and explain permitted AMC stop and vendor order/invoice evidence."
+    },
+    "src/modules/service-requests/components/repair-timeline.tsx": {
+      "name": "Repair timeline",
+      "description": "Show a privacy-scoped household repair timeline and collect personal answers."
+    },
+    "src/modules/service-requests/components/report.tsx": {
+      "name": "Report",
+      "description": "Show the read-only helpdesk report and daily-check summary as tables with simple bars."
+    },
+    "src/modules/service-requests/components/request-labels.ts": {
+      "name": "Request labels",
+      "description": "Share request intake labels with both server and client components."
+    },
+    "src/modules/service-requests/components/resident-detail-screen.tsx": {
+      "name": "Resident detail screen",
+      "description": "Shared resident and administrator service request detail."
+    },
+    "src/modules/service-requests/components/resident-screen.tsx": {
+      "name": "Resident screen",
+      "description": "Resident service request list and status filters."
+    },
+    "src/modules/service-requests/components/rounds.tsx": {
+      "name": "Rounds",
+      "description": "Phone-first daily common-area checklist shared by guards, supervisors and admins."
+    },
+    "src/modules/service-requests/components/upvote.tsx": {
+      "name": "Upvote",
+      "description": "Toggle a resident's upvote on a common-area request and show the shared count."
+    },
+    "src/modules/service-requests/index.ts": {
+      "name": "Service requests",
+      "description": "Public Service Requests module exports for server and shared callers."
+    },
+    "src/modules/service-requests/lifecycle.ts": {
+      "name": "Lifecycle",
+      "description": "Calculate whether a requester may still confirm or reopen a request."
+    },
+    "src/modules/service-requests/schemas/input-validation.ts": {
+      "name": "Input validation",
+      "description": "Validate service-request create and lifecycle mutation inputs."
+    },
+    "src/modules/service-requests/schemas/record-validation.ts": {
+      "name": "Record validation",
+      "description": "Validate service-request records, categories, details and escalation state."
+    },
+    "src/modules/service-requests/schemas/repair-validation.ts": {
+      "name": "Repair validation",
+      "description": "Validate versioned repair agreements, work, checks and source evidence."
+    },
+    "src/modules/service-requests/schemas/report-validation.ts": {
+      "name": "Report validation",
+      "description": "Validate service-request reports, targets and daily-round results."
+    }
+  }
+}

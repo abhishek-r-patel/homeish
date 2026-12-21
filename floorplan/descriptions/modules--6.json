@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/document/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Present society folders, unit documents, tenancy NOCs and admin history in one document workspace."
+    },
+    "src/modules/document/index.ts": {
+      "name": "Document",
+      "description": "Public document module exports."
+    },
+    "src/modules/document/schemas/document-validation.ts": {
+      "name": "Document validation",
+      "description": "Validate P19 document settings, paths, uploads, versions and read models."
+    },
+    "src/modules/document/schemas/governance-validation.ts": {
+      "name": "Governance validation",
+      "description": "Validate P43 compliance, official-case and house-rule governance records."
+    },
+    "src/modules/document/schemas/official-cases-validation.ts": {
+      "name": "Official cases validation",
+      "description": "Validate admin-only official case fields and eligible source links."
+    },
+    "src/modules/document/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private document upload tokens and audited, short-lived download links."
+    },
+    "src/modules/document/server/governance-operations.ts": {
+      "name": "Governance operations",
+      "description": "Manage factual document-governance sources, records, history and reminder settings."
+    },
+    "src/modules/document/server/official-cases.ts": {
+      "name": "Official cases",
+      "description": "Enforce the admin-only D-86 official case boundary."
+    },
+    "src/modules/document/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Document Repository reads and admin writes through audited database RPCs."
+    },
+    "src/modules/document/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Present document audiences, units and files in plain language for every document screen."
+    },
+    "src/modules/event/components/admin-lifecycle.tsx": {
+      "name": "Admin lifecycle",
+      "description": "Render an event's publish, cancel and draft lifecycle actions."
+    },
+    "src/modules/event/components/admin-rsvp-table.tsx": {
+      "name": "Admin rsvp table",
+      "description": "Render an event's per-flat RSVP table and contribution totals."
+    },
+    "src/modules/event/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Render the events workspace for administrators and committee: list, details, totals, RSVPs and lifecycle."
+    },
+    "src/modules/event/components/editor-date-time.tsx": {
+      "name": "Editor date time",
+      "description": "Edit one event date and time using India time controls."
+    },
+    "src/modules/event/components/editor.tsx": {
+      "name": "Editor",
+      "description": "Create and edit an event's details, limits, contribution and audience, entered in India time."
+    },
+    "src/modules/event/components/resident-rsvp.tsx": {
+      "name": "Resident rsvp",
+      "description": "Render one invited flat's RSVP state, form and contribution preview."
+    },
+    "src/modules/event/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Render resident event lists, event details and the per-flat RSVP form with a contribution preview."
+    },
+    "src/modules/event/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share Events & RSVPs labels, India-time and money formatting, status chips and route states."
+    },
+    "src/modules/event/index.ts": {
+      "name": "Event",
+      "description": "Public event module exports."
+    },
+    "src/modules/event/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Events & RSVPs settings, form input and the database read models."
+    },
+    "src/modules/event/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorize Events & RSVPs operations, call their RPC contracts and deliver follow-up pushes."
+    },
+    "src/modules/event/server/page-access.ts": {
+      "name": "Page access",
+      "description": "Rebuild current access before rendering an Events & RSVPs page."
+    },
+    "src/modules/event/server/pricing.ts": {
+      "name": "Pricing",
+      "description": "Preview event contributions and RSVP windows the same way the database charges and closes them."
+    },
+    "src/modules/event/server/summary.ts": {
+      "name": "Summary",
+      "description": "Summarise a resident's per-flat replies and an admin edit result in plain words."
+    },
+    "src/modules/expense/actions/account-actions.ts": {
+      "name": "Account actions",
+      "description": "Run P16 account and category setup actions."
+    },
+    "src/modules/expense/actions/action-input.ts": {
+      "name": "Action input",
+      "description": "Parse the single JSON input envelope used by Expense Server Actions."
+    },
+    "src/modules/expense/actions/audit-actions.ts": {
+      "name": "Audit actions",
+      "description": "Run P41 audit and AGM-draft actions."
+    },
+    "src/modules/expense/actions/book-actions.ts": {
+      "name": "Book actions",
+      "description": "Run P16 expense, approval, income, reversal and transfer actions."
+    },
+    "src/modules/expense/actions/budget-actions.ts": {
+      "name": "Budget actions",
+      "description": "Run P42.5 draft, approval, change and settings actions."
+    },
+    "src/modules/expense/actions/forecast-actions.ts": {
+      "name": "Forecast actions",
+      "description": "Run P50 repair-forecast item and fund-gap actions."
+    },
+    "src/modules/expense/actions/fund-actions.ts": {
+      "name": "Fund actions",
+      "description": "Run P40 fund, deposit, transfer, corpus and sanctioned-work actions."
+    },
+    "src/modules/expense/actions/period-actions.ts": {
+      "name": "Period actions",
+      "description": "Run month-close, statement and petty-cash actions."
+    },
+    "src/modules/expense/actions/reporting-actions.ts": {
+      "name": "Reporting actions",
+      "description": "Run P42 vendor, savings and evidence actions."
+    },
+    "src/modules/expense/components/account-setup-forms.tsx": {
+      "name": "Account setup forms",
+      "description": "Render P16 account, category and category-detail setup forms."
+    },
+    "src/modules/expense/components/agm.tsx": {
+      "name": "Agm",
+      "description": "Edit P41 AGM section switches and the admin-written draft sections."
+    },
+    "src/modules/expense/components/audit-period-forms.tsx": {
+      "name": "Audit period forms",
+      "description": "Render P41 audit warnings and financial-year records."
+    },
+    "src/modules/expense/components/audit-review-forms.tsx": {
+      "name": "Audit review forms",
+      "description": "Render P41 audit queries and permanent objections."
+    },
+    "src/modules/expense/components/audit-workspace.tsx": {
+      "name": "Audit workspace",
+      "description": "Load and render the module-owned Accounts workspace."
+    },
+    "src/modules/expense/components/book-entries-section.tsx": {
+      "name": "Book entries section",
+      "description": "Render the P16 cash-and-bank book filters, entries and reversal forms."
+    },
+    "src/modules/expense/components/book-entry-forms.tsx": {
+      "name": "Book entry forms",
+      "description": "Render P16 expense, income, approval and reversal forms."
+    }
+  }
+}

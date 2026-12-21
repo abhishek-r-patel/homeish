@@ -1,0 +1,48 @@
+{
+  "files": {
+    "src/modules/document/server/governance-operations.ts": {
+      "name": "Governance operations",
+      "description": "Manage factual document-governance sources, records, history and reminder settings."
+    },
+    "src/modules/document/server/official-cases.ts": {
+      "name": "Official cases",
+      "description": "Enforce the admin-only D-86 official case boundary."
+    },
+    "src/modules/document/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Document Repository reads and admin writes through audited database RPCs."
+    },
+    "src/modules/document/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Present document audiences, units and files in plain language for every document screen."
+    },
+    "src/modules/letters/components/letter-download.ts": {
+      "name": "Letter download",
+      "description": "Download an approved letter draft without saving or sending it in Homeish."
+    },
+    "src/modules/letters/components/letters-workspace.tsx": {
+      "name": "Letters workspace",
+      "description": "Let admins and committee prepare, preview and download an unsaved letter from a chosen record."
+    },
+    "src/modules/letters/index.ts": {
+      "name": "Letters",
+      "description": "Public letters module exports."
+    },
+    "src/modules/letters/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Letter types, their source records and the validated draft a user downloads as a PDF."
+    },
+    "src/modules/letters/server/content.ts": {
+      "name": "Content",
+      "description": "Build editable letter text from a chosen record using only saved values and neutral wording."
+    },
+    "src/modules/letters/server/operations.ts": {
+      "name": "Operations",
+      "description": "Load letter sources through existing permission-checked reads and log each unsaved PDF download."
+    },
+    "src/modules/letters/server/pdf.ts": {
+      "name": "PDF",
+      "description": "Render an edited letter draft on a text letterhead as an A4 PDF that is never stored."
+    }
+  }
+}

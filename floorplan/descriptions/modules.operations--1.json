@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/delivery/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Keep delivery forms retry-safe and expose server-action feedback accessibly."
+    },
+    "src/modules/delivery/components/admin-screen.tsx": {
+      "name": "Admin screen",
+      "description": "Show the society delivery log and administrator-only delivery settings."
+    },
+    "src/modules/delivery/components/collect-package.tsx": {
+      "name": "Collect package",
+      "description": "Verify one six-digit number and confirm one saved handoff."
+    },
+    "src/modules/delivery/components/custody-damage-upload.tsx": {
+      "name": "Custody damage upload",
+      "description": "Upload package-only damage proof and keep approval blocked until attachment."
+    },
+    "src/modules/delivery/components/custody-report.tsx": {
+      "name": "Custody report",
+      "description": "Show aggregate stock, age and flow totals without private pickup fields."
+    },
+    "src/modules/delivery/components/desk-count.tsx": {
+      "name": "Desk count",
+      "description": "Check and sign a live stock count without inventing stock for extras."
+    },
+    "src/modules/delivery/components/desk-settings.tsx": {
+      "name": "Desk settings",
+      "description": "Configure optional desks and the P70 cutover with blocking-count warnings."
+    },
+    "src/modules/delivery/components/guard-screen.tsx": {
+      "name": "Guard screen",
+      "description": "Show the guard delivery workflow, expected deliveries, waiting responses and parcels."
+    },
+    "src/modules/delivery/components/household-package.tsx": {
+      "name": "Household package",
+      "description": "Show private household parcel state, sharing and household-only decisions."
+    },
+    "src/modules/delivery/components/package-case.tsx": {
+      "name": "Package case",
+      "description": "Let a named administrator assign, follow up and resolve parcel cases."
+    },
+    "src/modules/delivery/components/photo-upload.tsx": {
+      "name": "Photo upload",
+      "description": "Upload one private delivery photo and attach its verified storage path."
+    },
+    "src/modules/delivery/components/realtime-refresh.tsx": {
+      "name": "Realtime refresh",
+      "description": "Refresh delivery views from Realtime, with a five-second fallback."
+    },
+    "src/modules/delivery/components/receive-package.tsx": {
+      "name": "Receive package",
+      "description": "Confirm physical parcel receipt or a reasoned courier refusal."
+    },
+    "src/modules/delivery/components/resident-screen.tsx": {
+      "name": "Resident screen",
+      "description": "Show unit delivery preferences, expected deliveries, pending decisions and history."
+    },
+    "src/modules/delivery/index.ts": {
+      "name": "Delivery",
+      "description": "Public Delivery module exports for server and UI callers."
+    },
+    "src/modules/delivery/pickup-share.ts": {
+      "name": "Pickup share",
+      "description": "Share a pickup number only during an explicit helper window."
+    },
+    "src/modules/delivery/presentation.ts": {
+      "name": "Presentation",
+      "description": "Decide which delivery entries residents may still act on."
+    },
+    "src/modules/delivery/schemas/custody.ts": {
+      "name": "Custody",
+      "description": "Validate P70 custody forms and role-specific read shapes."
+    },
+    "src/modules/delivery/schemas/delivery.ts": {
+      "name": "Delivery",
+      "description": "Delivery input schemas and read shapes shared by server workflows."
+    },
+    "src/modules/delivery/server/access-queries.ts": {
+      "name": "Access queries",
+      "description": "Read Delivery settings, access, units and entries."
+    },
+    "src/modules/delivery/server/cases.ts": {
+      "name": "Cases",
+      "description": "Run household resolution and administrator investigation operations."
+    },
+    "src/modules/delivery/server/custody-access.ts": {
+      "name": "Custody access",
+      "description": "Resolve the P70 custody state and a verified guard-bound request context."
+    },
+    "src/modules/delivery/server/damage-files.ts": {
+      "name": "Damage files",
+      "description": "Prepare, verify and privately stream package-only damage evidence."
+    },
+    "src/modules/delivery/server/desk.ts": {
+      "name": "Desk",
+      "description": "Manage delivery locations, one-step moves and signed stock counts."
+    },
+    "src/modules/delivery/server/entry-operations.ts": {
+      "name": "Entry operations",
+      "description": "Run Delivery entry, resident decision, override and collection workflows."
+    },
+    "src/modules/delivery/server/household.ts": {
+      "name": "Household",
+      "description": "Read private package state and run household-only pickup controls."
+    },
+    "src/modules/delivery/server/operations.ts": {
+      "name": "Operations",
+      "description": "Delivery module server exports grouped by workflow."
+    },
+    "src/modules/delivery/server/pickup.ts": {
+      "name": "Pickup",
+      "description": "Verify and complete a numbered parcel handoff as the identified guard."
+    },
+    "src/modules/delivery/server/preference-operations.ts": {
+      "name": "Preference operations",
+      "description": "Manage per-unit Delivery preferences and expected-delivery records."
+    },
+    "src/modules/delivery/server/receipt.ts": {
+      "name": "Receipt",
+      "description": "Run P70 physical receipt and refusal transitions behind verified guard access."
+    },
+    "src/modules/delivery/server/reports.ts": {
+      "name": "Reports",
+      "description": "Read P70 aggregate custody reports and prepare admin-only CSV rows."
+    },
+    "src/modules/delivery/server/service-helpers.ts": {
+      "name": "Service helpers",
+      "description": "Delivery authorization, validation, RPC and guard helpers."
+    },
+    "src/modules/guards/components/call-gate.tsx": {
+      "name": "Call gate",
+      "description": "Open the phone dialler for the society's approved gate contacts."
+    },
+    "src/modules/guards/components/guard-controls.tsx": {
+      "name": "Guard controls",
+      "description": "Accessible forms for gate settings and the guard roster."
+    },
+    "src/modules/guards/components/handled-by-control.tsx": {
+      "name": "Handled by control",
+      "description": "Show and update the signed shared-account guard identity."
+    },
+    "src/modules/guards/index.ts": {
+      "name": "Guards",
+      "description": "Public guard module exports."
+    },
+    "src/modules/guards/server/gate-contacts.ts": {
+      "name": "Gate contacts",
+      "description": "Validate the shared gate-contact input and database response shape."
+    },
+    "src/modules/guards/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share guard permission, PIN, roster and gate-setting server contracts."
+    },
+    "src/modules/guards/server/operations.ts": {
+      "name": "Operations",
+      "description": "Resolve guard duty and gate contacts while protecting shared-gate sessions."
+    },
+    "src/modules/guards/server/roster-operations.ts": {
+      "name": "Roster operations",
+      "description": "Manage the guard roster, PIN requirements and society gate settings."
+    }
+  }
+}

@@ -73,6 +73,8 @@ describe('P61 demo seed command', () => {
     );
     expect(plan).toContain('homeish-testdb');
     expect(plan).toContain('dry run, nothing is written');
+    expect(plan).toContain('Green Meadows Residency (90 flats)');
+    expect(plan).toContain('Gulmohar Apartments (30 flats)');
     expect(plan).not.toContain('supabase.co');
   });
 });

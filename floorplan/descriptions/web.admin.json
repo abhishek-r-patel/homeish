@@ -1,0 +1,28 @@
+{
+  "files": {
+    "src/app/(admin)/admin/events/server-actions.ts": {
+      "name": "Server actions",
+      "description": "Expose authorized event-management operations to administrator and committee screens."
+    },
+    "src/app/(admin)/admin/gate-activity/actions.ts": {
+      "name": "Actions",
+      "description": "Append independent admin decisions for disputed gate facts."
+    },
+    "src/app/(admin)/admin/gate-activity/page.tsx": {
+      "name": "Gate activity page",
+      "description": "Show society-wide gate facts, corrections and bounded audited comparison tools."
+    },
+    "src/app/(admin)/admin/settings/actions.ts": {
+      "name": "Settings actions",
+      "description": "Rotate or disable the society join code through audited database functions."
+    },
+    "src/app/(admin)/admin/society-profile/actions.ts": {
+      "name": "Society Profile actions",
+      "description": "Save the society reference profile through the audited P35 operation."
+    },
+    "src/app/(admin)/admin/structure/actions.ts": {
+      "name": "Structure actions",
+      "description": "Authorize and validate structure changes at the server-action boundary."
+    }
+  }
+}

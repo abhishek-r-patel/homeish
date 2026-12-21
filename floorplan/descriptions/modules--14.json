@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/poll/components/election-outside-result.tsx": {
+      "name": "Election outside result",
+      "description": "Record a P46 election result created entirely outside the app."
+    },
+    "src/modules/poll/components/election-resident.tsx": {
+      "name": "Election resident",
+      "description": "Render P46 nomination, ballot and dispute controls for listed owners."
+    },
+    "src/modules/poll/components/resident-ballots.tsx": {
+      "name": "Resident ballots",
+      "description": "Render public and private unit ballots without exposing private choices."
+    },
+    "src/modules/poll/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Show resident polls, own-unit ballots, results and representative choices."
+    },
+    "src/modules/poll/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share Polls & Voting status labels, result projections and route states."
+    },
+    "src/modules/poll/index.ts": {
+      "name": "Poll",
+      "description": "Public poll module exports."
+    },
+    "src/modules/poll/schemas/poll-inputs.ts": {
+      "name": "Poll inputs",
+      "description": "Validate regular poll form payloads and lifecycle commands at their boundaries."
+    },
+    "src/modules/poll/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Polls & Voting settings, database read models and operation results."
+    },
+    "src/modules/poll/server/advisory-responses.ts": {
+      "name": "Advisory responses",
+      "description": "Save, publish and read optional advisory responses for completed public polls."
+    },
+    "src/modules/poll/server/election-context.ts": {
+      "name": "Election context",
+      "description": "Rebuild standard-member and outside-officer contexts for P46 operations."
+    },
+    "src/modules/poll/server/election-dispute-operations.ts": {
+      "name": "Election dispute operations",
+      "description": "Apply P46 dispute evidence, officer decisions and election cost links."
+    },
+    "src/modules/poll/server/election-documents.ts": {
+      "name": "Election documents",
+      "description": "Render the P46 election summary without voter names or ballot choices."
+    },
+    "src/modules/poll/server/election-inputs.ts": {
+      "name": "Election inputs",
+      "description": "Validate P46 official-election settings, forms and mutation payloads."
+    },
+    "src/modules/poll/server/election-management-inputs.ts": {
+      "name": "Election management inputs",
+      "description": "Validate election lifecycle, officer and advisory-source commands."
+    },
+    "src/modules/poll/server/election-officer-operations.ts": {
+      "name": "Election officer operations",
+      "description": "Authorize P46 returning-officer assignment, sign-in and election-only reads."
+    },
+    "src/modules/poll/server/election-operations.ts": {
+      "name": "Election operations",
+      "description": "Authorize P46 official-election settings, lifecycle and officer operations."
+    },
+    "src/modules/poll/server/election-participation-inputs.ts": {
+      "name": "Election participation inputs",
+      "description": "Validate election voter-roster, nomination-decision and supporter commands."
+    },
+    "src/modules/poll/server/election-participation.ts": {
+      "name": "Election participation",
+      "description": "Authorize P46 voter, nomination, supporter and secret-ballot operations."
+    },
+    "src/modules/poll/server/election-read-model.ts": {
+      "name": "Election read model",
+      "description": "Validate P46 official-election read models returned by caller-session RPCs."
+    },
+    "src/modules/poll/server/election-result-inputs.ts": {
+      "name": "Election result inputs",
+      "description": "Validate election result, dispute, outside-election and cost commands."
+    },
+    "src/modules/poll/server/election-result-operations.ts": {
+      "name": "Election result operations",
+      "description": "Apply P46 counting, declaration, post selection and outside-result operations."
+    },
+    "src/modules/poll/server/election-setup-operations.ts": {
+      "name": "Election setup operations",
+      "description": "Authorize P46 settings, advisory schedule, source and helper operations."
+    },
+    "src/modules/poll/server/operations.ts": {
+      "name": "Operations",
+      "description": "Create and save regular poll drafts for the admin screen and meeting module."
+    },
+    "src/modules/poll/server/page-access.ts": {
+      "name": "Page access",
+      "description": "Rebuild current access before rendering a Polls & Voting page."
+    },
+    "src/modules/poll/server/poll-export-common.ts": {
+      "name": "Poll export common",
+      "description": "Share completed poll projection and report metadata across export formats."
+    },
+    "src/modules/poll/server/poll-export-csv.ts": {
+      "name": "Poll export CSV",
+      "description": "Render completed poll snapshots as spreadsheet-safe CSV reports."
+    },
+    "src/modules/poll/server/poll-export-pdf.ts": {
+      "name": "Poll export PDF",
+      "description": "Render completed poll snapshots as paginated, font-safe A4 PDF files."
+    },
+    "src/modules/poll/server/poll-lifecycle-operations.ts": {
+      "name": "Poll lifecycle operations",
+      "description": "Apply administrator-only regular poll draft and lifecycle operations."
+    },
+    "src/modules/poll/server/poll-participation-operations.ts": {
+      "name": "Poll participation operations",
+      "description": "Apply representative and unit-ballot operations after regular poll checks."
+    },
+    "src/modules/poll/server/poll-read-operations.ts": {
+      "name": "Poll read operations",
+      "description": "Read Polls & Voting workspaces, participation and completed export snapshots."
+    },
+    "src/modules/poll/server/poll-rpc.ts": {
+      "name": "Poll RPC",
+      "description": "Apply Polls & Voting authorization and translate database RPC failures."
+    },
+    "src/modules/poll/server/results.ts": {
+      "name": "Results",
+      "description": "Project authorized poll totals into percentages and plain-language outcomes."
+    },
+    "src/modules/service-requests/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Keep request actions responsive and show expected server-action feedback."
+    },
+    "src/modules/service-requests/components/admin-screen.tsx": {
+      "name": "Admin screen",
+      "description": "Administration workspace for request triage, logging, categories, reports and daily checks."
+    },
+    "src/modules/service-requests/components/category-manager.tsx": {
+      "name": "Category manager",
+      "description": "Let society administrators maintain request categories, priority targets and escalation waits."
+    },
+    "src/modules/service-requests/components/create-form.tsx": {
+      "name": "Create form",
+      "description": "Collect a resident service request and attach verified private photos."
+    },
+    "src/modules/service-requests/components/detail-controls.tsx": {
+      "name": "Detail controls",
+      "description": "Render request actions permitted to the current requester or assignee."
+    },
+    "src/modules/service-requests/components/helpdesk-controls.tsx": {
+      "name": "Helpdesk controls",
+      "description": "Render admin helpdesk controls: priority, hold, feedback follow-up and escalation responses."
+    },
+    "src/modules/service-requests/components/log-form.tsx": {
+      "name": "Log form",
+      "description": "Let admins and housekeeping supervisors log a request for a unit or common area."
+    },
+    "src/modules/service-requests/components/photo-upload.tsx": {
+      "name": "Photo upload",
+      "description": "Upload up to three private request photos before submitting a request."
+    }
+  }
+}

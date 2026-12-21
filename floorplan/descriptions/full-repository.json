@@ -1,0 +1,1305 @@
+{
+  "files": {
+    "docs/ARCHITECTURE_ANALYSIS.md": {
+      "name": "Architecture analysis",
+      "description": "Explains architecture analysis for the Homeish project."
+    },
+    ".env.backup.example": {
+      "name": "Env",
+      "description": "Lists the environment setting names expected by the app."
+    },
+    ".env.example": {
+      "name": ".env",
+      "description": "Lists the environment setting names expected by the app."
+    },
+    ".gitattributes": {
+      "name": "Project file",
+      "description": "Provides the project file support file for the project."
+    },
+    ".github/copilot-protected.txt": {
+      "name": "Copilot protected",
+      "description": "Provides the copilot protected support file for the project."
+    },
+    ".github/skills/homeish-code-cleanup/SKILL.md": {
+      "name": "Skill",
+      "description": "Provides project guidance about skill."
+    },
+    ".github/skills/homeish-design-audit/SKILL.md": {
+      "name": "Skill",
+      "description": "Provides project guidance about skill."
+    },
+    ".github/skills/toolkit-gap-review/SKILL.md": {
+      "name": "Skill",
+      "description": "Provides project guidance about skill."
+    },
+    ".github/workflows/ci.yml": {
+      "name": "CI",
+      "description": "Provides the ci support file for the project."
+    },
+    ".github/workflows/codeql.yml": {
+      "name": "Codeql",
+      "description": "Provides the codeql support file for the project."
+    },
+    ".github/workflows/integrity-check.yml": {
+      "name": "Integrity check",
+      "description": "Provides the integrity check support file for the project."
+    },
+    ".github/workflows/live-install.yml": {
+      "name": "Live install",
+      "description": "Provides the live install support file for the project."
+    },
+    ".github/workflows/live-migrate.yml": {
+      "name": "Live migrate",
+      "description": "Provides the live migrate support file for the project."
+    },
+    ".github/workflows/offsite-backup.yml": {
+      "name": "Offsite backup",
+      "description": "Provides the offsite backup support file for the project."
+    },
+    ".gitignore": {
+      "name": "Project file",
+      "description": "Provides the project file support file for the project."
+    },
+    ".gitleaksignore": {
+      "name": "Project file",
+      "description": "Provides the project file support file for the project."
+    },
+    ".mcp.json": {
+      "name": ".mcp",
+      "description": "Provides the .mcp support file for the project."
+    },
+    ".nvmrc": {
+      "name": "Project file",
+      "description": "Provides the project file support file for the project."
+    },
+    ".prettierrc.json": {
+      "name": ".prettierrc",
+      "description": "Provides the .prettierrc support file for the project."
+    },
+    ".vscode/settings.json": {
+      "name": ".vscode settings",
+      "description": "Provides the .vscode settings support file for the project."
+    },
+    "AGENTS.md": {
+      "name": "Agents",
+      "description": "Provides project guidance about agents."
+    },
+    "README.md": {
+      "name": "Readme",
+      "description": "Explains readme for the Homeish project."
+    },
+    "docs/ACCESSIBILITY_CHECKLIST.md": {
+      "name": "Accessibility checklist",
+      "description": "Explains accessibility checklist for the Homeish project."
+    },
+    "docs/AGENTS.md": {
+      "name": "Agents",
+      "description": "Explains agents for the Homeish project."
+    },
+    "docs/API.md": {
+      "name": "API",
+      "description": "Explains api for the Homeish project."
+    },
+    "docs/ARCHITECTURE.md": {
+      "name": "Architecture",
+      "description": "Explains architecture for the Homeish project."
+    },
+    "docs/DATABASE.md": {
+      "name": "Database",
+      "description": "Explains database for the Homeish project."
+    },
+    "docs/DEPLOYMENT.md": {
+      "name": "Deployment",
+      "description": "Explains deployment for the Homeish project."
+    },
+    "docs/DESIGN.md": {
+      "name": "Design",
+      "description": "Explains design for the Homeish project."
+    },
+    "docs/ERROR_LOGGING.md": {
+      "name": "Error logging",
+      "description": "Explains error logging for the Homeish project."
+    },
+    "docs/GOOGLE_DRIVE_BACKUP_SETUP.md": {
+      "name": "Google drive backup setup",
+      "description": "Explains google drive backup setup for the Homeish project."
+    },
+    "docs/IMPLEMENTATION_PLAN.md": {
+      "name": "Implementation plan",
+      "description": "Explains implementation plan for the Homeish project."
+    },
+    "docs/LOCAL_SETUP.md": {
+      "name": "Local setup",
+      "description": "Explains local setup for the Homeish project."
+    },
+    "docs/OPERATIONS.md": {
+      "name": "Operations",
+      "description": "Explains operations for the Homeish project."
+    },
+    "docs/PRD.md": {
+      "name": "Prd",
+      "description": "Explains prd for the Homeish project."
+    },
+    "docs/UAT_SCRIPT.md": {
+      "name": "Uat script",
+      "description": "Explains uat script for the Homeish project."
+    },
+    "docs/audits/pilot-readiness-audit.md": {
+      "name": "Pilot readiness audit",
+      "description": "Explains pilot readiness audit for the Homeish project."
+    },
+    "docs/help-centre/zoho-map.json": {
+      "name": "Zoho map",
+      "description": "Explains zoho map for the Homeish project."
+    },
+    "docs/proposals/chart-card-options.svg": {
+      "name": "Chart card options",
+      "description": "Explains chart card options for the Homeish project."
+    },
+    "docs/proposals/dashboard-look-options.svg": {
+      "name": "Dashboard look options",
+      "description": "Explains dashboard look options for the Homeish project."
+    },
+    "docs/proposals/english-name-logo-options.svg": {
+      "name": "English name logo options",
+      "description": "Explains english name logo options for the Homeish project."
+    },
+    "docs/proposals/name-logo-options.svg": {
+      "name": "Name logo options",
+      "description": "Explains name logo options for the Homeish project."
+    },
+    "docs/proposals/navigation-grouping-options.svg": {
+      "name": "Navigation grouping options",
+      "description": "Explains navigation grouping options for the Homeish project."
+    },
+    "docs/proposals/navigation-ideas-options.svg": {
+      "name": "Navigation ideas options",
+      "description": "Explains navigation ideas options for the Homeish project."
+    },
+    "docs/proposals/sample-1-in-app-recommended.png": {
+      "name": "Sample 1 in app recommended",
+      "description": "Explains sample 1 in app recommended for the Homeish project."
+    },
+    "docs/proposals/sample-2-in-app-later.png": {
+      "name": "Sample 2 in app later",
+      "description": "Explains sample 2 in app later for the Homeish project."
+    },
+    "docs/proposals/sample-3-homepage-fits-rules.png": {
+      "name": "Sample 3 homepage fits rules",
+      "description": "Explains sample 3 homepage fits rules for the Homeish project."
+    },
+    "docs/proposals/sample-4-homepage-breaks-rules.png": {
+      "name": "Sample 4 homepage breaks rules",
+      "description": "Explains sample 4 homepage breaks rules for the Homeish project."
+    },
+    "docs/proposals/short-name-logo-options.svg": {
+      "name": "Short name logo options",
+      "description": "Explains short name logo options for the Homeish project."
+    },
+    "docs/proposals/two-role-switch-options.svg": {
+      "name": "Two role switch options",
+      "description": "Explains two role switch options for the Homeish project."
+    },
+    "docs/proposals/ui-kit-options.svg": {
+      "name": "UI kit options",
+      "description": "Explains ui kit options for the Homeish project."
+    },
+    "docs/refs/ai-approach.txt": {
+      "name": "AI approach",
+      "description": "Explains ai approach for the Homeish project."
+    },
+    "docs/refs/api-conventions.txt": {
+      "name": "API conventions",
+      "description": "Explains api conventions for the Homeish project."
+    },
+    "docs/refs/architecture.txt": {
+      "name": "Architecture",
+      "description": "Explains architecture for the Homeish project."
+    },
+    "docs/refs/data-model.txt": {
+      "name": "Data model",
+      "description": "Explains data model for the Homeish project."
+    },
+    "docs/refs/design.txt": {
+      "name": "Design",
+      "description": "Explains design for the Homeish project."
+    },
+    "docs/refs/phase-1.txt": {
+      "name": "Phase 1",
+      "description": "Explains phase 1 for the Homeish project."
+    },
+    "docs/refs/phase-2.txt": {
+      "name": "Phase 2",
+      "description": "Explains phase 2 for the Homeish project."
+    },
+    "docs/refs/phase-3.txt": {
+      "name": "Phase 3",
+      "description": "Explains phase 3 for the Homeish project."
+    },
+    "docs/refs/phase-4.txt": {
+      "name": "Phase 4",
+      "description": "Explains phase 4 for the Homeish project."
+    },
+    "docs/refs/phase-5.txt": {
+      "name": "Phase 5",
+      "description": "Explains phase 5 for the Homeish project."
+    },
+    "docs/refs/phase-6.txt": {
+      "name": "Phase 6",
+      "description": "Explains phase 6 for the Homeish project."
+    },
+    "docs/refs/phase-7.txt": {
+      "name": "Phase 7",
+      "description": "Explains phase 7 for the Homeish project."
+    },
+    "docs/refs/phase-8.txt": {
+      "name": "Phase 8",
+      "description": "Explains phase 8 for the Homeish project."
+    },
+    "docs/refs/qwen/AGENT_PROMPT_NEXT_Qwen.md": {
+      "name": "Agent prompt next qwen",
+      "description": "Explains agent prompt next qwen for the Homeish project."
+    },
+    "docs/refs/qwen/NEXT_BUILD_QUEUE_Qwen.md": {
+      "name": "Next build queue qwen",
+      "description": "Explains next build queue qwen for the Homeish project."
+    },
+    "docs/refs/qwen/P69_IMPLEMENTATION_PR_TEMPLATE_Qwen.md": {
+      "name": "P69 implementation pr template qwen",
+      "description": "Explains p69 implementation pr template qwen for the Homeish project."
+    },
+    "docs/refs/qwen/P69_VERIFY_FIRST_Qwen.md": {
+      "name": "P69 verify first qwen",
+      "description": "Explains p69 verify first qwen for the Homeish project."
+    },
+    "docs/refs/qwen/P70_DRIVE_VAULT_GATES_Qwen.md": {
+      "name": "P70 drive vault gates qwen",
+      "description": "Explains p70 drive vault gates qwen for the Homeish project."
+    },
+    "docs/refs/qwen/PRD_NEXT_Qwen.md": {
+      "name": "Prd next qwen",
+      "description": "Explains prd next qwen for the Homeish project."
+    },
+    "docs/refs/qwen/Qwen_markdown_20261217.md": {
+      "name": "Qwen markdown 20261217",
+      "description": "Explains qwen markdown 20261217 for the Homeish project."
+    },
+    "docs/refs/qwen/drive-vault_Qwen.md": {
+      "name": "Drive vault qwen",
+      "description": "Explains drive vault qwen for the Homeish project."
+    },
+    "docs/refs/roadmap.txt": {
+      "name": "Roadmap",
+      "description": "Explains roadmap for the Homeish project."
+    },
+    "docs/refs/roles.txt": {
+      "name": "Roles",
+      "description": "Explains roles for the Homeish project."
+    },
+    "docs/refs/societyos-v3-2/Drive-policy.md": {
+      "name": "Drive policy",
+      "description": "Explains drive policy for the Homeish project."
+    },
+    "docs/refs/societyos-v3-2/Drive-switch.md": {
+      "name": "Drive switch",
+      "description": "Explains drive switch for the Homeish project."
+    },
+    "docs/refs/societyos-v3-2/Module-backlog-v3.2.csv": {
+      "name": "Module backlog v3",
+      "description": "Explains module backlog v3 for the Homeish project."
+    },
+    "docs/refs/societyos-v3-2/Operating-calendar-v3.2.csv": {
+      "name": "Operating calendar v3",
+      "description": "Explains operating calendar v3 for the Homeish project."
+    },
+    "docs/refs/societyos-v3-2/SocietyOS-v3.2.md": {
+      "name": "Society os v3",
+      "description": "Explains society os v3 for the Homeish project."
+    },
+    "docs/refs/vision.txt": {
+      "name": "Vision",
+      "description": "Explains vision for the Homeish project."
+    },
+    "docs/roadmap/deferred-features.md": {
+      "name": "Deferred features",
+      "description": "Explains deferred features for the Homeish project."
+    },
+    "docs/toolkit-gap-review.md": {
+      "name": "Toolkit gap review",
+      "description": "Explains toolkit gap review for the Homeish project."
+    },
+    "docs/uat-screenshots/p61-beta-documents-admin.png": {
+      "name": "P61 beta documents admin",
+      "description": "Explains p61 beta documents admin for the Homeish project."
+    },
+    "docs/uat-screenshots/p61-beta-documents-committee-post-reset.png": {
+      "name": "P61 beta documents committee post reset",
+      "description": "Explains p61 beta documents committee post reset for the Homeish project."
+    },
+    "docs/uat-screenshots/p61-beta-documents-download.png": {
+      "name": "P61 beta documents download",
+      "description": "Explains p61 beta documents download for the Homeish project."
+    },
+    "docs/uat-screenshots/p61-beta-documents-resident-denied.png": {
+      "name": "P61 beta documents resident denied",
+      "description": "Explains p61 beta documents resident denied for the Homeish project."
+    },
+    "docs/uat-screenshots/p61-beta-documents-resident.png": {
+      "name": "P61 beta documents resident",
+      "description": "Explains p61 beta documents resident for the Homeish project."
+    },
+    "docs/uat-screenshots/p61-beta-gulmohar-bill-due.png": {
+      "name": "P61 beta gulmohar bill due",
+      "description": "Explains p61 beta gulmohar bill due for the Homeish project."
+    },
+    "docs/uat-screenshots/p65/01-beta-support-paused.png": {
+      "name": "01 beta support paused",
+      "description": "Explains 01 beta support paused for the Homeish project."
+    },
+    "docs/uat-screenshots/p65/02-beta-ticket-open.png": {
+      "name": "02 beta ticket open",
+      "description": "Explains 02 beta ticket open for the Homeish project."
+    },
+    "docs/uat-screenshots/p65/03-zoho-ticket-closed.png": {
+      "name": "03 zoho ticket closed",
+      "description": "Explains 03 zoho ticket closed for the Homeish project."
+    },
+    "docs/uat-screenshots/p65/04-production-support-enabled.png": {
+      "name": "04 production support enabled",
+      "description": "Explains 04 production support enabled for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amc/01-admin-contracts.png": {
+      "name": "01 admin contracts",
+      "description": "Explains 01 admin contracts for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amc/02-committee-current.png": {
+      "name": "02 committee current",
+      "description": "Explains 02 committee current for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amenity/01-resident-bookings.png": {
+      "name": "01 resident bookings",
+      "description": "Explains 01 resident bookings for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amenity/02-admin-list.png": {
+      "name": "02 admin list",
+      "description": "Explains 02 admin list for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amenity/03-admin-cancelled-booking.png": {
+      "name": "03 admin cancelled booking",
+      "description": "Explains 03 admin cancelled booking for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amenity/04-committee-readonly.png": {
+      "name": "04 committee readonly",
+      "description": "Explains 04 committee readonly for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amenity/05-admin-final.png": {
+      "name": "05 admin final",
+      "description": "Explains 05 admin final for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amenity/06-date-17-final.png": {
+      "name": "06 date 17 final",
+      "description": "Explains 06 date 17 final for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amenity/07-resident-overlap.png": {
+      "name": "07 resident overlap",
+      "description": "Explains 07 resident overlap for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/amenity/08-post-reset-cancelled.png": {
+      "name": "08 post reset cancelled",
+      "description": "Explains 08 post reset cancelled for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/asset/01-admin-assets.png": {
+      "name": "01 admin assets",
+      "description": "Explains 01 admin assets for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/asset/02-active-asset-detail.png": {
+      "name": "02 active asset detail",
+      "description": "Explains 02 active asset detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/asset/03-maintenance-added.png": {
+      "name": "03 maintenance added",
+      "description": "Explains 03 maintenance added for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/asset/04-maintenance-removed.png": {
+      "name": "04 maintenance removed",
+      "description": "Explains 04 maintenance removed for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/billing/01-resident-bills.png": {
+      "name": "01 resident bills",
+      "description": "Explains 01 resident bills for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/billing/02-resident-bill-detail.png": {
+      "name": "02 resident bill detail",
+      "description": "Explains 02 resident bill detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/billing/03-resident-pay-form.png": {
+      "name": "03 resident pay form",
+      "description": "Explains 03 resident pay form for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/billing/04-resident-invalid-reference.png": {
+      "name": "04 resident invalid reference",
+      "description": "Explains 04 resident invalid reference for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/billing/05-admin-bill-detail.png": {
+      "name": "05 admin bill detail",
+      "description": "Explains 05 admin bill detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/billing/06-admin-billing.png": {
+      "name": "06 admin billing",
+      "description": "Explains 06 admin billing for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/billing/07-committee-readonly.png": {
+      "name": "07 committee readonly",
+      "description": "Explains 07 committee readonly for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/community/01-resident-community.png": {
+      "name": "01 resident community",
+      "description": "Explains 01 resident community for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/community/02-garden-group.png": {
+      "name": "02 garden group",
+      "description": "Explains 02 garden group for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/community/03-marketplace.png": {
+      "name": "03 marketplace",
+      "description": "Explains 03 marketplace for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/community/04-listing-detail.png": {
+      "name": "04 listing detail",
+      "description": "Explains 04 listing detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/community/05-admin-moderation.png": {
+      "name": "05 admin moderation",
+      "description": "Explains 05 admin moderation for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/community/06-hidden-queue.png": {
+      "name": "06 hidden queue",
+      "description": "Explains 06 hidden queue for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/community/07-removed-queue.png": {
+      "name": "07 removed queue",
+      "description": "Explains 07 removed queue for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/core/01-resident-household.png": {
+      "name": "01 resident household",
+      "description": "Explains 01 resident household for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/core/02-resident-admin-denied.png": {
+      "name": "02 resident admin denied",
+      "description": "Explains 02 resident admin denied for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/core/03-resident-profile.png": {
+      "name": "03 resident profile",
+      "description": "Explains 03 resident profile for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/core/04-public-home-light.png": {
+      "name": "04 public home light",
+      "description": "Explains 04 public home light for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/core/05-public-home-dark.png": {
+      "name": "05 public home dark",
+      "description": "Explains 05 public home dark for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/core/06-public-gallery-dialog.png": {
+      "name": "06 public gallery dialog",
+      "description": "Explains 06 public gallery dialog for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/core/07-public-comparison-sliders.png": {
+      "name": "07 public comparison sliders",
+      "description": "Explains 07 public comparison sliders for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/core/08-public-enquiry.png": {
+      "name": "08 public enquiry",
+      "description": "Explains 08 public enquiry for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/delivery/01-resident-start.png": {
+      "name": "01 resident start",
+      "description": "Explains 01 resident start for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/delivery/02-resident-expected-result.png": {
+      "name": "02 resident expected result",
+      "description": "Explains 02 resident expected result for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/delivery/03-guard-delivery-form.png": {
+      "name": "03 guard delivery form",
+      "description": "Explains 03 guard delivery form for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/delivery/04-guard-waiting-response.png": {
+      "name": "04 guard waiting response",
+      "description": "Explains 04 guard waiting response for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/delivery/05-resident-leave-at-gate-result.png": {
+      "name": "05 resident leave at gate result",
+      "description": "Explains 05 resident leave at gate result for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/delivery/06-resident-collected-result.png": {
+      "name": "06 resident collected result",
+      "description": "Explains 06 resident collected result for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/delivery/07-admin-dashboard.png": {
+      "name": "07 admin dashboard",
+      "description": "Explains 07 admin dashboard for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/delivery/08-committee-readonly.png": {
+      "name": "08 committee readonly",
+      "description": "Explains 08 committee readonly for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/developer/01-health.png": {
+      "name": "01 health",
+      "description": "Explains 01 health for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/developer/02-module-control.png": {
+      "name": "02 module control",
+      "description": "Explains 02 module control for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/developer/03-public-demo-health.png": {
+      "name": "03 public demo health",
+      "description": "Explains 03 public demo health for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/directory/01-resident-directory.png": {
+      "name": "01 resident directory",
+      "description": "Explains 01 resident directory for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/directory/02-admin-directory.png": {
+      "name": "02 admin directory",
+      "description": "Explains 02 admin directory for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/directory/03-admin-contact-empty.png": {
+      "name": "03 admin contact empty",
+      "description": "Explains 03 admin contact empty for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/directory/04-committee-readonly.png": {
+      "name": "04 committee readonly",
+      "description": "Explains 04 committee readonly for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/directory/05-a01a-search.png": {
+      "name": "05 a01a search",
+      "description": "Explains 05 a01a search for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/directory/06-a01a-contact.png": {
+      "name": "06 a01a contact",
+      "description": "Explains 06 a01a contact for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/document/01-committee-documents.png": {
+      "name": "01 committee documents",
+      "description": "Explains 01 committee documents for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/document/02-admin-documents.png": {
+      "name": "02 admin documents",
+      "description": "Explains 02 admin documents for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/document/03-admin-folder.png": {
+      "name": "03 admin folder",
+      "description": "Explains 03 admin folder for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/document/04-resident-denied.png": {
+      "name": "04 resident denied",
+      "description": "Explains 04 resident denied for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/document/05-committee-download.png": {
+      "name": "05 committee download",
+      "description": "Explains 05 committee download for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/event/02-admin-all-events.png": {
+      "name": "02 admin all events",
+      "description": "Explains 02 admin all events for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/event/03-resident-events.png": {
+      "name": "03 resident events",
+      "description": "Explains 03 resident events for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/event/04-resident-event-detail.png": {
+      "name": "04 resident event detail",
+      "description": "Explains 04 resident event detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/event/05-rsvp-restored.png": {
+      "name": "05 rsvp restored",
+      "description": "Explains 05 rsvp restored for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/expense/01-admin-accounts.png": {
+      "name": "01 admin accounts",
+      "description": "Explains 01 admin accounts for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/expense/02-admin-report.png": {
+      "name": "02 admin report",
+      "description": "Explains 02 admin report for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/expense/03-expense-report.png": {
+      "name": "03 expense report",
+      "description": "Explains 03 expense report for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/expense/04-committee-decisions.png": {
+      "name": "04 committee decisions",
+      "description": "Explains 04 committee decisions for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/expense/06-accounts-report-final.png": {
+      "name": "06 accounts report final",
+      "description": "Explains 06 accounts report final for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/expense/07-post-reset-report.png": {
+      "name": "07 post reset report",
+      "description": "Explains 07 post reset report for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/home-service/01-admin-services.png": {
+      "name": "01 admin services",
+      "description": "Explains 01 admin services for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/home-service/02-resident-services.png": {
+      "name": "02 resident services",
+      "description": "Explains 02 resident services for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/home-service/03-resident-provider-detail.png": {
+      "name": "03 resident provider detail",
+      "description": "Explains 03 resident provider detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/housekeeping/01-supervisor-home.png": {
+      "name": "01 supervisor home",
+      "description": "Explains 01 supervisor home for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/housekeeping/02-gulmohar-disabled.png": {
+      "name": "02 gulmohar disabled",
+      "description": "Explains 02 gulmohar disabled for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/housekeeping/03-admin-inventory.png": {
+      "name": "03 admin inventory",
+      "description": "Explains 03 admin inventory for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/housekeeping/04-admin-retired-item.png": {
+      "name": "04 admin retired item",
+      "description": "Explains 04 admin retired item for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/housekeeping/05-final-stock.png": {
+      "name": "05 final stock",
+      "description": "Explains 05 final stock for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/housekeeping/06-full-history.png": {
+      "name": "06 full history",
+      "description": "Explains 06 full history for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/language/01-gulmohar-hindi-home.png": {
+      "name": "01 gulmohar hindi home",
+      "description": "Explains 01 gulmohar hindi home for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/language/03-english-switch.png": {
+      "name": "03 english switch",
+      "description": "Explains 03 english switch for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/language/04-hindi-restored.png": {
+      "name": "04 hindi restored",
+      "description": "Explains 04 hindi restored for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/language/05-admin-language-settings.png": {
+      "name": "05 admin language settings",
+      "description": "Explains 05 admin language settings for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/major-work/01-admin-all-states.png": {
+      "name": "01 admin all states",
+      "description": "Explains 01 admin all states for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/major-work/02-committee-states.png": {
+      "name": "02 committee states",
+      "description": "Explains 02 committee states for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/major-work/03-resident-major-works.png": {
+      "name": "03 resident major works",
+      "description": "Explains 03 resident major works for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/01-admin-meetings.png": {
+      "name": "01 admin meetings",
+      "description": "Explains 01 admin meetings for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/02-held-detail.png": {
+      "name": "02 held detail",
+      "description": "Explains 02 held detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/03-resident-meetings.png": {
+      "name": "03 resident meetings",
+      "description": "Explains 03 resident meetings for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/05-committee-final-list.png": {
+      "name": "05 committee final list",
+      "description": "Explains 05 committee final list for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/06-committee-scheduled-detail.png": {
+      "name": "06 committee scheduled detail",
+      "description": "Explains 06 committee scheduled detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/07-resident-final-error.png": {
+      "name": "07 resident final error",
+      "description": "Explains 07 resident final error for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/08-post-reset-held.png": {
+      "name": "08 post reset held",
+      "description": "Explains 08 post reset held for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/09-post-reset-resident.png": {
+      "name": "09 post reset resident",
+      "description": "Explains 09 post reset resident for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/meeting/10-post-reset-resident-held.png": {
+      "name": "10 post reset resident held",
+      "description": "Explains 10 post reset resident held for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/metering/01-admin-metering.png": {
+      "name": "01 admin metering",
+      "description": "Explains 01 admin metering for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/metering/02-resident-metering.png": {
+      "name": "02 resident metering",
+      "description": "Explains 02 resident metering for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/01-admin-published.png": {
+      "name": "01 admin published",
+      "description": "Explains 01 admin published for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/02-admin-archive.png": {
+      "name": "02 admin archive",
+      "description": "Explains 02 admin archive for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/03-admin-new-form.png": {
+      "name": "03 admin new form",
+      "description": "Explains 03 admin new form for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/04-resident-list.png": {
+      "name": "04 resident list",
+      "description": "Explains 04 resident list for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/05-resident-detail.png": {
+      "name": "05 resident detail",
+      "description": "Explains 05 resident detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/06-admin-final-read-count.png": {
+      "name": "06 admin final read count",
+      "description": "Explains 06 admin final read count for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/07-post-reset-published.png": {
+      "name": "07 post reset published",
+      "description": "Explains 07 post reset published for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/08-post-reset-withdrawn.png": {
+      "name": "08 post reset withdrawn",
+      "description": "Explains 08 post reset withdrawn for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/notice/09-post-reset-archive.png": {
+      "name": "09 post reset archive",
+      "description": "Explains 09 post reset archive for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/parking/01-admin-parking.png": {
+      "name": "01 admin parking",
+      "description": "Explains 01 admin parking for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/parking/02-resident-parking.png": {
+      "name": "02 resident parking",
+      "description": "Explains 02 resident parking for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/parking/03-guard-vehicle-lookup.png": {
+      "name": "03 guard vehicle lookup",
+      "description": "Explains 03 guard vehicle lookup for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/parking/04-guard-final.png": {
+      "name": "04 guard final",
+      "description": "Explains 04 guard final for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/patrol/01-guard-typed-scan.png": {
+      "name": "01 guard typed scan",
+      "description": "Explains 01 guard typed scan for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/patrol/02-admin-patrol.png": {
+      "name": "02 admin patrol",
+      "description": "Explains 02 admin patrol for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/poll/01-admin-polls.png": {
+      "name": "01 admin polls",
+      "description": "Explains 01 admin polls for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/poll/02-resident-polls.png": {
+      "name": "02 resident polls",
+      "description": "Explains 02 resident polls for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/poll/03-committee-polls.png": {
+      "name": "03 committee polls",
+      "description": "Explains 03 committee polls for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/poll/04-committee-result.png": {
+      "name": "04 committee result",
+      "description": "Explains 04 committee result for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/poll/05-committee-final-list.png": {
+      "name": "05 committee final list",
+      "description": "Explains 05 committee final list for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/poll/06-committee-final-detail.png": {
+      "name": "06 committee final detail",
+      "description": "Explains 06 committee final detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/poll/07-post-reset-result.png": {
+      "name": "07 post reset result",
+      "description": "Explains 07 post reset result for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/poll/08-post-reset-resident-active.png": {
+      "name": "08 post reset resident active",
+      "description": "Explains 08 post reset resident active for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/regression/01-core-resident-admin-denied.png": {
+      "name": "01 core resident admin denied",
+      "description": "Explains 01 core resident admin denied for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/service-request/01-resident-list.png": {
+      "name": "01 resident list",
+      "description": "Explains 01 resident list for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/service-request/02-resident-detail.png": {
+      "name": "02 resident detail",
+      "description": "Explains 02 resident detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/service-request/03-tenant-common-area.png": {
+      "name": "03 tenant common area",
+      "description": "Explains 03 tenant common area for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/service-request/04-tenant-upvoted.png": {
+      "name": "04 tenant upvoted",
+      "description": "Explains 04 tenant upvoted for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/service-request/05-housekeeping-form.png": {
+      "name": "05 housekeeping form",
+      "description": "Explains 05 housekeeping form for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/service-request/06-housekeeping-back-link-404.png": {
+      "name": "06 housekeeping back link 404",
+      "description": "Explains 06 housekeeping back link 404 for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/service-request/07-admin-detail.png": {
+      "name": "07 admin detail",
+      "description": "Explains 07 admin detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/service-request/08-committee-readonly.png": {
+      "name": "08 committee readonly",
+      "description": "Explains 08 committee readonly for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/sos/01-resident-alerts.png": {
+      "name": "01 resident alerts",
+      "description": "Explains 01 resident alerts for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/sos/02-guard-alerts.png": {
+      "name": "02 guard alerts",
+      "description": "Explains 02 guard alerts for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/sos/03-admin-contact.png": {
+      "name": "03 admin contact",
+      "description": "Explains 03 admin contact for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/sos/04-guard-final.png": {
+      "name": "04 guard final",
+      "description": "Explains 04 guard final for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/sos/05-post-reset-guard-timeline.png": {
+      "name": "05 post reset guard timeline",
+      "description": "Explains 05 post reset guard timeline for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/staff/01-admin-list.png": {
+      "name": "01 admin list",
+      "description": "Explains 01 admin list for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/staff/02-guard-staff.png": {
+      "name": "02 guard staff",
+      "description": "Explains 02 guard staff for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/staff/03-guard-active-staff.png": {
+      "name": "03 guard active staff",
+      "description": "Explains 03 guard active staff for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/staff/04-committee-readonly.png": {
+      "name": "04 committee readonly",
+      "description": "Explains 04 committee readonly for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/staff/05-maintenance-worker-detail.png": {
+      "name": "05 maintenance worker detail",
+      "description": "Explains 05 maintenance worker detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/staff/06-guard-final-pass.png": {
+      "name": "06 guard final pass",
+      "description": "Explains 06 guard final pass for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/staff/07-attendance-saved.png": {
+      "name": "07 attendance saved",
+      "description": "Explains 07 attendance saved for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/staff/08-post-reset-admin.png": {
+      "name": "08 post reset admin",
+      "description": "Explains 08 post reset admin for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/tenancy/01-admin-moves.png": {
+      "name": "01 admin moves",
+      "description": "Explains 01 admin moves for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/tenancy/04-admin-final.png": {
+      "name": "04 admin final",
+      "description": "Explains 04 admin final for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/tenancy/05-completed-detail.png": {
+      "name": "05 completed detail",
+      "description": "Explains 05 completed detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/tenancy/06-post-reset-completed.png": {
+      "name": "06 post reset completed",
+      "description": "Explains 06 post reset completed for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/vendor/01-admin-vendors.png": {
+      "name": "01 admin vendors",
+      "description": "Explains 01 admin vendors for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/vendor/02-vendor-detail.png": {
+      "name": "02 vendor detail",
+      "description": "Explains 02 vendor detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/vendor/03-committee-vendors.png": {
+      "name": "03 committee vendors",
+      "description": "Explains 03 committee vendors for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/vendor/04-approved-request.png": {
+      "name": "04 approved request",
+      "description": "Explains 04 approved request for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/vendor/05-post-reset-detail.png": {
+      "name": "05 post reset detail",
+      "description": "Explains 05 post reset detail for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/01-resident-start.png": {
+      "name": "01 resident start",
+      "description": "Explains 01 resident start for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/02-resident-active-pass.png": {
+      "name": "02 resident active pass",
+      "description": "Explains 02 resident active pass for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/03-guard-future-code-error.png": {
+      "name": "03 guard future code error",
+      "description": "Explains 03 guard future code error for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/04-guard-code-valid.png": {
+      "name": "04 guard code valid",
+      "description": "Explains 04 guard code valid for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/05-guard-checked-in.png": {
+      "name": "05 guard checked in",
+      "description": "Explains 05 guard checked in for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/06-guard-checked-out.png": {
+      "name": "06 guard checked out",
+      "description": "Explains 06 guard checked out for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/07-admin-dashboard.png": {
+      "name": "07 admin dashboard",
+      "description": "Explains 07 admin dashboard for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/08-committee-readonly.png": {
+      "name": "08 committee readonly",
+      "description": "Explains 08 committee readonly for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/09-post-reset-future-code.png": {
+      "name": "09 post reset future code",
+      "description": "Explains 09 post reset future code for the Homeish project."
+    },
+    "docs/uat-screenshots/p67/visitor/10-post-reset-future-validation.png": {
+      "name": "10 post reset future validation",
+      "description": "Explains 10 post reset future validation for the Homeish project."
+    },
+    "docs/uat-screenshots/p68/01-beta-plans.png": {
+      "name": "01 beta plans",
+      "description": "Explains 01 beta plans for the Homeish project."
+    },
+    "docs/uat-screenshots/p68/02-beta-enquiry-plan.png": {
+      "name": "02 beta enquiry plan",
+      "description": "Explains 02 beta enquiry plan for the Homeish project."
+    },
+    "docs/uat-screenshots/p68/03-beta-help-centre-article.png": {
+      "name": "03 beta help centre article",
+      "description": "Explains 03 beta help centre article for the Homeish project."
+    },
+    "next-env.d.ts": {
+      "name": "Next env",
+      "description": "Provides the next env support file for the project."
+    },
+    "package-lock.json": {
+      "name": "Package lock",
+      "description": "Provides the package lock support file for the project."
+    },
+    "package.json": {
+      "name": "Package",
+      "description": "Provides the package support file for the project."
+    },
+    "public/fonts/OFL-NotoSansBengali.txt": {
+      "name": "Ofl noto sans bengali",
+      "description": "Provides the ofl noto sans bengali resource used by the app."
+    },
+    "public/fonts/OFL-NotoSansGujarati.txt": {
+      "name": "Ofl noto sans gujarati",
+      "description": "Provides the ofl noto sans gujarati resource used by the app."
+    },
+    "public/fonts/OFL-NotoSansKannada.txt": {
+      "name": "Ofl noto sans kannada",
+      "description": "Provides the ofl noto sans kannada resource used by the app."
+    },
+    "public/fonts/OFL-NotoSansTamil.txt": {
+      "name": "Ofl noto sans tamil",
+      "description": "Provides the ofl noto sans tamil resource used by the app."
+    },
+    "public/fonts/OFL-NotoSansTelugu.txt": {
+      "name": "Ofl noto sans telugu",
+      "description": "Provides the ofl noto sans telugu resource used by the app."
+    },
+    "public/fonts/OFL.txt": {
+      "name": "Ofl",
+      "description": "Provides the ofl resource used by the app."
+    },
+    "public/fonts/noto-sans-bengali-variable.ttf": {
+      "name": "Noto sans bengali variable",
+      "description": "Provides the noto sans bengali variable resource used by the app."
+    },
+    "public/fonts/noto-sans-devanagari-variable.ttf": {
+      "name": "Noto sans devanagari variable",
+      "description": "Provides the noto sans devanagari variable resource used by the app."
+    },
+    "public/fonts/noto-sans-gujarati-variable.ttf": {
+      "name": "Noto sans gujarati variable",
+      "description": "Provides the noto sans gujarati variable resource used by the app."
+    },
+    "public/fonts/noto-sans-kannada-variable.ttf": {
+      "name": "Noto sans kannada variable",
+      "description": "Provides the noto sans kannada variable resource used by the app."
+    },
+    "public/fonts/noto-sans-tamil-variable.ttf": {
+      "name": "Noto sans tamil variable",
+      "description": "Provides the noto sans tamil variable resource used by the app."
+    },
+    "public/fonts/noto-sans-telugu-variable.ttf": {
+      "name": "Noto sans telugu variable",
+      "description": "Provides the noto sans telugu variable resource used by the app."
+    },
+    "public/homeish-committee-preview-dark.png": {
+      "name": "Homeish committee preview dark",
+      "description": "Provides the homeish committee preview dark resource used by the app."
+    },
+    "public/homeish-committee-preview.png": {
+      "name": "Homeish committee preview",
+      "description": "Provides the homeish committee preview resource used by the app."
+    },
+    "public/homeish-gallery-admin-home-dark.png": {
+      "name": "Homeish gallery admin home dark",
+      "description": "Provides the homeish gallery admin home dark resource used by the app."
+    },
+    "public/homeish-gallery-admin-home.png": {
+      "name": "Homeish gallery admin home",
+      "description": "Provides the homeish gallery admin home resource used by the app."
+    },
+    "public/homeish-gallery-admin-notices-dark.png": {
+      "name": "Homeish gallery admin notices dark",
+      "description": "Provides the homeish gallery admin notices dark resource used by the app."
+    },
+    "public/homeish-gallery-admin-notices.png": {
+      "name": "Homeish gallery admin notices",
+      "description": "Provides the homeish gallery admin notices resource used by the app."
+    },
+    "public/homeish-gallery-admin-payment-dark.png": {
+      "name": "Homeish gallery admin payment dark",
+      "description": "Provides the homeish gallery admin payment dark resource used by the app."
+    },
+    "public/homeish-gallery-admin-payment.png": {
+      "name": "Homeish gallery admin payment",
+      "description": "Provides the homeish gallery admin payment resource used by the app."
+    },
+    "public/homeish-gallery-admin-reports-dark.png": {
+      "name": "Homeish gallery admin reports dark",
+      "description": "Provides the homeish gallery admin reports dark resource used by the app."
+    },
+    "public/homeish-gallery-admin-reports.png": {
+      "name": "Homeish gallery admin reports",
+      "description": "Provides the homeish gallery admin reports resource used by the app."
+    },
+    "public/homeish-gallery-resident-guest-dark.png": {
+      "name": "Homeish gallery resident guest dark",
+      "description": "Provides the homeish gallery resident guest dark resource used by the app."
+    },
+    "public/homeish-gallery-resident-guest.png": {
+      "name": "Homeish gallery resident guest",
+      "description": "Provides the homeish gallery resident guest resource used by the app."
+    },
+    "public/homeish-gallery-resident-home-dark.png": {
+      "name": "Homeish gallery resident home dark",
+      "description": "Provides the homeish gallery resident home dark resource used by the app."
+    },
+    "public/homeish-gallery-resident-home.png": {
+      "name": "Homeish gallery resident home",
+      "description": "Provides the homeish gallery resident home resource used by the app."
+    },
+    "public/homeish-gallery-resident-payment-dark.png": {
+      "name": "Homeish gallery resident payment dark",
+      "description": "Provides the homeish gallery resident payment dark resource used by the app."
+    },
+    "public/homeish-gallery-resident-payment.png": {
+      "name": "Homeish gallery resident payment",
+      "description": "Provides the homeish gallery resident payment resource used by the app."
+    },
+    "public/homeish-gallery-resident-request-dark.png": {
+      "name": "Homeish gallery resident request dark",
+      "description": "Provides the homeish gallery resident request dark resource used by the app."
+    },
+    "public/homeish-gallery-resident-request.png": {
+      "name": "Homeish gallery resident request",
+      "description": "Provides the homeish gallery resident request resource used by the app."
+    },
+    "public/homeish-guard-preview-dark.png": {
+      "name": "Homeish guard preview dark",
+      "description": "Provides the homeish guard preview dark resource used by the app."
+    },
+    "public/homeish-guard-preview.png": {
+      "name": "Homeish guard preview",
+      "description": "Provides the homeish guard preview resource used by the app."
+    },
+    "public/homeish-housekeeping-preview-dark.png": {
+      "name": "Homeish housekeeping preview dark",
+      "description": "Provides the homeish housekeeping preview dark resource used by the app."
+    },
+    "public/homeish-housekeeping-preview.png": {
+      "name": "Homeish housekeeping preview",
+      "description": "Provides the homeish housekeeping preview resource used by the app."
+    },
+    "public/homeish-logo.svg": {
+      "name": "Homeish logo",
+      "description": "Provides the homeish logo resource used by the app."
+    },
+    "public/logos/homeish-app-icon-dark.svg": {
+      "name": "Homeish app icon dark",
+      "description": "Provides the homeish app icon dark resource used by the app."
+    },
+    "public/logos/homeish-app-icon-light.svg": {
+      "name": "Homeish app icon light",
+      "description": "Provides the homeish app icon light resource used by the app."
+    },
+    "public/logos/homeish-icon-dark.svg": {
+      "name": "Homeish icon dark",
+      "description": "Provides the homeish icon dark resource used by the app."
+    },
+    "public/logos/homeish-icon-light.svg": {
+      "name": "Homeish icon light",
+      "description": "Provides the homeish icon light resource used by the app."
+    },
+    "public/logos/homeish-icon-name-dark.svg": {
+      "name": "Homeish icon name dark",
+      "description": "Provides the homeish icon name dark resource used by the app."
+    },
+    "public/logos/homeish-icon-name-large-dark.svg": {
+      "name": "Homeish icon name large dark",
+      "description": "Provides the homeish icon name large dark resource used by the app."
+    },
+    "public/logos/homeish-icon-name-large-light.svg": {
+      "name": "Homeish icon name large light",
+      "description": "Provides the homeish icon name large light resource used by the app."
+    },
+    "public/logos/homeish-icon-name-light.svg": {
+      "name": "Homeish icon name light",
+      "description": "Provides the homeish icon name light resource used by the app."
+    },
+    "public/logos/homeish-icon-name-tagline-dark.svg": {
+      "name": "Homeish icon name tagline dark",
+      "description": "Provides the homeish icon name tagline dark resource used by the app."
+    },
+    "public/logos/homeish-icon-name-tagline-light.svg": {
+      "name": "Homeish icon name tagline light",
+      "description": "Provides the homeish icon name tagline light resource used by the app."
+    },
+    "public/logos/homeish-icon-society-dark.svg": {
+      "name": "Homeish icon society dark",
+      "description": "Provides the homeish icon society dark resource used by the app."
+    },
+    "public/logos/homeish-icon-society-light.svg": {
+      "name": "Homeish icon society light",
+      "description": "Provides the homeish icon society light resource used by the app."
+    },
+    "public/logos/homeish-name-dark.svg": {
+      "name": "Homeish name dark",
+      "description": "Provides the homeish name dark resource used by the app."
+    },
+    "public/logos/homeish-name-light.svg": {
+      "name": "Homeish name light",
+      "description": "Provides the homeish name light resource used by the app."
+    },
+    "public/logos/homeish-name-tagline-dark.svg": {
+      "name": "Homeish name tagline dark",
+      "description": "Provides the homeish name tagline dark resource used by the app."
+    },
+    "public/logos/homeish-name-tagline-inline-dark.svg": {
+      "name": "Homeish name tagline inline dark",
+      "description": "Provides the homeish name tagline inline dark resource used by the app."
+    },
+    "public/logos/homeish-name-tagline-inline-light.svg": {
+      "name": "Homeish name tagline inline light",
+      "description": "Provides the homeish name tagline inline light resource used by the app."
+    },
+    "public/logos/homeish-name-tagline-light.svg": {
+      "name": "Homeish name tagline light",
+      "description": "Provides the homeish name tagline light resource used by the app."
+    },
+    "public/logos/homeish-stacked-name-dark.svg": {
+      "name": "Homeish stacked name dark",
+      "description": "Provides the homeish stacked name dark resource used by the app."
+    },
+    "public/logos/homeish-stacked-name-light.svg": {
+      "name": "Homeish stacked name light",
+      "description": "Provides the homeish stacked name light resource used by the app."
+    },
+    "public/logos/homeish-stacked-name-tagline-dark.svg": {
+      "name": "Homeish stacked name tagline dark",
+      "description": "Provides the homeish stacked name tagline dark resource used by the app."
+    },
+    "public/logos/homeish-stacked-name-tagline-light.svg": {
+      "name": "Homeish stacked name tagline light",
+      "description": "Provides the homeish stacked name tagline light resource used by the app."
+    },
+    "public/logos/homeish-tab-icon-dark.svg": {
+      "name": "Homeish tab icon dark",
+      "description": "Provides the homeish tab icon dark resource used by the app."
+    },
+    "public/logos/homeish-tab-icon-light.svg": {
+      "name": "Homeish tab icon light",
+      "description": "Provides the homeish tab icon light resource used by the app."
+    },
+    "src/app/icon.svg": {
+      "name": "Icon",
+      "description": "Provides the icon resource used by the app."
+    },
+    "supabase/.gitignore": {
+      "name": "Project file",
+      "description": "Provides the project file support file for the project."
+    },
+    "supabase/config.toml": {
+      "name": "Supabase config",
+      "description": "Provides the supabase config support file for the project."
+    },
+    "supabase/migrations/.gitkeep": {
+      "name": "Project file",
+      "description": "Provides the project file support file for the project."
+    },
+    "supabase/seed/.gitkeep": {
+      "name": "Project file",
+      "description": "Provides the project file support file for the project."
+    },
+    "tests/fixtures/p78-encrypted-statement.pdf": {
+      "name": "P78 encrypted statement",
+      "description": "Checks the behavior covered by p78 encrypted statement."
+    },
+    "tests/fixtures/p78-scan-only.pdf": {
+      "name": "P78 scan only",
+      "description": "Checks the behavior covered by p78 scan only."
+    },
+    "tsconfig.json": {
+      "name": "Tsconfig",
+      "description": "Provides the tsconfig support file for the project."
+    },
+    "vercel.json": {
+      "name": "Vercel",
+      "description": "Provides the vercel support file for the project."
+    }
+  },
+  "routes": {}
+}

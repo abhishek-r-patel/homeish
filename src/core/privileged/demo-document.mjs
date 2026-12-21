@@ -135,9 +135,18 @@ export async function applyDemoWithDocument(client, input, reset) {
     p_reset: reset,
   });
   if (applied.error || !applied.data) {
-    throw new DemoDocumentError('Could not finish the demo seed or reset.', {
-      cause: applied.error,
-    });
+    const errorCode =
+      typeof applied.error?.code === 'string' && applied.error.code
+        ? ` (database error ${applied.error.code})`
+        : '';
+    const cancellationReason =
+      applied.error?.code === '57014' && applied.error.message
+        ? `: ${applied.error.message}`
+        : '';
+    throw new DemoDocumentError(
+      `Could not finish the demo seed or reset${errorCode}${cancellationReason}.`,
+      { cause: applied.error },
+    );
   }
   return applied.data;
 }

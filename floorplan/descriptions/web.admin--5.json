@@ -1,0 +1,68 @@
+{
+  "files": {
+    "src/app/(admin)/admin/tenancy/[id]/page.tsx": {
+      "name": "ID detail page",
+      "description": "Keep private administrative moving details unavailable to status-only committee access."
+    },
+    "src/app/(admin)/admin/tenancy/loading.tsx": {
+      "name": "Tenancy loading state",
+      "description": "Show an accessible loading state while the administrative moving workspace is authorised."
+    },
+    "src/app/(admin)/admin/tenancy/page.tsx": {
+      "name": "Tenancy page",
+      "description": "Show administrator moving controls or the committee's status-only schedule."
+    },
+    "src/app/(admin)/admin/tenancy/transfers/[id]/page.tsx": {
+      "name": "ID detail page",
+      "description": "Show one authorized transfer case without adding a module or navigation entry."
+    },
+    "src/app/(admin)/admin/vendors/[vendorId]/page.tsx": {
+      "name": "Vendor ID detail page",
+      "description": "Show one vendor with its documents, ratings and quotes."
+    },
+    "src/app/(admin)/admin/vendors/actions.ts": {
+      "name": "Vendors actions",
+      "description": "Run vendor and purchase-approval changes through audited operations and the shared action envelope."
+    },
+    "src/app/(admin)/admin/vendors/loading.tsx": {
+      "name": "Vendors loading state",
+      "description": "Keep vendor navigation responsive without showing placeholder records."
+    },
+    "src/app/(admin)/admin/vendors/page.tsx": {
+      "name": "Vendors page",
+      "description": "Show the vendor directory and purchase requests to the admin and committee."
+    },
+    "src/app/(admin)/admin/vendors/requests/[requestId]/page.tsx": {
+      "name": "Request ID detail page",
+      "description": "Show one purchase request with its quotes, approvals and actions."
+    },
+    "src/app/(admin)/admin/visitors/actions.ts": {
+      "name": "Visitors actions",
+      "description": "Apply visitor administration actions through the shared server-action boundary."
+    },
+    "src/app/(admin)/admin/visitors/page.tsx": {
+      "name": "Visitors page",
+      "description": "Keep the role route thin and delegate the domain screen to its module."
+    },
+    "src/app/(admin)/admin/whats-new/actions.ts": {
+      "name": "Whats New actions",
+      "description": "Mark platform release notes read for the signed-in manager."
+    },
+    "src/app/(admin)/admin/whats-new/page.tsx": {
+      "name": "Whats new page",
+      "description": "Show published platform release notes to society managers."
+    },
+    "src/app/(admin)/error.tsx": {
+      "name": "Admin error state",
+      "description": "Keep unexpected management failures inside the account language boundary."
+    },
+    "src/app/(admin)/layout.tsx": {
+      "name": "Admin layout",
+      "description": "Admin route boundary with its responsive navigation shell."
+    },
+    "src/app/(admin)/loading.tsx": {
+      "name": "Admin loading state",
+      "description": "Show a shared skeleton while administrator route data loads."
+    }
+  }
+}

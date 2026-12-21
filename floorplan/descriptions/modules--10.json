@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/major-works/components/audit-forms.tsx": {
+      "name": "Audit forms",
+      "description": "Render P50.1b structural-audit create, edit and void controls."
+    },
+    "src/modules/major-works/components/commitments.tsx": {
+      "name": "Commitments",
+      "description": "Keep project commitments separate from posted spend and resident-visible project data."
+    },
+    "src/modules/major-works/components/consent-forms.tsx": {
+      "name": "Consent forms",
+      "description": "Render P50.5 consent-method, owner-unit consent, poll and milestone controls."
+    },
+    "src/modules/major-works/components/project-forms.tsx": {
+      "name": "Project forms",
+      "description": "Render P50.1 project, status, budget and spend forms."
+    },
+    "src/modules/major-works/components/project-labels.ts": {
+      "name": "Project labels",
+      "description": "Share project labels with server-rendered lists and client-side forms."
+    },
+    "src/modules/major-works/components/project-list.tsx": {
+      "name": "Project list",
+      "description": "Present P50.1 project, budget and spend details with role-gated controls."
+    },
+    "src/modules/major-works/components/proposal-forms.tsx": {
+      "name": "Proposal forms",
+      "description": "Render P50.4 redevelopment proposal, stage and private evidence forms."
+    },
+    "src/modules/major-works/components/proposal-labels.ts": {
+      "name": "Proposal labels",
+      "description": "Share proposal stage labels with server-rendered pages and client forms."
+    },
+    "src/modules/major-works/components/quote-forms.tsx": {
+      "name": "Quote forms",
+      "description": "Render P50.2 typed/vendor quotes, exclusions and chosen-quote records."
+    },
+    "src/modules/major-works/components/scenario-form.tsx": {
+      "name": "Scenario form",
+      "description": "Render P50.3 read-only what-if amount, deduction and unit-split inputs."
+    },
+    "src/modules/major-works/components/scoring-forms.tsx": {
+      "name": "Scoring forms",
+      "description": "Render P50.2 locked criteria, private scores and scoring-state controls."
+    },
+    "src/modules/major-works/components/spend-forms.tsx": {
+      "name": "Spend forms",
+      "description": "Render P50.1 Accounts spend-tag controls."
+    },
+    "src/modules/major-works/components/status-budget-forms.tsx": {
+      "name": "Status budget forms",
+      "description": "Render P50.1 project status and budget controls."
+    },
+    "src/modules/major-works/components/summary-view.tsx": {
+      "name": "Summary view",
+      "description": "Render the P50.6 summary for admins and committee without consent details."
+    },
+    "src/modules/major-works/index.ts": {
+      "name": "Major works",
+      "description": "Public major-works module exports."
+    },
+    "src/modules/major-works/schemas/audit-validation.ts": {
+      "name": "Audit validation",
+      "description": "Validate P50 structural audit inputs and read models."
+    },
+    "src/modules/major-works/schemas/commitments.ts": {
+      "name": "Commitments",
+      "description": "Validate internal project commitments backed by accepted supplier evidence."
+    },
+    "src/modules/major-works/schemas/consent-validation.ts": {
+      "name": "Consent validation",
+      "description": "Validate P50 consent, archive and milestone workflows."
+    },
+    "src/modules/major-works/schemas/project-validation.ts": {
+      "name": "Project validation",
+      "description": "Validate P50 project, status, budget and spend-tag inputs."
+    },
+    "src/modules/major-works/schemas/proposal-validation.ts": {
+      "name": "Proposal validation",
+      "description": "Validate P50 redevelopment proposals, stages and private files."
+    },
+    "src/modules/major-works/schemas/scoring-validation.ts": {
+      "name": "Scoring validation",
+      "description": "Validate P50 quotes, criteria, scoring, choices and scenarios."
+    },
+    "src/modules/major-works/schemas/summary-validation.ts": {
+      "name": "Summary validation",
+      "description": "Validate P50 project summaries and role-specific list read models."
+    },
+    "src/modules/major-works/schemas/validation-primitives.ts": {
+      "name": "Validation primitives",
+      "description": "Share Major Works optional date, UUID, text, timestamp and money schemas."
+    },
+    "src/modules/major-works/server/audit-operations.ts": {
+      "name": "Audit operations",
+      "description": "Read and save P50 structural audits and file records."
+    },
+    "src/modules/major-works/server/commitments.ts": {
+      "name": "Commitments",
+      "description": "Record internal order commitments and return warning-only funding projections."
+    },
+    "src/modules/major-works/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share Major Works authorization and society request context."
+    },
+    "src/modules/major-works/server/project-operations.ts": {
+      "name": "Project operations",
+      "description": "Read and save P50 projects, statuses, budgets and spend tags."
+    },
+    "src/modules/major-works/server/proposal-consent-operations.ts": {
+      "name": "Proposal consent operations",
+      "description": "Read and save P50 consent records and polls."
+    },
+    "src/modules/major-works/server/proposal-lifecycle-operations.ts": {
+      "name": "Proposal lifecycle operations",
+      "description": "Read and save P50 proposals, stages and private files."
+    },
+    "src/modules/major-works/server/proposal-milestone-operations.ts": {
+      "name": "Proposal milestone operations",
+      "description": "Read and save P50 milestones and archived proposals."
+    },
+    "src/modules/major-works/server/quote-scoring-operations.ts": {
+      "name": "Quote scoring operations",
+      "description": "Read and save P50 quotes, criteria and scoring choices."
+    },
+    "src/modules/major-works/server/scenario-operations.ts": {
+      "name": "Scenario operations",
+      "description": "Read and save P50 what-if project scenarios."
+    },
+    "src/modules/major-works/server/summary-operations.ts": {
+      "name": "Summary operations",
+      "description": "Read the P50 society-wide repair summary."
+    },
+    "src/modules/meeting/components/admin-actions.tsx": {
+      "name": "Admin actions",
+      "description": "Render meeting action assignments, status updates and owner search."
+    },
+    "src/modules/meeting/components/admin-attendance.tsx": {
+      "name": "Admin attendance",
+      "description": "Render meeting quorum and administrator attendance controls."
+    },
+    "src/modules/meeting/components/admin-lifecycle.tsx": {
+      "name": "Admin lifecycle",
+      "description": "Render administrator lifecycle controls for draft and scheduled meetings."
+    },
+    "src/modules/meeting/components/admin-minutes.tsx": {
+      "name": "Admin minutes",
+      "description": "Render draft, publish and Documents-copy controls for meeting minutes."
+    },
+    "src/modules/meeting/components/admin-resolutions.tsx": {
+      "name": "Admin resolutions",
+      "description": "Render meeting resolutions, outcomes and optional poll links."
+    },
+    "src/modules/meeting/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Compose meeting list, detail and settings screens and their injected actions."
+    },
+    "src/modules/meeting/components/editor-agenda.tsx": {
+      "name": "Editor agenda",
+      "description": "Edit meeting agenda items and apply a reusable agenda template."
+    }
+  }
+}

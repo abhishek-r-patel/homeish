@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/meeting/components/editor-date-time.tsx": {
+      "name": "Editor date time",
+      "description": "Render India-time meeting date controls and derive the configured notice period."
+    },
+    "src/modules/meeting/components/editor-invitees.tsx": {
+      "name": "Editor invitees",
+      "description": "Choose units or committee members for custom meeting invitations."
+    },
+    "src/modules/meeting/components/editor-templates.tsx": {
+      "name": "Editor templates",
+      "description": "Manage society agenda templates without changing existing meeting copies."
+    },
+    "src/modules/meeting/components/editor.tsx": {
+      "name": "Editor",
+      "description": "Create and edit one meeting through details, agenda and invitee controls."
+    },
+    "src/modules/meeting/components/resident-check-in.tsx": {
+      "name": "Resident check in",
+      "description": "Render unit-level resident self check-in state and its form action."
+    },
+    "src/modules/meeting/components/resident-list.tsx": {
+      "name": "Resident list",
+      "description": "Render the resident meeting list and classify upcoming meetings."
+    },
+    "src/modules/meeting/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Compose resident meeting, detail and personal action-item screens."
+    },
+    "src/modules/meeting/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share Meetings & AGM labels, India-time formatting, status chips, quorum and route states."
+    },
+    "src/modules/meeting/components/summary.tsx": {
+      "name": "Summary",
+      "description": "Show the P43.5 meeting and committee summary: meetings, quorum, attendance, resolutions and follow-up per person."
+    },
+    "src/modules/meeting/index.ts": {
+      "name": "Meeting",
+      "description": "Public meeting module exports."
+    },
+    "src/modules/meeting/schemas/input-validation.ts": {
+      "name": "Input validation",
+      "description": "Validate meeting planning, participation, resolution, minutes and action input."
+    },
+    "src/modules/meeting/schemas/result-validation.ts": {
+      "name": "Result validation",
+      "description": "Validate result envelopes returned by meeting write operations."
+    },
+    "src/modules/meeting/schemas/summary-validation.ts": {
+      "name": "Summary validation",
+      "description": "Validate the P43.5 meeting and committee summary read model (client-safe)."
+    },
+    "src/modules/meeting/schemas/template-validation.ts": {
+      "name": "Template validation",
+      "description": "Validate reusable agenda templates and their operation contracts."
+    },
+    "src/modules/meeting/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Meetings & AGM settings, shared values and database read models."
+    },
+    "src/modules/meeting/server/action-operations.ts": {
+      "name": "Action operations",
+      "description": "Save meeting action items and record owner progress through authorized RPCs."
+    },
+    "src/modules/meeting/server/agenda.ts": {
+      "name": "Agenda",
+      "description": "Calculate advisory agenda-item times and keep estimates unknown after missing information."
+    },
+    "src/modules/meeting/server/attendance-operations.ts": {
+      "name": "Attendance operations",
+      "description": "Record administrator and resident meeting attendance through authorized RPCs."
+    },
+    "src/modules/meeting/server/document-copy.ts": {
+      "name": "Document copy",
+      "description": "Copy published meeting minutes into Documents as a PDF without ever failing the publish."
+    },
+    "src/modules/meeting/server/lifecycle-operations.ts": {
+      "name": "Lifecycle operations",
+      "description": "Apply meeting agenda-template and lifecycle changes through authorized RPCs."
+    },
+    "src/modules/meeting/server/minutes-operations.ts": {
+      "name": "Minutes operations",
+      "description": "Save and publish meeting minutes and manage optional Documents copies."
+    },
+    "src/modules/meeting/server/minutes-pdf.ts": {
+      "name": "Minutes PDF",
+      "description": "Render published meeting minutes as a paginated A4 PDF for the Documents copy."
+    },
+    "src/modules/meeting/server/operation-support.ts": {
+      "name": "Operation support",
+      "description": "Share authorization, RPC error mapping and push delivery for meeting operations."
+    },
+    "src/modules/meeting/server/operations.ts": {
+      "name": "Operations",
+      "description": "Load administrator and member meeting workspaces through authorized RPCs."
+    },
+    "src/modules/meeting/server/page-access.ts": {
+      "name": "Page access",
+      "description": "Rebuild current access before rendering a Meetings & AGM page."
+    },
+    "src/modules/meeting/server/quorum.ts": {
+      "name": "Quorum",
+      "description": "Pure quorum and notice-period helpers that mirror the database rules for on-screen previews."
+    },
+    "src/modules/meeting/server/resolution-operations.ts": {
+      "name": "Resolution operations",
+      "description": "Save meeting resolutions and link them to approved poll operations."
+    },
+    "src/modules/meeting/server/settings-operations.ts": {
+      "name": "Settings operations",
+      "description": "Read and update society-specific meeting notice and quorum settings."
+    },
+    "src/modules/meeting/server/summary-operations.ts": {
+      "name": "Summary operations",
+      "description": "Authorize and load the P43.5 meeting and committee summary for admins and committee members."
+    },
+    "src/modules/members/components/household-controls.tsx": {
+      "name": "Household controls",
+      "description": "Resident controls for viewing household members and notification approvers."
+    },
+    "src/modules/members/components/invite-resident-form.tsx": {
+      "name": "Invite resident form",
+      "description": "Invite a resident into an active unit with explicit role and household flags."
+    },
+    "src/modules/members/components/member-controls.tsx": {
+      "name": "Member controls",
+      "description": "Accessible member and occupancy controls for society administrators."
+    },
+    "src/modules/members/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Fixed labels for membership roles, relationships and access states."
+    },
+    "src/modules/members/components/profile-controls.tsx": {
+      "name": "Profile controls",
+      "description": "Editable account profile fields, including the saved font preference."
+    },
+    "src/modules/members/components/registration-controls.tsx": {
+      "name": "Registration controls",
+      "description": "Let society administrators decide pending self-registration requests."
+    },
+    "src/modules/members/components/residents-import-control.tsx": {
+      "name": "Residents import control",
+      "description": "Preview and confirm resident imports with per-row validation feedback."
+    },
+    "src/modules/members/components/theme-preference.tsx": {
+      "name": "Theme preference",
+      "description": "Let a signed-in person choose the colour theme stored on this device."
+    },
+    "src/modules/members/index.ts": {
+      "name": "Members",
+      "description": "Public members module exports."
+    },
+    "src/modules/members/server/household-operations.ts": {
+      "name": "Household operations",
+      "description": "Enforce tenant-scoped household occupancy and approver operations."
+    },
+    "src/modules/members/server/membership-operations.ts": {
+      "name": "Membership operations",
+      "description": "Enforce tenant-scoped member invitations, roles and registration decisions."
+    }
+  }
+}

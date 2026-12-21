@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/app/fixtures/admin-home/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the admin home (A-01) with synthetic data without accessing hosted services."
+    },
+    "src/app/fixtures/admin-reports/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the P43.2 monthly collection, P43.3 dues follow-up and P43.5 meeting summary views with synthetic data."
+    },
+    "src/app/fixtures/amc/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise AMC renewals and visit corrections with development-only in-memory history."
+    },
+    "src/app/fixtures/amenity/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise amenity definition, snapshot booking and full-credit cancellation without database writes."
+    },
+    "src/app/fixtures/analytics/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the analytics dashboard and settings with in-memory synthetic totals, never a database."
+    },
+    "src/app/fixtures/app-shell/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Preview the shared Holo app frame for browser and responsive checks."
+    },
+    "src/app/fixtures/asset/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Asset Register screens with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/billing-payments/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise UPI payment submission and admin review with in-memory synthetic data."
+    },
+    "src/app/fixtures/billing/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise billing setup with in-memory synthetic data, never a bank or database."
+    },
+    "src/app/fixtures/bills/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Preview the resident Bills holo total with exact synthetic money."
+    },
+    "src/app/fixtures/building-layout-designer/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Render the real building layout designer with synthetic data for local browser coverage only."
+    },
+    "src/app/fixtures/building-layout-designer/synthetic-layout.ts": {
+      "name": "Synthetic layout",
+      "description": "Build synthetic building layouts for local fixtures; no real society data."
+    },
+    "src/app/fixtures/calendar-requests-onboarding/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise calendar requests, feature discovery and onboarding with synthetic data."
+    },
+    "src/app/fixtures/communication/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the member contact log and the communication dashboard with synthetic in-memory data."
+    },
+    "src/app/fixtures/community/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Community & Marketplace screens with synthetic records and injected actions only."
+    },
+    "src/app/fixtures/compliance/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the read-only compliance register with synthetic, factual records."
+    },
+    "src/app/fixtures/delivery/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the P70 guard and household parcel states with synthetic in-memory data."
+    },
+    "src/app/fixtures/developer-controls/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise developer-only controls without a hosted society or database."
+    },
+    "src/app/fixtures/developer-demo/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the demo-data card without touching a hosted database."
+    },
+    "src/app/fixtures/developer-release-notes/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise developer release notes and counts-only usage with synthetic data."
+    },
+    "src/app/fixtures/developer-website-settings/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise developer website settings and private enquiry controls with synthetic data."
+    },
+    "src/app/fixtures/directory/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the read-only directory using synthetic, already privacy-filtered rows."
+    },
+    "src/app/fixtures/document/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise document screens with synthetic folders, versions and injected actions; never call hosted data."
+    },
+    "src/app/fixtures/duties/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise P69 setup, queues, review, proof and guard lock with synthetic data."
+    },
+    "src/app/fixtures/event/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Events & RSVPs screens with synthetic records and injected actions only."
+    },
+    "src/app/fixtures/expense-categories/page.tsx": {
+      "name": "Expense categories page",
+      "description": "Exercise expense-category, vendor-mapping and savings forms without writes."
+    },
+    "src/app/fixtures/expense/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise account setup, threshold approval, reversals, vouchers, bank reconciliation and petty-cash counts with in-memory books."
+    },
+    "src/app/fixtures/foundation/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Development-only component fixture used by browser, responsive and accessibility checks."
+    },
+    "src/app/fixtures/gate-contacts/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise audited gate-number settings using only synthetic contacts."
+    },
+    "src/app/fixtures/help/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the help browser with synthetic roles and module sets; never call hosted Auth or data."
+    },
+    "src/app/fixtures/history-undo-role-preview/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise synthetic history, undo and role-preview states without hosted data."
+    },
+    "src/app/fixtures/home-services/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Home-Services screens with synthetic providers and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/home/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the resident home with synthetic data without accessing hosted services."
+    },
+    "src/app/fixtures/homepage-day-story/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Render five synthetic close-ups for the public homepage day story."
+    },
+    "src/app/fixtures/housekeeping/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise inventory controls and lost-response retries with synthetic data."
+    },
+    "src/app/fixtures/inspections/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise P71B daily checks, zones, issue identity and recheck history."
+    },
+    "src/app/fixtures/layout.tsx": {
+      "name": "Fixtures layout",
+      "description": "Give every development-only fixture route a descriptive document title."
+    },
+    "src/app/fixtures/letters/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the letter maker with synthetic records and a client-side PDF; never call hosted Auth or data."
+    },
+    "src/app/fixtures/major-works/page.tsx": {
+      "name": "Major works page",
+      "description": "Exercise P40.9 and P50.1 forms without database writes."
+    },
+    "src/app/fixtures/meeting/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Meetings & AGM screens with synthetic records and injected actions only."
+    }
+  }
+}

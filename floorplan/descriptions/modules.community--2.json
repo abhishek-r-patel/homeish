@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/directory/components/management-workspace.tsx": {
+      "name": "Management workspace",
+      "description": "Show society directory records to administrators and read-only committee members."
+    },
+    "src/modules/directory/components/management-write-forms.tsx": {
+      "name": "Management write forms",
+      "description": "Edit and deactivate directory vehicles and emergency contacts with visible results."
+    },
+    "src/modules/directory/components/resident-directory.tsx": {
+      "name": "Resident directory",
+      "description": "Browse only the resident details returned by the permission-checked directory."
+    },
+    "src/modules/directory/index.ts": {
+      "name": "Directory",
+      "description": "Public directory module exports."
+    },
+    "src/modules/directory/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate directory inputs and database rows at the server boundary."
+    },
+    "src/modules/directory/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share same-society directory authorization and response contracts."
+    },
+    "src/modules/directory/server/privacy-operations.ts": {
+      "name": "Privacy operations",
+      "description": "Apply a resident's own directory visibility choices."
+    },
+    "src/modules/directory/server/read-operations.ts": {
+      "name": "Read operations",
+      "description": "Read role-scoped resident, vehicle and emergency-contact directory records."
+    },
+    "src/modules/directory/server/write-operations.ts": {
+      "name": "Write operations",
+      "description": "Authorize directory vehicle and emergency-contact mutations."
+    },
+    "src/modules/event/components/admin-lifecycle.tsx": {
+      "name": "Admin lifecycle",
+      "description": "Render an event's publish, cancel and draft lifecycle actions."
+    },
+    "src/modules/event/components/admin-rsvp-table.tsx": {
+      "name": "Admin rsvp table",
+      "description": "Render an event's per-flat RSVP table and contribution totals."
+    },
+    "src/modules/event/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Render the events workspace for administrators and committee: list, details, totals, RSVPs and lifecycle."
+    },
+    "src/modules/event/components/editor-date-time.tsx": {
+      "name": "Editor date time",
+      "description": "Edit one event date and time using India time controls."
+    },
+    "src/modules/event/components/editor.tsx": {
+      "name": "Editor",
+      "description": "Create and edit an event's details, limits, contribution and audience, entered in India time."
+    },
+    "src/modules/event/components/resident-rsvp.tsx": {
+      "name": "Resident rsvp",
+      "description": "Render one invited flat's RSVP state, form and contribution preview."
+    },
+    "src/modules/event/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Render resident event lists, event details and the per-flat RSVP form with a contribution preview."
+    },
+    "src/modules/event/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share Events & RSVPs labels, India-time and money formatting, status chips and route states."
+    },
+    "src/modules/event/index.ts": {
+      "name": "Event",
+      "description": "Public event module exports."
+    },
+    "src/modules/event/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Events & RSVPs settings, form input and the database read models."
+    },
+    "src/modules/event/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorize Events & RSVPs operations, call their RPC contracts and deliver follow-up pushes."
+    },
+    "src/modules/event/server/page-access.ts": {
+      "name": "Page access",
+      "description": "Rebuild current access before rendering an Events & RSVPs page."
+    },
+    "src/modules/event/server/pricing.ts": {
+      "name": "Pricing",
+      "description": "Preview event contributions and RSVP windows the same way the database charges and closes them."
+    },
+    "src/modules/event/server/summary.ts": {
+      "name": "Summary",
+      "description": "Summarise a resident's per-flat replies and an admin edit result in plain words."
+    },
+    "src/modules/meeting/components/admin-actions.tsx": {
+      "name": "Admin actions",
+      "description": "Render meeting action assignments, status updates and owner search."
+    },
+    "src/modules/meeting/components/admin-attendance.tsx": {
+      "name": "Admin attendance",
+      "description": "Render meeting quorum and administrator attendance controls."
+    },
+    "src/modules/meeting/components/admin-lifecycle.tsx": {
+      "name": "Admin lifecycle",
+      "description": "Render administrator lifecycle controls for draft and scheduled meetings."
+    },
+    "src/modules/meeting/components/admin-minutes.tsx": {
+      "name": "Admin minutes",
+      "description": "Render draft, publish and Documents-copy controls for meeting minutes."
+    },
+    "src/modules/meeting/components/admin-resolutions.tsx": {
+      "name": "Admin resolutions",
+      "description": "Render meeting resolutions, outcomes and optional poll links."
+    },
+    "src/modules/meeting/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Compose meeting list, detail and settings screens and their injected actions."
+    },
+    "src/modules/meeting/components/editor-agenda.tsx": {
+      "name": "Editor agenda",
+      "description": "Edit meeting agenda items and apply a reusable agenda template."
+    },
+    "src/modules/meeting/components/editor-date-time.tsx": {
+      "name": "Editor date time",
+      "description": "Render India-time meeting date controls and derive the configured notice period."
+    },
+    "src/modules/meeting/components/editor-invitees.tsx": {
+      "name": "Editor invitees",
+      "description": "Choose units or committee members for custom meeting invitations."
+    },
+    "src/modules/meeting/components/editor-templates.tsx": {
+      "name": "Editor templates",
+      "description": "Manage society agenda templates without changing existing meeting copies."
+    },
+    "src/modules/meeting/components/editor.tsx": {
+      "name": "Editor",
+      "description": "Create and edit one meeting through details, agenda and invitee controls."
+    },
+    "src/modules/meeting/components/resident-check-in.tsx": {
+      "name": "Resident check in",
+      "description": "Render unit-level resident self check-in state and its form action."
+    },
+    "src/modules/meeting/components/resident-list.tsx": {
+      "name": "Resident list",
+      "description": "Render the resident meeting list and classify upcoming meetings."
+    },
+    "src/modules/meeting/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Compose resident meeting, detail and personal action-item screens."
+    },
+    "src/modules/meeting/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share Meetings & AGM labels, India-time formatting, status chips, quorum and route states."
+    },
+    "src/modules/meeting/components/summary.tsx": {
+      "name": "Summary",
+      "description": "Show the P43.5 meeting and committee summary: meetings, quorum, attendance, resolutions and follow-up per person."
+    },
+    "src/modules/meeting/index.ts": {
+      "name": "Meeting",
+      "description": "Public meeting module exports."
+    }
+  }
+}

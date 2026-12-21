@@ -1,0 +1,28 @@
+{
+  "files": {
+    "src/components/website/marketing-gallery.tsx": {
+      "name": "Marketing gallery",
+      "description": "Public homepage screen gallery: role switch, paced slideshow and enlarge-on-click previews."
+    },
+    "src/components/website/marketing-interactions.tsx": {
+      "name": "Marketing interactions",
+      "description": "Keep the public marketing theme and its matching screenshots on one device."
+    },
+    "src/components/website/marketing-plans.tsx": {
+      "name": "Marketing plans",
+      "description": "Public homepage plans section (D-105): cumulative plans by feature, no prices, plus add-ons."
+    },
+    "src/components/website/marketing-problems.tsx": {
+      "name": "Marketing problems",
+      "description": "Public homepage \"Problems Homeish Solves\" list; each card has its own before/after comparison divider."
+    },
+    "src/components/website/site-footer.tsx": {
+      "name": "Site footer",
+      "description": "Share the public Homeish footer across every website and society entry page."
+    },
+    "src/styles/globals.css": {
+      "name": "Globals",
+      "description": "Tailwind theme tokens and global document defaults from DESIGN.md."
+    }
+  }
+}

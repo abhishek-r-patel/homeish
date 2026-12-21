@@ -1,0 +1,116 @@
+{
+  "files": {
+    "tests/e2e/away.spec.ts": {
+      "name": "Away tests",
+      "description": "Verify Away schedule, replies, settings and mobile accessibility."
+    },
+    "tests/e2e/committee-handover.spec.ts": {
+      "name": "Committee handover tests",
+      "description": "Exercise the P81 committee continuity fixture at phone and desktop widths."
+    },
+    "tests/e2e/event-campaigns.spec.ts": {
+      "name": "Event campaigns tests",
+      "description": "Exercise private pledges, proof review and audience-safe campaign totals."
+    },
+    "tests/e2e/gate-activity.spec.ts": {
+      "name": "Gate activity tests",
+      "description": "Verify resident/admin gate history at narrow and desktop widths."
+    },
+    "tests/e2e/metering-resources.spec.ts": {
+      "name": "Metering resources tests",
+      "description": "Exercise reviewed resource diary, atomic CSV preview, seasonal work and field scope."
+    },
+    "tests/e2e/privacy-exit.spec.ts": {
+      "name": "Privacy exit tests",
+      "description": "Exercise private requester scope, aggregate storage holds and bounded exit authority."
+    },
+    "tests/e2e/sos.spec.ts": {
+      "name": "Sos tests",
+      "description": "Verify persistent SOS banners, duplicate prevention and responder lifecycle."
+    },
+    "tests/e2e/venue-hire.spec.ts": {
+      "name": "Venue hire tests",
+      "description": "Exercise class scheduling, seats, private agreements and deposit boundaries."
+    },
+    "tests/integration/database-amenity-reservations.test.ts": {
+      "name": "Database amenity reservations tests",
+      "description": "Verify P82 shared capacity, whole/partition relationships, buffers and closures."
+    },
+    "tests/integration/database-away-periods.test.ts": {
+      "name": "Database away periods tests",
+      "description": "Verify finite Away schedules, linked visits and live gate policy."
+    },
+    "tests/integration/database-committee-handover.test.ts": {
+      "name": "Database committee handover tests",
+      "description": "Verify P81 committee terms, appointments, privacy, continuity and role separation."
+    },
+    "tests/integration/database-directory-privacy.test.ts": {
+      "name": "Database directory privacy tests",
+      "description": "Verify masked flats, private cases, vehicle settings and protection carry-on."
+    },
+    "tests/integration/database-event-campaigns.test.ts": {
+      "name": "Database event campaigns tests",
+      "description": "Verify campaign privacy, voluntary support, Accounts proof, venue locks and final settlement."
+    },
+    "tests/integration/database-gate-activity.test.ts": {
+      "name": "Database gate activity tests",
+      "description": "Verify atomic gate facts, household sharing, correction and report boundaries."
+    },
+    "tests/integration/database-household-eligibility.test.ts": {
+      "name": "Database household eligibility tests",
+      "description": "Verify private adult declarations and dated owner-residence isolation."
+    },
+    "tests/integration/database-metering-resources.test.ts": {
+      "name": "Database metering resources tests",
+      "description": "Verify P83 tenant isolation, assigned field work, atomic imports and seasonal review."
+    },
+    "tests/integration/database-privacy-exit.test.ts": {
+      "name": "Database privacy exit tests",
+      "description": "Verify storage holds, private reviewer isolation and seven-day society-copy releases."
+    },
+    "tests/integration/database-venue-hire.test.ts": {
+      "name": "Database venue hire tests",
+      "description": "Verify programme seat races, guardian scope, exact venue statements and Accounts separation."
+    },
+    "tests/unit/away.test.ts": {
+      "name": "Away tests",
+      "description": "Verify finite recurrence, invalid dates and the continuous Away boundary."
+    },
+    "tests/unit/committee-handover.test.ts": {
+      "name": "Committee handover tests",
+      "description": "Verify P81 validation, PDF output and browser ZIP limits without a database."
+    },
+    "tests/unit/duties-export-route.test.ts": {
+      "name": "Duties export route tests",
+      "description": "Verify P69 CSV exports contain only aggregate outcomes, never Duty details."
+    },
+    "tests/unit/event-campaigns.test.ts": {
+      "name": "Event campaigns tests",
+      "description": "Verify exact campaign settlement without treating pledges or deposits as collected money."
+    },
+    "tests/unit/gate-activity.test.ts": {
+      "name": "Gate activity tests",
+      "description": "Verify gate range, sharing and correction input boundaries."
+    },
+    "tests/unit/household-eligibility.test.ts": {
+      "name": "Household eligibility tests",
+      "description": "Verify private adult and owner-residence input boundaries."
+    },
+    "tests/unit/metering-resources.test.ts": {
+      "name": "Metering resources tests",
+      "description": "Verify exact resource math, thresholds and atomic import preview rules."
+    },
+    "tests/unit/privacy-download.test.ts": {
+      "name": "Privacy download tests",
+      "description": "Verify bounded society-copy parts reject changed, missing and oversized files."
+    },
+    "tests/unit/privacy-exit.test.tsx": {
+      "name": "Privacy exit tests",
+      "description": "Verify privacy scope, hold limits and release inventory boundaries."
+    },
+    "tests/unit/venue-pricing.test.ts": {
+      "name": "Venue pricing tests",
+      "description": "Verify exact venue statements, percentage shares and separate deposit boundaries."
+    }
+  }
+}

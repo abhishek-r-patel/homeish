@@ -1,0 +1,274 @@
+{
+  "files": {
+    "src/app/api/amc/export/route.ts": {
+      "name": "Export route handler",
+      "description": "Download authorized, formula-safe AMC contracts or service visits."
+    },
+    "src/app/api/analytics/export/route.ts": {
+      "name": "Export route handler",
+      "description": "Download the live analytics dashboard as CSV or PDF; administrators only, audited before the file is built."
+    },
+    "src/app/api/billing/bills/[billId]/route.ts": {
+      "name": "Bill ID detail route handler",
+      "description": "Download a bill as a PDF for an authorized viewer."
+    },
+    "src/app/api/billing/dues-follow-up/route.ts": {
+      "name": "Dues follow up route handler",
+      "description": "Download the admin dues follow-up list (P43.3) as CSV; administrators only, every export audited with its row count."
+    },
+    "src/app/api/billing/monthly-collection/route.ts": {
+      "name": "Monthly collection route handler",
+      "description": "Download the monthly collection report (P43.2) as CSV; administrators only, audited before the file is built."
+    },
+    "src/app/api/billing/receipts/[paymentId]/route.ts": {
+      "name": "Payment ID detail route handler",
+      "description": "Download a confirmed payment receipt as a PDF for an authorized viewer."
+    },
+    "src/app/api/client-errors/route.ts": {
+      "name": "Client errors route handler",
+      "description": "Accept bounded, scrubbed client errors and return their safe reference IDs."
+    },
+    "src/app/api/deliveries/damage/route.ts": {
+      "name": "Damage route handler",
+      "description": "Issue guarded damage-upload tokens or stream one privately authorised photo."
+    },
+    "src/app/api/deliveries/export/route.ts": {
+      "name": "Export route handler",
+      "description": "Export admin-only custody aggregates without private item or household fields."
+    },
+    "src/app/api/duties/export/route.ts": {
+      "name": "Export route handler",
+      "description": "Export P69 current outcomes without notes, proof, people or source identifiers."
+    },
+    "src/app/api/duties/proof/route.ts": {
+      "name": "Proof route handler",
+      "description": "Stream one privately authorised Duty proof with no reusable URL."
+    },
+    "src/app/api/expense/export/route.ts": {
+      "name": "Export route handler",
+      "description": "Download the authorized cash and bank book as CSV or a summary PDF."
+    },
+    "src/app/api/exports/[jobId]/route.ts": {
+      "name": "Job ID detail route handler",
+      "description": "Download a completed report export as formula-safe CSV."
+    },
+    "src/app/api/files/upload-url/delete-operations.ts": {
+      "name": "Delete operations",
+      "description": "Authorize and remove each supported unattached private file."
+    },
+    "src/app/api/files/upload-url/module-upload-operations.ts": {
+      "name": "Module upload operations",
+      "description": "Issue uploads whose domain module owns authorization and path creation."
+    },
+    "src/app/api/files/upload-url/route.ts": {
+      "name": "Upload URL route handler",
+      "description": "Issue and remove owner-scoped upload tokens after verified dispatch."
+    },
+    "src/app/api/files/upload-url/upload-context.ts": {
+      "name": "Upload context",
+      "description": "Share upload request parsing and owner-society checks."
+    },
+    "src/app/api/files/upload-url/upload-operations.ts": {
+      "name": "Upload operations",
+      "description": "Authorize and issue each supported private-file upload token."
+    },
+    "src/app/api/files/upload-url/upload-schemas.ts": {
+      "name": "Upload schemas",
+      "description": "Validate every private-file upload and cleanup request before dispatch."
+    },
+    "src/app/api/files/url/route.ts": {
+      "name": "URL route handler",
+      "description": "Issue a five-minute view URL only to society members or verified developers."
+    },
+    "src/app/api/health/route.ts": {
+      "name": "Health route handler",
+      "description": "Health endpoint reports database availability and daily-job freshness only."
+    },
+    "src/app/api/housekeeping/export/route.ts": {
+      "name": "Export route handler",
+      "description": "Download inventory reports only after checking society, module and role access."
+    },
+    "src/app/api/jobs/daily/route.ts": {
+      "name": "Daily route handler",
+      "description": "Authenticate the platform scheduler and run isolated, idempotent daily jobs."
+    },
+    "src/app/api/jobs/demo-reset/route.ts": {
+      "name": "Demo reset route handler",
+      "description": "Authenticate the P61 demo-reset scheduler and run this deployment's demo only."
+    },
+    "src/app/api/letters/route.ts": {
+      "name": "Letters route handler",
+      "description": "Download an edited letter as an unsaved PDF and log the generation for admins and committee."
+    },
+    "src/app/api/polls/[voteId]/export/route.ts": {
+      "name": "Export route handler",
+      "description": "Download a completed poll report after server-side role and state checks."
+    },
+    "src/app/api/polls/elections/[electionId]/summary/route.ts": {
+      "name": "Summary route handler",
+      "description": "Download the P46 election summary without voter names or ballot choices."
+    },
+    "src/app/api/push/subscriptions/route.ts": {
+      "name": "Subscriptions route handler",
+      "description": "Register or remove only the signed-in user's validated Web Push endpoint."
+    },
+    "src/app/api/staff/statement/route.ts": {
+      "name": "Statement route handler",
+      "description": "Export one admin-only signed P71A monthly staff statement."
+    },
+    "src/app/api/staff/visits/route.ts": {
+      "name": "Visits route handler",
+      "description": "Export one eligible household's P71A flat-service and gate-day rows."
+    },
+    "src/app/api/amenity/venue-statement/[statementId]/route.ts": {
+      "name": "Statement ID detail route handler",
+      "description": "Download one authorised, versioned venue statement as an in-memory PDF."
+    },
+    "src/app/api/committee/handover/route.ts": {
+      "name": "Handover route handler",
+      "description": "Download one freshly authorised, non-cacheable P81 handover item."
+    },
+    "src/app/api/gate-activity/export/route.ts": {
+      "name": "Export route handler",
+      "description": "Export one purpose-bound, audited gate report through the existing CSV boundary."
+    },
+    "src/app/api/privacy/download/route.ts": {
+      "name": "Download route handler",
+      "description": "Download one verified 25-file, 25 MB society-copy part after live access checks."
+    }
+  },
+  "routes": {
+    "GET /api/amc/export": {
+      "name": "Get amc export",
+      "description": "Download authorized, formula-safe AMC contracts or service visits."
+    },
+    "GET /api/analytics/export": {
+      "name": "Get analytics export",
+      "description": "Download the live analytics dashboard as CSV or PDF; administrators only, audited before the file is built."
+    },
+    "GET /api/billing/bills/[billId]": {
+      "name": "Get billing bills",
+      "description": "Download a bill as a PDF for an authorized viewer."
+    },
+    "GET /api/billing/dues-follow-up": {
+      "name": "Get billing dues follow up",
+      "description": "Download the admin dues follow-up list (P43.3) as CSV; administrators only, every export audited with its row count."
+    },
+    "GET /api/billing/monthly-collection": {
+      "name": "Get billing monthly collection",
+      "description": "Download the monthly collection report (P43.2) as CSV; administrators only, audited before the file is built."
+    },
+    "GET /api/billing/receipts/[paymentId]": {
+      "name": "Get billing receipts",
+      "description": "Download a confirmed payment receipt as a PDF for an authorized viewer."
+    },
+    "POST /api/client-errors": {
+      "name": "Create api client errors",
+      "description": "Accept bounded, scrubbed client errors and return their safe reference IDs."
+    },
+    "POST /api/deliveries/damage": {
+      "name": "Create deliveries damage",
+      "description": "Issue guarded damage-upload tokens or stream one privately authorised photo."
+    },
+    "GET /api/deliveries/export": {
+      "name": "Get deliveries export",
+      "description": "Export admin-only custody aggregates without private item or household fields."
+    },
+    "GET /api/duties/export": {
+      "name": "Get duties export",
+      "description": "Export P69 current outcomes without notes, proof, people or source identifiers."
+    },
+    "POST /api/duties/proof": {
+      "name": "Create duties proof",
+      "description": "Stream one privately authorised Duty proof with no reusable URL."
+    },
+    "GET /api/expense/export": {
+      "name": "Get expense export",
+      "description": "Download the authorized cash and bank book as CSV or a summary PDF."
+    },
+    "GET /api/exports/[jobId]": {
+      "name": "Get api exports",
+      "description": "Download a completed report export as formula-safe CSV."
+    },
+    "POST /api/files/upload-url": {
+      "name": "Create files upload url",
+      "description": "Issue and remove owner-scoped upload tokens after verified dispatch."
+    },
+    "DELETE /api/files/upload-url": {
+      "name": "Delete files upload url",
+      "description": "Issue and remove owner-scoped upload tokens after verified dispatch."
+    },
+    "POST /api/files/url": {
+      "name": "Create files url",
+      "description": "Issue a five-minute view URL only to society members or verified developers."
+    },
+    "GET /api/health": {
+      "name": "Get api health",
+      "description": "Health endpoint reports database availability and daily-job freshness only."
+    },
+    "GET /api/housekeeping/export": {
+      "name": "Get housekeeping export",
+      "description": "Download inventory reports only after checking society, module and role access."
+    },
+    "GET /api/jobs/daily": {
+      "name": "Get jobs daily",
+      "description": "Authenticate the platform scheduler and run isolated, idempotent daily jobs."
+    },
+    "POST /api/jobs/daily": {
+      "name": "Create jobs daily",
+      "description": "Authenticate the platform scheduler and run isolated, idempotent daily jobs."
+    },
+    "GET /api/jobs/demo-reset": {
+      "name": "Get jobs demo reset",
+      "description": "Authenticate the P61 demo-reset scheduler and run this deployment's demo only."
+    },
+    "POST /api/jobs/demo-reset": {
+      "name": "Create jobs demo reset",
+      "description": "Authenticate the P61 demo-reset scheduler and run this deployment's demo only."
+    },
+    "POST /api/letters": {
+      "name": "Create api letters",
+      "description": "Download an edited letter as an unsaved PDF and log the generation for admins and committee."
+    },
+    "GET /api/polls/[voteId]/export": {
+      "name": "Get polls export",
+      "description": "Download a completed poll report after server-side role and state checks."
+    },
+    "GET /api/polls/elections/[electionId]/summary": {
+      "name": "Get elections summary",
+      "description": "Download the P46 election summary without voter names or ballot choices."
+    },
+    "POST /api/push/subscriptions": {
+      "name": "Create push subscriptions",
+      "description": "Register or remove only the signed-in user's validated Web Push endpoint."
+    },
+    "DELETE /api/push/subscriptions": {
+      "name": "Delete push subscriptions",
+      "description": "Register or remove only the signed-in user's validated Web Push endpoint."
+    },
+    "GET /api/staff/statement": {
+      "name": "Get staff statement",
+      "description": "Export one admin-only signed P71A monthly staff statement."
+    },
+    "GET /api/staff/visits": {
+      "name": "Get staff visits",
+      "description": "Export one eligible household's P71A flat-service and gate-day rows."
+    },
+    "GET /api/amenity/venue-statement/[statementId]": {
+      "name": "Get amenity venue statement",
+      "description": "Download one authorised, versioned venue statement as an in-memory PDF."
+    },
+    "GET /api/committee/handover": {
+      "name": "Get committee handover",
+      "description": "Download one freshly authorised, non-cacheable P81 handover item."
+    },
+    "GET /api/gate-activity/export": {
+      "name": "Get gate activity export",
+      "description": "Export one purpose-bound, audited gate report through the existing CSV boundary."
+    },
+    "GET /api/privacy/download": {
+      "name": "Get privacy download",
+      "description": "Download one verified 25-file, 25 MB society-copy part after live access checks."
+    }
+  }
+}
