@@ -9,12 +9,14 @@ import {
   getDirectoryFlats,
   getDirectoryProtections,
   getDirectoryVehicles,
+  getDirectoryVisibilityPreview,
 } from '@/modules/directory/server/read-operations';
 import { AppError, createRequestId } from '../../../core/errors';
 import { ModuleDisabledPage } from '../../../core/modules/module-disabled-page';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 import { getRequestLocale } from '../../../core/i18n/request-locale';
 import { translateMessage } from '../../../core/i18n/messages';
+import { DirectoryVisibilityPreview } from '@/modules/directory/components/visibility-preview';
 
 export const metadata = {
   title: 'Resident Directory | Homeish',
@@ -35,6 +37,8 @@ export default async function ResidentDirectoryPage() {
     preferences: Awaited<ReturnType<typeof getDirectoryMyPreferences>>;
     vehicles: Awaited<ReturnType<typeof getDirectoryVehicles>>;
   } | null = null;
+  let previews: Awaited<ReturnType<typeof getDirectoryVisibilityPreview>>[] =
+    [];
   try {
     const context = await buildRequestContext(createRequestId());
     residents = await getDirectoryFlats({ limit: 10, offset: 0 });
@@ -66,6 +70,9 @@ export default async function ResidentDirectoryPage() {
         preferences,
         vehicles,
       };
+      previews = await Promise.all(
+        households.map(({ unit_id }) => getDirectoryVisibilityPreview(unit_id)),
+      );
     }
   } catch (error) {
     if (error instanceof AppError && error.code === 'MODULE_DISABLED') {
@@ -96,6 +103,7 @@ export default async function ResidentDirectoryPage() {
         protections={protections}
         households={householdControls?.households ?? []}
       />
+      <DirectoryVisibilityPreview previews={previews} />
       {householdControls ? (
         <HouseholdDirectoryControls
           key={JSON.stringify(householdControls)}

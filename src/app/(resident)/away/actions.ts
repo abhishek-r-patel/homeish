@@ -15,6 +15,7 @@ import {
   hashAwayInvitationSecret,
   issueAwayInvitation,
   respondAwayVisit,
+  confirmAwayVisitPrivacy,
   revokeAwayVisit,
   saveAwayVisit,
   respondAwayHelper,
@@ -54,6 +55,14 @@ export async function respondAwayVisitAction(formData: FormData) {
   return runServerAction('/away', async (requestId) => {
     await respondAwayVisit(readModuleActionInput(formData), requestId);
     return 'Private Away visit reply saved.';
+  });
+}
+
+export async function confirmAwayVisitPrivacyAction(formData: FormData) {
+  return runServerAction('away.visit.privacy_confirm', async (requestId) => {
+    await confirmAwayVisitPrivacy(readModuleActionInput(formData), requestId);
+    revalidatePath('/away');
+    return 'Private neighbour confirmation saved.';
   });
 }
 

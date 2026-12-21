@@ -87,7 +87,21 @@ export default function AwayFixturePage() {
           <AwayVisitControls
             timeZone="Asia/Kolkata"
             schedules={schedules}
-            visits={[]}
+            visits={[
+              {
+                id: 'f0000000-0000-4000-8000-000000001107',
+                periodId: 'f0000000-0000-4000-8000-000000001103',
+                visitKind: 'neighbour',
+                targetMembershipId: 'f0000000-0000-4000-8000-000000001105',
+                targetStaffId: null,
+                preapprovalId: null,
+                startsAt: '2027-01-20T09:00:00+05:30',
+                endsAt: '2027-01-20T10:00:00+05:30',
+                status: 'pending',
+                privacyConfirmationRequired: true,
+                version: 1,
+              },
+            ]}
             candidates={{
               neighbours: [
                 {
@@ -107,7 +121,7 @@ export default function AwayFixturePage() {
             }}
             saveAction={action}
             revokeAction={action}
-            respondAction={action}
+            confirmPrivacyAction={action}
             issueInvitationAction={action}
           />
         </>

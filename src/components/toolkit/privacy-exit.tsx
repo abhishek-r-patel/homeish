@@ -64,19 +64,35 @@ export type PrivacyReviewerCandidate = {
 
 export function PrivacyNominationControls({
   workspace,
-  action,
+  respondAction,
+  decideAction,
 }: {
   workspace: PrivacyWorkspace;
-  action: ModuleFormAction;
+  respondAction: ModuleFormAction;
+  decideAction: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
-  if (workspace.nominations.length === 0) return null;
+  const invited = workspace.nominations.filter(
+    (nomination) => nomination.status === 'invited',
+  );
+  const acceptedCaseIds = new Set(
+    workspace.nominations
+      .filter((nomination) => nomination.status === 'accepted')
+      .map((nomination) => nomination.case_id),
+  );
+  const acceptedCases = workspace.cases.filter(
+    (privacyCase) =>
+      acceptedCaseIds.has(privacyCase.id) &&
+      privacyCase.case_kind === 'directory_protection' &&
+      privacyCase.status === 'reviewing',
+  );
+  if (invited.length === 0 && acceptedCases.length === 0) return null;
   return (
     <Card title={t('Private Reviewer Nominations')}>
-      {workspace.nominations.map((nomination) => (
+      {invited.map((nomination) => (
         <ModuleActionForm
           key={nomination.id}
-          action={action}
+          action={respondAction}
           submitLabel={t('Save Nomination Response')}
           input={(form) =>
             privacyNominationResponseInputSchema.parse({
@@ -94,6 +110,50 @@ export function PrivacyNominationControls({
               { value: 'yes', label: t('Accept for this case') },
               { value: 'no', label: t('Decline for this case') },
             ]}
+            required
+          />
+        </ModuleActionForm>
+      ))}
+      {acceptedCases.map((privacyCase) => (
+        <ModuleActionForm
+          key={`directory-review-${privacyCase.id}`}
+          action={decideAction}
+          submitLabel={t('Save Private Case Decision')}
+          input={(form) =>
+            privacyCaseDecisionInputSchema.parse({
+              caseId: privacyCase.id,
+              outcome: form.get('outcome'),
+              resolution: String(form.get('resolution') ?? ''),
+              expectedVersion: privacyCase.version,
+            })
+          }
+        >
+          <Banner tone="info" title={t('Accepted private reviewer case')}>
+            {t(
+              'This case-only authority ends when the decision is saved, your role changes or the case closes.',
+            )}
+          </Banner>
+          <SelectInput
+            id={`privacy-nomination-decision-${privacyCase.id}`}
+            name="outcome"
+            label={t('Outcome')}
+            options={[
+              { value: 'approved', label: t('Keep for one year') },
+              {
+                value: 'partially_approved',
+                label: t('Keep and recheck in 90 days'),
+              },
+              {
+                value: 'refused',
+                label: t('Give seven-day removal notice'),
+              },
+            ]}
+            required
+          />
+          <TextAreaInput
+            id={`privacy-nomination-resolution-${privacyCase.id}`}
+            name="resolution"
+            label={t('Reasoned resolution')}
             required
           />
         </ModuleActionForm>
@@ -226,37 +286,46 @@ export function PrivacyOwnControls({
             ))}
           </ul>
         )}
-        {workspace.nominations.length ? (
+        {workspace.nominations.some(
+          (nomination) => nomination.status === 'invited',
+        ) ? (
           <div className="grid gap-space-3">
-            {workspace.nominations.map((nomination) => (
-              <ModuleActionForm
-                key={nomination.id}
-                action={actions.respondNomination}
-                submitLabel={t('Save Nomination Response')}
-                input={(form) =>
-                  privacyNominationResponseInputSchema.parse({
-                    nominationId: nomination.id,
-                    accept: form.get('accept') === 'yes',
-                    expectedVersion: nomination.version,
-                  })
-                }
-              >
-                <SelectInput
-                  id={`privacy-nomination-${nomination.id}`}
-                  name="accept"
-                  label={t('Private reviewer nomination')}
-                  options={[
-                    { value: 'yes', label: t('Accept for this case') },
-                    { value: 'no', label: t('Decline for this case') },
-                  ]}
-                  required
-                />
-              </ModuleActionForm>
-            ))}
+            {workspace.nominations
+              .filter((nomination) => nomination.status === 'invited')
+              .map((nomination) => (
+                <ModuleActionForm
+                  key={nomination.id}
+                  action={actions.respondNomination}
+                  submitLabel={t('Save Nomination Response')}
+                  input={(form) =>
+                    privacyNominationResponseInputSchema.parse({
+                      nominationId: nomination.id,
+                      accept: form.get('accept') === 'yes',
+                      expectedVersion: nomination.version,
+                    })
+                  }
+                >
+                  <SelectInput
+                    id={`privacy-nomination-${nomination.id}`}
+                    name="accept"
+                    label={t('Private reviewer nomination')}
+                    options={[
+                      { value: 'yes', label: t('Accept for this case') },
+                      { value: 'no', label: t('Decline for this case') },
+                    ]}
+                    required
+                  />
+                </ModuleActionForm>
+              ))}
           </div>
         ) : null}
         {workspace.cases
-          .filter((privacyCase) => privacyCase.is_mine)
+          .filter(
+            (privacyCase) =>
+              privacyCase.is_mine &&
+              privacyCase.case_kind === 'directory_protection' &&
+              privacyCase.status === 'awaiting_nominee',
+          )
           .map((privacyCase) => (
             <ModuleActionForm
               key={`nominate-${privacyCase.id}`}
@@ -544,8 +613,10 @@ export function StoragePrivacyControls({
                       .filter(
                         (candidate) =>
                           candidate.user_id !== null &&
-                          (candidate.roles.includes('admin') ||
-                            candidate.roles.includes('committee')),
+                          (privacyCase.case_kind === 'directory_protection'
+                            ? candidate.roles.includes('admin')
+                            : candidate.roles.includes('admin') ||
+                              candidate.roles.includes('committee')),
                       )
                       .map((candidate) => ({
                         value: candidate.user_id!,
@@ -555,7 +626,8 @@ export function StoragePrivacyControls({
                   />
                 </ModuleActionForm>
                 {privacyCase.status !== 'closed' &&
-                privacyCase.status !== 'resolved' ? (
+                privacyCase.status !== 'resolved' &&
+                privacyCase.status !== 'awaiting_nominee' ? (
                   <ModuleActionForm
                     action={actions.decideCase}
                     submitLabel={t('Save Private Case Decision')}
@@ -572,17 +644,34 @@ export function StoragePrivacyControls({
                       id={`privacy-outcome-${privacyCase.id}`}
                       name="outcome"
                       label={t('Outcome')}
-                      options={[
-                        { value: 'approved', label: t('Approved') },
-                        {
-                          value: 'partially_approved',
-                          label: t('Partially approved'),
-                        },
-                        { value: 'refused', label: t('Refused') },
-                        { value: 'withdrawn', label: t('Withdrawn') },
-                        { value: 'delivered', label: t('Delivered') },
-                        { value: 'erased', label: t('Erased') },
-                      ]}
+                      options={
+                        privacyCase.case_kind === 'directory_protection'
+                          ? [
+                              {
+                                value: 'approved',
+                                label: t('Keep for one year'),
+                              },
+                              {
+                                value: 'partially_approved',
+                                label: t('Keep and recheck in 90 days'),
+                              },
+                              {
+                                value: 'refused',
+                                label: t('Give seven-day removal notice'),
+                              },
+                            ]
+                          : [
+                              { value: 'approved', label: t('Approved') },
+                              {
+                                value: 'partially_approved',
+                                label: t('Partially approved'),
+                              },
+                              { value: 'refused', label: t('Refused') },
+                              { value: 'withdrawn', label: t('Withdrawn') },
+                              { value: 'delivered', label: t('Delivered') },
+                              { value: 'erased', label: t('Erased') },
+                            ]
+                      }
                       required
                     />
                     <TextAreaInput

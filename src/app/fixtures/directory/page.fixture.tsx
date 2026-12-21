@@ -30,6 +30,7 @@ import { Button } from '@/components/ui/button';
 import { Banner } from '@/components/ui/feedback';
 import { LanguageProvider } from '@/components/language-provider';
 import { LanguageSelector } from '@/components/language-selector';
+import { DirectoryVisibilityPreview } from '@/modules/directory/components/visibility-preview';
 
 const residents: DirectoryResident[] = [
   {
@@ -119,6 +120,28 @@ const largerFlats: DirectoryFlat[] = [
     non_resident_owners: [],
   })),
 ];
+const visibilityPreview = {
+  unitId: flats[0]!.unit_id,
+  unitNumber: flats[0]!.unit_number,
+  flat: flats[0]!,
+  contacts: 'Not shared' as const,
+  vehicles: [
+    {
+      registrationNumber: 'MH01AB1234',
+      vehicleType: 'car' as const,
+    },
+  ],
+  protections: [
+    {
+      id: 'd0d55fc3-0751-4b79-86c1-5b3e25942396',
+      scopeKind: 'relationship' as const,
+      reviewOn: '2027-01-20',
+      canRestore: true,
+    },
+  ],
+  occupancyStale: true,
+  fingerprint: '0123456789abcdef0123456789abcdef',
+};
 
 export default function DirectoryFixturePage() {
   return (
@@ -207,6 +230,22 @@ function DirectoryFixture() {
             unit_number: flats[0]!.unit_number,
           },
         ]}
+      />
+      <DirectoryVisibilityPreview
+        action={async () =>
+          failReads
+            ? {
+                ok: false,
+                code: 'INTERNAL_ERROR',
+                message: 'The neighbour preview changed. Refresh it.',
+                referenceId: 'directory-preview-reference',
+              }
+            : {
+                ok: true,
+                message: 'Selected Directory fields restored.',
+              }
+        }
+        previews={[visibilityPreview]}
       />
       <details>
         <summary className="min-h-12 cursor-pointer content-center">

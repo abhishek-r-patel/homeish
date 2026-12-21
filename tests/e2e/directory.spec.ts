@@ -64,6 +64,31 @@ test('directory browser remains accessible without horizontal overflow', async (
   }
 });
 
+test('resident previews the neighbour view and restores only a selected field', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/directory');
+  const preview = page.getByRole('region', {
+    name: 'Neighbour View Preview',
+    exact: true,
+  });
+  await expect(preview).toContainText('Directory occupancy evidence is stale');
+  await expect(preview).toContainText('Emergency contacts: Not shared');
+  await expect(preview).toContainText('MH01AB1234');
+  await preview
+    .getByRole('checkbox', { name: /relationship · Review due/ })
+    .check();
+  await preview
+    .getByRole('button', { name: 'Restore Selected Fields', exact: true })
+    .click();
+  await expect(
+    preview
+      .getByRole('status')
+      .filter({ hasText: 'Selected Directory fields restored.' }),
+  ).toBeVisible();
+  await expect(preview).not.toContainText('+12025550123');
+});
+
 test('directory paging resets after search or page-size changes', async ({
   page,
 }) => {

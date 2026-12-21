@@ -21,6 +21,7 @@ import {
   saveAwayScheduleAction,
   saveAwayVisitAction,
   respondAwayHelperAction,
+  confirmAwayVisitPrivacyAction,
 } from './actions';
 
 export const metadata = {
@@ -113,7 +114,7 @@ export default async function AwayPage({
         candidates={candidates}
         saveAction={saveAwayVisitAction}
         revokeAction={revokeAwayVisitAction}
-        respondAction={respondAwayVisitAction}
+        confirmPrivacyAction={confirmAwayVisitPrivacyAction}
         issueInvitationAction={issueAwayInvitationAction}
       />
     </section>

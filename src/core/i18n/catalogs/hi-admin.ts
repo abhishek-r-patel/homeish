@@ -120,6 +120,31 @@ export const HI_ADMIN: Readonly<Record<string, string>> = {
   'Reason for private review': 'निजी समीक्षा का कारण',
   'Keep Protection for Another Year': 'सुरक्षा एक वर्ष और रखें',
   'Review due {date}': 'समीक्षा {date} को देय',
+  'Neighbour View Preview': 'पड़ोसी दृश्य पूर्वावलोकन',
+  'Linked flat': 'जुड़ा फ्लैट',
+  'This shows the current neighbour-facing result for one linked flat. Phone and emergency contact values are never included.':
+    'यह एक जुड़े फ्लैट के पड़ोसियों को दिखने वाला वर्तमान परिणाम दिखाता है। फोन और आपातकालीन संपर्क मान शामिल नहीं होते।',
+  'Directory occupancy evidence is stale': 'डायरेक्टरी अधिभोग प्रमाण पुराना है',
+  'The preview shows Not verified until a current occupancy decision is recorded.':
+    'वर्तमान अधिभोग निर्णय दर्ज होने तक पूर्वावलोकन में सत्यापित नहीं दिखता है।',
+  'Previewed people': 'पूर्वावलोकन में लोग',
+  Hidden: 'छिपा हुआ',
+  'Emergency contacts': 'आपातकालीन संपर्क',
+  'Vehicles visible to neighbours': 'पड़ोसियों को दिखने वाले वाहन',
+  'No vehicles are listed in this neighbour view.':
+    'इस पड़ोसी दृश्य में कोई वाहन सूचीबद्ध नहीं है।',
+  'Restore Selected Fields': 'चयनित फ़ील्ड वापस दिखाएं',
+  'Choose fields to restore': 'वापस दिखाने के फ़ील्ड चुनें',
+  'Other protections stay active. If the preview changed, refresh it before confirming.':
+    'अन्य सुरक्षा सक्रिय रहती है। पूर्वावलोकन बदला हो तो पुष्टि से पहले नया करें।',
+  'Restoration becomes available during the annual review window.':
+    'वार्षिक समीक्षा अवधि में बहाली उपलब्ध होगी।',
+  'Keep for one year': 'एक वर्ष तक रखें',
+  'Keep and recheck in 90 days': 'रखें और 90 दिन में फिर जांचें',
+  'Give seven-day removal notice': 'सात-दिन हटाने की सूचना दें',
+  'Accepted private reviewer case': 'स्वीकृत निजी समीक्षक मामला',
+  'This case-only authority ends when the decision is saved, your role changes or the case closes.':
+    'यह मामला-विशेष अधिकार निर्णय सहेजते ही, आपकी भूमिका बदलने पर या मामला बंद होने पर समाप्त होता है।',
   Away: 'बाहरी निवास मोड',
   'Away Replies Needed': 'Away जवाब आवश्यक',
   'Save Away Reply': 'Away जवाब सहेजें',
@@ -128,6 +153,11 @@ export const HI_ADMIN: Readonly<Record<string, string>> = {
   'Allow this helper once': 'इस सहायक को एक बार अनुमति दें',
   'Wait until booked start': 'बुक किए प्रारंभ तक प्रतीक्षा करें',
   'Cancel this visit': 'यह मुलाकात रद्द करें',
+  'Confirm Private Neighbour': 'निजी पड़ोसी पुष्टि करें',
+  'Directory visibility changed. Confirm the exact signed-in neighbour and flat privately before the pending request is shown again.':
+    'डायरेक्टरी दृश्य बदला है। लंबित अनुरोध फिर दिखाने से पहले सटीक साइन-इन पड़ोसी और फ्लैट निजी रूप से पुष्टि करें।',
+  'Waiting for the neighbour to accept this exact window.':
+    'पड़ोसी द्वारा इस सटीक अवधि को स्वीकार करने की प्रतीक्षा है।',
   'Plan Away': 'Away योजना',
   'Review exact society-local dates, overlap and the 90-day continuous limit before saving.':
     'सहेजने से पहले सटीक स्थानीय तारीखें, ओवरलैप और 90-दिन लगातार सीमा जांचें।',

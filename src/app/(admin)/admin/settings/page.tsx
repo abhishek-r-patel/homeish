@@ -279,7 +279,8 @@ export default async function SocietySettingsPage() {
       {!canManage && context.roles.includes('committee') ? (
         <PrivacyNominationControls
           workspace={privacy}
-          action={respondPrivacyNominationAction}
+          respondAction={respondPrivacyNominationAction}
+          decideAction={decidePrivacyCaseAction}
         />
       ) : null}
       {canManage ? (

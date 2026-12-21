@@ -27,3 +27,23 @@ test('admin can review the off-by-default society setting', async ({
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test('resident privately reconfirms an affected neighbour visit', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/away');
+  await expect(
+    page.getByRole('button', {
+      name: 'Confirm Private Neighbour',
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole('button', { name: 'Confirm Private Neighbour', exact: true })
+    .click();
+  await expect(
+    page.getByRole('status').filter({
+      hasText: 'Synthetic Away action saved. Nothing left this fixture.',
+    }),
+  ).toBeVisible();
+});

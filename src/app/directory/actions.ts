@@ -14,6 +14,7 @@ import {
   getDirectoryResidents,
   getDirectoryFlats,
   getDirectoryVehicles,
+  getDirectoryVisibilityPreview,
   lookupDirectoryVehicle,
 } from '@/modules/directory/server/read-operations';
 import type {
@@ -32,6 +33,7 @@ import {
   objectToDirectoryRemoval,
   requestDirectoryProtection,
   renewDirectoryProtection,
+  restoreDirectoryVisibility,
   saveDirectoryVehicleSetting,
   setDirectoryVisibility,
 } from '@/modules/directory/server/privacy-operations';
@@ -66,6 +68,12 @@ export async function getDirectoryFlatsPageAction(input: unknown) {
 export async function getDirectoryVehiclesPageAction(input: unknown) {
   return runServerAction('directory.vehicle.list', async () => ({
     data: await getDirectoryVehicles(input),
+  }));
+}
+
+export async function getDirectoryVisibilityPreviewAction(input: unknown) {
+  return runServerAction('directory.visibility.preview', async () => ({
+    data: await getDirectoryVisibilityPreview(input),
   }));
 }
 
@@ -148,6 +156,18 @@ export async function renewDirectoryProtectionAction(formData: FormData) {
     await renewDirectoryProtection(readModuleActionInput(formData), requestId);
     revalidatePath('/directory');
     return 'Directory protection kept for another year.';
+  });
+}
+
+export async function restoreDirectoryVisibilityAction(formData: FormData) {
+  return runServerAction('directory.visibility.restore', async (requestId) => {
+    await restoreDirectoryVisibility(
+      readModuleActionInput(formData),
+      requestId,
+    );
+    revalidatePath('/directory');
+    revalidatePath('/profile');
+    return 'Selected Directory fields restored.';
   });
 }
 

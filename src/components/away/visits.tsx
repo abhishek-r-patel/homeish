@@ -11,8 +11,8 @@ import { TextInput } from '@/components/ui/text-input';
 import { useUiTranslator } from '@/components/ui/language';
 import {
   awayVisitInputSchema,
-  awayVisitRespondInputSchema,
   awayVisitRevokeInputSchema,
+  awayVisitPrivacyConfirmInputSchema,
   type AwaySchedule,
   type AwayVisit,
 } from '@/core/away/schemas';
@@ -35,7 +35,7 @@ export function AwayVisitControls({
   candidates,
   saveAction,
   revokeAction,
-  respondAction,
+  confirmPrivacyAction,
   issueInvitationAction,
 }: {
   timeZone: string;
@@ -44,7 +44,7 @@ export function AwayVisitControls({
   candidates: Candidates;
   saveAction: ModuleFormAction;
   revokeAction: ModuleFormAction;
-  respondAction: ModuleFormAction;
+  confirmPrivacyAction: ModuleFormAction;
   issueInvitationAction: ModuleFormAction;
 }) {
   const { translate: t } = useUiTranslator();
@@ -167,29 +167,28 @@ export function AwayVisitControls({
               <p>
                 {t(visit.visitKind)} · {t(visit.status)} · {visit.startsAt}
               </p>
-              {visit.status === 'pending' ? (
+              {visit.status === 'pending' &&
+              visit.privacyConfirmationRequired ? (
                 <ModuleActionForm
-                  action={respondAction}
-                  submitLabel={t('Reply to Visit')}
-                  input={(form) =>
-                    awayVisitRespondInputSchema.parse({
+                  action={confirmPrivacyAction}
+                  submitLabel={t('Confirm Private Neighbour')}
+                  input={() =>
+                    awayVisitPrivacyConfirmInputSchema.parse({
                       visitId: visit.id,
-                      accept: form.get('accept') === 'yes',
                       expectedVersion: visit.version,
                     })
                   }
                 >
-                  <SelectInput
-                    id={`${id}-reply-${visit.id}`}
-                    name="accept"
-                    label={t('Visit reply')}
-                    options={[
-                      { value: 'yes', label: t('Accept this exact window') },
-                      { value: 'no', label: t('Decline') },
-                    ]}
-                    required
-                  />
+                  <p>
+                    {t(
+                      'Directory visibility changed. Confirm the exact signed-in neighbour and flat privately before the pending request is shown again.',
+                    )}
+                  </p>
                 </ModuleActionForm>
+              ) : visit.status === 'pending' ? (
+                <p className="text-caption text-ink-muted">
+                  {t('Waiting for the neighbour to accept this exact window.')}
+                </p>
               ) : null}
               {visit.status === 'pending' || visit.status === 'accepted' ? (
                 <>

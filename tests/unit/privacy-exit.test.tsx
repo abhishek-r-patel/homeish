@@ -1,5 +1,8 @@
 // Verify privacy scope, hold limits and release inventory boundaries.
 import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { vi } from 'vitest';
+import { PrivacyNominationControls } from '../../src/components/toolkit/privacy-exit';
 import {
   exitInventoryItemInputSchema,
   exitDrillInputSchema,
@@ -10,6 +13,10 @@ import {
 } from '../../src/core/schemas/privacy-exit';
 
 const ID = '7f0b1c2d-3e4f-4a5b-8c6d-7e8f9a0b1c2d';
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
+}));
 
 describe('privacy and exit boundaries', () => {
   it('keeps one privacy request scoped to one kind and active society input', () => {
@@ -108,5 +115,43 @@ describe('privacy and exit boundaries', () => {
         discrepancy: 'Synthetic savings exceeded the original test size.',
       }).success,
     ).toBe(false);
+  });
+
+  it('shows a decision form only to an accepted Directory nominee', () => {
+    const markup = renderToStaticMarkup(
+      <PrivacyNominationControls
+        workspace={{
+          cases: [
+            {
+              id: ID,
+              case_kind: 'directory_protection',
+              subject_type: 'identity',
+              reason_category: 'privacy',
+              narrative: 'Keep this scope private.',
+              status: 'reviewing',
+              close_outcome: null,
+              opened_at: '2027-01-20T00:00:00+05:30',
+              closed_at: null,
+              version: 3,
+              is_mine: false,
+            },
+          ],
+          nominations: [
+            {
+              id: '8f0b1c2d-3e4f-4a5b-8c6d-7e8f9a0b1c2d',
+              case_id: ID,
+              status: 'accepted',
+              version: 2,
+            },
+          ],
+        }}
+        respondAction={async () => ({ ok: true })}
+        decideAction={async () => ({ ok: true })}
+      />,
+    );
+
+    expect(markup).toContain('Accepted private reviewer case');
+    expect(markup).toContain('Save Private Case Decision');
+    expect(markup).not.toContain('Save Nomination Response');
   });
 });
