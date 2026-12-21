@@ -97,13 +97,14 @@ when every shard passes.
    the original move and ownership controls. Never replace that rollback with a
    Core ownership or occupancy write.
 
-   **P81–P89 are not hosted.** Earlier focused passes are not a release gate.
+   **P81–P89 are not hosted.** P81–P86 local verification is complete;
+   P89, P88 and P87 completion remains. Earlier focused passes are not a release gate.
    Reproduce the [reported shared checks](./IMPLEMENTATION_PLAN.md#completion)
    on disposable PostgreSQL, complete affected workflows and record the
    [phase exit checks](./IMPLEMENTATION_PLAN.md#completion-close). Do not
    infer permission for a hosted migration from a local result.
 
-   **P81 local build:** apply the [five original migrations](./IMPLEMENTATION_PLAN.md#p81),
+   **P81 local verification complete, not hosted:** apply the [five original migrations](./IMPLEMENTATION_PLAN.md#p81),
    the committee review fix and the later gap-reassignment migration in order before readers, review
    controls, writes, reminders and downloads. Verify the
    default-off review switch, both reviewer paths, manual access removal and
@@ -170,9 +171,12 @@ when every shard passes.
    client protections before enabling P88 views across enabled directories.
    On failure suspend affected listings, never restore wider contact access.
 
-   **P89 local build, not hosted:** before P87 or hosted release compare synthetic counts,
-   unknown movements, tenant withdrawal and export limits. Pause
-   broken reporting or sharing without stopping ordinary gate operations.
+   **P89 local verification complete, not hosted:** disposable PostgreSQL and
+   focused browser checks cover self-confirmation, adult and occupancy
+   invalidation, primary-tenant delegation, 101-row stable paging, local 7/30/90
+   comparisons, category/guard breakdowns and immutable 31-day CSV replay.
+   Before hosted release compare synthetic source counts and unknown movements.
+   Pause broken reporting or sharing without stopping ordinary gate operations.
 
    **P87 local build, not hosted:** deploy checks before controls, initially off.
    Verify linked visitor/helper admission, parcel desk policy, reviewed extensions, overlapping trips,

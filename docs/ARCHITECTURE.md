@@ -665,9 +665,9 @@ Follow the [slice maps](./IMPLEMENTATION_PLAN.md#p78-build-boundaries), [data co
 
 Roll out additive data and compatible readers before guarded writers. Do not expose a permit for actual work until its required inspection and resolution paths are available. Preserve denial, checkout, privacy cleanup, previous issue history, allocations and month locks even if intake is paused.
 
-### 9.9 [P81 committee succession](./IMPLEMENTATION_PLAN.md#p81) — local build, completion pending
+### 9.9 [P81 committee succession](./IMPLEMENTATION_PLAN.md#p81) — verified locally, not hosted
 
-**Scope of §§9.9–9.17:** local components exist; the descriptions define the required boundaries, not evidence of complete workflows. Follow the **Planned** links in the [phase overview](./IMPLEMENTATION_PLAN.md#overview-connected) to find the files and checks below each phase's task table. Reuse the same authorisation and transaction paths when connecting controls. A screen, server action or job by itself is not a verified journey.
+**Scope of §§9.9–9.17:** P81–P86 are verified locally; P89, P88 and P87 retain completion work. Follow the remaining **Planned** links in the [phase overview](./IMPLEMENTATION_PLAN.md#overview-connected). Reuse the same authorisation and transaction paths when connecting controls. A screen, server action or job by itself is not a verified journey.
 
 Core toolkit owns appointments and handover, not election results, membership rights or account balances. Permission-filtered Core operations read source facts and use existing profile, settings, Members, private files and daily runner. Existing term/appointment forms send the record ID and current version, while a vacant, acting or replacement transition remains a dated history update. Five foundation migrations plus focused forward fixes hold the term, transfer, review, custody, release and gap-reassignment records. The application renders scoped receipts and indexes with existing `pdf-lib`; `fflate` 0.8.4 is lazy-loaded in the browser after MIT, release, type and dependency checks. Every download is rechecked. The route never passes a privileged link, duplicates originals, caches private responses or sends files to an outside archive service.
 
@@ -707,9 +707,9 @@ Core owns temporary flat schedules, not permanent module preferences. The reside
 
 Reuse P86 private case access; separate temporary and approved masks from case narrative. The database commits the protection and ticket together, then the server projects active flats and permitted fields before matching, ordering, counting and paging. A nominee has only the accepted case, never general admin access. Unit 360 confirmations describe directory status only. Adult and owner-residence checks come from Core. Vehicle list switching does not affect exact authorised guard lookup, and all resident phone sharing is retired.
 
-### 9.17 [P89 gate activity](./IMPLEMENTATION_PLAN.md#p89) — local build, completion pending
+### 9.17 [P89 gate activity](./IMPLEMENTATION_PLAN.md#p89) — verified locally, not hosted
 
-Visitor, delivery and staff triggers append bounded facts in the source transaction → Core checks live household eligibility or a current bounded share → resident/admin timelines and comparisons. Corrections are append-only. Identified guards can separately record “Left without entering.” Complete Profile delegation without event previews for an off-site owner. Filter before paging and reuse the existing chart controls for accessible gate/category comparisons. Reports require an audited purpose and at most 31 local dates. Verify one-year retention and opt-in Monday links separately. No new provider, module-to-module import or scheduler is introduced.
+Visitor, delivery and staff triggers append bounded facts in the source transaction → Core checks live household eligibility, a current bounded share or a current primary-tenant delegation → resident/admin timelines and comparisons. Corrections and report results are append-only. Identified guards can separately record “Left without entering.” Profile delegation grants only sharing authority to an off-site owner, never timeline access. Permission and source filters run before stable timestamp/ID paging. Existing chart controls render accessible category and identified-guard comparisons. Reports require an audited purpose and at most 31 local dates, and store exact rows for retry. One-year retention and opt-in Monday links remain independent of gate intake. No new provider, module-to-module import or scheduler is introduced.
 
 ## 10. Data Flow (Key Journeys)
 
