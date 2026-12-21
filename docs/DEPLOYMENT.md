@@ -27,7 +27,7 @@ See the [implementation plan](./IMPLEMENTATION_PLAN.md#overview-connected) for p
 - **Public demo:** the `demo-homeish` project builds `main` against `homeish-demo` and serves `demo-homeish.vercel.app`. It shows the released app using synthetic records.
 - **Beta demo:** the `beta-homeish` project also serves `demo-beta-homeish.vercel.app`, using the demo-labelled societies in `homeish-testdb`. It shows new features to existing societies before release and needs no new keys.
 
-Merging to `beta` updates beta and the beta demo; merging to `main` updates the website, live societies and the public demo. Both demos are seeded by the same scripts, so they match whenever the branches match.
+Merging to `beta` triggers a build for beta and the beta demo; merging to `main` triggers builds for the website, live societies and the public demo. A failed build leaves the previous deployment serving, so a healthy public URL alone does not verify a release. A deployment does **not** refresh either database. Both demos use the same seed scripts, but their reset dates and data can differ.
 
 **Addresses (checked 2026-11-25):** Vercel refuses new nested free addresses (`demo.homeish.vercel.app` and `beta.demo-homeish.vercel.app` were both refused, even on the owning project), so every address is a flat `-homeish.vercel.app` name until a custom domain exists. Societies get `<slug>-homeish.vercel.app`, claimed in the `homeish` project when the society is onboarded (OPERATIONS "Society onboarding"). Already claimed:
 
@@ -52,6 +52,9 @@ Rules that never change:
   branch.
 
 ## 2. Release pipeline
+
+Use [§2.2 Standard release sequence](#22-standard-release-sequence) as the
+checklist for every release, including when resuming a partially completed one.
 
 The only supported path is `feature/*` → pull request → `beta` → pull request
 → `main`. Existing `feature-build-*` branches are also accepted into `beta`.
@@ -196,8 +199,8 @@ when every shard passes.
 3. **Beta deployment.** Merge the approved PR. After merge, CodeQL runs on the
    beta push, but the full CI suite does not repeat; Vercel builds
    `beta-homeish`. Vercel does not wait for CI, so treat a beta release as
-   accepted only when all required PR checks are green **and** the beta checks
-   in Section 6 pass. Then merge `origin/beta` back into the active feature
+   verified only after the required PR checks, deployment checks (§6) and
+   beta demo refresh checks (§2.2) pass. Then merge `origin/beta` back into the active feature
    branch and push that branch. Confirm
    `git merge-base --is-ancestor origin/beta origin/<feature-branch>` succeeds
    before starting more feature work. That keeps every beta commit present in
@@ -234,55 +237,96 @@ flowchart TD
     I -->|pass| K
     K --> L[Vercel deploys beta;<br/>run Section 6 checks]
     L -->|broken| M[Fix on the feature branch,<br/>new PR through the same flow]
-    L -->|good| N[Merge origin/beta back<br/>into the feature branch]
+    L -->|good| R[Approved TestDB demo refresh<br/>and verification per Section 2.2]
+    R -->|fails| S[Stop and check reset outcome<br/>and file cleanup before retrying]
+    R -->|pass| N[Merge origin/beta back<br/>into the feature branch]
 ```
 
-| What fails                       | What you see                                                | What to do                                                                                                        |
-| -------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Focused local test               | Red test in the terminal                                    | Fix and rerun that file; nothing has left the machine                                                             |
-| `npm run check` or build         | Lint, type or build error                                   | Fix before pushing                                                                                                |
-| One CI database or e2e shard     | `database shard N/4` or `e2e shard N/4` and its summary red | Find the failing file in the log, run only that file locally, fix and push; the newer push cancels the older run. |
-| A test in an untouched area      | Red shard for a file the change did not edit                | The accepted cost of focused local runs; CI catches it before beta. Fix the same way                              |
-| Test passes only on rerun        | Green after retry without a fix                             | Not a pass on its own; record the unreliable test and fix it separately                                           |
-| CI unavailable or out of minutes | Checks queued or not starting                               | Run the full local suites (`npm run test:integration:local`, `npx playwright test`) and report CI as pending      |
-| testdb migration                 | `db:push` error                                             | Stop and report; never edit the applied migration, fix forward with a new one                                     |
-| Beta deploys but is broken       | Section 6 checks fail                                       | Fix on the feature branch and open a new PR; never push directly to beta                                          |
-| e2e failure unclear from the log | Text log lacks enough detail, even after a local rerun      | CI keeps no Playwright traces by owner choice (2026-12-05); propose enabling trace uploads and wait for approval  |
+| What fails                               | What you see                                                       | What to do                                                                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Focused local test                       | Red test in the terminal                                           | Fix and rerun that file; nothing has left the machine                                                                                             |
+| `npm run check` or build                 | Lint, type or build error                                          | Fix before pushing                                                                                                                                |
+| One CI database or e2e shard             | `database shard N/4` or `e2e shard N/4` and its summary red        | Find the failing file in the log, run only that file locally, fix and push; the newer push cancels the older run.                                 |
+| A test in an untouched area              | Red shard for a file the change did not edit                       | The accepted cost of focused local runs; CI catches it before beta. Fix the same way                                                              |
+| Test passes only on rerun                | Green after retry without a fix                                    | Not a pass on its own; record the unreliable test and fix it separately                                                                           |
+| CI unavailable or out of minutes         | Checks queued or not starting                                      | Run the full local suites (`npm run test:integration:local`, `npx playwright test`) and report CI as pending                                      |
+| testdb migration                         | `db:push` error                                                    | Stop and report; never edit the applied migration, fix forward with a new one                                                                     |
+| Beta deploys but is broken               | Section 6 checks fail                                              | Fix on the feature branch and open a new PR; never push directly to beta                                                                          |
+| Main merge succeeds but deployment fails | Vercel reports a failed build; the public URL may still return 200 | Verify the deployment against the merge commit. Fix forward through the feature branch; do not refresh the public demo until both builds succeed. |
+| e2e failure unclear from the log         | Text log lacks enough detail, even after a local rerun             | CI keeps no Playwright traces by owner choice (2026-12-05); propose enabling trace uploads and wait for approval                                  |
 
 Until CI is green on the latest PR commit, report a change as "focused checks
 passed; full suite pending in CI", not as verified.
 
 ### 2.2 Standard release sequence
 
-Owner-set procedure for every release (2026-12-22). Skip a step only when it is
-already completed and verified for the same commit and migration set. On any
-failure, stop and report the root cause before retrying.
+Owner-set procedure for every release (2026-12-22). Reuse a verified result
+only for the same target, commit and migration set. CI runs the PR checks and
+Vercel deploys on merge. Hosted migrations and demo refreshes are separate
+actions requiring explicit owner approval, not automatic consequences of a
+green build. On failure, stop, identify the cause and report what changed
+before retrying. Do not increase timeouts or repeat a reset blindly.
 
 **Stage 1 – Beta**
 
-1. All required PR checks pass on the latest commit (§2.1).
-2. Apply all pending migrations to `homeish-testdb` (§3 testdb column).
-3. Merge the feature branch into `beta` and verify the deployment.
-4. Refresh the synthetic seed data in `homeish-testdb`:
+1. Run the feature-branch checks in §2. For seed or reset changes, include
+   `database-p61-demo-seed` and `database-p61-demo-reset` in the disposable
+   PostgreSQL run. Verify repeated resets, rollback and non-demo isolation.
+2. Open the feature → `beta` PR. Wait for `checks`, `database` and `e2e`
+   (all four shards each for database and browser tests), CodeQL and
+   `release-path` on the latest commit, up to date with `beta`.
+3. Review and apply pending migrations to `homeish-testdb`. Verify migration
+   versions, generated types and integrity before merging (§3).
+4. Merge the approved PR and verify `beta-homeish` (§6). Beta and
+   `demo-beta-homeish.vercel.app` share TestDB: refresh its demo societies **once**:
    `node scripts/with-env.mjs testdb node --use-system-ca scripts/demo-reset.mjs`
    (dry run), then the same command with `--apply`.
-5. Verify database integrity (`npm run integrity:check:testdb`) and application
-   health (§6).
+5. Run `npm run integrity:check:testdb` and the demo checks below. Sync
+   `origin/beta` back into the feature branch (§2). Complete beta user
+   acceptance testing and obtain **separate owner approval for promotion**.
+
+**Stage 1A – Reload or correct beta demo data after Stage 1 (as needed)**
+
+Use this when the owner requests a fresh beta demo or a seed correction after
+Stage 1. Do not reset twice if Stage 1 already loaded and verified the fix.
+
+- **Reload the released seed:** If the verified `beta` revision and TestDB
+  migrations already contain the desired examples, no new PR, migration or
+  deployment is needed. Use that revision for the refresh below.
+- **Publish corrected examples:** If the fix is only local, a reset will not
+  install it. Change the seed on the feature branch, adding a new forward
+  migration for database seed logic. Never edit an applied migration. Repeat
+  Stage 1 steps 1–4 through deployment verification, then refresh once below.
+
+1. Warn beta testers that the refresh replaces **both** demo societies'
+   records and files, including changes made during testing, and signs out
+   demo users. It does not append examples or copy local database rows.
+2. Run the Stage 1 TestDB dry run from the verified `beta` revision. Review
+   the target and date. With explicit reset approval, repeat it with `--apply`.
+3. Run `npm run integrity:check:testdb` and the demo refresh checks below.
+   Recheck the corrected scenario as the affected role on
+   `demo-beta-homeish.vercel.app` and record the result. For a new revision,
+   complete Stage 1 step 5 again before promotion.
+4. **Stop at beta** for a beta-only request. The public demo gets the fix
+   through Stages 2 and 3, never by running unreleased beta seed logic against
+   `homeish-demo`. Never reload `homeish-live`.
 
 **Stage 2 – Production preparation**
 
-1. Apply all pending migrations to `homeish-demo`:
+1. Open the verified `beta` → `main` PR. Wait for all required checks on its
+   latest commit before migrating either database. Do not merge yet.
+2. Review and apply pending migrations to `homeish-demo` from the verified `beta` revision:
    `node scripts/with-env.mjs demo node scripts/db.mjs push --yes`.
-2. Verify migration parity (`db.mjs list` through the `testdb` and `demo`
+3. Verify migration parity (`db.mjs list` through the `testdb` and `demo`
    profiles shows every repository migration applied and none extra) and
    demo integrity (`node scripts/with-env.mjs demo node scripts/integrity-check.mjs`).
-3. Stop and tell the owner the release is ready for the `homeish-live`
-   migration.
-4. Wait for the owner to resume `homeish-live` in Supabase (rotating another
-   project under the free-plan active-project limit, AD-14) and confirm.
-5. Verify the production backup (§3 live column), then apply all pending
-   migrations to `homeish-live` only through the **Live Migrate** workflow.
-6. Verify production database integrity (the workflow's read-only checks).
+4. **Stop for owner confirmation** before the live migration. If `homeish-live`
+   is paused, wait for the owner to resume it in Supabase and confirm (AD-14).
+5. Verify the production backup (§3 live column). Apply pending migrations to
+   `homeish-live` only through **Live Migrate** in GitHub Actions from the
+   verified `beta` branch, never from a laptop.
+6. Confirm the workflow's migration list and read-only integrity checks pass.
+   Do not merge if either database is unverified or the PR revision changed.
 
 **Stage 3 – Main release**
 
@@ -293,10 +337,60 @@ failure, stop and report the root cause before retrying.
 3. Refresh the synthetic seed data in `homeish-demo`:
    `node scripts/with-env.mjs demo node --use-system-ca scripts/demo-reset.mjs --confirm-demo`
    (dry run), then the same command with `--apply`.
-4. Verify application health, database integrity and synthetic data coverage
-   (both demo societies present with their expected flats and modules).
-5. Confirm that `beta`, `main` and the feature branch are in sync and that
-   every hosted database lists the same migrations as the repository.
+4. Repeat the demo integrity command from Stage 2 and the demo checks below.
+   Verify production health separately; demo success is not live verification.
+5. Confirm the released changes are present on `beta`, `main` and the active
+   feature branch, and every hosted database matches the release migrations.
+
+**Stage 3A – Reload public demo data after Stage 3 (as needed)**
+
+After Stage 3 is complete, the owner can request a fresh public demo at any
+time. This is optional, not a second automatic reset. Confirm `homeish-demo`
+migrations match the deployed `main` revision. From that revision, run the
+Stage 3 step 3 dry run, review the target and date, then use `--apply` only
+with explicit reset approval. Verify demo integrity and coverage as in step 4.
+No new PR, migration or deployment is needed. Leave TestDB and live untouched.
+
+**Seed requests outside a release**
+
+| Owner request                                                                | What to do                                                                                                                        |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| “Reload seed data on beta.”                                                  | Use Stage 1A to refresh only the demo societies in `homeish-testdb` from the verified `beta` release. No new deployment.          |
+| “Push the corrected seed data to beta and refresh TestDB. Stop at Stage 1A.” | Follow Stage 1A's correction path, verify the fix on the beta demo and stop. Do not promote to `main` or refresh the public demo. |
+| “Reload seed data on the public demo.”                                       | Use Stage 3A to refresh only `homeish-demo` from the deployed `main` release.                                                     |
+
+A reload replaces the existing demo data; it does not append records or
+publish unreleased fixes. If the target or release is unclear, stop and
+confirm before resetting. Never target `homeish-live`.
+
+**Demo refresh checks (release and standalone)**
+
+- Review the dry-run target, date and scope before `--apply`. It previews the
+  plan, not the data. A reset signs out demo users and replaces demo records
+  and files. Only demo-labelled societies and reserved demo accounts are in scope.
+- Use the guarded reset command. It takes a lock, prepares the private file
+  and replaces database records in one transaction. A rollback retains the
+  old data. If the outcome is unknown or file cleanup fails after commit,
+  check the recorded result and cleanup queue before deciding what to retry.
+- Verify the correct demo host, Green Meadows Residency (90 flats, full module
+  set) and Gulmohar Apartments (30 flats, six enabled modules). Check the
+  Try as roles, representative records across enabled modules, attributable
+  audit history and balanced ledgers. Report unrun sign-in checks as pending.
+- For manual or scheduled refreshes outside a release, follow
+  [Demo data reset](./OPERATIONS.md#demo-data-reset). Each demo has its own
+  schedule. The hosted command uses a five-minute direct database limit;
+  the scheduled job uses a shorter limit. A successful command does not
+  verify the scheduled job.
+
+**Release report:** Record the release commit and PRs, CI results, migration
+versions per database, deployment and health checks, reset target, duration,
+society and flat counts, integrity results, and any failures or pending checks.
+Keep owner acceptance separate from technical verification.
+
+**Automation target (not implemented):** After approval and a healthy
+deployment, automate the matching demo refresh, checks and report. Use the
+same guarded reset process for release, manual and scheduled runs. Retain
+the owner gates and the protected Live Migrate workflow.
 
 **Permanent rules**
 
