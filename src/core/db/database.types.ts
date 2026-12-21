@@ -4893,6 +4893,7 @@ export type Database = {
           id: string;
           period_id: string;
           preapproval_id: string | null;
+          privacy_confirmation_required: boolean;
           replied_at: string | null;
           request_id: string;
           revoked_at: string | null;
@@ -4917,6 +4918,7 @@ export type Database = {
           id?: string;
           period_id: string;
           preapproval_id?: string | null;
+          privacy_confirmation_required?: boolean;
           replied_at?: string | null;
           request_id: string;
           revoked_at?: string | null;
@@ -4940,6 +4942,7 @@ export type Database = {
           id?: string;
           period_id?: string;
           preapproval_id?: string | null;
+          privacy_confirmation_required?: boolean;
           replied_at?: string | null;
           request_id?: string;
           revoked_at?: string | null;
@@ -11024,6 +11027,9 @@ export type Database = {
           removal_on: string | null;
           removed_at: string | null;
           request_id: string;
+          review_assigned_on: string | null;
+          review_case_id: string | null;
+          review_nomination_started_on: string | null;
           review_on: string;
           scope_kind: string;
           society_id: string;
@@ -11042,6 +11048,9 @@ export type Database = {
           removal_on?: string | null;
           removed_at?: string | null;
           request_id: string;
+          review_assigned_on?: string | null;
+          review_case_id?: string | null;
+          review_nomination_started_on?: string | null;
           review_on?: string;
           scope_kind: string;
           society_id: string;
@@ -11059,6 +11068,9 @@ export type Database = {
           removal_on?: string | null;
           removed_at?: string | null;
           request_id?: string;
+          review_assigned_on?: string | null;
+          review_case_id?: string | null;
+          review_nomination_started_on?: string | null;
           review_on?: string;
           scope_kind?: string;
           society_id?: string;
@@ -11080,6 +11092,13 @@ export type Database = {
             columns: ['society_id', 'membership_id'];
             isOneToOne: false;
             referencedRelation: 'memberships';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'directory_protection_review_case_fkey';
+            columns: ['society_id', 'review_case_id'];
+            isOneToOne: false;
+            referencedRelation: 'privacy_cases';
             referencedColumns: ['society_id', 'id'];
           },
           {
@@ -40934,6 +40953,15 @@ export type Database = {
         Args: { p_society_id: string; p_unit_id: string };
         Returns: Json;
       };
+      away_visit_privacy_confirm: {
+        Args: {
+          p_expected_version: number;
+          p_request_id: string;
+          p_society_id: string;
+          p_visit_id: string;
+        };
+        Returns: undefined;
+      };
       away_visit_respond: {
         Args: {
           p_accept: boolean;
@@ -44119,6 +44147,21 @@ export type Database = {
           p_is_verified: boolean;
           p_society_id: string;
           p_vehicle_id: string;
+        };
+        Returns: undefined;
+      };
+      directory_visibility_preview: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
+      directory_visibility_restore: {
+        Args: {
+          p_client_request_id: string;
+          p_preview_fingerprint: string;
+          p_protection_ids: string[];
+          p_request_id: string;
+          p_society_id: string;
+          p_unit_id: string;
         };
         Returns: undefined;
       };

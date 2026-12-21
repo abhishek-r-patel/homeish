@@ -558,6 +558,41 @@ describe.skipIf(!hasDatabase)('database amenity booking', () => {
         }
 
         if (!throughMigration) {
+          await db.asSuperuser(async (client) => {
+            await client.query(
+              `update public.memberships
+               set adult_declared_at=now(),adult_declaration_version=1
+               where society_id=$1
+                 and id=any($2::uuid[])`,
+              [f.societyId, [f.members.get('a'), f.members.get('b')]],
+            );
+            await client.query(
+              `update public.unit_occupants
+               set started_at=current_date
+               where society_id=$1`,
+              [f.societyId],
+            );
+          });
+          const ownerLinks = await db.asSuperuser((client) =>
+            client
+              .query<{ id: string }>(
+                `select id from public.unit_occupants
+                 where society_id=$1 and relationship='owner'
+                 order by unit_id`,
+                [f.societyId],
+              )
+              .then(({ rows }) => rows),
+          );
+          for (const { id } of ownerLinks) {
+            await asUser('admin', (client) =>
+              client.query(
+                `select public.owner_residence_decide(
+                   $1,$2,'resident',current_date,null,0,$3
+                 )`,
+                [f.societyId, id, crypto.randomUUID()],
+              ),
+            );
+          }
           const calendarSettings = await asUser('committee', (client) =>
             client.query<{ data: unknown }>(
               'select public.amenity_calendar_settings_get($1) as data',
@@ -660,6 +695,61 @@ describe.skipIf(!hasDatabase)('database amenity booking', () => {
               preferenceHidden.rows[0]!.data.items as Record<string, unknown>[]
             ).some((item) => item.booker_name === null && item.unit_number),
           ).toBe(true);
+
+          await db.asSuperuser((client) =>
+            client.query(
+              `update public.directory_preferences
+               set name_visible=true,unit_visible=true
+               where society_id=$1 and membership_id=$2`,
+              [f.societyId, f.members.get(winner)],
+            ),
+          );
+          const visibleBeforeProtection = await asUser(winner, (client) =>
+            client.query<{ data: Record<string, unknown> }>(
+              'select public.amenity_calendar_month($1,$2,500) as data',
+              [f.societyId, `${horizon.slice(0, 7)}-01`],
+            ),
+          );
+          expect(
+            (
+              visibleBeforeProtection.rows[0]!.data.items as Record<
+                string,
+                unknown
+              >[]
+            ).some(
+              (item) =>
+                item.booker_name === `Amenity ${winner}` &&
+                item.unit_number === winner,
+            ),
+          ).toBe(true);
+          await asUser(winner, (client) =>
+            client.query(
+              `select public.directory_protection_request(
+                 $1,$2,'identity','identity',null,'privacy',$3,$4
+               )`,
+              [
+                f.societyId,
+                f.units.get(winner),
+                crypto.randomUUID(),
+                crypto.randomUUID(),
+              ],
+            ),
+          );
+          const protectionHidden = await asUser(winner, (client) =>
+            client.query<{ data: Record<string, unknown> }>(
+              'select public.amenity_calendar_month($1,$2,500) as data',
+              [f.societyId, `${horizon.slice(0, 7)}-01`],
+            ),
+          );
+          expect(
+            (
+              protectionHidden.rows[0]!.data.items as Record<string, unknown>[]
+            ).some(
+              (item) =>
+                item.booker_name === `Amenity ${winner}` ||
+                item.unit_number === winner,
+            ),
+          ).toBe(false);
 
           const source = await db.asSuperuser(async (client) => {
             const categoryId = (

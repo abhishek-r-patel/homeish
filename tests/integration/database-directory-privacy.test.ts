@@ -8,7 +8,14 @@ import {
   type TestDatabase,
 } from './support/database';
 
-const ACTORS = ['admin', 'resident', 'other', 'guard', 'foreign'] as const;
+const ACTORS = [
+  'admin',
+  'committee',
+  'resident',
+  'other',
+  'guard',
+  'foreign',
+] as const;
 type Actor = (typeof ACTORS)[number];
 
 describe.skipIf(!hasDatabase)('directory privacy database contracts', () => {
@@ -79,9 +86,11 @@ describe.skipIf(!hasDatabase)('directory privacy database contracts', () => {
                 user(actor),
                 actor === 'admin' || actor === 'foreign'
                   ? 'admin'
-                  : actor === 'guard'
-                    ? 'guard'
-                    : 'resident',
+                  : actor === 'committee'
+                    ? 'committee'
+                    : actor === 'guard'
+                      ? 'guard'
+                      : 'resident',
               ],
             )
           ).rows[0]!.id,
@@ -213,6 +222,111 @@ describe.skipIf(!hasDatabase)('directory privacy database contracts', () => {
     ).toBe('42501');
   });
 
+  it('previews one linked flat and restores only fresh selected fields', async () => {
+    const relationship = (await call(
+      'resident',
+      'directory_protection_request',
+      [
+        society,
+        unitA,
+        'relationship',
+        'relationship',
+        null,
+        'privacy',
+        crypto.randomUUID(),
+        crypto.randomUUID(),
+      ],
+    )) as string;
+    await database.asSuperuser((client) =>
+      client.query(
+        `update public.directory_protections
+           set review_on=$2
+           where id=$1`,
+        [relationship, localToday],
+      ),
+    );
+    const preview = (await call('resident', 'directory_visibility_preview', [
+      society,
+      unitA,
+    ])) as {
+      contacts: string;
+      fingerprint: string;
+      occupancyStale: boolean;
+      protections: {
+        id: string;
+        scopeKind: string;
+        canRestore: boolean;
+      }[];
+      flat: { people: { name: string | null }[] };
+      vehicles: { registrationNumber: string }[];
+    };
+    expect(preview).toMatchObject({
+      contacts: 'Not shared',
+      occupancyStale: false,
+    });
+    expect(preview.flat.people).toEqual(
+      expect.arrayContaining([expect.objectContaining({ name: '***' })]),
+    );
+    expect(preview.vehicles).toEqual([]);
+    expect(
+      preview.protections.find(({ id }) => id === relationship),
+    ).toMatchObject({ scopeKind: 'relationship', canRestore: true });
+    expect(
+      (
+        await dbError(
+          call('resident', 'directory_visibility_restore', [
+            society,
+            unitA,
+            [relationship],
+            '0123456789abcdef0123456789abcdef',
+            crypto.randomUUID(),
+            crypto.randomUUID(),
+          ]),
+        )
+      ).code,
+    ).toBe('40001');
+    const restoreRequest = crypto.randomUUID();
+    await call('resident', 'directory_visibility_restore', [
+      society,
+      unitA,
+      [relationship],
+      preview.fingerprint,
+      restoreRequest,
+      crypto.randomUUID(),
+    ]);
+    await call('resident', 'directory_visibility_restore', [
+      society,
+      unitA,
+      [relationship],
+      preview.fingerprint,
+      restoreRequest,
+      crypto.randomUUID(),
+    ]);
+    const states = (await call('resident', 'directory_protections_own_get', [
+      society,
+    ])) as { id: string; status: string }[];
+    expect(states.find(({ id }) => id === relationship)?.status).toBe(
+      'removed',
+    );
+    expect(
+      states.some(
+        ({ id, status }) => id !== relationship && status === 'protected',
+      ),
+    ).toBe(true);
+    expect(
+      (
+        await dbError(
+          call('resident', 'directory_set_visibility', [
+            society,
+            true,
+            true,
+            true,
+          ]),
+        )
+      ).code,
+    ).toBe('22023');
+  });
+
   it('keeps a refusal notice objectionable and carries protection on a move', async () => {
     const protectionRows = (await call(
       'resident',
@@ -224,7 +338,9 @@ describe.skipIf(!hasDatabase)('directory privacy database contracts', () => {
       status: string;
       version: number;
     }[];
-    const protection = protectionRows[0]!;
+    const protection = protectionRows.find(
+      ({ status }) => status === 'protected',
+    )!;
     await call('admin', 'privacy_case_decide', [
       society,
       protection.caseId,
@@ -235,8 +351,10 @@ describe.skipIf(!hasDatabase)('directory privacy database contracts', () => {
     ]);
     const pending = (await call('resident', 'directory_protections_own_get', [
       society,
-    ])) as { status: string; version: number }[];
-    expect(pending[0]).toMatchObject({ status: 'removal_pending' });
+    ])) as { id: string; status: string; version: number }[];
+    expect(pending.find(({ id }) => id === protection.id)).toMatchObject({
+      status: 'removal_pending',
+    });
     const objection = (await call(
       'resident',
       'directory_protection_objection_open',
@@ -363,4 +481,180 @@ describe.skipIf(!hasDatabase)('directory privacy database contracts', () => {
       ).code,
     ).toBe('42501');
   });
+
+  it('assigns overdue reviews, survives reviewer loss and retains a 21-day unanswered nomination safely', async () => {
+    const current = (await call('resident', 'directory_protections_own_get', [
+      society,
+    ])) as { id: string; unitId: string; status: string }[];
+    const protection = current.find(
+      ({ unitId, status }) => unitId === unitC && status === 'protected',
+    )!;
+    await database.asSuperuser((client) =>
+      client.query(
+        `update public.directory_protections
+         set review_on=$2
+         where id=$1`,
+        [protection.id, localToday],
+      ),
+    );
+    const run = async (periodKey: string) =>
+      database.asRole(
+        'service_role',
+        null,
+        (client) =>
+          client
+            .query<{ value: Record<string, number> }>(
+              `select public.directory_followups_run(
+                 $1,$2,$3
+               ) as value`,
+              [society, periodKey, crypto.randomUUID()],
+            )
+            .then(({ rows }) => rows[0]!.value),
+        { commit: true },
+      );
+    const firstRun = await run(localToday);
+    expect(firstRun.assignments).toBe(1);
+    const review = await database.asSuperuser(async (client) => {
+      return (
+        await client.query<{
+          id: string;
+          status: string;
+          requester_id: string;
+        }>(
+          `select privacy_case.id,privacy_case.status,privacy_case.requester_id
+           from public.directory_protections as protection
+           join public.privacy_cases as privacy_case
+             on privacy_case.society_id=protection.society_id
+            and privacy_case.id=protection.review_case_id
+           where protection.id=$1`,
+          [protection.id],
+        )
+      ).rows[0]!;
+    });
+    const committeeWorkspace = (await call('committee', 'privacy_cases_get', [
+      society,
+    ])) as { cases: { id: string }[]; nominations: unknown[] };
+    expect(committeeWorkspace.cases.some(({ id }) => id === review.id)).toBe(
+      false,
+    );
+    await database.asSuperuser((client) =>
+      client.query(
+        `update public.memberships set status='deactivated'
+         where id=$1`,
+        [memberships.get('admin')],
+      ),
+    );
+    expect((await run(localToday)).assignments).toBe(1);
+    const nominationId = (await call('resident', 'privacy_case_nominate', [
+      society,
+      review.id,
+      memberships.get('committee'),
+      crypto.randomUUID(),
+      crypto.randomUUID(),
+    ])) as string;
+    const invitedWorkspace = (await call('committee', 'privacy_cases_get', [
+      society,
+    ])) as {
+      cases: { id: string }[];
+      nominations: { id: string }[];
+    };
+    expect(invitedWorkspace.cases.some(({ id }) => id === review.id)).toBe(
+      false,
+    );
+    expect(
+      invitedWorkspace.nominations.some(({ id }) => id === nominationId),
+    ).toBe(true);
+    await call('committee', 'privacy_case_nomination_respond', [
+      society,
+      nominationId,
+      false,
+      1,
+      crypto.randomUUID(),
+    ]);
+    const relationshipCaseProtection = (await call(
+      'resident',
+      'directory_protection_request',
+      [
+        society,
+        unitC,
+        'relationship',
+        'relationship',
+        null,
+        'safety',
+        crypto.randomUUID(),
+        crypto.randomUUID(),
+      ],
+    )) as string;
+    const relationshipCase = (await call(
+      'resident',
+      'directory_protections_own_get',
+      [society],
+    )) as { id: string; caseId: string }[];
+    const relationshipCaseId = relationshipCase.find(
+      ({ id }) => id === relationshipCaseProtection,
+    )!.caseId;
+    const acceptedNomination = (await call(
+      'resident',
+      'privacy_case_nominate',
+      [
+        society,
+        relationshipCaseId,
+        memberships.get('committee'),
+        crypto.randomUUID(),
+        crypto.randomUUID(),
+      ],
+    )) as string;
+    await call('committee', 'privacy_case_nomination_respond', [
+      society,
+      acceptedNomination,
+      true,
+      1,
+      crypto.randomUUID(),
+    ]);
+    await call('committee', 'privacy_case_decide', [
+      society,
+      relationshipCaseId,
+      'partially_approved',
+      'Keep the relationship masked and recheck the evidence in 90 days.',
+      3,
+      crypto.randomUUID(),
+    ]);
+    const relationshipState = await database.asSuperuser((client) =>
+      client.query<{ review_on: string; status: string }>(
+        `select review_on::text,status
+         from public.directory_protections
+         where id=$1`,
+        [relationshipCaseProtection],
+      ),
+    );
+    expect(relationshipState.rows[0]).toMatchObject({
+      status: 'protected',
+      review_on: futureWithDays(localToday, 90),
+    });
+    const future = new Date(`${localToday}T00:00:00Z`);
+    future.setUTCDate(future.getUTCDate() + 21);
+    const expiryDay = future.toISOString().slice(0, 10);
+    expect((await run(expiryDay)).assignments).toBe(0);
+    expect(
+      (
+        await database.asSuperuser((client) =>
+          client.query<{ review_on: string; status: string }>(
+            `select review_on::text,status
+             from public.directory_protections
+             where id=$1`,
+            [protection.id],
+          ),
+        )
+      ).rows[0],
+    ).toMatchObject({
+      status: 'protected',
+      review_on: futureWithDays(localToday, 90),
+    });
+  });
 });
+
+function futureWithDays(value: string, days: number) {
+  const date = new Date(`${value}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}

@@ -25,6 +25,7 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
   let scheduleId = '';
   let preapprovalId = '';
   let neighbourUnit = '';
+  let neighbourLink = '';
 
   const user = (actor: Actor) => users.get(actor)!;
   const call = async (actor: Actor, name: string, args: unknown[]) => {
@@ -104,13 +105,15 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
           [society, unit, memberships.get('resident'), user('admin')],
         )
       ).rows[0]!.id;
-      await client.query(
-        `insert into public.unit_occupants(
+      neighbourLink = (
+        await client.query<{ id: string }>(
+          `insert into public.unit_occupants(
            society_id,unit_id,membership_id,relationship,is_primary,
            status,created_by
-         ) values($1,$2,$3,'owner',true,'active',$4)`,
-        [society, neighbourUnit, memberships.get('neighbour'), user('admin')],
-      );
+         ) values($1,$2,$3,'owner',true,'active',$4) returning id`,
+          [society, neighbourUnit, memberships.get('neighbour'), user('admin')],
+        )
+      ).rows[0]!.id;
       guardId = (
         await client.query<{ id: string }>(
           `insert into public.guard_roster(
@@ -154,8 +157,10 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
     });
     localToday = await database.asSuperuser(async (client) => {
       await client.query(
-        'update public.unit_occupants set started_at=current_date where id=$1',
-        [ownerLink],
+        `update public.unit_occupants
+         set started_at=current_date
+         where id=any($1::uuid[])`,
+        [[ownerLink, neighbourLink]],
       );
       return (
         await client.query<{ value: string }>(
@@ -166,6 +171,15 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
     await call('admin', 'owner_residence_decide', [
       society,
       ownerLink,
+      'resident',
+      localToday,
+      null,
+      0,
+      crypto.randomUUID(),
+    ]);
+    await call('admin', 'owner_residence_decide', [
+      society,
+      neighbourLink,
       'resident',
       localToday,
       null,
@@ -390,6 +404,114 @@ describe.skipIf(!hasDatabase)('away schedule and gate contracts', () => {
         )
       ).code,
     ).toBe('23514');
+  });
+
+  it('filters hidden neighbours and privately reconfirms existing pending visits', async () => {
+    const candidates = (await call('resident', 'away_visit_candidates_get', [
+      society,
+      unit,
+    ])) as {
+      neighbours: { membershipId: string }[];
+    };
+    expect(candidates.neighbours).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ membershipId: memberships.get('neighbour') }),
+      ]),
+    );
+    const visit = (await call('resident', 'away_visit_save', [
+      society,
+      scheduleId,
+      periodId,
+      'neighbour',
+      memberships.get('neighbour'),
+      null,
+      null,
+      new Date(Date.now() + 80 * 60000).toISOString(),
+      new Date(Date.now() + 100 * 60000).toISOString(),
+      crypto.randomUUID(),
+      crypto.randomUUID(),
+    ])) as string;
+    await call('neighbour', 'directory_protection_request', [
+      society,
+      neighbourUnit,
+      'identity',
+      'identity',
+      null,
+      'privacy',
+      crypto.randomUUID(),
+      crypto.randomUUID(),
+    ]);
+    const pendingBeforeConfirm = (await call(
+      'neighbour',
+      'away_pending_requests_get',
+      [society],
+    )) as { id: string }[];
+    expect(pendingBeforeConfirm.some(({ id }) => id === visit)).toBe(false);
+    const hiddenCandidates = (await call(
+      'resident',
+      'away_visit_candidates_get',
+      [society, unit],
+    )) as {
+      neighbours: { membershipId: string }[];
+    };
+    expect(
+      hiddenCandidates.neighbours.some(
+        ({ membershipId }) => membershipId === memberships.get('neighbour'),
+      ),
+    ).toBe(false);
+    expect(
+      (
+        await dbError(
+          call('resident', 'away_visit_save', [
+            society,
+            scheduleId,
+            periodId,
+            'neighbour',
+            memberships.get('neighbour'),
+            null,
+            null,
+            new Date(Date.now() + 101 * 60000).toISOString(),
+            new Date(Date.now() + 110 * 60000).toISOString(),
+            crypto.randomUUID(),
+            crypto.randomUUID(),
+          ]),
+        )
+      ).code,
+    ).toBe('42501');
+    const visits = (await call('resident', 'away_visits_get', [
+      society,
+      unit,
+    ])) as {
+      id: string;
+      privacyConfirmationRequired: boolean;
+      version: number;
+    }[];
+    const pending = visits.find(({ id }) => id === visit)!;
+    expect(pending.privacyConfirmationRequired).toBe(true);
+    await call('resident', 'away_visit_privacy_confirm', [
+      society,
+      visit,
+      pending.version,
+      crypto.randomUUID(),
+    ]);
+    const pendingAfterConfirm = (await call(
+      'neighbour',
+      'away_pending_requests_get',
+      [society],
+    )) as { id: string }[];
+    expect(pendingAfterConfirm.some(({ id }) => id === visit)).toBe(true);
+    await call('neighbour', 'away_visit_respond', [
+      society,
+      visit,
+      true,
+      pending.version + 1,
+      crypto.randomUUID(),
+    ]);
+    const accepted = (await call('resident', 'away_visits_get', [
+      society,
+      unit,
+    ])) as { id: string; status: string }[];
+    expect(accepted.find(({ id }) => id === visit)?.status).toBe('accepted');
   });
 
   it('revokes accepted adult-neighbour visits on declaration withdrawal', async () => {
