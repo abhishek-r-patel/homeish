@@ -465,7 +465,14 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         ]);
         expect(row.billStatuses).toHaveLength(5);
         expect(row.activeChargeTypes).toBeGreaterThan(0);
-        expect(row.paymentStatuses.length).toBeGreaterThanOrEqual(3);
+        // The reset day is the 3rd, so the held claim must not depend on the 4th arriving.
+        expect(row.paymentStatuses).toEqual(
+          expect.arrayContaining([
+            'awaiting_confirmation',
+            'confirmed',
+            'rejected',
+          ]),
+        );
         expect(row.requestStatuses).toHaveLength(7);
       }
 
