@@ -273,7 +273,9 @@ export function AmcScheduleForm({
       />
       <p className="text-caption text-ink-muted">
         {t(
-          'The next service date is worked out from the last visit. Until the first visit it shows as Unscheduled.',
+          contract.schedule_mode === 'fixed'
+            ? 'The confirmed fixed dates remain unchanged when a visit is late.'
+            : 'The next service date is worked out from the last visit. Until the first visit it shows as Unscheduled.',
         )}
       </p>
     </ModuleActionForm>

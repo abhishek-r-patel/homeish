@@ -4,4 +4,5 @@ export * from './settings-operations';
 export * from './lifecycle-operations';
 export * from './report-helpdesk-operations';
 export * from './rounds-operations';
+export * from './repair-operations';
 export type { ServiceRequestListFilters } from './queries';

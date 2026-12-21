@@ -1,0 +1,108 @@
+{
+  "files": {
+    "scripts/backup-crypto.mjs": {
+      "name": "Backup crypto",
+      "description": "Encrypt database archives and authenticate them before publishing restored plaintext."
+    },
+    "scripts/backup-google-drive.mjs": {
+      "name": "Backup google drive",
+      "description": "Transfer encrypted PostgreSQL dumps through private Google Drive and retain 30 days."
+    },
+    "scripts/check-migrations.mjs": {
+      "name": "Check migrations",
+      "description": "Verify every migration file follows the naming rule so ordering and ownership stay clear."
+    },
+    "scripts/check-naming-conventions.mjs": {
+      "name": "Check naming conventions",
+      "description": "Check authored paths and React component/type names against Homeish conventions."
+    },
+    "scripts/check-privileged-imports.mjs": {
+      "name": "Check privileged imports",
+      "description": "Keep Supabase service-role access inside the privileged core boundary."
+    },
+    "scripts/check-public-env.mjs": {
+      "name": "Check public env",
+      "description": "Reject secret-like environment names exposed through the public prefix."
+    },
+    "scripts/check-release-path.mjs": {
+      "name": "Check release path",
+      "description": "Validate the source branch for a release pull request."
+    },
+    "scripts/check-source-headers.mjs": {
+      "name": "Check source headers",
+      "description": "Verify the required purpose header exists on every authored source file."
+    },
+    "scripts/create-society.mjs": {
+      "name": "Create society",
+      "description": "Onboard a society onto its own host: plan by default, then create it and invite its first admin with --apply."
+    },
+    "scripts/db.mjs": {
+      "name": "DB",
+      "description": "Run Supabase CLI database commands against the loaded profile's database (never a local stack; live only from the CI install and migrate workflows)."
+    },
+    "scripts/demo-reset.mjs": {
+      "name": "Demo reset",
+      "description": "Reset only labelled P61 demo data, keeping platform audit and non-demo rows."
+    },
+    "scripts/demo-seed.mjs": {
+      "name": "Demo seed",
+      "description": "Seed the approved synthetic P61 societies on local, testdb or demo only."
+    },
+    "scripts/developer-account.mjs": {
+      "name": "Developer account",
+      "description": "Create or delete a platform developer login (Supabase login + developer mark): preview by default, write with --apply."
+    },
+    "scripts/fresh-install.mjs": {
+      "name": "Fresh install",
+      "description": "Install every migration and its history into an empty database, optionally wiping testdb first."
+    },
+    "scripts/help-centre-sync.mjs": {
+      "name": "Help centre sync",
+      "description": "Push changed help-centre articles from docs/help-centre to Zoho Desk; dry run unless --apply."
+    },
+    "scripts/integrity-check.mjs": {
+      "name": "Integrity check",
+      "description": "Read-only integrity checks for post-restore and monthly operations."
+    },
+    "scripts/migration-rules.mjs": {
+      "name": "Migration rules",
+      "description": "Shared migration naming rule: YYYYMMDDHHMMSS_<module>_<short_description>.sql (DATABASE 14.1)."
+    },
+    "scripts/set-db-password.ps1": {
+      "name": "Set DB password",
+      "description": "Store a Supabase database password in .env.<profile>.local without showing or logging it."
+    },
+    "scripts/test-integration-local.ps1": {
+      "name": "Test integration local",
+      "description": "Provides the Scripts capability in this part of the app."
+    },
+    "scripts/testdb-backup.mjs": {
+      "name": "Testdb backup",
+      "description": "Create a recoverable, target-checked backup of homeish-testdb outside the repository."
+    },
+    "scripts/testdb-cleanup.mjs": {
+      "name": "Testdb cleanup",
+      "description": "Run the one-time, fingerprint-guarded cleanup of homeish-testdb."
+    },
+    "scripts/vercel-ignore-build.mjs": {
+      "name": "Vercel ignore build",
+      "description": "Vercel exit 0 skips a Git build; exit 1 builds the project's release branch."
+    },
+    "scripts/with-env.mjs": {
+      "name": "With env",
+      "description": "Run a command with one named environment profile (.env.<profile>.local) loaded first."
+    },
+    "scripts/zoho-refresh-token.mjs": {
+      "name": "Zoho refresh token",
+      "description": "Exchange a short-lived Zoho grant for an offline refresh token without printing secrets."
+    },
+    "scripts/zoho-smoke.mjs": {
+      "name": "Zoho smoke",
+      "description": "Verify the configured Zoho Desk India integration with one disposable beta ticket."
+    },
+    "scripts/export-architecture-analysis.mjs": {
+      "name": "Export architecture analysis",
+      "description": "Export Archify findings into small, source-linked Markdown pages for GitHub."
+    }
+  }
+}

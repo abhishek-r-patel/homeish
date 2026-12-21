@@ -8,6 +8,8 @@ import { publicEnvironment } from '@/core/config/public-env';
 import type { NoticeFormAction } from '@/modules/notices/components/action-form';
 import { NoticeForm } from '@/modules/notices/components/notice-form';
 import { NoticeListItem } from '@/modules/notices/components/notice-list-item';
+import { NoticeAcknowledgement } from '@/modules/notices/components/acknowledgement';
+import { NoticeSuggestions } from '@/modules/notices/components/suggestions';
 import {
   NoticePlanForm,
   NoticePlanProposals,
@@ -22,6 +24,10 @@ import {
   type NoticePlanProposal,
 } from '@/modules/notices/schemas/validation';
 import { useState } from 'react';
+import {
+  noticeSuggestionSubmitSchema,
+  type NoticeSuggestion,
+} from '@/modules/notices/schemas/followup';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const authorId = '8a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -38,6 +44,14 @@ const existingNotice: Notice = {
   updated_at: '2026-11-10T09:00:00.000Z',
   title: 'Water tank cleaning',
   body: 'Water supply will be off on Sunday from 10 am to 2 pm.',
+  title_hi: null,
+  body_hi: null,
+  acknowledgement_requested: false,
+  active_version_id: '5a696d6f-774c-41d1-ae47-6254d4a8f4cf',
+  acknowledgement_status: 'not_requested',
+  acknowledged_at: null,
+  acknowledgement_summary: null,
+  outstanding_names: [],
   audience: 'all',
   pinned: false,
   expires_at: null,
@@ -67,6 +81,8 @@ export default function NoticesFixturePage() {
   const [notices, setNotices] = useState<Notice[]>([existingNotice]);
   const [role, setRole] = useState<'admin' | 'committee'>('admin');
   const [proposals, setProposals] = useState<NoticePlanProposal[]>([]);
+  const [acknowledged, setAcknowledged] = useState(false);
+  const [suggestions, setSuggestions] = useState<NoticeSuggestion[]>([]);
   const officialPlan =
     notices.find((notice) => notice.id === existingNotice.id)?.plan ?? null;
 
@@ -96,6 +112,12 @@ export default function NoticesFixturePage() {
       published_at: null,
       has_read: false,
       read_count: null,
+      title_hi: data.titleHi,
+      body_hi: data.bodyHi,
+      acknowledgement_requested: data.acknowledgementRequested,
+      active_version_id: data.acknowledgementRequested
+        ? crypto.randomUUID()
+        : null,
     };
     setNotices((current) => [...current, notice]);
     return {
@@ -227,6 +249,12 @@ export default function NoticesFixturePage() {
       attachment_size_bytes: data.attachmentPath ? 1024 : null,
       has_read: false,
       read_count: 0,
+      title_hi: data.titleHi,
+      body_hi: data.bodyHi,
+      acknowledgement_requested: data.acknowledgementRequested,
+      active_version_id: data.acknowledgementRequested
+        ? crypto.randomUUID()
+        : null,
     };
     setNotices((current) =>
       [notice, ...current].sort(
@@ -332,6 +360,42 @@ export default function NoticesFixturePage() {
           ))}
         </ul>
       </section>
+      <Card className="min-w-0" title="Resident follow-up">
+        <NoticeAcknowledgement
+          acknowledgedAt={acknowledged ? '2026-12-18T09:00:00+05:30' : null}
+          action={async () => {
+            setAcknowledged(true);
+            return { ok: true, message: 'Acknowledgement saved.' };
+          }}
+          noticeId={existingNotice.id}
+          status={acknowledged ? 'acknowledged' : 'outstanding'}
+          versionId={existingNotice.active_version_id}
+        />
+        <NoticeSuggestions
+          action={async (formData) => {
+            const parsed = noticeSuggestionSubmitSchema.safeParse(
+              JSON.parse(String(formData.get('input') ?? 'null')),
+            );
+            if (!parsed.success)
+              return failure(parsed.error.issues[0]!.message);
+            const suggestion: NoticeSuggestion = {
+              id: crypto.randomUUID(),
+              text: parsed.data.text,
+              status: 'new',
+              closure_reason: null,
+              answer: null,
+              draft_answer: null,
+              public_outcome_notice_id: null,
+              created_at: '2026-12-18T09:00:00+05:30',
+              updated_at: '2026-12-18T09:00:00+05:30',
+              closed_at: null,
+            };
+            setSuggestions((current) => [suggestion, ...current]);
+            return { ok: true, data: suggestion, message: 'Suggestion sent.' };
+          }}
+          suggestions={suggestions}
+        />
+      </Card>
     </main>
   );
 }

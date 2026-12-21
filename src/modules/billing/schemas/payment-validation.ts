@@ -131,7 +131,12 @@ export const billingPaymentSchema = z.object({
   source: z.enum(['resident_submitted', 'admin_recorded']),
   reference: z.string().nullable(),
   paid_on: z.iso.date(),
-  status: z.enum(['awaiting_confirmation', 'confirmed', 'rejected']),
+  status: z.enum([
+    'awaiting_confirmation',
+    'confirmed',
+    'corrected',
+    'rejected',
+  ]),
   submitted_by: z.uuid(),
   submitted_by_name: z.string().nullable().optional(),
   confirmed_by: z.uuid().nullable(),
@@ -143,6 +148,8 @@ export const billingPaymentSchema = z.object({
   created_at: timestamp,
   allocated_paise: z.number().int().nonnegative().optional(),
   unallocated_paise: z.string().regex(/^\d+$/).optional(),
+  corrected_to: z.uuid().nullable().optional(),
+  corrected_from: z.uuid().nullable().optional(),
 });
 
 export const billingPaymentDetailsSchema = billingPaymentSchema.extend({
@@ -231,3 +238,204 @@ export const billingWaiveInputSchema = z
   });
 
 export type BillingPayment = z.infer<typeof billingPaymentSchema>;
+
+const billingPaymentCorrectionFields = z.object({
+  paymentId: z.uuid(),
+  replacementUnitId: z.uuid(),
+  replacementAmountRupees: z.string().trim().max(32),
+  effectiveOn: z.iso.date(),
+  reason: z.string().trim().min(2).max(1000),
+  evidenceReference: z.string().trim().min(1).max(200),
+  previewHash: z.string().regex(/^[0-9a-f]{32}$/),
+  clientRequestId: z.uuid(),
+});
+
+export const billingPaymentCorrectionInputSchema =
+  billingPaymentCorrectionFields.strict().transform((input, context) => {
+    const amount = rupeesSchema.safeParse(input.replacementAmountRupees);
+    if (!amount.success) {
+      context.addIssue({
+        code: 'custom',
+        path: ['replacementAmountRupees'],
+        message: amount.error.issues[0]?.message ?? 'Enter a valid amount.',
+      });
+      return z.NEVER;
+    }
+    return {
+      payment_id: input.paymentId,
+      replacement_unit_id: input.replacementUnitId,
+      replacement_amount_paise: amount.data,
+      effective_on: input.effectiveOn,
+      reason: input.reason,
+      evidence_reference: input.evidenceReference,
+      preview_hash: input.previewHash,
+      client_request_id: input.clientRequestId,
+    };
+  });
+
+export const billingPaymentCorrectionPreviewSchema = z
+  .object({
+    payment_id: z.uuid(),
+    event_id: z.uuid().nullable(),
+    original_unit_id: z.uuid(),
+    replacement_unit_id: z.uuid().nullable(),
+    original_amount_paise: moneyPaiseSchema,
+    replacement_amount_paise: moneyPaiseSchema,
+    effective_on: z.iso.date(),
+    allocated_paise: z.number().int().nonnegative(),
+    unused_credit_paise: z.number().int().nonnegative(),
+    allocations: z.array(
+      z.object({
+        bill_id: z.uuid(),
+        amount_paise: moneyPaiseSchema,
+      }),
+    ),
+    blockers: z.array(z.string()),
+    preview_hash: z.string().regex(/^[0-9a-f]{32}$/),
+  })
+  .strict();
+
+export type BillingPaymentCorrectionPreview = z.infer<
+  typeof billingPaymentCorrectionPreviewSchema
+>;
+
+export const billingPaymentCorrectionPreviewInputSchema =
+  billingPaymentCorrectionFields
+    .pick({
+      paymentId: true,
+      replacementUnitId: true,
+      replacementAmountRupees: true,
+      effectiveOn: true,
+      clientRequestId: true,
+    })
+    .strict()
+    .transform((input, context) => {
+      const amount = rupeesSchema.safeParse(input.replacementAmountRupees);
+      if (!amount.success) {
+        context.addIssue({
+          code: 'custom',
+          path: ['replacementAmountRupees'],
+          message: amount.error.issues[0]?.message ?? 'Enter a valid amount.',
+        });
+        return z.NEVER;
+      }
+      return {
+        payment_id: input.paymentId,
+        replacement_unit_id: input.replacementUnitId,
+        replacement_amount_paise: amount.data,
+        effective_on: input.effectiveOn,
+        client_request_id: input.clientRequestId,
+      };
+    });
+
+export const billingChequeReportInputSchema = z
+  .object({
+    unitId: z.uuid(),
+    amountRupees: z.string().trim().max(32),
+    chequeNumber: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z0-9]{1,30}$/),
+    chequeDate: z.iso.date(),
+    clientRequestId: z.uuid(),
+  })
+  .strict()
+  .transform((input, context) => {
+    const amount = rupeesSchema.safeParse(input.amountRupees);
+    if (!amount.success) {
+      context.addIssue({
+        code: 'custom',
+        path: ['amountRupees'],
+        message: 'Enter a valid positive amount.',
+      });
+      return z.NEVER;
+    }
+    return {
+      unit_id: input.unitId,
+      amount_paise: amount.data,
+      cheque_number: input.chequeNumber,
+      cheque_date: input.chequeDate,
+      client_request_id: input.clientRequestId,
+    };
+  });
+
+export const billingChequeReceiveInputSchema = z
+  .object({
+    chequeId: z.uuid().nullable(),
+    unitId: z.uuid(),
+    amountRupees: z.string().trim().max(32),
+    chequeNumber: z.string().trim().toUpperCase(),
+    chequeDate: z.iso.date(),
+    handoverOn: z.iso.date(),
+    expectedVersion: z.number().int().positive().nullable(),
+    clientRequestId: z.uuid(),
+  })
+  .strict()
+  .transform((input, context) => {
+    const amount = rupeesSchema.safeParse(input.amountRupees);
+    if (!amount.success) {
+      context.addIssue({
+        code: 'custom',
+        path: ['amountRupees'],
+        message: 'Enter a valid positive amount.',
+      });
+      return z.NEVER;
+    }
+    return {
+      cheque_id: input.chequeId,
+      unit_id: input.unitId,
+      amount_paise: amount.data,
+      cheque_number: input.chequeNumber,
+      cheque_date: input.chequeDate,
+      handover_on: input.handoverOn,
+      expected_version: input.expectedVersion,
+      client_request_id: input.clientRequestId,
+    };
+  });
+
+export const billingChequeSchema = z.object({
+  id: z.uuid(),
+  unit_id: z.uuid(),
+  unit_number: z.string(),
+  amount_paise: moneyPaiseSchema,
+  cheque_number: z.string(),
+  cheque_date: z.iso.date(),
+  handover_on: z.iso.date().nullable(),
+  state: z.enum([
+    'reported',
+    'withdrawn',
+    'not_received',
+    'received',
+    'deposited',
+    'awaiting_bank_check',
+    'cleared',
+    'ended',
+  ]),
+  outcome_reason: z.string().nullable(),
+  payment_id: z.uuid().nullable(),
+  replacement_deadline: z.iso.date().nullable(),
+  version: z.number().int().positive(),
+  events: z.array(
+    z.object({
+      id: z.uuid(),
+      event_type: z.string(),
+      event_on: z.iso.date().nullable(),
+      attempt_no: z.number().int().nullable(),
+      bank_reason: z.string().nullable(),
+      bank_reason_code: z.string().nullable(),
+      responsibility: z.string().nullable(),
+      created_at: timestamp,
+    }),
+  ),
+  coverage: z.array(
+    z.object({
+      bill_id: z.uuid(),
+      protected_paise: z.number().int().nonnegative(),
+      eligible_limit_paise: z.number().int().positive(),
+      due_on: z.iso.date(),
+    }),
+  ),
+});
+
+export type BillingCheque = z.infer<typeof billingChequeSchema>;

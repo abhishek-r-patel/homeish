@@ -11,6 +11,7 @@ import {
   overrideVisitor,
   validateVisitorCode,
 } from '@/modules/visitor/server/operations';
+import { recordGateMovement } from '@/core/gate-activity/operations';
 
 function value(formData: FormData, key: string) {
   const result = formData.get(key);
@@ -60,6 +61,20 @@ export async function checkOutVisitorAction(formData: FormData) {
     revalidatePath('/admin/visitors');
     return 'Visitor checked out.';
   });
+}
+
+export async function recordVisitorLeftAtGateAction(formData: FormData) {
+  return runServerAction('visitor.leftAtGate', async (requestId) => ({
+    data: await recordGateMovement(
+      {
+        sourceKind: 'visitor',
+        sourceId: value(formData, 'entryId'),
+        movement: 'left_without_entering',
+      },
+      requestId,
+    ),
+    message: 'Visitor departure recorded without inferring entry.',
+  }));
 }
 
 export async function overrideVisitorAction(formData: FormData) {

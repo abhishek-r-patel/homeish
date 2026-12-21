@@ -29,6 +29,7 @@ import {
 import { formatBillingDate, formatBillingPeriod, formatRupees } from './format';
 
 import { getContext, parseInput } from './service-helpers';
+import { getBillingMaintenanceBreakdown } from './schedule-operations';
 export async function getBillingReportSummary(input: unknown) {
   const { context, societyId } = await getContext('billing:charges:read');
   const range = parseInput(billingDashboardInputSchema, input);
@@ -217,12 +218,16 @@ export async function recordBillShare(input: unknown, requestId: string) {
 export async function getBillingBill(billId: string) {
   const { context, societyId } = await getContext('billing:bills:read');
   const id = parseInput(z.uuid(), billId);
-  return rpc(
+  const bill = await rpc(
     context,
     'billing_bill_get',
     { p_society_id: societyId, p_bill_id: id },
     billingBillDetailsSchema,
   );
+  return {
+    ...bill,
+    maintenance_breakdown: await getBillingMaintenanceBreakdown(id),
+  };
 }
 
 export async function getBillingLedger(unitId: string) {

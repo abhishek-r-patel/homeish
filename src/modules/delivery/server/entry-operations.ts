@@ -9,8 +9,10 @@ import {
   createDeliveryEntryPrivileged,
   overrideDeliveryPrivileged,
 } from '../../../core/privileged';
+import { runDeliveryCustodyPrivileged } from '../../../core/privileged';
 import { requireIdentifiedGuard } from '../../guards/server/operations';
 import {
+  awayDeliveryDecisionSchema,
   decisionSchema,
   deliveryInputSchema,
   overrideDecisionSchema,
@@ -24,6 +26,7 @@ import {
   privilegedRpc,
   rpc,
 } from './service-helpers';
+import { getDeliveryCustodyState } from './custody-access';
 
 export async function createDeliveryEntry(input: unknown, requestId: string) {
   const { context, societyId } = await getContext('delivery:create', true);
@@ -38,6 +41,28 @@ export async function createDeliveryEntry(input: unknown, requestId: string) {
       path: parsed.photoPath,
       societyId,
     });
+  }
+  if ((await getDeliveryCustodyState()).cutoverAt) {
+    return privilegedRpc(
+      retryOnceOnDuplicate(() =>
+        runDeliveryCustodyPrivileged<DeliveryEntry>(
+          'delivery_custody_create_entry',
+          {
+            p_actor_id: context.userId,
+            p_society_id: societyId,
+            p_unit_id: parsed.unitId,
+            p_guard_id: guardId,
+            p_company: parsed.company,
+            p_delivery_person: parsed.deliveryPerson,
+            p_delivery_type: parsed.deliveryType,
+            p_photo_path: parsed.photoPath,
+            p_client_request_id: parsed.clientRequestId,
+            p_request_id: requestId,
+          },
+        ),
+      ),
+      'Could not create the delivery entry.',
+    );
   }
   return privilegedRpc(
     retryOnceOnDuplicate(() =>
@@ -69,6 +94,18 @@ export async function respondToDelivery(
   if (!parsedId.success || !parsedDecision.success) {
     throw new ValidationError({ form: 'Choose a delivery and response.' });
   }
+  if ((await getDeliveryCustodyState()).cutoverAt) {
+    return rpc<DeliveryEntry>(
+      context,
+      'delivery_custody_respond',
+      {
+        p_entry_id: parsedId.data,
+        p_decision: parsedDecision.data,
+        p_request_id: requestId,
+      },
+      'Could not record the delivery response.',
+    );
+  }
   return rpc<DeliveryEntry>(
     context,
     'delivery_respond',
@@ -78,6 +115,30 @@ export async function respondToDelivery(
       p_request_id: requestId,
     },
     'Could not record the delivery response.',
+  );
+}
+
+export async function respondToAwayDelivery(
+  entryId: string,
+  decision: unknown,
+  requestId: string,
+) {
+  const { context, societyId } = await getContext('delivery:respond', true);
+  const parsedId = uuid.safeParse(entryId);
+  const parsedDecision = awayDeliveryDecisionSchema.safeParse(decision);
+  if (!parsedId.success || !parsedDecision.success) {
+    throw new ValidationError({ form: 'Choose an Away delivery decision.' });
+  }
+  return rpc<DeliveryEntry>(
+    context,
+    'away_delivery_decide',
+    {
+      p_society_id: societyId,
+      p_entry_id: parsedId.data,
+      p_decision: parsedDecision.data,
+      p_request_id: requestId,
+    },
+    'Could not record the Away delivery decision.',
   );
 }
 
@@ -96,6 +157,19 @@ export async function overrideDelivery(
     throw new ValidationError({
       form: 'Provide a delivery, decision, and reason.',
     });
+  }
+  if ((await getDeliveryCustodyState()).cutoverAt) {
+    return privilegedRpc(
+      runDeliveryCustodyPrivileged<DeliveryEntry>('delivery_custody_override', {
+        p_actor_id: context.userId,
+        p_entry_id: parsedId.data,
+        p_guard_id: guard.id,
+        p_decision: parsedDecision.data,
+        p_reason: parsedReason.data,
+        p_request_id: requestId,
+      }),
+      'Could not override the delivery request.',
+    );
   }
   return privilegedRpc(
     overrideDeliveryPrivileged<DeliveryEntry>({

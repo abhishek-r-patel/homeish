@@ -40,6 +40,8 @@ export const billingSettingsSchema = z
       .optional(),
     pending_confirmation_alert_days: days.min(1).optional(),
     bill_email_on_publish: z.boolean().optional(),
+    correction_committee_alert: z.boolean().optional(),
+    waiver_committee_approval: z.boolean().optional(),
   })
   .strict();
 
@@ -51,6 +53,8 @@ export const DEFAULT_BILLING_SETTINGS = {
   reminders: { before_due_days: 3, on_due: true, overdue_every_days: 7 },
   pending_confirmation_alert_days: 3,
   bill_email_on_publish: true,
+  correction_committee_alert: false,
+  waiver_committee_approval: false,
 } satisfies Required<z.infer<typeof billingSettingsSchema>>;
 
 export const rupeesSchema = z
@@ -208,6 +212,8 @@ export const billingSettingsUpdateInputSchema = z
       ),
     rounding: z.enum(['rupee', 'paise']),
     billEmailOnPublish: z.boolean(),
+    correctionCommitteeAlert: z.boolean(),
+    waiverCommitteeApproval: z.boolean(),
     expectedUpdatedAt: timestamp,
   })
   .strict();
@@ -242,6 +248,7 @@ export const billingInterestRateInputSchema = z
         return basisPoints;
       }),
     effectiveDate: z.iso.date(),
+    societyDecisionReference: z.string().trim().min(1).max(200),
     clientRequestId: z.uuid(),
   })
   .strict()
@@ -272,6 +279,7 @@ export const billingInterestSettingsSchema = z
         mode: z.enum(['late_fee', 'interest', 'both']),
         rate_basis_points: z.number().int().positive().max(2400).nullable(),
         effective_on: z.iso.date(),
+        society_decision_reference: z.string().nullable(),
       })
       .nullable(),
     history: z.array(
@@ -281,6 +289,7 @@ export const billingInterestSettingsSchema = z
           mode: z.enum(['late_fee', 'interest', 'both']),
           rate_basis_points: z.number().int().positive().max(2400).nullable(),
           effective_on: z.iso.date(),
+          society_decision_reference: z.string().nullable(),
           created_at: timestamp,
           created_by_name: z.string(),
         })
@@ -326,6 +335,34 @@ export const billingBillDetailsSchema = billingBillSchema.extend({
       amount_paise: moneyPaiseSchema,
     }),
   ),
+  maintenance_breakdown: z
+    .array(
+      z.object({
+        bill_line_id: z.uuid(),
+        charge_type_id: z.uuid(),
+        charge_name: z.string(),
+        month_start: z.iso.date(),
+        basis: z.enum([
+          'equal',
+          'area',
+          'mixed',
+          'custom',
+          'percent_of_charge',
+        ]),
+        amount_paise: z.string().regex(/^\d+$/),
+        area_sqft: z.string().nullable(),
+        exact_numerator: z.string().regex(/^\d+$/),
+        exact_denominator: z.string().regex(/^[1-9]\d*$/),
+        balancing_adjustment_paise: z.number().int(),
+        exempt: z.boolean(),
+        exemption_funding_paise: z.string().regex(/^\d+$/),
+        provisional: z.boolean(),
+        occupancy: z.enum(['owner', 'tenant', 'vacant']),
+        approval_reference: z.string(),
+        approval_on: z.iso.date(),
+      }),
+    )
+    .default([]),
 });
 
 export const billingLedgerEntrySchema = z.object({

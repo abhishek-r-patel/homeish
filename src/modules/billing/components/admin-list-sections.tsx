@@ -8,10 +8,12 @@ import {
   listBillingBills,
   listBillingPayments,
   listBillingUnits,
+  listBillingCheques,
 } from '@/modules/billing/server/operations';
 import Link from 'next/link';
 import { AddFineForm, RecordPaymentButton } from './payment-recording';
 import { PaymentReviewQueue } from './payment-review';
+import { ChequeReview } from './cheque-review';
 import { primaryLinkClass, textLinkClass } from './styles';
 import { BillsTable, PaymentsTable } from './tables';
 
@@ -121,10 +123,11 @@ export async function PaymentsSection({
   const locale = await getRequestLocale();
   const t = (source: string, values?: Record<string, string | number>) =>
     translateMessage(locale, source, values);
-  const [pending, recent, units] = await Promise.all([
+  const [pending, recent, units, cheques] = await Promise.all([
     listBillingPayments(1, 100, 'awaiting_confirmation'),
     listBillingPayments(page, PAGE_SIZE),
     canManage ? listBillingUnits() : Promise.resolve([]),
+    listBillingCheques(),
   ]);
   return (
     <div className="grid gap-space-5">
@@ -165,6 +168,19 @@ export async function PaymentsSection({
             tab="payments"
           />
         </div>
+      </Card>
+      <Card
+        description={t(
+          'Reported, received, deposited and bank credit remain separate. A pending cheque never appears as a paid receipt.',
+        )}
+        title={t('Cheques and Bank Outcomes')}
+      >
+        <ChequeReview
+          canManage={canManage}
+          cheques={cheques}
+          today={today}
+          units={units}
+        />
       </Card>
     </div>
   );

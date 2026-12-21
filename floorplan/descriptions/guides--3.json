@@ -1,0 +1,92 @@
+{
+  "files": {
+    "docs/help-centre/05-admins-money-operations/10-dues-follow-up-payment-plans-and-estimate.html": {
+      "name": "10 dues follow up payment plans and estimate",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/11-record-expenses-and-approvals.html": {
+      "name": "11 record expenses and approvals",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/12-accounts-setup-budget-funds-and-petty-cash.html": {
+      "name": "12 accounts setup budget funds and petty cash",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/13-reconciliation-statements-audit-and-agm-draft.html": {
+      "name": "13 reconciliation statements audit and agm draft",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/14-vendors-purchase-requests-and-work-orders.html": {
+      "name": "14 vendors purchase requests and work orders",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/15-manage-service-requests.html": {
+      "name": "15 manage service requests",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/16-amc-assets-and-housekeeping-stock.html": {
+      "name": "16 amc assets and housekeeping stock",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/17-major-works-and-redevelopment.html": {
+      "name": "17 major works and redevelopment",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/18-meetings-agm-and-minutes.html": {
+      "name": "18 meetings agm and minutes",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/19-polls-and-official-elections.html": {
+      "name": "19 polls and official elections",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/20-reports-analytics-menu-groups-and-jobs.html": {
+      "name": "20 reports analytics menu groups and jobs",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/21-admin-money-troubleshooting.html": {
+      "name": "21 admin money troubleshooting",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/22-admin-committee-money-and-operations-faq.html": {
+      "name": "22 admin committee money and operations faq",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/01-getting-started-housekeeping.html": {
+      "name": "01 getting started housekeeping",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/02-add-edit-stock-items.html": {
+      "name": "02 add edit stock items",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/03-record-stock-in-out-adjust.html": {
+      "name": "03 record stock in out adjust",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/04-stock-reports-downloads.html": {
+      "name": "04 stock reports downloads",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/05-daily-checks.html": {
+      "name": "05 daily checks",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/06-log-a-request.html": {
+      "name": "06 log a request",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/07-petty-cash-count.html": {
+      "name": "07 petty cash count",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/08-housekeeping-troubleshooting.html": {
+      "name": "08 housekeeping troubleshooting",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    },
+    "docs/help-centre/06-housekeeping/09-faq-daily-routine.html": {
+      "name": "09 faq daily routine",
+      "description": "Provides the 06 Housekeeping capability in this part of the app."
+    }
+  }
+}

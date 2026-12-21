@@ -1,0 +1,184 @@
+{
+  "files": {
+    "supabase/migrations/20261213100000_billing_interest.sql": {
+      "name": "20261213100000 Billing Interest tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261214100000_core_cross_society_file_rpc.sql": {
+      "name": "20261214100000 Core Cross Society File Rpc tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261215100000_core_b7_foreign_key_indexes.sql": {
+      "name": "20261215100000 Core B7 Foreign Key Indexes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261216100000_core_p54_workspace.sql": {
+      "name": "20261216100000 Core P54 Workspace tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261216110000_core_p54_dashboard_reads.sql": {
+      "name": "20261216110000 Core P54 Dashboard Reads tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261217100000_core_p55_workspace.sql": {
+      "name": "20261217100000 Core P55 Workspace tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261218100000_core_p56_flat_scope.sql": {
+      "name": "20261218100000 Core P56 Flat Scope tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261218110000_core_p56_bulk_import.sql": {
+      "name": "20261218110000 Core P56 Bulk Import tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261218120000_core_p57_website_enquiries.sql": {
+      "name": "20261218120000 Core P57 Website Enquiries tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261218130000_core_release_index_coverage.sql": {
+      "name": "20261218130000 Core Release Index Coverage tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261219100000_notice_reach.sql": {
+      "name": "20261219100000 Notice Reach tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261220100000_core_p59_audit_history.sql": {
+      "name": "20261220100000 Core P59 Audit History tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261221100000_core_p60_more_ways_in.sql": {
+      "name": "20261221100000 Core P60 More Ways In tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261222100000_visitor_preapproval_share.sql": {
+      "name": "20261222100000 Visitor Preapproval Share tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261223100000_core_gate_contacts.sql": {
+      "name": "20261223100000 Core Gate Contacts tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261224110000_core_error_problem_label.sql": {
+      "name": "20261224110000 Core Error Problem Label tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225100000_core_p61_demo_foundation.sql": {
+      "name": "20261225100000 Core P61 Demo Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225110000_core_p61_demo_seed_base.sql": {
+      "name": "20261225110000 Core P61 Demo Seed Base tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225111000_core_p61_demo_seed_mvp.sql": {
+      "name": "20261225111000 Core P61 Demo Seed Mvp tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225112000_core_p61_demo_seed_operations.sql": {
+      "name": "20261225112000 Core P61 Demo Seed Operations tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225113000_core_p61_demo_seed_extended.sql": {
+      "name": "20261225113000 Core P61 Demo Seed Extended tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225114000_core_p61_demo_seed_governance.sql": {
+      "name": "20261225114000 Core P61 Demo Seed Governance tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225115000_core_p61_demo_seed_specialist.sql": {
+      "name": "20261225115000 Core P61 Demo Seed Specialist tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225120000_core_p61_demo_reset.sql": {
+      "name": "20261225120000 Core P61 Demo Reset tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225121000_core_p61_demo_try_as.sql": {
+      "name": "20261225121000 Core P61 Demo Try As tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261225122000_core_p61_demo_schedule.sql": {
+      "name": "20261225122000 Core P61 Demo Schedule tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226100000_core_p61_testdb_cleanup.sql": {
+      "name": "20261226100000 Core P61 Testdb Cleanup tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226101000_core_p61_testdb_cleanup_safe_update.sql": {
+      "name": "20261226101000 Core P61 Testdb Cleanup Safe Update tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226102000_core_p61_testdb_cleanup_safe_delete.sql": {
+      "name": "20261226102000 Core P61 Testdb Cleanup Safe Delete tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226103000_core_p61_demo_seed_billing_reconciliation.sql": {
+      "name": "20261226103000 Core P61 Demo Seed Billing Reconciliation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226104000_core_p61_demo_auth_identities.sql": {
+      "name": "20261226104000 Core P61 Demo Auth Identities tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226105000_core_p61_demo_auth_shape.sql": {
+      "name": "20261226105000 Core P61 Demo Auth Shape tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226110000_core_p61_demo_auth_string_defaults.sql": {
+      "name": "20261226110000 Core P61 Demo Auth String Defaults tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226111000_core_p61_demo_identity_timestamp.sql": {
+      "name": "20261226111000 Core P61 Demo Identity Timestamp tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226112000_core_p61_demo_metering_photo_repair.sql": {
+      "name": "20261226112000 Core P61 Demo Metering Photo Repair tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261226113000_core_p61_demo_private_document.sql": {
+      "name": "20261226113000 Core P61 Demo Private Document tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261228100000_core_p65_support_tickets.sql": {
+      "name": "20261228100000 Core P65 Support Tickets tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261229100000_billing_uat_consistency.sql": {
+      "name": "20261229100000 Billing Uat Consistency tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230100000_core_p68_enquiry_plan.sql": {
+      "name": "20261230100000 Core P68 Enquiry Plan tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230110000_core_p67_uat_findings.sql": {
+      "name": "20261230110000 Core P67 Uat Findings tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230120000_core_p68_demo_plans.sql": {
+      "name": "20261230120000 Core P68 Demo Plans tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230130000_staff_p67_gate_seed.sql": {
+      "name": "20261230130000 Staff P67 Gate Seed tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230140000_visitor_preapproval_timing.sql": {
+      "name": "20261230140000 Visitor Preapproval Timing tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230150000_core_p67_complete_demo_evidence.sql": {
+      "name": "20261230150000 Core P67 Complete Demo Evidence tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230160000_meeting_preserve_demo_reset_guard.sql": {
+      "name": "20261230160000 Meeting Preserve Demo Reset Guard tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    }
+  }
+}

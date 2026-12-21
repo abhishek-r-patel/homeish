@@ -6,9 +6,12 @@ import {
   getVendorBills,
   getVendorContracts,
   getVendorStaffDayChecks,
+  getVendorAttendanceComparisons,
   getVendorSummary,
 } from '../server/register-operations';
 import { getVendorDetail } from '../server/vendor-operations';
+import { getVendorInvoiceReview } from '../server/invoice-matching';
+import { getVendorSupplierReview } from '../server/supplier-review';
 import {
   getVendorWorkspace,
   getVendorWorkOrders,
@@ -68,14 +71,39 @@ async function loadRegister<T>(
 async function loadRegisters(
   scope: VendorRegisterScope,
 ): Promise<VendorRegisterLoads> {
-  const [summary, contracts, checks, workOrders, bills] = await Promise.all([
+  const [
+    summary,
+    contracts,
+    checks,
+    workOrders,
+    bills,
+    invoiceReview,
+    supplierReview,
+  ] = await Promise.all([
     loadRegister(() => getVendorSummary(scope)),
     loadRegister(() => getVendorContracts(scope)),
     loadRegister(() => getVendorStaffDayChecks(scope)),
     loadRegister(() => getVendorWorkOrders(scope)),
     loadRegister(() => getVendorBills(scope)),
+    loadRegister(() => getVendorInvoiceReview()),
+    loadRegister(() => getVendorSupplierReview()),
   ]);
-  return { summary, contracts, checks, workOrders, bills };
+  const attendanceComparisons =
+    checks.ok && checks.data.can_manage
+      ? await loadRegister(() =>
+          getVendorAttendanceComparisons(checks.data.checks),
+        )
+      : { ok: false as const, message: 'Administrator access is required.' };
+  return {
+    summary,
+    contracts,
+    checks,
+    workOrders,
+    bills,
+    attendanceComparisons,
+    invoiceReview,
+    supplierReview,
+  };
 }
 
 export async function VendorIndexPage() {

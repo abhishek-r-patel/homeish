@@ -16,6 +16,7 @@ import {
 import type {
   VendorBill,
   VendorBills,
+  VendorWorkOrders,
 } from '@/modules/vendor/schemas/register-read-models';
 import { paiseToRupeesInput } from '@/modules/vendor/server/presentation';
 import { useId } from 'react';
@@ -32,6 +33,9 @@ import {
 } from './register-shared';
 import type { VendorActions } from './shared';
 import { readRupees } from './workspace-forms';
+import { VendorInvoiceSplits } from './invoice-splits';
+import type { VendorWorkOrder } from '@/modules/vendor/schemas/register-read-models';
+import type { VendorInvoiceReview } from '@/modules/vendor/schemas/invoice-match';
 
 function BillForm({
   bill,
@@ -162,11 +166,15 @@ function BillItem({
   data,
   scoped,
   actions,
+  workOrders,
+  invoiceReview,
 }: {
   bill: VendorBill;
   data: VendorBills;
   scoped: boolean;
   actions: VendorActions;
+  workOrders: VendorWorkOrder[];
+  invoiceReview: VendorInvoiceReview;
 }) {
   const { t, money, date } = useVendorPresentation();
   const id = useId();
@@ -253,6 +261,12 @@ function BillItem({
                   </ModuleActionForm>
                 </MoreForm>
               ) : null}
+              <VendorInvoiceSplits
+                bill={bill}
+                workOrders={workOrders}
+                review={invoiceReview}
+                actions={actions}
+              />
             </li>
           ))}
         </ul>
@@ -312,11 +326,15 @@ export function BillsView({
   vendors,
   vendorId,
   actions,
+  workOrders,
+  invoiceReview,
 }: {
   load: RegisterLoad<VendorBills>;
   vendors?: VendorOption[];
   vendorId?: string;
   actions: VendorActions;
+  workOrders: RegisterLoad<VendorWorkOrders>;
+  invoiceReview: RegisterLoad<VendorInvoiceReview>;
 }) {
   const { t } = useVendorPresentation();
   const title = t('Bills owed');
@@ -350,6 +368,14 @@ export function BillsView({
                     data={load.data}
                     scoped={Boolean(vendorId)}
                     actions={actions}
+                    workOrders={
+                      workOrders.ok ? workOrders.data.work_orders : []
+                    }
+                    invoiceReview={
+                      invoiceReview.ok
+                        ? invoiceReview.data
+                        : { can_manage: false, splits: [], reviews: [] }
+                    }
                   />
                 ))}
               </ul>

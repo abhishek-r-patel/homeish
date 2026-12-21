@@ -6,8 +6,7 @@ and the checklist for the first live society. Day-to-day monitoring, backups,
 incidents and society onboarding are in [OPERATIONS.md](./OPERATIONS.md).
 Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 
-| Status | Production on `homeish-live` and the public demo on `homeish-demo`; `homeish-testdb` is paused after the 2026-12-09 P67/P68 beta and live-migration verification |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+See the [implementation plan](./IMPLEMENTATION_PLAN.md#overview-connected) for phase status. A beta deployment does not release features to production or establish owner acceptance.
 
 ## 1. Environments
 
@@ -19,7 +18,9 @@ Hosting decisions are in [ARCHITECTURE.md](./ARCHITECTURE.md) Section 16.
 | Beta demo   | `beta-homeish` | `beta`     | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
 | Public demo | `demo-homeish` | `main`     | `homeish-demo`                         | `staging`             | `demo`           | Synthetic, resettable        |
 
-**Opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project. `homeish-testdb` was resumed on 2026-12-09 for P67/P68, then paused again after the live migration and main release; live and public demo remain active. CI is independent because it uses its own PostgreSQL.
+**Public demo opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project.
+
+**Beta/TestDB evidence.** P69–P71 reached beta through PR #44 on 2026-12-18. TestDB was unavailable at merge; the owner resumed it and approved 31 forward migrations. Types matched at that point. This was an exception, not the release sequence. P72–P80 followed through PR #45: all required checks passed, 292/292 migration versions matched, the 13 integrity checks reported no violations and beta health passed. PR #46 recorded the status. This does not establish a later hosted type comparison, signed-in walkthrough, owner acceptance or production release.
 
 **Demo setup (PRD D-97, ARCHITECTURE AD-15; P61):** two demos, each holding only one database's keys:
 
@@ -31,13 +32,13 @@ Merging to `beta` updates beta and the beta demo; merging to `main` updates the 
 **Addresses (checked 2026-11-25):** Vercel refuses new nested free addresses (`demo.homeish.vercel.app` and `beta.demo-homeish.vercel.app` were both refused, even on the owning project), so every address is a flat `-homeish.vercel.app` name until a custom domain exists. Societies get `<slug>-homeish.vercel.app`, claimed in the `homeish` project when the society is onboarded (OPERATIONS "Society onboarding"). Already claimed:
 
 - `demo-homeish.vercel.app` on `demo-homeish`, serving the public demo since 2026-12-08;
-- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Production environment. It passed hosted UAT before TestDB was paused; beta/demo pages need TestDB resumed before signed-in use. Beta's own address is unchanged.
+- `demo-beta-homeish.vercel.app` on `beta-homeish`, connected to the Vercel Production environment. Signed-in use requires an available TestDB; its availability alone does not verify the beta demo journeys.
 
 The owner approved claiming `maplewood-homeish.vercel.app`; it is attached to `homeish`. P61.4's flat-host routing is released, but the address remains disabled until onboarding is separately approved.
 
 The owner approved Mumbai for all Homeish server-side functions; `vercel.json` sets `regions: ["bom1"]`. Vercel applies this setting on deployment; verify the function region in Vercel if diagnosing a region issue. Static assets remain on Vercel's global network. All three Supabase projects are in South Asia/Mumbai (`ap-south-1`); create any future Homeish Supabase project in that region too. Supabase does not support changing an existing project's region in place.
 
-If the organisation remains on a plan that permits only two active databases, use the rotation described in OPERATIONS and update this environment status whenever a project is paused or resumed. On 2026-12-09 the owner resumed live/demo for the main promotion and paused TestDB after verification. Upgrading to Supabase Pro is a billing decision; project addresses and keys do not otherwise change.
+If the current Supabase plan limits active projects, coordinate project availability with the owner before beta UAT and update the status above when it changes.
 
 Rules that never change:
 
@@ -89,14 +90,110 @@ when every shard passes.
    suites instead when CI is unavailable or the change touches
    `scripts/test-integration-local.ps1` or `playwright.config.ts`.
 
+   P79 requires the four transition migrations in order. Keep the new writers
+   disabled until the additive schema and compatible readers are available.
+   A rollback forward-fix may stop new reviews, record-only reports or renewals;
+   it must retain existing cases, named follow-ups, certificates, agreements and
+   the original move and ownership controls. Never replace that rollback with a
+   Core ownership or occupancy write.
+
+   **P81–P89 are not hosted.** P81–P86 local verification is complete;
+   P81–P89 completion is verified locally. No hosted migration, owner acceptance or promotion is implied; earlier focused passes are not a release gate.
+   Reproduce the [reported shared checks](./IMPLEMENTATION_PLAN.md#completion)
+   on disposable PostgreSQL, complete affected workflows and record the
+   [phase exit checks](./IMPLEMENTATION_PLAN.md#completion-close). Do not
+   infer permission for a hosted migration from a local result.
+
+   **P81 local verification complete, not hosted:** apply the [five original migrations](./IMPLEMENTATION_PLAN.md#p81),
+   the committee review fix and the later gap-reassignment migration in order before readers, review
+   controls, writes, reminders and downloads. Verify the
+   default-off review switch, both reviewer paths, manual access removal and
+   ZIP failure with individual retry. Local disposable PostgreSQL and focused
+   browser checks passed. Beta/TestDB, hosted migration and owner UAT remain
+   separate. On failure pause affected writes/downloads and preserve revocation,
+   live source checks, history and manual role controls.
+
+   **P82 local verification complete, not hosted:** its migrations backfill existing reservations and route every booking
+   through shared locks before enabling opt-in shared capacity or hire. Verify
+   concurrent last-seat, explicit household replacement consent at the original
+   fee and deposit, approval and replan recovery. Pause new requests on
+   failure; never revert to an exclusive-only writer over shared reservations.
+   Keep returns, credits, disputes and outstanding refunds available. Focused
+   disposable PostgreSQL and isolated-port browser checks passed for
+   accessibility search, affected linked/standalone stock, explicit
+   replacement decisions, repeated incidents and the final-item race.
+
+   **P83 local verification complete, not hosted:** verify role-scoped entry, 500-row
+   imports and seasonal reminders on disposable data before enabling any write
+   path. Stop new imports and follow-ups on failure; preserve reviewed readings,
+   existing utility billing and all evidence. The four additive migrations are
+   not applied to beta/TestDB by the local build. Focused disposable
+   PostgreSQL and isolated-port browser checks cover exact direct/review/import
+   transitions, one notice per breach, reset baselines, assignment loss and
+   dated unsaved supply scenarios.
+
+   **P84 local verification complete, not hosted:** verify the P82 programme reservation,
+   historical RSVP credits and Accounts fund boundaries before accepting campaign
+   money. If necessary stop new collections and publication; keep refunds, source
+   history, published statements and existing RSVP rights. No P84 migration is
+   applied to beta/TestDB by the local build. Focused disposable PostgreSQL and
+   isolated-port browser checks cover sponsorship consent, recognition
+   withdrawal, Accounts-off retry, private acknowledgement, receipt races,
+   ticket caps and reversal reopening.
+
+   **P85 local verification complete, not hosted:** require the P82 reservation,
+   stock and alert contracts. Disposable PostgreSQL covers suspension, session
+   changes, duplicate receipt links, reversal after statement adjustment and
+   superseded disputes; focused browser checks cover manager-only lifecycle,
+   preview, receipt and dispute controls. Pause new enrolment or statements on
+   error, retaining credits, existing sessions and paid history. Six programme
+   migrations and the private statement endpoint are not hosted by the local
+   build.
+
+   **P86 local verification complete, not hosted:** inventory/preview and P81
+   archive handling remain prerequisites for society packages. Disposable
+   PostgreSQL covers two-society isolation, concurrent holds, threshold
+   deduplication, stale inventory, replayed receipts and byte-bounded releases;
+   focused browser checks cover resident/admin journeys. On failure stop affected
+   releases or unsafe removal claims. Never revert to cleanup that ignores
+   active holds. No P86 migration is hosted by the local build.
+
+   Verify P86 self-service downloads with fresh admin authentication, accurate
+   cutoff, other-admin notices, source and finished ZIP limits and revoked access.
+
+   **P88 local build, not hosted:** the private case component
+   (P86.10–10c) can precede unrelated exports. Before P88 verify nominee isolation
+   and [P89.1a–1f](./IMPLEMENTATION_PLAN.md#p89-residence) without Directory or
+   gate reports. Never infer existing declarations or owner residence. Check
+   self-confirmation notices, disputed access and independent tenant access.
+   If a check fails, stop dependent disclosures, not challenges or revocation.
+   Preview existing opt-outs locally, then ship restrictive reads and old
+   client protections before enabling P88 views across enabled directories.
+   On failure suspend affected listings, never restore wider contact access.
+
+   **P89 local verification complete, not hosted:** disposable PostgreSQL and
+   focused browser checks cover self-confirmation, adult and occupancy
+   invalidation, primary-tenant delegation, 101-row stable paging, local 7/30/90
+   comparisons, category/guard breakdowns and immutable 31-day CSV replay.
+   Before hosted release compare synthetic source counts and unknown movements.
+   Pause broken reporting or sharing without stopping ordinary gate operations.
+
+   **P87 local build, not hosted:** deploy checks before controls, initially off.
+   Verify linked visitor/helper admission, parcel desk policy, reviewed extensions, overlapping trips,
+   occupancy changes, disabled services and exact gate boundaries without the
+   daily job. Stop new scheduling on faults, preserve active restrictions,
+   return and checkout, and fix forward. No hosted action is authorised here.
+
    Stop the local testdb dev server first and load `.env.example` values for
    Playwright, as CI does (`cp .env.example .env.local`). Push only the feature
    branch, then open a pull request to `beta`. Feature-branch pushes do not run
    CI.
 
-2. **Beta.** Merge only when the PR's checks (including checks, database, e2e,
-   CodeQL and `release-path`) pass. The beta ruleset requires these checks to
-   be up to date with `beta` before merging. After merge, CodeQL runs on the
+2. **Beta checks and migrations.** Wait for checks, database, e2e, CodeQL
+   and `release-path` on the latest commit, up to date with `beta`. If a
+   migration is needed, obtain approval, apply it to `homeish-testdb` and
+   verify parity, types and integrity (Section 3) before merging.
+3. **Beta deployment.** Merge the approved PR. After merge, CodeQL runs on the
    beta push, but the full CI suite does not repeat; Vercel builds
    `beta-homeish`. Vercel does not wait for CI, so treat a beta release as
    accepted only when all required PR checks are green **and** the beta checks
@@ -105,8 +202,6 @@ when every shard passes.
    `git merge-base --is-ancestor origin/beta origin/<feature-branch>` succeeds
    before starting more feature work. That keeps every beta commit present in
    the feature branch and leaves feature ahead of beta for the next change.
-3. **Database changes for beta** are applied to `homeish-testdb` before or with
-   the beta push (Section 3).
 4. **Production.** After the owner separately approves promotion, open a pull
    request from verified `beta` to `main`. Wait for all required checks,
    including `release-path`. Vercel builds `homeish` and `demo-homeish`.
@@ -133,7 +228,7 @@ flowchart TD
     F -->|any check fails| G[Read the failing shard log,<br/>rerun that file locally]
     G --> A
     F -->|all green| H{Migration in<br/>this change?}
-    H -->|yes, owner approves| I[testdb: db:list, db:push,<br/>db:types:check]
+    H -->|yes, owner approves| I[testdb: db:list, db:push, db:list,<br/>db:types:check, integrity:check:testdb]
     I -->|fails| J[Stop and report;<br/>fix forward with a new migration]
     H -->|no| K[Merge PR to beta]
     I -->|pass| K
@@ -157,21 +252,105 @@ flowchart TD
 Until CI is green on the latest PR commit, report a change as "focused checks
 passed; full suite pending in CI", not as verified.
 
+### 2.2 Standard release sequence
+
+Owner-set procedure for every release (2026-12-22). Skip a step only when it is
+already completed and verified for the same commit and migration set. On any
+failure, stop and report the root cause before retrying.
+
+**Stage 1 – Beta**
+
+1. All required PR checks pass on the latest commit (§2.1).
+2. Apply all pending migrations to `homeish-testdb` (§3 testdb column).
+3. Merge the feature branch into `beta` and verify the deployment.
+4. Refresh the synthetic seed data in `homeish-testdb`:
+   `node scripts/with-env.mjs testdb node --use-system-ca scripts/demo-reset.mjs`
+   (dry run), then the same command with `--apply`.
+5. Verify database integrity (`npm run integrity:check:testdb`) and application
+   health (§6).
+
+**Stage 2 – Production preparation**
+
+1. Apply all pending migrations to `homeish-demo`:
+   `node scripts/with-env.mjs demo node scripts/db.mjs push --yes`.
+2. Verify migration parity (`db.mjs list` through the `testdb` and `demo`
+   profiles shows every repository migration applied and none extra) and
+   demo integrity (`node scripts/with-env.mjs demo node scripts/integrity-check.mjs`).
+3. Stop and tell the owner the release is ready for the `homeish-live`
+   migration.
+4. Wait for the owner to resume `homeish-live` in Supabase (rotating another
+   project under the free-plan active-project limit, AD-14) and confirm.
+5. Verify the production backup (§3 live column), then apply all pending
+   migrations to `homeish-live` only through the **Live Migrate** workflow.
+6. Verify production database integrity (the workflow's read-only checks).
+
+**Stage 3 – Main release**
+
+1. Merge `beta` into `main` through a pull request after all required checks
+   pass.
+2. Verify both the production (`homeish`) and public demo (`demo-homeish`)
+   deployments (§6).
+3. Refresh the synthetic seed data in `homeish-demo`:
+   `node scripts/with-env.mjs demo node --use-system-ca scripts/demo-reset.mjs --confirm-demo`
+   (dry run), then the same command with `--apply`.
+4. Verify application health, database integrity and synthetic data coverage
+   (both demo societies present with their expected flats and modules).
+5. Confirm that `beta`, `main` and the feature branch are in sync and that
+   every hosted database lists the same migrations as the repository.
+
+**Permanent rules**
+
+- `homeish-testdb` and `homeish-demo`: migrations and synthetic seed data.
+- `homeish-live`: migrations only. Never seed, reset, overwrite or delete
+  existing live society data as part of a release.
+- Always migrate a database before deploying application code that depends on
+  those migrations.
+
 ## 3. Database migrations
 
 Migrations live in `supabase/migrations`, are forward-only, and are never edited
 after they reach a hosted project (DATABASE Section 14).
 
+P70's custody migrations are additive and default off. Applying them to a
+database does not clear legacy desk stock or activate custody. A named admin
+must pass the per-society zero-stock/open-case preflight; hosted migration,
+activation, demo refresh and production reset remain separate approved actions.
+
+P71A's migrations extend Staff and Vendor without adding a module. Staff
+scheduling uses the existing Staff module switch and stores the first day of
+the next local month when it first calculates a society's shift cutoff. P71B's
+`20270101110000_service_request_rechecks.sql` and
+`20270101111000_core_duty_reinspection.sql` are additive: they retain the
+existing point/day records, create unresolved-issue and recheck history, and
+gate only inspection-linked Duties. Both sets of migrations are applied to
+TestDB. This did not include a demo refresh or manual activation of a Duties
+connection, and does not authorise a live migration.
+
+P72's migrations are on TestDB. The `2027010209*` files add notice versions, acknowledgements,
+suggestions and review, poll advisory responses and SOS readiness checks;
+`20270102100000_notice_communication_totals.sql` preserves the existing
+Communication read while adding aggregate totals. Production rollout
+requires separate approval. Apply the notice intake
+schemas before P72 code, retain the old public notice/SOS RPC signatures and
+regenerate types from the migrated schema. Do not apply or publish a subset of
+the acknowledgement, reminder and cleanup chain.
+
+P73's migrations are on TestDB. Fixed-plan, stop, attempt, incident and fulfilment
+migrations are additive and preserve the legacy last-visit branch. A future
+hosted rollout must apply the P73 files in timestamp order before compatible
+code; do not enable a fixed plan through old `amc_schedule_save` after the new
+schema exists. Regenerate types, then deploy readers and writers together.
+
 The table below is for normal releases to a database that already holds the
 schema. An empty database is set up with the fresh install below instead.
 
-| Step | testdb (beta)                                                             | homeish-live (production)                                                                     |
-| ---- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| 1    | The PR's `database` check is green on the latest commit (all four shards) | Same commit already applied to testdb and verified on beta                                    |
-| 2    | `npm run db:list` to see pending migrations                               | Take a fresh backup and confirm the last nightly off-site copy (once live holds society data) |
-| 3    | `npm run db:push` (add `-- --yes` only in agent mode, after approval)     | Run the **Live Migrate** workflow from `beta` (below)                                         |
-| 4    | Merge the approved pull request to `beta`                                 | Merge the approved `beta` → `main` pull request                                               |
-| 5    | `npm run db:types:check` stays clean                                      | The workflow's integrity checks pass; check `/api/health`                                     |
+| Step | testdb (beta)                                                                                                            | homeish-live (production)                                                                          |
+| ---- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| 1    | All required PR checks green and current (§2.1), including all database and e2e shards                                   | Verified beta commit, separate promotion approval and all required `beta` → `main` PR checks green |
+| 2    | With owner approval, `npm run db:list` to review pending migrations                                                      | Take a fresh backup and confirm the last nightly off-site copy (once live holds society data)      |
+| 3    | Apply approved migrations only: `npm run db:push` (add `-- --yes` only in agent mode, after approval)                    | Run the approved **Live Migrate** workflow from `beta` (below)                                     |
+| 4    | Check parity with `npm run db:list`, then `npm run db:types:check` and `npm run integrity:check:testdb`; stop on failure | Confirm the workflow's migration and integrity checks passed                                       |
+| 5    | Merge the approved PR to `beta`, then verify deployment and §6                                                           | Merge the approved `beta` → `main` PR, then verify both deployments and §6                         |
 
 Order matters: **migrate first, then deploy code.** Every migration must keep
 the previous app build working (expand/contract): add tables, columns and new
@@ -444,3 +623,19 @@ Do these in order. Each needs the owner; nothing here is automated. The [feature
 - [ ] Enable modules one at a time (visitor, delivery, billing, requests), each
       after its UAT passes.
 - [ ] Onboard the admin; review errors daily for the first two weeks.
+
+## 8. P77 future-rate rollout
+
+P77 is on beta/TestDB. Apply the five forward P77 migrations before the
+matching code in a separately approved production rollout. Keep the
+old Billing calculation callable while readers are compatible. Enable nothing
+automatically: administrators must still save a comparison, record outside
+approval, prepare exact future mappings, record full communication coverage and
+manually generate each bill.
+
+Before enabling the writer paths, verify generated database types, replay the
+migrations on disposable PostgreSQL and run the P77 financial and browser
+examples in [UAT_SCRIPT.md](./UAT_SCRIPT.md). On failure, stop only new
+comparison, transfer, communication or scheduled-generation writes with a
+forward fix. Retain approved inputs, issued-bill links and explicit return
+history; never rerun an old calculator as a silent fallback.

@@ -1,0 +1,164 @@
+{
+  "files": {
+    "tests/integration/database-fresh-install.test.ts": {
+      "name": "Database Fresh Install.test tests",
+      "description": "Checks the behavior of Database Fresh Install Test."
+    },
+    "tests/integration/database-gate-briefing.test.ts": {
+      "name": "Database Gate Briefing.test tests",
+      "description": "Checks the behavior of Database Gate Briefing Test."
+    },
+    "tests/integration/database-gate-contacts.test.ts": {
+      "name": "Database Gate Contacts.test tests",
+      "description": "Checks the behavior of Database Gate Contacts Test."
+    },
+    "tests/integration/database-guards.test.ts": {
+      "name": "Database Guards.test tests",
+      "description": "Checks the behavior of Database Guards Test."
+    },
+    "tests/integration/database-home-services.test.ts": {
+      "name": "Database Home Services.test tests",
+      "description": "Checks the behavior of Database Home Services Test."
+    },
+    "tests/integration/database-housekeeping.test.ts": {
+      "name": "Database Housekeeping.test tests",
+      "description": "Checks the behavior of Database Housekeeping Test."
+    },
+    "tests/integration/database-india-time.test.ts": {
+      "name": "Database India Time.test tests",
+      "description": "Checks the behavior of Database India Time Test."
+    },
+    "tests/integration/database-inspection-rechecks.test.ts": {
+      "name": "Database Inspection Rechecks.test tests",
+      "description": "Checks the behavior of Database Inspection Rechecks Test."
+    },
+    "tests/integration/database-integrity-check.test.ts": {
+      "name": "Database Integrity Check.test tests",
+      "description": "Checks the behavior of Database Integrity Check Test."
+    },
+    "tests/integration/database-language.test.ts": {
+      "name": "Database Language.test tests",
+      "description": "Checks the behavior of Database Language Test."
+    },
+    "tests/integration/database-maintenance-scenarios.test.ts": {
+      "name": "Database Maintenance Scenarios.test tests",
+      "description": "Checks the behavior of Database Maintenance Scenarios Test."
+    },
+    "tests/integration/database-major-works-audits.test.ts": {
+      "name": "Database Major Works Audits.test tests",
+      "description": "Checks the behavior of Database Major Works Audits Test."
+    },
+    "tests/integration/database-major-works-consent.test.ts": {
+      "name": "Database Major Works Consent.test tests",
+      "description": "Checks the behavior of Database Major Works Consent Test."
+    },
+    "tests/integration/database-major-works-projects.test.ts": {
+      "name": "Database Major Works Projects.test tests",
+      "description": "Checks the behavior of Database Major Works Projects Test."
+    },
+    "tests/integration/database-major-works-proposals.test.ts": {
+      "name": "Database Major Works Proposals.test tests",
+      "description": "Checks the behavior of Database Major Works Proposals Test."
+    },
+    "tests/integration/database-major-works-scenarios.test.ts": {
+      "name": "Database Major Works Scenarios.test tests",
+      "description": "Checks the behavior of Database Major Works Scenarios Test."
+    },
+    "tests/integration/database-major-works-scoring.test.ts": {
+      "name": "Database Major Works Scoring.test tests",
+      "description": "Checks the behavior of Database Major Works Scoring Test."
+    },
+    "tests/integration/database-meeting-agenda.test.ts": {
+      "name": "Database Meeting Agenda.test tests",
+      "description": "Checks the behavior of Database Meeting Agenda Test."
+    },
+    "tests/integration/database-meeting-attendance.test.ts": {
+      "name": "Database Meeting Attendance.test tests",
+      "description": "Checks the behavior of Database Meeting Attendance Test."
+    },
+    "tests/integration/database-meeting-foundation.test.ts": {
+      "name": "Database Meeting Foundation.test tests",
+      "description": "Checks the behavior of Database Meeting Foundation Test."
+    },
+    "tests/integration/database-meeting-governance-summary.test.ts": {
+      "name": "Database Meeting Governance Summary.test tests",
+      "description": "Checks the behavior of Database Meeting Governance Summary Test."
+    },
+    "tests/integration/database-meeting-lifecycle.test.ts": {
+      "name": "Database Meeting Lifecycle.test tests",
+      "description": "Checks the behavior of Database Meeting Lifecycle Test."
+    },
+    "tests/integration/database-meeting-minutes-actions.test.ts": {
+      "name": "Database Meeting Minutes Actions.test tests",
+      "description": "Checks the behavior of Database Meeting Minutes Actions Test."
+    },
+    "tests/integration/database-meeting-resolutions.test.ts": {
+      "name": "Database Meeting Resolutions.test tests",
+      "description": "Checks the behavior of Database Meeting Resolutions Test."
+    },
+    "tests/integration/database-members-and-occupants.test.ts": {
+      "name": "Database Members And Occupants.test tests",
+      "description": "Checks the behavior of Database Members And Occupants Test."
+    },
+    "tests/integration/database-memberships.test.ts": {
+      "name": "Database Memberships.test tests",
+      "description": "Checks the behavior of Database Memberships Test."
+    },
+    "tests/integration/database-metering.test.ts": {
+      "name": "Database Metering.test tests",
+      "description": "Checks the behavior of Database Metering Test."
+    },
+    "tests/integration/database-notice-acknowledgements.test.ts": {
+      "name": "Database Notice Acknowledgements.test tests",
+      "description": "Checks the behavior of Database Notice Acknowledgements Test."
+    },
+    "tests/integration/database-notice-suggestions.test.ts": {
+      "name": "Database Notice Suggestions.test tests",
+      "description": "Checks the behavior of Database Notice Suggestions Test."
+    },
+    "tests/integration/database-notices.test.ts": {
+      "name": "Database Notices.test tests",
+      "description": "Checks the behavior of Database Notices Test."
+    },
+    "tests/integration/database-notifications.test.ts": {
+      "name": "Database Notifications.test tests",
+      "description": "Checks the behavior of Database Notifications Test."
+    },
+    "tests/integration/database-official-cases.test.ts": {
+      "name": "Database Official Cases.test tests",
+      "description": "Checks the behavior of Database Official Cases Test."
+    },
+    "tests/integration/database-operational.test.ts": {
+      "name": "Database Operational.test tests",
+      "description": "Checks the behavior of Database Operational Test."
+    },
+    "tests/integration/database-ownership-comparison.test.ts": {
+      "name": "Database Ownership Comparison.test tests",
+      "description": "Checks the behavior of Database Ownership Comparison Test."
+    },
+    "tests/integration/database-p54-workspace.test.ts": {
+      "name": "Database P54 Workspace.test tests",
+      "description": "Checks the behavior of Database P54 Workspace Test."
+    },
+    "tests/integration/database-p55-workspace.test.ts": {
+      "name": "Database P55 Workspace.test tests",
+      "description": "Checks the behavior of Database P55 Workspace Test."
+    },
+    "tests/integration/database-p56-workspace.test.ts": {
+      "name": "Database P56 Workspace.test tests",
+      "description": "Checks the behavior of Database P56 Workspace Test."
+    },
+    "tests/integration/database-p57-website.test.ts": {
+      "name": "Database P57 Website.test tests",
+      "description": "Checks the behavior of Database P57 Website Test."
+    },
+    "tests/integration/database-p59-history.test.ts": {
+      "name": "Database P59 History.test tests",
+      "description": "Checks the behavior of Database P59 History Test."
+    },
+    "tests/integration/database-p60-more-ways.test.ts": {
+      "name": "Database P60 More Ways.test tests",
+      "description": "Checks the behavior of Database P60 More Ways Test."
+    }
+  }
+}

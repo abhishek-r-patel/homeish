@@ -6,7 +6,126 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-The [P69–P86 acceptance scenarios](./IMPLEMENTATION_PLAN.md#overview-connected) are proposals, not steps in this script or evidence from P67. Add each selected journey here only after its scope is approved and it is available to test. Keep prior results separate from new runs.
+[P69–P80 are on beta/TestDB](./IMPLEMENTATION_PLAN.md#overview-connected), not on production. P67 acceptance does not cover these additions. P81–P89 are verified locally; no connected workflow completion row remains open. Do not start owner beta walkthroughs until separately hosted.
+
+## Future connected workflows
+
+**Planning/local examples only — all Not run.** These are not part of the beta walkthrough below. Follow the [dependency order](./IMPLEMENTATION_PLAN.md#overview-connected) after each separately approved build and rollout.
+
+**Additional completion scenarios — owner results: Not run.** Use separate synthetic accounts. Refresh after each save and verify what a different role can see.
+
+- **Committee and facilities:** edit an existing term without creating a duplicate. Replace a vacant post with an acting then permanent holder. Reject a stale edit. For damaged equipment, ignore the offer first, then accept at the original fee and deposit. A competing acceptance must refresh, not charge. Try replan and cancellation separately.
+- **Utilities:** at 5% tolerance, compare 600 expected with 550 measured. Confirm one admin notice, none on retry, then another only after recovery and a fresh breach.
+- **Campaign and hire:** reconcile ₹15,000 donated + ₹10,000 sponsored + ₹5,000 proven tickets − ₹24,000 spent − ₹1,000 refunded to ₹5,000 restricted. Withdraw public recognition without changing receipts. In venue hire, resolve future sessions before suspension and check a disputed amount is not overdue.
+- **Privacy and Directory:** extend a 90-day hold once, reject day 181. Verify a multi-part export offline; a changed file blocks receipt. Use dated fixtures for an unanswered day-30 review and a failed private notice. Neither reveals a protected name.
+- **Gate history and Away:** find a record beyond the first 100. Compare gate/category charts with text and exclude shared dates from resident totals. Extend 90 continuous days only after another resident review; no renewed passes. With Directory off, claim a private invitation and confirm that hours appear only after the requesting household confirms the neighbour and flat. Let a helper prompt expire; original hours still apply.
+
+| Phase     | Synthetic example and expected result                                                                                                                                                                                                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P81       | Replace a treasurer who also holds another post. Only the treasurer's management role follows the post through manual assignment. An invitation cannot replace confirmed admin access.                                                                                                                        |
+| P82       | Skip one of eight Saturdays, move a second and cancel a third. A stale move keeps the original booking. Only the cancelled date receives the applicable fee credit; deposits remain separate.                                                                                                                 |
+| P83       | Preview 197 valid readings and three errors. Nothing saves until corrected; confirm once, retry and see 200 records, not 400 or a bill.                                                                                                                                                                       |
+| P84       | Record a pledge, verified donation and mixed ticket payment. Only proven amounts count once. A reversal reopens review; committee totals omit donor details.                                                                                                                                                  |
+| P85       | With 8 residents in 12 seats, verify no outside guests by default. Set a limit of 2 in the fixture; reject a third guest. Confirm a deposit does not pay rent.                                                                                                                                                |
+| P86       | Remove a nominee's role during a review: the open case becomes inaccessible. Separately obtain a self-service society copy, check omissions, other-admin notice and revoked download.                                                                                                                         |
+| P89.1a–1f | With Directory off, declare adulthood in Profile. Self-confirm residence at A-101; check notices, challenge and resolve. July evidence verified in December allows July onward; without it only from confirmation. B-202's tenant blocks owner-resident access, not Off-site status.                          |
+| P88       | Compare a protected flat, verified vacancy and an unregistered household. Check one hidden row, no search or vehicle disclosure, immediate protection and a paused removal during an objection.                                                                                                               |
+| P89       | Deny a helper at A and admit at B. Check each flat sees only its outcome. Delegate sharing to an off-site owner without browsing rights, then withdraw during a read. Resolution of an owner dispute must not revive a share.                                                                                 |
+| P87       | Review 45 + 45 touching days, then require a separate extension for day 91. Edit one or all future dates, claim a private neighbour invitation without seeing hours, and confirm a Keep/Block pass plus Wait/Return delivery. Return all active plans and check no permission revives after module re-enable. |
+| P87–P89   | Share with the only declared adult. A continuing adult declares later and can revoke. Withdraw the recipient's declaration and check adult-only listing, earlier access and caretaker permissions stop. Re-declaration restores no grants.                                                                    |
+
+## Connected workflows: owner walkthrough on beta
+
+Use approved synthetic accounts and fixtures only, with the applicable module and society settings. If a role, example or activation is unavailable, leave the check **Not run** and record why. Do not enable a module, change shared settings, reset data or run a job just to complete this list. Record the date, role and evidence separately from local tests.
+
+| Phase | Try this                                                                                                                                   | Expected result                                                                                                                                                 | Owner result |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| P69   | Assign a duty needing review, submit evidence and request rework. Resubmit for independent review.                                         | Both attempts remain; the performer cannot accept their own work.                                                                                               | Not run      |
+| P70   | On a desk already using verified pickup, try a replaced number, then the current number at the correct desk. Recheck after confirmation.   | The old number fails. Only a fresh “Hand over now” authorises handover, never a repeat result.                                                                  | Not run      |
+| P71   | Cover part of an absent worker's shift. Fail an inspection, repeat the same issue and have another supervisor recheck it.                  | Absence and relief stay distinct. The repeat stays under one issue until a valid pass.                                                                          | Not run      |
+| P72   | Open and acknowledge a notice, then replace the issued version. Compare resident, committee and admin views.                               | Opening is not acknowledgement. The new version needs a fresh response. Only admins see missing names.                                                          | Not run      |
+| P73   | Record a late fixed service visit with one disputed asset, then accept a recheck.                                                          | Other fixed dates do not shift. Attendance alone cannot close the disputed stop.                                                                                | Not run      |
+| P74   | Order ten units, accept eight and compare an invoice for ten. Review the difference with evidence.                                         | Two units remain in dispute until resolved. Matching does not make a payment or invent a receipt.                                                               | Not run      |
+| P75   | Approve a changed estimate with an authorised household member. Have a shared-work fixer try to verify their own repair.                   | The current amount and actor are clear. A separate authorised person must verify shared work.                                                                   | Not run      |
+| P76   | Correct a wrong-flat payment. Track a returned cheque through replacement and clearance. Request a waiver with independent review enabled. | Original and correction are linked. No receipt before clearance or automatic blame for a return. Only a different eligible committee member reviews the waiver. | Not run      |
+| P77   | Compare rates, record approval, prepare and communicate a schedule, then preview and generate a bill.                                      | No bill before generation. The resident sees only their own calculation and the approved explanation.                                                           | Not run      |
+| P78   | Preview a statement, confirm a line for 1,000, allocate 600 then 400, review the month, close and reopen with a reason.                    | Preview posts nothing. Remaining amount goes from 400 to zero. Reopening keeps the reason and review history.                                                   | Not run      |
+| P79   | Review a move with a pending parcel and booking. Record permitted follow-up and inspect a record-only transfer.                            | Follow-up retains a named owner, reason and date. Open items do not extend access; the transfer does not change ownership.                                      | Not run      |
+| P80   | Compare an address letter and clearance. Prepare individual worker passes, admit one worker and suspend the permit.                        | Address evidence does not certify dues. Further admission stops while checkout remains available.                                                               | Not run      |
+
+## Local examples, not owner results
+
+The [P76 financial examples](./IMPLEMENTATION_PLAN.md#p76-review) and [P77 financial examples](./IMPLEMENTATION_PLAN.md#p77) are local regression checks, not professional certification. The examples below do not establish signed-in beta results.
+
+**P72 local verification examples:** a notice was replaced without carrying the old acknowledgement, a resident in two flats counted once, private suggestions enforced the daily race limit, an anonymous poll response reused result visibility, and a changed SOS phone invalidated the prior readiness check. These are disposable synthetic checks, not owner acceptance or hosted verification.
+
+**P73 local verification examples:** the fixed four-date plan survived a late visit, one disputed stop remained unresolved, a later accepted recheck became a late completion, and a changed report invalidated only its linked decisions. Incident downtime merged overlapping periods and counted each manual cost once. These are disposable synthetic checks, not owner acceptance or hosted verification.
+
+**P75 local verification examples:** one household member answered a private estimate while another later confirmed a visit; a family answer required current permission and the adult declaration; a fixer could not self-verify shared work; an unused pass and return followed the recorded visit and issue; and changed or disabled P73/P74 sources showed review or Not checked without changing source money or status. These are disposable synthetic checks, not owner acceptance or hosted verification.
+
+**P77 local verification examples:** three flats divided 1,000 paise as 334, 333 and 333 in stable unit order; saving and approving a comparison created no bill; dated transfer blocked preview before communication, produced the frozen amounts after external attestation and left unrelated ordinary charges unchanged; expiry blocked only the mapped charge until an explicit, communicated return. The resident breakdown was restricted to the own bill. These are disposable synthetic checks, not owner acceptance or hosted verification.
+
+**P78 local verification, not owner UAT:** synthetic CSV import, exact/partial/replayed allocations, a multi-account/part-year close review, reopening and resident-total withdrawal passed local disposable database and focused browser checks. Password-protected text PDF extraction is covered by the local parser/worker implementation but physical bank PDFs and owner UAT remain separate.
+
+**P79 local verification, not owner UAT:** a future visitor, parcel, helper, vehicle, parking allocation, booking and open request remain with their authorised source; a move continues with a named admin, reason and follow-up date. A record-only sale leaves the co-owner and tenant intact, an unlinked buyer stays unresolved and no committee decision is invented. An amended renewal invalidates earlier confirmations, while a successful approval changes only the agreement dates.
+
+**P80 local verification, not owner UAT:** an address letter does not check dues, while disabled-Billing clearance is blocked; one refusal allows one review; a permit without a passing before-check cannot issue; a suspended permit makes a prepared pass unavailable without affecting checkout history. An excess refund is blocked, while work can close independently of external settlement. Phone/desktop fixture journeys pass axe. Physical devices, screen readers, signed-in beta, owner walkthrough and rollout remain separate.
+
+## P71B local synthetic verification
+
+| Check       | Synthetic journey                                                                                                | Expected result                                                                                                     |
+| ----------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| P71B-LOCAL1 | Add a Lobby zone and expected time; miss one point; inspect Monday's failure and Tuesday's Same Unresolved Issue | The point is missed without becoming a failure, and two observations remain under one root issue with both checks   |
+| P71B-LOCAL2 | Record a failed standalone recheck, then a pass by an independent supervisor                                     | History keeps both attempts; a routine OK never passes the recheck; the issue becomes resolved only on the pass     |
+| P71B-LOCAL3 | Connect the issue to a simple Duty; submit it, fail a recheck, resubmit and pass                                 | Submission waits, failure returns the same work, the second pass closes attempt two and keeps the original due time |
+| P71B-LOCAL4 | Use a review Duty and try to accept before a pass, then accept after a pass                                      | Named review is unavailable before the pass and remains independently enforced afterwards                           |
+| P71B-LOCAL5 | Turn inspection push off/on, run catch-up twice, and check English/Hindi at 320px and desktop with axe           | Inbox remains intact, push follows the personal choice, reminders deduplicate, and both layouts pass axe            |
+
+## P71A local synthetic verification
+
+| Check       | Synthetic journey                                                                                       | Expected result                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| P71A-LOCAL1 | Link one helper to A-101 and B-202, give different weekdays, then enter for B-202 on Sunday             | Only B-202 eligible occupants receive the neutral arrival; A block or pause never denies B                   |
+| P71A-LOCAL2 | Preview one month, select blank gate days, mark one manual service day and report one gate error        | No selected row is duplicated; the original gate fact stays unchanged and the flat CSV is scoped             |
+| P71A-LOCAL3 | Set a usual overnight shift and a Relief Only employee; save and preview the five-week window           | Hours route to start dates, cutoff and effective dates are visible, and no read writes a shift               |
+| P71A-LOCAL4 | Propose cover for part of an interval, reject an overlap, record actual absence and separate relief     | Original absence and replacement attendance remain separate; confirmed cover follows the publication policy  |
+| P71A-LOCAL5 | Record actual rest, mark Present with unknown times, raise and resolve a discrepancy, then sign a month | Oldest pending week is settled; unknown is not zero; signed detail locks and CSV matches the signed snapshot |
+| P71A-LOCAL6 | Compare one agency worker-day and two attended shifts without creating a bill or deduction              | Both counts are visible and only the selected contract basis feeds the comparison                            |
+| P71A-LOCAL7 | Turn one personal Staff push topic off, run English/Hindi at 320px and desktop with axe                 | Inbox still contains the update; unrelated topics and another user are unchanged; axe passes                 |
+
+## P70 local synthetic verification
+
+| Check      | Synthetic journey                                                                   | Expected result                                                              |
+| ---------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| P70-LOCAL1 | Identify a name-only guard, then open Gate Home                                     | Counts show; no named visitor or delivery rows appear                        |
+| P70-LOCAL2 | Request desk handling, then receive one physical box with reference `REF-101`       | Instruction and receipt have separate versions; stock age starts at receipt  |
+| P70-LOCAL3 | Open 24-hour helper access, share `001 204`, verify at the correct desk and confirm | One named receipt appears; retry says Already recorded, not a second handoff |
+| P70-LOCAL4 | Start a count, mark one missing and add one unexpected reference, then sign         | Changed lines reconcile; missing/extra investigations exist                  |
+| P70-LOCAL5 | Record visible damage, Keep/Return, household return, food disposal and handback    | Pickup stays blocked until one permitted terminal outcome                    |
+| P70-LOCAL6 | Run at 320px in English and Hindi with keyboard/axe                                 | No accessibility violation; no number appears in Home, URL or push text      |
+
+## P69 local synthetic verification
+
+Run this only against disposable local PostgreSQL and fixture data. Confirm the
+admin enables Duties without enrolling any starter, creates a pump check and
+an evening shift, records an absence, and observes automatic cover. Recover a
+missed daily run twice without duplicate occurrences. Submit late, return once,
+submit the correction and accept it: the screen and CSV show one late result.
+Confirm another early submission remains on time when reviewed later. Exercise
+simple finish, waiver, cancellation and reopen separately from ordinary review.
+
+Verify each optional connection (inspection, AMC expiry and low stock) once,
+disable one and confirm the others continue. Re-enable it without reminder
+flood. Test a shared PIN guard: unlock, lock on hide/idle, reset the PIN,
+reject a name-only gate and require independence confirmation for unlinked
+work. Upload JPG, PNG and PDF proof within the limit; reject a fourth, wrong
+type, wrong bytes and expired file. Confirm admin, named reviewer and still
+assigned worker access, including a fresh PIN for the opt-in own-proof view.
+
+Complete English, Hindi, 320px, desktop, keyboard, dark theme, 200% text and
+automated accessibility passes. Check the role homes, calendar overlay, empty,
+off, denied, stale, error and retry states. Do not apply hosted migrations,
+enable a real society or remove synthetic files as part of this script.
 
 ## Setup
 
@@ -19,11 +138,13 @@ The [P69–P86 acceptance scenarios](./IMPLEMENTATION_PLAN.md#overview-connected
 1. **Reset.** Open the beta developer portal and use **Reset now**, or run
    `scripts/demo-reset.mjs` through the testdb profile. Confirm the dialog and
    wait for the schedule card to show **succeeded**.
-2. **Primary society.** Use **Green Meadows Residency** in Bangalore for every
-   feature. It has 50 flats, English first and all released modules.
+2. **Primary society.** Use **Green Meadows Residency** in Bengaluru for every
+   feature. The local refreshed seed has 90 flats, English first and all
+   released modules. Beta/TestDB stays on the older seed until the refresh is
+   released.
 3. **Limited society.** Use **Gulmohar Apartments** in Pune for Hindi and the
    switched-off-module experience. It has 30 flats, Hindi first, Visitors,
-   Deliveries, Billing, Service requests and Language Support only.
+   Deliveries, Billing, Service Requests and Language Support only.
 4. **Roles.** Start on the demo picker and choose Admin, Committee member,
    Resident (owner), Tenant, Guard or Housekeeping supervisor. Use a
    separate browser profile or sign out before changing roles.
@@ -40,28 +161,28 @@ The [P69–P86 acceptance scenarios](./IMPLEMENTATION_PLAN.md#overview-connected
 
 ### Seeded role and record index
 
-| Use this for                | Seeded value                                                                   |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| Main resident/admin society | Green Meadows Residency, slug `green-meadows`                                  |
-| Hindi/limited society       | Gulmohar Apartments, slug `gulmohar`                                           |
-| Main flat                   | `A-01A`                                                                        |
-| Second flat                 | `A-01B`                                                                        |
-| Main resident               | `Demo Resident 1` / fixed **Resident (owner)** Try-as account                  |
-| Main tenant                 | fixed **Tenant** Try-as account                                                |
-| Individual gate accounts    | Demo Guard 1–4 in Green Meadows                                                |
-| Shared gate account         | Gulmohar Guard 1–4 picked by name                                              |
-| Visitor                     | `Demo Visitor 1–6` and pre-approved demo visitors                              |
-| Delivery                    | `Demo Delivery 10–15`                                                          |
-| Billing                     | `Demo Maintenance 1–5`, `DEMOUPI1–3`                                           |
-| Request                     | `Demo service request 1–7`                                                     |
-| Staff / stock               | `Demo Maintenance Worker`, `Demo Floor Cleaner`                                |
-| Notice / amenity            | `Demo water-tank maintenance`, `Demo Clubhouse`                                |
-| Billing books               | `Demo Operations Bank`, `Demo Repairs`                                         |
-| Private file                | `Demo private committee brief`                                                 |
-| Parking / meter / asset     | `Demo Car Slot 1`, `Demo Water Meter 1`, `Demo Lift Active`                    |
-| Poll / meeting / event      | `Demo poll <status>`, `Demo meeting <status>`, `Demo community event <status>` |
-| Community                   | `Demo Garden Group`, `Synthetic community post *`                              |
-| Major works                 | `Demo major work <status>`                                                     |
+| Use this for                | Seeded value                                                                |
+| --------------------------- | --------------------------------------------------------------------------- |
+| Main resident/admin society | Green Meadows Residency, slug `green-meadows`                               |
+| Hindi/limited society       | Gulmohar Apartments, slug `gulmohar`                                        |
+| Main flat                   | `A-302`                                                                     |
+| Second flat                 | `B-702`                                                                     |
+| Main resident               | Fixed **Resident (owner)** Try-as account for Green Meadows                 |
+| Main tenant                 | Fixed **Tenant** Try-as account for Green Meadows                           |
+| Individual gate accounts    | Four seeded guard accounts in Green Meadows                                 |
+| Shared gate account         | Choose one of Gulmohar's four seeded guard accounts                         |
+| Visitor                     | Guest, service-worker and pre-approved visitor records across gate outcomes |
+| Delivery                    | Parcel records across 11 delivery states, custody and collection actions    |
+| Billing                     | Dues, receipts, reversals, waivers, interest and reconciled ledgers         |
+| Requests                    | Service requests across all seven lifecycle states                          |
+| Staff / stock               | Staff rosters, duties, attendance, time off and housekeeping stock history  |
+| Notice / amenity            | Society notices, facility bookings, classes and amenity activity            |
+| Finance                     | Supplier invoices, bank statement matching, budgets and savings             |
+| Private file                | `Committee brief: lift modernisation tender, Towers A and B`                |
+| Parking / meter / asset     | Vehicle parking, water readings, common assets and maintenance incidents    |
+| Poll / meeting / event      | Polls, committee meetings and community events at varied lifecycle stages   |
+| Community                   | Resident groups, posts, replies and moderation decisions                    |
+| Major works                 | Lift and terrace projects, quotes, approvals, milestones and spend          |
 
 ## Core platform
 

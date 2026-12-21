@@ -2,12 +2,24 @@
 import { describe, expect, it } from 'vitest';
 import {
   amenityActivityInputSchema,
+  amenityClosurePreviewInputSchema,
+  amenityDamageOpenInputSchema,
+  amenityCapacityInputSchema,
+  amenityAccessibilityFilterSchema,
   amenityCalendarVisibilityInputSchema,
   amenityDepositEventInputSchema,
   amenityInputSchema,
   amenityBookingInputSchema,
   amenityBookingSchema,
+  amenityEquipmentReserveInputSchema,
+  amenityEquipmentTransitionInputSchema,
+  amenityEquipmentReplacementDecisionInputSchema,
+  amenityEquipmentReplacementOfferInputSchema,
+  amenitySeriesInputSchema,
+  amenitySeriesDateChangeInputSchema,
+  amenityWatchInputSchema,
 } from '../../src/modules/amenity/schemas/validation';
+import { selectAccessibleAmenityIds } from '../../src/modules/amenity/accessibility-search';
 const id = '9a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const amenity = {
   amenityId: null,
@@ -138,6 +150,200 @@ describe('amenity validation', () => {
     expect(
       amenityCalendarVisibilityInputSchema.safeParse({
         identity: 'phone_and_email',
+      }).success,
+    ).toBe(false);
+  });
+
+  it('validates P82 capacity, parent links, buffers and feature lists', () => {
+    const capacity = {
+      amenityId: id,
+      parentAmenityId: null,
+      bookingMode: 'shared',
+      setupMinutes: 30,
+      cleanupMinutes: 15,
+      leadMinutes: 1440,
+      horizonDays: 90,
+      dailyLimit: 1,
+      rollingLimit: 3,
+      weeklyPeakLimit: 2,
+      guestCapacity: 8,
+      accessibilityFeatures: ['wheelchair_access', 'lift_access'],
+      expectedUpdatedAt: '2026-11-15T00:00:00Z',
+    };
+    expect(amenityCapacityInputSchema.safeParse(capacity).success).toBe(true);
+    expect(
+      amenityCapacityInputSchema.safeParse({
+        ...capacity,
+        parentAmenityId: id,
+      }).success,
+    ).toBe(false);
+    expect(
+      amenityCapacityInputSchema.safeParse({
+        ...capacity,
+        accessibilityFeatures: ['wheelchair_access', 'wheelchair_access'],
+      }).success,
+    ).toBe(false);
+  });
+
+  it('keeps accessibility search and equipment decisions on closed choices', () => {
+    expect(
+      amenityAccessibilityFilterSchema.safeParse([
+        'wheelchair_access',
+        'accessible_toilet',
+      ]).success,
+    ).toBe(true);
+    expect(
+      amenityAccessibilityFilterSchema.safeParse(['private_health_record'])
+        .success,
+    ).toBe(false);
+    const offer = {
+      workId: id,
+      replacementEquipmentId: id,
+      expectedVersion: 1,
+      clientRequestId: id,
+    };
+    expect(
+      amenityEquipmentReplacementOfferInputSchema.safeParse(offer).success,
+    ).toBe(true);
+    expect(
+      amenityEquipmentReplacementOfferInputSchema.safeParse({
+        ...offer,
+        feePaisenot: 0,
+      }).success,
+    ).toBe(false);
+    expect(
+      amenityEquipmentReplacementDecisionInputSchema.safeParse({
+        workId: id,
+        decision: 'automatic_charge',
+        expectedVersion: 2,
+        clientRequestId: id,
+      }).success,
+    ).toBe(false);
+    expect([
+      ...selectAccessibleAmenityIds(
+        [
+          {
+            id: 'wheelchair',
+            accessibility_features: ['wheelchair_access', 'lift_access'],
+          },
+          {
+            id: 'toilet',
+            accessibility_features: ['accessible_toilet'],
+          },
+        ],
+        ['wheelchair_access', 'lift_access'],
+      ),
+    ]).toEqual(['wheelchair']);
+    expect(
+      selectAccessibleAmenityIds(
+        [
+          {
+            id: 'wheelchair',
+            accessibility_features: ['wheelchair_access'],
+          },
+        ],
+        ['wheelchair_access', 'accessible_toilet'],
+      ).size,
+    ).toBe(0);
+  });
+
+  it('validates P82 series, watch and closure choices', () => {
+    const series = {
+      amenityId: id,
+      slotId: id,
+      unitId: id,
+      pattern: 'weekly',
+      guestCount: 8,
+      rulesAccepted: true,
+      dates: ['2099-01-05', '2099-01-12'],
+      expectedUpdatedAt: '2026-11-15T00:00:00Z',
+      clientRequestId: id,
+    };
+    expect(amenitySeriesInputSchema.safeParse(series).success).toBe(true);
+    expect(
+      amenitySeriesInputSchema.safeParse({
+        ...series,
+        dates: ['2099-01-05', '2099-01-05'],
+      }).success,
+    ).toBe(false);
+    expect(
+      amenitySeriesDateChangeInputSchema.safeParse({
+        seriesDateId: id,
+        action: 'move',
+        newDate: null,
+        reason: null,
+        expectedVersion: 1,
+      }).success,
+    ).toBe(false);
+    expect(
+      amenityWatchInputSchema.safeParse({
+        amenityId: id,
+        slotId: null,
+        date: '2099-01-05',
+        unitId: id,
+        anyTime: true,
+        guestCount: 2,
+        sourceRequestId: null,
+        clientRequestId: id,
+      }).success,
+    ).toBe(true);
+    expect(
+      amenityWatchInputSchema.safeParse({
+        amenityId: id,
+        slotId: null,
+        date: '2099-01-05',
+        unitId: id,
+        anyTime: false,
+        guestCount: 2,
+        sourceRequestId: null,
+        clientRequestId: id,
+      }).success,
+    ).toBe(false);
+    expect(
+      amenityClosurePreviewInputSchema.safeParse({
+        amenityId: id,
+        startsLocal: '2099-01-05T11:00',
+        endsLocal: '2099-01-05T10:00',
+      }).success,
+    ).toBe(false);
+  });
+
+  it('bounds P82 equipment quantities and requires damage evidence', () => {
+    expect(
+      amenityEquipmentReserveInputSchema.safeParse({
+        equipmentId: id,
+        reservationId: id,
+        quantity: 0,
+        clientRequestId: id,
+      }).success,
+    ).toBe(false);
+    expect(
+      amenityEquipmentTransitionInputSchema.safeParse({
+        equipmentReservationId: id,
+        action: 'damaged',
+        quantity: 1,
+        note: 'Chair arm broken',
+        evidencePath: null,
+        expectedVersion: 1,
+      }).success,
+    ).toBe(false);
+    expect(
+      amenityEquipmentTransitionInputSchema.safeParse({
+        equipmentReservationId: id,
+        action: 'damaged',
+        quantity: 1,
+        note: 'Chair arm broken',
+        evidencePath: `${id}/amenity-equipment/${id}.jpg`,
+        expectedVersion: 1,
+      }).success,
+    ).toBe(true);
+    expect(
+      amenityDamageOpenInputSchema.safeParse({
+        reservationId: id,
+        amountRupees: '20.00',
+        evidencePath: '',
+        reason: 'Broken chair',
+        clientRequestId: id,
       }).success,
     ).toBe(false);
   });

@@ -16,6 +16,11 @@ import { TenancyAdminTabs } from './transfer-tabs';
 import { TenancyRouteState } from './route-state';
 import { TransferCaseView } from './transfer-detail';
 import { getUnitHandoverWorkspace } from '@/modules/structure/server/handover-operations';
+import { compareTransferOwnership } from '../server/transfers/ownership-comparison';
+import {
+  getTransitionFollowups,
+  getTransitionReview,
+} from '../server/moves/transition-operations';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -85,6 +90,12 @@ export async function TenancyTransferIndexPage({
       detail && !resident
         ? await checkClearanceDues({ moveId: null, caseId: detail.case.id })
         : null;
+    const transitionReview = detail
+      ? await getTransitionReview({ moveId: null, caseId: detail.case.id })
+      : undefined;
+    const transitionFollowups = detail
+      ? await getTransitionFollowups({ moveId: null, caseId: detail.case.id })
+      : [];
     content = {
       acknowledgement: access.can_manage
         ? await getClearanceAcknowledgement()
@@ -104,6 +115,12 @@ export async function TenancyTransferIndexPage({
         detail === null
           ? undefined
           : await getUnitHandoverWorkspace(detail.case.unit_id),
+      ownershipComparison:
+        detail && !resident
+          ? await compareTransferOwnership(detail.case.id)
+          : undefined,
+      transitionReview,
+      transitionFollowups,
     };
   } catch (error) {
     return failure(
@@ -134,17 +151,29 @@ export async function TenancyTransferDetailPage({
     dues: Awaited<ReturnType<typeof checkClearanceDues>> | null;
     workspace: Awaited<ReturnType<typeof getTenancyWorkspace>>;
     unitHandovers: Awaited<ReturnType<typeof getUnitHandoverWorkspace>>;
+    ownershipComparison: Awaited<ReturnType<typeof compareTransferOwnership>>;
+    transitionReview: Awaited<ReturnType<typeof getTransitionReview>>;
+    transitionFollowups: Awaited<ReturnType<typeof getTransitionFollowups>>;
   };
   try {
     const workspace = await getTenancyWorkspace(false);
     if (!workspace.can_manage) {
       const detail = await getTransferCase(id.data);
+      const [transitionReview, transitionFollowups, ownershipComparison] =
+        await Promise.all([
+          getTransitionReview({ moveId: null, caseId: detail.case.id }),
+          getTransitionFollowups({ moveId: null, caseId: detail.case.id }),
+          compareTransferOwnership(detail.case.id),
+        ]);
       content = {
         detail,
         dues: null,
         mode: 'committee',
         workspace,
         unitHandovers: await getUnitHandoverWorkspace(detail.case.unit_id),
+        ownershipComparison,
+        transitionReview,
+        transitionFollowups,
       };
     } else {
       const [detail, dues, fullWorkspace] = await Promise.all([
@@ -152,12 +181,21 @@ export async function TenancyTransferDetailPage({
         checkClearanceDues({ moveId: null, caseId: id.data }),
         getTenancyWorkspace(workspace.can_write),
       ]);
+      const [ownershipComparison, transitionReview, transitionFollowups] =
+        await Promise.all([
+          compareTransferOwnership(detail.case.id),
+          getTransitionReview({ moveId: null, caseId: detail.case.id }),
+          getTransitionFollowups({ moveId: null, caseId: detail.case.id }),
+        ]);
       content = {
         detail,
         dues,
         mode: 'admin',
         workspace: fullWorkspace,
         unitHandovers: await getUnitHandoverWorkspace(detail.case.unit_id),
+        ownershipComparison,
+        transitionReview,
+        transitionFollowups,
       };
     }
   } catch (error) {
@@ -173,6 +211,9 @@ export async function TenancyTransferDetailPage({
         mode={content.mode}
         workspace={content.workspace}
         unitHandovers={content.unitHandovers}
+        ownershipComparison={content.ownershipComparison}
+        transitionReview={content.transitionReview}
+        transitionFollowups={content.transitionFollowups}
       />
     </>
   );

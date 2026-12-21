@@ -102,6 +102,24 @@ export const vendorStaffDayChecksSchema = z.object({
 export type VendorStaffDayChecks = z.infer<typeof vendorStaffDayChecksSchema>;
 export type VendorStaffDayCheck = VendorStaffDayChecks['checks'][number];
 
+export const vendorAttendanceComparisonSchema = z.object({
+  contract_id: z.uuid(),
+  contract_scope: z.string(),
+  month: z.iso.date(),
+  comparison_basis: z.enum(['worker_day', 'attended_shift']),
+  worker_days: z.number().int().nonnegative(),
+  attended_shifts: z.number().int().nonnegative(),
+  selected_actual: z.number().int().nonnegative(),
+  known_actual_hours: z.number().nonnegative(),
+  unknown_hour_shifts: z.number().int().nonnegative(),
+  agency_check_id: z.uuid().nullable(),
+  agency_actual_days: z.number().int().nonnegative().nullable(),
+  comparison_only: z.literal(true),
+});
+export type VendorAttendanceComparison = z.infer<
+  typeof vendorAttendanceComparisonSchema
+>;
+
 export const vendorWorkOrdersSchema = z.object({
   today: z.iso.date(),
   can_manage: z.boolean(),
@@ -128,6 +146,24 @@ export const vendorWorkOrdersSchema = z.object({
       created_at: timestamp,
       created_by_name: z.string().nullable(),
       updated_at: timestamp,
+      itemisation_state: z.enum(['legacy_unitemised', 'draft', 'confirmed']),
+      line_set_id: z.uuid(),
+      line_set_revision: z.number().int().positive(),
+      order_lines: z.array(
+        z.object({
+          id: z.uuid(),
+          ordinal: z.number().int().positive(),
+          kind: z.enum(['goods', 'service']),
+          description: z.string(),
+          unit: z.string(),
+          quantity_thousandths: z.number().int().positive(),
+          amount_paise: paise,
+          accepted_thousandths: z.number().int().nonnegative(),
+          rejected_thousandths: z.number().int().nonnegative(),
+          pending_thousandths: z.number().int().nonnegative(),
+          receipt_events: z.array(z.record(z.string(), z.unknown())),
+        }),
+      ),
     }),
   ),
   approved_requests: z.array(

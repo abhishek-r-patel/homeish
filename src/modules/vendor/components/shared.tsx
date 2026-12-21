@@ -25,6 +25,7 @@ import {
   saveVendorRatingAction,
   saveVendorSettingsAction,
   saveVendorStaffDayCheckAction,
+  saveVendorAttendanceBasisAction,
   selectPurchaseQuoteAction,
   setVendorActiveAction,
   setVendorBlacklistedAction,
@@ -34,6 +35,14 @@ import {
   unlinkVendorBillPaymentAction,
   updateVendorWorkOrderAction,
   vendorFileLinkAction,
+  confirmVendorOrderLinesAction,
+  previewVendorInvoiceSplitAction,
+  recordVendorReceiptAction,
+  resolveVendorInvoiceDifferenceAction,
+  reviewVendorServiceReceiptAction,
+  saveVendorInvoiceSplitAction,
+  saveVendorOrderLinesAction,
+  submitVendorServiceReceiptAction,
 } from '@/app/(admin)/admin/vendors/actions';
 import { ErrorPanel, Skeleton } from '@/components/ui/feedback';
 import {
@@ -78,6 +87,7 @@ export type VendorActions = {
   renewContract: ModuleFormAction;
   terminateContract: ModuleFormAction;
   saveStaffDayCheck: ModuleFormAction;
+  saveAttendanceBasis: ModuleFormAction;
   createWorkOrder: ModuleFormAction;
   updateWorkOrder: ModuleFormAction;
   setWorkOrderStatus: ModuleFormAction;
@@ -85,6 +95,14 @@ export type VendorActions = {
   cancelBill: ModuleFormAction;
   linkBillPayment: ModuleFormAction;
   unlinkBillPayment: ModuleFormAction;
+  saveOrderLines: ModuleFormAction;
+  confirmOrderLines: ModuleFormAction;
+  recordReceipt: ModuleFormAction;
+  submitServiceReceipt: ModuleFormAction;
+  reviewServiceReceipt: ModuleFormAction;
+  previewInvoiceSplit: ModuleFormAction;
+  saveInvoiceSplit: ModuleFormAction;
+  resolveInvoiceDifference: ModuleFormAction;
   /** Lets fixtures replace the private storage upload request. */
   uploadRequest?: typeof fetch;
 };
@@ -114,6 +132,7 @@ export const VENDOR_ACTIONS: VendorActions = {
   renewContract: renewVendorContractAction,
   terminateContract: terminateVendorContractAction,
   saveStaffDayCheck: saveVendorStaffDayCheckAction,
+  saveAttendanceBasis: saveVendorAttendanceBasisAction,
   createWorkOrder: createVendorWorkOrderAction,
   updateWorkOrder: updateVendorWorkOrderAction,
   setWorkOrderStatus: setVendorWorkOrderStatusAction,
@@ -121,6 +140,14 @@ export const VENDOR_ACTIONS: VendorActions = {
   cancelBill: cancelVendorBillAction,
   linkBillPayment: linkVendorBillPaymentAction,
   unlinkBillPayment: unlinkVendorBillPaymentAction,
+  saveOrderLines: saveVendorOrderLinesAction,
+  confirmOrderLines: confirmVendorOrderLinesAction,
+  recordReceipt: recordVendorReceiptAction,
+  submitServiceReceipt: submitVendorServiceReceiptAction,
+  reviewServiceReceipt: reviewVendorServiceReceiptAction,
+  previewInvoiceSplit: previewVendorInvoiceSplitAction,
+  saveInvoiceSplit: saveVendorInvoiceSplitAction,
+  resolveInvoiceDifference: resolveVendorInvoiceDifferenceAction,
 };
 
 export const VENDOR_BASE_HREF = '/admin/vendors';

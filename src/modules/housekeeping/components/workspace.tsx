@@ -117,6 +117,7 @@ export async function InventoryWorkspace({
                       {item.active ? (
                         <StockTransactionForm
                           item={item}
+                          repairChoices={workspace.repairChoices}
                           today={workspace.today}
                         />
                       ) : null}

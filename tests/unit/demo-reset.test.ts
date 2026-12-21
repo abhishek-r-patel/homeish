@@ -54,7 +54,10 @@ describe('P61 demo reset command', () => {
       requestTrace: 'prepared-brief-test',
     };
 
-    function runWithStorageStatus(status: number) {
+    function runWithStorageStatus(
+      status: number,
+      appliedResponse = Response.json({ result: 'pending_file_cleanup' }),
+    ) {
       const fetch = vi.fn<typeof globalThis.fetch>(async (input, init) => {
         const endpoint = new URL(String(input)).pathname;
         if (endpoint === '/rest/v1/rpc/demo_document_prepare') {
@@ -78,7 +81,7 @@ describe('P61 demo reset command', () => {
           return Response.json({ Id: 'synthetic-object', Key: path });
         }
         if (endpoint === '/rest/v1/rpc/demo_apply_prepared') {
-          return Response.json({ result: 'pending_file_cleanup' });
+          return appliedResponse;
         }
         throw new Error(`Unexpected request: ${endpoint}`);
       });
@@ -110,6 +113,28 @@ describe('P61 demo reset command', () => {
       );
     });
 
+    it('allows a hosted reset to apply through its direct transaction after upload', async () => {
+      const { client, fetch } = runWithStorageStatus(200);
+      const applyPrepared = vi.fn(async () => ({
+        result: 'pending_file_cleanup',
+      }));
+      await expect(
+        applyDemoWithDocument(client, input, true, applyPrepared),
+      ).resolves.toEqual({ result: 'pending_file_cleanup' });
+      expect(
+        fetch.mock.calls.map(([url]) => new URL(String(url)).pathname),
+      ).toEqual([
+        '/rest/v1/rpc/demo_document_prepare',
+        `/storage/v1/object/document-files/${path}`,
+      ]);
+      expect(applyPrepared).toHaveBeenCalledWith({
+        requestTrace: input.requestTrace,
+        resetDay: input.resetDay,
+        documentBatchId: 'demo-document-test',
+        reset: true,
+      });
+    });
+
     it('never calls the database apply when Storage rejects the upload', async () => {
       const { client, fetch } = runWithStorageStatus(503);
       await expect(applyDemoWithDocument(client, input, true)).rejects.toThrow(
@@ -121,6 +146,22 @@ describe('P61 demo reset command', () => {
         '/rest/v1/rpc/demo_document_prepare',
         `/storage/v1/object/document-files/${path}`,
       ]);
+    });
+
+    it('reports a canceled database apply reason without logging row details', async () => {
+      const { client } = runWithStorageStatus(
+        200,
+        Response.json(
+          {
+            code: '57014',
+            message: 'canceling statement due to statement timeout',
+          },
+          { status: 400 },
+        ),
+      );
+      await expect(applyDemoWithDocument(client, input, true)).rejects.toThrow(
+        'Could not finish the demo seed or reset (database error 57014): canceling statement due to statement timeout.',
+      );
     });
   });
 

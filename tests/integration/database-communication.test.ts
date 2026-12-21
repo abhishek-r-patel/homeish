@@ -717,7 +717,15 @@ describe.skipIf(!hasDatabase)('database communication additions (P53)', () => {
       );
       expect(dashboard).toMatchObject({
         month: fixture.today.slice(0, 7),
-        notices: { posted: 3, removed: 2, planned_now: 0 },
+        notices: {
+          posted: 3,
+          removed: 2,
+          planned_now: 0,
+          tracked: 0,
+          ack_recipients: 0,
+          acknowledged: 0,
+          ack_outstanding: 0,
+        },
         meetings: null,
         events: null,
         sos: null,

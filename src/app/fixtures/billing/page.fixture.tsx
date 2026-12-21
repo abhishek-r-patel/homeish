@@ -5,6 +5,7 @@ import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { BillingSetup } from '@/modules/billing/components/setup';
 import { BillDetail } from '@/modules/billing/components/bill-detail';
+import { MaintenanceScheduleReview } from '@/modules/billing/components/schedule-review';
 import { Banner } from '@/components/ui/feedback';
 import {
   billingSettingsUpdateInputSchema,
@@ -15,6 +16,8 @@ import {
   type ChargeType,
   type PaymentDetails,
 } from '@/modules/billing/schemas/validation';
+import type { MaintenanceScheduleReview as ScheduleReview } from '@/modules/billing/schemas/generation-validation';
+import type { MaintenanceScenario } from '@/modules/expense/schemas/scenario-validation';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const initialDetails: PaymentDetails = {
@@ -76,6 +79,26 @@ function Fixture() {
                 amount_paise: 250000,
               },
             ],
+            maintenance_breakdown: [
+              {
+                bill_line_id: '00000000-0000-4000-8000-000000000150',
+                charge_type_id: '00000000-0000-4000-8000-000000000142',
+                charge_name: 'Monthly maintenance',
+                month_start: '2026-11-01',
+                basis: 'equal',
+                amount_paise: '250000',
+                area_sqft: '100.00',
+                exact_numerator: '250000',
+                exact_denominator: '1',
+                balancing_adjustment_paise: 0,
+                exempt: false,
+                exemption_funding_paise: '0',
+                provisional: false,
+                occupancy: 'owner',
+                approval_reference: 'AGM 11/26',
+                approval_on: '2026-10-31',
+              },
+            ],
           }}
           shareAction={async () => ({
             ok: true,
@@ -87,6 +110,82 @@ function Fixture() {
             message: 'Share started.',
           })}
           today="2026-11-09"
+        />
+      </main>
+    );
+  }
+  if (params.get('view') === 'schedule') {
+    const scenarios = {
+      financial_year: 2026,
+      budget_id: societyId,
+      budget_version: 1,
+      rounding: 'rupee',
+      scenarios: [
+        {
+          id: '00000000-0000-4000-8000-000000000140',
+          name: 'Adopted maintenance',
+          revision: 1,
+          version_id: '00000000-0000-4000-8000-000000000141',
+          target_paise: '27000000',
+          allocated_paise: '27000000',
+          exemption_funding_paise: '0',
+          rounding_difference_paise: '0',
+          annual_difference_paise: '0',
+          approved_on: '2026-12-18',
+          approval_reference: 'AGM 12/18',
+          months: ['2027-01-01'],
+          charges: [
+            {
+              charge_type_id: '00000000-0000-4000-8000-000000000142',
+              charge_name: 'Maintenance',
+              method: 'equal',
+              target_paise: '27000000',
+              allocated_paise: '27000000',
+              gap_funding_paise: '0',
+            },
+          ],
+          rows: [],
+          budget_stale: false,
+        },
+      ],
+      charges: [],
+      units: [],
+    } satisfies MaintenanceScenario;
+    const schedules = [
+      {
+        id: '00000000-0000-4000-8000-000000000143',
+        scenario_version_id: scenarios.scenarios[0]!.version_id,
+        scenario_name: scenarios.scenarios[0]!.name,
+        revision: 1,
+        charge_type_id: scenarios.scenarios[0]!.charges[0]!.charge_type_id,
+        charge_name: 'Maintenance',
+        covered_months: ['2027-01-01'],
+        status: 'prepared',
+        approved_on: '2026-12-18',
+        approval_reference: 'AGM 12/18',
+        channel: null,
+        announced_on: null,
+        communication_reference: null,
+        affected_unit_count: null,
+        budget_stale: false,
+      },
+    ] satisfies ScheduleReview;
+    return (
+      <main className="mx-auto min-h-dvh max-w-content-default px-space-4 py-space-6">
+        <h1 className="mb-space-5 text-title font-semibold">
+          Billing Rate Review
+        </h1>
+        <MaintenanceScheduleReview
+          canManage
+          communicationAction={async () => ({
+            ok: true,
+            message: 'Full household communication coverage recorded.',
+          })}
+          prepareAction={async () => ({ ok: true })}
+          returnAction={async () => ({ ok: true })}
+          scenarios={scenarios}
+          schedules={schedules}
+          today="2026-12-19"
         />
       </main>
     );
@@ -177,6 +276,10 @@ function Fixture() {
             dueDay: formData.get('dueDay'),
             rounding: formData.get('rounding'),
             billEmailOnPublish: formData.get('billEmailOnPublish') === 'true',
+            correctionCommitteeAlert:
+              formData.get('correctionCommitteeAlert') === 'true',
+            waiverCommitteeApproval:
+              formData.get('waiverCommitteeApproval') === 'true',
             expectedUpdatedAt: formData.get('expectedUpdatedAt'),
           });
           const nextSettings = {
@@ -184,6 +287,8 @@ function Fixture() {
             due_day_of_month: parsed.dueDay,
             rounding: parsed.rounding,
             bill_email_on_publish: parsed.billEmailOnPublish,
+            correction_committee_alert: parsed.correctionCommitteeAlert,
+            waiver_committee_approval: parsed.waiverCommitteeApproval,
           };
           const updatedAt = new Date().toISOString();
           setSettings(nextSettings);

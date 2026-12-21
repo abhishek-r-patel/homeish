@@ -122,6 +122,7 @@ describe('module registry', () => {
       '/admin',
       '/admin/analytics',
       '/admin/reports',
+      '/admin/gate-activity',
       '/admin/communication',
       '/admin/structure',
       '/admin/members',
@@ -226,6 +227,8 @@ describe('module registry', () => {
     expect(nav.map(({ href }) => href)).toEqual([
       '/home',
       '/household',
+      '/gate-activity',
+      '/away',
       '/action-plans',
       '/help',
       '/calendar',
@@ -239,6 +242,8 @@ describe('module registry', () => {
     ).toEqual([
       '/home',
       '/household',
+      '/gate-activity',
+      '/away',
       '/action-plans',
       '/help',
       '/calendar',
@@ -319,6 +324,10 @@ describe('module registry', () => {
     ).toThrow();
     expect(getModuleDefinition('staff').defaultSettings).toEqual({
       resident_approval_required: true,
+      delegation_enabled: false,
+      manager_title: 'Facility Manager',
+      publication_policy: 'manager',
+      strict_overdue_clearance: false,
     });
 
     expect(parseModuleSettings('visitor', {})).toEqual({});
@@ -399,8 +408,10 @@ describe('module registry', () => {
     ).toBe(false);
     expect(getModuleDefinition('billing').settingsAccess).toEqual({
       billing: 'developer',
+      correction_committee_alert: 'admin',
       due_day_of_month: 'admin',
       rounding: 'admin',
+      waiver_committee_approval: 'admin',
     });
     expect(
       parseModuleSettings('billing', {

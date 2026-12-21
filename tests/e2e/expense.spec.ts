@@ -167,6 +167,32 @@ test('P41 audit warning and AGM draft forms stay usable on phones', async ({
   }
 });
 
+test('P77 maintenance comparison stays exact and read-only before approval', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/expense-categories');
+  const comparison = page.getByRole('region', {
+    name: 'Save a Maintenance Comparison',
+  });
+  await comparison.getByLabel('Comparison Name').fill('Equal test');
+  await comparison.getByRole('checkbox', { name: 'January' }).check();
+  await comparison.getByRole('checkbox', { name: 'Maintenance' }).check();
+  await comparison.getByLabel('Total charge pool').fill('1200');
+  await expect(
+    comparison.getByRole('button', { name: 'Save Comparison' }),
+  ).toBeEnabled();
+  await expect(comparison).toContainText(
+    'Fixed custom and percentage inputs are never silently changed',
+  );
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  }
+});
+
 test('P42 category, mapping and savings controls stay usable on phones', async ({
   page,
 }) => {

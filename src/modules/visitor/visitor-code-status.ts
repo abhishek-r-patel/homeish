@@ -10,5 +10,7 @@ export function getVisitorCodeStatusSource(
   if (reason === 'expired') return 'This visitor code has expired.';
   if (reason === 'already_used')
     return 'This visitor code has already been used.';
+  if (reason === 'permit_unavailable')
+    return 'This worker pass is unavailable under the current renovation permit. Use the manual gate checks shown for this society if Visitor is off.';
   return null;
 }

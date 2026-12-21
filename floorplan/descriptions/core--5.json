@@ -1,0 +1,116 @@
+{
+  "files": {
+    "src/core/support/operations.ts": {
+      "name": "Operations",
+      "description": "Orchestrate P65 form, list, detail and on-behalf support operations."
+    },
+    "src/core/support/queries.ts": {
+      "name": "Queries",
+      "description": "Read P65 support state through schema-validated, permission-checked RPCs."
+    },
+    "src/core/support/schemas.ts": {
+      "name": "Support schemas",
+      "description": "Validate the P65 Zoho Desk adapter boundary without exposing provider data."
+    },
+    "src/core/support/support-schemas.ts": {
+      "name": "Support schemas",
+      "description": "Validate Homeish support forms, stored tickets and provider work before use."
+    },
+    "src/core/support/types.ts": {
+      "name": "Support types",
+      "description": "Share typed contracts for the P65 Zoho Desk adapter and its local fake."
+    },
+    "src/core/support/zoho-desk-fake.ts": {
+      "name": "Zoho desk fake",
+      "description": "Provide a deterministic in-memory Zoho Desk adapter for isolated local work."
+    },
+    "src/core/support/zoho-desk-http.ts": {
+      "name": "Zoho desk HTTP",
+      "description": "Bound and account Zoho Desk HTTP calls without exposing request or response content."
+    },
+    "src/core/support/zoho-desk.ts": {
+      "name": "Zoho desk",
+      "description": "Orchestrate validated, idempotent P65 Zoho Desk operations behind one server adapter."
+    },
+    "src/core/tenancy/request-context.ts": {
+      "name": "Request context",
+      "description": "Verify the session and rebuild society access from current database state."
+    },
+    "src/core/tenancy/session.ts": {
+      "name": "Session",
+      "description": "Load the current user's safe session summary and switch active societies."
+    },
+    "src/core/tenancy/shell-data.ts": {
+      "name": "Shell data",
+      "description": "Load permitted societies and role places for the P54 shell picker."
+    },
+    "src/core/tenancy/starting-place.ts": {
+      "name": "Starting place",
+      "description": "Resolve a permitted account starting place and device-last-route safely."
+    },
+    "src/core/theme.ts": {
+      "name": "Theme",
+      "description": "Resolve and apply the device-local Homeish colour preference."
+    },
+    "src/core/toolkit/action-plan-validation.ts": {
+      "name": "Action plan validation",
+      "description": "Validate P35 toolkit input and read models, and derive the advisory checklist, adoption and action-plan summaries."
+    },
+    "src/core/toolkit/adoption-validation.ts": {
+      "name": "Adoption validation",
+      "description": "Validate P35 toolkit input and read models, and derive the advisory checklist, adoption and action-plan summaries."
+    },
+    "src/core/toolkit/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise P35 society profile, adoption and committee action-plan operations and call their database contracts."
+    },
+    "src/core/toolkit/profile-schema.ts": {
+      "name": "Profile schema",
+      "description": "Validate society-profile values and derive completion state."
+    },
+    "src/core/toolkit/profile-validation.ts": {
+      "name": "Profile validation",
+      "description": "Validate P35 toolkit input and read models, and derive the advisory checklist, adoption and action-plan summaries."
+    },
+    "src/core/toolkit/validation-shared.ts": {
+      "name": "Validation shared",
+      "description": "Share optional-field and version validators across toolkit contracts."
+    },
+    "src/core/updates/operations.ts": {
+      "name": "Operations",
+      "description": "Read and manage platform release notes through narrow audited RPCs."
+    },
+    "src/core/website/content.ts": {
+      "name": "Content",
+      "description": "Public P57 website copy, topic-grouped registry evidence and fictional-data preview assets."
+    },
+    "src/core/website/enquiries.ts": {
+      "name": "Enquiries",
+      "description": "Validate P57 public enquiries, platform contact settings and developer-only management."
+    },
+    "src/core/website/environment-page.tsx": {
+      "name": "Environment page",
+      "description": "Explicit synthetic demo and isolated beta entry screens."
+    },
+    "src/core/website/marketing-page.tsx": {
+      "name": "Marketing page",
+      "description": "Public P57 homepage: evidence-based modules, role previews and a private enquiry flow."
+    },
+    "src/core/website/privacy-page.tsx": {
+      "name": "Privacy page",
+      "description": "Public privacy policy, including the Google API user-data disclosure."
+    },
+    "src/core/website/society-entry.tsx": {
+      "name": "Society entry",
+      "description": "Open a society address without publishing a directory of real societies."
+    },
+    "src/core/website/society-home-page.tsx": {
+      "name": "Society home page",
+      "description": "Entry page for an active society host whose slug matches its database society."
+    },
+    "src/core/website/society-unavailable-page.tsx": {
+      "name": "Society unavailable page",
+      "description": "Placeholder for a reserved society that has not been onboarded yet."
+    }
+  }
+}

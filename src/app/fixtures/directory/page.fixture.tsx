@@ -15,6 +15,7 @@ import { GuardVehicleLookup } from '@/modules/directory/components/guard-vehicle
 import { SelectInput } from '@/components/ui/select-input';
 import type {
   DirectoryEmergencyContact,
+  DirectoryFlat,
   DirectoryPage,
   DirectoryResident,
   DirectoryVehicle,
@@ -29,6 +30,7 @@ import { Button } from '@/components/ui/button';
 import { Banner } from '@/components/ui/feedback';
 import { LanguageProvider } from '@/components/language-provider';
 import { LanguageSelector } from '@/components/language-selector';
+import { DirectoryVisibilityPreview } from '@/modules/directory/components/visibility-preview';
 
 const residents: DirectoryResident[] = [
   {
@@ -64,6 +66,82 @@ const largerResidents: DirectoryResident[] = [
     phone: null,
   })),
 ];
+const flats: DirectoryFlat[] = [
+  {
+    unit_id: 'a0d55fc3-0751-4b79-86c1-5b3e25942393',
+    unit_number: 'A-101',
+    occupancy_label: 'Occupied',
+    people: [
+      {
+        membershipId: residents[0]!.membership_id,
+        name: residents[0]!.full_name,
+        relationship: 'Owner',
+        protected: false,
+      },
+    ],
+    non_resident_owners: [],
+  },
+  {
+    unit_id: 'b0d55fc3-0751-4b79-86c1-5b3e25942393',
+    unit_number: 'B-204',
+    occupancy_label: 'Occupied · no public listing',
+    people: [
+      {
+        membershipId: null,
+        name: '***',
+        relationship: '***',
+        protected: true,
+      },
+    ],
+    non_resident_owners: [],
+  },
+  {
+    unit_id: 'c0d55fc3-0751-4b79-86c1-5b3e25942393',
+    unit_number: 'C-305',
+    occupancy_label: 'Not verified',
+    people: [],
+    non_resident_owners: [],
+  },
+];
+const largerFlats: DirectoryFlat[] = [
+  ...flats,
+  ...largerResidents.slice(3).map((resident) => ({
+    unit_id: resident.unit_id!,
+    unit_number: resident.unit_number!,
+    occupancy_label: 'Occupied',
+    people: [
+      {
+        membershipId: resident.membership_id,
+        name: resident.full_name,
+        relationship: 'Tenant',
+        protected: false,
+      },
+    ],
+    non_resident_owners: [],
+  })),
+];
+const visibilityPreview = {
+  unitId: flats[0]!.unit_id,
+  unitNumber: flats[0]!.unit_number,
+  flat: flats[0]!,
+  contacts: 'Not shared' as const,
+  vehicles: [
+    {
+      registrationNumber: 'MH01AB1234',
+      vehicleType: 'car' as const,
+    },
+  ],
+  protections: [
+    {
+      id: 'd0d55fc3-0751-4b79-86c1-5b3e25942396',
+      scopeKind: 'relationship' as const,
+      reviewOn: '2027-01-20',
+      canRestore: true,
+    },
+  ],
+  occupancyStale: true,
+  fingerprint: '0123456789abcdef0123456789abcdef',
+};
 
 export default function DirectoryFixturePage() {
   return (
@@ -76,7 +154,7 @@ export default function DirectoryFixturePage() {
 function DirectoryFixture() {
   const [useLargerSample, setUseLargerSample] = useState(false);
   const [failReads, setFailReads] = useState(false);
-  const sample = useLargerSample ? largerResidents : residents;
+  const sample = useLargerSample ? largerFlats : flats;
   const loadResidents = async ({
     search,
     limit,
@@ -94,10 +172,14 @@ function DirectoryFixture() {
       };
     const needle = search.toLowerCase();
     const matches = sample.filter(
-      (resident) =>
+      (flat) =>
         !needle ||
-        resident.full_name?.toLowerCase().includes(needle) ||
-        resident.unit_number?.toLowerCase().includes(needle),
+        flat.unit_number.toLowerCase().includes(needle) ||
+        flat.people.some(
+          (person) =>
+            person.name !== '***' &&
+            person.name?.toLowerCase().includes(needle),
+        ),
     );
     return {
       ok: true as const,
@@ -109,7 +191,7 @@ function DirectoryFixture() {
       },
     };
   };
-  const initialPage: DirectoryPage<DirectoryResident> = {
+  const initialPage: DirectoryPage<DirectoryFlat> = {
     items: sample.slice(0, 10),
     total: sample.length,
     limit: 10,
@@ -141,6 +223,29 @@ function DirectoryFixture() {
         key={String(useLargerSample)}
         loadResidents={loadResidents}
         residents={initialPage}
+        households={[
+          {
+            unit_id: flats[0]!.unit_id,
+            membership_id: residents[0]!.membership_id,
+            unit_number: flats[0]!.unit_number,
+          },
+        ]}
+      />
+      <DirectoryVisibilityPreview
+        action={async () =>
+          failReads
+            ? {
+                ok: false,
+                code: 'INTERNAL_ERROR',
+                message: 'The neighbour preview changed. Refresh it.',
+                referenceId: 'directory-preview-reference',
+              }
+            : {
+                ok: true,
+                message: 'Selected Directory fields restored.',
+              }
+        }
+        previews={[visibilityPreview]}
       />
       <details>
         <summary className="min-h-12 cursor-pointer content-center">

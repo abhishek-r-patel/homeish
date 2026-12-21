@@ -144,6 +144,16 @@ export const amcContractSchema = z.object({
   last_visit_date: z.iso.date().nullable(),
   next_service_date: z.iso.date().nullable(),
   service_overdue: z.boolean(),
+  schedule_mode: z.enum(['estimated', 'fixed']),
+  fixed_plan_id: z.uuid().nullable(),
+  notice_days: z.number().int().min(0).max(365).nullable(),
+  notice_deadline: z.iso.date().nullable(),
+  due_rounds: z.number().int().nonnegative(),
+  accepted_rounds: z.number().int().nonnegative(),
+  late_rounds: z.number().int().nonnegative(),
+  missed_rounds: z.number().int().nonnegative(),
+  unresolved_rounds: z.number().int().nonnegative(),
+  fulfilment_percent: z.number().nonnegative().nullable(),
 });
 export const amcVisitSchema = z.object({
   id: z.uuid(),

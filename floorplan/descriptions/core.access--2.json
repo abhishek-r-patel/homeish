@@ -1,0 +1,8 @@
+{
+  "files": {
+    "src/core/privileged/visitor.ts": {
+      "name": "Visitor",
+      "description": "Keep guard-sensitive visitor mutations behind server-verified guard sessions."
+    }
+  }
+}

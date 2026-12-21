@@ -6,7 +6,7 @@ Homeish is a multi-tenant society-management web app. Its approved foundation is
 
 ## Product scope and roadmap
 
-The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) proposes P69–P86, starting with a Society Operations Calendar and connecting existing gate, maintenance, finance and handover workflows. These are ideas for review, not features available in the demo or included in a subscription plan.
+The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) tracks the connected workflows: P69–P80 are on beta/TestDB, not `main`; P81–P89 have local builds with incomplete verification and are not hosted. The [completion handoff](docs/IMPLEMENTATION_PLAN.md#completion) covers remaining journeys and checks, including older test gaps. Duties is opt-in, parcel custody requires society cutover, and P71 extends existing modules. Owner acceptance, production promotion and society enablement are separate decisions.
 
 Homeish supports onboarding with its own CSV templates. [Migration tools for competing apps](docs/roadmap/deferred-features.md#competitor-migration) are deferred.
 
@@ -23,7 +23,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000 for the public marketing page or http://demo.localhost:3000 for the local demo entry. The checked-in environment file contains placeholders only; authenticated workflows need configured Supabase credentials. Development and beta share the synthetic-only `homeish-testdb`, which was resumed for the P67/P68 beta work and paused again after the 2026-12-09 main release; see [Deployment](docs/DEPLOYMENT.md#1-environments) before starting hosted work. The public demo uses synthetic data; production schema changes reach `homeish-live` only through approved CI, never from a laptop. Automated database tests use disposable local PostgreSQL and refuse remote hosts. See [Local setup](docs/LOCAL_SETUP.md) for CLI sign-in, linking, migrations and type generation.
+Open http://localhost:3000 for the public marketing page or http://demo.localhost:3000 for the local demo entry. The checked-in environment file contains placeholders only; authenticated workflows need configured Supabase credentials. Development and beta share the synthetic-only `homeish-testdb`; check [Deployment](docs/DEPLOYMENT.md#1-environments) before starting hosted work. The public demo uses synthetic data; production schema changes reach `homeish-live` only through approved CI, never from a laptop. Automated database tests use disposable local PostgreSQL and refuse remote hosts. See [Local setup](docs/LOCAL_SETUP.md) for CLI sign-in, linking, migrations and type generation.
 
 Line endings are normalised to LF by `.gitattributes`, so formatting checks behave the same on Windows and CI.
 
@@ -60,7 +60,9 @@ The demo uses two labelled synthetic societies: Green Meadows Residency (50 flat
 
 The homepage uses one **Try demo** entry at each call to action. Visitors choose a society and role on the demo host. The demo uses the real app with synthetic data, shows a reset banner, and resets only its labelled database.
 
-**Tenancy (P18 T1–T3, 2026-11-15):** the disabled-by-default move workflow, private proofs/NOC, Core occupancy integration and authenticated screens are implemented and verified locally. Owner UAT, real Storage/Auth-provider checks and an approved release remain pending. The development-only `/fixtures/tenancy` uses synthetic records and in-memory file transport by default; it is not present in production. Local implementation does not change public roadmap availability. See [the implementation plan](docs/IMPLEMENTATION_PLAN.md#phase-p18--tenancy-move-in-and-move-out-tenancy) for evidence and remaining gates.
+**Tenancy:** [P18](docs/IMPLEMENTATION_PLAN.md#p18) released the disabled-by-default move workflow, private proofs/NOC and Core occupancy integration. The development-only `/fixtures/tenancy` uses synthetic records and in-memory file transport by default; it is not present in production.
+
+**Tenancy on beta:** [P79](docs/IMPLEMENTATION_PLAN.md#p79) adds move checks, follow-ups, handover acknowledgements, record-only transfers and same-occupancy renewals. [P80](docs/IMPLEMENTATION_PLAN.md#p80) adds private certificate applications, renovation permits, individual worker passes, inspections, disputes and external deposit evidence. Neither automatically changes ownership, occupancy or payments, exposes prior household history or bypasses gate checks.
 
 For local beta, stop the shared dev server, set `$env:APP_DEPLOYMENT='beta'` and run `npm run dev`; visit http://beta.localhost:3000. Remove that variable to return to the shared site. Do not run both dev modes against the same Next.js output directory.
 

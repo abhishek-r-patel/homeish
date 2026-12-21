@@ -16,7 +16,7 @@ const recordSchema = z.object({
   href: z.string().startsWith('/'),
 });
 const calendarRowSchema = z.object({
-  source: z.enum(['meeting', 'event', 'amenity', 'bill']),
+  source: z.enum(['meeting', 'event', 'amenity', 'bill', 'duty']),
   item_id: z.uuid(),
   title: z.string().min(1),
   occurs_at: z.iso.datetime({ offset: true }),

@@ -11,11 +11,68 @@ import { authorizeRequest } from '../../../../core/permissions/authorize';
 import type { RequestContext } from '../../../../core/tenancy/request-context';
 import { tenancyNocPdf } from './documents';
 import {
+  tenancyRenewalPathSchema,
+  transitionRenewalSchema,
+} from '../../schemas/moves/transition-validation';
+import {
   tenancyDocumentPathSchema,
   tenancyMoveDetailSchema,
   type TenancyNocPreparation,
   type TenancyProofKind,
 } from '../../schemas/moves/validation';
+
+export async function prepareTenancyRenewalUpload(
+  context: RequestContext,
+  input: {
+    occupancyId: string;
+    contentType: FileContentType;
+    sizeBytes: number;
+  },
+) {
+  authorizeRequest(context, {
+    moduleKey: 'tenancy',
+    permission: 'tenancy:create',
+    write: true,
+  });
+  if (!context.societyId) throw new AppError('FORBIDDEN');
+  return callModuleRpc(
+    context,
+    'tenancy_renewal_upload_path',
+    {
+      p_society_id: context.societyId,
+      p_occupancy_id: input.occupancyId,
+      p_content_type: input.contentType,
+      p_size_bytes: input.sizeBytes,
+    },
+    tenancyRenewalPathSchema,
+    'The private renewal agreement upload is unavailable.',
+  );
+}
+
+export async function authoriseTenancyRenewalView(
+  context: RequestContext,
+  inputPath: string,
+) {
+  authorizeRequest(context, {
+    moduleKey: 'tenancy',
+    permission: 'tenancy:files',
+  });
+  const path = parseModuleInput(tenancyRenewalPathSchema, inputPath);
+  const [societyId, , occupancyId] = path.split('/');
+  if (!occupancyId || !societyId || societyId !== context.societyId) {
+    throw new AppError('FORBIDDEN');
+  }
+  const renewals = await callModuleRpc(
+    context,
+    'tenancy_renewals_get',
+    { p_society_id: societyId, p_occupancy_id: occupancyId },
+    z.array(transitionRenewalSchema),
+    'Could not verify access to this private renewal agreement.',
+  );
+  if (!renewals.some((renewal) => renewal.agreement_path === path)) {
+    throw new AppError('NOT_FOUND');
+  }
+}
 
 export async function prepareTenancyProofUpload(
   context: RequestContext,

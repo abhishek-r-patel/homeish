@@ -1,0 +1,184 @@
+{
+  "files": {
+    "supabase/migrations/20261124233000_core_resident_home.sql": {
+      "name": "20261124233000 Core Resident Home tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261125100000_billing_p37_additions.sql": {
+      "name": "20261125100000 Billing P37 Additions tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261125110000_core_p36_unit_records.sql": {
+      "name": "20261125110000 Core P36 Unit Records tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261125120000_core_india_time.sql": {
+      "name": "20261125120000 Core India Time tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261126090000_core_building_layout.sql": {
+      "name": "20261126090000 Core Building Layout tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261127090000_core_admin_home.sql": {
+      "name": "20261127090000 Core Admin Home tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261127100000_billing_monthly_collection_follow_up.sql": {
+      "name": "20261127100000 Billing Monthly Collection Follow Up tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261127110000_meeting_governance_summary.sql": {
+      "name": "20261127110000 Meeting Governance Summary tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128100000_expense_fund_foundation.sql": {
+      "name": "20261128100000 Expense Fund Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128101000_expense_fund_allocations.sql": {
+      "name": "20261128101000 Expense Fund Allocations tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128102000_expense_fund_corrections.sql": {
+      "name": "20261128102000 Expense Fund Corrections tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128103000_expense_account_transfers.sql": {
+      "name": "20261128103000 Expense Account Transfers tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128104000_expense_fixed_deposits.sql": {
+      "name": "20261128104000 Expense Fixed Deposits tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128105000_expense_fund_interest.sql": {
+      "name": "20261128105000 Expense Fund Interest tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128110000_expense_fund_transfers.sql": {
+      "name": "20261128110000 Expense Fund Transfers tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128111000_expense_billing_funds.sql": {
+      "name": "20261128111000 Expense Billing Funds tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128112000_expense_fund_corpus.sql": {
+      "name": "20261128112000 Expense Fund Corpus tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128113000_expense_fund_works.sql": {
+      "name": "20261128113000 Expense Fund Works tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128114000_expense_fund_report.sql": {
+      "name": "20261128114000 Expense Fund Report tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261128115000_expense_p40_fk_indexes.sql": {
+      "name": "20261128115000 Expense P40 Fk Indexes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261129100000_document_governance_foundation.sql": {
+      "name": "20261129100000 Document Governance Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261130100000_meeting_agenda_enhancements.sql": {
+      "name": "20261130100000 Meeting Agenda Enhancements tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261130110000_expense_financial_reports.sql": {
+      "name": "20261130110000 Expense Financial Reports tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261130120000_tenancy_clearance_transfers.sql": {
+      "name": "20261130120000 Tenancy Clearance Transfers tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261201110000_tenancy_p52_additions.sql": {
+      "name": "20261201110000 Tenancy P52 Additions tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261201120000_expense_tenancy_fk_indexes.sql": {
+      "name": "20261201120000 Expense Tenancy Fk Indexes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261202100000_expense_p42_controls.sql": {
+      "name": "20261202100000 Expense P42 Controls tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261203100000_poll_official_elections.sql": {
+      "name": "20261203100000 Poll Official Elections tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261204100000_expense_major_works_foundation.sql": {
+      "name": "20261204100000 Expense Major Works Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261204110000_poll_officer_confirm_auth.sql": {
+      "name": "20261204110000 Poll Officer Confirm Auth tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261204120000_poll_dispute_storage_auth.sql": {
+      "name": "20261204120000 Poll Dispute Storage Auth tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261204130000_core_p46_p50_fk_indexes.sql": {
+      "name": "20261204130000 Core P46 P50 Fk Indexes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261205100000_expense_budgets.sql": {
+      "name": "20261205100000 Expense Budgets tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261206100000_expense_budget_warnings.sql": {
+      "name": "20261206100000 Expense Budget Warnings tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261207100000_expense_fund_reconciliation.sql": {
+      "name": "20261207100000 Expense Fund Reconciliation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261208100000_core_unit_handovers.sql": {
+      "name": "20261208100000 Core Unit Handovers tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261209100000_billing_bill_email_share.sql": {
+      "name": "20261209100000 Billing Bill Email Share tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261210100000_amenity_booking_deposits.sql": {
+      "name": "20261210100000 Amenity Booking Deposits tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261211100000_core_compliance_register.sql": {
+      "name": "20261211100000 Core Compliance Register tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261212100000_document_official_cases.sql": {
+      "name": "20261212100000 Document Official Cases tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261213100000_billing_interest.sql": {
+      "name": "20261213100000 Billing Interest tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261214100000_core_cross_society_file_rpc.sql": {
+      "name": "20261214100000 Core Cross Society File Rpc tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261215100000_core_b7_foreign_key_indexes.sql": {
+      "name": "20261215100000 Core B7 Foreign Key Indexes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261216100000_core_p54_workspace.sql": {
+      "name": "20261216100000 Core P54 Workspace tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261216110000_core_p54_dashboard_reads.sql": {
+      "name": "20261216110000 Core P54 Dashboard Reads tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    }
+  }
+}

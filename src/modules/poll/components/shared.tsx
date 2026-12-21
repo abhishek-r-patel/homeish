@@ -239,6 +239,19 @@ export function PollResultsView({ results }: { results: PollResults }) {
             )}
           </div>
         ) : null}
+        {results.advisoryResponse ? (
+          <div className="grid gap-space-2 rounded-md border border-rule bg-surface-sunken p-space-3">
+            <h3 className="text-body-strong">
+              {t('Society advisory response')}
+            </h3>
+            <p className="whitespace-pre-wrap break-words text-body">
+              {results.advisoryResponse.text}
+            </p>
+            <p className="text-caption text-ink-muted">
+              {t('Non-binding. This does not change the poll result.')}
+            </p>
+          </div>
+        ) : null}
       </section>
     );
   }

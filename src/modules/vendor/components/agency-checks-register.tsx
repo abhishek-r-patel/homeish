@@ -7,8 +7,10 @@ import { SelectInput } from '@/components/ui/select-input';
 import { AmountInput, TextAreaInput } from '@/components/ui/specialized-inputs';
 import { TextInput } from '@/components/ui/text-input';
 import { vendorStaffDayCheckInputSchema } from '@/modules/vendor/schemas/register-inputs';
+import { vendorAttendanceBasisInputSchema } from '@/modules/vendor/schemas/register-inputs';
 import type {
   VendorContract,
+  VendorAttendanceComparison,
   VendorStaffDayCheck,
   VendorStaffDayChecks,
 } from '@/modules/vendor/schemas/register-read-models';
@@ -198,10 +200,12 @@ export function AgencyChecksView({
   load,
   contracts,
   actions,
+  attendanceComparisons,
 }: {
   load: RegisterLoad<VendorStaffDayChecks>;
   contracts: VendorContract[];
   actions: VendorActions;
+  attendanceComparisons: RegisterLoad<VendorAttendanceComparison[]>;
 }) {
   const { t, money } = useVendorPresentation();
   const month = useMonth();
@@ -298,6 +302,91 @@ export function AgencyChecksView({
                   </Row>
                 ))}
               </ul>
+            )}
+            {attendanceComparisons.ok ? (
+              <div className="grid gap-space-3">
+                <h3 className="text-body-strong">
+                  {t('Signed Staff Comparison')}
+                </h3>
+                {attendanceComparisons.data.map((comparison) => (
+                  <div
+                    className="grid gap-space-1 rounded-md border border-rule p-space-3"
+                    key={`${comparison.contract_id}-${comparison.month}`}
+                  >
+                    <p className="text-body-strong">
+                      {comparison.contract_scope} · {month(comparison.month)}
+                    </p>
+                    <p className="text-caption text-ink-muted">
+                      {t(
+                        '{workerDays} worker-days · {shifts} attended shifts · {hours} known hours',
+                        {
+                          workerDays: comparison.worker_days,
+                          shifts: comparison.attended_shifts,
+                          hours: comparison.known_actual_hours,
+                        },
+                      )}
+                    </p>
+                    <p className="text-caption text-ink-muted">
+                      {t('Selected measure: {basis} = {actual}', {
+                        basis:
+                          comparison.comparison_basis === 'worker_day'
+                            ? t('Worker-days')
+                            : t('Attended shifts'),
+                        actual: comparison.selected_actual,
+                      })}
+                      {' · '}
+                      {t('Agency check: {count}', {
+                        count:
+                          comparison.agency_actual_days === null
+                            ? t('Unavailable')
+                            : comparison.agency_actual_days,
+                      })}
+                    </p>
+                    <ModuleActionForm
+                      action={actions.saveAttendanceBasis}
+                      input={(form) =>
+                        vendorAttendanceBasisInputSchema.parse({
+                          contractId: comparison.contract_id,
+                          basis: form.get('basis'),
+                        })
+                      }
+                      submitLabel={t('Save Comparison Measure')}
+                    >
+                      <SelectInput
+                        id={`comparison-basis-${comparison.contract_id}`}
+                        label={t('Measure')}
+                        name="basis"
+                        options={[
+                          { value: 'worker_day', label: t('Worker-days') },
+                          {
+                            value: 'attended_shift',
+                            label: t('Attended shifts'),
+                          },
+                        ]}
+                        defaultValue={comparison.comparison_basis}
+                      />
+                    </ModuleActionForm>
+                    {comparison.unknown_hour_shifts > 0 ? (
+                      <p className="text-caption text-warning">
+                        {t('{count} present shifts have unknown hours.', {
+                          count: comparison.unknown_hour_shifts,
+                        })}
+                      </p>
+                    ) : null}
+                    <p className="text-micro font-semibold uppercase text-ink-muted">
+                      {t(
+                        'Comparison only · no bill, deduction or payment changed',
+                      )}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-caption text-ink-muted">
+                {t(
+                  'Signed Staff comparison is unavailable until Staff is enabled and this month is signed.',
+                )}
+              </p>
             )}
             {load.data.can_manage ? (
               pickable.length > 0 ? (

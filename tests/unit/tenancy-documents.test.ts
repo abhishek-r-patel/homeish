@@ -13,10 +13,12 @@ import {
   tenancyNocPdf,
   tenancyNocText,
 } from '../../src/modules/tenancy/server/moves/documents';
+import { tenancyApplicationCertificatePdf } from '../../src/modules/tenancy/server/transfers/documents';
 import {
   tenancyNocPreparationSchema,
   type TenancyNocSnapshot,
 } from '../../src/modules/tenancy/schemas/moves/validation';
+import { applicationPreparationSchema } from '../../src/modules/tenancy/schemas/transfers/application-validation';
 
 const privilegedMocks = vi.hoisted(() => ({
   download: vi.fn(),
@@ -87,6 +89,48 @@ describe('tenancy NOC documents', () => {
         },
       }),
     ).toContain('Dues status at issue: cleared as of 15 Nov 2026');
+  });
+
+  describe('tenancy application certificates', () => {
+    it('certifies only the requested fact and keeps the PDF immutable and private', async () => {
+      const preparation = applicationPreparationSchema.parse({
+        status: 'prepared',
+        application_id: societyId,
+        path: `${societyId}/tenancy-certificates/01234567-89ab-4cde-8fab-0123456789ab.pdf`,
+        purpose: 'address',
+        issuer_name: 'Synthetic Admin',
+        issuer_designation: 'Secretary',
+        as_of_date: '2026-12-19',
+        expires_on: '2027-01-18',
+        expected_version: 3,
+        policy_snapshot: {
+          rule_id: societyId,
+          rule_version: 1,
+          eligible_applicants: ['owner', 'tenant'],
+          evidence_checklist: [],
+          expires_in_days: 30,
+        },
+        unit: {
+          unit_id: societyId,
+          number: 'A-101',
+          society_name: 'Synthetic Society',
+        },
+        applicant: { membership_id: societyId, name: 'Synthetic Resident' },
+        dues: null,
+        prepared_at: '2026-12-19T10:00:00+05:30',
+      });
+      if (preparation.status !== 'prepared')
+        throw new Error('Invalid synthetic preparation.');
+      const bytes = await tenancyApplicationCertificatePdf(preparation);
+      const text = await renderedPdfText(bytes);
+      expect(text).toContain('This letter does not state or check dues.');
+      expect(text).toContain(
+        'It is not permission to sell, transfer title, renovate or enter the society.',
+      );
+      expect(await tenancyApplicationCertificatePdf(preparation)).toEqual(
+        bytes,
+      );
+    });
   });
 
   it('renders the complete wording and produces identical bytes for an issue retry', async () => {

@@ -22,6 +22,8 @@ export async function getDeliverySettings(): Promise<DeliverySettings> {
     response_timeout_minutes: 3,
     uncollected_days: 3,
     leave_at_gate_enabled: true,
+    multiple_desks_enabled: false,
+    later_damage_photo_enabled: false,
     ...deliverySettingsSchema.parse(settings),
   };
 }
@@ -54,6 +56,7 @@ export async function getDeliveryAdminAccess() {
   }
   return {
     canManage: await canAdminEditAllModuleSettings('delivery', context),
+    userId: context.userId,
   };
 }
 

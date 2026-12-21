@@ -1,0 +1,164 @@
+{
+  "files": {
+    "tests/unit/billing-calculations.test.ts": {
+      "name": "Billing Calculations.test tests",
+      "description": "Checks the behavior of Billing Calculations Test."
+    },
+    "tests/unit/billing-documents.test.ts": {
+      "name": "Billing Documents.test tests",
+      "description": "Checks the behavior of Billing Documents Test."
+    },
+    "tests/unit/billing-log-safety.test.ts": {
+      "name": "Billing Log Safety.test tests",
+      "description": "Checks the behavior of Billing Log Safety Test."
+    },
+    "tests/unit/billing-queries.test.ts": {
+      "name": "Billing Queries.test tests",
+      "description": "Checks the behavior of Billing Queries Test."
+    },
+    "tests/unit/billing-validation.test.ts": {
+      "name": "Billing Validation.test tests",
+      "description": "Checks the behavior of Billing Validation Test."
+    },
+    "tests/unit/building-layout.test.ts": {
+      "name": "Building Layout.test tests",
+      "description": "Checks the behavior of Building Layout Test."
+    },
+    "tests/unit/bulk-import.test.ts": {
+      "name": "Bulk Import.test tests",
+      "description": "Checks the behavior of Bulk Import Test."
+    },
+    "tests/unit/chart-data.test.ts": {
+      "name": "Chart Data.test tests",
+      "description": "Checks the behavior of Chart Data Test."
+    },
+    "tests/unit/check-naming-conventions.test.ts": {
+      "name": "Check Naming Conventions.test tests",
+      "description": "Checks the behavior of Check Naming Conventions Test."
+    },
+    "tests/unit/client-errors-route.test.ts": {
+      "name": "Client Errors Route.test tests",
+      "description": "Checks the behavior of Client Errors Route Test."
+    },
+    "tests/unit/clock.test.ts": {
+      "name": "Clock.test tests",
+      "description": "Checks the behavior of Clock Test."
+    },
+    "tests/unit/community-operations.test.ts": {
+      "name": "Community Operations.test tests",
+      "description": "Checks the behavior of Community Operations Test."
+    },
+    "tests/unit/community-presentation.test.ts": {
+      "name": "Community Presentation.test tests",
+      "description": "Checks the behavior of Community Presentation Test."
+    },
+    "tests/unit/compliance-validation.test.ts": {
+      "name": "Compliance Validation.test tests",
+      "description": "Checks the behavior of Compliance Validation Test."
+    },
+    "tests/unit/create-society.test.ts": {
+      "name": "Create Society.test tests",
+      "description": "Checks the behavior of Create Society Test."
+    },
+    "tests/unit/daily-jobs-privileged.test.ts": {
+      "name": "Daily Jobs Privileged.test tests",
+      "description": "Checks the behavior of Daily Jobs Privileged Test."
+    },
+    "tests/unit/daily-jobs-route.test.ts": {
+      "name": "Daily Jobs Route.test tests",
+      "description": "Checks the behavior of Daily Jobs Route Test."
+    },
+    "tests/unit/daily-jobs.test.ts": {
+      "name": "Daily Jobs.test tests",
+      "description": "Checks the behavior of Daily Jobs Test."
+    },
+    "tests/unit/db-scripts.test.ts": {
+      "name": "Db Scripts.test tests",
+      "description": "Checks the behavior of Db Scripts Test."
+    },
+    "tests/unit/delivery-custody.test.ts": {
+      "name": "Delivery Custody.test tests",
+      "description": "Checks the behavior of Delivery Custody Test."
+    },
+    "tests/unit/delivery-pickup.test.tsx": {
+      "name": "Delivery Pickup.test tests",
+      "description": "Checks the behavior of Delivery Pickup Test."
+    },
+    "tests/unit/delivery-presentation.test.ts": {
+      "name": "Delivery Presentation.test tests",
+      "description": "Checks the behavior of Delivery Presentation Test."
+    },
+    "tests/unit/demo-reset.test.ts": {
+      "name": "Demo Reset.test tests",
+      "description": "Checks the behavior of Demo Reset Test."
+    },
+    "tests/unit/demo-seed.test.ts": {
+      "name": "Demo Seed.test tests",
+      "description": "Checks the behavior of Demo Seed Test."
+    },
+    "tests/unit/developer-account.test.ts": {
+      "name": "Developer Account.test tests",
+      "description": "Checks the behavior of Developer Account Test."
+    },
+    "tests/unit/developer-auth.test.ts": {
+      "name": "Developer Auth.test tests",
+      "description": "Checks the behavior of Developer Auth Test."
+    },
+    "tests/unit/developer-console.test.ts": {
+      "name": "Developer Console.test tests",
+      "description": "Checks the behavior of Developer Console Test."
+    },
+    "tests/unit/directory-operations.test.ts": {
+      "name": "Directory Operations.test tests",
+      "description": "Checks the behavior of Directory Operations Test."
+    },
+    "tests/unit/directory-page.test.tsx": {
+      "name": "Directory Page.test tests",
+      "description": "Checks the behavior of Directory Page Test."
+    },
+    "tests/unit/document.test.ts": {
+      "name": "Document.test tests",
+      "description": "Checks the behavior of Document Test."
+    },
+    "tests/unit/duties.test.ts": {
+      "name": "Duties.test tests",
+      "description": "Checks the behavior of Duties Test."
+    },
+    "tests/unit/duty-access.test.ts": {
+      "name": "Duty Access.test tests",
+      "description": "Checks the behavior of Duty Access Test."
+    },
+    "tests/unit/duty-files.test.ts": {
+      "name": "Duty Files.test tests",
+      "description": "Checks the behavior of Duty Files Test."
+    },
+    "tests/unit/env-schema.test.ts": {
+      "name": "Env Schema.test tests",
+      "description": "Checks the behavior of Env Schema Test."
+    },
+    "tests/unit/environment-status.test.ts": {
+      "name": "Environment Status.test tests",
+      "description": "Checks the behavior of Environment Status Test."
+    },
+    "tests/unit/error-logger.test.ts": {
+      "name": "Error Logger.test tests",
+      "description": "Checks the behavior of Error Logger Test."
+    },
+    "tests/unit/errors.test.ts": {
+      "name": "Errors.test tests",
+      "description": "Checks the behavior of Errors Test."
+    },
+    "tests/unit/event-operations.test.ts": {
+      "name": "Event Operations.test tests",
+      "description": "Checks the behavior of Event Operations Test."
+    },
+    "tests/unit/event-pricing.test.ts": {
+      "name": "Event Pricing.test tests",
+      "description": "Checks the behavior of Event Pricing Test."
+    },
+    "tests/unit/expense-budget.test.ts": {
+      "name": "Expense Budget.test tests",
+      "description": "Checks the behavior of Expense Budget Test."
+    }
+  }
+}

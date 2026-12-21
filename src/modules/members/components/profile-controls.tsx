@@ -19,8 +19,63 @@ import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { useState, useTransition } from 'react';
 import { ThemePreferenceControl } from './theme-preference';
-
+import { PrivacyOwnControls } from '@/components/toolkit/privacy-exit';
+import type {
+  ExitRequest,
+  PrivacyWorkspace,
+} from '@/core/schemas/privacy-exit';
+import type { PrivacyReviewerCandidate } from '@/components/toolkit/privacy-exit';
+import {
+  openPrivacyCaseAction,
+  nominatePrivacyReviewerAction,
+  respondPrivacyNominationAction,
+  saveExitContactConsentAction,
+  saveAdultDeclarationAction,
+  submitOwnerResidenceAction,
+  reportOwnerResidenceAction,
+  saveGateDelegationAction,
+} from '@/app/profile/actions';
+import {
+  GateDelegationControls,
+  OwnerResidenceProfileControls,
+} from '@/components/toolkit/owner-residence';
+import type {
+  AdultDeclaration,
+  OwnerResidenceLink,
+} from '@/core/schemas/household-eligibility';
+import {
+  createGateShareAction,
+  revokeGateShareAction,
+} from '@/app/(resident)/gate-activity/actions';
+import { GateSharingControls } from '@/components/gate-activity/sharing';
+import type {
+  GateActivityDelegation,
+  GateActivityShare,
+} from '@/core/gate-activity/schemas';
 type Profile = Awaited<ReturnType<typeof getProfile>>;
+type GateProfile = {
+  units: readonly {
+    unitId: string;
+    unitNumber: string;
+    eligibility: {
+      canShare: boolean;
+      canDelegate: boolean;
+      delegated: boolean;
+    } | null;
+    shareCandidates: readonly {
+      membershipId: string;
+      name: string | null;
+      relationship: string;
+    }[];
+    delegationCandidates: readonly {
+      membershipId: string;
+      name: string | null;
+      relationship: string;
+    }[];
+  }[];
+  delegations: readonly GateActivityDelegation[];
+  shares: readonly GateActivityShare[];
+};
 
 export function ProfileForm({ profile }: { profile: Profile }) {
   const { locale, translate } = useLanguage();
@@ -108,7 +163,23 @@ export function ProfileForm({ profile }: { profile: Profile }) {
   );
 }
 
-export function ProfileContent({ profile }: { profile: Profile }) {
+export function ProfileContent({
+  profile,
+  privacy,
+  exitRequests,
+  reviewers,
+  adultDeclaration,
+  ownerResidence,
+  gateProfile,
+}: {
+  profile: Profile;
+  privacy?: PrivacyWorkspace;
+  exitRequests?: readonly ExitRequest[];
+  reviewers?: readonly PrivacyReviewerCandidate[];
+  adultDeclaration?: AdultDeclaration;
+  ownerResidence?: readonly OwnerResidenceLink[];
+  gateProfile?: GateProfile;
+}) {
   const { locale, translate } = useLanguage();
   return (
     <main
@@ -144,6 +215,55 @@ export function ProfileContent({ profile }: { profile: Profile }) {
           <FlatPreferenceForm profile={profile} />
         </Card>
       ) : null}
+      {privacy ? (
+        <PrivacyOwnControls
+          workspace={privacy}
+          exitRequests={exitRequests}
+          candidates={reviewers}
+          actions={{
+            openCase: openPrivacyCaseAction,
+            saveContactConsent: saveExitContactConsentAction,
+            nominateReviewer: nominatePrivacyReviewerAction,
+            respondNomination: respondPrivacyNominationAction,
+          }}
+        />
+      ) : null}
+      {adultDeclaration && ownerResidence ? (
+        <OwnerResidenceProfileControls
+          declaration={adultDeclaration}
+          links={ownerResidence}
+          actions={{
+            saveAdult: saveAdultDeclarationAction,
+            submitResidence: submitOwnerResidenceAction,
+            reportResidence: reportOwnerResidenceAction,
+            saveDelegation: saveGateDelegationAction,
+          }}
+        />
+      ) : null}
+      {gateProfile?.units.map((unit) => (
+        <section key={unit.unitId} className="grid gap-space-5">
+          {unit.eligibility?.canDelegate ? (
+            <GateDelegationControls
+              unitId={unit.unitId}
+              unitNumber={unit.unitNumber}
+              candidates={unit.delegationCandidates}
+              delegations={gateProfile.delegations}
+              action={saveGateDelegationAction}
+            />
+          ) : null}
+          {unit.eligibility?.canShare ? (
+            <GateSharingControls
+              unitId={unit.unitId}
+              candidates={unit.shareCandidates}
+              shares={gateProfile.shares.filter(
+                (share) => share.unitId === unit.unitId && !share.isRecipient,
+              )}
+              createAction={createGateShareAction}
+              revokeAction={revokeGateShareAction}
+            />
+          ) : null}
+        </section>
+      ))}
     </main>
   );
 }

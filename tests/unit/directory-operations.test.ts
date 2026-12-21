@@ -89,7 +89,7 @@ describe('directory operations', () => {
     );
     expect(mocks.invokeUntypedRpc).toHaveBeenCalledWith(
       {},
-      'directory_resident_list',
+      'directory_management_list',
       {
         p_society_id: societyId,
         p_search: 'Resident',

@@ -65,5 +65,7 @@ export const deliverySettingsSchema = z
     response_timeout_minutes: z.number().int().min(1).max(30).optional(),
     uncollected_days: z.number().int().min(1).max(90).optional(),
     leave_at_gate_enabled: z.boolean().optional(),
+    multiple_desks_enabled: z.boolean().optional(),
+    later_damage_photo_enabled: z.boolean().optional(),
   })
   .strict();

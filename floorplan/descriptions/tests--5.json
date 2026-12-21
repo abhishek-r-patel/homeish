@@ -1,0 +1,164 @@
+{
+  "files": {
+    "tests/integration/database-p61-demo-foundation.test.ts": {
+      "name": "Database P61 Demo Foundation.test tests",
+      "description": "Checks the behavior of Database P61 Demo Foundation Test."
+    },
+    "tests/integration/database-p61-demo-reset.test.ts": {
+      "name": "Database P61 Demo Reset.test tests",
+      "description": "Checks the behavior of Database P61 Demo Reset Test."
+    },
+    "tests/integration/database-p61-demo-schedule.test.ts": {
+      "name": "Database P61 Demo Schedule.test tests",
+      "description": "Checks the behavior of Database P61 Demo Schedule Test."
+    },
+    "tests/integration/database-p61-demo-seed.test.ts": {
+      "name": "Database P61 Demo Seed.test tests",
+      "description": "Checks the behavior of Database P61 Demo Seed Test."
+    },
+    "tests/integration/database-p61-demo-try-as.test.ts": {
+      "name": "Database P61 Demo Try As.test tests",
+      "description": "Checks the behavior of Database P61 Demo Try As Test."
+    },
+    "tests/integration/database-p61-testdb-cleanup.test.ts": {
+      "name": "Database P61 Testdb Cleanup.test tests",
+      "description": "Checks the behavior of Database P61 Testdb Cleanup Test."
+    },
+    "tests/integration/database-p67-uat-findings.test.ts": {
+      "name": "Database P67 Uat Findings.test tests",
+      "description": "Checks the behavior of Database P67 Uat Findings Test."
+    },
+    "tests/integration/database-parking.test.ts": {
+      "name": "Database Parking.test tests",
+      "description": "Checks the behavior of Database Parking Test."
+    },
+    "tests/integration/database-patrol.test.ts": {
+      "name": "Database Patrol.test tests",
+      "description": "Checks the behavior of Database Patrol Test."
+    },
+    "tests/integration/database-payment-corrections.test.ts": {
+      "name": "Database Payment Corrections.test tests",
+      "description": "Checks the behavior of Database Payment Corrections Test."
+    },
+    "tests/integration/database-payment-trace.test.ts": {
+      "name": "Database Payment Trace.test tests",
+      "description": "Checks the behavior of Database Payment Trace Test."
+    },
+    "tests/integration/database-poll-ballots.test.ts": {
+      "name": "Database Poll Ballots.test tests",
+      "description": "Checks the behavior of Database Poll Ballots Test."
+    },
+    "tests/integration/database-poll-drafts.test.ts": {
+      "name": "Database Poll Drafts.test tests",
+      "description": "Checks the behavior of Database Poll Drafts Test."
+    },
+    "tests/integration/database-poll-elections.test.ts": {
+      "name": "Database Poll Elections.test tests",
+      "description": "Checks the behavior of Database Poll Elections Test."
+    },
+    "tests/integration/database-poll-foundation.test.ts": {
+      "name": "Database Poll Foundation.test tests",
+      "description": "Checks the behavior of Database Poll Foundation Test."
+    },
+    "tests/integration/database-poll-lifecycle.test.ts": {
+      "name": "Database Poll Lifecycle.test tests",
+      "description": "Checks the behavior of Database Poll Lifecycle Test."
+    },
+    "tests/integration/database-poll-representatives.test.ts": {
+      "name": "Database Poll Representatives.test tests",
+      "description": "Checks the behavior of Database Poll Representatives Test."
+    },
+    "tests/integration/database-poll-results.test.ts": {
+      "name": "Database Poll Results.test tests",
+      "description": "Checks the behavior of Database Poll Results Test."
+    },
+    "tests/integration/database-private-file-storage.test.ts": {
+      "name": "Database Private File Storage.test tests",
+      "description": "Checks the behavior of Database Private File Storage Test."
+    },
+    "tests/integration/database-profile-sync.test.ts": {
+      "name": "Database Profile Sync.test tests",
+      "description": "Checks the behavior of Database Profile Sync Test."
+    },
+    "tests/integration/database-rate-limits.test.ts": {
+      "name": "Database Rate Limits.test tests",
+      "description": "Checks the behavior of Database Rate Limits Test."
+    },
+    "tests/integration/database-registration.test.ts": {
+      "name": "Database Registration.test tests",
+      "description": "Checks the behavior of Database Registration Test."
+    },
+    "tests/integration/database-repair-evidence.test.ts": {
+      "name": "Database Repair Evidence.test tests",
+      "description": "Checks the behavior of Database Repair Evidence Test."
+    },
+    "tests/integration/database-request-repairs.test.ts": {
+      "name": "Database Request Repairs.test tests",
+      "description": "Checks the behavior of Database Request Repairs Test."
+    },
+    "tests/integration/database-resident-home.test.ts": {
+      "name": "Database Resident Home.test tests",
+      "description": "Checks the behavior of Database Resident Home Test."
+    },
+    "tests/integration/database-retention.test.ts": {
+      "name": "Database Retention.test tests",
+      "description": "Checks the behavior of Database Retention Test."
+    },
+    "tests/integration/database-schema-checks.test.ts": {
+      "name": "Database Schema Checks.test tests",
+      "description": "Checks the behavior of Database Schema Checks Test."
+    },
+    "tests/integration/database-service-request-escalation.test.ts": {
+      "name": "Database Service Request Escalation.test tests",
+      "description": "Checks the behavior of Database Service Request Escalation Test."
+    },
+    "tests/integration/database-service-request-helpdesk.test.ts": {
+      "name": "Database Service Request Helpdesk.test tests",
+      "description": "Checks the behavior of Database Service Request Helpdesk Test."
+    },
+    "tests/integration/database-service-request-upvotes.test.ts": {
+      "name": "Database Service Request Upvotes.test tests",
+      "description": "Checks the behavior of Database Service Request Upvotes Test."
+    },
+    "tests/integration/database-service-requests.test.ts": {
+      "name": "Database Service Requests.test tests",
+      "description": "Checks the behavior of Database Service Requests Test."
+    },
+    "tests/integration/database-session-memberships.test.ts": {
+      "name": "Database Session Memberships.test tests",
+      "description": "Checks the behavior of Database Session Memberships Test."
+    },
+    "tests/integration/database-smoke.test.ts": {
+      "name": "Database Smoke.test tests",
+      "description": "Checks the behavior of Database Smoke Test."
+    },
+    "tests/integration/database-society-slugs.test.ts": {
+      "name": "Database Society Slugs.test tests",
+      "description": "Checks the behavior of Database Society Slugs Test."
+    },
+    "tests/integration/database-sos.test.ts": {
+      "name": "Database Sos.test tests",
+      "description": "Checks the behavior of Database Sos Test."
+    },
+    "tests/integration/database-staff-cover.test.ts": {
+      "name": "Database Staff Cover.test tests",
+      "description": "Checks the behavior of Database Staff Cover Test."
+    },
+    "tests/integration/database-staff.test.ts": {
+      "name": "Database Staff.test tests",
+      "description": "Checks the behavior of Database Staff Test."
+    },
+    "tests/integration/database-statement-allocations.test.ts": {
+      "name": "Database Statement Allocations.test tests",
+      "description": "Checks the behavior of Database Statement Allocations Test."
+    },
+    "tests/integration/database-statement-imports.test.ts": {
+      "name": "Database Statement Imports.test tests",
+      "description": "Checks the behavior of Database Statement Imports Test."
+    },
+    "tests/integration/database-structure.test.ts": {
+      "name": "Database Structure.test tests",
+      "description": "Checks the behavior of Database Structure Test."
+    }
+  }
+}

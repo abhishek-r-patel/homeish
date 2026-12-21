@@ -1,0 +1,80 @@
+{
+  "files": {
+    "supabase/migrations/20270107091000_expense_maintenance_allocations.sql": {
+      "name": "20270107091000 Expense Maintenance Allocations tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107092000_billing_maintenance_schedules.sql": {
+      "name": "20270107092000 Billing Maintenance Schedules tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107093000_billing_maintenance_communication.sql": {
+      "name": "20270107093000 Billing Maintenance Communication tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107094000_billing_scheduled_charges.sql": {
+      "name": "20270107094000 Billing Scheduled Charges tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270108090000_expense_statement_imports.sql": {
+      "name": "20270108090000 Expense Statement Imports tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270108091000_expense_statement_allocations.sql": {
+      "name": "20270108091000 Expense Statement Allocations tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270108092000_expense_close_reviews.sql": {
+      "name": "20270108092000 Expense Close Reviews tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270108093000_expense_review_releases.sql": {
+      "name": "20270108093000 Expense Review Releases tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270109090000_tenancy_transition_reviews.sql": {
+      "name": "20270109090000 Tenancy Transition Reviews tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270109091000_tenancy_transition_followups.sql": {
+      "name": "20270109091000 Tenancy Transition Followups tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270109092000_tenancy_transfer_record_modes.sql": {
+      "name": "20270109092000 Tenancy Transfer Record Modes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270109093000_tenancy_renewals.sql": {
+      "name": "20270109093000 Tenancy Renewals tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270110090000_tenancy_certificate_applications.sql": {
+      "name": "20270110090000 Tenancy Certificate Applications tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270110091000_tenancy_certificate_application_issue.sql": {
+      "name": "20270110091000 Tenancy Certificate Application Issue tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270110092000_tenancy_renovation_permits.sql": {
+      "name": "20270110092000 Tenancy Renovation Permits tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270110093000_tenancy_renovation_visits.sql": {
+      "name": "20270110093000 Tenancy Renovation Visits tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270110094000_tenancy_renovation_outcomes.sql": {
+      "name": "20270110094000 Tenancy Renovation Outcomes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270111090000_core_database_fk_indexes.sql": {
+      "name": "20270111090000 Core Database Fk Indexes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/templates/magic_link.html": {
+      "name": "Magic Link.html tests",
+      "description": "Provides the Templates capability in this part of the app."
+    }
+  }
+}

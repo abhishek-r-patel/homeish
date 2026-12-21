@@ -1,0 +1,184 @@
+{
+  "files": {
+    "src/core/jobs/operations.ts": {
+      "name": "Operations",
+      "description": "Tenant-scoped job history for the society administrator."
+    },
+    "src/core/logging/error-logger.ts": {
+      "name": "Error logger",
+      "description": "Persist unexpected errors best-effort and return a safe user reference ID."
+    },
+    "src/core/logging/index.ts": {
+      "name": "Logging",
+      "description": "Public exports for the shared logging utilities."
+    },
+    "src/core/logging/problem-label.ts": {
+      "name": "Problem label",
+      "description": "Build stable, safe problem labels from operation names and routes."
+    },
+    "src/core/logging/reference-id.ts": {
+      "name": "Reference ID",
+      "description": "Generate short, collision-resistant reference IDs safe to share with users."
+    },
+    "src/core/logging/scrub.ts": {
+      "name": "Scrub",
+      "description": "Remove secrets and personal data before errors or context reach any log sink."
+    },
+    "src/core/logging/sentry.ts": {
+      "name": "Sentry",
+      "description": "Initialize Sentry with scrubbed events and report only safe error context."
+    },
+    "src/core/notifications/browser-client.ts": {
+      "name": "Browser client",
+      "description": "Reuse the cookie-backed Supabase client in notification browser components."
+    },
+    "src/core/notifications/email.ts": {
+      "name": "Email",
+      "description": "Best-effort Brevo delivery with a deployment quota and bounded retries."
+    },
+    "src/core/notifications/links.ts": {
+      "name": "Links",
+      "description": "Map notification entities to the in-app page that shows them."
+    },
+    "src/core/notifications/operations.ts": {
+      "name": "Operations",
+      "description": "Read and update notification records only through the signed-in user client."
+    },
+    "src/core/notifications/push.ts": {
+      "name": "Push",
+      "description": "Minimize Web Push data and apply retry/prune rules without exposing device keys."
+    },
+    "src/core/notifications/topic-settings.ts": {
+      "name": "Topic settings",
+      "description": "Read and update personal P71A Staff push preferences in the current society."
+    },
+    "src/core/pwa/app-icon.tsx": {
+      "name": "App icon",
+      "description": "Shared Homeish mark rendered into installable PNG icon sizes."
+    },
+    "src/core/rate-limit/index.ts": {
+      "name": "Rate limit",
+      "description": "Enforce named fixed-window policies without persisting raw identifiers."
+    },
+    "src/core/registration/operations.ts": {
+      "name": "Operations",
+      "description": "Resolve and submit registrations without exposing a society directory."
+    },
+    "src/core/request/client-ip.ts": {
+      "name": "Client IP",
+      "description": "Use the host-provided client IP headers consistently for rate limiting."
+    },
+    "src/core/security/headers.ts": {
+      "name": "Headers",
+      "description": "Build the per-request Content Security Policy and the static security headers (ARCHITECTURE security table)."
+    },
+    "src/core/society/operations.ts": {
+      "name": "Operations",
+      "description": "Manage the society code used by the self-registration flow."
+    },
+    "src/core/tenancy/request-context.ts": {
+      "name": "Request context",
+      "description": "Verify the session and rebuild society access from current database state."
+    },
+    "src/core/tenancy/session.ts": {
+      "name": "Session",
+      "description": "Load the current user's safe session summary and switch active societies."
+    },
+    "src/core/tenancy/shell-data.ts": {
+      "name": "Shell data",
+      "description": "Load permitted societies and role places for the P54 shell picker."
+    },
+    "src/core/tenancy/starting-place.ts": {
+      "name": "Starting place",
+      "description": "Resolve a permitted account starting place and device-last-route safely."
+    },
+    "src/core/theme.ts": {
+      "name": "Theme",
+      "description": "Resolve and apply the device-local Homeish colour preference."
+    },
+    "src/core/toolkit/action-plan-validation.ts": {
+      "name": "Action plan validation",
+      "description": "Validate P35 toolkit input and read models, and derive the advisory checklist, adoption and action-plan summaries."
+    },
+    "src/core/toolkit/adoption-validation.ts": {
+      "name": "Adoption validation",
+      "description": "Validate P35 toolkit input and read models, and derive the advisory checklist, adoption and action-plan summaries."
+    },
+    "src/core/toolkit/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise P35 society profile, adoption and committee action-plan operations and call their database contracts."
+    },
+    "src/core/toolkit/profile-schema.ts": {
+      "name": "Profile schema",
+      "description": "Validate society-profile values and derive completion state."
+    },
+    "src/core/toolkit/profile-validation.ts": {
+      "name": "Profile validation",
+      "description": "Validate P35 toolkit input and read models, and derive the advisory checklist, adoption and action-plan summaries."
+    },
+    "src/core/toolkit/validation-shared.ts": {
+      "name": "Validation shared",
+      "description": "Share optional-field and version validators across toolkit contracts."
+    },
+    "src/core/updates/operations.ts": {
+      "name": "Operations",
+      "description": "Read and manage platform release notes through narrow audited RPCs."
+    },
+    "src/core/website/content.ts": {
+      "name": "Content",
+      "description": "Public P57 website copy, topic-grouped registry evidence and fictional-data preview assets."
+    },
+    "src/core/website/enquiries.ts": {
+      "name": "Enquiries",
+      "description": "Validate P57 public enquiries, platform contact settings and developer-only management."
+    },
+    "src/core/website/environment-page.tsx": {
+      "name": "Environment page",
+      "description": "Explicit synthetic demo and isolated beta entry screens."
+    },
+    "src/core/website/marketing-page.tsx": {
+      "name": "Marketing page",
+      "description": "Public P57 homepage: evidence-based modules, role previews and a private enquiry flow."
+    },
+    "src/core/website/privacy-page.tsx": {
+      "name": "Privacy page",
+      "description": "Public privacy policy, including the Google API user-data disclosure."
+    },
+    "src/core/website/society-entry.tsx": {
+      "name": "Society entry",
+      "description": "Open a society address without publishing a directory of real societies."
+    },
+    "src/core/website/society-home-page.tsx": {
+      "name": "Society home page",
+      "description": "Entry page for an active society host whose slug matches its database society."
+    },
+    "src/core/website/society-unavailable-page.tsx": {
+      "name": "Society unavailable page",
+      "description": "Placeholder for a reserved society that has not been onboarded yet."
+    },
+    "src/core/i18n/catalogs/hi-ui.ts": {
+      "name": "Hi UI",
+      "description": "Hindi labels for fixed copy in generic shared UI controls."
+    },
+    "src/core/i18n/format.ts": {
+      "name": "Format",
+      "description": "Format visible numbers and dates without changing stored values or time zones."
+    },
+    "src/core/i18n/locale.ts": {
+      "name": "Locale",
+      "description": "Supported interface languages and the separate signed-out device preference."
+    },
+    "src/core/i18n/messages.ts": {
+      "name": "Messages",
+      "description": "Combine draft Hindi message sets for the client and static coverage tests."
+    },
+    "src/core/i18n/request-locale.ts": {
+      "name": "Request locale",
+      "description": "Resolve a request's account language or its separate signed-out device choice."
+    },
+    "src/core/jobs/daily.ts": {
+      "name": "Daily",
+      "description": "Run registered daily work per society or globally for the IST calendar day."
+    }
+  }
+}

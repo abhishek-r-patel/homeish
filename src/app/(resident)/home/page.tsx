@@ -7,6 +7,9 @@ import { getResidentHome, type ResidentHomeData } from '@/core/home/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { listGateContacts } from '@/modules/guards/server/operations';
+import { getAwayHomeStatus } from '@/core/away/operations';
+import Link from 'next/link';
+import { Card } from '@/components/ui/record-display';
 
 export const metadata = {
   title: 'Home | Homeish',
@@ -38,6 +41,7 @@ export default async function ResidentHomePage() {
     throw error;
   }
   const gateContacts = await listGateContacts();
+  const away = await getAwayHomeStatus(data.snapshot.units.map(({ id }) => id));
 
   return (
     <div className="grid gap-space-4">
@@ -61,6 +65,20 @@ export default async function ResidentHomePage() {
         snapshot={data.snapshot}
         suspended={data.suspended}
       />
+      {away.enabled ? (
+        <Card title="Away">
+          <p className="text-body">
+            {away.current
+              ? 'An Away period is active for one of your flats.'
+              : away.next
+                ? `Next Away start: ${away.next.startsAt}`
+                : 'No Away periods are scheduled.'}
+          </p>
+          <Link className="text-brand underline" href="/away">
+            Review Away
+          </Link>
+        </Card>
+      ) : null}
     </div>
   );
 }

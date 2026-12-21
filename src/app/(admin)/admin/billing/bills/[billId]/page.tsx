@@ -1,11 +1,13 @@
 // Admin bill detail with PDF download and audited waive or cancel actions.
 import { notFound } from 'next/navigation';
 import { BillAdminActions } from '@/modules/billing/components/bill-adjustments';
+import { WaiverReview } from '@/modules/billing/components/waiver-review';
 import { BillDetail } from '@/modules/billing/components/bill-detail';
 import { isUuid, todayInTimeZone } from '@/modules/billing/server/format';
 import {
   getBillingAdminContext,
   getBillingBill,
+  listBillingBillWaivers,
 } from '@/modules/billing/server/operations';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
@@ -24,9 +26,10 @@ export default async function AdminBillPage({
   const locale = await getRequestLocale();
   const { billId } = await params;
   if (!isUuid(billId)) notFound();
-  const [admin, bill] = await Promise.all([
+  const [admin, bill, waivers] = await Promise.all([
     getBillingAdminContext(),
     getBillingBill(billId),
+    listBillingBillWaivers(billId),
   ]);
   return (
     <BillDetail
@@ -38,6 +41,11 @@ export default async function AdminBillPage({
       today={todayInTimeZone(admin.timezone)}
     >
       {admin.canManage ? <BillAdminActions bill={bill} /> : null}
+      <WaiverReview
+        canReview={admin.canReviewWaivers}
+        canWithdraw={admin.canManage}
+        requests={waivers}
+      />
     </BillDetail>
   );
 }

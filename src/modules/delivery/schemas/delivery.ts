@@ -17,6 +17,12 @@ export const deliveryInputSchema = z
   .strict();
 
 export const decisionSchema = z.enum(['allowed', 'left_at_gate', 'denied']);
+export const awayDeliveryDecisionSchema = z.enum([
+  'allowed',
+  'wait',
+  'desk',
+  'return',
+]);
 export const overrideDecisionSchema = z.enum([
   'allowed',
   'left_at_gate',
@@ -52,6 +58,7 @@ export const preAnnounceSchema = z
 export type DeliveryEntry = {
   collected_at: string | null;
   collected_by: string | null;
+  custody_format_version?: number | null;
   company: string;
   created_at: string;
   decided_at: string | null;
@@ -86,6 +93,8 @@ export type DeliveryPreference = {
 
 export type DeliverySettings = z.infer<typeof deliverySettingsSchema> & {
   leave_at_gate_enabled: boolean;
+  multiple_desks_enabled: boolean;
+  later_damage_photo_enabled: boolean;
   response_timeout_minutes: number;
   uncollected_days: number;
 };

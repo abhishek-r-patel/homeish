@@ -18,6 +18,7 @@ import {
 } from '@/modules/service-requests/components/report';
 import {
   ServiceRequestInspectionPointManager,
+  ServiceRequestInspectionRechecks,
   ServiceRequestRoundsChecklist,
 } from '@/modules/service-requests/components/rounds';
 import { serviceRequestStatusSchema } from '@/modules/service-requests/schemas/validation';
@@ -31,6 +32,8 @@ import {
 } from '@/modules/service-requests/server/operations';
 import Link from 'next/link';
 import { z } from 'zod';
+import { RepairCheckQueue } from './repair-checks';
+import { getRepairCheckQueue } from '../server/repair-operations';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -150,6 +153,7 @@ export async function ServiceRequestAdminScreen({
       ) : tab === 'rounds' && workspace.canManage ? (
         await (async () => {
           const rounds = await getServiceRequestRoundsWorkspace();
+          const repairChecks = await getRepairCheckQueue();
           return (
             <div className="grid min-w-0 gap-space-4">
               {rounds.summary ? (
@@ -163,12 +167,19 @@ export async function ServiceRequestAdminScreen({
                   options={rounds.options}
                   today={rounds.today}
                 />
+                {rounds.canRecheck ? (
+                  <ServiceRequestInspectionRechecks
+                    inspections={rounds.unresolved}
+                  />
+                ) : null}
               </section>
+              <RepairCheckQueue items={repairChecks} />
               <section className="grid min-w-0 gap-space-3">
                 <h2 className="text-heading font-semibold">
                   {t('Check Points')}
                 </h2>
                 <ServiceRequestInspectionPointManager
+                  areas={rounds.today.areas}
                   points={rounds.today.points}
                 />
               </section>

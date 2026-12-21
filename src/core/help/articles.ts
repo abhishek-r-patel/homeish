@@ -133,6 +133,56 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     links: [{ href: '/admin/letters', label: 'Letters' }],
   },
   {
+    id: 'tenancy-transition',
+    category: 'operations',
+    level: 'intermediate',
+    roles: ['admin', 'committee', 'resident'],
+    modules: ['tenancy'],
+    title: 'How do move reviews, ownership records and renewals stay separate?',
+    answer:
+      'Open Move-in / Move-out to see the live authorised checks and any named follow-ups. A parcel, visitor or booking remains with its original source; it is not cancelled or transferred. Transfer cases separate the society record, final NOC and internal checklist from actual Core ownership. Renewal confirms the same active tenant and a current owner, then changes the agreement dates only.',
+    links: [
+      { href: '/tenancy', label: 'Move-in / Move-out' },
+      { href: '/admin/tenancy?tab=transfers', label: 'Transfer Cases' },
+    ],
+  },
+  {
+    id: 'staff-helper-arrangement',
+    category: 'operations',
+    level: 'beginner',
+    roles: ['resident'],
+    modules: ['staff'],
+    title: 'How do I manage and review my household helper?',
+    answer:
+      'Open Staff, choose the approved helper and set the active dates, usual weekdays or temporary pause. Gate Activity means entry to the society only; record Visited or Did Not Visit separately for your own flat. Ended arrangements keep eligible history within retention but no call or entry action.',
+    links: [{ href: '/staff', label: 'Staff' }],
+  },
+  {
+    id: 'staff-rota-cover',
+    category: 'operations',
+    level: 'intermediate',
+    roles: ['admin', 'hk_supervisor'],
+    modules: ['staff'],
+    title: 'How do Staff rota, cover and actual attendance work?',
+    answer:
+      'Open Staff Rota. Review the usual pattern and this week plus four more weeks, then propose cover or record an actual absence or relief shift in scope. Only the configured publisher can make a week or replacement official. Record actual start and finish together; otherwise hours stay unknown.',
+    links: [
+      { href: '/admin/staff', label: 'Admin Staff' },
+      { href: '/housekeeping/staff', label: 'Supervisor Staff Rota' },
+    ],
+  },
+  {
+    id: 'staff-month-close',
+    category: 'operations',
+    level: 'intermediate',
+    roles: ['admin', 'committee'],
+    modules: ['staff'],
+    title: 'How do I review or sign a monthly staff statement?',
+    answer:
+      'Open the Monthly Staff Statement. Resolve missing shifts, discrepancies and unconfigured dates, then sign only after month-end and overnight finishes. The signed CSV is detailed for administrators; committee sees totals only. Reopening requires a reason and never changes an earlier version.',
+    links: [{ href: '/admin/staff', label: 'Staff' }],
+  },
+  {
     id: 'billing-generate',
     category: 'money',
     level: 'intermediate',
@@ -208,7 +258,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     modules: ['delivery'],
     title: 'How do I record a parcel left at the gate?',
     answer:
-      'Open Deliveries, record the parcel against the flat and mark it collected when the resident picks it up.',
+      'Open Deliveries. After custody is activated, confirm the physical reference and desk receipt, then verify the household number before recording one handoff.',
     links: [{ href: '/guard/deliveries', label: 'Deliveries' }],
   },
   {
@@ -219,7 +269,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     modules: ['delivery'],
     title: 'Where do I see parcels kept for me?',
     answer:
-      'Open Deliveries to see parcels the gate has recorded for your flat.',
+      'Open Deliveries for the desk, reference and shared pickup number. Residents never mark a custody parcel collected; the verified guard records the handoff.',
     links: [{ href: '/deliveries', label: 'Deliveries' }],
   },
   {
@@ -243,6 +293,17 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     answer:
       'Open Emergency to see open alerts and follow the steps shown to respond.',
     links: [{ href: '/guard/sos', label: 'Emergency' }],
+  },
+  {
+    id: 'sos-contact-readiness',
+    category: 'gate',
+    level: 'intermediate',
+    roles: STAFF,
+    modules: ['sos'],
+    title: 'How do we check emergency contacts?',
+    answer:
+      'Open the Emergency management screen and record whether each current number or the society fallback procedure passed or needs attention. Changing a phone number invalidates its previous check, and contacts older than 90 days show as stale. Readiness checks never replace the tap-to-call number or delay an SOS.',
+    links: [{ href: '/admin/sos', label: 'Emergency Management' }],
   },
   {
     id: 'requests-resident',
@@ -291,7 +352,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     modules: ['notice'],
     title: 'How do I publish a notice?',
     answer:
-      'Open Notices and create a new notice. Publish now, save a draft, or schedule a future date and time in India time. Due schedules post automatically when accessed, with daily catch-up; alerts may be delayed. Admins edit official planning details; committee members propose changes for admin review.',
+      'Open Notices and create a new notice. Publish now, save a draft, or schedule a future date and time in India time. Optionally add complete Hindi copy and ask active residents to acknowledge that exact version; acknowledgement means seen, not consent. Due schedules post automatically when accessed, with daily catch-up; alerts may be delayed. Admins edit official planning details; committee members propose changes for admin review.',
     links: [{ href: '/admin/notices', label: 'Notices' }],
   },
   {
@@ -301,7 +362,8 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     roles: ['resident'],
     modules: ['notice'],
     title: 'Where do I find society notices?',
-    answer: 'Open Notices to read current notices from the society office.',
+    answer:
+      'Open Notices to read current notices from the society office. When asked, acknowledge the exact version you saw. You can also send a private suggestion; only you and managers can see it, and it is not a complaint or emergency channel.',
     links: [{ href: '/notices', label: 'Notices' }],
   },
   {
@@ -336,6 +398,17 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     answer:
       'Open Polls, choose an open poll and record your vote before it closes.',
     links: [{ href: '/polls', label: 'Polls' }],
+  },
+  {
+    id: 'polls-advisory-response',
+    category: 'community',
+    level: 'intermediate',
+    roles: STAFF,
+    modules: ['poll'],
+    title: 'Can we add a response below a completed public poll?',
+    answer:
+      'After an ordinary public poll is complete, committee members can draft a separate advisory response and administrators can publish or withdraw it. It appears only to people still allowed to see the results, is labelled non-binding and never changes the vote result.',
+    links: [{ href: '/admin/polls', label: 'Polls' }],
   },
   {
     id: 'meetings-staff',

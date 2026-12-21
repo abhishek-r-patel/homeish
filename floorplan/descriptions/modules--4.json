@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/community/components/resident-my-items.tsx": {
+      "name": "Resident my items",
+      "description": "Render the resident-owned posts and marketplace listings."
+    },
+    "src/modules/community/components/resident-post.tsx": {
+      "name": "Resident post",
+      "description": "Render one resident post, edit controls and replies."
+    },
+    "src/modules/community/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Render the resident Community home and membership controls."
+    },
+    "src/modules/community/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share Community & Marketplace route states, link styles, status chips and page links."
+    },
+    "src/modules/community/index.ts": {
+      "name": "Community",
+      "description": "Public community module exports."
+    },
+    "src/modules/community/schemas/input-validation.ts": {
+      "name": "Input validation",
+      "description": "Validate Community & Marketplace uploads and resident/admin mutations."
+    },
+    "src/modules/community/schemas/read-validation.ts": {
+      "name": "Read validation",
+      "description": "Validate Community & Marketplace resident, admin and read-model results."
+    },
+    "src/modules/community/schemas/validation-common.ts": {
+      "name": "Validation common",
+      "description": "Share Community settings, enums, limits and schema primitives."
+    },
+    "src/modules/community/server/admin-operations.ts": {
+      "name": "Admin operations",
+      "description": "Apply administrator Community moderation, group, mute and settings operations."
+    },
+    "src/modules/community/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share Community authorization, RPC mapping and push delivery across resident and admin operations."
+    },
+    "src/modules/community/server/page-access.ts": {
+      "name": "Page access",
+      "description": "Rebuild current access before rendering a Community & Marketplace page."
+    },
+    "src/modules/community/server/photos.ts": {
+      "name": "Photos",
+      "description": "Issue private community photo upload links and sign view links only for photos the caller may see."
+    },
+    "src/modules/community/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Derive Community & Marketplace labels, listing state, mute wording and India-time formatting for screens."
+    },
+    "src/modules/community/server/reads.ts": {
+      "name": "Reads",
+      "description": "Read resident and administrator Community workspaces through validated RPCs."
+    },
+    "src/modules/community/server/resident-operations.ts": {
+      "name": "Resident operations",
+      "description": "Apply resident Community posts, listings, replies, reports and photo operations."
+    },
+    "src/modules/compliance/components/data-cleanup.tsx": {
+      "name": "Data cleanup",
+      "description": "Configure permanent opt-in cleanup for completed register records and cases."
+    },
+    "src/modules/compliance/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show factual compliance records with an accepted-risk acknowledgement gate."
+    },
+    "src/modules/compliance/index.ts": {
+      "name": "Compliance",
+      "description": "Public compliance module exports."
+    },
+    "src/modules/compliance/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate factual compliance records and opt-in cleanup rules."
+    },
+    "src/modules/compliance/server/operations.ts": {
+      "name": "Operations",
+      "description": "Enforce factual compliance and shared data-cleanup operations at the Core boundary."
+    },
+    "src/modules/delivery/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Keep delivery forms retry-safe and expose server-action feedback accessibly."
+    },
+    "src/modules/delivery/components/admin-screen.tsx": {
+      "name": "Admin screen",
+      "description": "Show the society delivery log and administrator-only delivery settings."
+    },
+    "src/modules/delivery/components/collect-package.tsx": {
+      "name": "Collect package",
+      "description": "Verify one six-digit number and confirm one saved handoff."
+    },
+    "src/modules/delivery/components/custody-damage-upload.tsx": {
+      "name": "Custody damage upload",
+      "description": "Upload package-only damage proof and keep approval blocked until attachment."
+    },
+    "src/modules/delivery/components/custody-report.tsx": {
+      "name": "Custody report",
+      "description": "Show aggregate stock, age and flow totals without private pickup fields."
+    },
+    "src/modules/delivery/components/desk-count.tsx": {
+      "name": "Desk count",
+      "description": "Check and sign a live stock count without inventing stock for extras."
+    },
+    "src/modules/delivery/components/desk-settings.tsx": {
+      "name": "Desk settings",
+      "description": "Configure optional desks and the P70 cutover with blocking-count warnings."
+    },
+    "src/modules/delivery/components/guard-screen.tsx": {
+      "name": "Guard screen",
+      "description": "Show the guard delivery workflow, expected deliveries, waiting responses and parcels."
+    },
+    "src/modules/delivery/components/household-package.tsx": {
+      "name": "Household package",
+      "description": "Show private household parcel state, sharing and household-only decisions."
+    },
+    "src/modules/delivery/components/package-case.tsx": {
+      "name": "Package case",
+      "description": "Let a named administrator assign, follow up and resolve parcel cases."
+    },
+    "src/modules/delivery/components/photo-upload.tsx": {
+      "name": "Photo upload",
+      "description": "Upload one private delivery photo and attach its verified storage path."
+    },
+    "src/modules/delivery/components/realtime-refresh.tsx": {
+      "name": "Realtime refresh",
+      "description": "Refresh delivery views from Realtime, with a five-second fallback."
+    },
+    "src/modules/delivery/components/receive-package.tsx": {
+      "name": "Receive package",
+      "description": "Confirm physical parcel receipt or a reasoned courier refusal."
+    },
+    "src/modules/delivery/components/resident-screen.tsx": {
+      "name": "Resident screen",
+      "description": "Show unit delivery preferences, expected deliveries, pending decisions and history."
+    },
+    "src/modules/delivery/index.ts": {
+      "name": "Delivery",
+      "description": "Public Delivery module exports for server and UI callers."
+    },
+    "src/modules/delivery/pickup-share.ts": {
+      "name": "Pickup share",
+      "description": "Share a pickup number only during an explicit helper window."
+    },
+    "src/modules/delivery/presentation.ts": {
+      "name": "Presentation",
+      "description": "Decide which delivery entries residents may still act on."
+    },
+    "src/modules/delivery/schemas/custody.ts": {
+      "name": "Custody",
+      "description": "Validate P70 custody forms and role-specific read shapes."
+    },
+    "src/modules/delivery/schemas/delivery.ts": {
+      "name": "Delivery",
+      "description": "Delivery input schemas and read shapes shared by server workflows."
+    },
+    "src/modules/delivery/server/access-queries.ts": {
+      "name": "Access queries",
+      "description": "Read Delivery settings, access, units and entries."
+    }
+  }
+}

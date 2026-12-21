@@ -1,0 +1,172 @@
+{
+  "files": {
+    "docs/help-centre/03-guards/06-start-shift-shared-gate-phone.html": {
+      "name": "06 start shift shared gate phone",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/07-respond-to-sos-emergency.html": {
+      "name": "07 respond to sos emergency",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/08-patrol-rounds-incidents-handover.html": {
+      "name": "08 patrol rounds incidents handover",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/09-daily-checks.html": {
+      "name": "09 daily checks",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/10-parking-and-vehicle-lookup.html": {
+      "name": "10 parking and vehicle lookup",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/11-meter-readings.html": {
+      "name": "11 meter readings",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/12-moving-schedule.html": {
+      "name": "12 moving schedule",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/13-guard-troubleshooting.html": {
+      "name": "13 guard troubleshooting",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/14-guard-faq-shift-checklist.html": {
+      "name": "14 guard faq shift checklist",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/01-first-steps-checklist.html": {
+      "name": "01 first steps checklist",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/02-dashboard-quick-actions.html": {
+      "name": "02 dashboard quick actions",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/03-society-settings-join-code.html": {
+      "name": "03 society settings join code",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/04-society-profile-features-adoption.html": {
+      "name": "04 society profile features adoption",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/05-structure-blocks-units-layout.html": {
+      "name": "05 structure blocks units layout",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/06-csv-imports.html": {
+      "name": "06 CSV imports",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/07-people-invite-approve-roles.html": {
+      "name": "07 people invite approve roles",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/08-gate-and-guards.html": {
+      "name": "08 gate and guards",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/09-staff.html": {
+      "name": "09 staff",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/10-directory-vehicles-parking.html": {
+      "name": "10 directory vehicles parking",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/11-visitors-deliveries.html": {
+      "name": "11 visitors deliveries",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/12-sos-and-patrol.html": {
+      "name": "12 sos and patrol",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/13-move-in-move-out.html": {
+      "name": "13 move in move out",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/14-meters-home-services.html": {
+      "name": "14 meters home services",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/15-notices.html": {
+      "name": "15 notices",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/16-communication-contact-log.html": {
+      "name": "16 communication contact log",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/17-community-moderation.html": {
+      "name": "17 community moderation",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/18-events-amenities.html": {
+      "name": "18 events amenities",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/19-documents-letters-compliance-calendar.html": {
+      "name": "19 documents letters compliance calendar",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/20-change-history-undo-role-preview.html": {
+      "name": "20 change history undo role preview",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/21-admin-troubleshooting.html": {
+      "name": "21 admin troubleshooting",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/04-admins-setup/22-admin-faq.html": {
+      "name": "22 admin faq",
+      "description": "Provides the 04 Admins Setup capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/01-billing-overview-admin-vs-committee.html": {
+      "name": "01 billing overview admin vs committee",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/02-set-up-charge-types-and-billing-preferences.html": {
+      "name": "02 set up charge types and billing preferences",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/03-set-up-society-upi-payment-details.html": {
+      "name": "03 set up society upi payment details",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/04-generate-monthly-bills.html": {
+      "name": "04 generate monthly bills",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/05-bills-list-waive-cancel-and-unit-ledger.html": {
+      "name": "05 bills list waive cancel and unit ledger",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/06-confirm-or-reject-upi-payments.html": {
+      "name": "06 confirm or reject upi payments",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/07-record-offline-payment-and-receipts.html": {
+      "name": "07 record offline payment and receipts",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/08-fines-late-fees-and-interest.html": {
+      "name": "08 fines late fees and interest",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "docs/help-centre/05-admins-money-operations/09-billing-reports-and-collection.html": {
+      "name": "09 billing reports and collection",
+      "description": "Provides the 05 Admins Money Operations capability in this part of the app."
+    },
+    "src/instrumentation.ts": {
+      "name": "Instrumentation",
+      "description": "Validate the server environment before the Next.js server accepts requests."
+    },
+    "src/proxy.ts": {
+      "name": "Proxy",
+      "description": "Reject unconfigured hosts and keep non-public entry points out of search."
+    }
+  }
+}

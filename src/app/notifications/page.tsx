@@ -13,6 +13,8 @@ import { notificationPath } from '@/core/notifications/links';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { translateMessage } from '@/core/i18n/messages';
 import { formatLocalizedDateTime } from '@/core/i18n/format';
+import { StaffAlerts } from '@/components/notifications/staff-alerts';
+import { getStaffNotificationTopics } from '@/core/notifications/topic-settings';
 
 function notificationHref(entityType: string | null, entityId: string | null) {
   return notificationPath(entityType, entityId, (value) => value.length > 0);
@@ -41,6 +43,7 @@ export default async function NotificationsPage() {
       year: 'numeric',
     }).format(value);
   const today = indiaDay(new Date());
+  const staffTopics = await getStaffNotificationTopics();
   const notificationGroups = [
     {
       id: 'today',
@@ -96,6 +99,7 @@ export default async function NotificationsPage() {
         </div>
         <PushSubscriptionControl />
       </section>
+      <StaffAlerts topics={staffTopics} />
 
       {notifications.length === 0 ? (
         <div className="py-space-8 text-center">

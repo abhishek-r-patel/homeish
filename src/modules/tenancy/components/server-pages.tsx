@@ -15,9 +15,20 @@ import {
   listClearanceHandovers,
 } from '../server/transfers/clearance-operations';
 import { getUnitHandoverWorkspace } from '@/modules/structure/server/handover-operations';
+import {
+  getTransitionFollowups,
+  getTransitionReview,
+} from '@/modules/tenancy/server/moves/transition-operations';
+import { getMoveTenancyRenewals } from '@/modules/tenancy/server/moves/renewal-operations';
+import { getTenancyApplicationWorkspace } from '@/modules/tenancy/server/transfers/application-operations';
 import { TenancyMoveView } from './workspace';
 import { TenancyWorkspaceView } from './schedule';
 import { TenancyRouteState, type TenancyAudience } from './route-state';
+import { CertificateApplications } from './certificate-applications';
+import { getTenancyPermitWorkspace } from '@/modules/tenancy/server/transfers/permit-operations';
+import { PermitReview } from './permit-review';
+import { getTenancyPermitOutcomes } from '@/modules/tenancy/server/transfers/permit-outcomes';
+import { PermitOutcomes } from './permit-outcomes';
 
 export type TenancyPageSearch = Record<string, string | string[] | undefined>;
 export const TENANCY_PAGE_METADATA = {
@@ -58,7 +69,15 @@ export async function TenancyIndexPage({
 }) {
   let content:
     | { kind: 'invalid_filters' }
-    | { kind: 'ready'; props: ComponentProps<typeof TenancyWorkspaceView> };
+    | {
+        kind: 'ready';
+        props: ComponentProps<typeof TenancyWorkspaceView>;
+        applications: Awaited<
+          ReturnType<typeof getTenancyApplicationWorkspace>
+        >;
+        permits: Awaited<ReturnType<typeof getTenancyPermitWorkspace>> | null;
+        outcomes: Awaited<ReturnType<typeof getTenancyPermitOutcomes>> | null;
+      };
   try {
     const query = tenancyListSearchSchema.safeParse(await searchParams);
     if (!query.success) {
@@ -84,13 +103,38 @@ export async function TenancyIndexPage({
           audience,
           baseHref,
         },
+        applications: await getTenancyApplicationWorkspace(),
+        permits:
+          audience === 'resident' ||
+          (audience === 'management' && access.can_manage)
+            ? await getTenancyPermitWorkspace()
+            : null,
+        outcomes:
+          audience === 'resident' ||
+          (audience === 'management' && access.can_manage)
+            ? await getTenancyPermitOutcomes()
+            : null,
       };
     }
   } catch (error) {
     return pageFailure(error, audience === 'guard' ? '/guard' : '/', baseHref);
   }
   return content.kind === 'ready' ? (
-    <TenancyWorkspaceView {...content.props} />
+    <>
+      <TenancyWorkspaceView {...content.props} />
+      {audience !== 'guard' ? (
+        <CertificateApplications workspace={content.applications} />
+      ) : null}
+      {content.permits ? (
+        <PermitReview
+          applications={content.applications}
+          workspace={content.permits}
+        />
+      ) : null}
+      {content.outcomes ? (
+        <PermitOutcomes workspace={content.outcomes} />
+      ) : null}
+    </>
   ) : (
     <TenancyRouteState kind={content.kind} returnHref={baseHref} />
   );
@@ -119,7 +163,14 @@ export async function TenancyDetailPage({
         content = { kind: 'not_found' };
       } else {
         retryHref = `${baseHref}/${id.data}`;
-        const [detail, progress, handovers] = await Promise.all([
+        const [
+          detail,
+          progress,
+          handovers,
+          transitionReview,
+          followups,
+          renewalContext,
+        ] = await Promise.all([
           getTenancyMove(id.data),
           getTenancyMoveProgress(id.data),
           listClearanceHandovers({
@@ -128,6 +179,9 @@ export async function TenancyDetailPage({
             limit: 25,
             offset: 0,
           }),
+          getTransitionReview({ moveId: id.data, caseId: null }),
+          getTransitionFollowups({ moveId: id.data, caseId: null }),
+          getMoveTenancyRenewals(id.data),
         ]);
         const handoverDetails = await Promise.all(
           handovers.items.map((handover) => getClearanceHandover(handover.id)),
@@ -146,6 +200,10 @@ export async function TenancyDetailPage({
             handovers: handovers.items,
             handoverDetails,
             unitHandovers,
+            transitionReview,
+            transitionFollowups: followups,
+            renewalOccupancyId: renewalContext.occupancy_id,
+            renewals: renewalContext.renewals,
           },
         };
       }

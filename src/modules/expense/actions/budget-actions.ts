@@ -2,6 +2,8 @@
 'use server';
 import { runServerAction } from '@/core/actions/server-action';
 import { parseExpenseActionInput as input } from './action-input';
+import { saveMaintenanceScenario } from '@/modules/expense/server/scenario-operations';
+import { recordMaintenanceScenarioApproval } from '@/modules/expense/server/scenario-operations';
 import {
   saveExpenseBudgetDraft,
   approveExpenseBudget,
@@ -45,5 +47,22 @@ export async function voidExpenseBudgetChangeAction(form: FormData) {
   return runServerAction('/admin/expenses/budget', async (id) => {
     await voidExpenseBudgetChange(input(form), id);
     return 'Budget change cancelled. Its history is kept.';
+  });
+}
+
+export async function saveMaintenanceScenarioAction(form: FormData) {
+  return runServerAction('/admin/expenses/budget', async (id) => {
+    const versionId = await saveMaintenanceScenario(input(form), id);
+    return {
+      data: versionId,
+      message: 'Maintenance comparison saved. No charges or bills changed.',
+    };
+  });
+}
+
+export async function recordMaintenanceScenarioApprovalAction(form: FormData) {
+  return runServerAction('/admin/expenses/budget', async (id) => {
+    await recordMaintenanceScenarioApproval(input(form), id);
+    return 'Outside maintenance approval recorded. No rates were transferred.';
   });
 }

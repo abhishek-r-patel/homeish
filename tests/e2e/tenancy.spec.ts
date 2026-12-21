@@ -174,6 +174,12 @@ async function create(page: Page) {
   await expect(
     page.getByRole('heading', { name: 'Move-in: Flat A-101', exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: 'Household Transition Review',
+      exact: true,
+    }),
+  ).toBeVisible();
 }
 async function confirm(page: Page, label: string) {
   await page.getByRole('button', { name: label, exact: true }).click();
@@ -222,6 +228,30 @@ test('marks rental agreement expiry as required exactly once', async ({
     page.getByText('Rental Agreement Expiry (required)', { exact: true }),
   ).toHaveCount(1);
 });
+
+for (const width of [390, 1280]) {
+  test(`renewal stays separate from occupancy and renders the exact agreement at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    await page.getByLabel('Fixture scenario').selectOption('renewal');
+    await expect(
+      page.getByRole('heading', { name: 'Lease Renewal', exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', {
+        name: 'View Private Renewal Agreement',
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Approve Renewal', exact: true }),
+    ).toBeVisible();
+    await expect(occupancy(page)).toContainText('active');
+    await expectLayout(page, width);
+  });
+}
 
 for (const width of [390, 1280]) {
   test(`move-in preserves retry identity and changes access only on actual completion at ${width}px`, async ({

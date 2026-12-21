@@ -1,6 +1,7 @@
 // Bind a shared-account guard identity to the current verified auth session.
 import 'server-only';
 import { cookies } from 'next/headers';
+import { createHash } from 'node:crypto';
 import { AppError } from '../../../core/errors';
 import { serverEnvironment } from '../../../core/config/server-env';
 import type { RequestContext } from '../../../core/tenancy/request-context';
@@ -81,4 +82,12 @@ export async function readGuardDutyCookie(
       sessionId: await currentSessionId(context),
     },
   );
+}
+
+export async function readGuardDutySessionDigest(
+  context: RequestContext,
+): Promise<string> {
+  return createHash('sha256')
+    .update(`${await currentSessionId(context)}:${context.userId}`)
+    .digest('hex');
 }

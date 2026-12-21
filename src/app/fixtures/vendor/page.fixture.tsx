@@ -13,6 +13,7 @@ import {
   vendorContractRenewInputSchema,
   vendorContractTerminateInputSchema,
   vendorStaffDayCheckInputSchema,
+  vendorAttendanceBasisInputSchema,
   vendorWorkOrderCreateInputSchema,
   vendorWorkOrderStatusInputSchema,
   vendorWorkOrderUpdateInputSchema,
@@ -547,6 +548,27 @@ function registers(
             ],
       },
     },
+    attendanceComparisons: {
+      ok: true,
+      data: empty
+        ? []
+        : [
+            {
+              contract_id: GUARD_CONTRACT,
+              contract_scope: 'Security staff, 4 guards',
+              month: '2026-10-01',
+              comparison_basis: 'worker_day',
+              worker_days: 24,
+              attended_shifts: 30,
+              selected_actual: 24,
+              known_actual_hours: 192,
+              unknown_hour_shifts: 2,
+              agency_check_id: 'c7d55fc3-0751-4b79-86c1-5b3e25942392',
+              agency_actual_days: 24,
+              comparison_only: true,
+            },
+          ],
+    },
     workOrders: {
       ok: true,
       data: {
@@ -577,6 +599,10 @@ function registers(
                 created_at: STAMP,
                 created_by_name: 'Rahul Shah',
                 updated_at: STAMP,
+                itemisation_state: 'draft',
+                line_set_id: 'f1d55fc3-0751-4b79-86c1-5b3e25942392',
+                line_set_revision: 1,
+                order_lines: [],
               },
             ],
         approved_requests: empty
@@ -704,6 +730,18 @@ function registers(
             : [],
       },
     },
+    invoiceReview: {
+      ok: true,
+      data: { can_manage: canManage, splits: [], reviews: [] },
+    },
+    supplierReview: {
+      ok: true,
+      data: {
+        as_of: TODAY,
+        can_manage: canManage,
+        suppliers: [],
+      },
+    },
   };
 }
 
@@ -800,6 +838,10 @@ const ACTIONS: VendorActions = {
     vendorStaffDayCheckInputSchema,
     'Agency check saved. No bill or payment was created.',
   ),
+  saveAttendanceBasis: stub(
+    vendorAttendanceBasisInputSchema,
+    'Agency attendance comparison measure saved.',
+  ),
   createWorkOrder: stub(vendorWorkOrderCreateInputSchema, 'Work order issued.'),
   updateWorkOrder: stub(vendorWorkOrderUpdateInputSchema, 'Work order saved.'),
   setWorkOrderStatus: stub(
@@ -816,6 +858,14 @@ const ACTIONS: VendorActions = {
     vendorBillPaymentUnlinkInputSchema,
     'Payment unlinked.',
   ),
+  saveOrderLines: stub(z.unknown(), 'Order lines saved.'),
+  confirmOrderLines: stub(z.unknown(), 'Order lines confirmed.'),
+  recordReceipt: stub(z.unknown(), 'Receipt recorded.'),
+  submitServiceReceipt: stub(z.unknown(), 'Service evidence submitted.'),
+  reviewServiceReceipt: stub(z.unknown(), 'Service evidence reviewed.'),
+  previewInvoiceSplit: stub(z.unknown(), 'Invoice split previewed.'),
+  saveInvoiceSplit: stub(z.unknown(), 'Invoice split saved.'),
+  resolveInvoiceDifference: stub(z.unknown(), 'Difference resolved.'),
   uploadRequest: requestFiles,
 };
 

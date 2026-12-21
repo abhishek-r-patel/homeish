@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/components/app-footer.tsx": {
+      "name": "App footer",
+      "description": "Show society contact and shared support links inside responsive app shells."
+    },
+    "src/components/app-shells.tsx": {
+      "name": "App shells",
+      "description": "Responsive role shells and navigation for resident, staff, guard and developer routes."
+    },
+    "src/components/audit/history-list.tsx": {
+      "name": "History list",
+      "description": "Render redacted society history and confirm the reversible settings subset."
+    },
+    "src/components/auth/developer-sign-in-flow.tsx": {
+      "name": "Developer sign in flow",
+      "description": "Password and authenticator flow for the isolated developer console."
+    },
+    "src/components/auth/developer-sign-out.tsx": {
+      "name": "Developer sign out",
+      "description": "End the local developer session and navigate away from protected routes."
+    },
+    "src/components/auth/registration-flow.tsx": {
+      "name": "Registration flow",
+      "description": "Guide a resident through code lookup, email verification, and approval."
+    },
+    "src/components/auth/session-flow.tsx": {
+      "name": "Session flow",
+      "description": "Render society selection and the waiting/no-membership session states."
+    },
+    "src/components/auth/sign-in-flow.tsx": {
+      "name": "Sign in flow",
+      "description": "Accessible email and verification-code screens for society sign-in."
+    },
+    "src/components/auth/sign-out-button.tsx": {
+      "name": "Sign out button",
+      "description": "Sign the person out on this device from an app menu, then open the sign-in page."
+    },
+    "src/components/communication/contact-log.tsx": {
+      "name": "Contact log",
+      "description": "List member contacts for admins/committee; admins alone add or update entries."
+    },
+    "src/components/communication/dashboard.tsx": {
+      "name": "Dashboard",
+      "description": "Show monthly communication figures across notices, meetings, events, SOS, service requests and the contact log."
+    },
+    "src/components/communication/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load the P53 contact log and communication dashboard screens and map failures to safe route states."
+    },
+    "src/components/demo/role-picker.tsx": {
+      "name": "Role picker",
+      "description": "Six-role picker for the connected Green Meadows and Gulmohar demos."
+    },
+    "src/components/developer/audit-list.tsx": {
+      "name": "Audit list",
+      "description": "Show cross-society audit events with readable before-and-after values."
+    },
+    "src/components/developer/audit-society-prompt.tsx": {
+      "name": "Audit society prompt",
+      "description": "Show that developer audit rows stay hidden until one society is selected."
+    },
+    "src/components/developer/console-shared.tsx": {
+      "name": "Console shared",
+      "description": "Accessible forms and confirmations for the developer console."
+    },
+    "src/components/developer/demo-data-card.tsx": {
+      "name": "Demo data card",
+      "description": "Schedule and confirmed manual reset controls for one demo deployment."
+    },
+    "src/components/developer/environment-card.tsx": {
+      "name": "Environment card",
+      "description": "Read-only Homeish environment links and health."
+    },
+    "src/components/developer/error-controls.tsx": {
+      "name": "Error controls",
+      "description": "Accessible forms and confirmations for the developer console."
+    },
+    "src/components/developer/error-list.tsx": {
+      "name": "Error list",
+      "description": "Responsive, developer-only view of scrubbed operational error records."
+    },
+    "src/components/developer/module-controls.tsx": {
+      "name": "Module controls",
+      "description": "Accessible forms and confirmations for the developer console."
+    },
+    "src/components/developer/onboarding-controls.tsx": {
+      "name": "Onboarding controls",
+      "description": "Accessible forms and confirmations for the developer console."
+    },
+    "src/components/developer/query-pagination.tsx": {
+      "name": "Query pagination",
+      "description": "Preserve non-personal filters while paging developer console lists."
+    },
+    "src/components/developer/quick-action-controls.tsx": {
+      "name": "Quick action controls",
+      "description": "Accessible forms and confirmations for the developer console."
+    },
+    "src/components/developer/society-controls.tsx": {
+      "name": "Society controls",
+      "description": "Accessible forms and confirmations for the developer console."
+    },
+    "src/components/developer/society-list.tsx": {
+      "name": "Society list",
+      "description": "Responsive society directory table for the developer console."
+    },
+    "src/components/developer/society-logo-upload.tsx": {
+      "name": "Society logo upload",
+      "description": "Upload and preview a private society logo with per-file progress and retry."
+    },
+    "src/components/developer/support-controls.tsx": {
+      "name": "Support controls",
+      "description": "Submit audited P65 developer retry, pause and visibility controls."
+    },
+    "src/components/developer/usage-table.tsx": {
+      "name": "Usage table",
+      "description": "Render counts-only usage rows for one Homeish copy."
+    },
+    "src/components/developer/user-erasure-form.tsx": {
+      "name": "User erasure form",
+      "description": "Confirm and report a developer-only user-erasure request."
+    },
+    "src/components/developer/website-controls.tsx": {
+      "name": "Website controls",
+      "description": "Accessible forms and confirmations for the developer console."
+    },
+    "src/components/duties/connections.tsx": {
+      "name": "Connections",
+      "description": "Preview and configure the three optional P69 source connections."
+    },
+    "src/components/duties/detail.tsx": {
+      "name": "Detail",
+      "description": "Show the selected P69 Duty with role-appropriate actions."
+    },
+    "src/components/duties/editor.tsx": {
+      "name": "Editor",
+      "description": "Create editable P69 duties from a starter or blank definition."
+    },
+    "src/components/duties/guard-lock.tsx": {
+      "name": "Guard lock",
+      "description": "Lock and freshly unlock Duties on a shared gate account."
+    },
+    "src/components/duties/proof.tsx": {
+      "name": "Proof",
+      "description": "Upload and privately view Duty proof without exposing a reusable storage URL."
+    },
+    "src/components/duties/report.tsx": {
+      "name": "Report",
+      "description": "Show and export the P69 current-outcome totals without private Duty detail."
+    },
+    "src/components/duties/review.tsx": {
+      "name": "Review",
+      "description": "Submit, review or reopen a Duty with reasoned, versioned actions."
+    },
+    "src/components/duties/schedule-fields.tsx": {
+      "name": "Schedule fields",
+      "description": "Render the P69 local schedule controls used by preview and save."
+    },
+    "src/components/duties/settings.tsx": {
+      "name": "Duties settings",
+      "description": "Configure P69 availability, workweek and shared proof viewing."
+    }
+  }
+}

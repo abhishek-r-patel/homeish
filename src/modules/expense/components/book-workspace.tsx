@@ -43,6 +43,11 @@ export async function ExpenseBookWorkspace({
     page?: string;
     status?: string;
     expensesPage?: string;
+    entryKind?: string;
+    entryDate?: string;
+    entryParty?: string;
+    entryAmount?: string;
+    entryReference?: string;
   }>;
 }) {
   const locale = await getRequestLocale();
@@ -54,6 +59,13 @@ export async function ExpenseBookWorkspace({
   const account = w.accounts.some((a) => a.id === search.account)
     ? (search.account ?? null)
     : null;
+  const prefill = {
+    accountId: account ?? undefined,
+    date: search.entryDate,
+    party: search.entryParty,
+    amountRupees: search.entryAmount,
+    reference: search.entryReference,
+  };
   const status = EXPENSE_STATUSES.find((s) => s === search.status);
   const entriesPage = pageNumber(search.page);
   const expensesPage = pageNumber(search.expensesPage);
@@ -78,7 +90,12 @@ export async function ExpenseBookWorkspace({
       <FeatureTabs items={featureTabs} />
       <h1 className="text-title font-semibold">{t('Society Accounts')}</h1>
       <ExpenseNav current="book" canManage={w.can_manage} locale={locale} />
-      <ExpenseBookOverview locale={locale} workspace={w} />
+      <ExpenseBookOverview
+        entryKind={search.entryKind}
+        locale={locale}
+        prefill={prefill}
+        workspace={w}
+      />
       <ExpenseBookEntries
         account={account}
         entries={entries}
@@ -100,10 +117,20 @@ export async function ExpenseBookWorkspace({
 }
 
 export function ExpenseBookOverview({
+  entryKind,
   locale,
+  prefill,
   workspace: w,
 }: {
+  entryKind?: string;
   locale: Locale;
+  prefill?: {
+    accountId?: string;
+    date?: string;
+    party?: string;
+    amountRupees?: string;
+    reference?: string;
+  };
   workspace: Awaited<ReturnType<typeof getExpenseWorkspace>>;
 }) {
   const t = (source: string, values?: Record<string, string | number>) =>
@@ -239,10 +266,15 @@ export function ExpenseBookOverview({
               categories={w.categories}
               today={w.today}
               thresholdPaise={w.settings.approval_threshold_paise}
+              prefill={entryKind === 'income' ? undefined : prefill}
             />
           </Card>
           <Card title={t('Record Other Income')}>
-            <ExpenseIncomeForm accounts={w.accounts} today={w.today} />
+            <ExpenseIncomeForm
+              accounts={w.accounts}
+              today={w.today}
+              prefill={entryKind === 'income' ? prefill : undefined}
+            />
           </Card>
           <Card
             title={t('Transfer Between Accounts')}

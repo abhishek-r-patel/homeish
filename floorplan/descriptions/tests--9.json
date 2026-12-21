@@ -1,0 +1,164 @@
+{
+  "files": {
+    "tests/unit/official-cases-validation.test.ts": {
+      "name": "Official Cases Validation.test tests",
+      "description": "Checks the behavior of Official Cases Validation Test."
+    },
+    "tests/unit/order-checks.test.ts": {
+      "name": "Order Checks.test tests",
+      "description": "Checks the behavior of Order Checks Test."
+    },
+    "tests/unit/parking.test.ts": {
+      "name": "Parking.test tests",
+      "description": "Checks the behavior of Parking Test."
+    },
+    "tests/unit/patrol.test.ts": {
+      "name": "Patrol.test tests",
+      "description": "Checks the behavior of Patrol Test."
+    },
+    "tests/unit/permission-docs.test.ts": {
+      "name": "Permission Docs.test tests",
+      "description": "Checks the behavior of Permission Docs Test."
+    },
+    "tests/unit/permissions.test.ts": {
+      "name": "Permissions.test tests",
+      "description": "Checks the behavior of Permissions Test."
+    },
+    "tests/unit/poll-elections.test.ts": {
+      "name": "Poll Elections.test tests",
+      "description": "Checks the behavior of Poll Elections Test."
+    },
+    "tests/unit/poll-exports.test.ts": {
+      "name": "Poll Exports.test tests",
+      "description": "Checks the behavior of Poll Exports Test."
+    },
+    "tests/unit/poll-operations.test.ts": {
+      "name": "Poll Operations.test tests",
+      "description": "Checks the behavior of Poll Operations Test."
+    },
+    "tests/unit/poll-results.test.ts": {
+      "name": "Poll Results.test tests",
+      "description": "Checks the behavior of Poll Results Test."
+    },
+    "tests/unit/privileged-imports.test.ts": {
+      "name": "Privileged Imports.test tests",
+      "description": "Checks the behavior of Privileged Imports Test."
+    },
+    "tests/unit/problem-label.test.ts": {
+      "name": "Problem Label.test tests",
+      "description": "Checks the behavior of Problem Label Test."
+    },
+    "tests/unit/public-help-articles.test.ts": {
+      "name": "Public Help Articles.test tests",
+      "description": "Checks the behavior of Public Help Articles Test."
+    },
+    "tests/unit/push-subscriptions-route.test.ts": {
+      "name": "Push Subscriptions Route.test tests",
+      "description": "Checks the behavior of Push Subscriptions Route Test."
+    },
+    "tests/unit/quick-actions.test.ts": {
+      "name": "Quick Actions.test tests",
+      "description": "Checks the behavior of Quick Actions Test."
+    },
+    "tests/unit/rate-limit.test.ts": {
+      "name": "Rate Limit.test tests",
+      "description": "Checks the behavior of Rate Limit Test."
+    },
+    "tests/unit/registration.test.ts": {
+      "name": "Registration.test tests",
+      "description": "Checks the behavior of Registration Test."
+    },
+    "tests/unit/release-path.test.ts": {
+      "name": "Release Path.test tests",
+      "description": "Checks the behavior of Release Path Test."
+    },
+    "tests/unit/repair-validation.test.ts": {
+      "name": "Repair Validation.test tests",
+      "description": "Checks the behavior of Repair Validation Test."
+    },
+    "tests/unit/reports.test.ts": {
+      "name": "Reports.test tests",
+      "description": "Checks the behavior of Reports Test."
+    },
+    "tests/unit/request-context.test.ts": {
+      "name": "Request Context.test tests",
+      "description": "Checks the behavior of Request Context Test."
+    },
+    "tests/unit/request-locale.test.ts": {
+      "name": "Request Locale.test tests",
+      "description": "Checks the behavior of Request Locale Test."
+    },
+    "tests/unit/resident-home.test.ts": {
+      "name": "Resident Home.test tests",
+      "description": "Checks the behavior of Resident Home Test."
+    },
+    "tests/unit/residents-csv.test.ts": {
+      "name": "Residents Csv.test tests",
+      "description": "Checks the behavior of Residents Csv Test."
+    },
+    "tests/unit/retention.test.ts": {
+      "name": "Retention.test tests",
+      "description": "Checks the behavior of Retention Test."
+    },
+    "tests/unit/retry-on-duplicate.test.ts": {
+      "name": "Retry On Duplicate.test tests",
+      "description": "Checks the behavior of Retry On Duplicate Test."
+    },
+    "tests/unit/return-path.test.ts": {
+      "name": "Return Path.test tests",
+      "description": "Checks the behavior of Return Path Test."
+    },
+    "tests/unit/role-preview.test.ts": {
+      "name": "Role Preview.test tests",
+      "description": "Checks the behavior of Role Preview Test."
+    },
+    "tests/unit/security-headers.test.ts": {
+      "name": "Security Headers.test tests",
+      "description": "Checks the behavior of Security Headers Test."
+    },
+    "tests/unit/sentry.test.ts": {
+      "name": "Sentry.test tests",
+      "description": "Checks the behavior of Sentry Test."
+    },
+    "tests/unit/server-action.test.ts": {
+      "name": "Server Action.test tests",
+      "description": "Checks the behavior of Server Action Test."
+    },
+    "tests/unit/service-request-escalation.test.ts": {
+      "name": "Service Request Escalation.test tests",
+      "description": "Checks the behavior of Service Request Escalation Test."
+    },
+    "tests/unit/service-request-lifecycle.test.ts": {
+      "name": "Service Request Lifecycle.test tests",
+      "description": "Checks the behavior of Service Request Lifecycle Test."
+    },
+    "tests/unit/service-request-validation.test.ts": {
+      "name": "Service Request Validation.test tests",
+      "description": "Checks the behavior of Service Request Validation Test."
+    },
+    "tests/unit/shell-data.test.ts": {
+      "name": "Shell Data.test tests",
+      "description": "Checks the behavior of Shell Data Test."
+    },
+    "tests/unit/sos.test.ts": {
+      "name": "Sos.test tests",
+      "description": "Checks the behavior of Sos Test."
+    },
+    "tests/unit/staff-alerts.test.tsx": {
+      "name": "Staff Alerts.test tests",
+      "description": "Checks the behavior of Staff Alerts Test."
+    },
+    "tests/unit/staff-coverage.test.ts": {
+      "name": "Staff Coverage.test tests",
+      "description": "Checks the behavior of Staff Coverage Test."
+    },
+    "tests/unit/staff-management-operations.test.ts": {
+      "name": "Staff Management Operations.test tests",
+      "description": "Checks the behavior of Staff Management Operations Test."
+    },
+    "tests/unit/staff-validation.test.ts": {
+      "name": "Staff Validation.test tests",
+      "description": "Checks the behavior of Staff Validation Test."
+    }
+  }
+}

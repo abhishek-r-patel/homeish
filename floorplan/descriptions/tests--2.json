@@ -1,0 +1,164 @@
+{
+  "files": {
+    "tests/e2e/public-help-centre.spec.ts": {
+      "name": "Public Help Centre.spec tests",
+      "description": "Checks the behavior of Public Help Centre Spec."
+    },
+    "tests/e2e/public-homepage.spec.ts": {
+      "name": "Public Homepage.spec tests",
+      "description": "Checks the behavior of Public Homepage Spec."
+    },
+    "tests/e2e/renovation-permits.spec.ts": {
+      "name": "Renovation Permits.spec tests",
+      "description": "Checks the behavior of Renovation Permits Spec."
+    },
+    "tests/e2e/reports-updates-navigation.spec.ts": {
+      "name": "Reports Updates Navigation.spec tests",
+      "description": "Checks the behavior of Reports Updates Navigation Spec."
+    },
+    "tests/e2e/request-repairs.spec.ts": {
+      "name": "Request Repairs.spec tests",
+      "description": "Checks the behavior of Request Repairs Spec."
+    },
+    "tests/e2e/resident-home.spec.ts": {
+      "name": "Resident Home.spec tests",
+      "description": "Checks the behavior of Resident Home Spec."
+    },
+    "tests/e2e/service-requests.spec.ts": {
+      "name": "Service Requests.spec tests",
+      "description": "Checks the behavior of Service Requests Spec."
+    },
+    "tests/e2e/smoke.spec.ts": {
+      "name": "Smoke.spec tests",
+      "description": "Checks the behavior of Smoke Spec."
+    },
+    "tests/e2e/staff-cover.spec.ts": {
+      "name": "Staff Cover.spec tests",
+      "description": "Checks the behavior of Staff Cover Spec."
+    },
+    "tests/e2e/staff.spec.ts": {
+      "name": "Staff.spec tests",
+      "description": "Checks the behavior of Staff Spec."
+    },
+    "tests/e2e/statement-import.spec.ts": {
+      "name": "Statement Import.spec tests",
+      "description": "Checks the behavior of Statement Import Spec."
+    },
+    "tests/e2e/support.spec.ts": {
+      "name": "Support.spec tests",
+      "description": "Checks the behavior of Support Spec."
+    },
+    "tests/e2e/tenancy-transfers.spec.ts": {
+      "name": "Tenancy Transfers.spec tests",
+      "description": "Checks the behavior of Tenancy Transfers Spec."
+    },
+    "tests/e2e/tenancy.spec.ts": {
+      "name": "Tenancy.spec tests",
+      "description": "Checks the behavior of Tenancy Spec."
+    },
+    "tests/e2e/theme.spec.ts": {
+      "name": "Theme.spec tests",
+      "description": "Checks the behavior of Theme Spec."
+    },
+    "tests/e2e/toolkit.spec.ts": {
+      "name": "Toolkit.spec tests",
+      "description": "Checks the behavior of Toolkit Spec."
+    },
+    "tests/e2e/unit-records.spec.ts": {
+      "name": "Unit Records.spec tests",
+      "description": "Checks the behavior of Unit Records Spec."
+    },
+    "tests/e2e/vendor.spec.ts": {
+      "name": "Vendor.spec tests",
+      "description": "Checks the behavior of Vendor Spec."
+    },
+    "tests/e2e/visitor-pass.spec.ts": {
+      "name": "Visitor Pass.spec tests",
+      "description": "Checks the behavior of Visitor Pass Spec."
+    },
+    "tests/fixtures/test-clock.ts": {
+      "name": "Test Clock tests",
+      "description": "Checks the behavior of Test Clock."
+    },
+    "tests/integration/database-admin-home.test.ts": {
+      "name": "Database Admin Home.test tests",
+      "description": "Checks the behavior of Database Admin Home Test."
+    },
+    "tests/integration/database-amc-rounds.test.ts": {
+      "name": "Database Amc Rounds.test tests",
+      "description": "Checks the behavior of Database Amc Rounds Test."
+    },
+    "tests/integration/database-amc.test.ts": {
+      "name": "Database Amc.test tests",
+      "description": "Checks the behavior of Database Amc Test."
+    },
+    "tests/integration/database-amenity.test.ts": {
+      "name": "Database Amenity.test tests",
+      "description": "Checks the behavior of Database Amenity Test."
+    },
+    "tests/integration/database-analytics-community.test.ts": {
+      "name": "Database Analytics Community.test tests",
+      "description": "Checks the behavior of Database Analytics Community Test."
+    },
+    "tests/integration/database-analytics-foundation.test.ts": {
+      "name": "Database Analytics Foundation.test tests",
+      "description": "Checks the behavior of Database Analytics Foundation Test."
+    },
+    "tests/integration/database-analytics-operations.test.ts": {
+      "name": "Database Analytics Operations.test tests",
+      "description": "Checks the behavior of Database Analytics Operations Test."
+    },
+    "tests/integration/database-analytics-performance.test.ts": {
+      "name": "Database Analytics Performance.test tests",
+      "description": "Checks the behavior of Database Analytics Performance Test."
+    },
+    "tests/integration/database-asset-incidents.test.ts": {
+      "name": "Database Asset Incidents.test tests",
+      "description": "Checks the behavior of Database Asset Incidents Test."
+    },
+    "tests/integration/database-asset.test.ts": {
+      "name": "Database Asset.test tests",
+      "description": "Checks the behavior of Database Asset Test."
+    },
+    "tests/integration/database-auth-code-challenges.test.ts": {
+      "name": "Database Auth Code Challenges.test tests",
+      "description": "Checks the behavior of Database Auth Code Challenges Test."
+    },
+    "tests/integration/database-auth-membership.test.ts": {
+      "name": "Database Auth Membership.test tests",
+      "description": "Checks the behavior of Database Auth Membership Test."
+    },
+    "tests/integration/database-authorization.test.ts": {
+      "name": "Database Authorization.test tests",
+      "description": "Checks the behavior of Database Authorization Test."
+    },
+    "tests/integration/database-billing-arrears.test.ts": {
+      "name": "Database Billing Arrears.test tests",
+      "description": "Checks the behavior of Database Billing Arrears Test."
+    },
+    "tests/integration/database-billing-bills.test.ts": {
+      "name": "Database Billing Bills.test tests",
+      "description": "Checks the behavior of Database Billing Bills Test."
+    },
+    "tests/integration/database-billing-collection-follow-up.test.ts": {
+      "name": "Database Billing Collection Follow Up.test tests",
+      "description": "Checks the behavior of Database Billing Collection Follow Up Test."
+    },
+    "tests/integration/database-billing-fines-reports.test.ts": {
+      "name": "Database Billing Fines Reports.test tests",
+      "description": "Checks the behavior of Database Billing Fines Reports Test."
+    },
+    "tests/integration/database-billing-interest.test.ts": {
+      "name": "Database Billing Interest.test tests",
+      "description": "Checks the behavior of Database Billing Interest Test."
+    },
+    "tests/integration/database-billing-invariants.test.ts": {
+      "name": "Database Billing Invariants.test tests",
+      "description": "Checks the behavior of Database Billing Invariants Test."
+    },
+    "tests/integration/database-billing-payments.test.ts": {
+      "name": "Database Billing Payments.test tests",
+      "description": "Checks the behavior of Database Billing Payments Test."
+    }
+  }
+}

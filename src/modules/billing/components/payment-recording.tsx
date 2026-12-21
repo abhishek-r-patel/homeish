@@ -26,7 +26,6 @@ type UnitOption = { id: string; number: string };
 
 const MODE_OPTIONS = [
   { label: 'Cash', value: 'cash' },
-  { label: 'Cheque', value: 'cheque' },
   { label: 'Bank Transfer', value: 'bank_transfer' },
   { label: 'UPI', value: 'upi' },
 ];
@@ -134,7 +133,7 @@ export function RecordPaymentButton({
             <TextInput
               error={fieldError(record.result, 'reference')}
               helpText={t(
-                'Cheque number, bank or UPI reference (6 to 30 letters or numbers).',
+                'Bank or UPI reference (6 to 30 letters or numbers).',
               )}
               id="billing-record-reference"
               label={t('Reference')}

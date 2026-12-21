@@ -15,6 +15,7 @@ import {
 } from '../../src/core/communication/validation';
 import { notificationPath } from '../../src/core/notifications/links';
 import { hasPermission } from '../../src/core/permissions';
+import { noticeSuggestionSubmitSchema } from '../../src/modules/notices/schemas/followup';
 
 const societyId = '4a696d6f-774c-41d1-ae47-6254d4a8f4cf';
 const blockId = '5a696d6f-774c-41d1-ae47-6254d4a8f4cf';
@@ -38,6 +39,7 @@ describe('notice board', () => {
       expiresAt: null,
       attachmentPath: null,
     });
+
     expect(
       noticeCreateInputSchema.safeParse({ ...base, audience: 'blocks' })
         .success,
@@ -69,6 +71,59 @@ describe('notice board', () => {
     ).toBe(false);
   });
 
+  it('requires a complete optional Hindi pair and defaults acknowledgement off', () => {
+    const base = {
+      title: 'Water outage',
+      body: 'Tanks will be cleaned on Sunday.',
+      audience: 'all',
+      clientRequestId: folderId,
+    };
+    expect(noticeCreateInputSchema.parse(base)).toMatchObject({
+      titleHi: null,
+      bodyHi: null,
+      acknowledgementRequested: false,
+    });
+
+    expect(
+      noticeCreateInputSchema.safeParse({
+        ...base,
+        titleHi: 'जल आपूर्ति बंद',
+      }).success,
+    ).toBe(false);
+    expect(
+      noticeCreateInputSchema.safeParse({
+        ...base,
+        titleHi: 'जल आपूर्ति बंद',
+        bodyHi: 'रविवार को टंकी साफ़ होगी।',
+        acknowledgementRequested: true,
+      }).success,
+    ).toBe(true);
+  });
+
+  it('limits private suggestions to nonblank 1,000-character text', () => {
+    expect(
+      noticeSuggestionSubmitSchema.safeParse({
+        text: '  ',
+        clientRequestId: fileId,
+      }).success,
+    ).toBe(false);
+    expect(
+      noticeSuggestionSubmitSchema.safeParse({
+        text: 'x'.repeat(1001),
+        clientRequestId: fileId,
+      }).success,
+    ).toBe(false);
+    expect(
+      noticeSuggestionSubmitSchema.parse({
+        text: ' Add a bicycle lock. ',
+        clientRequestId: fileId,
+      }),
+    ).toEqual({
+      text: 'Add a bicycle lock.',
+      clientRequestId: fileId,
+    });
+  });
+
   it('accepts notice files only inside the society notice folder', () => {
     const path = `${societyId}/notices/${folderId}/${fileId}.pdf`;
     expect(noticeFileFolder(path, societyId)).toBe(
@@ -93,6 +148,13 @@ describe('notice board', () => {
     expect(hasPermission(['committee'], 'notice', 'notice:create')).toBe(true);
     expect(hasPermission(['admin'], 'notice', 'notice:archive')).toBe(true);
     expect(hasPermission(['resident'], 'notice', 'notice:list')).toBe(true);
+    expect(hasPermission(['resident'], 'notice', 'notice:acknowledge')).toBe(
+      true,
+    );
+    expect(hasPermission(['resident'], 'notice', 'notice:suggest')).toBe(true);
+    expect(hasPermission(['committee'], 'notice', 'notice:acknowledge')).toBe(
+      false,
+    );
     expect(hasPermission(['resident'], 'notice', 'notice:create')).toBe(false);
     expect(hasPermission(['guard'], 'notice', 'notice:list')).toBe(false);
     expect(

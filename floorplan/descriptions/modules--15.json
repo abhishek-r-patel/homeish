@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/service-requests/components/priority-field.tsx": {
+      "name": "Priority field",
+      "description": "Let requesters pick one of the four request priorities with a one-line hint each."
+    },
+    "src/modules/service-requests/components/repair-checks.tsx": {
+      "name": "Repair checks",
+      "description": "Render administrator repair planning and the limited independent check queue."
+    },
+    "src/modules/service-requests/components/repair-evidence.tsx": {
+      "name": "Repair evidence",
+      "description": "Link and explain permitted AMC stop and vendor order/invoice evidence."
+    },
+    "src/modules/service-requests/components/repair-timeline.tsx": {
+      "name": "Repair timeline",
+      "description": "Show a privacy-scoped household repair timeline and collect personal answers."
+    },
+    "src/modules/service-requests/components/report.tsx": {
+      "name": "Report",
+      "description": "Show the read-only helpdesk report and daily-check summary as tables with simple bars."
+    },
+    "src/modules/service-requests/components/request-labels.ts": {
+      "name": "Request labels",
+      "description": "Share request intake labels with both server and client components."
+    },
+    "src/modules/service-requests/components/resident-detail-screen.tsx": {
+      "name": "Resident detail screen",
+      "description": "Shared resident and administrator service request detail."
+    },
+    "src/modules/service-requests/components/resident-screen.tsx": {
+      "name": "Resident screen",
+      "description": "Resident service request list and status filters."
+    },
+    "src/modules/service-requests/components/rounds.tsx": {
+      "name": "Rounds",
+      "description": "Phone-first daily common-area checklist shared by guards, supervisors and admins."
+    },
+    "src/modules/service-requests/components/upvote.tsx": {
+      "name": "Upvote",
+      "description": "Toggle a resident's upvote on a common-area request and show the shared count."
+    },
+    "src/modules/service-requests/index.ts": {
+      "name": "Service requests",
+      "description": "Public Service Requests module exports for server and shared callers."
+    },
+    "src/modules/service-requests/lifecycle.ts": {
+      "name": "Lifecycle",
+      "description": "Calculate whether a requester may still confirm or reopen a request."
+    },
+    "src/modules/service-requests/schemas/input-validation.ts": {
+      "name": "Input validation",
+      "description": "Validate service-request create and lifecycle mutation inputs."
+    },
+    "src/modules/service-requests/schemas/record-validation.ts": {
+      "name": "Record validation",
+      "description": "Validate service-request records, categories, details and escalation state."
+    },
+    "src/modules/service-requests/schemas/repair-validation.ts": {
+      "name": "Repair validation",
+      "description": "Validate versioned repair agreements, work, checks and source evidence."
+    },
+    "src/modules/service-requests/schemas/report-validation.ts": {
+      "name": "Report validation",
+      "description": "Validate service-request reports, targets and daily-round results."
+    },
+    "src/modules/service-requests/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Shared service request contracts for database results and form inputs."
+    },
+    "src/modules/service-requests/server/escalation.ts": {
+      "name": "Escalation",
+      "description": "Compose and deliver escalation emails without letting mail problems stop the daily job."
+    },
+    "src/modules/service-requests/server/lifecycle-operations.ts": {
+      "name": "Lifecycle operations",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/service-requests/server/operations.ts": {
+      "name": "Operations",
+      "description": "Service Requests server exports grouped by read, lifecycle, helpdesk and rounds work."
+    },
+    "src/modules/service-requests/server/queries.ts": {
+      "name": "Queries",
+      "description": "Read service request data through permission-checked, schema-validated RPCs."
+    },
+    "src/modules/service-requests/server/repair-operations.ts": {
+      "name": "Repair operations",
+      "description": "Authorize and validate repair operations without changing ordinary request paths."
+    },
+    "src/modules/service-requests/server/report-helpdesk-operations.ts": {
+      "name": "Report helpdesk operations",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/service-requests/server/rounds-operations.ts": {
+      "name": "Rounds operations",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/service-requests/server/service-helpers.ts": {
+      "name": "Service helpers",
+      "description": "Request authorization and input parsing shared by Service Request workflows."
+    },
+    "src/modules/service-requests/server/settings-operations.ts": {
+      "name": "Settings operations",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/service-requests/server/workspace-queries.ts": {
+      "name": "Workspace queries",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/sos/components/action-state.tsx": {
+      "name": "Action state",
+      "description": "Run SOS server actions with persistent client feedback and safe refresh behavior."
+    },
+    "src/modules/sos/components/alert-banner.tsx": {
+      "name": "Alert banner",
+      "description": "Keep open SOS alerts in front of every recipient until they dismiss them, with a repeating gate alarm."
+    },
+    "src/modules/sos/components/alert-card.tsx": {
+      "name": "Alert card",
+      "description": "Show SOS timelines and responder, update, close and cancel controls."
+    },
+    "src/modules/sos/components/raise-form.tsx": {
+      "name": "Raise form",
+      "description": "Capture a confirmed resident or guard SOS raise request."
+    },
+    "src/modules/sos/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load emergency SOS screens through authorised operations for each role."
+    },
+    "src/modules/sos/components/settings.tsx": {
+      "name": "Components settings",
+      "description": "Manage SOS recipients and society emergency contacts."
+    },
+    "src/modules/sos/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Raise, follow and respond to emergency SOS alerts, with tap-to-call contacts for every role."
+    },
+    "src/modules/sos/index.ts": {
+      "name": "Sos",
+      "description": "Public sos module exports."
+    },
+    "src/modules/sos/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Emergency SOS settings, inputs and database responses."
+    },
+    "src/modules/sos/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise emergency SOS operations and validate their database contracts."
+    },
+    "src/modules/sos/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Present emergency alerts, responder choices and tap-to-call contacts."
+    },
+    "src/modules/staff/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Submit staff forms through server actions and render accessible feedback."
+    },
+    "src/modules/staff/components/cover-settings.tsx": {
+      "name": "Cover settings",
+      "description": "Edit P71A Staff delegation and cover settings without granting profile access."
+    }
+  }
+}

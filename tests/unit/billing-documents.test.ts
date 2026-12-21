@@ -86,6 +86,26 @@ const bill = billingBillDetailsSchema.parse({
       amount_paise: 300000,
     },
   ],
+  maintenance_breakdown: [
+    {
+      bill_line_id: '8c696d6f-774c-41d1-ae47-6254d4a8f4cf',
+      charge_type_id: '9c696d6f-774c-41d1-ae47-6254d4a8f4cf',
+      charge_name: 'Maintenance',
+      month_start: '2026-11-01',
+      basis: 'equal',
+      amount_paise: '300000',
+      area_sqft: '100.00',
+      exact_numerator: '300000',
+      exact_denominator: '1',
+      balancing_adjustment_paise: 0,
+      exempt: false,
+      exemption_funding_paise: '0',
+      provisional: false,
+      occupancy: 'owner',
+      approval_reference: 'AGM 11/26',
+      approval_on: '2026-10-31',
+    },
+  ],
 });
 
 function pdfHeader(bytes: Uint8Array) {

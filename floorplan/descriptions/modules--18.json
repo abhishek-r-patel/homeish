@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/tenancy/index.ts": {
+      "name": "Tenancy",
+      "description": "Public Tenancy module exports."
+    },
+    "src/modules/tenancy/schemas/moves/transition-validation.ts": {
+      "name": "Transition validation",
+      "description": "Validate household transition reviews, follow-ups and same-occupancy renewals."
+    },
+    "src/modules/tenancy/schemas/moves/validation.ts": {
+      "name": "Validation",
+      "description": "Validate the optional tenancy workflow without coupling platform sessions to it."
+    },
+    "src/modules/tenancy/schemas/transfers/application-validation.ts": {
+      "name": "Application validation",
+      "description": "Validate private certificate applications, permit decisions and outcome records."
+    },
+    "src/modules/tenancy/schemas/transfers/permit-validation.ts": {
+      "name": "Permit validation",
+      "description": "Validate renovation permit terms, worker passes, inspections and settlement."
+    },
+    "src/modules/tenancy/schemas/transfers/validation.ts": {
+      "name": "Validation",
+      "description": "Validate transfer, handover and certificate contracts independently of generated database types."
+    },
+    "src/modules/tenancy/server/moves/documents.ts": {
+      "name": "Documents",
+      "description": "Render the approved move-out NOC from a database-authorised issue snapshot."
+    },
+    "src/modules/tenancy/server/moves/files.ts": {
+      "name": "Files",
+      "description": "Authorise private tenancy file URLs and store only the prepared NOC bytes."
+    },
+    "src/modules/tenancy/server/moves/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise optional move operations and validate transactional database contracts."
+    },
+    "src/modules/tenancy/server/moves/presentation.ts": {
+      "name": "Presentation",
+      "description": "Present private moving records and derive scoped form choices without precision loss."
+    },
+    "src/modules/tenancy/server/moves/renewal-operations.ts": {
+      "name": "Renewal operations",
+      "description": "Authorise same-occupancy lease renewal proposals, confirmations and decisions."
+    },
+    "src/modules/tenancy/server/moves/transition-operations.ts": {
+      "name": "Transition operations",
+      "description": "Authorise live transition reviews, exact follow-ups and private acknowledgements."
+    },
+    "src/modules/tenancy/server/transfers/application-operations.ts": {
+      "name": "Application operations",
+      "description": "Run private application, issue and review operations with current authority."
+    },
+    "src/modules/tenancy/server/transfers/case-operations.ts": {
+      "name": "Case operations",
+      "description": "Save, read and decide same-society transfer cases and dues warnings."
+    },
+    "src/modules/tenancy/server/transfers/certificate-operations.ts": {
+      "name": "Certificate operations",
+      "description": "Prepare, attest, issue, list and supersede tenancy certificates."
+    },
+    "src/modules/tenancy/server/transfers/clearance-operations.ts": {
+      "name": "Clearance operations",
+      "description": "Draft, approve, consent to and read conditional-clearance handovers."
+    },
+    "src/modules/tenancy/server/transfers/documents.ts": {
+      "name": "Documents",
+      "description": "Render numbered-certificate text without relabelling an immutable issued artifact."
+    },
+    "src/modules/tenancy/server/transfers/files.ts": {
+      "name": "Files",
+      "description": "Authorise P51 uploads and store prepared certificate bytes for attestation."
+    },
+    "src/modules/tenancy/server/transfers/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share tenancy transfer authorization, society scope and write rate limits."
+    },
+    "src/modules/tenancy/server/transfers/ownership-comparison.ts": {
+      "name": "Ownership comparison",
+      "description": "Compare transfer parties with live Core ownership and finish the separate checklist."
+    },
+    "src/modules/tenancy/server/transfers/permit-operations.ts": {
+      "name": "Permit operations",
+      "description": "Coordinate renovation terms, party confirmations and revocable Visitor passes."
+    },
+    "src/modules/tenancy/server/transfers/permit-outcomes.ts": {
+      "name": "Permit outcomes",
+      "description": "Keep renovation inspection, dispute, closure and external deposit evidence separate."
+    },
+    "src/modules/tenancy/server/transfers/presentation.ts": {
+      "name": "Presentation",
+      "description": "Present transfer tracker labels and clear, status-derived certificate wording."
+    },
+    "src/modules/tenancy/server/workspace-settings.ts": {
+      "name": "Workspace settings",
+      "description": "Read and save the audited society managing-body display name."
+    },
+    "src/modules/vendor/components/agency-checks-register.tsx": {
+      "name": "Agency checks register",
+      "description": "Record and review monthly vendor staff-day checks."
+    },
+    "src/modules/vendor/components/bills-register.tsx": {
+      "name": "Bills register",
+      "description": "Record vendor bills and link or unlink cash-book payments."
+    },
+    "src/modules/vendor/components/contract-forms.tsx": {
+      "name": "Contract forms",
+      "description": "Edit, renew and terminate vendor contracts."
+    },
+    "src/modules/vendor/components/contracts-register.tsx": {
+      "name": "Contracts register",
+      "description": "Show vendor contracts and their renewal and termination controls."
+    },
+    "src/modules/vendor/components/file-controls.tsx": {
+      "name": "File controls",
+      "description": "Handle private vendor file uploads and short-lived download links."
+    },
+    "src/modules/vendor/components/invoice-splits.tsx": {
+      "name": "Invoice splits",
+      "description": "Preview and save complete invoice allocations, keeping payment matching unchanged."
+    },
+    "src/modules/vendor/components/order-lines.tsx": {
+      "name": "Order lines",
+      "description": "Edit fixed line sets, confirm them and keep receipt evidence beside each line."
+    },
+    "src/modules/vendor/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Localize purchase summaries while leaving vendor data and form values unchanged."
+    },
+    "src/modules/vendor/components/receipt-history.tsx": {
+      "name": "Receipt history",
+      "description": "Record goods receipt corrections and independently reviewed service evidence."
+    },
+    "src/modules/vendor/components/register-shared.tsx": {
+      "name": "Register shared",
+      "description": "Share vendor register layout, errors, helpers and summary values."
+    },
+    "src/modules/vendor/components/registers.tsx": {
+      "name": "Registers",
+      "description": "Compose the vendor contract, agency-check, work-order and bill registers."
+    },
+    "src/modules/vendor/components/request-detail.tsx": {
+      "name": "Request detail",
+      "description": "Show one purchase request with quotes, approvals and lifecycle actions."
+    },
+    "src/modules/vendor/components/request-forms.tsx": {
+      "name": "Request forms",
+      "description": "Edit quotes, quote-rule overrides and request decision reasons."
+    },
+    "src/modules/vendor/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load vendor screens through authorised operations and map failures to safe route states."
+    },
+    "src/modules/vendor/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Define vendor actions and shared route states for the admin screens."
+    },
+    "src/modules/vendor/components/supplier-review.tsx": {
+      "name": "Supplier review",
+      "description": "Show independent supplier ageing and evidence gaps from existing records."
+    }
+  }
+}

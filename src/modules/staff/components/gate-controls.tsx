@@ -101,7 +101,10 @@ function GateStaffCard({
   checkOutAction: StaffFormAction;
 }) {
   const { translate: t } = useUiTranslator();
-  const isBlocked = staff.status === 'blocked' || staff.blocked_today;
+  const isBlocked =
+    staff.status === 'blocked' ||
+    staff.blocked_today ||
+    (!staff.inside && !staff.entry_allowed);
   return (
     <Card title={staff.full_name}>
       <div className="grid gap-space-3">
@@ -118,6 +121,16 @@ function GateStaffCard({
         ) : staff.blocked_today ? (
           <p className="text-body-strong text-danger" role="alert">
             {t('Entry to this unit is blocked for today.')}
+          </p>
+        ) : staff.clearance_required ? (
+          <p className="text-body-strong text-danger" role="alert">
+            {t('Administrator clearance is required before entry.')}
+          </p>
+        ) : staff.outside_usual_hours ? (
+          <p className="text-caption text-warning" role="status">
+            {t(
+              'Outside usual hours. Entry is allowed; this is only a warning.',
+            )}
           </p>
         ) : null}
         {staff.inside && staff.open_attendance_id ? (

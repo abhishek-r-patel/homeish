@@ -1,0 +1,18 @@
+{
+  "tasks": [
+    {
+      "title": "Map synced repository",
+      "request": "Rerun the floorplan against the full repo.",
+      "summary": "Refreshed the map from the synced repository, including the new resident away and gate activity screens, database changes, tests and architecture notes. The refreshed map covers all 2,898 included files and 38 routes.",
+      "items": [
+        { "ref": "src/app/(admin)/admin/gate-activity/page.tsx", "change": "new", "note": "Adds the committee view for household gate activity, which is part of the newly synced work now visible on the map." },
+        { "ref": "src/app/(resident)/away/page.tsx", "change": "new", "note": "Adds the resident away screen introduced in the synced changes." },
+        { "ref": "src/app/(resident)/gate-activity/page.tsx", "change": "new", "note": "Adds the resident view of gate activity so the updated household history flow is represented." },
+        { "ref": "supabase/migrations/20270121150000_core_gate_activity_completion.sql", "change": "new", "note": "Adds database support for completing the new gate activity workflow." },
+        { "ref": "tests/unit/gate-activity.test.ts", "change": "new", "note": "Checks the gate activity behavior added in the synced repository." },
+        { "ref": "docs/architecture-analysis/app.md", "change": "new", "note": "Documents the application area included in the refreshed architecture materials." },
+        { "ref": "scripts/export-architecture-analysis.mjs", "change": "new", "note": "Exports architecture analysis material that is now included in the full repository map." }
+      ]
+    }
+  ]
+}

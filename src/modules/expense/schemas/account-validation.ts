@@ -133,7 +133,11 @@ export const expenseReverseInputSchema = z
   })
   .strict();
 export const expenseMonthCloseInputSchema = z
-  .object({ month: monthSchema })
+  .object({
+    month: monthSchema,
+    explanation: z.string().trim().max(1000).default(''),
+    clientRequestId: z.uuid(),
+  })
   .strict();
 export const expenseMonthReopenInputSchema = z
   .object({ month: monthSchema, reason: text(1000) })

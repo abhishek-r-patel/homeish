@@ -7,6 +7,7 @@ import {
   AmcScheduleForm,
   AmcVisitForm,
 } from '@/modules/amc/components/controls';
+import { AmcServicePlanForm } from '@/modules/amc/components/service-plan';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import {
@@ -31,6 +32,16 @@ const UNSCHEDULED = {
   last_visit_date: null,
   next_service_date: null,
   service_overdue: false,
+  schedule_mode: 'estimated',
+  fixed_plan_id: null,
+  notice_days: null,
+  notice_deadline: null,
+  due_rounds: 0,
+  accepted_rounds: 0,
+  late_rounds: 0,
+  missed_rounds: 0,
+  unresolved_rounds: 0,
+  fulfilment_percent: null,
 } satisfies Partial<AmcContract>;
 /** Mirrors the database rule: next service = last visit + round(365 / services per year) days. */
 function withSchedule(contract: AmcContract, visits: AmcVisit[]): AmcContract {
@@ -81,6 +92,84 @@ export default function AmcFixturePage() {
       urgent_days: parsed.data.urgentDays,
     });
     return { ok: true, message: 'AMC expiry windows saved.' };
+  };
+  const previewPlan: ModuleFormAction = async (data) => {
+    const values = input(data) as {
+      contractId: string;
+      firstDueDate: string;
+      servicesPerYear: number;
+      noticeDays: number;
+    };
+    const contract = contracts.find(({ id }) => id === values.contractId);
+    if (!contract)
+      return {
+        ok: false,
+        code: 'NOT_FOUND',
+        message: 'Contract not found.',
+      };
+    const dates = Array.from({ length: values.servicesPerYear }, (_, index) => {
+      const next = new Date(`${values.firstDueDate}T00:00:00Z`);
+      next.setUTCDate(
+        next.getUTCDate() + Math.round((index * 365) / values.servicesPerYear),
+      );
+      return next.toISOString().slice(0, 10);
+    }).filter((date) => date <= contract.end_date);
+    return {
+      ok: true,
+      data: {
+        contract_id: contract.id,
+        contract_version: contract.updated_at,
+        today,
+        first_due_date: values.firstDueDate,
+        frequency: values.servicesPerYear,
+        notice_days: values.noticeDays,
+        notice_deadline: new Date(
+          Date.parse(`${contract.end_date}T00:00:00Z`) -
+            values.noticeDays * 86400000,
+        )
+          .toISOString()
+          .slice(0, 10),
+        dates,
+        assets: [
+          {
+            id: 'f0d55fc3-0751-4b79-86c1-5b3e25942392',
+            name: 'Synthetic Lift',
+            warranty_end_date: null,
+            warranty_overlap: false,
+            missing_warranty: true,
+          },
+        ],
+      },
+    };
+  };
+  const confirmPlan: ModuleFormAction = async (data) => {
+    const values = input(data) as {
+      contractId: string;
+      dates: string[];
+      servicesPerYear: number;
+    };
+    setContracts((rows) =>
+      rows.map((contract) =>
+        contract.id === values.contractId
+          ? {
+              ...contract,
+              schedule_mode: 'fixed',
+              fixed_plan_id: crypto.randomUUID(),
+              next_service_date: values.dates[0] ?? null,
+              services_per_year: values.servicesPerYear,
+              due_rounds: values.dates.length,
+              accepted_rounds: 0,
+              missed_rounds: 0,
+              unresolved_rounds: 0,
+            }
+          : contract,
+      ),
+    );
+    return {
+      ok: true,
+      message: 'The fixed service plan was confirmed.',
+      data: { plan_id: crypto.randomUUID() },
+    };
   };
   const save: ModuleFormAction = async (data) => {
     const parsed = amcContractInputSchema.safeParse(input(data));
@@ -216,6 +305,11 @@ export default function AmcFixturePage() {
             contract={c}
             categories={CATEGORIES}
             action={saveSchedule}
+          />
+          <AmcServicePlanForm
+            confirmAction={confirmPlan}
+            contract={c}
+            previewAction={previewPlan}
           />
           {visits
             .filter((v) => v.contract_id === c.id)

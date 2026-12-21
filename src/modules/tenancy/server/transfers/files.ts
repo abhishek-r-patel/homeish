@@ -10,6 +10,7 @@ import type { FileContentType } from '../../../../core/files/attachments';
 import { authorizeRequest } from '../../../../core/permissions/authorize';
 import type { RequestContext } from '../../../../core/tenancy/request-context';
 import { tenancyCertificatePdf } from './documents';
+import { tenancyApplicationCertificatePdf } from './documents';
 import {
   certificatePathSchema,
   clearanceHandoverDetailSchema,
@@ -19,6 +20,12 @@ import {
   type CertificatePreparation,
   type ClearanceHandoverDetail,
 } from '../../schemas/transfers/validation';
+import {
+  applicationEvidencePathSchema,
+  applicationWorkspaceSchema,
+  type CertificateApplicationPreparation,
+} from '../../schemas/transfers/application-validation';
+import { permitOutcomeWorkspaceSchema } from '../../schemas/transfers/permit-validation';
 
 export async function prepareClearanceFileUpload(
   context: RequestContext,
@@ -94,18 +101,102 @@ export async function authoriseTransferDocumentView(
   context: RequestContext,
   inputPath: string,
 ) {
+  if (inputPath.split('/')[1] === 'permits') {
+    authorizeRequest(context, {
+      moduleKey: 'tenancy',
+      permission: context.roles.includes('hk_supervisor')
+        ? 'tenancy:permits:inspect'
+        : 'tenancy:list',
+    });
+    const outcomes = await callModuleRpc(
+      context,
+      'tenancy_permit_outcomes_get',
+      { p_society_id: context.societyId },
+      permitOutcomeWorkspaceSchema,
+      'Could not verify access to this permit evidence.',
+    );
+    if (
+      !outcomes.permits.some(
+        (permit) =>
+          permit.inspections.some(
+            (inspection) => inspection.evidence_path === inputPath,
+          ) ||
+          permit.disputes.some(
+            (dispute) => dispute.evidence_path === inputPath,
+          ) ||
+          permit.deposit_events.some(
+            (deposit) => deposit.evidence_path === inputPath,
+          ),
+      )
+    ) {
+      throw new AppError('NOT_FOUND');
+    }
+    return;
+  }
   authorizeRequest(context, {
     moduleKey: 'tenancy',
     permission: 'tenancy:list',
   });
   const path = parseModuleInput(
-    z.union([clearanceUploadPathSchema, certificatePathSchema]),
+    z.union([
+      clearanceUploadPathSchema,
+      certificatePathSchema,
+      applicationEvidencePathSchema,
+    ]),
     inputPath,
   );
+  if (path.split('/')[1] === 'applications') {
+    await authoriseApplicationEvidence(context, context.societyId!, path);
+    return;
+  }
+  if (path.split('/')[1] === 'tenancy-certificates') {
+    const workspace = await callModuleRpc(
+      context,
+      'tenancy_applications_workspace',
+      { p_society_id: context.societyId },
+      applicationWorkspaceSchema,
+      'Could not verify access to this application certificate.',
+    );
+    if (
+      workspace.applications.some((application) =>
+        application.certificates.some(
+          (certificate) => certificate.path === path,
+        ),
+      )
+    ) {
+      return;
+    }
+  }
   if (path.split('/')[1] === 'tenancy-clearance') {
     await authoriseClearanceFile(context, path);
   } else {
     await authoriseCertificateFile(context, path);
+  }
+}
+
+export async function authoriseApplicationEvidence(
+  context: RequestContext,
+  societyId: string,
+  path: string,
+) {
+  authorizeRequest(context, {
+    moduleKey: 'tenancy',
+    permission: 'tenancy:list',
+  });
+  if (context.societyId !== societyId) throw new AppError('FORBIDDEN');
+  const workspace = await callModuleRpc(
+    context,
+    'tenancy_applications_workspace',
+    { p_society_id: societyId },
+    applicationWorkspaceSchema,
+    'Could not verify access to this application evidence.',
+  );
+  if (
+    !workspace.applications.some((application) =>
+      application.files.some((file) => file.path === path),
+    )
+  ) {
+    throw new AppError('NOT_FOUND');
   }
 }
 
@@ -153,6 +244,47 @@ export async function storePreparedTenancyCertificate(
     throw new ConflictError(
       'invalid_state',
       'The stored certificate does not match this issue attempt. Wait ten minutes, refresh and prepare a new certificate.',
+    );
+  }
+  return bytes;
+}
+
+export async function storePreparedTenancyApplicationCertificate(
+  context: RequestContext,
+  preparation: Extract<
+    CertificateApplicationPreparation,
+    { status: 'prepared' }
+  >,
+) {
+  const bytes = await tenancyApplicationCertificatePdf(preparation);
+  const bucket = context.db.storage.from('tenancy-files');
+  const { error } = await bucket.upload(preparation.path, bytes, {
+    contentType: 'application/pdf',
+    upsert: false,
+  });
+  if (!error) return bytes;
+  if (
+    !z
+      .object({ statusCode: z.union([z.literal('409'), z.literal(409)]) })
+      .safeParse(error).success
+  ) {
+    throw new Error(
+      'Could not store the prepared application certificate PDF. Retry issuance.',
+      { cause: error },
+    );
+  }
+  const { data, error: downloadError } = await bucket.download(
+    preparation.path,
+  );
+  if (downloadError || !data) {
+    throw new Error('Could not verify the prior application certificate PDF.', {
+      cause: downloadError,
+    });
+  }
+  if (!Buffer.from(await data.arrayBuffer()).equals(bytes)) {
+    throw new ConflictError(
+      'invalid_state',
+      'The stored application certificate differs from this preparation.',
     );
   }
   return bytes;

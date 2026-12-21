@@ -23,6 +23,7 @@ import {
   expenseTransferInputSchema,
   expenseTransferReverseInputSchema,
 } from '@/modules/expense/schemas/fund-deposit-validation';
+import { createExpenseMonthReview } from './close-review-operations';
 export async function recordExpense(input: unknown, requestId: string) {
   const { context, societyId } = await expenseContext('manage', requestId);
   const v = parseModuleInput(expenseRecordInputSchema, input);
@@ -161,14 +162,14 @@ export async function reverseExpenseTransfer(
 }
 
 export async function closeExpenseMonth(input: unknown, requestId: string) {
-  const { context, societyId } = await expenseContext('manage', requestId);
   const v = parseModuleInput(expenseMonthCloseInputSchema, input);
-  await callModuleRpc(
-    context,
-    'expense_month_close',
-    { p_society_id: societyId, p_month: v.month, p_request_trace: requestId },
-    z.null(),
-    'Only finished months without expenses awaiting approval can be closed.',
+  return createExpenseMonthReview(
+    {
+      month: v.month,
+      explanation: v.explanation,
+      clientRequestId: v.clientRequestId,
+    },
+    requestId,
   );
 }
 

@@ -41,8 +41,21 @@ import {
   terminateVendorContract,
   unlinkVendorBillPayment,
   updateVendorWorkOrder,
+  saveVendorAttendanceBasis,
 } from '@/modules/vendor/server/register-operations';
 import { VENDOR_EXPENSE_DRAFT_LABELS } from '@/modules/vendor/server/presentation';
+import {
+  previewVendorInvoiceSplit,
+  resolveVendorInvoiceDifference,
+  saveVendorInvoiceSplit,
+} from '@/modules/vendor/server/invoice-matching';
+import {
+  confirmVendorOrderLines,
+  recordVendorReceipt,
+  reviewVendorServiceReceipt,
+  saveVendorOrderLines,
+  submitVendorServiceReceipt,
+} from '@/modules/vendor/server/receipts';
 
 const ROUTE = '/admin/vendors';
 
@@ -241,6 +254,13 @@ export async function saveVendorStaffDayCheckAction(form: FormData) {
   }));
 }
 
+export async function saveVendorAttendanceBasisAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => {
+    await saveVendorAttendanceBasis(readModuleActionInput(form), requestId);
+    return 'Agency attendance comparison measure saved.';
+  });
+}
+
 export async function createVendorWorkOrderAction(form: FormData) {
   return runServerAction<string>(ROUTE, async (requestId) => ({
     data: await createVendorWorkOrder(readModuleActionInput(form), requestId),
@@ -253,6 +273,73 @@ export async function updateVendorWorkOrderAction(form: FormData) {
     await updateVendorWorkOrder(readModuleActionInput(form), requestId);
     return 'Work order saved.';
   });
+}
+
+export async function saveVendorOrderLinesAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await saveVendorOrderLines(readModuleActionInput(form), requestId),
+    message: 'Order lines saved as a complete draft.',
+  }));
+}
+
+export async function confirmVendorOrderLinesAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await confirmVendorOrderLines(readModuleActionInput(form), requestId),
+    message: 'Order lines confirmed. The fixed breakdown is now read-only.',
+  }));
+}
+
+export async function recordVendorReceiptAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await recordVendorReceipt(readModuleActionInput(form), requestId),
+    message: 'The goods receipt or correction was recorded.',
+  }));
+}
+
+export async function submitVendorServiceReceiptAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await submitVendorServiceReceipt(
+      readModuleActionInput(form),
+      requestId,
+    ),
+    message: 'Service evidence submitted for independent review.',
+  }));
+}
+
+export async function reviewVendorServiceReceiptAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await reviewVendorServiceReceipt(
+      readModuleActionInput(form),
+      requestId,
+    ),
+    message: 'The independent service review was saved.',
+  }));
+}
+
+export async function previewVendorInvoiceSplitAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await previewVendorInvoiceSplit(
+      readModuleActionInput(form),
+      requestId,
+    ),
+  }));
+}
+
+export async function saveVendorInvoiceSplitAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await saveVendorInvoiceSplit(readModuleActionInput(form), requestId),
+    message: 'The complete invoice split was saved.',
+  }));
+}
+
+export async function resolveVendorInvoiceDifferenceAction(form: FormData) {
+  return runServerAction(ROUTE, async (requestId) => ({
+    data: await resolveVendorInvoiceDifference(
+      readModuleActionInput(form),
+      requestId,
+    ),
+    message: 'The current invoice difference was documented.',
+  }));
 }
 
 export async function setVendorWorkOrderStatusAction(form: FormData) {

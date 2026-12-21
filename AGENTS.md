@@ -62,7 +62,7 @@ schedule.
 
 When the owner explicitly asks to commit, push, or promote work:
 
-1. Split the uncommitted changes into small, self-contained commits grouped by concern (for example migrations with their database tests, core logic with its unit tests, UI, docs, tooling). Order them so every commit builds on its own: `npx tsc --noEmit` and `npm run test` must pass at each commit (verify in a temporary worktree).
+1. For a completed phase, group work by dependency-safe concern: database/schema and generated types, service/business rules, actions/permissions, UI/workflows, then documentation. For a multi-phase local history rewrite, preserve the owner-approved layer grouping and exact commit count. For ordinary new work, do not force a fixed count: choose only the independently testable concerns the diff actually contains. Order commits so every commit builds on its own; verify `npx tsc --noEmit` and `npm run test` in a temporary worktree, plus focused database and browser checks for the affected layer. Finish and verify the full split before starting the next phase; never use a default commit-count target.
 2. Write each message with the rules in `.vscode/settings.json` (`type (scope): summary` subject with a space before the scope, 2–6 imperative bullets, no `Co-authored-by` or other trailers, mixed-commit type precedence `feat > fix > perf > refactor > build > ci > test > docs > style > chore`).
 3. Show the proposed commits and messages, and wait for the owner's confirmation.
 4. After confirmation, go one step at a time and only continue when the previous step is green:

@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/expense/server/reconciliation-operations.ts": {
+      "name": "Reconciliation operations",
+      "description": "Read and save P16 reconciliation, petty cash and cash counts."
+    },
+    "src/modules/expense/server/repair-forecast-operations.ts": {
+      "name": "Repair forecast operations",
+      "description": "Authorize and validate P40.9 repair forecast reads and mutations."
+    },
+    "src/modules/expense/server/report-pdf-exports.ts": {
+      "name": "Report PDF exports",
+      "description": "Render the P16 income, expenditure and book-entry PDF report."
+    },
+    "src/modules/expense/server/savings-operations.ts": {
+      "name": "Savings operations",
+      "description": "Save P42 savings initiatives, evidence and status history."
+    },
+    "src/modules/expense/server/scenario-operations.ts": {
+      "name": "Scenario operations",
+      "description": "Authorize P77 comparison reads and append-only scenario saves."
+    },
+    "src/modules/expense/server/statement-import-operations.ts": {
+      "name": "Statement import operations",
+      "description": "Authorize P78A layout saves and atomically confirm reviewed statement selections."
+    },
+    "src/modules/expense/server/statement-pdf-exports.ts": {
+      "name": "Statement PDF exports",
+      "description": "Render P41 statements, position and non-statutory AGM draft PDFs."
+    },
+    "src/modules/guards/components/call-gate.tsx": {
+      "name": "Call gate",
+      "description": "Open the phone dialler for the society's approved gate contacts."
+    },
+    "src/modules/guards/components/guard-controls.tsx": {
+      "name": "Guard controls",
+      "description": "Accessible forms for gate settings and the guard roster."
+    },
+    "src/modules/guards/components/handled-by-control.tsx": {
+      "name": "Handled by control",
+      "description": "Show and update the signed shared-account guard identity."
+    },
+    "src/modules/guards/index.ts": {
+      "name": "Guards",
+      "description": "Public guard module exports."
+    },
+    "src/modules/guards/server/gate-contacts.ts": {
+      "name": "Gate contacts",
+      "description": "Validate the shared gate-contact input and database response shape."
+    },
+    "src/modules/guards/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share guard permission, PIN, roster and gate-setting server contracts."
+    },
+    "src/modules/guards/server/operations.ts": {
+      "name": "Operations",
+      "description": "Resolve guard duty and gate contacts while protecting shared-gate sessions."
+    },
+    "src/modules/guards/server/roster-operations.ts": {
+      "name": "Roster operations",
+      "description": "Manage the guard roster, PIN requirements and society gate settings."
+    },
+    "src/modules/guards/server/session.ts": {
+      "name": "Session",
+      "description": "Bind a shared-account guard identity to the current verified auth session."
+    },
+    "src/modules/guards/server/token.ts": {
+      "name": "Token",
+      "description": "Sign and verify short-lived guard-duty claims without trusting browser state."
+    },
+    "src/modules/home-services/components/admin-provider-list.tsx": {
+      "name": "Admin provider list",
+      "description": "Render Home Services provider forms, approval controls and provider lists."
+    },
+    "src/modules/home-services/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Compose the Home Services administration workspace and moderation panel."
+    },
+    "src/modules/home-services/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Let residents browse listed home-service providers by type or search, open one and rate it."
+    },
+    "src/modules/home-services/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Home-Services screens through authorised operations and map failures to shared route states."
+    },
+    "src/modules/home-services/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Home-Services route states, action wiring, rating display and provider contact."
+    },
+    "src/modules/home-services/index.ts": {
+      "name": "Home services",
+      "description": "Public home-services module exports."
+    },
+    "src/modules/home-services/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Home-Services Directory settings, form input and the database read models."
+    },
+    "src/modules/home-services/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Home-Services operations and validate their transactional database contracts."
+    },
+    "src/modules/home-services/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Shared Home-Services labels, rating text and directory filtering for screens and fixtures."
+    },
+    "src/modules/housekeeping/components/controls.tsx": {
+      "name": "Controls",
+      "description": "Render inventory definition and append-only stock transaction forms."
+    },
+    "src/modules/housekeeping/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show authorized current stock, usage reports and append-only transaction history."
+    },
+    "src/modules/housekeeping/index.ts": {
+      "name": "Housekeeping",
+      "description": "Public housekeeping module exports."
+    },
+    "src/modules/housekeeping/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate exact inventory quantities, immutable stock requests and report rows."
+    },
+    "src/modules/housekeeping/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorize inventory requests and invoke exact, transaction-safe stock operations."
+    },
+    "src/modules/housekeeping/server/reports.ts": {
+      "name": "Reports",
+      "description": "Produce formula-safe inventory reports with exact fractional usage totals."
+    },
+    "src/modules/letters/components/letter-download.ts": {
+      "name": "Letter download",
+      "description": "Download an approved letter draft without saving or sending it in Homeish."
+    },
+    "src/modules/letters/components/letters-workspace.tsx": {
+      "name": "Letters workspace",
+      "description": "Let admins and committee prepare, preview and download an unsaved letter from a chosen record."
+    },
+    "src/modules/letters/index.ts": {
+      "name": "Letters",
+      "description": "Public letters module exports."
+    },
+    "src/modules/letters/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Letter types, their source records and the validated draft a user downloads as a PDF."
+    },
+    "src/modules/letters/server/content.ts": {
+      "name": "Content",
+      "description": "Build editable letter text from a chosen record using only saved values and neutral wording."
+    },
+    "src/modules/letters/server/operations.ts": {
+      "name": "Operations",
+      "description": "Load letter sources through existing permission-checked reads and log each unsaved PDF download."
+    },
+    "src/modules/letters/server/pdf.ts": {
+      "name": "PDF",
+      "description": "Render an edited letter draft on a text letterhead as an A4 PDF that is never stored."
+    },
+    "src/modules/major-works/components/audit-file-upload.tsx": {
+      "name": "Audit file upload",
+      "description": "Upload one optional private P50.1b structural-audit report."
+    }
+  }
+}

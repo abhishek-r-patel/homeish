@@ -9,11 +9,14 @@ import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { ModuleDisabledPage } from '@/core/modules/module-disabled-page';
 import { DirectoryManagementWorkspace } from '@/modules/directory/components/management-workspace';
+import { DirectoryVehiclePrivacySetting } from '@/modules/directory/components/privacy-settings';
+import { saveDirectoryVehicleSettingAction } from '@/app/directory/actions';
 import {
   getDirectoryEmergencyContacts,
   getDirectoryManagementAccess,
   getDirectoryResidents,
   getDirectoryVehicles,
+  getDirectoryVehicleSetting,
 } from '@/modules/directory/server/read-operations';
 
 export const metadata = {
@@ -24,12 +27,15 @@ export const metadata = {
 export default async function AdminDirectoryPage() {
   const locale = await getRequestLocale();
   const t = (source: string) => translateMessage(locale, source);
-  let workspace: React.ComponentProps<typeof DirectoryManagementWorkspace>;
+  let workspace: React.ComponentProps<typeof DirectoryManagementWorkspace> & {
+    vehicleSetting: Awaited<ReturnType<typeof getDirectoryVehicleSetting>>;
+  };
   try {
-    const [directory, residents, vehicles] = await Promise.all([
+    const [directory, residents, vehicles, vehicleSetting] = await Promise.all([
       getDirectoryManagementAccess(),
       getDirectoryResidents({ limit: 10, offset: 0 }),
       getDirectoryVehicles({ limit: 10, offset: 0 }),
+      getDirectoryVehicleSetting(),
     ]);
     const units = residents.items.flatMap((resident) =>
       resident.unit_id && resident.unit_number
@@ -50,6 +56,7 @@ export default async function AdminDirectoryPage() {
       residents,
       units,
       vehicles,
+      vehicleSetting,
     };
   } catch (error) {
     if (error instanceof AppError && error.code === 'MODULE_DISABLED') {
@@ -75,6 +82,12 @@ export default async function AdminDirectoryPage() {
         key={JSON.stringify(workspace)}
         {...workspace}
       />
+      {workspace.canManage ? (
+        <DirectoryVehiclePrivacySetting
+          setting={workspace.vehicleSetting}
+          action={saveDirectoryVehicleSettingAction}
+        />
+      ) : null}
       {workspace.canManage ? (
         <Card
           title={t('Import Vehicles from CSV')}

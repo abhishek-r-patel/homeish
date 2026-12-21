@@ -29,6 +29,7 @@ import {
   tenancyCompleteInputSchema,
   tenancyWorkspaceSchema,
 } from '../../schemas/moves/validation';
+import { getTenancyProcessSettings } from '../workspace-settings';
 
 async function getContext(
   permission: string,
@@ -63,7 +64,7 @@ async function getReadContext() {
 export async function getTenancyWorkspace(includeTargets = true) {
   const { context, societyId } = await getReadContext();
   const include = parseModuleInput(z.boolean(), includeTargets);
-  const [workspace, canEditSettings] = await Promise.all([
+  const [workspace, settings, canEditSettings] = await Promise.all([
     callModuleRpc(
       context,
       'tenancy_workspace_get',
@@ -71,9 +72,10 @@ export async function getTenancyWorkspace(includeTargets = true) {
       tenancyWorkspaceSchema,
       'Could not load moving access and eligible tenants. Refresh and retry.',
     ),
+    getTenancyProcessSettings(context),
     canAdminEditAllModuleSettings('tenancy', context),
   ]);
-  return { ...workspace, can_edit_settings: canEditSettings };
+  return { ...workspace, ...settings, can_edit_settings: canEditSettings };
 }
 
 export async function listTenancyMoves(input: unknown = {}) {
@@ -249,6 +251,8 @@ export async function saveTenancySettings(input: unknown, requestId: string) {
       p_clearance_handover_basis: values.clearanceHandoverBasis,
       p_clearance_agreement_evidence: values.clearanceAgreementEvidence,
       p_verification_tracking_enabled: values.verificationTrackingEnabled,
+      p_transfer_record_mode: values.transferRecordMode,
+      p_handover_final_noc_required: values.handoverFinalNocRequired,
       p_request_id: context.requestId,
     },
     z.null(),

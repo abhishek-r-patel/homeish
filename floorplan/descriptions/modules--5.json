@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/delivery/server/cases.ts": {
+      "name": "Cases",
+      "description": "Run household resolution and administrator investigation operations."
+    },
+    "src/modules/delivery/server/custody-access.ts": {
+      "name": "Custody access",
+      "description": "Resolve the P70 custody state and a verified guard-bound request context."
+    },
+    "src/modules/delivery/server/damage-files.ts": {
+      "name": "Damage files",
+      "description": "Prepare, verify and privately stream package-only damage evidence."
+    },
+    "src/modules/delivery/server/desk.ts": {
+      "name": "Desk",
+      "description": "Manage delivery locations, one-step moves and signed stock counts."
+    },
+    "src/modules/delivery/server/entry-operations.ts": {
+      "name": "Entry operations",
+      "description": "Run Delivery entry, resident decision, override and collection workflows."
+    },
+    "src/modules/delivery/server/household.ts": {
+      "name": "Household",
+      "description": "Read private package state and run household-only pickup controls."
+    },
+    "src/modules/delivery/server/operations.ts": {
+      "name": "Operations",
+      "description": "Delivery module server exports grouped by workflow."
+    },
+    "src/modules/delivery/server/pickup.ts": {
+      "name": "Pickup",
+      "description": "Verify and complete a numbered parcel handoff as the identified guard."
+    },
+    "src/modules/delivery/server/preference-operations.ts": {
+      "name": "Preference operations",
+      "description": "Manage per-unit Delivery preferences and expected-delivery records."
+    },
+    "src/modules/delivery/server/receipt.ts": {
+      "name": "Receipt",
+      "description": "Run P70 physical receipt and refusal transitions behind verified guard access."
+    },
+    "src/modules/delivery/server/reports.ts": {
+      "name": "Reports",
+      "description": "Read P70 aggregate custody reports and prepare admin-only CSV rows."
+    },
+    "src/modules/delivery/server/service-helpers.ts": {
+      "name": "Service helpers",
+      "description": "Delivery authorization, validation, RPC and guard helpers."
+    },
+    "src/modules/directory/components/guard-vehicle-lookup.tsx": {
+      "name": "Guard vehicle lookup",
+      "description": "Return only verified vehicle type and unit for a guard's plate lookup."
+    },
+    "src/modules/directory/components/household-controls.tsx": {
+      "name": "Household controls",
+      "description": "Let residents manage their own directory visibility, vehicles and contacts."
+    },
+    "src/modules/directory/components/household-write-forms.tsx": {
+      "name": "Household write forms",
+      "description": "Edit household directory vehicles and contacts without exposing privacy controls."
+    },
+    "src/modules/directory/components/labels.ts": {
+      "name": "Labels",
+      "description": "Fixed vehicle and record labels; free-text contact relationships stay untouched."
+    },
+    "src/modules/directory/components/management-resident-list.tsx": {
+      "name": "Management resident list",
+      "description": "Search and page the same-society resident choices used by directory forms."
+    },
+    "src/modules/directory/components/management-workspace.tsx": {
+      "name": "Management workspace",
+      "description": "Show society directory records to administrators and read-only committee members."
+    },
+    "src/modules/directory/components/management-write-forms.tsx": {
+      "name": "Management write forms",
+      "description": "Edit and deactivate directory vehicles and emergency contacts with visible results."
+    },
+    "src/modules/directory/components/resident-directory.tsx": {
+      "name": "Resident directory",
+      "description": "Browse only the resident details returned by the permission-checked directory."
+    },
+    "src/modules/directory/index.ts": {
+      "name": "Directory",
+      "description": "Public directory module exports."
+    },
+    "src/modules/directory/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate directory inputs and database rows at the server boundary."
+    },
+    "src/modules/directory/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share same-society directory authorization and response contracts."
+    },
+    "src/modules/directory/server/privacy-operations.ts": {
+      "name": "Privacy operations",
+      "description": "Apply a resident's own directory visibility choices."
+    },
+    "src/modules/directory/server/read-operations.ts": {
+      "name": "Read operations",
+      "description": "Read role-scoped resident, vehicle and emergency-contact directory records."
+    },
+    "src/modules/directory/server/write-operations.ts": {
+      "name": "Write operations",
+      "description": "Authorize directory vehicle and emergency-contact mutations."
+    },
+    "src/modules/document/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Let admins manage folders, publish documents and maintain archived version history."
+    },
+    "src/modules/document/components/document-links.ts": {
+      "name": "Document links",
+      "description": "Share document pagination and workspace links between server and client."
+    },
+    "src/modules/document/components/document-list-panels.tsx": {
+      "name": "Document list panels",
+      "description": "Render document rows and the audited version-history panel."
+    },
+    "src/modules/document/components/files.tsx": {
+      "name": "Files",
+      "description": "Upload admin documents privately and open audited, short-lived document links."
+    },
+    "src/modules/document/components/form-dialog.tsx": {
+      "name": "Form dialog",
+      "description": "Open short document forms on demand and protect unfinished edits."
+    },
+    "src/modules/document/components/governance-form.tsx": {
+      "name": "Governance form",
+      "description": "Edit a single document-governance record with its evidence and private correction reason."
+    },
+    "src/modules/document/components/governance-presentation.ts": {
+      "name": "Governance presentation",
+      "description": "Share document-governance labels and links across its focused panels."
+    },
+    "src/modules/document/components/governance-records.tsx": {
+      "name": "Governance records",
+      "description": "Show governance summaries and the reasoned archive or restore control."
+    },
+    "src/modules/document/components/governance.tsx": {
+      "name": "Governance",
+      "description": "Manage factual document-governance records inside the existing Documents workspace."
+    },
+    "src/modules/document/components/official-cases.tsx": {
+      "name": "Official cases",
+      "description": "Manage factual official correspondence and its private-from-creation evidence."
+    },
+    "src/modules/document/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Localize document metadata without altering titles, files or generated documents."
+    },
+    "src/modules/document/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load document screens through authorised operations and map failures to safe route states."
+    },
+    "src/modules/document/components/workspace-extensions.tsx": {
+      "name": "Workspace extensions",
+      "description": "Render optional governance, official-case and published-rule sections in Documents."
+    },
+    "src/modules/document/components/workspace-management.tsx": {
+      "name": "Workspace management",
+      "description": "Render the writable document publishing and folder-management panels."
+    }
+  }
+}

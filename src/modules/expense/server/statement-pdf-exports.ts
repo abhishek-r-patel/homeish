@@ -12,6 +12,7 @@ import type {
 } from '@/modules/expense/schemas/report-validation';
 import { formatSignedRupees, incomeSourceLabel } from './export-format';
 import { expensePdfWriter, line, paragraph, section } from './pdf-writer';
+import type { ExpenseCloseReview } from '@/modules/expense/schemas/close-review';
 export async function expenseStatementsPdf(
   societyName: string,
   statements: ExpenseStatements,
@@ -227,5 +228,52 @@ export async function expenseAgmDraftPdf(
       for (const bodyParagraph of written.body.split(/\n+/))
         paragraph(writer, bodyParagraph);
     }
+  return document.save();
+}
+
+export async function expenseCloseReviewPdf(
+  societyName: string,
+  review: ExpenseCloseReview,
+): Promise<Uint8Array> {
+  const { document, writer } = await expensePdfWriter(
+    `${societyName} private bank review`,
+    societyName,
+  );
+  line(writer, 'Private bank and month review — not a certification', '', {
+    bold: true,
+  });
+  line(writer, `Period ${review.period_start} to ${review.period_end}`);
+  line(writer, `Review revision ${review.revision}`);
+  line(writer, `Status: ${review.status.replaceAll('_', ' ')}`);
+  line(writer, `Reviewed at ${review.reviewed_at} by ${review.reviewed_by}`);
+  if (review.invalidated_at)
+    line(
+      writer,
+      `Invalidated at ${review.invalidated_at}: ${review.invalidation_reason ?? ''}`,
+    );
+  section(writer, 'Exceptions and explanations');
+  if (review.exceptions.length === 0) line(writer, 'No unresolved exceptions.');
+  for (const exception of review.exceptions) {
+    line(writer, exception.label);
+    if (exception.amount_paise !== undefined)
+      line(
+        writer,
+        'Signed difference',
+        formatSignedRupees(exception.amount_paise),
+      );
+  }
+  for (const [key, explanation] of Object.entries(review.explanations))
+    paragraph(writer, `${key}: ${explanation}`);
+  section(writer, 'Frozen source and voucher index');
+  const cutoff = review.frozen_inputs.voucher_cutoff;
+  if (Array.isArray(cutoff)) {
+    for (const voucher of cutoff) line(writer, 'Voucher', String(voucher));
+  } else {
+    line(writer, 'Voucher index is included in the reviewed schedule.');
+  }
+  paragraph(
+    writer,
+    'This pack contains reviewed controls and voucher references only. It contains no raw statement, password, attachment or unreviewed source line.',
+  );
   return document.save();
 }

@@ -37,13 +37,21 @@ export function TenancySettingsControl({
   const [agreementEvidence, setAgreementEvidence] = useState(
     workspace.clearance_agreement_evidence ?? 'admin_note',
   );
+  const [transferMode, setTransferMode] = useState(
+    workspace.transfer_record_mode ?? 'formal',
+  );
+  const [finalNocRequired, setFinalNocRequired] = useState(
+    workspace.handover_final_noc_required ?? false,
+  );
   const changed =
     required !== workspace.police_verification_required ||
     verificationTracking !==
       (workspace.verification_tracking_enabled ?? false) ||
     handoverBasis !== (workspace.clearance_handover_basis ?? 'bills') ||
     agreementEvidence !==
-      (workspace.clearance_agreement_evidence ?? 'admin_note');
+      (workspace.clearance_agreement_evidence ?? 'admin_note') ||
+    transferMode !== (workspace.transfer_record_mode ?? 'formal') ||
+    finalNocRequired !== (workspace.handover_final_noc_required ?? false);
   return (
     <Card
       title={t('Proof Requirements')}
@@ -83,6 +91,29 @@ export function TenancySettingsControl({
         }
       />
       <SelectInput
+        id={`${id}-transfer-mode`}
+        label={t('New Ownership Case Process')}
+        value={transferMode}
+        options={[
+          { value: 'formal', label: t('Committee Decision (Default)') },
+          { value: 'record_only', label: t('Record Only') },
+        ]}
+        onChange={(event) =>
+          setTransferMode(
+            z.enum(['formal', 'record_only']).parse(event.currentTarget.value),
+          )
+        }
+      />
+      <CheckboxInput
+        id={`${id}-final-noc`}
+        label={t('Require a Current Final NOC for the Internal Checklist')}
+        checked={finalNocRequired}
+        onChange={(event) => setFinalNocRequired(event.currentTarget.checked)}
+        description={t(
+          'This does not decide or authorise the sale, move or Core ownership change.',
+        )}
+      />
+      <SelectInput
         id={`${id}-evidence`}
         label={t('Handover Agreement Evidence')}
         value={agreementEvidence}
@@ -117,6 +148,8 @@ export function TenancySettingsControl({
               verificationTrackingEnabled: verificationTracking,
               clearanceHandoverBasis: handoverBasis,
               clearanceAgreementEvidence: agreementEvidence,
+              transferRecordMode: transferMode,
+              handoverFinalNocRequired: finalNocRequired,
             })
           }
         />

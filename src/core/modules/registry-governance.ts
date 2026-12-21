@@ -111,7 +111,9 @@ export const GovernanceModules: Readonly<
       'tenancy:create': ['admin', 'resident'],
       'tenancy:consent': ['resident'],
       'tenancy:manage': ['admin'],
+      'tenancy:applications:own': ['resident'],
       'tenancy:files': ['admin', 'resident'],
+      'tenancy:permits:inspect': ['admin', 'hk_supervisor'],
       'tenancy:guard': ['guard'],
     },
     settingsAccess: {
@@ -119,6 +121,8 @@ export const GovernanceModules: Readonly<
       verification_tracking_enabled: 'admin',
       clearance_handover_basis: 'admin',
       clearance_agreement_evidence: 'admin',
+      transfer_record_mode: 'admin',
+      handover_final_noc_required: 'admin',
     },
     settingsSchema: tenancySettingsSchema,
   },

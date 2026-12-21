@@ -10,8 +10,13 @@ import { handoverFileUploadInputSchema } from '@/modules/structure/schemas/hando
 import { prepareHandoverFileUpload } from '@/modules/structure/server/handover-files';
 import { tenancyProofKindSchema } from '@/modules/tenancy/schemas/moves/validation';
 import { clearanceUploadInputSchema } from '@/modules/tenancy/schemas/transfers/validation';
-import { prepareTenancyProofUpload } from '@/modules/tenancy/server/moves/files';
+import {
+  prepareTenancyProofUpload,
+  prepareTenancyRenewalUpload,
+} from '@/modules/tenancy/server/moves/files';
 import { prepareClearanceFileUpload } from '@/modules/tenancy/server/transfers/files';
+import { prepareTenancyApplicationUpload } from '@/modules/tenancy/server/transfers/application-operations';
+import { prepareTenancyPermitEvidenceUpload } from '@/modules/tenancy/server/transfers/permit-outcomes';
 import { z } from 'zod';
 import { enforceRateLimit } from '../../../../core/rate-limit';
 import type { RequestContext } from '../../../../core/tenancy/request-context';
@@ -146,23 +151,42 @@ export async function issueModuleFileUpload(
 
   if (input.bucket === 'tenancy-files') {
     const path =
-      input.handoverId !== undefined
-        ? await prepareClearanceFileUpload(
-            context,
-            clearanceUploadInputSchema.parse({
-              handoverId: input.handoverId,
-              coveredTransferPartyId: input.coveredTransferPartyId ?? null,
-              coveredMembershipId: input.coveredMembershipId ?? null,
-              contentType: input.contentType,
-              sizeBytes: input.sizeBytes,
-            }),
-          )
-        : await prepareTenancyProofUpload(context, {
-            moveId: z.uuid().parse(input.moveId),
-            kind: tenancyProofKindSchema.parse(input.kind),
+      input.permitId !== undefined
+        ? await prepareTenancyPermitEvidenceUpload(context, {
+            permitId: input.permitId,
             contentType: input.contentType,
             sizeBytes: input.sizeBytes,
-          });
+          })
+        : input.applicationOccupancyId !== undefined
+          ? await prepareTenancyApplicationUpload(context, {
+              occupancyId: input.applicationOccupancyId,
+              contentType: input.contentType,
+              sizeBytes: input.sizeBytes,
+            })
+          : input.occupancyId !== undefined
+            ? await prepareTenancyRenewalUpload(context, {
+                occupancyId: input.occupancyId,
+                contentType: input.contentType,
+                sizeBytes: input.sizeBytes,
+              })
+            : input.handoverId !== undefined
+              ? await prepareClearanceFileUpload(
+                  context,
+                  clearanceUploadInputSchema.parse({
+                    handoverId: input.handoverId,
+                    coveredTransferPartyId:
+                      input.coveredTransferPartyId ?? null,
+                    coveredMembershipId: input.coveredMembershipId ?? null,
+                    contentType: input.contentType,
+                    sizeBytes: input.sizeBytes,
+                  }),
+                )
+              : await prepareTenancyProofUpload(context, {
+                  moveId: z.uuid().parse(input.moveId),
+                  kind: tenancyProofKindSchema.parse(input.kind),
+                  contentType: input.contentType,
+                  sizeBytes: input.sizeBytes,
+                });
     await enforceRateLimit(
       'fileUploadUserHourly',
       context.userId,

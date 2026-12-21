@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/home-services/components/admin-provider-list.tsx": {
+      "name": "Admin provider list",
+      "description": "Render Home Services provider forms, approval controls and provider lists."
+    },
+    "src/modules/home-services/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Compose the Home Services administration workspace and moderation panel."
+    },
+    "src/modules/home-services/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Let residents browse listed home-service providers by type or search, open one and rate it."
+    },
+    "src/modules/home-services/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Home-Services screens through authorised operations and map failures to shared route states."
+    },
+    "src/modules/home-services/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Home-Services route states, action wiring, rating display and provider contact."
+    },
+    "src/modules/home-services/index.ts": {
+      "name": "Home services",
+      "description": "Public home-services module exports."
+    },
+    "src/modules/home-services/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Home-Services Directory settings, form input and the database read models."
+    },
+    "src/modules/home-services/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Home-Services operations and validate their transactional database contracts."
+    },
+    "src/modules/home-services/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Shared Home-Services labels, rating text and directory filtering for screens and fixtures."
+    },
+    "src/modules/parking/components/admin-controls.tsx": {
+      "name": "Admin controls",
+      "description": "Let administrators manage slots, allocations, waitlists, reports and photo retention; committee members read only."
+    },
+    "src/modules/parking/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Let administrators manage slots, allocations, waitlists, reports and photo retention; committee members read only."
+    },
+    "src/modules/parking/components/guard.tsx": {
+      "name": "Guard",
+      "description": "Let guards see active visitor passes, look up a slot holder and report wrong parking."
+    },
+    "src/modules/parking/components/photo-controls.tsx": {
+      "name": "Photo controls",
+      "description": "Shared Parking route states, private photo upload and signed photo links."
+    },
+    "src/modules/parking/components/resident-items.tsx": {
+      "name": "Resident items",
+      "description": "Show a resident's slots, linked vehicles, waitlist requests, visitor passes and wrong-parking reports."
+    },
+    "src/modules/parking/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Show a resident's slots, linked vehicles, waitlist requests, visitor passes and wrong-parking reports."
+    },
+    "src/modules/parking/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Parking screens through authorised operations and map failures to shared route states."
+    },
+    "src/modules/parking/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Parking route states, private photo upload and signed photo links."
+    },
+    "src/modules/parking/index.ts": {
+      "name": "Parking",
+      "description": "Public parking module exports."
+    },
+    "src/modules/parking/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Parking settings, form input and the database read models."
+    },
+    "src/modules/parking/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private parking photo paths and authorise signed views through the database."
+    },
+    "src/modules/parking/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Parking operations and validate their transactional database contracts."
+    },
+    "src/modules/parking/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Shared Parking labels, time formatting and pass-window helpers for screens and fixtures."
+    },
+    "src/modules/structure/components/building-drawing.tsx": {
+      "name": "Building drawing",
+      "description": "Draw one building's floors and spots for the layout designer and the Unit 360 spot picker."
+    },
+    "src/modules/structure/components/building-layout-designer.tsx": {
+      "name": "Building layout designer",
+      "description": "Let admins draw and save building layouts; committee members see the same drawing read-only."
+    },
+    "src/modules/structure/components/building-layout-editors.tsx": {
+      "name": "Building layout editors",
+      "description": "Edit selected floors and spaces without placing layout work in the drawing shell."
+    },
+    "src/modules/structure/components/building-setup-dialog.tsx": {
+      "name": "Building setup dialog",
+      "description": "Draft a building's first floor, spot and basement shape."
+    },
+    "src/modules/structure/components/handover-file-link.tsx": {
+      "name": "Handover file link",
+      "description": "Open one authorized private handover file through a five-minute URL."
+    },
+    "src/modules/structure/components/handover-file-upload.tsx": {
+      "name": "Handover file upload",
+      "description": "Upload one private P36.7 handover JPG, PNG or PDF and expose its signed path."
+    },
+    "src/modules/structure/components/handover-forms.tsx": {
+      "name": "Handover forms",
+      "description": "Render D-85 checklist, record, item, reading, file and close controls."
+    },
+    "src/modules/structure/components/handover-setup-forms.tsx": {
+      "name": "Handover setup forms",
+      "description": "Render D-85 checklist-template and handover-start controls."
+    },
+    "src/modules/structure/components/job-labels.ts": {
+      "name": "Job labels",
+      "description": "Fixed labels for operational job types; stored identifiers remain unchanged."
+    },
+    "src/modules/structure/components/job-list.tsx": {
+      "name": "Job list",
+      "description": "Responsive job-history list for import and operational tasks."
+    },
+    "src/modules/structure/components/job-result.tsx": {
+      "name": "Job result",
+      "description": "Localize job summaries while preserving exported rows and user-supplied values."
+    },
+    "src/modules/structure/components/structure-action-message.tsx": {
+      "name": "Structure action message",
+      "description": "Show translated structure-action success and failure details."
+    },
+    "src/modules/structure/components/structure-create-controls.tsx": {
+      "name": "Structure create controls",
+      "description": "Create active blocks and units with the shared structure permissions."
+    },
+    "src/modules/structure/components/structure-rows.tsx": {
+      "name": "Structure rows",
+      "description": "Review, edit and confirm status changes for structure records."
+    },
+    "src/modules/structure/components/unit-handover-summary.tsx": {
+      "name": "Unit handover summary",
+      "description": "Show only the current party's D-85 unit handovers and acknowledgement control."
+    },
+    "src/modules/structure/components/unit-handovers.tsx": {
+      "name": "Unit handovers",
+      "description": "Present D-85 unit-condition handovers without changing occupancy or P51 clearance."
+    },
+    "src/modules/structure/components/unit-placement.tsx": {
+      "name": "Unit placement",
+      "description": "Let admins put a unit on a free spot in a building layout, or take it off its spot."
+    },
+    "src/modules/structure/components/unit-record-panels.tsx": {
+      "name": "Unit record panels",
+      "description": "Edit a unit's measured areas and vacancy follow-ups."
+    }
+  }
+}

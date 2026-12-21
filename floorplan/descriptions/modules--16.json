@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/staff/components/coverage.tsx": {
+      "name": "Coverage",
+      "description": "Show partial shortages and record leave, rest, cover and relief."
+    },
+    "src/modules/staff/components/gate-controls.tsx": {
+      "name": "Gate controls",
+      "description": "Provide touch-friendly, privacy-limited staff entry and exit controls."
+    },
+    "src/modules/staff/components/management-controls.tsx": {
+      "name": "Management controls",
+      "description": "Render staff approvals, registration settings and society shift controls."
+    },
+    "src/modules/staff/components/month-review.tsx": {
+      "name": "Month review",
+      "description": "Review blockers, sign or reopen a P71A monthly staff statement."
+    },
+    "src/modules/staff/components/notes-controls.tsx": {
+      "name": "Notes controls",
+      "description": "Render and edit society-staff performance notes."
+    },
+    "src/modules/staff/components/photo-upload.tsx": {
+      "name": "Photo upload",
+      "description": "Upload one private staff portrait before saving the staff profile."
+    },
+    "src/modules/staff/components/profile-controls.tsx": {
+      "name": "Profile controls",
+      "description": "Render staff profiles and employment details."
+    },
+    "src/modules/staff/components/resident-controls.tsx": {
+      "name": "Resident controls",
+      "description": "Register domestic staff and manage unit access for today."
+    },
+    "src/modules/staff/components/shift-register.tsx": {
+      "name": "Shift register",
+      "description": "Record actual shift outcomes and scoped private discrepancies."
+    },
+    "src/modules/staff/components/visit-month.tsx": {
+      "name": "Visit month",
+      "description": "Manage one flat's helper dates, gate-day preview and manual service history."
+    },
+    "src/modules/staff/components/weekly-rota.tsx": {
+      "name": "Weekly rota",
+      "description": "Preview and publish five-week P71A staff plans without drag-only controls."
+    },
+    "src/modules/staff/index.ts": {
+      "name": "Staff",
+      "description": "Public staff module exports."
+    },
+    "src/modules/staff/schemas/cover.ts": {
+      "name": "Cover",
+      "description": "Validate P71A household, schedule, attendance, statement and alert payloads."
+    },
+    "src/modules/staff/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate staff profiles, permissions settings and attendance payloads."
+    },
+    "src/modules/staff/server/attendance-operations.ts": {
+      "name": "Attendance operations",
+      "description": "Handle staff unit blocks, society shifts and guard entry records."
+    },
+    "src/modules/staff/server/cover-access.ts": {
+      "name": "Cover access",
+      "description": "Authorize P71A operations and share strict RPC error handling."
+    },
+    "src/modules/staff/server/household.ts": {
+      "name": "Household",
+      "description": "Run P71A household-period, visit history, gate error and verification operations."
+    },
+    "src/modules/staff/server/management-operations.ts": {
+      "name": "Management operations",
+      "description": "Read and manage staff profiles, registrations, settings and performance notes."
+    },
+    "src/modules/staff/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share validated staff request context, private-photo guards and result types."
+    },
+    "src/modules/staff/server/queries.ts": {
+      "name": "Queries",
+      "description": "Read staff data through permission-checked, schema-validated RPCs."
+    },
+    "src/modules/staff/server/schedule.ts": {
+      "name": "Schedule",
+      "description": "Run P71A team, pattern, rota, cover and coverage operations."
+    },
+    "src/modules/staff/server/statements.ts": {
+      "name": "Statements",
+      "description": "Run P71A shift actual, dispute, month-close and agency comparison operations."
+    },
+    "src/modules/structure/components/building-drawing.tsx": {
+      "name": "Building drawing",
+      "description": "Draw one building's floors and spots for the layout designer and the Unit 360 spot picker."
+    },
+    "src/modules/structure/components/building-layout-designer.tsx": {
+      "name": "Building layout designer",
+      "description": "Let admins draw and save building layouts; committee members see the same drawing read-only."
+    },
+    "src/modules/structure/components/building-layout-editors.tsx": {
+      "name": "Building layout editors",
+      "description": "Edit selected floors and spaces without placing layout work in the drawing shell."
+    },
+    "src/modules/structure/components/building-setup-dialog.tsx": {
+      "name": "Building setup dialog",
+      "description": "Draft a building's first floor, spot and basement shape."
+    },
+    "src/modules/structure/components/handover-file-link.tsx": {
+      "name": "Handover file link",
+      "description": "Open one authorized private handover file through a five-minute URL."
+    },
+    "src/modules/structure/components/handover-file-upload.tsx": {
+      "name": "Handover file upload",
+      "description": "Upload one private P36.7 handover JPG, PNG or PDF and expose its signed path."
+    },
+    "src/modules/structure/components/handover-forms.tsx": {
+      "name": "Handover forms",
+      "description": "Render D-85 checklist, record, item, reading, file and close controls."
+    },
+    "src/modules/structure/components/handover-setup-forms.tsx": {
+      "name": "Handover setup forms",
+      "description": "Render D-85 checklist-template and handover-start controls."
+    },
+    "src/modules/structure/components/job-labels.ts": {
+      "name": "Job labels",
+      "description": "Fixed labels for operational job types; stored identifiers remain unchanged."
+    },
+    "src/modules/structure/components/job-list.tsx": {
+      "name": "Job list",
+      "description": "Responsive job-history list for import and operational tasks."
+    },
+    "src/modules/structure/components/job-result.tsx": {
+      "name": "Job result",
+      "description": "Localize job summaries while preserving exported rows and user-supplied values."
+    },
+    "src/modules/structure/components/structure-action-message.tsx": {
+      "name": "Structure action message",
+      "description": "Show translated structure-action success and failure details."
+    },
+    "src/modules/structure/components/structure-create-controls.tsx": {
+      "name": "Structure create controls",
+      "description": "Create active blocks and units with the shared structure permissions."
+    },
+    "src/modules/structure/components/structure-rows.tsx": {
+      "name": "Structure rows",
+      "description": "Review, edit and confirm status changes for structure records."
+    },
+    "src/modules/structure/components/unit-handover-summary.tsx": {
+      "name": "Unit handover summary",
+      "description": "Show only the current party's D-85 unit handovers and acknowledgement control."
+    },
+    "src/modules/structure/components/unit-handovers.tsx": {
+      "name": "Unit handovers",
+      "description": "Present D-85 unit-condition handovers without changing occupancy or P51 clearance."
+    },
+    "src/modules/structure/components/unit-placement.tsx": {
+      "name": "Unit placement",
+      "description": "Let admins put a unit on a free spot in a building layout, or take it off its spot."
+    },
+    "src/modules/structure/components/unit-record-panels.tsx": {
+      "name": "Unit record panels",
+      "description": "Edit a unit's measured areas and vacancy follow-ups."
+    }
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "files": {
+    "src/core/db/auth-cookie-options.ts": {
+      "name": "Auth Cookie Options tests",
+      "description": "Provides the Db capability in this part of the app."
+    },
+    "src/core/db/database.types.ts": {
+      "name": "Database.types tests",
+      "description": "Provides the Db capability in this part of the app."
+    },
+    "src/core/db/retry-on-duplicate.ts": {
+      "name": "Retry On Duplicate tests",
+      "description": "Provides the Db capability in this part of the app."
+    },
+    "src/core/db/server-client.ts": {
+      "name": "Server Client tests",
+      "description": "Provides the Db capability in this part of the app."
+    },
+    "src/core/db/untyped-rpc.ts": {
+      "name": "Untyped Rpc tests",
+      "description": "Provides the Db capability in this part of the app."
+    },
+    "src/core/db/validated-rpc.ts": {
+      "name": "Validated Rpc tests",
+      "description": "Provides the Db capability in this part of the app."
+    },
+    "supabase/migrations/20261109224000_core_database_foundation.sql": {
+      "name": "20261109224000 Core Database Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109224030_core_authorization_helpers.sql": {
+      "name": "20261109224030 Core Authorization Helpers tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109225000_core_base_tables.sql": {
+      "name": "20261109225000 Core Base Tables tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109225100_core_audit_logs.sql": {
+      "name": "20261109225100 Core Audit Logs tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109225200_core_error_logs.sql": {
+      "name": "20261109225200 Core Error Logs tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109225300_core_jobs.sql": {
+      "name": "20261109225300 Core Jobs tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109225400_core_job_run_keys.sql": {
+      "name": "20261109225400 Core Job Run Keys tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109225500_core_rate_limits.sql": {
+      "name": "20261109225500 Core Rate Limits tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109230000_core_memberships.sql": {
+      "name": "20261109230000 Core Memberships tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109231000_core_rate_limit_rpc.sql": {
+      "name": "20261109231000 Core Rate Limit Rpc tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261109232000_core_developers_deny_direct_access.sql": {
+      "name": "20261109232000 Core Developers Deny Direct Access tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110041557_core_auth_membership.sql": {
+      "name": "20261110041557 Core Auth Membership tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110042448_core_profile_sync.sql": {
+      "name": "20261110042448 Core Profile Sync tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110044000_core_auth_code_challenges.sql": {
+      "name": "20261110044000 Core Auth Code Challenges tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110051000_core_session_memberships.sql": {
+      "name": "20261110051000 Core Session Memberships tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110052000_core_developer_mfa_sessions.sql": {
+      "name": "20261110052000 Core Developer Mfa Sessions tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110063252_core_developer_console.sql": {
+      "name": "20261110063252 Core Developer Console tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110070740_core_society_structure.sql": {
+      "name": "20261110070740 Core Society Structure tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110082000_core_members_and_occupants.sql": {
+      "name": "20261110082000 Core Members And Occupants tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110100000_core_notifications.sql": {
+      "name": "20261110100000 Core Notifications tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110110000_core_guards.sql": {
+      "name": "20261110110000 Core Guards tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110120000_core_registration.sql": {
+      "name": "20261110120000 Core Registration tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110135000_core_private_file_storage.sql": {
+      "name": "20261110135000 Core Private File Storage tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110160000_visitor_module.sql": {
+      "name": "20261110160000 Visitor Module tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110170000_delivery_module.sql": {
+      "name": "20261110170000 Delivery Module tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110183000_billing_foundations.sql": {
+      "name": "20261110183000 Billing Foundations tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110190000_billing_bills_ledger.sql": {
+      "name": "20261110190000 Billing Bills Ledger tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110193000_billing_payments.sql": {
+      "name": "20261110193000 Billing Payments tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110200000_billing_fines_late_fees.sql": {
+      "name": "20261110200000 Billing Fines Late Fees tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110203000_billing_reminders_reports.sql": {
+      "name": "20261110203000 Billing Reminders Reports tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110210000_service_request_foundation.sql": {
+      "name": "20261110210000 Service Request Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110213000_service_request_operations.sql": {
+      "name": "20261110213000 Service Request Operations tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110220000_visitor_daily_expiry.sql": {
+      "name": "20261110220000 Visitor Daily Expiry tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110230000_core_retention.sql": {
+      "name": "20261110230000 Core Retention tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110240000_core_user_erasure.sql": {
+      "name": "20261110240000 Core User Erasure tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261110250000_core_daily_job_freshness.sql": {
+      "name": "20261110250000 Core Daily Job Freshness tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261112055859_core_daily_job_societies.sql": {
+      "name": "20261112055859 Core Daily Job Societies tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261113060000_service_request_dashboard_grouping.sql": {
+      "name": "20261113060000 Service Request Dashboard Grouping tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261114060000_visitor_secure_gate_codes.sql": {
+      "name": "20261114060000 Visitor Secure Gate Codes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270112090000_core_committee_terms.sql": {
+      "name": "20270112090000 core committee terms",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270112091000_core_committee_transfers.sql": {
+      "name": "20270112091000 core committee transfers",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270112092000_core_committee_review.sql": {
+      "name": "20270112092000 core committee review",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270112093000_core_committee_custody.sql": {
+      "name": "20270112093000 core committee custody",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270112094000_core_committee_releases.sql": {
+      "name": "20270112094000 core committee releases",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113083000_core_committee_review_fixes.sql": {
+      "name": "20270113083000 core committee review fixes",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113090000_amenity_capacity.sql": {
+      "name": "20270113090000 amenity capacity",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113091000_amenity_reservations.sql": {
+      "name": "20270113091000 amenity reservations",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113092000_amenity_series.sql": {
+      "name": "20270113092000 amenity series",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113093000_amenity_availability_alerts.sql": {
+      "name": "20270113093000 amenity availability alerts",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113094000_amenity_equipment.sql": {
+      "name": "20270113094000 amenity equipment",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113095000_amenity_damage_settlement.sql": {
+      "name": "20270113095000 amenity damage settlement",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113100000_amenity_reservation_contract_fixes.sql": {
+      "name": "20270113100000 amenity reservation contract fixes",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113101000_amenity_request_bundle_fixes.sql": {
+      "name": "20270113101000 amenity request bundle fixes",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113102000_amenity_equipment_damage_fixes.sql": {
+      "name": "20270113102000 amenity equipment damage fixes",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270113103000_amenity_standalone_equipment.sql": {
+      "name": "20270113103000 amenity standalone equipment",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270114090000_metering_resources.sql": {
+      "name": "20270114090000 metering resources",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270114091000_metering_field_logs.sql": {
+      "name": "20270114091000 metering field logs",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270114092000_metering_resource_imports.sql": {
+      "name": "20270114092000 metering resource imports",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270114093000_metering_seasonal_checks.sql": {
+      "name": "20270114093000 metering seasonal checks",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270115090000_event_campaigns.sql": {
+      "name": "20270115090000 event campaigns",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270115091000_event_voluntary_support.sql": {
+      "name": "20270115091000 event voluntary support",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270115092000_event_account_links.sql": {
+      "name": "20270115092000 event account links",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270115093000_event_campaign_settlement.sql": {
+      "name": "20270115093000 event campaign settlement",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270116090000_amenity_hire_agreements.sql": {
+      "name": "20270116090000 amenity hire agreements",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270116091000_amenity_programmes.sql": {
+      "name": "20270116091000 amenity programmes",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270116092000_amenity_enrolments.sql": {
+      "name": "20270116092000 amenity enrolments",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270116093000_amenity_venue_statements.sql": {
+      "name": "20270116093000 amenity venue statements",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270116094000_amenity_hire_receipts.sql": {
+      "name": "20270116094000 amenity hire receipts",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117090000_core_storage_inventory.sql": {
+      "name": "20270117090000 core storage inventory",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117091000_core_preservation_holds.sql": {
+      "name": "20270117091000 core preservation holds",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117092000_core_privacy_cases.sql": {
+      "name": "20270117092000 core privacy cases",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117093000_core_exit_authority.sql": {
+      "name": "20270117093000 core exit authority",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117094000_core_exit_inventory.sql": {
+      "name": "20270117094000 core exit inventory",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117095000_core_exit_receipts.sql": {
+      "name": "20270117095000 core exit receipts",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117100000_core_adult_declaration.sql": {
+      "name": "20270117100000 core adult declaration",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117101000_core_owner_residence.sql": {
+      "name": "20270117101000 core owner residence",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117110000_core_gate_activity.sql": {
+      "name": "20270117110000 core gate activity",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117111000_visitor_gate_facts.sql": {
+      "name": "20270117111000 visitor gate facts",
+      "description": "Supports the migrations part of the app."
+    },
+    "supabase/migrations/20270117112000_staff_gate_facts.sql": {
+      "name": "20270117112000 staff gate facts",
+      "description": "Supports the migrations part of the app."
+    }
+  }
+}

@@ -49,6 +49,7 @@ const databaseScripts = [
   'developer-account.mjs',
   'fresh-install.mjs',
   'testdb-backup.mjs',
+  'demo-reset.mjs',
 ];
 const scriptIndex = command[1] === '--use-system-ca' ? 2 : 1;
 const scriptPath = resolve(command[scriptIndex] ?? '');
@@ -62,24 +63,30 @@ const needsCertificate =
     (scriptPath === resolve('scripts', 'db.mjs') &&
       command[scriptIndex + 1] === 'fresh-install'));
 
-if (profile === 'testdb' && needsCertificate) {
-  const certificateFile = resolve(
-    'certificates',
-    'supabase-homeish-testdb.crt',
-  );
+// Each hosted profile has its own pinned project and CA file.
+const certificateProjects = {
+  testdb: { label: 'TestDB', projectRef: 'oqyagsabodaueghtrocv' },
+  demo: { label: 'demo', projectRef: 'iauusmylbymplqtheinp' },
+};
+const certificateProject = certificateProjects[profile];
+
+if (certificateProject && needsCertificate) {
+  const { label, projectRef } = certificateProject;
+  const certificateName = `supabase-homeish-${profile}.crt`;
+  const certificateFile = resolve('certificates', certificateName);
   let certificate;
   try {
     certificate = readFileSync(certificateFile, 'utf8').trim();
   } catch (error) {
     if (error.code !== 'ENOENT') {
-      fail('Could not read certificates/supabase-homeish-testdb.crt.');
+      fail(`Could not read certificates/${certificateName}.`);
     }
     certificate = environment.SUPABASE_DB_CA_CERT?.trim();
   }
   if (!certificate) {
     fail(
-      'Missing TestDB CA certificate. Download it from Supabase Database Settings ' +
-        'to certificates/supabase-homeish-testdb.crt.',
+      `Missing ${label} CA certificate. Download it from Supabase Database Settings ` +
+        `to certificates/${certificateName}.`,
     );
   }
   if (
@@ -87,38 +94,37 @@ if (profile === 'testdb' && needsCertificate) {
       certificate,
     )
   ) {
-    fail('The TestDB CA must contain one complete PEM certificate only.');
+    fail(`The ${label} CA must contain one complete PEM certificate only.`);
   }
   let parsed;
   try {
     parsed = new X509Certificate(certificate);
   } catch {
-    fail('The TestDB CA certificate is invalid. Download a fresh copy.');
+    fail(`The ${label} CA certificate is invalid. Download a fresh copy.`);
   }
   if (
     !parsed.ca ||
     Date.parse(parsed.validFrom) > Date.now() ||
     Date.parse(parsed.validTo) <= Date.now()
   ) {
-    fail('The TestDB CA must be a currently valid certificate authority.');
+    fail(`The ${label} CA must be a currently valid certificate authority.`);
   }
   let target;
   try {
     target = new URL(environment.SUPABASE_DB_URL ?? '');
   } catch {
-    fail('The certificate requires a valid homeish-testdb database URL.');
+    fail(`The certificate requires a valid homeish-${profile} database URL.`);
   }
-  const projectRef = 'oqyagsabodaueghtrocv';
-  const isTestdb =
+  const isProject =
     (target.hostname === `db.${projectRef}.supabase.co` &&
       target.username === 'postgres') ||
     (target.hostname.endsWith('.pooler.supabase.com') &&
       target.username === `postgres.${projectRef}`);
-  if (!['postgres:', 'postgresql:'].includes(target.protocol) || !isTestdb) {
-    fail('Refusing to use the TestDB certificate for another database.');
+  if (!['postgres:', 'postgresql:'].includes(target.protocol) || !isProject) {
+    fail(`Refusing to use the ${label} certificate for another database.`);
   }
   environment.SUPABASE_DB_CA_CERT = certificate;
-  console.log('Loaded the validated homeish-testdb CA certificate.');
+  console.log(`Loaded the validated homeish-${profile} CA certificate.`);
 }
 
 // The command runs through a shell (cmd.exe on Windows, sh elsewhere), so quote shell syntax.

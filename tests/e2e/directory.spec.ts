@@ -10,16 +10,13 @@ test('resident searches visible names and units without searching phone numbers'
     page.getByRole('heading', { name: 'Resident Directory', exact: true }),
   ).toBeVisible();
   const entries = page
-    .getByRole('list', { name: 'Residents' })
-    .getByRole('listitem');
+    .getByRole('list', { name: 'Residents', exact: true })
+    .locator(':scope > li');
   const search = page.getByRole('searchbox', {
     name: 'Search by Name or Unit',
   });
   await expect(entries).toHaveCount(3);
-  await expect(page.locator('a[href^="tel:"]')).toHaveCount(1);
-  await expect(
-    page.getByRole('link', { name: 'Call Resident Bravo on +12025550123' }),
-  ).toHaveAttribute('href', 'tel:+12025550123');
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 
   await search.fill('  ALPHA  ');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
@@ -33,7 +30,7 @@ test('resident searches visible names and units without searching phone numbers'
   await search.fill('b-204');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(entries).toHaveCount(1);
-  await expect(entries.first()).toContainText('Resident Bravo');
+  await expect(entries.first()).toContainText('***');
 
   await search.fill('+12025550123');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
@@ -67,14 +64,39 @@ test('directory browser remains accessible without horizontal overflow', async (
   }
 });
 
+test('resident previews the neighbour view and restores only a selected field', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/directory');
+  const preview = page.getByRole('region', {
+    name: 'Neighbour View Preview',
+    exact: true,
+  });
+  await expect(preview).toContainText('Directory occupancy evidence is stale');
+  await expect(preview).toContainText('Emergency contacts: Not shared');
+  await expect(preview).toContainText('MH01AB1234');
+  await preview
+    .getByRole('checkbox', { name: /relationship · Review due/ })
+    .check();
+  await preview
+    .getByRole('button', { name: 'Restore Selected Fields', exact: true })
+    .click();
+  await expect(
+    preview
+      .getByRole('status')
+      .filter({ hasText: 'Selected Directory fields restored.' }),
+  ).toBeVisible();
+  await expect(preview).not.toContainText('+12025550123');
+});
+
 test('directory paging resets after search or page-size changes', async ({
   page,
 }) => {
   await page.goto('/fixtures/directory');
   await page.getByRole('button', { name: 'Use larger sample' }).click();
   const entries = page
-    .getByRole('list', { name: 'Residents' })
-    .getByRole('listitem');
+    .getByRole('list', { name: 'Residents', exact: true })
+    .locator(':scope > li');
   const pager = page.getByRole('navigation', { name: 'Pagination' });
   const search = page.getByRole('searchbox', {
     name: 'Search by Name or Unit',
@@ -177,14 +199,9 @@ test('resident maintains only their records and retries a save with the same req
     editedVehicle.getByText('Edit Vehicle', { exact: true }),
   ).toHaveCount(0);
 
-  await workspace.getByLabel('Share My Phone Number with Residents').check();
-  await workspace.getByRole('button', { name: 'Save Visibility' }).click();
-  await expect(workspace.getByTestId('directory-phone-preference')).toHaveText(
-    'Phone sharing: enabled',
-  );
   await expect(
     workspace.getByLabel('Share My Phone Number with Residents'),
-  ).toBeChecked();
+  ).toHaveCount(0);
   const contactForm = workspace.locator('form').filter({
     has: page.getByRole('button', {
       name: 'Add Emergency Contact',
@@ -197,6 +214,9 @@ test('resident maintains only their records and retries a save with the same req
   await contactForm
     .getByRole('button', { name: 'Add Emergency Contact', exact: true })
     .click();
+  await expect(contactForm.getByRole('status')).toContainText(
+    'Directory details saved.',
+  );
   const addedContact = workspace
     .getByRole('listitem')
     .filter({ hasText: 'New Synthetic Contact' });
@@ -319,7 +339,9 @@ test('failed resident and manager reads remain retryable without showing an empt
   await page.getByLabel('Simulate directory read failure').uncheck();
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(
-    page.getByRole('list', { name: 'Residents' }).getByRole('listitem'),
+    page
+      .getByRole('list', { name: 'Residents', exact: true })
+      .locator(':scope > li'),
   ).toHaveCount(1);
   await page
     .getByText('Test household and management workflows', { exact: true })
@@ -380,11 +402,8 @@ test('Hindi directory workflows preserve entered identifiers and translate retry
   await expect(
     page.getByRole('heading', { name: 'निवासी डायरेक्टरी', exact: true }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', {
-      name: 'Resident Bravo को +12025550123 पर कॉल करें',
-    }),
-  ).toHaveAttribute('href', 'tel:+12025550123');
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(page.getByText('*** · ***')).toBeVisible();
 
   const hindiForm = workspace.locator('form').filter({
     has: page.getByRole('button', { name: 'वाहन जोड़ें', exact: true }),

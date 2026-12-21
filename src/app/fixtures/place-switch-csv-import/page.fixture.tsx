@@ -44,6 +44,7 @@ export default function P56Fixture() {
   ];
   return (
     <LanguageProvider initialLocale="en" mode="device">
+      <title>Place switch fixture | Homeish</title>
       <ResidentShell
         activeSocietyId={SOCIETY_ID}
         places={places}

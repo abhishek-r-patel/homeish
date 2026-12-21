@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { z } from 'zod';
 import { publicEnvironment } from '@/core/config/public-env';
 import type { ServerActionResult } from '@/core/actions/server-action';
+import type { MeteringResourceWorkspace } from '@/modules/metering/schemas/resources';
 import {
   meteringBillingRunInputSchema,
   meteringMeterInputSchema,
@@ -41,6 +42,59 @@ const STORAGE_BASE = publicEnvironment.NEXT_PUBLIC_SUPABASE_URL.replace(
   '',
 );
 const PHOTO_PATH = `${SOCIETY_ID}/readings/${USER_ID}/e0d55fc3-0751-4b79-86c1-5b3e25942392.jpg`;
+const RESOURCE_ID = 'c0d55fc3-0751-4b79-86c1-5b3e25942393';
+const FORECAST_LOGS = [
+  {
+    id: 'd0000000-0000-4000-8000-000000000000',
+    resource_id: RESOURCE_ID,
+    resource_label: 'Main tank',
+    site: 'Pump room',
+    resource_unit: 'litre' as const,
+    entry_kind: 'level' as const,
+    measurement_mode: 'instant' as const,
+    quantity: '6000',
+    occurred_at: '2026-11-18T03:30:00.000Z',
+    local_date: '2026-11-18',
+    status: 'confirmed' as const,
+    reference: 'forecast-baseline',
+    evidence_reference: null,
+    reset_reason: null,
+    source_reading_id: null,
+    supplier_reference: null,
+    supersedes_log_id: null,
+    review_version: 1,
+    created_by: USER_ID,
+    created_at: '2026-11-18T03:35:00.000Z',
+  },
+  ...Array.from({ length: 30 }, (_, index) => {
+    const date = new Date(Date.UTC(2026, 10, 19 + index));
+    const localDate = date.toISOString().slice(0, 10);
+    return {
+      id: `d0000000-0000-4000-8000-${(index + 1)
+        .toString(16)
+        .padStart(12, '0')}`,
+      resource_id: RESOURCE_ID,
+      resource_label: 'Main tank',
+      site: 'Pump room',
+      resource_unit: 'litre' as const,
+      entry_kind: 'consumption' as const,
+      measurement_mode: 'interval' as const,
+      quantity: '100',
+      occurred_at: `${localDate}T03:30:00.000Z`,
+      local_date: localDate,
+      status: 'confirmed' as const,
+      reference: `daily-use-${index + 1}`,
+      evidence_reference: null,
+      reset_reason: null,
+      source_reading_id: null,
+      supplier_reference: null,
+      supersedes_log_id: null,
+      review_version: 1,
+      created_by: USER_ID,
+      created_at: `${localDate}T03:35:00.000Z`,
+    };
+  }),
+] satisfies MeteringResourceWorkspace['logs'];
 
 const roleSchema = z.enum(['resident', 'admin', 'committee', 'guard']);
 type FixtureRole = z.infer<typeof roleSchema>;
@@ -428,6 +482,111 @@ function guardBoard(scenario: Scenario, query: string): MeteringGuardBoard {
   };
 }
 
+function resourceWorkspace(
+  role: Exclude<FixtureRole, 'resident'>,
+  scenario: Scenario,
+): MeteringResourceWorkspace {
+  const empty = scenario === 'empty';
+  const isAdmin = role === 'admin';
+  return {
+    can_manage: isAdmin,
+    can_review: isAdmin,
+    roles: [role],
+    resources: empty
+      ? []
+      : [
+          {
+            id: 'c0d55fc3-0751-4b79-86c1-5b3e25942393',
+            label: 'Main tank',
+            site: 'Pump room',
+            resource_kind: 'water',
+            source_kind: 'meter',
+            unit: 'litre',
+            tank_capacity: '6000',
+            threshold_kind: 'percentage',
+            threshold_value: '5',
+            source_reference: null,
+            active: true,
+            version: 1,
+          },
+        ],
+    assignments:
+      empty || isAdmin
+        ? []
+        : [
+            {
+              id: 'c1d55fc3-0751-4b79-86c1-5b3e25942393',
+              resource_id: 'c0d55fc3-0751-4b79-86c1-5b3e25942393',
+              assignee_id: USER_ID,
+              scope_role: 'guard',
+              active: true,
+              version: 1,
+            },
+          ],
+    workers: isAdmin
+      ? [{ id: USER_ID, name: 'Synthetic Guard', role: 'guard' }]
+      : [],
+    common_readings: [],
+    logs: empty
+      ? []
+      : [
+          ...FORECAST_LOGS,
+          {
+            id: 'c2d55fc3-0751-4b79-86c1-5b3e25942393',
+            resource_id: 'c0d55fc3-0751-4b79-86c1-5b3e25942393',
+            resource_label: 'Main tank',
+            site: 'Pump room',
+            resource_unit: 'litre',
+            entry_kind: 'consumption',
+            measurement_mode: 'interval',
+            quantity: '1000',
+            occurred_at: '2026-12-18T03:30:00.000Z',
+            local_date: '2026-12-18',
+            status: isAdmin ? 'submitted' : 'confirmed',
+            reference: 'morning-shift',
+            evidence_reference: 'private-evidence-reference',
+            reset_reason: null,
+            source_reading_id: null,
+            supplier_reference: null,
+            supersedes_log_id: null,
+            review_version: 0,
+            created_by: USER_ID,
+            created_at: '2026-12-18T03:35:00.000Z',
+          },
+        ],
+    templates: empty
+      ? []
+      : [
+          {
+            id: 'c3d55fc3-0751-4b79-86c1-5b3e25942393',
+            template_kind: 'tank',
+            title: 'Tank clean',
+            instructions: 'Check access, level and cleaning evidence.',
+            active: true,
+            version: 1,
+          },
+        ],
+    checks: empty
+      ? []
+      : [
+          {
+            id: 'c4d55fc3-0751-4b79-86c1-5b3e25942393',
+            template_id: 'c3d55fc3-0751-4b79-86c1-5b3e25942393',
+            resource_id: 'c0d55fc3-0751-4b79-86c1-5b3e25942393',
+            assignee_id: USER_ID,
+            title: 'Tank clean',
+            instructions: 'Check access, level and cleaning evidence.',
+            due_date: '2026-12-19',
+            status: 'assigned',
+            linked_duty_occurrence_id: null,
+            linked_repair_id: null,
+            version: 1,
+          },
+        ],
+    findings: [],
+  };
+}
+
 const requestFiles: typeof fetch = async (resource, options) => {
   const url = new URL(
     resource instanceof Request ? resource.url : String(resource),
@@ -487,6 +646,58 @@ const ACTIONS: MeteringActions = {
   submit: stub(meteringReadingInputSchema, 'Reading sent.'),
   review: stub(meteringReviewInputSchema, 'Review saved.'),
   runBilling: stub(meteringBillingRunInputSchema, 'Usage added to bills.'),
+  saveResource: stub(z.unknown(), 'Resource saved.'),
+  assignResource: stub(z.unknown(), 'Assignment saved.'),
+  saveResourceLog: stub(z.unknown(), 'Resource record saved.'),
+  reviewResourceLog: stub(z.unknown(), 'Resource review saved.'),
+  confirmResourceImport: stub(z.unknown(), 'Resource import saved.'),
+  saveSeasonalTemplate: stub(z.unknown(), 'Seasonal template saved.'),
+  saveSeasonalCheck: stub(z.unknown(), 'Seasonal check assigned.'),
+  submitFinding: stub(z.unknown(), 'Finding submitted.'),
+  reviewFinding: stub(z.unknown(), 'Finding reviewed.'),
+  previewResourceImport: async (input) => {
+    const csv =
+      typeof input === 'object' &&
+      input !== null &&
+      'csv' in input &&
+      typeof input.csv === 'string'
+        ? input.csv
+        : '';
+    const hasError = csv.includes('wrong-unit');
+    return {
+      ok: true,
+      data: {
+        rows: hasError
+          ? []
+          : [
+              {
+                rowNumber: 2,
+                resourceId: 'c0d55fc3-0751-4b79-86c1-5b3e25942393',
+                source: 'Main tank',
+                occurredAt: '2026-12-19T03:30:00.000Z',
+                entryKind: 'level' as const,
+                measurementMode: 'instant' as const,
+                quantity: '600',
+                unit: 'litre' as const,
+                reference: 'shift-check',
+                evidenceReference: null,
+                resetReason: null,
+                supplierReference: null,
+              },
+            ],
+        issues: hasError
+          ? [
+              {
+                rowNumber: 2,
+                field: 'unit',
+                message: 'Use litre for this resource.',
+              },
+            ]
+          : [],
+        previewedAt: '2026-12-19T00:00:00.000Z',
+      },
+    };
+  },
 };
 
 export default function MeteringFixturePage() {
@@ -552,12 +763,17 @@ export default function MeteringFixturePage() {
             actions={ACTIONS}
             fileRequest={requestFiles}
             onSearch={setQuery}
+            resourceWorkspace={resourceWorkspace('guard', scenario)}
           />
         ) : (
           <MeteringAdminView
             workspace={adminWorkspace(scenario, role === 'admin')}
             actions={ACTIONS}
             fileRequest={requestFiles}
+            resourceWorkspace={resourceWorkspace(
+              role === 'admin' ? 'admin' : 'committee',
+              scenario,
+            )}
           />
         )}
       </main>

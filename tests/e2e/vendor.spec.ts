@@ -66,6 +66,40 @@ test('vendor registers show contracts, checks, work orders and bills owed', asyn
   ).toBeVisible();
 });
 
+test('order evidence, invoice review and supplier review stay separate', async ({
+  page,
+}) => {
+  await page.goto('/fixtures/vendor');
+  const workOrders = page.locator('#work-orders');
+  await expect(
+    workOrders.getByText('No draft lines have been saved yet.', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await workOrders
+    .getByText('Edit and Confirm Order Lines', { exact: true })
+    .click();
+  await expect(workOrders.getByLabel(/Quantity \(thousandths\)/)).toBeVisible();
+
+  const bills = page.locator('#bills');
+  await expect(bills.getByText('Order-to-Invoice Check').first()).toBeVisible();
+  await bills.getByText('Allocate Invoice', { exact: true }).first().click();
+  await expect(
+    bills.getByRole('button', { name: 'Preview Complete Split' }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Supplier Review', { exact: true }),
+  ).toBeVisible();
+
+  await page.getByLabel('Fixture role').selectOption('committee');
+  await expect(
+    page.getByText('Edit and Confirm Order Lines', { exact: true }),
+  ).toHaveCount(0);
+  await expect(page.getByText('Allocate Invoice', { exact: true })).toHaveCount(
+    0,
+  );
+});
+
 test('committee members read vendor registers without write controls', async ({
   page,
 }) => {

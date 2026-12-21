@@ -1,0 +1,44 @@
+{
+  "files": {
+    "eslint.config.mjs": {
+      "name": "Eslint",
+      "description": "ESLint configuration for strict application and test code."
+    },
+    "next.config.ts": {
+      "name": "Next",
+      "description": "Next.js configuration for the Homeish application."
+    },
+    "playwright.config.ts": {
+      "name": "Playwright",
+      "description": "Playwright configuration for browser smoke and accessibility checks."
+    },
+    "postcss.config.mjs": {
+      "name": "Postcss",
+      "description": "PostCSS setup for Tailwind CSS."
+    },
+    "public/pdfjs/pdf.worker.min.mjs": {
+      "name": "PDF worker",
+      "description": "Provides the Pdfjs capability in this part of the app."
+    },
+    "public/service-worker.js": {
+      "name": "Service worker",
+      "description": "Display only the minimized payload produced by the server-side sender."
+    },
+    "src/instrumentation.ts": {
+      "name": "Instrumentation",
+      "description": "Validate the server environment before the Next.js server accepts requests."
+    },
+    "src/proxy.ts": {
+      "name": "Proxy",
+      "description": "Reject unconfigured hosts and keep non-public entry points out of search."
+    },
+    "vitest.config.ts": {
+      "name": "Vitest",
+      "description": "Vitest configuration for pure unit tests."
+    },
+    "vitest.integration.config.ts": {
+      "name": "Vitest integration",
+      "description": "Vitest configuration for database integration tests against a disposable local PostgreSQL server."
+    }
+  }
+}

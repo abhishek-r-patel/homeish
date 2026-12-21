@@ -111,11 +111,29 @@ describe.skipIf(!hasDatabase)('cross-society RPC isolation', () => {
       expect(victim.requestId).toBeTruthy();
       const overrides: Record<string, string> = {
         'p_society_id uuid': `'${fixture.societyB}'::uuid`,
+        'p_unit_id uuid': 'gen_random_uuid()',
+        'p_visit_id uuid': 'gen_random_uuid()',
+        'p_protection_id uuid': 'gen_random_uuid()',
+        'p_protection_ids uuid[]': 'ARRAY[gen_random_uuid()]::uuid[]',
+        'p_client_request_id uuid': 'gen_random_uuid()',
+        'p_preview_fingerprint text': "'synthetic-fingerprint'",
+        'p_windows jsonb': `'[{"periodId":"00000000-0000-4000-8000-000000000001","startsAt":"2027-01-02T10:00:00Z","endsAt":"2027-01-02T11:00:00Z","earlyMinutes":0}]'::jsonb`,
+        'p_period_ids uuid[]': 'ARRAY[gen_random_uuid()]::uuid[]',
+        'p_periods jsonb': "'[]'::jsonb",
         'p_request_id uuid': `'${victim.requestId}'::uuid`,
+        'p_request_id text': "'cross-society-test'",
         'p_phone text': `'${victim.phone}'`,
         'p_status text': "'in_progress'",
         'p_reason text': "'Synthetic outsider reason'",
+        'p_decision text': "'wait'",
         'p_rating integer': '5',
+        'p_expected_version integer': '1',
+        'p_from timestamp with time zone': "now() - interval '1 day'",
+        'p_to timestamp with time zone': 'now()',
+        'p_source_kind text': "'visitor'",
+        'p_limit integer': '10',
+        'p_offset integer': '0',
+        'p_days integer': '7',
       };
 
       expect(fixture.functions.length).toBeGreaterThan(20);
@@ -127,8 +145,9 @@ describe.skipIf(!hasDatabase)('cross-society RPC isolation', () => {
             const tables = await client.query<{ table_name: string }>(
               `select c.table_name from information_schema.columns c
                where c.table_schema = 'public' and c.column_name = 'society_id'
-                 and has_table_privilege('authenticated',
-                   format('%I.%I', c.table_schema, c.table_name), 'SELECT')
+                 and has_column_privilege('authenticated',
+                   format('%I.%I', c.table_schema, c.table_name),
+                   c.column_name, 'SELECT')
                order by c.table_name`,
             );
             const showing: string[] = [];
@@ -196,5 +215,5 @@ describe.skipIf(!hasDatabase)('cross-society RPC isolation', () => {
       await database.drop();
     }
     // Calls every society-scoped RPC in turn, so it grows with each module.
-  }, 240_000);
+  }, 360_000);
 });

@@ -50,7 +50,7 @@ export function Card({
       {title || action ? (
         <header className="mb-space-4 flex items-start justify-between gap-space-3">
           {title ? (
-            <div className="grid gap-space-1">
+            <div className="grid min-w-0 gap-space-1">
               <h2 className="text-subheading" id={headingId}>
                 {title}
               </h2>
@@ -65,7 +65,7 @@ export function Card({
       {children}
     </>
   );
-  const classNames = `rounded-lg border border-rule bg-surface p-space-4 shadow-card medium:p-space-5 ${className}`;
+  const classNames = `min-w-0 rounded-lg border border-rule bg-surface p-space-4 shadow-card medium:p-space-5 ${className}`;
 
   return title ? (
     <section aria-labelledby={headingId} className={classNames}>

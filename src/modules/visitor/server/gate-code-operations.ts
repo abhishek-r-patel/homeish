@@ -30,7 +30,12 @@ export async function validateVisitorCode(code: string) {
   const result = await privilegedRpc(
     validateVisitorCodePrivileged<
       {
-        reason: 'valid' | 'invalid' | 'expired' | 'already_used';
+        reason:
+          | 'valid'
+          | 'invalid'
+          | 'expired'
+          | 'already_used'
+          | 'permit_unavailable';
         visitor_name: string | null;
         unit_id: string | null;
         valid_from: string | null;

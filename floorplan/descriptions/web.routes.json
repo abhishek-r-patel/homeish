@@ -1,0 +1,16 @@
+{
+  "files": {
+    "src/app/developer/usage/actions.ts": {
+      "name": "Actions",
+      "description": "Save the developer-declared storage limit with recent MFA and audit."
+    },
+    "src/app/directory/actions.ts": {
+      "name": "Directory actions",
+      "description": "Expose validated directory mutations through the shared server-action boundary."
+    },
+    "src/app/profile/actions.ts": {
+      "name": "Profile actions",
+      "description": "Save the signed-in user's editable profile fields."
+    }
+  }
+}

@@ -7,10 +7,12 @@ import type { ServerActionResult } from '@/core/actions/server-action';
 import { publicEnvironment } from '@/core/config/public-env';
 import { BillingPayForm } from '@/modules/billing/components/pay-form';
 import { PaymentReviewQueue } from '@/modules/billing/components/payment-review';
+import { ChequeReview } from '@/modules/billing/components/cheque-review';
 import {
   billingPaymentConfirmInputSchema,
   billingPaymentRejectInputSchema,
   billingPaymentSubmitInputSchema,
+  type BillingCheque,
   type BillingPayment,
 } from '@/modules/billing/schemas/payment-validation';
 import { formatRupees } from '@/modules/billing/server/format';
@@ -20,6 +22,40 @@ import { Suspense, useState } from 'react';
 const unitId = '0f8f5a3e-9f43-4d0e-8e8c-7d3b0c9a1e21';
 const residentId = '5d0c1f6e-3a2b-4c8d-9e7f-1a2b3c4d5e6f';
 const today = '2026-11-20';
+const pendingCheque: BillingCheque = {
+  id: '8a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d',
+  unit_id: unitId,
+  unit_number: 'A-101',
+  amount_paise: 80000,
+  cheque_number: '123456',
+  cheque_date: '2026-11-18',
+  handover_on: '2026-11-19',
+  state: 'received',
+  outcome_reason: null,
+  payment_id: null,
+  replacement_deadline: null,
+  version: 2,
+  events: [
+    {
+      id: '7a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d',
+      event_type: 'received',
+      event_on: '2026-11-19',
+      attempt_no: null,
+      bank_reason: null,
+      bank_reason_code: null,
+      responsibility: null,
+      created_at: '2026-11-19T09:00:00.000Z',
+    },
+  ],
+  coverage: [
+    {
+      bill_id: '6a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d',
+      protected_paise: 80000,
+      eligible_limit_paise: 80000,
+      due_on: '2026-11-25',
+    },
+  ],
+};
 
 const stalePayment: BillingPayment = {
   id: '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d',
@@ -228,6 +264,12 @@ function Fixture() {
             </ul>
           )}
         </Card>
+        <ChequeReview
+          canManage={params.get('role') !== 'committee'}
+          cheques={[pendingCheque]}
+          today={today}
+          units={[{ id: unitId, number: 'A-101' }]}
+        />
       </section>
     </main>
   );

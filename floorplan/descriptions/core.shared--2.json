@@ -1,0 +1,188 @@
+{
+  "files": {
+    "src/core/home/admin-operations.ts": {
+      "name": "Admin operations",
+      "description": "Authorize the admin home (A-01) and load its sections; the admin-only actions feed fails on its own."
+    },
+    "src/core/home/admin-presentation.ts": {
+      "name": "Admin presentation",
+      "description": "Turn admin home records into display labels and links without exposing anything the feed does not carry."
+    },
+    "src/core/home/admin-validation.ts": {
+      "name": "Admin validation",
+      "description": "Validate the admin home (A-01) snapshot and the admin-only actions feed returned by the database."
+    },
+    "src/core/home/dashboard-reads.ts": {
+      "name": "Dashboard reads",
+      "description": "Load role-safe P54 Coming up and household graph reads."
+    },
+    "src/core/home/feature-requests.ts": {
+      "name": "Feature requests",
+      "description": "Load the P55 module catalogue and enforce admin-only feature requests."
+    },
+    "src/core/home/feature-tabs.ts": {
+      "name": "Feature tabs",
+      "description": "Build P55 cross-feature tab sets from the existing permission and module registries."
+    },
+    "src/core/home/gate-briefing.ts": {
+      "name": "Gate briefing",
+      "description": "Compose the identified guard briefing without exposing cross-module private rows."
+    },
+    "src/core/home/group-status.ts": {
+      "name": "Group status",
+      "description": "Build permission-filtered status lines from the existing admin-home snapshot."
+    },
+    "src/core/home/operations.ts": {
+      "name": "Operations",
+      "description": "Authorize the resident home and load only the active household's enabled modules."
+    },
+    "src/core/home/quick-actions.ts": {
+      "name": "Quick actions",
+      "description": "Define and filter the shared P54 quick-action catalogue by role and module."
+    },
+    "src/core/home/reports.ts": {
+      "name": "Reports",
+      "description": "Keep the existing report/export catalogue next to the navigation registry."
+    },
+    "src/core/home/role-preview.ts": {
+      "name": "Role preview",
+      "description": "Build a synthetic role picture from the real registry and permission maps."
+    },
+    "src/core/home/search-catalogue.ts": {
+      "name": "Search catalogue",
+      "description": "Filter P55 page and action search results from the shared registries."
+    },
+    "src/core/home/validation.ts": {
+      "name": "Validation",
+      "description": "Validate the household-only resident-home snapshot returned by the database."
+    },
+    "src/core/home/workspace-discovery.ts": {
+      "name": "Workspace discovery",
+      "description": "Load role-filtered P55 workspace search, setup progress and society calendar data."
+    },
+    "src/core/home/workspace-operations.ts": {
+      "name": "Workspace operations",
+      "description": "Read and save own P54 workspace preferences and developer action defaults."
+    },
+    "src/core/i18n/catalogs/hi-admin.ts": {
+      "name": "Hi admin",
+      "description": "Hindi translations for admin and committee screens; expanded with P33 screen work."
+    },
+    "src/core/i18n/catalogs/hi-auth.ts": {
+      "name": "Hi auth",
+      "description": "Hindi copy and scoped lookup helpers for the society authentication journey."
+    },
+    "src/core/i18n/catalogs/hi-bank-close.ts": {
+      "name": "Hi bank close",
+      "description": "Translate P78 local statement review, allocation and close-release controls."
+    },
+    "src/core/i18n/catalogs/hi-common.ts": {
+      "name": "Hi common",
+      "description": "Hindi labels shared by account, shell and common screen components."
+    },
+    "src/core/i18n/catalogs/hi-communication.ts": {
+      "name": "Hi communication",
+      "description": "Hindi labels for notice planning, the member contact log and the communication dashboard."
+    },
+    "src/core/i18n/catalogs/hi-components.ts": {
+      "name": "Hi components",
+      "description": "Hindi messages used by reusable society-facing domain components."
+    },
+    "src/core/i18n/catalogs/hi-custody.ts": {
+      "name": "Hi custody",
+      "description": "Hindi interface strings for verified gate and parcel custody."
+    },
+    "src/core/i18n/catalogs/hi-duties.ts": {
+      "name": "Hi duties",
+      "description": "Draft Hindi copy for the P69 society operations calendar."
+    },
+    "src/core/i18n/catalogs/hi-engagement.ts": {
+      "name": "Hi engagement",
+      "description": "AI-drafted Hindi interface messages; resident-written content remains unchanged."
+    },
+    "src/core/i18n/catalogs/hi-guard.ts": {
+      "name": "Hi guard",
+      "description": "Hindi labels for guard and housekeeping route-level screen copy."
+    },
+    "src/core/i18n/catalogs/hi-help-letters.ts": {
+      "name": "Hi help letters",
+      "description": "Hindi labels for in-app help and the letter drafts screens."
+    },
+    "src/core/i18n/catalogs/hi-management.ts": {
+      "name": "Hi management",
+      "description": "Hindi interface messages for society administration and member records."
+    },
+    "src/core/i18n/catalogs/hi-notice-followup.ts": {
+      "name": "Hi notice followup",
+      "description": "Hindi copy for versioned notices and resident acknowledgements."
+    },
+    "src/core/i18n/catalogs/hi-operations.ts": {
+      "name": "Hi operations",
+      "description": "Draft Hindi copy for operational screens, feedback and society analytics."
+    },
+    "src/core/i18n/catalogs/hi-order-checks.ts": {
+      "name": "Hi order checks",
+      "description": "Draft Hindi for order, receipt, invoice and internal project commitment states."
+    },
+    "src/core/i18n/catalogs/hi-resident.ts": {
+      "name": "Hi resident",
+      "description": "Hindi translations for resident-facing screens; expanded with P33 screen work."
+    },
+    "src/core/i18n/catalogs/hi-staff-cover.ts": {
+      "name": "Hi staff cover",
+      "description": "Hindi labels for P71A household helpers, shifts, statements and Staff alerts."
+    },
+    "src/core/i18n/catalogs/hi-toolkit.ts": {
+      "name": "Hi toolkit",
+      "description": "Hindi labels for the society profile, adoption tracker and committee action plans."
+    },
+    "src/core/i18n/catalogs/hi-ui.ts": {
+      "name": "Hi UI",
+      "description": "Hindi labels for fixed copy in generic shared UI controls."
+    },
+    "src/core/i18n/format.ts": {
+      "name": "Format",
+      "description": "Format visible numbers and dates without changing stored values or time zones."
+    },
+    "src/core/i18n/locale.ts": {
+      "name": "Locale",
+      "description": "Supported interface languages and the separate signed-out device preference."
+    },
+    "src/core/i18n/messages.ts": {
+      "name": "Messages",
+      "description": "Combine draft Hindi message sets for the client and static coverage tests."
+    },
+    "src/core/i18n/request-locale.ts": {
+      "name": "Request locale",
+      "description": "Resolve a request's account language or its separate signed-out device choice."
+    },
+    "src/core/jobs/daily.ts": {
+      "name": "Daily",
+      "description": "Run registered daily work per society or globally for the IST calendar day."
+    },
+    "src/core/files/download.ts": {
+      "name": "Download",
+      "description": "Serve authorized, non-cacheable file downloads with the standard error envelope."
+    },
+    "src/core/files/http.ts": {
+      "name": "HTTP",
+      "description": "Apply same-origin, bounded JSON, and standard response rules to file routes."
+    },
+    "src/core/help/articles.ts": {
+      "name": "Articles",
+      "description": "App-authored help articles and getting-started paths, kept as typed static content."
+    },
+    "src/core/help/filter.ts": {
+      "name": "Filter",
+      "description": "Decide which help articles a viewer sees, localize them and apply search filters."
+    },
+    "src/core/help/getting-started.ts": {
+      "name": "Getting started",
+      "description": "Provide role-specific onboarding paths for the Homeish help centre."
+    },
+    "src/core/help/public-articles.ts": {
+      "name": "Public articles",
+      "description": "Read and validate the public Help Centre from the tracked article sources."
+    }
+  }
+}

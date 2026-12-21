@@ -7,6 +7,7 @@ import {
   readServiceRequestReport,
   readServiceRequestRoundsReport,
   readServiceRequestRoundsToday,
+  readServiceRequestUnresolvedInspections,
   readServiceRequestTargets,
   serviceRequestRpc,
 } from './queries';
@@ -41,12 +42,17 @@ export async function getServiceRequestTargets() {
 export async function getServiceRequestRoundsWorkspace() {
   const { context, societyId } = await getContext('request:rounds');
   const canManage = context.roles.includes('admin');
-  const [today, options, summary] = await Promise.all([
+  const canRecheck =
+    context.roles.includes('admin') || context.roles.includes('hk_supervisor');
+  const [today, options, summary, unresolved] = await Promise.all([
     readServiceRequestRoundsToday(context, societyId),
     readServiceRequestIntakeOptions(context, societyId),
     canManage ? readServiceRequestRoundsReport(context, societyId) : null,
+    canRecheck
+      ? readServiceRequestUnresolvedInspections(context, societyId)
+      : [],
   ]);
-  return { today, options, summary, canManage };
+  return { today, options, summary, unresolved, canManage, canRecheck };
 }
 
 export async function getServiceRequestLogOptions() {

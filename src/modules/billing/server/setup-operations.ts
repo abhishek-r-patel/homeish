@@ -133,6 +133,7 @@ export async function saveBillingInterestRate(
       p_mode: value.mode,
       p_rate_basis_points: value.ratePercent,
       p_effective_on: value.effectiveDate,
+      p_society_decision_reference: value.societyDecisionReference,
       p_client_request_id: value.clientRequestId,
       p_request_id: context.requestId,
     },
@@ -155,6 +156,8 @@ export async function updateBillingSettings(input: unknown, requestId: string) {
       p_due_day: String(settings.dueDay),
       p_rounding: settings.rounding,
       p_bill_email_on_publish: settings.billEmailOnPublish,
+      p_correction_committee_alert: settings.correctionCommitteeAlert,
+      p_waiver_committee_approval: settings.waiverCommitteeApproval,
       p_expected_updated_at: settings.expectedUpdatedAt,
       p_request_id: context.requestId,
     },
@@ -199,20 +202,37 @@ export async function estimateBilling(input: unknown, requestId: string) {
     requestId,
   );
   const estimate = parseInput(billingEstimateInputSchema, input);
-  const result = await rpc(
-    context,
-    'billing_estimate',
-    {
-      p_society_id: societyId,
-      p_area_sqft: estimate.areaSqft,
-      p_occupancy: estimate.occupancy,
-      p_custom_amounts: estimate.customAmounts.map((item) => ({
-        charge_type_id: item.chargeTypeId,
-        amount_paise: item.amountRupees,
-      })),
-    },
-    billingEstimateSchema.omit({ months: true, fund_breakdown: true }),
-  );
+  const customAmounts = estimate.customAmounts.map((item) => ({
+    charge_type_id: item.chargeTypeId,
+    amount_paise: item.amountRupees,
+  }));
+  const result =
+    estimate.unitId && estimate.periodStart
+      ? await rpc(
+          context,
+          'billing_maintenance_estimate',
+          {
+            p_society_id: societyId,
+            p_period_start: estimate.periodStart,
+            p_unit_id: estimate.unitId,
+            p_custom_amounts: customAmounts.map((item) => ({
+              unit_id: estimate.unitId,
+              ...item,
+            })),
+          },
+          billingEstimateSchema.omit({ months: true, fund_breakdown: true }),
+        )
+      : await rpc(
+          context,
+          'billing_estimate',
+          {
+            p_society_id: societyId,
+            p_area_sqft: estimate.areaSqft,
+            p_occupancy: estimate.occupancy,
+            p_custom_amounts: customAmounts,
+          },
+          billingEstimateSchema.omit({ months: true, fund_breakdown: true }),
+        );
   if (!context.enabledModules.has('expense')) {
     return { ...result, months: estimate.months, fund_breakdown: [] };
   }
@@ -252,6 +272,22 @@ export async function listBillingEstimateCharges() {
     z.array(chargeTypeSchema),
   );
   return charges.filter((charge) => charge.active);
+}
+
+export async function listBillingEstimateUnits() {
+  const { context, societyId } = await getContext('billing:charges:read');
+  const { data, error } = await context.db
+    .from('units')
+    .select('id,number,area_sqft')
+    .eq('society_id', societyId)
+    .eq('active', true)
+    .order('number');
+  if (error) throw new Error('Estimate flats could not be loaded.');
+  return (data ?? []).map((unit) => ({
+    id: unit.id,
+    number: unit.number,
+    areaSqft: unit.area_sqft === null ? '' : String(unit.area_sqft),
+  }));
 }
 
 export async function listUnconfirmedTenantMoves(unitId: string) {

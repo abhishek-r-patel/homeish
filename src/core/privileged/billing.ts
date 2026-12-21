@@ -12,6 +12,7 @@ const BILLING_DAILY_RPCS = {
   'billing.reminders': 'billing_reminders_run',
   'billing.stale_payments': 'billing_stale_payments_run',
   'billing.interest': 'billing_interest_run',
+  'billing.cheque_follow_up': 'billing_cheque_follow_up_run',
 } as const;
 
 export type BillingDailyTask = keyof typeof BILLING_DAILY_RPCS;

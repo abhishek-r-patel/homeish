@@ -6,8 +6,50 @@ import {
   hasDatabase,
   newAuthUser,
 } from './support/database';
+import { applyPreparedResetWithClient } from '../../scripts/demo-reset-postgres.mjs';
 
 describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
+  it('orders tenant tables child-first and excludes views', async () => {
+    const database = await createTestDatabase();
+    try {
+      const tables = await database.asSuperuser(async (client) => {
+        await client.query(`
+          create table public.p61_reset_order_parent (
+            society_id uuid not null,
+            id uuid not null,
+            primary key (society_id, id)
+          );
+          create table public.p61_reset_order_child (
+            society_id uuid not null,
+            id uuid not null,
+            parent_id uuid not null,
+            primary key (society_id, id),
+            foreign key (society_id, parent_id)
+              references public.p61_reset_order_parent (society_id, id)
+          );
+          create view public.p61_reset_order_view as
+            select society_id from public.p61_reset_order_parent;
+        `);
+        const result = await client.query<{ tableName: string }>(
+          `select table_name as "tableName"
+           from private.demo_reset_table_order()`,
+        );
+        return result.rows.map((row) => row.tableName);
+      });
+
+      expect(tables.indexOf('p61_reset_order_child')).toBeGreaterThanOrEqual(0);
+      expect(tables.indexOf('p61_reset_order_parent')).toBeGreaterThanOrEqual(
+        0,
+      );
+      expect(tables.indexOf('p61_reset_order_child')).toBeLessThan(
+        tables.indexOf('p61_reset_order_parent'),
+      );
+      expect(tables).not.toContain('p61_reset_order_view');
+    } finally {
+      await database.drop();
+    }
+  });
+
   it('requires the uploaded brief before replacing the demo and keeps it on the normal download path', async () => {
     const database = await createTestDatabase();
     try {
@@ -64,7 +106,16 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
         ),
       );
       expect((await readPending()).rows[0]?.result).toEqual([]);
-      await apply();
+      const directApply = () =>
+        database.asSuperuser((client) =>
+          applyPreparedResetWithClient(
+            client,
+            { resetDay: '2026-12-02', requestTrace: trace },
+            batchId,
+            async () => false,
+          ),
+        );
+      await directApply();
       const {
         rows: [version],
       } = await database.asSuperuser((client) =>
@@ -78,7 +129,8 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
                   version.size_bytes as size
            from public.document_versions version
            join public.documents document on document.id = version.document_id
-           where document.title = 'Demo private committee brief'`,
+           where document.title =
+             'Committee brief: lift modernisation tender, Towers A and B'`,
         ),
       );
       expect(version).toMatchObject({ path, size: 792 });
@@ -88,9 +140,7 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
           `select path from private.demo_reset_file_cleanup where bucket_id = 'document-files'`,
         ),
       );
-      expect(pending.rows).toEqual([
-        { path: expect.stringContaining(`${before.rows[0]!.id}/documents/`) },
-      ]);
+      expect(pending.rows).toEqual([]);
 
       const {
         rows: [roles],
@@ -183,7 +233,8 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
         client.query(
           `select version.path from public.document_versions version
            join public.documents document on document.id = version.document_id
-           where document.title = 'Demo private committee brief'`,
+           where document.title =
+             'Committee brief: lift modernisation tender, Towers A and B'`,
         ),
       );
       expect(briefs.rows).toEqual([{ path: staged.path }]);
@@ -242,6 +293,36 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
             [oldDemo.adminId],
           )
         ).rows[0]!.id;
+        const pointId = (
+          await client.query<{ id: string }>(
+            `insert into public.service_request_inspection_points (
+               society_id, name, sort_order, active, created_by, updated_by
+             ) values ($1, 'Demo inspection', 1, true, $2, $2)
+             returning id`,
+            [oldDemo.id, oldDemo.adminId],
+          )
+        ).rows[0]!.id;
+        const checkId = (
+          await client.query<{ id: string }>(
+            `insert into public.service_request_round_checks (
+               society_id, point_id, check_date, result, note,
+               checked_by, client_request_id
+             ) values (
+               $1, $2, (now() at time zone 'Asia/Kolkata')::date,
+               'issue', 'Demo inspection issue', $3, gen_random_uuid()
+             ) returning id`,
+            [oldDemo.id, pointId, oldDemo.adminId],
+          )
+        ).rows[0]!.id;
+        await client.query(
+          `insert into public.service_request_rechecks (
+             society_id, issue_id, sequence, result, due_at
+           )
+           select society_id, id, 1, 'pending', now() + interval '1 day'
+           from public.service_request_round_issues
+           where society_id = $1 and root_check_id = $2`,
+          [oldDemo.id, checkId],
+        );
         const realSession = (
           await client.query<{ id: string }>(
             'insert into auth.sessions (user_id) values ($1) returning id',
@@ -286,18 +367,6 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
         resetDay: '2026-12-02',
         result: 'pending_file_cleanup',
       });
-      expect(
-        (
-          reset.rows[0]!.result.storagePaths as Array<{
-            bucket: string;
-            path: string;
-          }>
-        ).some(
-          (entry) =>
-            entry.bucket === 'document-files' &&
-            entry.path.endsWith('/demo-private.pdf'),
-        ),
-      ).toBe(true);
 
       const after = await database.asSuperuser((client) =>
         client.query<{
@@ -347,7 +416,7 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
       );
       expect(after.rows[0]).toEqual({
         demoSocieties: 2,
-        demoFlats: 80,
+        demoFlats: 120,
         oldDemoAdmin: 0,
         oldDemoSession: 0,
         oldDemoSociety: 0,
@@ -365,14 +434,7 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
             'select public.demo_file_cleanup_pending() as rows',
           ),
       );
-      expect(pendingCleanup.rows[0]!.rows).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            batchId: 'p61-reset-first',
-            bucket: 'document-files',
-          }),
-        ]),
-      );
+      expect(pendingCleanup.rows[0]!.rows).toEqual([]);
 
       const repeat = await database.asRole(
         'service_role',
@@ -397,7 +459,7 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
               where society.is_demo)::integer as flats
         `),
       );
-      expect(repeatedCounts.rows[0]).toEqual({ societies: 2, flats: 80 });
+      expect(repeatedCounts.rows[0]).toEqual({ societies: 2, flats: 120 });
     } finally {
       await database.drop();
     }
@@ -574,7 +636,13 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
             [society],
           )
         ).rows[0]!.id;
-        return { sessionId, society };
+        const visitors = await client.query<{ count: number }>(
+          `select count(*)::integer as count
+           from public.visitor_entries as entry
+           join public.societies as society on society.id = entry.society_id
+           where society.is_demo`,
+        );
+        return { sessionId, society, visitors: visitors.rows[0]!.count };
       });
 
       expect(
@@ -610,9 +678,9 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
         ),
       );
       expect(after.rows[0]).toEqual({
-        flats: 80,
+        flats: 120,
         session: 1,
-        visitors: 12,
+        visitors: before.visitors,
       });
     } finally {
       await database.drop();

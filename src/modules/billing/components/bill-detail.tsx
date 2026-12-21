@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { BillShare, type RecordBillShareAction } from './bill-share';
 import { billingDate, billingMoney, billingPeriod } from './presentation';
 import { linkButtonClass } from './styles';
+import { MaintenanceBreakdown } from './maintenance-breakdown';
 
 export function BillDetail({
   backHref,
@@ -94,6 +95,7 @@ export function BillDetail({
           ) : null}
         </dl>
       </Card>
+      <MaintenanceBreakdown breakdown={bill.maintenance_breakdown} />
       <div className="flex flex-wrap gap-space-3">
         <a
           className={linkButtonClass}

@@ -12,7 +12,12 @@ import { authorizeRequest } from '../../../core/permissions/authorize';
 import { enforceRateLimit } from '../../../core/rate-limit';
 import { buildRequestContext } from '../../../core/tenancy/request-context';
 
-export type PollPermission = 'poll:list' | 'poll:manage' | 'poll:vote';
+export type PollPermission =
+  | 'poll:list'
+  | 'poll:manage'
+  | 'poll:vote'
+  | 'poll:advisory_response:draft'
+  | 'poll:advisory_response:publish';
 
 export async function getPollContext(
   permission: PollPermission,
@@ -80,6 +85,12 @@ function mapPollError(error: unknown): never {
     throw new ConflictError(
       'invalid_state',
       'This poll is busy. Wait a moment, then try again.',
+    );
+  }
+  if (info?.code === '23505') {
+    throw new ConflictError(
+      'stale_version',
+      'The advisory response changed in another session. Refresh and retry.',
     );
   }
   if (info?.code !== 'P0001') throw error;

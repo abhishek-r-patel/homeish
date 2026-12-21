@@ -1,0 +1,164 @@
+{
+  "files": {
+    "tests/integration/database-support-tickets.test.ts": {
+      "name": "Database Support Tickets.test tests",
+      "description": "Checks the behavior of Database Support Tickets Test."
+    },
+    "tests/integration/database-tenancy-renewals.test.ts": {
+      "name": "Database Tenancy Renewals.test tests",
+      "description": "Checks the behavior of Database Tenancy Renewals Test."
+    },
+    "tests/integration/database-tenancy.test.ts": {
+      "name": "Database Tenancy.test tests",
+      "description": "Checks the behavior of Database Tenancy Test."
+    },
+    "tests/integration/database-transition-reviews.test.ts": {
+      "name": "Database Transition Reviews.test tests",
+      "description": "Checks the behavior of Database Transition Reviews Test."
+    },
+    "tests/integration/database-unit-records.test.ts": {
+      "name": "Database Unit Records.test tests",
+      "description": "Checks the behavior of Database Unit Records Test."
+    },
+    "tests/integration/database-user-erasure.test.ts": {
+      "name": "Database User Erasure.test tests",
+      "description": "Checks the behavior of Database User Erasure Test."
+    },
+    "tests/integration/database-vendor-receipts.test.ts": {
+      "name": "Database Vendor Receipts.test tests",
+      "description": "Checks the behavior of Database Vendor Receipts Test."
+    },
+    "tests/integration/database-vendor.test.ts": {
+      "name": "Database Vendor.test tests",
+      "description": "Checks the behavior of Database Vendor Test."
+    },
+    "tests/integration/database-visitor-frequent.test.ts": {
+      "name": "Database Visitor Frequent.test tests",
+      "description": "Checks the behavior of Database Visitor Frequent Test."
+    },
+    "tests/integration/database-visitors.test.ts": {
+      "name": "Database Visitors.test tests",
+      "description": "Checks the behavior of Database Visitors Test."
+    },
+    "tests/integration/database-waiver-review.test.ts": {
+      "name": "Database Waiver Review.test tests",
+      "description": "Checks the behavior of Database Waiver Review Test."
+    },
+    "tests/integration/failure-drills.test.ts": {
+      "name": "Failure Drills.test tests",
+      "description": "Checks the behavior of Failure Drills Test."
+    },
+    "tests/integration/performance-poll.test.ts": {
+      "name": "Performance Poll.test tests",
+      "description": "Checks the behavior of Performance Poll Test."
+    },
+    "tests/integration/performance-scale.test.ts": {
+      "name": "Performance Scale.test tests",
+      "description": "Checks the behavior of Performance Scale Test."
+    },
+    "tests/integration/support/analytics-community-fixtures.ts": {
+      "name": "Analytics Community Fixtures tests",
+      "description": "Checks the behavior of Analytics Community Fixtures."
+    },
+    "tests/integration/support/analytics-fixtures.ts": {
+      "name": "Analytics Fixtures tests",
+      "description": "Checks the behavior of Analytics Fixtures."
+    },
+    "tests/integration/support/community-fixtures.ts": {
+      "name": "Community Fixtures tests",
+      "description": "Checks the behavior of Community Fixtures."
+    },
+    "tests/integration/support/database.ts": {
+      "name": "Database tests",
+      "description": "Checks the behavior of Database."
+    },
+    "tests/integration/support/delivery-custody.ts": {
+      "name": "Delivery Custody tests",
+      "description": "Checks the behavior of Delivery Custody."
+    },
+    "tests/integration/support/event-fixtures.ts": {
+      "name": "Event Fixtures tests",
+      "description": "Checks the behavior of Event Fixtures."
+    },
+    "tests/integration/support/meeting-fixtures.ts": {
+      "name": "Meeting Fixtures tests",
+      "description": "Checks the behavior of Meeting Fixtures."
+    },
+    "tests/integration/support/poll-fixtures.ts": {
+      "name": "Poll Fixtures tests",
+      "description": "Checks the behavior of Poll Fixtures."
+    },
+    "tests/integration/support/progress-reporter.ts": {
+      "name": "Progress Reporter tests",
+      "description": "Checks the behavior of Progress Reporter."
+    },
+    "tests/integration/support/roles.sql": {
+      "name": "Roles tests",
+      "description": "Checks the behavior of Roles."
+    },
+    "tests/integration/support/supabase-stub.sql": {
+      "name": "Supabase Stub tests",
+      "description": "Checks the behavior of Supabase Stub."
+    },
+    "tests/unit/admin-access-denied.test.tsx": {
+      "name": "Admin Access Denied.test tests",
+      "description": "Checks the behavior of Admin Access Denied Test."
+    },
+    "tests/unit/admin-group-status.test.ts": {
+      "name": "Admin Group Status.test tests",
+      "description": "Checks the behavior of Admin Group Status Test."
+    },
+    "tests/unit/admin-home.test.ts": {
+      "name": "Admin Home.test tests",
+      "description": "Checks the behavior of Admin Home Test."
+    },
+    "tests/unit/amc-service-plans.test.ts": {
+      "name": "Amc Service Plans.test tests",
+      "description": "Checks the behavior of Amc Service Plans Test."
+    },
+    "tests/unit/amc-validation.test.ts": {
+      "name": "Amc Validation.test tests",
+      "description": "Checks the behavior of Amc Validation Test."
+    },
+    "tests/unit/amenity-validation.test.ts": {
+      "name": "Amenity Validation.test tests",
+      "description": "Checks the behavior of Amenity Validation Test."
+    },
+    "tests/unit/analytics-export.test.ts": {
+      "name": "Analytics Export.test tests",
+      "description": "Checks the behavior of Analytics Export Test."
+    },
+    "tests/unit/analytics-format.test.ts": {
+      "name": "Analytics Format.test tests",
+      "description": "Checks the behavior of Analytics Format Test."
+    },
+    "tests/unit/analytics-operations.test.ts": {
+      "name": "Analytics Operations.test tests",
+      "description": "Checks the behavior of Analytics Operations Test."
+    },
+    "tests/unit/app-shells.test.tsx": {
+      "name": "App Shells.test tests",
+      "description": "Checks the behavior of App Shells Test."
+    },
+    "tests/unit/asset.test.ts": {
+      "name": "Asset.test tests",
+      "description": "Checks the behavior of Asset Test."
+    },
+    "tests/unit/auth-actions.test.ts": {
+      "name": "Auth Actions.test tests",
+      "description": "Checks the behavior of Auth Actions Test."
+    },
+    "tests/unit/auth-invitations.test.ts": {
+      "name": "Auth Invitations.test tests",
+      "description": "Checks the behavior of Auth Invitations Test."
+    },
+    "tests/unit/auth.test.ts": {
+      "name": "Auth.test tests",
+      "description": "Checks the behavior of Auth Test."
+    },
+    "tests/unit/backup-google-drive.test.ts": {
+      "name": "Backup Google Drive.test tests",
+      "description": "Checks the behavior of Backup Google Drive Test."
+    }
+  }
+}

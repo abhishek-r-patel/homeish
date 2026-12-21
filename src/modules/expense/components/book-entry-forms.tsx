@@ -34,12 +34,20 @@ export function ExpenseRecordForm({
   today,
   thresholdPaise,
   action = recordExpenseAction,
+  prefill,
 }: {
   accounts: readonly ExpenseAccount[];
   categories: readonly ExpenseCategory[];
   today: string;
   thresholdPaise: number;
   action?: ModuleFormAction;
+  prefill?: {
+    date?: string;
+    party?: string;
+    amountRupees?: string;
+    reference?: string;
+    accountId?: string;
+  };
 }) {
   const { locale, translate: t } = useUiTranslator();
   const id = useId();
@@ -67,7 +75,7 @@ export function ExpenseRecordForm({
         type="date"
         required
         max={today}
-        defaultValue={today}
+        defaultValue={prefill?.date ?? today}
       />
       <TextInput
         id={`${id}-payee`}
@@ -75,12 +83,14 @@ export function ExpenseRecordForm({
         name="payee"
         required
         maxLength={120}
+        defaultValue={prefill?.party ?? ''}
       />
       <AmountInput
         id={`${id}-amount`}
         label={t('Amount')}
         name="amountRupees"
         required
+        defaultValue={prefill?.amountRupees}
         helpText={t(
           'Expenses above {amount} need committee approval before they post.',
           { amount: formatLocalizedCurrency(thresholdPaise, locale ?? 'en') },
@@ -100,6 +110,7 @@ export function ExpenseRecordForm({
         label={t('Paid From')}
         name="accountId"
         required
+        defaultValue={prefill?.accountId}
         options={expenseAccountOptions(accounts, t, false)}
         helpText={t('Cash payments must come from a cash account.')}
       />
@@ -118,6 +129,7 @@ export function ExpenseRecordForm({
         label={t('Bill, Cheque or UTR Reference')}
         name="reference"
         maxLength={120}
+        defaultValue={prefill?.reference ?? ''}
       />
       <TextAreaInput
         id={`${id}-description`}
@@ -138,10 +150,18 @@ export function ExpenseIncomeForm({
   accounts,
   today,
   action = recordIncomeAction,
+  prefill,
 }: {
   accounts: readonly ExpenseAccount[];
   today: string;
   action?: ModuleFormAction;
+  prefill?: {
+    date?: string;
+    party?: string;
+    amountRupees?: string;
+    reference?: string;
+    accountId?: string;
+  };
 }) {
   const { translate: t } = useUiTranslator();
   const id = useId();
@@ -167,7 +187,7 @@ export function ExpenseIncomeForm({
         type="date"
         required
         max={today}
-        defaultValue={today}
+        defaultValue={prefill?.date ?? today}
       />
       <SelectInput
         id={`${id}-kind`}
@@ -185,18 +205,21 @@ export function ExpenseIncomeForm({
         name="payer"
         required
         maxLength={120}
+        defaultValue={prefill?.party ?? ''}
       />
       <AmountInput
         id={`${id}-amount`}
         label={t('Amount')}
         name="amountRupees"
         required
+        defaultValue={prefill?.amountRupees}
       />
       <SelectInput
         id={`${id}-account`}
         label={t('Deposited To')}
         name="accountId"
         required
+        defaultValue={prefill?.accountId}
         options={expenseAccountOptions(accounts, t)}
         helpText={t('Deposit accounts accept interest income only.')}
       />
@@ -205,6 +228,7 @@ export function ExpenseIncomeForm({
         label={t('Reference')}
         name="reference"
         maxLength={120}
+        defaultValue={prefill?.reference ?? ''}
       />
       <TextAreaInput
         id={`${id}-description`}

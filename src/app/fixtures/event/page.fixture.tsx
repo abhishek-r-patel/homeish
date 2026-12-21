@@ -26,6 +26,22 @@ import type {
   EventMemberList,
   EventStatus,
 } from '@/modules/event/schemas/validation';
+import type {
+  EventCampaignList,
+  EventCampaignSummary,
+} from '@/modules/event/schemas/campaigns';
+import {
+  EventCampaignAdminWorkspace,
+  type CampaignAdminActions,
+} from '@/modules/event/components/campaign';
+import {
+  EventCampaignContribute,
+  type CampaignResidentActions,
+} from '@/modules/event/components/contribute';
+import {
+  EventCampaignUtilisation,
+  type CampaignFinanceActions,
+} from '@/modules/event/components/utilisation';
 
 const roleSchema = z.enum(['resident', 'admin', 'committee']);
 const scenarioSchema = z.enum([
@@ -71,6 +87,30 @@ const adminActions: EventAdminActions = {
   publish: successAction,
   cancel: successAction,
   deleteDraft: successAction,
+};
+const campaignAdminActions: CampaignAdminActions = {
+  save: successAction,
+  publish: successAction,
+  cancel: successAction,
+  assignVolunteer: successAction,
+  saveSupplier: successAction,
+  reserveVenue: successAction,
+  releaseVenue: successAction,
+  submitSponsorship: successAction,
+};
+const campaignFinanceActions: CampaignFinanceActions = {
+  reviewContribution: successAction,
+  linkSpend: successAction,
+  recordRefund: successAction,
+  saveDisposition: successAction,
+  publishUtilisation: successAction,
+  withdrawRecognition: successAction,
+};
+const campaignResidentActions: CampaignResidentActions = {
+  volunteer: successAction,
+  pledge: successAction,
+  contribution: successAction,
+  withdrawRecognition: successAction,
 };
 
 const blocks: EventBlockOption[] = [
@@ -303,6 +343,125 @@ const adminList: EventAdminWorkspace = {
   billingEnabled: false,
 };
 
+const campaignList: EventCampaignList = {
+  can_manage: true,
+  campaigns: [
+    {
+      id: id('71'),
+      event_id: EVENT,
+      title: 'Dinner support fund',
+      purpose: 'Cover the documented dinner food and equipment.',
+      audience_scope: 'event',
+      target_paise: '3000000',
+      budget_paise: '2400000',
+      restricted_terms:
+        'Use only for the dated dinner and related supplier costs.',
+      venue_label: 'Clubhouse lawn',
+      status: 'published',
+      version: 2,
+      published_at: RESPONDED,
+    },
+  ],
+  audienceBlocks: [],
+};
+
+function campaignSummary(): EventCampaignSummary {
+  return {
+    campaign: {
+      id: id('71'),
+      event_id: EVENT,
+      title: 'Dinner support fund',
+      purpose: 'Cover the documented dinner food and equipment.',
+      status: 'published',
+      restricted_terms:
+        'Use only for the dated dinner and related supplier costs.',
+      venue_reserved: true,
+      version: 2,
+    },
+    snapshot: {
+      campaign_id: id('71'),
+      target_paise: 3_000_000,
+      budget_paise: 2_400_000,
+      collected_paise: 3_000_000,
+      donation_paise: 1_500_000,
+      sponsorship_paise: 1_000_000,
+      ticket_paise: 500_000,
+      pledged_paise: 300_000,
+      in_kind_count: 1,
+      committed_paise: 400_000,
+      spent_paise: 2_400_000,
+      refund_paise: 100_000,
+      restricted_paise: 500_000,
+      venue_reserved: true,
+    },
+    volunteers: [
+      {
+        id: id('72'),
+        status: 'opted_in',
+        assigned_work: null,
+        version: 1,
+        is_mine: true,
+      },
+    ],
+    pledges: [
+      {
+        id: id('73'),
+        amount_paise: '300000',
+        status: 'active',
+        recognition_enabled: true,
+        version: 1,
+        is_mine: true,
+      },
+    ],
+    contributions: [
+      {
+        id: id('74'),
+        support_kind: 'donation',
+        amount_paise: '300000',
+        status: 'submitted',
+        version: 1,
+        reference: 'bank-ref-1',
+        counterparty: 'Synthetic resident',
+        is_mine: true,
+      },
+      {
+        id: id('7a'),
+        support_kind: 'sponsorship',
+        amount_paise: '1000000',
+        status: 'confirmed',
+        version: 1,
+        reference: 'sponsor-ref-1',
+        counterparty: 'Synthetic sponsor',
+        is_mine: true,
+      },
+    ],
+    recognitions: ['Synthetic resident'],
+    suppliers: [
+      {
+        id: id('75'),
+        supplier_name: 'Synthetic caterer',
+        description: 'Dinner and setup.',
+        amount_paise: '400000',
+        due_date: '2099-12-18',
+        status: 'committed',
+        version: 1,
+      },
+    ],
+    accounts: [{ id: id('76'), name: 'Current account', account_type: 'bank' }],
+    receipts: [
+      {
+        id: id('77'),
+        counterparty: 'Synthetic donor',
+        reference: 'bank-ref-2',
+        entry_date: '2099-12-01',
+        amount_paise: '1500000',
+        available_paise: '1500000',
+      },
+    ],
+    versions: [],
+  };
+}
+
 export default function EventFixturePage() {
   const [role, setRole] = useState<FixtureRole>('resident');
   const [scenario, setScenario] = useState<Scenario>('list');
@@ -352,11 +511,17 @@ export default function EventFixturePage() {
           );
         default:
           return (
-            <ResidentEventListView
-              list={memberList}
-              filter="upcoming"
-              basePath="/fixtures/event"
-            />
+            <>
+              <ResidentEventListView
+                list={memberList}
+                filter="upcoming"
+                basePath="/fixtures/event"
+              />
+              <EventCampaignContribute
+                summaries={[campaignSummary()]}
+                actions={campaignResidentActions}
+              />
+            </>
           );
       }
     }
@@ -401,11 +566,27 @@ export default function EventFixturePage() {
         );
       default:
         return (
-          <EventAdminListView
-            workspace={adminList}
-            filter="upcoming"
-            basePath="/fixtures/event"
-          />
+          <>
+            <EventAdminListView
+              workspace={adminList}
+              filter="upcoming"
+              basePath="/fixtures/event"
+            />
+            <EventCampaignAdminWorkspace
+              list={{ ...campaignList, can_manage: role === 'admin' }}
+              summaries={[campaignSummary()]}
+              events={adminList.items.map(({ id: eventId, title }) => ({
+                id: eventId,
+                title,
+              }))}
+              blocks={blocks}
+              actions={role === 'admin' ? campaignAdminActions : undefined}
+            />
+            <EventCampaignUtilisation
+              summaries={[campaignSummary()]}
+              actions={role === 'admin' ? campaignFinanceActions : undefined}
+            />
+          </>
         );
     }
   })();

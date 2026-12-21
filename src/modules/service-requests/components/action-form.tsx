@@ -21,6 +21,7 @@ export function ServiceRequestActionForm({
   children,
   className = 'grid min-w-0 grid-cols-1 gap-space-4',
   input,
+  idempotent = false,
   onSuccess,
   refresh = true,
   submitLabel,
@@ -31,6 +32,7 @@ export function ServiceRequestActionForm({
   children: ReactNode;
   className?: string;
   input: (formData: FormData) => unknown;
+  idempotent?: boolean;
   onSuccess?: () => void;
   refresh?: boolean;
   submitLabel: string;
@@ -45,6 +47,7 @@ export function ServiceRequestActionForm({
     null,
   );
   const [localError, setLocalError] = useState<string | null>(null);
+  const [clientRequestId] = useState(() => crypto.randomUUID());
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,7 +58,11 @@ export function ServiceRequestActionForm({
     }
     let payload: unknown;
     try {
-      payload = input(formData);
+      const nextPayload = input(formData);
+      payload =
+        idempotent && typeof nextPayload === 'object' && nextPayload !== null
+          ? { ...nextPayload, clientRequestId }
+          : nextPayload;
       formData.set('input', JSON.stringify(payload));
     } catch {
       setLocalError('The request could not be prepared. Check the form.');

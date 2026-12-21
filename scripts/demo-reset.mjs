@@ -12,6 +12,13 @@ import {
   describeSeedTarget,
   parseSeedArgs,
 } from './demo-seed.mjs';
+import {
+  applyPreparedResetWithClient,
+  createHostedResetClient,
+  hasCommittedHostedReset,
+  DemoResetOutcomeUnknownError,
+  DemoResetPostgresError,
+} from './demo-reset-postgres.mjs';
 
 export const USAGE = `Usage: node scripts/with-env.mjs <profile> node scripts/demo-reset.mjs [options]
 
@@ -72,8 +79,23 @@ export async function applyDemoReset(target, input, environment = process.env) {
   if (!serviceRoleKey) {
     throw new DemoSeedError('SUPABASE_SERVICE_ROLE_KEY is not set.');
   }
+  if (target.kind !== 'local') {
+    if (
+      await hasCommittedHostedReset(
+        target.url.origin,
+        environment.SUPABASE_DB_URL,
+        environment.SUPABASE_DB_CA_CERT,
+        input.requestTrace,
+      )
+    ) {
+      throw new DemoSeedError(
+        `This request trace already has a committed ${target.label} reset. Check its result and use a new trace for another reset.`,
+      );
+    }
+  }
   const client = createDemoDocumentClient(target.url.origin, serviceRoleKey);
   let lockAcquired = false;
+  let preserveLock = false;
   try {
     const { error: lockError } = await client.rpc('demo_reset_lock_acquire', {
       p_request_trace: input.requestTrace,
@@ -96,7 +118,54 @@ export async function applyDemoReset(target, input, environment = process.env) {
     if (planError) {
       throw new DemoSeedError(`Demo reset plan failed: ${planError.message}`);
     }
-    const data = await applyDemoWithDocument(client, input, true);
+    const data = await applyDemoWithDocument(
+      client,
+      input,
+      true,
+      target.kind !== 'local'
+        ? async ({ requestTrace, resetDay, documentBatchId }) => {
+            const database = createHostedResetClient(
+              target.url.origin,
+              environment.SUPABASE_DB_URL,
+              environment.SUPABASE_DB_CA_CERT,
+            );
+            let result;
+            let operationError;
+            try {
+              await database.connect();
+              result = await applyPreparedResetWithClient(
+                database,
+                { requestTrace, resetDay },
+                documentBatchId,
+                (trace) =>
+                  hasCommittedHostedReset(
+                    target.url.origin,
+                    environment.SUPABASE_DB_URL,
+                    environment.SUPABASE_DB_CA_CERT,
+                    trace,
+                  ),
+              );
+            } catch (error) {
+              operationError =
+                error instanceof DemoResetPostgresError
+                  ? error
+                  : new DemoResetPostgresError(
+                      `The ${target.label} PostgreSQL reset connection failed.`,
+                      { cause: error },
+                    );
+            }
+            try {
+              await database.end();
+            } catch {
+              console.warn(
+                `The ${target.label} PostgreSQL connection did not close cleanly; check the reset outcome before retrying.`,
+              );
+            }
+            if (operationError) throw operationError;
+            return result;
+          }
+        : undefined,
+    );
     if (
       typeof data?.cleanupBatchId !== 'string' ||
       !Array.isArray(data.storagePaths)
@@ -126,15 +195,19 @@ export async function applyDemoReset(target, input, environment = process.env) {
     }
     return { plan, result: data };
   } catch (error) {
-    await client.rpc('demo_reset_record_result', {
-      p_message: 'The command did not complete; review the console output.',
-      p_request_trace: input.requestTrace,
-      p_result: 'failed',
-      p_run_date: input.resetDay,
-    });
+    if (error instanceof DemoResetOutcomeUnknownError) {
+      preserveLock = true;
+    } else if (lockAcquired) {
+      await client.rpc('demo_reset_record_result', {
+        p_message: 'The command did not complete; review the console output.',
+        p_request_trace: input.requestTrace,
+        p_result: 'failed',
+        p_run_date: input.resetDay,
+      });
+    }
     throw error;
   } finally {
-    if (lockAcquired) {
+    if (lockAcquired && !preserveLock) {
       const { error: releaseError } = await client.rpc(
         'demo_reset_lock_release',
         {
@@ -187,7 +260,9 @@ if (
     await main();
   } catch (error) {
     console.error(
-      error instanceof DemoSeedError || error instanceof DemoDocumentError
+      error instanceof DemoSeedError ||
+        error instanceof DemoDocumentError ||
+        error instanceof DemoResetPostgresError
         ? error.message
         : 'Demo reset failed.',
     );

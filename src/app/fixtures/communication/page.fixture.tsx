@@ -54,7 +54,15 @@ const overdueEntry: ContactLogEntry = {
 
 const dashboard: CommunicationDashboard = {
   month: '2026-11',
-  notices: { posted: 4, removed: 1, planned_now: 2 },
+  notices: {
+    posted: 4,
+    removed: 1,
+    planned_now: 2,
+    tracked: 3,
+    ack_recipients: 30,
+    acknowledged: 24,
+    ack_outstanding: 6,
+  },
   meetings: { notices_issued: 1 },
   events: null,
   sos: { raised: 0 },

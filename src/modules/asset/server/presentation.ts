@@ -148,6 +148,25 @@ export type AssetHistoryItem =
       date: string;
       description: string;
       technician: string;
+    }
+  | {
+      kind: 'fixed_amc_attempt';
+      id: string;
+      date: string;
+      description: string;
+      technician: string;
+      workState: 'attempted' | 'partial' | 'completed';
+      decision: 'accepted' | 'disputed' | 'invalidated' | null;
+    }
+  | {
+      kind: 'incident';
+      id: string;
+      date: string;
+      description: string;
+      restored: string | null;
+      visitKind: 'defect' | 'repeat' | 'warranty_revisit';
+      replacementEstimatePaise: number | null;
+      downtimeSeconds: number;
     };
 
 /** Merges manual maintenance and read-only AMC visits, newest first. */
@@ -167,6 +186,25 @@ export function assetHistory(detail: AssetDetail): AssetHistoryItem[] {
       date: visit.visit_date,
       description: visit.summary,
       technician: visit.technician,
+    })),
+    ...(detail.fixed_attempts ?? []).map((attempt) => ({
+      kind: 'fixed_amc_attempt' as const,
+      id: attempt.id,
+      date: attempt.visit_date,
+      description: attempt.summary,
+      technician: attempt.technician,
+      workState: attempt.work_state,
+      decision: attempt.decision,
+    })),
+    ...(detail.incidents ?? []).map((incident) => ({
+      kind: 'incident' as const,
+      id: incident.id,
+      date: incident.started_at.slice(0, 10),
+      description: incident.defect,
+      restored: incident.restored_at,
+      visitKind: incident.visit_kind,
+      replacementEstimatePaise: incident.replacement_estimate_paise,
+      downtimeSeconds: incident.downtime_seconds,
     })),
   ];
   return items.sort((a, b) =>

@@ -13,9 +13,15 @@ import {
   StatementItemForm,
   StatementMatchForm,
 } from '@/modules/expense/components/reconciliation-controls';
+import { StatementImport } from '@/modules/expense/components/statement-import';
+import { StatementMatching } from '@/modules/expense/components/statement-matching';
 import { getExpenseWorkspace } from '@/modules/expense/server/book-read-operations';
 import { EXPENSE_PAGE_SIZE } from '@/modules/expense/server/operation-context';
-import { getReconciliation } from '@/modules/expense/server/reconciliation-operations';
+import {
+  getReconciliation,
+  getStatementMatchCandidates,
+} from '@/modules/expense/server/reconciliation-operations';
+import { getStatementLayouts } from '@/modules/expense/server/statement-import-operations';
 
 export const metadata = {
   title: 'Bank Reconciliation | Homeish',
@@ -50,7 +56,13 @@ export default async function ExpenseReconciliationPage({
     banks.find((a) => a.id === search.account) ?? banks[0] ?? null;
   const pageValue = Number(search.page);
   const page = Number.isInteger(pageValue) && pageValue > 0 ? pageValue : 1;
-  const data = account ? await getReconciliation(account.id, page) : null;
+  const data = account
+    ? await Promise.all([
+        getReconciliation(account.id, page),
+        getStatementLayouts(account.id),
+        getStatementMatchCandidates(account.id),
+      ])
+    : null;
   const money = (direction: 'in' | 'out', paise: number) =>
     `${direction === 'in' ? '+' : '−'}${formatLocalizedCurrency(paise, locale)}`;
 
@@ -78,6 +90,11 @@ export default async function ExpenseReconciliationPage({
         </Card>
       ) : (
         <>
+          {w.can_manage ? (
+            <Card title={t('Import CSV or Selectable-text PDF')}>
+              <StatementImport accountId={account.id} layouts={data[1]} />
+            </Card>
+          ) : null}
           <form method="get" className="flex flex-wrap items-end gap-space-3">
             <label className="grid min-w-0 gap-space-1">
               {t('Bank Account')}
@@ -110,17 +127,17 @@ export default async function ExpenseReconciliationPage({
           <Card
             title={t('Statement Items')}
             description={
-              data.old_total
+              data[0].old_total
                 ? t('{count} unmatched items are older than 30 days.', {
-                    count: formatLocalizedNumber(data.old_total, locale),
+                    count: formatLocalizedNumber(data[0].old_total, locale),
                   })
                 : undefined
             }
           >
-            {data.items.length ? (
+            {data[0].items.length ? (
               <ul className="grid min-w-0 gap-space-3">
-                {data.items.map((item) => {
-                  const candidates = data.unmatched_entries
+                {data[0].items.map((item) => {
+                  const candidates = data[0].unmatched_entries
                     .filter(
                       (entry) =>
                         entry.direction === item.direction &&
@@ -205,7 +222,7 @@ export default async function ExpenseReconciliationPage({
             <ExpensePager
               locale={locale}
               page={page}
-              total={data.total}
+              total={data[0].total}
               pageSize={EXPENSE_PAGE_SIZE}
               href={(next) =>
                 `/admin/expenses/reconciliation?${new URLSearchParams({ account: account.id, page: String(next) })}`
@@ -214,10 +231,18 @@ export default async function ExpenseReconciliationPage({
             />
           </Card>
 
+          <Card title={t('Match Statement Evidence')}>
+            <StatementMatching
+              accountId={account.id}
+              candidates={data[2]}
+              canManage={w.can_manage}
+            />
+          </Card>
+
           <Card title={t('Book Entries Not yet Matched')}>
-            {data.unmatched_entries.length ? (
+            {data[0].unmatched_entries.length ? (
               <ul className="grid min-w-0 gap-space-2">
-                {data.unmatched_entries.map((entry) => (
+                {data[0].unmatched_entries.map((entry) => (
                   <li
                     key={entry.id}
                     className="flex flex-wrap justify-between gap-space-2"
@@ -234,15 +259,16 @@ export default async function ExpenseReconciliationPage({
             ) : (
               <p>{t('Every book entry on this account is matched.')}</p>
             )}
-            {data.unmatched_entries_total > data.unmatched_entries.length ? (
+            {data[0].unmatched_entries_total >
+            data[0].unmatched_entries.length ? (
               <p className="mt-space-3 text-caption text-ink-muted">
                 {t('Showing the first {shown} of {total}.', {
                   shown: formatLocalizedNumber(
-                    data.unmatched_entries.length,
+                    data[0].unmatched_entries.length,
                     locale,
                   ),
                   total: formatLocalizedNumber(
-                    data.unmatched_entries_total,
+                    data[0].unmatched_entries_total,
                     locale,
                   ),
                 })}

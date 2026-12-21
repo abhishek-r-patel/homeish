@@ -32,5 +32,6 @@ export function pollExportResultSnapshot(exportData: PollExport): PollResults {
     options: exportData.options,
     offices: exportData.offices,
     responses: exportData.responses,
+    advisoryResponse: null,
   };
 }

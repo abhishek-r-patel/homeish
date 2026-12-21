@@ -265,8 +265,26 @@ export const pollResultsSchema = z
           .strict(),
       )
       .nullable(),
+    advisoryResponse: z
+      .object({
+        text: z.string(),
+        releasedAt: timestamp,
+        status: z.literal('published'),
+      })
+      .nullable(),
   })
   .strict();
+
+export const pollAdvisoryResponseSchema = z
+  .object({
+    vote_id: uuid,
+    text: z.string(),
+    status: z.enum(['draft', 'published', 'withdrawn']),
+    updated_at: timestamp,
+    released_at: timestamp.nullable(),
+  })
+  .nullable();
+export type PollAdvisoryResponse = z.infer<typeof pollAdvisoryResponseSchema>;
 
 export const pollParticipationSchema = z
   .object({

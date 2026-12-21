@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/components/toolkit/adoption.tsx": {
+      "name": "Adoption",
+      "description": "List one capability adoption row per Homeish module with summaries; admins edit, committee members read."
+    },
+    "src/components/toolkit/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load the P35 society profile, adoption and action-plan screens and map failures to safe route states."
+    },
+    "src/components/toolkit/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared route states and date formatting for the P35 society profile, adoption and action-plan screens."
+    },
+    "src/components/toolkit/society-profile.tsx": {
+      "name": "Society profile",
+      "description": "Show the society reference profile with its advisory setup checklist, and let admins edit the reference fields."
+    },
+    "src/components/ui/accordion.tsx": {
+      "name": "Accordion",
+      "description": "BoardUI-styled native disclosure for help and long settings."
+    },
+    "src/components/ui/action-menu.tsx": {
+      "name": "Action menu",
+      "description": "Group secondary row actions in one keyboard-accessible Holo menu."
+    },
+    "src/components/ui/brand.tsx": {
+      "name": "Brand",
+      "description": "Shared Homeish lockup: the roof-and-entry mark beside the Quicksand wordmark, with an optional line under it."
+    },
+    "src/components/ui/button.tsx": {
+      "name": "Button",
+      "description": "Shared button primitive with tokenized variants and stable loading layout."
+    },
+    "src/components/ui/calendar-date-picker.tsx": {
+      "name": "Calendar date picker",
+      "description": "Adapted from BoardUI's MIT date picker for Homeish's Holo controls."
+    },
+    "src/components/ui/calendar-date-range-picker.tsx": {
+      "name": "Calendar date range picker",
+      "description": "Adapted from BoardUI's MIT date-range picker for Homeish's Holo controls."
+    },
+    "src/components/ui/chart-data.ts": {
+      "name": "Chart data",
+      "description": "Shape existing report values for the P62 chart cards without changing the queries."
+    },
+    "src/components/ui/charts.tsx": {
+      "name": "Charts",
+      "description": "Shared Recharts cards and a Homeish ring for P62's accessible report views."
+    },
+    "src/components/ui/choice-controls.tsx": {
+      "name": "Choice controls",
+      "description": "BoardUI-styled native checks and switches with React Aria radio groups."
+    },
+    "src/components/ui/class-names.ts": {
+      "name": "Class names",
+      "description": "Merge BoardUI-style state classes without losing Homeish tokens."
+    },
+    "src/components/ui/combobox.tsx": {
+      "name": "Combobox",
+      "description": "BoardUI-styled searchable picker with Homeish's existing option-array API."
+    },
+    "src/components/ui/data-display.tsx": {
+      "name": "Data display",
+      "description": "Shared status, identity and record display components."
+    },
+    "src/components/ui/data-table.tsx": {
+      "name": "Data table",
+      "description": "Accessible data tables, sorting, filters and exact-total pagination."
+    },
+    "src/components/ui/date-time-inputs.tsx": {
+      "name": "Date time inputs",
+      "description": "Shared date and time adapters for BoardUI-style form controls."
+    },
+    "src/components/ui/dialog.tsx": {
+      "name": "Dialog",
+      "description": "BoardUI-derived React Aria dialog adapter with Homeish's responsive sheet API."
+    },
+    "src/components/ui/feedback.tsx": {
+      "name": "Feedback",
+      "description": "Shared banners, success toasts, error states, empty states and loading feedback."
+    },
+    "src/components/ui/file-upload.tsx": {
+      "name": "File upload",
+      "description": "Client-side file selection, constraint feedback and per-file upload states."
+    },
+    "src/components/ui/forms.tsx": {
+      "name": "Forms",
+      "description": "Shared form layout and explicit protection for unsaved user input."
+    },
+    "src/components/ui/identity-display.tsx": {
+      "name": "Identity display",
+      "description": "Shared status, identity and record display components."
+    },
+    "src/components/ui/language.ts": {
+      "name": "Language",
+      "description": "Translate fixed shared-control copy while leaving optional language contexts optional."
+    },
+    "src/components/ui/module-action-form.tsx": {
+      "name": "Module action form",
+      "description": "Share accessible action feedback and retry identifiers across module forms."
+    },
+    "src/components/ui/module-icon.tsx": {
+      "name": "Module icon",
+      "description": "Map each module to one Remix line icon and accent colour for navigation and home tiles."
+    },
+    "src/components/ui/native-control.ts": {
+      "name": "Native control",
+      "description": "Update native controls without React's value tracker swallowing the event."
+    },
+    "src/components/ui/page-entrance.tsx": {
+      "name": "Page entrance",
+      "description": "Rise app-page content into place without fading text or moving staff workflows."
+    },
+    "src/components/ui/record-display.tsx": {
+      "name": "Record display",
+      "description": "Shared status, identity and record display components."
+    },
+    "src/components/ui/result-screen.tsx": {
+      "name": "Result screen",
+      "description": "Show a refresh-safe completion result and move focus to its outcome."
+    },
+    "src/components/ui/select-input.tsx": {
+      "name": "Select input",
+      "description": "BoardUI-styled native select for short lists and reliable form submission."
+    },
+    "src/components/ui/specialized-inputs.tsx": {
+      "name": "Specialized inputs",
+      "description": "Semantic input variants for common identity, code, amount and search fields."
+    },
+    "src/components/ui/table-controls.tsx": {
+      "name": "Table controls",
+      "description": "Accessible data tables, sorting, filters and exact-total pagination."
+    },
+    "src/components/ui/tabs.tsx": {
+      "name": "Tabs",
+      "description": "BoardUI-derived React Aria tabs and segmented choices for related views."
+    },
+    "src/components/ui/text-input.tsx": {
+      "name": "Text input",
+      "description": "Shared labelled input with accessible helper, error and adornment slots."
+    },
+    "src/components/ui/unit-picker.tsx": {
+      "name": "Unit picker",
+      "description": "Block-first unit selection with the documented admin CSV-import guidance."
+    },
+    "src/components/updates/developer-updates.tsx": {
+      "name": "Developer updates",
+      "description": "Create, edit and withdraw developer-authored platform release notes."
+    },
+    "src/components/updates/update-list.tsx": {
+      "name": "Update list",
+      "description": "Render published platform updates and mark them read without email or push."
+    },
+    "src/components/website/contact-actions.tsx": {
+      "name": "Contact actions",
+      "description": "Load the P57 public contact email independently from the static marketing page."
+    },
+    "src/components/website/enquiry-form.tsx": {
+      "name": "Enquiry form",
+      "description": "Render the public P57 enquiry form with retained errors and an announced result."
+    }
+  }
+}

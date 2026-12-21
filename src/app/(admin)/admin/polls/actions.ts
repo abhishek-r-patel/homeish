@@ -19,6 +19,11 @@ import {
   savePollDraft,
 } from '@/modules/poll/server/operations';
 import { setPollRepresentative } from '@/modules/poll/server/poll-participation-operations';
+import {
+  publishPollAdvisoryResponse,
+  savePollAdvisoryResponse,
+  withdrawPollAdvisoryResponse,
+} from '@/modules/poll/server/advisory-responses';
 
 export async function createPollDraftAction(form: FormData) {
   return runServerAction('/admin/polls/new', async (requestId) => ({
@@ -95,4 +100,40 @@ export async function setPollRepresentativeAction(form: FormData) {
     await setPollRepresentative(readModuleActionInput(form), requestId);
     return 'Voting representative saved.';
   });
+}
+
+export async function savePollAdvisoryResponseAction(form: FormData) {
+  return runServerAction('poll.advisory_response_save', async (requestId) => ({
+    message: 'Advisory draft saved.',
+    data: await savePollAdvisoryResponse(
+      readModuleActionInput(form),
+      requestId,
+    ),
+  }));
+}
+
+export async function publishPollAdvisoryResponseAction(form: FormData) {
+  return runServerAction(
+    'poll.advisory_response_publish',
+    async (requestId) => ({
+      message: 'Non-binding advisory response published.',
+      data: await publishPollAdvisoryResponse(
+        readModuleActionInput(form),
+        requestId,
+      ),
+    }),
+  );
+}
+
+export async function withdrawPollAdvisoryResponseAction(form: FormData) {
+  return runServerAction(
+    'poll.advisory_response_withdraw',
+    async (requestId) => ({
+      message: 'Advisory response withdrawn.',
+      data: await withdrawPollAdvisoryResponse(
+        readModuleActionInput(form),
+        requestId,
+      ),
+    }),
+  );
 }

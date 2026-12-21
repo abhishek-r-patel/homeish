@@ -1,0 +1,32 @@
+{
+  "files": {
+    "src/core/privileged/away.ts": {
+      "name": "Away",
+      "description": "Advance finite Away periods and replay-safe expiry work."
+    },
+    "src/core/privileged/committee.ts": {
+      "name": "Committee",
+      "description": "Run P81's narrow service-role committee follow-up contract."
+    },
+    "src/core/privileged/directory.ts": {
+      "name": "Directory",
+      "description": "Run replay-safe annual Directory protection reminders and restoration checks."
+    },
+    "src/core/privileged/gate-activity.ts": {
+      "name": "Gate activity",
+      "description": "Run bounded gate retention and deduplicated personal Monday summary jobs."
+    },
+    "src/core/privileged/metering.ts": {
+      "name": "Metering",
+      "description": "Run replay-safe Metering seasonal reminders with the service-role boundary."
+    },
+    "src/core/privileged/privacy-download.ts": {
+      "name": "Privacy download",
+      "description": "Assemble one bounded private society-copy ZIP after a caller-authorised release lookup."
+    },
+    "src/core/privileged/storage-inventory.ts": {
+      "name": "Storage inventory",
+      "description": "Run replay-safe aggregate storage snapshots and privacy follow-ups per society."
+    }
+  }
+}

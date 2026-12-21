@@ -8,6 +8,14 @@ import {
   markAllNotificationsRead,
   markNotificationRead,
 } from '@/core/notifications/operations';
+import {
+  resetStaffNotificationTopics,
+  setStaffNotificationTopic,
+} from '@/core/notifications/topic-settings';
+import {
+  readModuleActionInput,
+  runServerAction,
+} from '@/core/actions/server-action';
 
 async function reportFailure(error: unknown, route: string) {
   await logUnexpectedError(error, {
@@ -36,4 +44,20 @@ export async function markAllNotificationsReadAction() {
   } catch (error) {
     await reportFailure(error, '/notifications');
   }
+}
+
+export async function setStaffAlertAction(formData: FormData) {
+  return runServerAction('notifications.setStaffPush', async (requestId) => {
+    await setStaffNotificationTopic(readModuleActionInput(formData), requestId);
+    revalidatePath('/notifications');
+    return 'Staff push preference saved.';
+  });
+}
+
+export async function resetStaffAlertsAction() {
+  return runServerAction('notifications.resetStaffPush', async (requestId) => {
+    await resetStaffNotificationTopics(requestId);
+    revalidatePath('/notifications');
+    return 'Staff push preferences reset for this society.';
+  });
 }

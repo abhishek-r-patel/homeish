@@ -137,8 +137,18 @@ export const sosContactInputSchema = z
         'Use digits, spaces, hyphens and an optional leading +.',
       ),
     sortOrder: z.number().int().min(0).max(999),
+    expectedRevision: z.number().int().positive().nullable().default(null),
   })
-  .strict();
+  .strict()
+  .superRefine((input, context) => {
+    if ((input.contactId === null) !== (input.expectedRevision === null)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['expectedRevision'],
+        message: 'Refresh the contact and try again.',
+      });
+    }
+  });
 
 export const sosContactArchiveInputSchema = z
   .object({ contactId: z.uuid(), archived: z.boolean() })
@@ -216,6 +226,65 @@ export const sosContactSchema = z
     phone: z.string().min(1),
     sort_order: z.number().int(),
     archived: z.boolean(),
+    revision: z.number().int().positive().default(1),
+    readiness: z
+      .enum(['never_checked', 'passed', 'needs_attention', 'stale'])
+      .default('never_checked'),
+    checked_on: z.iso.date().nullable().default(null),
+  })
+  .strict();
+
+export const sosContactCheckInputSchema = z
+  .object({
+    contactId: z.uuid().nullable(),
+    expectedRevision: z.number().int().positive().nullable(),
+    checkedOn: z.iso.date(),
+    result: z.enum(['passed', 'needs_attention']),
+    privateNote: z.string().trim().max(500).nullable().default(null),
+  })
+  .strict()
+  .superRefine((input, context) => {
+    if ((input.contactId === null) !== (input.expectedRevision === null)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['expectedRevision'],
+        message: 'Refresh the contact and try again.',
+      });
+    }
+  });
+
+export const sosContactReadinessSchema = z
+  .object({
+    contacts: z.array(
+      z.object({
+        id: z.uuid(),
+        revision: z.number().int().positive(),
+        checked_on: z.iso.date().nullable(),
+        readiness: z.enum([
+          'never_checked',
+          'passed',
+          'needs_attention',
+          'stale',
+        ]),
+      }),
+    ),
+    fallback: z
+      .object({
+        checked_on: z.iso.date(),
+        readiness: z.enum(['passed', 'needs_attention', 'stale']),
+      })
+      .nullable(),
+    history: z.array(
+      z.object({
+        id: z.uuid(),
+        contact_label: z.string(),
+        target_type: z.enum(['contact', 'fallback']),
+        checked_on: z.iso.date(),
+        result: z.enum(['passed', 'needs_attention']),
+        private_note: z.string().nullable(),
+        checked_by_name: z.string().nullable(),
+      }),
+    ),
   })
   .strict();
 
@@ -251,6 +320,8 @@ export const sosWorkspaceSchema = z
       })
       .strict(),
     contacts: z.array(sosContactSchema),
+    fallback_readiness: sosContactReadinessSchema.shape.fallback.default(null),
+    readiness_history: sosContactReadinessSchema.shape.history.default([]),
   })
   .strict();
 

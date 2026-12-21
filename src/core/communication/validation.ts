@@ -166,7 +166,15 @@ const count = z.number().int().nonnegative();
 export const communicationDashboardSchema = z.object({
   month: z.string().regex(/^\d{4}-\d{2}$/),
   notices: z
-    .object({ posted: count, removed: count, planned_now: count })
+    .object({
+      posted: count,
+      removed: count,
+      planned_now: count,
+      tracked: count,
+      ack_recipients: count,
+      acknowledged: count,
+      ack_outstanding: count,
+    })
     .nullable(),
   meetings: z.object({ notices_issued: count }).nullable(),
   events: z.object({ published: count }).nullable(),

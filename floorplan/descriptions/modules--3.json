@@ -1,0 +1,252 @@
+{
+  "files": {
+    "src/modules/billing/components/setup-shared.tsx": {
+      "name": "Setup shared",
+      "description": "Share Billing setup form actions and safe feedback rendering."
+    },
+    "src/modules/billing/components/setup-shell.tsx": {
+      "name": "Setup shell",
+      "description": "Render the Billing setup tabs and guarded unsaved-change dialogs."
+    },
+    "src/modules/billing/components/setup.tsx": {
+      "name": "Setup",
+      "description": "Provide charge configuration and confirmed, audited payment-detail changes."
+    },
+    "src/modules/billing/components/styles.ts": {
+      "name": "Styles",
+      "description": "Link styles that match the shared button variants for navigation actions."
+    },
+    "src/modules/billing/components/tables.tsx": {
+      "name": "Tables",
+      "description": "Responsive billing tables shared by admin and resident screens."
+    },
+    "src/modules/billing/components/tenant-move-in.tsx": {
+      "name": "Tenant move in",
+      "description": "Confirm an actual tenant move-in for billing without changing Core access."
+    },
+    "src/modules/billing/components/waiver-review.tsx": {
+      "name": "Waiver review",
+      "description": "Display pending forgiveness and allow only an independent committee decision."
+    },
+    "src/modules/billing/index.ts": {
+      "name": "Billing",
+      "description": "Public Billing module exports for server and shared callers."
+    },
+    "src/modules/billing/schemas/collection-validation.ts": {
+      "name": "Collection validation",
+      "description": "Validate the P43.2 monthly collection report and the P43.3 admin dues follow-up list, and build their CSVs (client-safe)."
+    },
+    "src/modules/billing/schemas/generation-validation.ts": {
+      "name": "Generation validation",
+      "description": "Validate bill previews, estimates and generation completion."
+    },
+    "src/modules/billing/schemas/payment-validation.ts": {
+      "name": "Payment validation",
+      "description": "Validate resident and admin payment, fine and waiver inputs."
+    },
+    "src/modules/billing/schemas/recovery-validation.ts": {
+      "name": "Recovery validation",
+      "description": "Validate Billing payment plans, recovery actions and collection efficiency."
+    },
+    "src/modules/billing/schemas/report-validation.ts": {
+      "name": "Report validation",
+      "description": "Validate Billing dashboards, reports, exports and receipts."
+    },
+    "src/modules/billing/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Share billing settings, exact monetary input and setup contracts across boundaries."
+    },
+    "src/modules/billing/server/cheque-operations.ts": {
+      "name": "Cheque operations",
+      "description": "Keep cheque intake, physical evidence and bank settlement as distinct steps."
+    },
+    "src/modules/billing/server/collection-operations.ts": {
+      "name": "Collection operations",
+      "description": "Authorize the P43.2 monthly collection report and the P43.3 admin dues follow-up list, and audit their exports."
+    },
+    "src/modules/billing/server/correction-operations.ts": {
+      "name": "Correction operations",
+      "description": "Preview and commit one locked, linked Billing payment correction."
+    },
+    "src/modules/billing/server/documents.ts": {
+      "name": "Documents",
+      "description": "Render billing PDFs and CSV exports from already-authorized database snapshots."
+    },
+    "src/modules/billing/server/format.ts": {
+      "name": "Format",
+      "description": "Format billing dates and money identically on the server, client and PDFs."
+    },
+    "src/modules/billing/server/generation-operations.ts": {
+      "name": "Generation operations",
+      "description": "Authorize billing setup and keep configuration changes atomic and validated."
+    },
+    "src/modules/billing/server/operations.ts": {
+      "name": "Operations",
+      "description": "Billing module server exports grouped by setup, generation, money, recovery and resident work."
+    },
+    "src/modules/billing/server/payment-operations.ts": {
+      "name": "Payment operations",
+      "description": "Authorize billing setup and keep configuration changes atomic and validated."
+    },
+    "src/modules/billing/server/payment-trace.ts": {
+      "name": "Payment trace",
+      "description": "Read a payment trace without granting proof or financial write authority."
+    },
+    "src/modules/billing/server/queries.ts": {
+      "name": "Queries",
+      "description": "Read billing data with caller permissions and redact database error details."
+    },
+    "src/modules/billing/server/recovery-operations.ts": {
+      "name": "Recovery operations",
+      "description": "Authorize billing setup and keep configuration changes atomic and validated."
+    },
+    "src/modules/billing/server/resident-operations.ts": {
+      "name": "Resident operations",
+      "description": "Authorize billing setup and keep configuration changes atomic and validated."
+    },
+    "src/modules/billing/server/resident-summary.ts": {
+      "name": "Resident summary",
+      "description": "Keep household bill totals exact across resident screens."
+    },
+    "src/modules/billing/server/schedule-operations.ts": {
+      "name": "Schedule operations",
+      "description": "Authorize P77 dated-rate transfer, communication and return operations."
+    },
+    "src/modules/billing/server/service-helpers.ts": {
+      "name": "Service helpers",
+      "description": "Billing request authorization and schema parsing shared by workflows."
+    },
+    "src/modules/billing/server/setup-operations.ts": {
+      "name": "Setup operations",
+      "description": "Authorize billing setup and keep configuration changes atomic and validated."
+    },
+    "src/modules/billing/server/waiver-operations.ts": {
+      "name": "Waiver operations",
+      "description": "Route bill forgiveness through direct mode or an independent pending review."
+    },
+    "src/modules/community/components/admin-forms.tsx": {
+      "name": "Admin forms",
+      "description": "Capture Community moderation, muting, group and mute-setting decisions."
+    },
+    "src/modules/community/components/admin-item-panels.tsx": {
+      "name": "Admin item panels",
+      "description": "Render Community moderation decisions, reports and author mute controls."
+    },
+    "src/modules/community/components/admin-panels.tsx": {
+      "name": "Admin panels",
+      "description": "Render Community administrator group lists and muted-resident panels."
+    },
+    "src/modules/community/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Render the administrator's Community review queue, item decisions, groups and muted residents."
+    },
+    "src/modules/community/components/photos.tsx": {
+      "name": "Photos",
+      "description": "Upload up to three private community photos before a post or listing is sent, and show signed photo links."
+    },
+    "src/modules/community/components/resident-common.tsx": {
+      "name": "Resident common",
+      "description": "Share resident Community action, moderation, reply and report controls."
+    },
+    "src/modules/community/components/resident-group.tsx": {
+      "name": "Resident group",
+      "description": "Render one resident group feed and post composer."
+    },
+    "src/modules/community/components/resident-listing.tsx": {
+      "name": "Resident listing",
+      "description": "Render the resident listing form and listing detail flow."
+    },
+    "src/modules/community/components/resident-marketplace.tsx": {
+      "name": "Resident marketplace",
+      "description": "Render the resident marketplace list, filters and paging."
+    },
+    "src/modules/service-requests/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Shared service request contracts for database results and form inputs."
+    },
+    "src/modules/service-requests/server/escalation.ts": {
+      "name": "Escalation",
+      "description": "Compose and deliver escalation emails without letting mail problems stop the daily job."
+    },
+    "src/modules/service-requests/server/lifecycle-operations.ts": {
+      "name": "Lifecycle operations",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/service-requests/server/operations.ts": {
+      "name": "Operations",
+      "description": "Service Requests server exports grouped by read, lifecycle, helpdesk and rounds work."
+    },
+    "src/modules/service-requests/server/queries.ts": {
+      "name": "Queries",
+      "description": "Read service request data through permission-checked, schema-validated RPCs."
+    },
+    "src/modules/service-requests/server/repair-operations.ts": {
+      "name": "Repair operations",
+      "description": "Authorize and validate repair operations without changing ordinary request paths."
+    },
+    "src/modules/service-requests/server/report-helpdesk-operations.ts": {
+      "name": "Report helpdesk operations",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/service-requests/server/rounds-operations.ts": {
+      "name": "Rounds operations",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/service-requests/server/service-helpers.ts": {
+      "name": "Service helpers",
+      "description": "Request authorization and input parsing shared by Service Request workflows."
+    },
+    "src/modules/service-requests/server/settings-operations.ts": {
+      "name": "Settings operations",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/service-requests/server/workspace-queries.ts": {
+      "name": "Workspace queries",
+      "description": "Enforce module permissions, validate inputs and re-check request attachments."
+    },
+    "src/modules/sos/components/action-state.tsx": {
+      "name": "Action state",
+      "description": "Run SOS server actions with persistent client feedback and safe refresh behavior."
+    },
+    "src/modules/sos/components/alert-banner.tsx": {
+      "name": "Alert banner",
+      "description": "Keep open SOS alerts in front of every recipient until they dismiss them, with a repeating gate alarm."
+    },
+    "src/modules/sos/components/alert-card.tsx": {
+      "name": "Alert card",
+      "description": "Show SOS timelines and responder, update, close and cancel controls."
+    },
+    "src/modules/sos/components/raise-form.tsx": {
+      "name": "Raise form",
+      "description": "Capture a confirmed resident or guard SOS raise request."
+    },
+    "src/modules/sos/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load emergency SOS screens through authorised operations for each role."
+    },
+    "src/modules/sos/components/settings.tsx": {
+      "name": "Components settings",
+      "description": "Manage SOS recipients and society emergency contacts."
+    },
+    "src/modules/sos/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Raise, follow and respond to emergency SOS alerts, with tap-to-call contacts for every role."
+    },
+    "src/modules/sos/index.ts": {
+      "name": "Sos",
+      "description": "Public sos module exports."
+    },
+    "src/modules/sos/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Emergency SOS settings, inputs and database responses."
+    },
+    "src/modules/sos/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise emergency SOS operations and validate their database contracts."
+    },
+    "src/modules/sos/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Present emergency alerts, responder choices and tap-to-call contacts."
+    }
+  }
+}

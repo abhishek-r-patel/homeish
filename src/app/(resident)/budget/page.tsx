@@ -7,6 +7,7 @@ import {
 import { translateMessage } from '@/core/i18n/messages';
 import { getRequestLocale } from '@/core/i18n/request-locale';
 import { getResidentBudgetSummary } from '@/modules/expense/server/budget-operations';
+import { getExpenseResidentReview } from '@/modules/expense/server/close-review-operations';
 
 export const metadata = {
   title: 'Budget | Homeish',
@@ -38,7 +39,10 @@ export default async function ResidentBudgetPage({
     Number.isInteger(parsed) && parsed >= 2000 && parsed <= 2100
       ? parsed
       : defaultFinancialYear();
-  const summary = await getResidentBudgetSummary(financialYear);
+  const [summary, review] = await Promise.all([
+    getResidentBudgetSummary(financialYear),
+    getExpenseResidentReview(financialYear),
+  ]);
   const t = (source: string, values?: Record<string, string | number>) =>
     translateMessage(locale, source, values);
   return (
@@ -164,6 +168,43 @@ export default async function ResidentBudgetPage({
           </p>
         </>
       )}
+      {review.shared ? (
+        <Card
+          title={t('Reviewed Society Totals')}
+          description={t(
+            'Reviewed with exceptions or without; this is not certification.',
+          )}
+        >
+          <dl className="grid gap-space-3 medium:grid-cols-3">
+            <div>
+              <dt>{t('Society Receipts')}</dt>
+              <dd className="font-semibold">
+                {formatLocalizedCurrency(review.receipts_paise ?? 0, locale)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('Society Spending')}</dt>
+              <dd className="font-semibold">
+                {formatLocalizedCurrency(review.spending_paise ?? 0, locale)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('Net Movement')}</dt>
+              <dd className="font-semibold">
+                {formatLocalizedCurrency(
+                  review.net_movement_paise ?? 0,
+                  locale,
+                )}
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-space-3 text-caption text-ink-muted">
+            {t(
+              'This publication shows society-wide totals only. It never includes bank identifiers, names, free text, flat balances or small-group breakdowns.',
+            )}
+          </p>
+        </Card>
+      ) : null}
     </section>
   );
 }

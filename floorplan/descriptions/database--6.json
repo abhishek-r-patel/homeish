@@ -1,0 +1,184 @@
+{
+  "files": {
+    "supabase/migrations/20261230120000_core_p68_demo_plans.sql": {
+      "name": "20261230120000 Core P68 Demo Plans tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230130000_staff_p67_gate_seed.sql": {
+      "name": "20261230130000 Staff P67 Gate Seed tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230140000_visitor_preapproval_timing.sql": {
+      "name": "20261230140000 Visitor Preapproval Timing tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230150000_core_p67_complete_demo_evidence.sql": {
+      "name": "20261230150000 Core P67 Complete Demo Evidence tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230160000_meeting_preserve_demo_reset_guard.sql": {
+      "name": "20261230160000 Meeting Preserve Demo Reset Guard tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261230170000_meeting_repair_held_demo_date.sql": {
+      "name": "20261230170000 Meeting Repair Held Demo Date tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231090000_core_duty_records.sql": {
+      "name": "20261231090000 Core Duty Records tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231091000_core_duty_schedule.sql": {
+      "name": "20261231091000 Core Duty Schedule tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231092000_core_duty_workflow.sql": {
+      "name": "20261231092000 Core Duty Workflow tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231093000_core_duty_guard.sql": {
+      "name": "20261231093000 Core Duty Guard tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231094000_core_duty_evidence.sql": {
+      "name": "20261231094000 Core Duty Evidence tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231095000_core_duty_sources.sql": {
+      "name": "20261231095000 Core Duty Sources tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231100000_core_duty_jobs.sql": {
+      "name": "20261231100000 Core Duty Jobs tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231101000_core_duty_reporting.sql": {
+      "name": "20261231101000 Core Duty Reporting tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231110000_delivery_custody.sql": {
+      "name": "20261231110000 Delivery Custody tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231111000_delivery_guard_access.sql": {
+      "name": "20261231111000 Delivery Guard Access tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231112000_delivery_receipt.sql": {
+      "name": "20261231112000 Delivery Receipt tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231113000_delivery_pickup.sql": {
+      "name": "20261231113000 Delivery Pickup tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231114000_delivery_exceptions.sql": {
+      "name": "20261231114000 Delivery Exceptions tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231115000_delivery_reconciliation.sql": {
+      "name": "20261231115000 Delivery Reconciliation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231120000_delivery_followup.sql": {
+      "name": "20261231120000 Delivery Followup tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231121000_core_gate_briefing.sql": {
+      "name": "20261231121000 Core Gate Briefing tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231122000_delivery_reporting.sql": {
+      "name": "20261231122000 Delivery Reporting tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231122500_core_demo_delivery_custody.sql": {
+      "name": "20261231122500 Core Demo Delivery Custody tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261231123000_delivery_cutover.sql": {
+      "name": "20261231123000 Delivery Cutover tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101090000_staff_cover_access.sql": {
+      "name": "20270101090000 Staff Cover Access tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101091000_staff_household_periods.sql": {
+      "name": "20270101091000 Staff Household Periods tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101092000_staff_visit_history.sql": {
+      "name": "20270101092000 Staff Visit History tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101093000_staff_shift_plan.sql": {
+      "name": "20270101093000 Staff Shift Plan tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101094000_staff_shift_cover.sql": {
+      "name": "20270101094000 Staff Shift Cover tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101095000_staff_attendance_review.sql": {
+      "name": "20270101095000 Staff Attendance Review tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101100000_staff_month_close.sql": {
+      "name": "20270101100000 Staff Month Close tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101101000_vendor_shift_comparison.sql": {
+      "name": "20270101101000 Vendor Shift Comparison tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101104000_core_staff_alerts.sql": {
+      "name": "20270101104000 Core Staff Alerts tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101110000_service_request_rechecks.sql": {
+      "name": "20270101110000 Service Request Rechecks tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101111000_core_duty_reinspection.sql": {
+      "name": "20270101111000 Core Duty Reinspection tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270101120000_core_ci_schema_repairs.sql": {
+      "name": "20270101120000 Core Ci Schema Repairs tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102090000_notice_versions.sql": {
+      "name": "20270102090000 Notice Versions tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102091000_notice_acknowledgements.sql": {
+      "name": "20270102091000 Notice Acknowledgements tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102092000_notice_suggestions.sql": {
+      "name": "20270102092000 Notice Suggestions tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102092500_notice_suggestion_workflow.sql": {
+      "name": "20270102092500 Notice Suggestion Workflow tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102093000_poll_advisory_responses.sql": {
+      "name": "20270102093000 Poll Advisory Responses tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102094000_sos_contact_checks.sql": {
+      "name": "20270102094000 Sos Contact Checks tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102095000_core_communication_followup.sql": {
+      "name": "20270102095000 Core Communication Followup tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102100000_notice_communication_totals.sql": {
+      "name": "20270102100000 Notice Communication Totals tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    }
+  }
+}

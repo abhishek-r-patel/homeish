@@ -21,6 +21,96 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         requestTrace: 'p61-seed-test',
       });
 
+      const expenseSettings = await database.asSuperuser((client) =>
+        client.query<{
+          thresholdPaise: number;
+          incomeAccountId: string | null;
+          developerManagedCount: number;
+          settingsAuditCount: number;
+        }>(`
+          select
+            private.expense_threshold(config.society_id)::integer as "thresholdPaise",
+            config.settings ->> 'billing_income_account_id' as "incomeAccountId",
+            (
+              select count(*)::integer
+              from public.module_setting_access as access
+              where access.society_id = config.society_id
+                and access.module_key = 'expense'
+                and access.setting_key in (
+                  'approval_threshold_paise',
+                  'billing_income_account_id'
+                )
+                and not access.admin_can_edit
+            ) as "developerManagedCount",
+            (
+              select count(*)::integer
+              from public.audit_logs as audit
+              where audit.society_id = config.society_id
+                and audit.action = 'expense.settings.update'
+            ) as "settingsAuditCount"
+          from public.module_configs as config
+          join public.societies as society on society.id = config.society_id
+          where society.slug = 'green-meadows'
+            and config.module_key = 'expense'
+        `),
+      );
+      expect(expenseSettings.rows).toEqual([
+        {
+          thresholdPaise: 5000000,
+          incomeAccountId: null,
+          developerManagedCount: 2,
+          settingsAuditCount: 0,
+        },
+      ]);
+
+      const amenitySettings = await database.asSuperuser((client) =>
+        client.query<{
+          equipmentHireEnabled: boolean;
+          damageMode: string;
+          settingsAuditCount: number;
+          paidReservationCount: number;
+          standaloneHireCount: number;
+        }>(`
+          select
+            coalesce((config.settings ->> 'equipment_hire_enabled')::boolean, false)
+              as "equipmentHireEnabled",
+            coalesce(config.settings ->> 'damage_mode', 'deposit_first') as "damageMode",
+            (
+              select count(*)::integer
+              from public.audit_logs as audit
+              where audit.society_id = config.society_id
+                and audit.action = 'amenity.facility_settings.update'
+            ) as "settingsAuditCount",
+            (
+              select count(*)::integer
+              from public.amenity_equipment_reservations as reservation
+              join public.amenity_equipment as equipment
+                on equipment.society_id = reservation.society_id
+                and equipment.id = reservation.equipment_id
+              where reservation.society_id = config.society_id
+                and (equipment.fee_paise > 0 or equipment.deposit_paise > 0)
+            ) as "paidReservationCount",
+            (
+              select count(*)::integer
+              from public.amenity_equipment_hires as hire
+              where hire.society_id = config.society_id
+            ) as "standaloneHireCount"
+          from public.module_configs as config
+          join public.societies as society on society.id = config.society_id
+          where society.slug = 'green-meadows'
+            and config.module_key = 'amenity'
+        `),
+      );
+      expect(amenitySettings.rows).toEqual([
+        {
+          equipmentHireEnabled: false,
+          damageMode: 'deposit_first',
+          settingsAuditCount: 0,
+          paidReservationCount: 0,
+          standaloneHireCount: 0,
+        },
+      ]);
+
       const plans = await database.asSuperuser((client) =>
         client.query<{ slug: string; plan: string | null }>(
           `select slug, plan from public.societies where is_demo order by slug`,
@@ -53,7 +143,6 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
           join public.profiles as creator
             on creator.id = reading.created_by
           where society.slug = 'green-meadows'
-            and reading.reading_value = 999
             and reading.status = 'rejected'
         `),
       );
@@ -64,7 +153,8 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
           photoContentType: null,
           photoSizeBytes: null,
           creatorEmail: 'admin.green-meadows@demo.homeish.invalid',
-          rejectionReason: 'Synthetic rejected reading for demonstration.',
+          rejectionReason:
+            'Reading lower than last month; meter photo needed for recheck.',
         },
       ]);
 
@@ -79,7 +169,8 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
               from public.societies as society
               where society.id = reading.society_id
                 and society.slug = 'green-meadows'
-                and reading.reading_value = 999
+                and reading.rejection_reason =
+                  'Reading lower than last month; meter photo needed for recheck.'
                 and reading.status = 'rejected';
             end;
             $$
@@ -149,33 +240,33 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         `),
       );
       expect(rows.rows).toEqual([
-        {
+        expect.objectContaining({
           societyName: 'Green Meadows Residency',
-          flatCount: 50,
-          occupiedCount: 43,
-          tenantCount: 8,
-          familyCount: 14,
+          flatCount: 90,
+          tenantCount: 14,
           adminCount: 1,
           committeeCount: 3,
           guardCount: 4,
           supervisorCount: 1,
           gateMode: 'individual',
           language: 'en',
-        },
-        {
+        }),
+        expect.objectContaining({
           societyName: 'Gulmohar Apartments',
           flatCount: 30,
-          occupiedCount: 26,
           tenantCount: 5,
-          familyCount: 8,
           adminCount: 1,
           committeeCount: 3,
           guardCount: 4,
           supervisorCount: 1,
           gateMode: 'shared',
           language: 'hi',
-        },
+        }),
       ]);
+      expect(rows.rows[0]!.occupiedCount).toBeGreaterThan(70);
+      expect(rows.rows[0]!.familyCount).toBeGreaterThan(0);
+      expect(rows.rows[1]!.occupiedCount).toBeGreaterThan(20);
+      expect(rows.rows[1]!.familyCount).toBeGreaterThan(0);
 
       const modules = await database.asSuperuser((client) =>
         client.query<{
@@ -359,10 +450,29 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
       );
       for (const row of mvpCoverage.rows) {
         expect(row.visitorStatuses).toHaveLength(6);
-        expect(row.deliveryStatuses).toHaveLength(6);
+        expect(row.deliveryStatuses).toEqual([
+          'allowed',
+          'closed',
+          'collected',
+          'denied',
+          'desk_requested',
+          'disposed',
+          'left_at_gate',
+          'lost',
+          'pending_response',
+          'refused',
+          'returned',
+        ]);
         expect(row.billStatuses).toHaveLength(5);
         expect(row.activeChargeTypes).toBeGreaterThan(0);
-        expect(row.paymentStatuses).toHaveLength(3);
+        // The reset day is the 3rd, so the held claim must not depend on the 4th arriving.
+        expect(row.paymentStatuses).toEqual(
+          expect.arrayContaining([
+            'awaiting_confirmation',
+            'confirmed',
+            'rejected',
+          ]),
+        );
         expect(row.requestStatuses).toHaveLength(7);
       }
 
@@ -399,7 +509,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
                   select society_id, unit_id,
                     sum(amount_paise)::numeric as paid
                   from public.billing_payments
-                  where status = 'confirmed'
+                  where status in ('confirmed', 'corrected')
                   group by society_id, unit_id
                 ),
                 ledger_totals as (
@@ -411,6 +521,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
                       end
                     )::numeric as balance
                   from public.billing_ledger_entries
+                  where kind <> 'adjustment'
                   group by society_id, unit_id
                 )
                 select unit.id

@@ -21,6 +21,52 @@ check the Vercel function logs and developer health page after an alert. The
 daily run keys make a duplicate invocation safe. Verify the configured job
 after deployment with `vercel crons list --project beta-homeish --scope arp-dev`.
 
+`core.duties` is registered for every active society but is a no-op while
+Duties is off. When enabled, it recovers active dates, refreshes cover and the
+three optional sources, and sends one neutral IST-day summary per eligible
+person. A failed run keeps the durable cursor for continuation. Global
+retention removes expired `duty-files` before marking metadata deleted and
+separately purges expired/consumed Duty access grants; a claim held longer than
+ten minutes may be retried. Do not bypass a Storage failure or re-open expired
+proof.
+
+`delivery.custody` is registered for active societies and is a no-op until
+Delivery custody is activated for that society. It sends at most one overdue
+notice per held entry and recipient, expires helper windows and relies on the
+database version check for each later mutation. Global retention removes
+unattached or 30-day-expired `delivery-damage` objects before marking their
+metadata removed, then clears pickup names/details after one year. A Storage
+failure must leave the metadata retryable; never delete the metadata first.
+
+On beta/TestDB the P72 notice follow-up job is
+`notice.acknowledgement_followup`. It runs after scheduled notice publication,
+closes expired or 90-day requests, sends at most two neutral in-app reminders
+and keeps reminder markers atomically with each send. It does not re-send the
+original publish push. Global retention runs even while Notices is disabled:
+it removes acknowledgement identities 90 days after closure and private
+suggestions and answers three years after closure. A failed reminder or cleanup
+is retryable; do not recreate deleted recipient rows or extend access to a
+former occupant to recover them. SOS contact readiness does not affect existing
+tap-to-call contacts or alerts; a changed number invalidates its prior check.
+
+P73 fixed-plan work runs through normal AMC actions. No new daily job is used:
+unconfirmed contracts retain the legacy last-visit estimate, while confirmed
+plans derive outstanding rounds from immutable dates and effective stop
+decisions. A corrected report appends a retained revision and invalidates only
+linked decisions. Inspect failed service writes in the normal audit and error
+surfaces; do not move fixed dates manually, delete prior attempts or restore an
+old writer to bypass the fixed-plan state.
+
+`staff.followup` is registered for every active society and runs independently
+of Duties. On beta/TestDB it uses the existing Staff module switch. While
+Staff is enabled it extends the
+five-week schedule, expires ended helper arrangements, and sends deduplicated
+verification, coverage and workforce notices. Its retention branch still runs
+when Staff is disabled: it removes closed one-year helper facts, keeps
+open gate visits, and reduces signed attendance details to anonymous totals
+after two years. A failed run preserves its data for the next daily attempt;
+do not edit or replay the notices by hand.
+
 The health endpoint does not itself send alerts. Configure the external monitor
 to notify the on-call contact. Investigate a failure in the hosting logs and the
 developer health page; do not expose internal health details through the public
@@ -122,6 +168,25 @@ Beta email, 2026-11-11:
    escalation is not lost. Escalation email uses the same transactional email
    setup as the other alerts.
 
+#### Tenancy checks on beta/TestDB
+
+P79 adds `tenancy.transition_followups` after `tenancy.reminders`. It sends
+one in-app reminder on the local due date and one on day seven. Overdue work
+remains visible. If the assigned administrator is inactive, it becomes
+**Needs reassignment** and no notification is sent to that person. Diagnose by
+checking the action's due date, assignment, reminder milestones and the
+`tenancy_transition_move` or `tenancy_transition_case` notification link. Do not
+manually clear the item to restore the run; reassign it with a reason and date.
+
+P80 uses the existing Tenancy retention runner for private application and
+permit evidence. Open review or settlement holds files; refused or withdrawn
+application support is deleted after 30 days, issued application evidence and
+closed-permit evidence after their applicable one-year period. `tenancy_permit`
+notifications mean an owner was notified, not that the owner approved payment
+or consented to work. Diagnose permit admission from the Visitor entry and
+permit-pass state, never by converting a failed worker pass to an ordinary
+visitor approval.
+
 ### Demo data reset
 
 The public demo opened on 2026-12-08 (PRD D-97; [P61](./IMPLEMENTATION_PLAN.md#p61)). Both demos use the same seed, transactional reset, file cleanup, scheduler and developer controls, with separate databases. The TestDB backup, cleanup, migrations and 80-flat seed were completed, and integrity and hosted role sign-in checks passed before TestDB was paused. Full owner acceptance testing remains open.
@@ -165,7 +230,13 @@ cleanup completed once and will refuse a second run.
   `node scripts/demo-reset.mjs` through an allowed environment profile. The
   command is a dry run by default; add `--apply` only after reviewing the named
   target and reset date. Local and testdb are accepted. Hosted demo requires
-  `--confirm-demo`. Live and unknown databases are refused.
+  `--confirm-demo`. Live and unknown databases are refused. For testdb and the
+  hosted demo the command applies the reset through one direct PostgreSQL
+  transaction (pinned CA, project-matched database URL) with a 5-minute
+  statement limit; a timeout rolls back and keeps the old data. On networks that
+  inspect secure traffic, run it as `node --use-system-ca scripts/demo-reset.mjs`.
+  The scheduled `/api/jobs/demo-reset` call still uses the database function
+  route and its shorter limit.
 - **What a reset does.** It deletes every demo society's records and files,
   including normally permanent ones (DATABASE DBD-6), and signs out all demo
   sessions. It then rebuilds both societies with dates counted from the reset
@@ -190,27 +261,18 @@ cleanup completed once and will refuse a second run.
   - Open Error Logs and fix the cause, then use **Reset now**.
   - Do not delete the run key to force a scheduled retry; use **Reset now**
     instead.
-- **Opening the public demo** (P61.10; opened 2026-12-08 with owner approval
-  before full owner UAT):
-  1. Resume `homeish-demo`. The free plan keeps only two projects running;
-     since 2026-12-08 that is live and demo, and testdb is paused.
-  2. Apply migrations to `homeish-demo`.
-  3. Run the seed. If the demo societies already exist, the seed refuses;
-     run the reset instead.
-  4. Connect the `demo-homeish` Vercel project to Git (branch `main`) and add
-     its variables with `homeish-demo` values (DEPLOYMENT 5).
-  5. Check `demo-homeish.vercel.app`.
-
-  After go-live, testdb and `homeish-demo` cannot both be active on the free
-  plan. Plan any beta UAT for a time when the public demo can be paused, or
-  upgrade Supabase (a billing change only; no app settings change).
+- **Project availability.** See [deployment environments](./DEPLOYMENT.md#1-environments)
+  for the last verified TestDB state. If the current Supabase plan limits how
+  many projects can run, confirm availability in the dashboard and coordinate
+  any pause or resume with the owner before beta UAT. Plan upgrades are separate
+  billing decisions.
 
 - **Abuse.** Visitors can upload files to the demo. They are deleted at the
   next reset. If something harmful is uploaded before then, run **Reset now**.
 
 ## Database backups and restore
 
-The [live-readiness checks](./IMPLEMENTATION_PLAN.md#connected-readiness) apply independently of feature expansion. This runbook covers the operator's encrypted database copies. Neither a society's proposed [P86 export](./IMPLEMENTATION_PLAN.md#p86) nor a possible society-managed Drive vault replaces a tested database restore and separate recovery of Storage files.
+The [live-readiness checks](./IMPLEMENTATION_PLAN.md#connected-readiness) apply independently of feature expansion. This runbook covers the operator's encrypted database copies. Neither the local [P86 export](./IMPLEMENTATION_PLAN.md#completion-86) nor a possible society-managed Drive vault replaces a tested database restore and separate recovery of Storage files.
 
 Google Drive replaces the disabled R2 implementation. The encrypted
 homeish-testdb backup and disposable compatible restore drill passed in GitHub
@@ -581,6 +643,83 @@ npx vitest run --config vitest.integration.config.ts --silent=false tests/integr
 
 Without `PERF_SCALE=1` the file is skipped, so `npm run test:integration:local`
 stays fast. Rerun it after changing a list, dashboard or report function.
+
+## P71B inspection follow-up
+
+Daily Checks owns the source history. A failed initial point/day becomes one
+open issue; later Same Unresolved observations only append to that root. A
+missed expected time is an alert, not a failed result. Admins and housekeeping
+supervisors record rechecks; a failed recheck returns linked Duty work and a
+pass either closes a submitted simple Duty or unlocks the named reviewer.
+
+The existing daily runner calls `service_request_inspection_daily` after
+Staff follow-up. It sends one catch-up notice per missed point/day or waiting
+recheck and deduplicates retries. Inbox delivery is independent of personal
+push switches. Disabling Service Requests hides the source and pauses its Duty
+connection without closing an open issue or Duty. Re-enable and reconcile
+before editing linked work; never mark a waived or cancelled Duty as repaired.
+
+## Explainable maintenance diagnostics (P77)
+
+P77 is on beta/TestDB. It has no automatic bill job. Diagnose scheduled billing in
+the audit order approval → prepared schedule → communication → manual
+preview/generation. Query the migration-backed schedule review through the
+authorised Billing screen; do not read or repair private audience JSON directly.
+
+- A stale budget, changed comparison, changed unit scope, missing or invalid
+  communication, uncertain tenant occupancy or expired mapped rate blocks that
+  affected preview. It never silently uses the ordinary rate.
+- Saving, approval or transfer creates no bill. A bill-line link to one
+  `maintenance_unit_amounts` row proves the frozen amount used by an issued bill.
+- Returning one charge to the current setup does not alter another scheduled
+  charge. The return requires recorded communication and retains both adopted
+  and normal-rate snapshots.
+- For a discrepancy, reproduce with synthetic paise, compare the exact
+  numerator, denominator, fractional rank, funding gap and frozen source
+  versions. Do not edit issued bills or the append-only scenario evidence;
+  resolve through a new comparison, approval, transfer and communication.
+
+## Local operations and pending checks for P81–P89
+
+These are [local build and completion checks](./IMPLEMENTATION_PLAN.md#completion), not evidence of hosted jobs or authorisation to change access, retention or money. Verify the actual effect and retry behaviour separately from job registration. Record hosted observation only after an approved rollout.
+
+**P81 (verified locally, not hosted).** `core.committee_followups` uses existing daily claims and
+deduplicated in-app notices. Check quarterly custody and holder changes,
+unassigned gaps, due/+7/weekly exceptions and access reviews seven days before,
+on the end date and weekly overdue. Catch up the latest missed reminder, not
+a burst. Escalate unassigned work to admins. Never revoke roles by date.
+For a blocked release check source rights, revision, independent admin and
+seven-day expiry; revoke and reissue after review rather than forwarding files.
+
+**P82 (verified locally, not hosted).** Check the actual local slot, deposit state, stock, closures,
+lead time and current eligibility before diagnosing an absent availability
+alert. Release unpaid reservations only after an admin verifies and cancels.
+Reconcile the flat fee credit and external deposit return separately. Never
+deduct and fine for the same amount. Pause contested damage collection.
+An offer is not consent. Verify the booking household accepted the substitute
+at the original fee and deposit before counting it as allocated.
+
+**P83 (verified locally, not hosted).** Check coverage, site, units, corrections and meter resets before interpreting a discrepancy. `metering.seasonal_followups` reminds the current assignee on the due date and again at +7 once each; a lost assignment waits for admin reassignment and is not silently rerouted. Pause imports and new follow-ups after a failure, retaining confirmed records and existing utility billing. Never force a forecast, infer a charge or post a balancing amount. The daily job is shipped dark with Metering and only writes replay-safe in-app reminders.
+
+**P84 (verified locally, not hosted).** Trace confirmed Accounts shares, not promises or flat balances. On reversal flag the campaign for review. Reconcile cash, unpaid pledges, commitments, linked spend and actual refunds separately before issuing a replacement report. Never publish a final statement with an open venue, unresolved proof, open commitment or undisposed restricted balance. Cancellation closes unpaid intent only after explicit venue release; confirmed money stays available for the separately evidenced refund/disposition process.
+
+**P85 (verified locally, not hosted).** Missing sales declarations block percentage statements. Recheck the original month and rate on refunds; trace reversals to the current superseding organiser statement, never a flat. Keep organiser deposits external and separate from rent. Pause new enrolment or statement issue on a lock, source or Accounts failure; retain existing sessions, attendance, credits and proof. Review and explicitly cancel or move every future reservation before suspension, then notify affected households. Resume only after a fresh availability check. Resolve reasoned disputes without overwriting prior statements, and investigate any failure to carry payment or reversal history to the replacement.
+
+**P86 (verified locally, not hosted).** Record provider capacity and next review date, investigate deduplicated 80%/95% crossings and unknown ownership; never delete to meet a target. `core.privacy_followups` covers holds at 14/3 days, cases at days 7/21, expiry and quarterly drill prompts. `storage.inventory` writes one aggregate monthly snapshot. Confirm each hold separately and preserve its original start through the single 180-day extension limit. For society copies require the current active custodian, contact consent, protected destination, complete current inventory and every live SHA-256 checksum. A failed recheck blocks release. ZIP parts are bounded to 25 files and 25 MB before and after packaging. Receipt retries return the same result; partial or stale packages are never acknowledged.
+
+**P89 (verified locally, not hosted).** Confirm an owner-residence decision and active tenancy before resident history or sharing; a reported move-out immediately pauses access. Adult withdrawal and membership/occupancy changes revoke dependent shares and accepted adult-only visits. A primary tenant can delegate bounded off-site-owner sharing; delegation never grants timeline reads. Compare stable paged facts and same-local-day category/guard windows before relying on reports. Report retries return the exact stored audit rows. `gate.weekly_summary` sends only an opt-in private Monday link, while `gate.retention` expires old shares and removes ordinary detail after one year but keeps pending corrections. Stop reporting on a source mismatch; retain gate operations and repair evidence forward.
+
+**P88 (verified locally, not hosted).** Confirm adult and residence eligibility before Directory review. A pending protection immediately masks only the selected scope, and refusals never restore names before the seven-day private notice. Review `directory.followups` for annual reminders, overdue removals and the one-time phone-retirement notice. On mismatch suspend the affected listing while retaining the protection, ticket and operational access; never fall back to broad reads.
+
+**P87 (verified locally, not hosted).** Keep the society switch off until the source gate checks are approved. Verify effective pass choices, linked visits, timing-only prompts and verified desk eligibility at the point of action. Neither an extension nor a job retry renews access. Investigate `away.daily` failures without inferring admission, and never disclose trip details through gate reports or notices.
+
+**[Shared checks for P87–P89](./PRD.md#d-131) (verified locally for the shared contract).** Review unresolved owner links per flat in Unit 360. Verify the active link, effective dates and supporting reference before accepting an earlier start. Self-confirmation records its audit outcome and private notices to other admins and current occupants. A move-out report or dispute pauses affected rights at once, not on the next daily run. Resolve with evidence and notices even if there is only one admin. Recheck tenant access and require fresh sharing. Never treat a paused decision as vacancy, remove another occupant's rights or disclose evidence in support logs. A missing 18+ declaration belongs in Profile, not a Directory override.
+
+**P87 (verified job and retention contract).** Add day-before reminders for effective start and return, plus draft warnings. Deduplicate by household, recipient, boundary and revision. Skip outdated alerts after changes. Count 30 days from each occurrence's end or cancellation, or draft conversion, not the visit creation date. Retry failed cleanup without reactivating rights. Use reference IDs and aggregate failure counts for support; no travel lists, visit hours or vacancy details. Preserve normal checkout and receipt evidence. The current job deduplicates day-before start/end and draft-warning actions, expires grants, invalidates old reviews and purges invitations/visits/source decisions/occurrence rows in foreign-key-safe order. Re-enable of Visitor, Staff or Delivery never restores revoked Away permissions.
+
+**P88 (completion checks).** Apply [D-129](./PRD.md#d-129) only to directory cases. Resident reminders on days 1 and 14; day 30 assign unanswered annual reviews. Remind at 7 days and escalate within society at 21 after assignment, not to the platform developer. Check nominee expiry separately. Record insufficient evidence or failed nomination for 90-day follow-up. Never restore through a missed job, failed notice or open dispute. Recheck current protection before any release. Expire unrenewed manual occupancy confirmations at 90 days independent of job timing. The same runner deduplicates day-1/day-14 reminders, day-30 assignment, reviewer-loss replacement, +7 reminder and +21 escalation through private-case events. A delayed run sends overdue safe milestones once; a 21-day unanswered nomination retains protection and schedules 90-day recheck. Restoration retries return the previous authorised result only for the same selected scopes and client request.
+
+**P89 (completion checks).** Send opted-in current admins one private previous-week link on Monday using the daily job. No attachment. Deduplicate by admin, society and covered week. Recheck access at delivery and opening. Reconcile source and event counts without logging identities or codes. Pause unreliable comparisons or downloads; preserve source activity. Verify revoked delegations, retained evidence and cleanup across derived records. Correct by appending decisions, never by silently rewriting gate actions.
 
 ## Security re-check (P10.1)
 

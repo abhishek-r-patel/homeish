@@ -39,6 +39,14 @@ export {
   collectDeliveryAsGuardPrivileged,
   createDeliveryEntryPrivileged,
   overrideDeliveryPrivileged,
+  downloadDeliveryDamagePrivileged,
+  issueDeliveryDamageUploadPrivileged,
+  runDeliveryCustodyPrivileged,
+  verifyDeliveryDamageUploadPrivileged,
+  completeDeliveryDamageRetention,
+  listDeliveryDamageRetentionFiles,
+  runDeliveryCustodyDailyTaskPrivileged,
+  runDeliveryRetentionPrivileged,
 } from './delivery';
 export {
   runBillingDailyTaskPrivileged,
@@ -63,6 +71,7 @@ export { runUserErasurePrivileged } from './user-erasure';
 export {
   runServiceRequestAutoClosePrivileged,
   runServiceRequestEscalationPrivileged,
+  runServiceRequestRepairRemindersPrivileged,
 } from './service-requests';
 export { runInventoryRemindersPrivileged } from './housekeeping';
 export type { TransactionalEmail } from '../notifications/email';
@@ -72,11 +81,31 @@ export {
   attestTenancyCertificatePrivileged,
   attestTenancyNocPrivileged,
   runTenancyRemindersPrivileged,
+  runTenancyTransitionRemindersPrivileged,
 } from './tenancy';
 export { runPollReconcilePrivileged, runPollRetentionPrivileged } from './poll';
 export { runMeetingActionRemindersPrivileged } from './meeting';
+export { downloadDutyProofPrivileged } from './duty-files';
+export { runDutiesDailyTaskPrivileged } from './duties';
+export { sendNotificationPushesForRequest } from './notification-delivery';
+export { runStaffFollowupDailyTaskPrivileged } from './staff-followup';
+export { runCommitteeFollowupDailyTaskPrivileged } from './committee';
 export { runEventRemindersPrivileged } from './event';
-export { runNoticeScheduledPublishPrivileged } from './communication';
+export { runMeteringSeasonalRemindersPrivileged } from './metering';
+export {
+  runGateRetentionPrivileged,
+  runGateWeeklySummaryPrivileged,
+} from './gate-activity';
+export { runDirectoryFollowupsPrivileged } from './directory';
+export { runAwayDailyPrivileged } from './away';
+export {
+  runPrivacyFollowupsPrivileged,
+  runStorageInventoryPrivileged,
+} from './storage-inventory';
+export {
+  runNoticeAcknowledgementFollowupPrivileged,
+  runNoticeScheduledPublishPrivileged,
+} from './communication';
 export { runDocumentExpiryRemindersPrivileged } from './document';
 export {
   runMajorWorksAuditRemindersPrivileged,

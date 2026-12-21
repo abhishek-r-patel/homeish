@@ -126,8 +126,29 @@ export const billingEstimateInputSchema = z
       )
       .max(100),
     months: z.number().int().min(1).max(12).default(1),
+    unitId: z.uuid().nullable().default(null),
+    periodStart: z.iso
+      .date()
+      .refine((value) => value.endsWith('-01'))
+      .nullable()
+      .default(null),
   })
-  .strict();
+  .strict()
+  .superRefine((value, context) => {
+    if ((value.unitId === null) !== (value.periodStart === null)) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Choose a flat and billing month together.',
+      });
+    }
+    if (value.unitId !== null && value.months !== 1) {
+      context.addIssue({
+        code: 'custom',
+        path: ['months'],
+        message: 'A dated adopted-rate estimate covers one month.',
+      });
+    }
+  });
 
 export const billingEstimateSchema = z.object({
   area_sqft: z.string(),
@@ -240,3 +261,93 @@ export const billingLedgerEntrySchema = z.object({
 export type BillingEstimate = z.infer<typeof billingEstimateSchema>;
 export type BillingPreviewInput = z.input<typeof billingPreviewInputSchema>;
 export type BillingPreview = z.infer<typeof billingPreviewSchema>;
+
+export const maintenanceScheduleReviewSchema = z.array(
+  z.object({
+    id: z.uuid(),
+    scenario_version_id: z.uuid(),
+    scenario_name: z.string(),
+    revision: z.number().int().positive(),
+    charge_type_id: z.uuid(),
+    charge_name: z.string(),
+    covered_months: z.array(z.iso.date()).min(1).max(12),
+    status: z.enum(['prepared', 'active', 'superseded', 'returned']),
+    approved_on: z.iso.date(),
+    approval_reference: z.string(),
+    channel: z.enum(['in_app', 'external']).nullable(),
+    announced_on: z.iso.date().nullable(),
+    communication_reference: z.string().nullable(),
+    affected_unit_count: z.number().int().positive().nullable(),
+    budget_stale: z.boolean(),
+  }),
+);
+export type MaintenanceScheduleReview = z.infer<
+  typeof maintenanceScheduleReviewSchema
+>;
+
+export const maintenanceSchedulePrepareInputSchema = z
+  .object({
+    versionId: z.uuid(),
+    mappings: z
+      .array(
+        z.object({
+          chargeTypeId: z.uuid(),
+          months: z.array(z.iso.date()).min(1).max(12),
+        }),
+      )
+      .min(1)
+      .max(100),
+    clientRequestId: z.uuid(),
+  })
+  .strict();
+
+export const maintenanceScheduleCommunicationInputSchema = z
+  .object({
+    versionId: z.uuid(),
+    channel: z.enum(['in_app', 'external']),
+    announcedOn: z.iso.date(),
+    reference: z.string().trim().max(200),
+    clientRequestId: z.uuid(),
+  })
+  .strict()
+  .superRefine((value, context) => {
+    if (value.channel === 'external' && value.reference.length < 2) {
+      context.addIssue({
+        code: 'custom',
+        path: ['reference'],
+        message: 'Enter the short outside communication reference.',
+      });
+    }
+  });
+
+export const maintenanceScheduleReturnInputSchema = z
+  .object({
+    versionId: z.uuid(),
+    chargeTypeId: z.uuid(),
+    channel: z.enum(['in_app', 'external']),
+    communicatedOn: z.iso.date(),
+    reference: z.string().trim().min(2).max(200),
+    clientRequestId: z.uuid(),
+  })
+  .strict();
+
+export const billingMaintenanceBreakdownSchema = z.array(
+  z.object({
+    bill_line_id: z.uuid(),
+    charge_type_id: z.uuid(),
+    charge_name: z.string(),
+    month_start: z.iso.date(),
+    basis: z.enum(['equal', 'area', 'mixed', 'custom', 'percent_of_charge']),
+    amount_paise: z.string().regex(/^\d+$/),
+    area_sqft: z.string().nullable(),
+    exact_numerator: z.string().regex(/^\d+$/),
+    exact_denominator: z.string().regex(/^[1-9]\d*$/),
+    balancing_adjustment_paise: z.number().int(),
+    exempt: z.boolean(),
+    exemption_funding_paise: z.string().regex(/^\d+$/),
+    provisional: z.boolean(),
+    occupancy: z.enum(['owner', 'tenant', 'vacant']),
+    approval_reference: z.string(),
+    approval_on: z.iso.date(),
+  }),
+);

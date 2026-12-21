@@ -15,6 +15,7 @@ import {
   inventoryReportRangeSchema,
   inventoryTransactionSchema,
   stockTransactionInputSchema,
+  repairStockChoiceSchema,
 } from '../schemas/validation';
 
 async function inventoryContext(write = false, requestId = createRequestId()) {
@@ -37,6 +38,13 @@ export async function getInventoryWorkspace() {
     z.array(inventoryItemSchema),
     'Could not load the inventory.',
   );
+  const repairChoicesResult = callModuleRpc(
+    context,
+    'request_repair_stock_choices',
+    { p_society_id: societyId },
+    z.array(repairStockChoiceSchema),
+    'Could not load society-funded repair choices.',
+  );
   const { data, error } = await context.db
     .from('societies')
     .select('timezone')
@@ -58,6 +66,7 @@ export async function getInventoryWorkspace() {
   return {
     items,
     today,
+    repairChoices: await repairChoicesResult,
     canManage: context.roles.some(
       (role) => role === 'admin' || role === 'hk_supervisor',
     ),

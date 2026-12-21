@@ -42,6 +42,7 @@ describe('retention privileged task', () => {
       .mockResolvedValueOnce([
         { bucket: 'patrol-photos', path: 'society/incidents/old.jpg' },
       ])
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce({})
       .mockResolvedValueOnce({ staffAttendanceDeleted: 0 })
       .mockResolvedValueOnce({
@@ -70,7 +71,12 @@ describe('retention privileged task', () => {
         repliesDeleted: 2,
       })
       .mockResolvedValueOnce({ contactLogsDeleted: 3 })
-      .mockResolvedValueOnce(2);
+      .mockResolvedValueOnce(0)
+      .mockResolvedValueOnce(2)
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce({ purged: true })
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce({ access_deleted: 0, read_deleted: 0 });
   });
 
   it('deduplicates and removes listed files before the database purge', async () => {
@@ -114,6 +120,7 @@ describe('retention privileged task', () => {
       'parking_retention_files_list',
       'document_retention_files_list',
       'patrol_retention_files_list',
+      'preservation_active_files_get',
       'housekeeping_retention_run',
       'staff_retention_run',
       'directory_retention_run',
@@ -125,13 +132,20 @@ describe('retention privileged task', () => {
       'community_retention_files_list',
       'community_retention_run',
       'communication_retention_run',
+      'notice_suggestion_retention_run',
       'unit_vacancy_retention_run',
+      'delivery_damage_retention_files_list',
+      'delivery_retention_run',
+      'duties_file_retention_list',
+      'duties_access_retention_run',
+      'request_repair_retention_run',
     ]);
   });
 
   it('rejects malformed contact log purge counts', async () => {
     mocks.invokeUntypedRpc
       .mockReset()
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
@@ -190,6 +204,7 @@ describe('retention privileged task', () => {
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce({})
       .mockResolvedValueOnce({ staffAttendanceDeleted: 0 })
       .mockResolvedValueOnce({
@@ -214,6 +229,7 @@ describe('retention privileged task', () => {
   it('rejects vendor file lists that name another bucket', async () => {
     mocks.invokeUntypedRpc.mockReset();
     mocks.invokeUntypedRpc
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
@@ -247,6 +263,7 @@ describe('retention privileged task', () => {
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce({})
       .mockResolvedValueOnce({ staffAttendanceDeleted: 0 })
       .mockResolvedValueOnce({
@@ -274,6 +291,7 @@ describe('retention privileged task', () => {
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce({})
       .mockResolvedValueOnce({ staffAttendanceDeleted: 'unknown' });
 
@@ -285,6 +303,7 @@ describe('retention privileged task', () => {
   it('fails when directory retention returns malformed purge counts', async () => {
     mocks.invokeUntypedRpc.mockReset();
     mocks.invokeUntypedRpc
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
@@ -316,6 +335,7 @@ describe('retention privileged task', () => {
       'parking_retention_files_list',
       'document_retention_files_list',
       'patrol_retention_files_list',
+      'preservation_active_files_get',
     ]);
   });
 
@@ -333,12 +353,14 @@ describe('retention privileged task', () => {
       'parking_retention_files_list',
       'document_retention_files_list',
       'patrol_retention_files_list',
+      'preservation_active_files_get',
     ]);
   });
 
   it('rejects malformed tenancy purge counts instead of reporting retention success', async () => {
     mocks.invokeUntypedRpc
       .mockReset()
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
@@ -368,6 +390,7 @@ describe('retention privileged task', () => {
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce({})
       .mockResolvedValueOnce({ staffAttendanceDeleted: 0 })
       .mockResolvedValueOnce({
@@ -385,6 +408,7 @@ describe('retention privileged task', () => {
   it('rejects malformed patrol photo purge counts', async () => {
     mocks.invokeUntypedRpc
       .mockReset()
+      .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])
       .mockResolvedValueOnce([])

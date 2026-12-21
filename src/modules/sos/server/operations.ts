@@ -14,7 +14,9 @@ import {
   sosAlertInputSchema,
   sosCloseInputSchema,
   sosContactArchiveInputSchema,
+  sosContactCheckInputSchema,
   sosContactInputSchema,
+  sosContactReadinessSchema,
   sosPageInputSchema,
   sosRaiseInputSchema,
   sosSettingsInputSchema,
@@ -77,7 +79,7 @@ async function withSosLimits<T>(operation: () => Promise<T>): Promise<T> {
 export async function getSosWorkspace(input: unknown = {}) {
   const { context, societyId } = await getContext('sos:list');
   const page = parseModuleInput(sosPageInputSchema, input);
-  const [workspace, canEditSettings] = await Promise.all([
+  const [workspace, canEditSettings, readiness] = await Promise.all([
     callModuleRpc(
       context,
       'sos_workspace',
@@ -86,8 +88,27 @@ export async function getSosWorkspace(input: unknown = {}) {
       'Could not load emergency alerts. Refresh and retry, or call an emergency number.',
     ),
     canAdminEditAllModuleSettings('sos', context),
+    callModuleRpc(
+      context,
+      'sos_contact_readiness_get',
+      { p_society_id: societyId },
+      sosContactReadinessSchema,
+      'Could not load emergency contact readiness. The phone contacts remain available.',
+    ),
   ]);
-  return { ...workspace, can_edit_settings: canEditSettings };
+  const readinessByContact = new Map(
+    readiness.contacts.map((contact) => [contact.id, contact]),
+  );
+  return {
+    ...workspace,
+    contacts: workspace.contacts.map((contact) => ({
+      ...contact,
+      ...readinessByContact.get(contact.id),
+    })),
+    fallback_readiness: readiness.fallback,
+    readiness_history: readiness.history,
+    can_edit_settings: canEditSettings,
+  };
 }
 
 export async function raiseSos(input: unknown, requestId: string) {
@@ -235,10 +256,42 @@ export async function saveSosContact(input: unknown, requestId: string) {
       p_label: values.label,
       p_phone: values.phone,
       p_sort_order: values.sortOrder,
+      p_expected_revision: values.expectedRevision,
       p_request_id: context.requestId,
     },
     z.uuid(),
     'Could not save the contact. Use a short name and a phone number with digits, spaces or hyphens.',
+  );
+}
+
+export async function recordSosContactCheck(input: unknown, requestId: string) {
+  const { context, societyId } = await getContext(
+    'sos:manage',
+    true,
+    requestId,
+  );
+  const values = parseModuleInput(sosContactCheckInputSchema, input);
+  return callModuleRpc(
+    context,
+    'sos_contact_check_record',
+    {
+      p_society_id: societyId,
+      p_contact_id: values.contactId,
+      p_expected_revision: values.expectedRevision,
+      p_checked_on: values.checkedOn,
+      p_result: values.result,
+      p_private_note: values.privateNote,
+      p_request_id: context.requestId,
+    },
+    z.object({
+      id: z.uuid(),
+      contact_id: z.uuid().nullable(),
+      target_type: z.enum(['contact', 'fallback']),
+      checked_on: z.iso.date(),
+      result: z.enum(['passed', 'needs_attention']),
+      readiness: z.enum(['passed', 'needs_attention']),
+    }),
+    'Could not save the readiness check. Review the current contact or fallback procedure and retry.',
   );
 }
 

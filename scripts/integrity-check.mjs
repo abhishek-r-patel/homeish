@@ -56,7 +56,8 @@ const CHECKS = [
       payment_totals AS (
         SELECT society_id, unit_id, sum(amount_paise)::numeric AS paid
         FROM public.billing_payments
-        WHERE status = 'confirmed'
+        -- A corrected payment keeps its ledger credit; a debit adjustment reverses it.
+        WHERE status IN ('confirmed', 'corrected')
         GROUP BY society_id, unit_id
       ),
       adjustment_totals AS (

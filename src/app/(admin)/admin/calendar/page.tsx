@@ -1,6 +1,12 @@
 // Show the society work calendar from existing meetings, events, bookings and dues.
 import { SocietyCalendar } from '@/components/home/society-calendar';
 import { getWorkspaceCalendar } from '@/core/home/workspace-discovery';
+import { getDutyCalendar } from '@/core/duties/operations';
+import { Banner } from '@/components/ui/feedback';
+import { logUnexpectedError } from '@/core/logging/error-logger';
+import { createRequestId } from '@/core/errors';
+import { getRequestLocale } from '@/core/i18n/request-locale';
+import { translateMessage } from '@/core/i18n/messages';
 
 export const metadata = {
   title: 'Calendar | Homeish',
@@ -23,5 +29,36 @@ export default async function AdminCalendarPage({
     from: new Date(Date.UTC(year!, monthNumber! - 1, 1)).toISOString(),
     to: new Date(Date.UTC(year!, monthNumber!, 1)).toISOString(),
   });
-  return <SocietyCalendar items={items} month={month} />;
+  const fromDay = `${month}-01`;
+  const throughDay = new Date(Date.UTC(year!, monthNumber!, 0))
+    .toISOString()
+    .slice(0, 10);
+  let duties: Awaited<ReturnType<typeof getDutyCalendar>> = [];
+  let dutyError: string | null = null;
+  try {
+    duties = await getDutyCalendar(fromDay, throughDay);
+  } catch (error) {
+    const requestId = createRequestId();
+    dutyError = await logUnexpectedError(error, {
+      requestId,
+      route: '/admin/calendar',
+      source: 'server',
+      moduleKey: 'core',
+    });
+  }
+  const locale = await getRequestLocale();
+  return (
+    <section className="grid gap-space-4">
+      {dutyError ? (
+        <Banner tone="danger">
+          {translateMessage(
+            locale,
+            'The Duties feed is unavailable. Other calendar dates are still shown.',
+          )}{' '}
+          {dutyError}
+        </Banner>
+      ) : null}
+      <SocietyCalendar items={[...items, ...duties]} month={month} />
+    </section>
+  );
 }

@@ -1,0 +1,36 @@
+{
+  "files": {
+    "src/app/(resident)/amenities/actions.ts": {
+      "name": "Amenities actions",
+      "description": "Run re-authorized amenity definition, booking and cancellation server actions."
+    },
+    "src/app/(resident)/away/actions.ts": {
+      "name": "Actions",
+      "description": "Save private Away schedules, caretakers and exact visit responses."
+    },
+    "src/app/(resident)/away/page.tsx": {
+      "name": "Away page",
+      "description": "Review one private flat's finite Away schedules and exact caretakers."
+    },
+    "src/app/(resident)/deliveries/actions.ts": {
+      "name": "Deliveries actions",
+      "description": "Handle resident delivery decisions, collection, preferences and expected deliveries."
+    },
+    "src/app/(resident)/events/server-actions.ts": {
+      "name": "Server actions",
+      "description": "Expose the resident's per-home event RSVP update."
+    },
+    "src/app/(resident)/gate-activity/actions.ts": {
+      "name": "Actions",
+      "description": "Save the resident's bounded gate flags and flat-history sharing."
+    },
+    "src/app/(resident)/gate-activity/page.tsx": {
+      "name": "Gate activity page",
+      "description": "Show one resident's eligible flat gate activity and bounded family sharing."
+    },
+    "src/app/(resident)/metering/actions.ts": {
+      "name": "Metering actions",
+      "description": "Run Utility Metering mutations through current-role operations and the shared action envelope."
+    }
+  }
+}
