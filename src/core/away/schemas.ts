@@ -66,6 +66,152 @@ export const awayScheduleInputSchema = z
   })
   .strict();
 
+export const awayScheduleReviewInputSchema = z
+  .object({
+    unitId: uuid,
+    periods: z.array(awayPeriodInputSchema).min(1).max(400),
+  })
+  .strict();
+
+export const awayScheduleReviewSchema = z
+  .object({
+    periods: z.array(awayPeriodInputSchema).min(1).max(400),
+    existingPeriods: z.array(
+      z.object({
+        id: uuid,
+        startsAt: timestamp,
+        endsAt: timestamp,
+        version: version.refine((value) => value > 0),
+      }),
+    ),
+    continuousDays: z.number().nonnegative(),
+    proposedDays: z.number().nonnegative(),
+    requiresExtension: z.boolean(),
+    current: z.boolean(),
+    nextStart: timestamp.nullable(),
+    sources: z
+      .object({
+        visitorPasses: z.number().int().nonnegative(),
+        frequentVisitors: z.number().int().nonnegative(),
+        pendingDeliveries: z.number().int().nonnegative(),
+      })
+      .strict(),
+    sourceOptions: z
+      .object({
+        visitorPasses: z.array(
+          z.object({
+            id: uuid,
+            name: z.string(),
+            startsAt: timestamp,
+            endsAt: timestamp,
+          }),
+        ),
+        frequentVisitors: z.array(
+          z.object({
+            id: uuid,
+            name: z.string(),
+          }),
+        ),
+        workerPasses: z.array(
+          z.object({
+            id: uuid,
+            name: z.string(),
+            startsAt: timestamp,
+            endsAt: timestamp,
+          }),
+        ),
+        pendingDeliveries: z.array(
+          z.object({
+            id: uuid,
+            name: z.string(),
+            deliveryType: z.string(),
+            respondBy: timestamp,
+          }),
+        ),
+      })
+      .strict(),
+    sourceVersions: z.record(z.string(), z.unknown()),
+    fingerprint: z.string().regex(/^[0-9a-f]{32}$/),
+  })
+  .strict();
+
+export const awayReviewedScheduleInputSchema = awayScheduleInputSchema
+  .omit({ clientRequestId: true })
+  .extend({
+    reviewPurpose: z.enum(['new', 'extension', 'reconfirm', 'start_now']),
+    previewFingerprint: z.string().regex(/^[0-9a-f]{32}$/),
+    nobodyHomeConfirmed: z.boolean().refine((value) => value),
+    clientRequestId: uuid,
+    sourceDecisions: z
+      .array(
+        z
+          .object({
+            sourceKind: z.enum([
+              'visitor_pass',
+              'frequent_visitor',
+              'worker_pass',
+              'delivery',
+              'module',
+            ]),
+            sourceId: uuid.nullable(),
+            decision: z.enum([
+              'keep',
+              'cancel',
+              'block',
+              'wait',
+              'return',
+              'desk',
+              'allowed',
+            ]),
+            startsAt: timestamp,
+            endsAt: timestamp,
+          })
+          .strict(),
+      )
+      .max(500)
+      .default([]),
+  })
+  .strict();
+
+export const awayScheduleEditInputSchema = z
+  .object({
+    scheduleId: uuid,
+    periodIds: z.array(uuid).min(1).max(400),
+    periods: z.array(awayPeriodInputSchema).min(1).max(400),
+    previewFingerprint: z.string().regex(/^[0-9a-f]{32}$/),
+    expectedVersion: version.refine((value) => value > 0),
+    clientRequestId: uuid,
+  })
+  .strict()
+  .refine(
+    ({ periodIds }) => new Set(periodIds).size === periodIds.length,
+    'Choose each Away occurrence only once.',
+  );
+
+export const awayFlatReturnReviewSchema = z
+  .object({
+    currentPeriods: z.array(
+      z.object({
+        id: uuid,
+        scheduleId: uuid,
+        startsAt: timestamp,
+        endsAt: timestamp,
+        version: version.refine((value) => value > 0),
+      }),
+    ),
+    nextStart: timestamp.nullable(),
+    fingerprint: z.string().regex(/^[0-9a-f]{32}$/),
+  })
+  .strict();
+
+export const awayFlatReturnInputSchema = z
+  .object({
+    unitId: uuid,
+    skipFuture: z.boolean(),
+    previewFingerprint: z.string().regex(/^[0-9a-f]{32}$/),
+  })
+  .strict();
+
 export const awayCancelInputSchema = z
   .object({
     scheduleId: uuid,
@@ -115,6 +261,7 @@ export const awayVisitInputSchema = z
     startsAt: timestamp,
     endsAt: timestamp,
     clientRequestId: uuid,
+    agreementConfirmed: z.boolean().default(false),
   })
   .strict()
   .refine(({ startsAt, endsAt }) => Date.parse(endsAt) > Date.parse(startsAt))
@@ -126,7 +273,9 @@ export const awayVisitInputSchema = z
     ].filter(Boolean).length;
     if (
       input.visitKind === 'helper' &&
-      (input.targetStaffId === null || targetCount !== 1)
+      (input.targetStaffId === null ||
+        targetCount !== 1 ||
+        !input.agreementConfirmed)
     ) {
       context.addIssue({
         code: 'custom',
@@ -144,7 +293,9 @@ export const awayVisitInputSchema = z
     }
     if (
       input.visitKind === 'outside' &&
-      (input.preapprovalId === null || targetCount !== 1)
+      (input.preapprovalId === null ||
+        targetCount !== 1 ||
+        !input.agreementConfirmed)
     ) {
       context.addIssue({
         code: 'custom',
@@ -152,6 +303,39 @@ export const awayVisitInputSchema = z
       });
     }
   });
+
+export const awayVisitBatchInputSchema = z
+  .object({
+    scheduleId: uuid,
+    visitKind: z.enum(['helper', 'neighbour', 'outside']),
+    targetMembershipId: uuid.nullable(),
+    targetStaffId: uuid.nullable(),
+    preapprovalId: uuid.nullable(),
+    windows: z
+      .array(
+        z
+          .object({
+            periodId: uuid,
+            startsAt: timestamp,
+            endsAt: timestamp,
+            earlyMinutes: z.union([z.literal(0), z.literal(5)]).default(0),
+            agreementConfirmed: z.boolean().default(false),
+          })
+          .strict()
+          .refine(
+            ({ startsAt, endsAt }) => Date.parse(endsAt) > Date.parse(startsAt),
+          ),
+      )
+      .min(1)
+      .max(100),
+    batchClientRequestId: uuid,
+  })
+  .strict()
+  .refine(
+    ({ windows }) =>
+      new Set(windows.map(({ periodId }) => periodId)).size === windows.length,
+    'Choose each Away date only once.',
+  );
 
 export const awayVisitRespondInputSchema = z
   .object({
@@ -190,7 +374,44 @@ export const awayInvitationInputSchema = z
   .object({ visitId: uuid, tokenHash: z.string().regex(/^[0-9a-f]{64}$/) })
   .strict();
 
+export const awayNeighbourInvitationInputSchema = z
+  .object({
+    scheduleId: uuid,
+    periodId: uuid,
+    startsAt: timestamp,
+    endsAt: timestamp,
+    tokenHash: z.string().regex(/^[0-9a-f]{64}$/),
+    clientRequestId: uuid,
+  })
+  .strict()
+  .refine(({ startsAt, endsAt }) => Date.parse(endsAt) > Date.parse(startsAt));
+
+export const awayNeighbourClaimInputSchema = z
+  .object({ tokenHash: z.string().regex(/^[0-9a-f]{64}$/) })
+  .strict();
+
+export const awayNeighbourInvitationConfirmInputSchema = z
+  .object({
+    invitationId: uuid,
+    expectedVersion: version.refine((value) => value > 0),
+  })
+  .strict();
+
+export const awayNeighbourInvitationSchema = z
+  .object({
+    id: uuid,
+    recipientName: z.string().nullable(),
+    recipientUnit: z.string().nullable(),
+    startsAt: timestamp,
+    endsAt: timestamp,
+    expiresAt: timestamp,
+    status: z.enum(['invited', 'claimed', 'confirmed']),
+    version: version.refine((value) => value > 0),
+  })
+  .strict();
+
 export type AwaySchedule = z.infer<typeof awayScheduleSchema>;
+export type AwayScheduleReview = z.infer<typeof awayScheduleReviewSchema>;
 export type AwayVisit = z.infer<typeof awayVisitSchema>;
 export const awayVisitCandidatesSchema = z
   .object({

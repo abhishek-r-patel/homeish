@@ -23,17 +23,37 @@ describe('away boundaries', () => {
   });
 
   it('rejects an occurrence set over 90 continuous days', () => {
+    const first = previewAwaySchedule({
+      startDate: '2027-01-01',
+      endDate: '2027-02-14',
+      startsTime: '09:00',
+      endsTime: '09:00',
+      timeZone: 'UTC',
+      repeatKind: 'once',
+    });
     expect(() =>
       previewAwaySchedule({
-        startDate: '2027-01-01',
-        endDate: '2027-01-01',
+        startDate: '2027-02-14',
+        endDate: '2027-04-02',
         startsTime: '09:00',
-        endsTime: '10:00',
-        timeZone: 'Asia/Kolkata',
-        repeatKind: 'custom',
-        customDates: ['2027-01-01', '2027-04-02'],
+        endsTime: '09:00',
+        timeZone: 'UTC',
+        repeatKind: 'once',
+        existingPeriods: first.periods,
       }),
-    ).not.toThrow();
+    ).toThrow(/90 continuous days/);
+    expect(
+      previewAwaySchedule({
+        startDate: '2027-02-14',
+        endDate: '2027-04-02',
+        startsTime: '09:00',
+        endsTime: '09:00',
+        timeZone: 'UTC',
+        repeatKind: 'once',
+        existingPeriods: first.periods,
+        allowExtension: true,
+      }).continuousDays,
+    ).toBeGreaterThan(90);
     expect(
       awayScheduleInputSchema.safeParse({
         unitId: ID,
@@ -47,6 +67,37 @@ describe('away boundaries', () => {
         clientRequestId: ID,
       }).success,
     ).toBe(false);
+  });
+
+  it('previews multi-day once and explicit ordinal monthly weekdays', () => {
+    const once = previewAwaySchedule({
+      startDate: '2027-04-01',
+      endDate: '2027-04-03',
+      startsTime: '09:00',
+      endsTime: '18:00',
+      timeZone: 'Asia/Kolkata',
+      repeatKind: 'once',
+    });
+    expect(once.periods).toHaveLength(1);
+    expect(once.periods[0]?.startsAt).toContain('2027-04-01');
+    expect(once.periods[0]?.endsAt).toContain('2027-04-03');
+    const monthly = previewAwaySchedule({
+      startDate: '2027-01-01',
+      endDate: '2027-06-30',
+      startsTime: '09:00',
+      endsTime: '10:00',
+      timeZone: 'Asia/Kolkata',
+      repeatKind: 'monthly',
+      monthlyMode: 'ordinal',
+      monthlyOrdinal: 2,
+      monthlyWeekday: 6,
+    });
+    expect(
+      monthly.periods.every(
+        ({ startsAt }) => new Date(startsAt).getUTCDay() === 6,
+      ),
+    ).toBe(true);
+    expect(monthly.periods).toHaveLength(6);
   });
 
   it('requires exactly one target for the selected Away visit kind', () => {
@@ -63,5 +114,33 @@ describe('away boundaries', () => {
         clientRequestId: ID,
       }).success,
     ).toBe(false);
+    expect(
+      awayVisitInputSchema.safeParse({
+        scheduleId: ID,
+        periodId: ID,
+        visitKind: 'helper',
+        targetMembershipId: null,
+        targetStaffId: ID,
+        preapprovalId: null,
+        startsAt: '2027-01-01T10:00:00+05:30',
+        endsAt: '2027-01-01T11:00:00+05:30',
+        agreementConfirmed: false,
+        clientRequestId: ID,
+      }).success,
+    ).toBe(false);
+    expect(
+      awayVisitInputSchema.safeParse({
+        scheduleId: ID,
+        periodId: ID,
+        visitKind: 'helper',
+        targetMembershipId: null,
+        targetStaffId: ID,
+        preapprovalId: null,
+        startsAt: '2027-01-01T10:00:00+05:30',
+        endsAt: '2027-01-01T11:00:00+05:30',
+        agreementConfirmed: true,
+        clientRequestId: ID,
+      }).success,
+    ).toBe(true);
   });
 });

@@ -17,6 +17,12 @@ export const deliveryInputSchema = z
   .strict();
 
 export const decisionSchema = z.enum(['allowed', 'left_at_gate', 'denied']);
+export const awayDeliveryDecisionSchema = z.enum([
+  'allowed',
+  'wait',
+  'desk',
+  'return',
+]);
 export const overrideDecisionSchema = z.enum([
   'allowed',
   'left_at_gate',

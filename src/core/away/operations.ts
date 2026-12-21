@@ -13,6 +13,12 @@ import {
   awayScheduleSchema,
   awaySettingInputSchema,
   awaySettingSchema,
+  awayScheduleReviewInputSchema,
+  awayScheduleReviewSchema,
+  awayReviewedScheduleInputSchema,
+  awayScheduleEditInputSchema,
+  awayFlatReturnReviewSchema,
+  awayFlatReturnInputSchema,
 } from './schemas';
 
 export async function awayContext(
@@ -105,6 +111,127 @@ export async function saveAwaySchedule(input: unknown, requestId: string) {
   );
 }
 
+export async function reviewAwaySchedule(input: unknown) {
+  const access = await awayContext('away:own');
+  const review = parseModuleInput(awayScheduleReviewInputSchema, input);
+  return callModuleRpc(
+    access.context,
+    'away_schedule_review',
+    {
+      p_society_id: access.societyId,
+      p_unit_id: review.unitId,
+      p_periods: review.periods,
+    },
+    awayScheduleReviewSchema,
+    'Could not review the exact Away coverage.',
+  );
+}
+
+export async function saveReviewedAwaySchedule(
+  input: unknown,
+  requestId: string,
+) {
+  const access = await awayContext('away:own', requestId, true);
+  const schedule = parseModuleInput(awayReviewedScheduleInputSchema, input);
+  return callModuleRpc(
+    access.context,
+    'away_schedule_save_reviewed',
+    {
+      p_society_id: access.societyId,
+      p_unit_id: schedule.unitId,
+      p_repeat_kind: schedule.repeatKind,
+      p_periods: schedule.periods,
+      p_review_purpose: schedule.reviewPurpose,
+      p_preview_fingerprint: schedule.previewFingerprint,
+      p_nobody_home_confirmed: schedule.nobodyHomeConfirmed,
+      p_client_request_id: schedule.clientRequestId,
+      p_request_id: access.context.requestId,
+      p_source_decisions: schedule.sourceDecisions,
+    },
+    z.uuid(),
+    'The reviewed Away schedule changed. Refresh the exact preview.',
+  );
+}
+
+export async function reviewAwayScheduleEdit(input: unknown) {
+  const access = await awayContext('away:own');
+  const edit = parseModuleInput(
+    awayScheduleEditInputSchema
+      .pick({
+        scheduleId: true,
+        periodIds: true,
+        periods: true,
+      })
+      .strict(),
+    input,
+  );
+  return callModuleRpc(
+    access.context,
+    'away_schedule_edit_review',
+    {
+      p_society_id: access.societyId,
+      p_schedule_id: edit.scheduleId,
+      p_period_ids: edit.periodIds,
+      p_periods: edit.periods,
+    },
+    awayScheduleReviewSchema,
+    'Could not review the Away occurrence edit.',
+  );
+}
+
+export async function saveAwayScheduleEdit(input: unknown, requestId: string) {
+  const access = await awayContext('away:own', requestId, true);
+  const edit = parseModuleInput(awayScheduleEditInputSchema, input);
+  await callModuleRpc(
+    access.context,
+    'away_schedule_edit_reviewed',
+    {
+      p_society_id: access.societyId,
+      p_schedule_id: edit.scheduleId,
+      p_period_ids: edit.periodIds,
+      p_periods: edit.periods,
+      p_preview_fingerprint: edit.previewFingerprint,
+      p_expected_version: edit.expectedVersion,
+      p_client_request_id: edit.clientRequestId,
+      p_request_id: access.context.requestId,
+    },
+    z.null(),
+    'The Away occurrence edit changed. Review it again.',
+  );
+}
+
+export async function reviewAwayFlatReturn(unitId: string) {
+  const access = await awayContext('away:own');
+  return callModuleRpc(
+    access.context,
+    'away_flat_return_review',
+    {
+      p_society_id: access.societyId,
+      p_unit_id: parseModuleInput(z.uuid(), unitId),
+    },
+    awayFlatReturnReviewSchema,
+    'Could not review the flat-wide Away return.',
+  );
+}
+
+export async function returnFromAllAway(input: unknown, requestId: string) {
+  const access = await awayContext('away:own', requestId, true);
+  const returnInput = parseModuleInput(awayFlatReturnInputSchema, input);
+  await callModuleRpc(
+    access.context,
+    'away_flat_return',
+    {
+      p_society_id: access.societyId,
+      p_unit_id: returnInput.unitId,
+      p_skip_future: returnInput.skipFuture,
+      p_preview_fingerprint: returnInput.previewFingerprint,
+      p_request_id: access.context.requestId,
+    },
+    z.null(),
+    'Away changed after the return review.',
+  );
+}
+
 export async function cancelAwaySchedule(input: unknown, requestId: string) {
   const access = await awayContext('away:own', requestId, true);
   const schedule = parseModuleInput(awayCancelInputSchema, input);
@@ -147,16 +274,18 @@ export async function getAwayHomeStatus(unitIds: readonly string[]) {
     await Promise.all(unitIds.map((unitId) => getAwaySchedules(unitId)))
   ).flat();
   const periods = schedules.flatMap((schedule) =>
-    schedule.periods.filter(
-      (period) => period.status === 'scheduled' || period.status === 'active',
-    ),
+    schedule.periods.filter((period) => Date.parse(period.endsAt) > Date.now()),
   );
   periods.sort(
     (left, right) => Date.parse(left.startsAt) - Date.parse(right.startsAt),
   );
   return {
     enabled: true,
-    current: periods.some((period) => period.status === 'active'),
+    current: periods.some(
+      (period) =>
+        Date.parse(period.startsAt) <= Date.now() &&
+        Date.parse(period.endsAt) > Date.now(),
+    ),
     next: periods[0] ?? null,
   };
 }

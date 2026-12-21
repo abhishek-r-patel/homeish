@@ -12,6 +12,7 @@ import {
 import { runDeliveryCustodyPrivileged } from '../../../core/privileged';
 import { requireIdentifiedGuard } from '../../guards/server/operations';
 import {
+  awayDeliveryDecisionSchema,
   decisionSchema,
   deliveryInputSchema,
   overrideDecisionSchema,
@@ -114,6 +115,30 @@ export async function respondToDelivery(
       p_request_id: requestId,
     },
     'Could not record the delivery response.',
+  );
+}
+
+export async function respondToAwayDelivery(
+  entryId: string,
+  decision: unknown,
+  requestId: string,
+) {
+  const { context, societyId } = await getContext('delivery:respond', true);
+  const parsedId = uuid.safeParse(entryId);
+  const parsedDecision = awayDeliveryDecisionSchema.safeParse(decision);
+  if (!parsedId.success || !parsedDecision.success) {
+    throw new ValidationError({ form: 'Choose an Away delivery decision.' });
+  }
+  return rpc<DeliveryEntry>(
+    context,
+    'away_delivery_decide',
+    {
+      p_society_id: societyId,
+      p_entry_id: parsedId.data,
+      p_decision: parsedDecision.data,
+      p_request_id: requestId,
+    },
+    'Could not record the Away delivery decision.',
   );
 }
 

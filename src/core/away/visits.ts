@@ -7,6 +7,11 @@ import {
   awayHelperRequestInputSchema,
   awayHelperResponseInputSchema,
   awayInvitationInputSchema,
+  awayNeighbourInvitationInputSchema,
+  awayNeighbourClaimInputSchema,
+  awayNeighbourInvitationConfirmInputSchema,
+  awayNeighbourInvitationSchema,
+  awayVisitBatchInputSchema,
   awayVisitInputSchema,
   awayVisitRespondInputSchema,
   awayVisitPrivacyConfirmInputSchema,
@@ -74,9 +79,32 @@ export async function saveAwayVisit(input: unknown, requestId: string) {
       p_ends_at: visit.endsAt,
       p_client_request_id: visit.clientRequestId,
       p_request_id: access.context.requestId,
+      p_agreement_confirmed: visit.agreementConfirmed,
     },
     z.uuid(),
     'The Away visit changed. Refresh the exact schedule.',
+  );
+}
+
+export async function saveAwayVisitBatch(input: unknown, requestId: string) {
+  const access = await awayContext('away:own', requestId, true);
+  const visit = parseModuleInput(awayVisitBatchInputSchema, input);
+  return callModuleRpc(
+    access.context,
+    'away_visit_batch_save',
+    {
+      p_society_id: access.societyId,
+      p_schedule_id: visit.scheduleId,
+      p_visit_kind: visit.visitKind,
+      p_target_membership_id: visit.targetMembershipId,
+      p_target_staff_id: visit.targetStaffId,
+      p_preapproval_id: visit.preapprovalId,
+      p_windows: visit.windows,
+      p_batch_client_request_id: visit.batchClientRequestId,
+      p_request_id: access.context.requestId,
+    },
+    z.array(z.uuid()),
+    'The exact Away visit set changed. Refresh the selected dates.',
   );
 }
 
@@ -152,6 +180,89 @@ export async function issueAwayInvitation(input: unknown, requestId: string) {
     },
     z.uuid(),
     'The private invitation was not issued.',
+  );
+}
+
+export async function issueAwayNeighbourInvitation(
+  input: unknown,
+  requestId: string,
+) {
+  const access = await awayContext('away:own', requestId, true);
+  const invitation = parseModuleInput(
+    awayNeighbourInvitationInputSchema,
+    input,
+  );
+  return callModuleRpc(
+    access.context,
+    'away_neighbour_invitation_issue',
+    {
+      p_society_id: access.societyId,
+      p_schedule_id: invitation.scheduleId,
+      p_period_id: invitation.periodId,
+      p_starts_at: invitation.startsAt,
+      p_ends_at: invitation.endsAt,
+      p_token_hash: invitation.tokenHash,
+      p_client_request_id: invitation.clientRequestId,
+      p_request_id: access.context.requestId,
+    },
+    z.uuid(),
+    'The private neighbour invitation was not issued.',
+  );
+}
+
+export async function claimAwayNeighbourInvitation(
+  input: unknown,
+  requestId: string,
+) {
+  const access = await awayContext('away:own', requestId, true);
+  const claim = parseModuleInput(awayNeighbourClaimInputSchema, input);
+  return callModuleRpc(
+    access.context,
+    'away_neighbour_invitation_claim',
+    {
+      p_society_id: access.societyId,
+      p_token_hash: claim.tokenHash,
+      p_request_id: access.context.requestId,
+    },
+    z.uuid(),
+    'The private neighbour invitation cannot be claimed.',
+  );
+}
+
+export async function getAwayNeighbourInvitations(unitId: string) {
+  const access = await awayContext('away:own');
+  return callModuleRpc(
+    access.context,
+    'away_neighbour_invitations_get',
+    {
+      p_society_id: access.societyId,
+      p_unit_id: parseModuleInput(z.uuid(), unitId),
+    },
+    z.array(awayNeighbourInvitationSchema),
+    'Could not load private neighbour invitations.',
+  );
+}
+
+export async function confirmAwayNeighbourInvitation(
+  input: unknown,
+  requestId: string,
+) {
+  const access = await awayContext('away:own', requestId, true);
+  const confirmation = parseModuleInput(
+    awayNeighbourInvitationConfirmInputSchema,
+    input,
+  );
+  return callModuleRpc(
+    access.context,
+    'away_neighbour_invitation_confirm',
+    {
+      p_society_id: access.societyId,
+      p_invitation_id: confirmation.invitationId,
+      p_expected_version: confirmation.expectedVersion,
+      p_request_id: access.context.requestId,
+    },
+    z.uuid(),
+    'The signed-in neighbour or exact window changed.',
   );
 }
 
