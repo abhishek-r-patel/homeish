@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/guards/server/session.ts": {
+      "name": "Session",
+      "description": "Bind a shared-account guard identity to the current verified auth session."
+    },
+    "src/modules/guards/server/token.ts": {
+      "name": "Token",
+      "description": "Sign and verify short-lived guard-duty claims without trusting browser state."
+    },
+    "src/modules/housekeeping/components/controls.tsx": {
+      "name": "Controls",
+      "description": "Render inventory definition and append-only stock transaction forms."
+    },
+    "src/modules/housekeeping/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show authorized current stock, usage reports and append-only transaction history."
+    },
+    "src/modules/housekeeping/index.ts": {
+      "name": "Housekeeping",
+      "description": "Public housekeeping module exports."
+    },
+    "src/modules/housekeeping/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate exact inventory quantities, immutable stock requests and report rows."
+    },
+    "src/modules/housekeeping/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorize inventory requests and invoke exact, transaction-safe stock operations."
+    },
+    "src/modules/housekeeping/server/reports.ts": {
+      "name": "Reports",
+      "description": "Produce formula-safe inventory reports with exact fractional usage totals."
+    },
+    "src/modules/patrol/components/admin-forms.tsx": {
+      "name": "Admin forms",
+      "description": "Let administrators manage patrol checkpoints, schedules and incidents and review missed rounds; committee members read only."
+    },
+    "src/modules/patrol/components/admin-settings.tsx": {
+      "name": "Admin settings",
+      "description": "Render the Guard Patrol photo-retention setting."
+    },
+    "src/modules/patrol/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Let administrators manage patrol checkpoints, schedules and incidents and review missed rounds; committee members read only."
+    },
+    "src/modules/patrol/components/guard.tsx": {
+      "name": "Guard",
+      "description": "Let guards follow patrol rounds, scan checkpoints, report incidents and hand over shifts on a phone."
+    },
+    "src/modules/patrol/components/photo-controls.tsx": {
+      "name": "Photo controls",
+      "description": "Shared Guard Patrol route states, actions, private incident photo upload and signed photo links."
+    },
+    "src/modules/patrol/components/print-sheet.tsx": {
+      "name": "Print sheet",
+      "description": "Lay out one QR code per patrol checkpoint on a printable A4 sheet with the name and typed code underneath."
+    },
+    "src/modules/patrol/components/records.tsx": {
+      "name": "Records",
+      "description": "Render patrol incidents, handover notes and round progress for guard and administrator screens."
+    },
+    "src/modules/patrol/components/scanner.tsx": {
+      "name": "Scanner",
+      "description": "Record checkpoint visits by camera QR scan when supported, always with typed-code entry as a fallback."
+    },
+    "src/modules/patrol/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Patrol screens through authorised operations and map failures to shared route states."
+    },
+    "src/modules/patrol/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Guard Patrol route states, actions, private incident photo upload and signed photo links."
+    },
+    "src/modules/patrol/index.ts": {
+      "name": "Patrol",
+      "description": "Public patrol module exports."
+    },
+    "src/modules/patrol/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Guard Patrol settings, form input and the database read models."
+    },
+    "src/modules/patrol/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private patrol incident photo paths and authorise signed views through the database."
+    },
+    "src/modules/patrol/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Guard Patrol operations and validate their transactional database contracts."
+    },
+    "src/modules/patrol/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Human labels and formatting for Guard Patrol screens."
+    },
+    "src/modules/patrol/server/rounds.ts": {
+      "name": "Rounds",
+      "description": "Derive patrol round windows and missed checkpoints from schedules and scans."
+    },
+    "src/modules/staff/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Submit staff forms through server actions and render accessible feedback."
+    },
+    "src/modules/staff/components/cover-settings.tsx": {
+      "name": "Cover settings",
+      "description": "Edit P71A Staff delegation and cover settings without granting profile access."
+    },
+    "src/modules/staff/components/coverage.tsx": {
+      "name": "Coverage",
+      "description": "Show partial shortages and record leave, rest, cover and relief."
+    },
+    "src/modules/staff/components/gate-controls.tsx": {
+      "name": "Gate controls",
+      "description": "Provide touch-friendly, privacy-limited staff entry and exit controls."
+    },
+    "src/modules/staff/components/management-controls.tsx": {
+      "name": "Management controls",
+      "description": "Render staff approvals, registration settings and society shift controls."
+    },
+    "src/modules/staff/components/month-review.tsx": {
+      "name": "Month review",
+      "description": "Review blockers, sign or reopen a P71A monthly staff statement."
+    },
+    "src/modules/staff/components/notes-controls.tsx": {
+      "name": "Notes controls",
+      "description": "Render and edit society-staff performance notes."
+    },
+    "src/modules/staff/components/photo-upload.tsx": {
+      "name": "Photo upload",
+      "description": "Upload one private staff portrait before saving the staff profile."
+    },
+    "src/modules/staff/components/profile-controls.tsx": {
+      "name": "Profile controls",
+      "description": "Render staff profiles and employment details."
+    },
+    "src/modules/staff/components/resident-controls.tsx": {
+      "name": "Resident controls",
+      "description": "Register domestic staff and manage unit access for today."
+    },
+    "src/modules/staff/components/shift-register.tsx": {
+      "name": "Shift register",
+      "description": "Record actual shift outcomes and scoped private discrepancies."
+    },
+    "src/modules/staff/components/visit-month.tsx": {
+      "name": "Visit month",
+      "description": "Manage one flat's helper dates, gate-day preview and manual service history."
+    },
+    "src/modules/staff/components/weekly-rota.tsx": {
+      "name": "Weekly rota",
+      "description": "Preview and publish five-week P71A staff plans without drag-only controls."
+    },
+    "src/modules/staff/index.ts": {
+      "name": "Staff",
+      "description": "Public staff module exports."
+    },
+    "src/modules/staff/schemas/cover.ts": {
+      "name": "Cover",
+      "description": "Validate P71A household, schedule, attendance, statement and alert payloads."
+    },
+    "src/modules/staff/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate staff profiles, permissions settings and attendance payloads."
+    }
+  }
+}

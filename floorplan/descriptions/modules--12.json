@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/members/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share validated tenant checks for member, household and profile operations."
+    },
+    "src/modules/members/server/operations.ts": {
+      "name": "Operations",
+      "description": "Read the same-society directory and authenticated profile for member screens."
+    },
+    "src/modules/members/server/residents-csv.ts": {
+      "name": "Residents CSV",
+      "description": "Validate a bounded resident CSV without writing member records."
+    },
+    "src/modules/metering/components/admin-forms.tsx": {
+      "name": "Admin forms",
+      "description": "Manage meters, rates, the reading approval queue, utility billing and the consumption report."
+    },
+    "src/modules/metering/components/admin-reports.tsx": {
+      "name": "Admin reports",
+      "description": "Manage meters, rates, the reading approval queue, utility billing and the consumption report."
+    },
+    "src/modules/metering/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Manage meters, rates, the reading approval queue, utility billing and the consumption report."
+    },
+    "src/modules/metering/components/guard.tsx": {
+      "name": "Guard",
+      "description": "Let guards find a meter by unit, label or serial and record its reading quickly on a phone."
+    },
+    "src/modules/metering/components/reading-controls.tsx": {
+      "name": "Reading controls",
+      "description": "Shared Utility Metering route states, actions, private photo upload, signed photo links and reading form."
+    },
+    "src/modules/metering/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Show a resident's unit meters, send readings with a photo, and follow their review and billing status."
+    },
+    "src/modules/metering/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Utility Metering screens through authorised operations and map failures to shared route states."
+    },
+    "src/modules/metering/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Utility Metering route states, actions, private photo upload, signed photo links and reading form."
+    },
+    "src/modules/metering/index.ts": {
+      "name": "Metering",
+      "description": "Public metering module exports."
+    },
+    "src/modules/metering/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Utility Metering settings, form input and the database read models."
+    },
+    "src/modules/metering/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private meter-reading photo paths and authorise signed views through the database."
+    },
+    "src/modules/metering/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Utility Metering operations and validate their transactional database contracts."
+    },
+    "src/modules/metering/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Shared Utility Metering labels, exact decimal arithmetic, charge estimates and usage flags."
+    },
+    "src/modules/notices/components/acknowledgement.tsx": {
+      "name": "Acknowledgement",
+      "description": "Show and record the resident's acknowledgement for one notice version."
+    },
+    "src/modules/notices/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Submit notice forms through server actions and show the expected feedback."
+    },
+    "src/modules/notices/components/attachment-upload.tsx": {
+      "name": "Attachment upload",
+      "description": "Upload one optional private notice attachment (image or PDF) before saving."
+    },
+    "src/modules/notices/components/manage-controls.tsx": {
+      "name": "Manage controls",
+      "description": "Pin, unpin, edit, publish or withdraw a notice the current manager may change."
+    },
+    "src/modules/notices/components/manager-suggestions.tsx": {
+      "name": "Manager suggestions",
+      "description": "Review private suggestions, draft a private answer and publish a separate anonymous outcome."
+    },
+    "src/modules/notices/components/notice-form.tsx": {
+      "name": "Notice form",
+      "description": "Compose, plan or edit a notice with its audience, expiry, posting day and optional attachment."
+    },
+    "src/modules/notices/components/notice-list-item.tsx": {
+      "name": "Notice list item",
+      "description": "Summarize a notice in resident and manager lists."
+    },
+    "src/modules/notices/components/notice-reach.tsx": {
+      "name": "Notice reach",
+      "description": "Load and announce the current aggregate notice audience as form choices change."
+    },
+    "src/modules/notices/components/plan-form.tsx": {
+      "name": "Plan form",
+      "description": "Admin official planning fields and committee proposals, never shown to residents."
+    },
+    "src/modules/notices/components/suggestions.tsx": {
+      "name": "Suggestions",
+      "description": "Submit and review private resident suggestions without exposing them on the board."
+    },
+    "src/modules/notices/index.ts": {
+      "name": "Notices",
+      "description": "Public notices module exports."
+    },
+    "src/modules/notices/schemas/followup.ts": {
+      "name": "Followup",
+      "description": "Validate private notice suggestions and their status history."
+    },
+    "src/modules/notices/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Shared notice board contracts for database results and form inputs."
+    },
+    "src/modules/notices/server/content-operations.ts": {
+      "name": "Content operations",
+      "description": "Create, update, publish, pin and withdraw notices while preserving attachment behavior."
+    },
+    "src/modules/notices/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share notice permission checks, input parsing and attachment verification."
+    },
+    "src/modules/notices/server/planning-operations.ts": {
+      "name": "Planning operations",
+      "description": "Save and review official notice plans and committee planning proposals."
+    },
+    "src/modules/notices/server/queries.ts": {
+      "name": "Queries",
+      "description": "Read notice board data through permission-checked, schema-validated RPCs."
+    },
+    "src/modules/notices/server/reach.ts": {
+      "name": "Reach",
+      "description": "Format the notice audience aggregate without exposing recipient identities."
+    },
+    "src/modules/notices/server/reads.ts": {
+      "name": "Reads",
+      "description": "Read notice board, detail, reach and planned views through permission-checked queries."
+    },
+    "src/modules/notices/server/suggestions.ts": {
+      "name": "Suggestions",
+      "description": "Read and create private resident notice suggestions."
+    },
+    "src/modules/parking/components/admin-controls.tsx": {
+      "name": "Admin controls",
+      "description": "Let administrators manage slots, allocations, waitlists, reports and photo retention; committee members read only."
+    },
+    "src/modules/parking/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Let administrators manage slots, allocations, waitlists, reports and photo retention; committee members read only."
+    },
+    "src/modules/parking/components/guard.tsx": {
+      "name": "Guard",
+      "description": "Let guards see active visitor passes, look up a slot holder and report wrong parking."
+    },
+    "src/modules/parking/components/photo-controls.tsx": {
+      "name": "Photo controls",
+      "description": "Shared Parking route states, private photo upload and signed photo links."
+    }
+  }
+}

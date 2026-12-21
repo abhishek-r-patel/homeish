@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/app/(guard)/guard/rounds/page.tsx": {
+      "name": "Rounds page",
+      "description": "Show today's daily common-area checks for guards."
+    },
+    "src/app/(guard)/guard/sos/loading.tsx": {
+      "name": "Sos loading state",
+      "description": "Keep emergency navigation responsive without placeholder alerts."
+    },
+    "src/app/(guard)/guard/sos/page.tsx": {
+      "name": "Sos page",
+      "description": "Let guards raise an SOS from the gate and respond to open alerts."
+    },
+    "src/app/(guard)/guard/staff/actions.ts": {
+      "name": "Staff actions",
+      "description": "Record staff entry and exit through validated, audited server operations."
+    },
+    "src/app/(guard)/guard/staff/page.tsx": {
+      "name": "Staff page",
+      "description": "Show privacy-limited staff gate entry and exit controls."
+    },
+    "src/app/(guard)/guard/tenancy/loading.tsx": {
+      "name": "Tenancy loading state",
+      "description": "Keep the guard schedule responsive without exposing private loading placeholders."
+    },
+    "src/app/(guard)/guard/tenancy/page.tsx": {
+      "name": "Tenancy page",
+      "description": "Show guards the moving schedule without tenant selectors, identities or private files."
+    },
+    "src/app/(guard)/guard/visitors/actions.ts": {
+      "name": "Visitors actions",
+      "description": "Keep visitor guard actions behind the shared action error and logging boundary."
+    },
+    "src/app/(guard)/guard/visitors/page.tsx": {
+      "name": "Visitors page",
+      "description": "Keep the role route thin and delegate the domain screen to its module."
+    },
+    "src/app/(guard)/layout.tsx": {
+      "name": "Guard layout",
+      "description": "Guard route boundary with its action-home frame."
+    },
+    "src/app/(guard)/loading.tsx": {
+      "name": "Guard loading state",
+      "description": "Show a shared skeleton while guard route data loads."
+    },
+    "src/app/(housekeeping)/error.tsx": {
+      "name": "Housekeeping error state",
+      "description": "Keep unexpected housekeeping failures inside the account language boundary."
+    },
+    "src/app/(housekeeping)/housekeeping/actions.ts": {
+      "name": "Housekeeping actions",
+      "description": "Authorize and validate inventory mutations from the admin and supervisor screens."
+    },
+    "src/app/(housekeeping)/housekeeping/duties/page.tsx": {
+      "name": "Duties page",
+      "description": "Show a housekeeping supervisor only their own and reviewable P69 Duties."
+    },
+    "src/app/(housekeeping)/housekeeping/page.tsx": {
+      "name": "Housekeeping page",
+      "description": "Load the permission-scoped inventory workspace for housekeeping supervisors."
+    },
+    "src/app/(housekeeping)/housekeeping/requests/new/page.tsx": {
+      "name": "New page",
+      "description": "Let housekeeping supervisors log a request reported by a resident or found on site."
+    },
+    "src/app/(housekeeping)/housekeeping/rounds/page.tsx": {
+      "name": "Rounds page",
+      "description": "Show today's daily common-area checks for housekeeping supervisors."
+    },
+    "src/app/(housekeeping)/housekeeping/staff/actions.ts": {
+      "name": "Staff actions",
+      "description": "Expose the same server-checked Staff operations to delegated supervisors."
+    },
+    "src/app/(housekeeping)/housekeeping/staff/page.tsx": {
+      "name": "Staff page",
+      "description": "Show the delegated staff schedule and attendance workspace."
+    },
+    "src/app/(housekeeping)/layout.tsx": {
+      "name": "Housekeeping layout",
+      "description": "Wrap housekeeping supervisor pages (inventory, request logging, daily checks) in one shell."
+    },
+    "src/app/(housekeeping)/loading.tsx": {
+      "name": "Housekeeping loading state",
+      "description": "Show a shared skeleton while housekeeping route data loads."
+    },
+    "src/app/(resident)/amenities/actions.ts": {
+      "name": "Amenities actions",
+      "description": "Run re-authorized amenity definition, booking and cancellation server actions."
+    },
+    "src/app/(resident)/amenities/page.tsx": {
+      "name": "Amenities page",
+      "description": "Show resident amenity availability and bookings for actively occupied units."
+    },
+    "src/app/(resident)/bills/[billId]/page.tsx": {
+      "name": "Bill ID detail page",
+      "description": "Resident bill detail with line items and PDF download."
+    },
+    "src/app/(resident)/bills/actions.ts": {
+      "name": "Bills actions",
+      "description": "Resident billing mutations behind the standard server-action error boundary."
+    },
+    "src/app/(resident)/bills/page.tsx": {
+      "name": "Bills page",
+      "description": "Keep the Next.js route thin; the module owns the screen and data load."
+    },
+    "src/app/(resident)/bills/pay/page.tsx": {
+      "name": "Pay page",
+      "description": "Keep the Next.js route thin; the module owns the screen and data load."
+    },
+    "src/app/(resident)/budget/loading.tsx": {
+      "name": "Budget loading state",
+      "description": "Stream the shared resident budget summary while it loads."
+    },
+    "src/app/(resident)/budget/page.tsx": {
+      "name": "Budget page",
+      "description": "Show the owner, tenant and family budget summary when the society shares it."
+    },
+    "src/app/(resident)/calendar/page.tsx": {
+      "name": "Calendar page",
+      "description": "Show the resident's society calendar with own bookings and dues only."
+    },
+    "src/app/(resident)/community/action-set.ts": {
+      "name": "Action set",
+      "description": "Bundle the resident Community server actions for the screens."
+    },
+    "src/app/(resident)/community/error.tsx": {
+      "name": "Community error state",
+      "description": "Show a retry path when a resident Community screen cannot load."
+    },
+    "src/app/(resident)/community/groups/[groupId]/page.tsx": {
+      "name": "Group ID detail page",
+      "description": "Show a group's approved posts and the new post form, or a join prompt for non-members."
+    },
+    "src/app/(resident)/community/loading.tsx": {
+      "name": "Community loading state",
+      "description": "Keep the resident Community screens responsive while authorized data loads."
+    },
+    "src/app/(resident)/community/marketplace/[listingId]/page.tsx": {
+      "name": "Listing ID detail page",
+      "description": "Show one marketplace listing with photos, the shared phone, replies and the poster's actions."
+    },
+    "src/app/(resident)/community/marketplace/new/page.tsx": {
+      "name": "New page",
+      "description": "Let a resident create a marketplace listing that waits for administrator review."
+    },
+    "src/app/(resident)/community/marketplace/page.tsx": {
+      "name": "Marketplace page",
+      "description": "List live marketplace listings with a type filter and search."
+    },
+    "src/app/(resident)/community/mine/page.tsx": {
+      "name": "Mine page",
+      "description": "Show the resident's own posts and listings in every review state."
+    },
+    "src/app/(resident)/community/page.tsx": {
+      "name": "Community page",
+      "description": "Show the resident's Community groups, mute status, marketplace links and alert setting."
+    },
+    "src/app/(resident)/community/posts/[postId]/page.tsx": {
+      "name": "Post ID detail page",
+      "description": "Show one community post with its photos, replies and the author's or reader's actions."
+    }
+  }
+}

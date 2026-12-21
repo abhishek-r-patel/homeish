@@ -1,0 +1,288 @@
+{
+  "files": {
+    "src/modules/amc/components/controls.tsx": {
+      "name": "Controls",
+      "description": "Render contract renewals, audited service-visit edits and administrator request links."
+    },
+    "src/modules/amc/components/renewal-review.tsx": {
+      "name": "Renewal review",
+      "description": "Summarise fixed-plan fulfilment and notice deadlines before the existing renewal action."
+    },
+    "src/modules/amc/components/service-plan.tsx": {
+      "name": "Service plan",
+      "description": "Preview and confirm an exact fixed AMC plan with explicit asset or contract-wide scope."
+    },
+    "src/modules/amc/components/service-rounds.tsx": {
+      "name": "Service rounds",
+      "description": "Record and review one fixed service round without merging stop decisions."
+    },
+    "src/modules/amc/index.ts": {
+      "name": "Amc",
+      "description": "Public amc module exports."
+    },
+    "src/modules/amc/schemas/service-plan.ts": {
+      "name": "Service plan",
+      "description": "Validate fixed AMC plan previews and local confirmation dates."
+    },
+    "src/modules/amc/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate AMC dates, private details, audited visit inputs and developer reminders."
+    },
+    "src/modules/amc/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorize AMC management, verify private attachments and preserve renewal history."
+    },
+    "src/modules/amc/server/service-plans.ts": {
+      "name": "Service plans",
+      "description": "Preview fixed AMC service dates without converting existing visit-based estimates."
+    },
+    "src/modules/amenity/components/calendar.tsx": {
+      "name": "Calendar",
+      "description": "Show a privacy-filtered month calendar of confirmed society amenity bookings."
+    },
+    "src/modules/amenity/components/controls.tsx": {
+      "name": "Controls",
+      "description": "Render recurring weekday schedules, explicit rules acknowledgements and cancellation controls."
+    },
+    "src/modules/amenity/components/deposit-controls.tsx": {
+      "name": "Deposit controls",
+      "description": "Record, correct and view permanent amenity deposit history."
+    },
+    "src/modules/amenity/components/deposit-files.tsx": {
+      "name": "Deposit files",
+      "description": "Upload and open private P35 amenity deposit evidence."
+    },
+    "src/modules/amenity/components/facilities.tsx": {
+      "name": "Facilities",
+      "description": "Record and report factual facility activity linked to an existing source."
+    },
+    "src/modules/amenity/components/settings.tsx": {
+      "name": "Components settings",
+      "description": "Control resident identity visibility on the society amenity calendar."
+    },
+    "src/modules/amenity/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show local-date availability with anonymous occupied slots and private household bookings."
+    },
+    "src/modules/amenity/index.ts": {
+      "name": "Amenity",
+      "description": "Public amenity module exports."
+    },
+    "src/modules/amenity/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate recurring exclusive amenity slots, fee snapshots and resident booking requests."
+    },
+    "src/modules/amenity/server/deposit-files.ts": {
+      "name": "Deposit files",
+      "description": "Issue and authorize private amenity deposit evidence paths."
+    },
+    "src/modules/amenity/server/operations.ts": {
+      "name": "Operations",
+      "description": "Enforce amenity access and invoke atomic reservations, immutable charges and full credits."
+    },
+    "src/modules/analytics/components/dashboard.tsx": {
+      "name": "Dashboard",
+      "description": "Render the committee analytics dashboard: range links, admin actions and one accessible card per metric."
+    },
+    "src/modules/analytics/components/metric-cards.tsx": {
+      "name": "Metric cards",
+      "description": "Render the committee analytics dashboard: range links, admin actions and one accessible card per metric."
+    },
+    "src/modules/analytics/components/report-period-links.tsx": {
+      "name": "Report period links",
+      "description": "Choose the 6-month, 12-month or financial-year period of a P43 report with plain links."
+    },
+    "src/modules/analytics/components/settings.tsx": {
+      "name": "Components settings",
+      "description": "Let an admin choose which committee analytics appear, grouped by module, with an optimistic version check."
+    },
+    "src/modules/analytics/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share analytics route states (no permission, archived society) across the dashboard and settings pages."
+    },
+    "src/modules/analytics/components/web.tsx": {
+      "name": "Web",
+      "description": "Mount Vercel Web Analytics only on the approved Beta public routes."
+    },
+    "src/modules/analytics/index.ts": {
+      "name": "Analytics",
+      "description": "Public analytics module exports."
+    },
+    "src/modules/analytics/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate the analytics dashboard and settings read models plus range and settings input (client-safe)."
+    },
+    "src/modules/analytics/server/catalogue.ts": {
+      "name": "Catalogue",
+      "description": "The closed committee analytics metric catalogue: labels, descriptions and module links for each metric."
+    },
+    "src/modules/analytics/server/export.ts": {
+      "name": "Export",
+      "description": "Render the live analytics dashboard as a formula-safe CSV and a paginated A4 PDF of small tables."
+    },
+    "src/modules/analytics/server/format.ts": {
+      "name": "Format",
+      "description": "Format committee analytics figures, months and ranges for screens and exports (pure, client-safe)."
+    },
+    "src/modules/analytics/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorize committee analytics reads, settings changes and admin exports, and validate their RPC contracts."
+    },
+    "src/modules/analytics/server/page-access.ts": {
+      "name": "Page access",
+      "description": "Rebuild current access before rendering an analytics page, turning refusals into page states."
+    },
+    "src/modules/analytics/server/report-period.ts": {
+      "name": "Report period",
+      "description": "Resolve the 6-month, 12-month and financial-year (April to March) report periods shared by P43 reports (client-safe)."
+    },
+    "src/modules/analytics/server/web.ts": {
+      "name": "Web",
+      "description": "Allow Vercel Web Analytics only on approved public Homeish routes."
+    },
+    "src/modules/asset/components/asset-form.tsx": {
+      "name": "Asset form",
+      "description": "Create or edit an asset, with an optional read-only AMC contract link when AMC is on."
+    },
+    "src/modules/asset/components/categories.tsx": {
+      "name": "Categories",
+      "description": "Let admins add, rename and deactivate the society's asset categories; committee views them."
+    },
+    "src/modules/asset/components/detail.tsx": {
+      "name": "Detail",
+      "description": "Show one asset with its details, AMC link and combined maintenance history."
+    },
+    "src/modules/asset/components/incidents.tsx": {
+      "name": "Incidents",
+      "description": "Record and restore private asset interruptions without changing the asset status."
+    },
+    "src/modules/asset/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Asset Register screens through authorised operations and map failures to safe route states."
+    },
+    "src/modules/members/components/household-controls.tsx": {
+      "name": "Household controls",
+      "description": "Resident controls for viewing household members and notification approvers."
+    },
+    "src/modules/members/components/invite-resident-form.tsx": {
+      "name": "Invite resident form",
+      "description": "Invite a resident into an active unit with explicit role and household flags."
+    },
+    "src/modules/members/components/member-controls.tsx": {
+      "name": "Member controls",
+      "description": "Accessible member and occupancy controls for society administrators."
+    },
+    "src/modules/members/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Fixed labels for membership roles, relationships and access states."
+    },
+    "src/modules/members/components/profile-controls.tsx": {
+      "name": "Profile controls",
+      "description": "Editable account profile fields, including the saved font preference."
+    },
+    "src/modules/members/components/registration-controls.tsx": {
+      "name": "Registration controls",
+      "description": "Let society administrators decide pending self-registration requests."
+    },
+    "src/modules/members/components/residents-import-control.tsx": {
+      "name": "Residents import control",
+      "description": "Preview and confirm resident imports with per-row validation feedback."
+    },
+    "src/modules/members/components/theme-preference.tsx": {
+      "name": "Theme preference",
+      "description": "Let a signed-in person choose the colour theme stored on this device."
+    },
+    "src/modules/members/index.ts": {
+      "name": "Members",
+      "description": "Public members module exports."
+    },
+    "src/modules/members/server/household-operations.ts": {
+      "name": "Household operations",
+      "description": "Enforce tenant-scoped household occupancy and approver operations."
+    },
+    "src/modules/members/server/membership-operations.ts": {
+      "name": "Membership operations",
+      "description": "Enforce tenant-scoped member invitations, roles and registration decisions."
+    },
+    "src/modules/members/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share validated tenant checks for member, household and profile operations."
+    },
+    "src/modules/members/server/operations.ts": {
+      "name": "Operations",
+      "description": "Read the same-society directory and authenticated profile for member screens."
+    },
+    "src/modules/members/server/residents-csv.ts": {
+      "name": "Residents CSV",
+      "description": "Validate a bounded resident CSV without writing member records."
+    },
+    "src/modules/metering/components/admin-forms.tsx": {
+      "name": "Admin forms",
+      "description": "Manage meters, rates, the reading approval queue, utility billing and the consumption report."
+    },
+    "src/modules/metering/components/admin-reports.tsx": {
+      "name": "Admin reports",
+      "description": "Manage meters, rates, the reading approval queue, utility billing and the consumption report."
+    },
+    "src/modules/metering/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Manage meters, rates, the reading approval queue, utility billing and the consumption report."
+    },
+    "src/modules/metering/components/guard.tsx": {
+      "name": "Guard",
+      "description": "Let guards find a meter by unit, label or serial and record its reading quickly on a phone."
+    },
+    "src/modules/metering/components/reading-controls.tsx": {
+      "name": "Reading controls",
+      "description": "Shared Utility Metering route states, actions, private photo upload, signed photo links and reading form."
+    },
+    "src/modules/metering/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Show a resident's unit meters, send readings with a photo, and follow their review and billing status."
+    },
+    "src/modules/metering/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Utility Metering screens through authorised operations and map failures to shared route states."
+    },
+    "src/modules/metering/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Utility Metering route states, actions, private photo upload, signed photo links and reading form."
+    },
+    "src/modules/metering/index.ts": {
+      "name": "Metering",
+      "description": "Public metering module exports."
+    },
+    "src/modules/metering/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Utility Metering settings, form input and the database read models."
+    },
+    "src/modules/metering/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private meter-reading photo paths and authorise signed views through the database."
+    },
+    "src/modules/metering/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Utility Metering operations and validate their transactional database contracts."
+    },
+    "src/modules/metering/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Shared Utility Metering labels, exact decimal arithmetic, charge estimates and usage flags."
+    },
+    "src/modules/notices/components/acknowledgement.tsx": {
+      "name": "Acknowledgement",
+      "description": "Show and record the resident's acknowledgement for one notice version."
+    },
+    "src/modules/notices/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Submit notice forms through server actions and show the expected feedback."
+    },
+    "src/modules/notices/components/attachment-upload.tsx": {
+      "name": "Attachment upload",
+      "description": "Upload one optional private notice attachment (image or PDF) before saving."
+    },
+    "src/modules/notices/components/manage-controls.tsx": {
+      "name": "Manage controls",
+      "description": "Pin, unpin, edit, publish or withdraw a notice the current manager may change."
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "files": {
+    "tests/unit/staff-visit-month.test.tsx": {
+      "name": "Staff Visit Month.test tests",
+      "description": "Checks the behavior of Staff Visit Month Test."
+    },
+    "tests/unit/starting-place.test.ts": {
+      "name": "Starting Place.test tests",
+      "description": "Checks the behavior of Starting Place Test."
+    },
+    "tests/unit/statement-import.test.ts": {
+      "name": "Statement Import.test tests",
+      "description": "Checks the behavior of Statement Import Test."
+    },
+    "tests/unit/support.test.ts": {
+      "name": "Support.test tests",
+      "description": "Checks the behavior of Support Test."
+    },
+    "tests/unit/tenancy-documents.test.ts": {
+      "name": "Tenancy Documents.test tests",
+      "description": "Checks the behavior of Tenancy Documents Test."
+    },
+    "tests/unit/tenancy-operations.test.ts": {
+      "name": "Tenancy Operations.test tests",
+      "description": "Checks the behavior of Tenancy Operations Test."
+    },
+    "tests/unit/tenancy-pages.test.tsx": {
+      "name": "Tenancy Pages.test tests",
+      "description": "Checks the behavior of Tenancy Pages Test."
+    },
+    "tests/unit/tenancy-transfer-operations.test.ts": {
+      "name": "Tenancy Transfer Operations.test tests",
+      "description": "Checks the behavior of Tenancy Transfer Operations Test."
+    },
+    "tests/unit/tenancy-transfer-pages.test.tsx": {
+      "name": "Tenancy Transfer Pages.test tests",
+      "description": "Checks the behavior of Tenancy Transfer Pages Test."
+    },
+    "tests/unit/tenancy-transition.test.ts": {
+      "name": "Tenancy Transition.test tests",
+      "description": "Checks the behavior of Tenancy Transition Test."
+    },
+    "tests/unit/testdb-prepare.test.ts": {
+      "name": "Testdb Prepare.test tests",
+      "description": "Checks the behavior of Testdb Prepare Test."
+    },
+    "tests/unit/theme.test.ts": {
+      "name": "Theme.test tests",
+      "description": "Checks the behavior of Theme Test."
+    },
+    "tests/unit/toolkit.test.ts": {
+      "name": "Toolkit.test tests",
+      "description": "Checks the behavior of Toolkit Test."
+    },
+    "tests/unit/ui-controls.test.tsx": {
+      "name": "Ui Controls.test tests",
+      "description": "Checks the behavior of Ui Controls Test."
+    },
+    "tests/unit/ui-language.test.tsx": {
+      "name": "Ui Language.test tests",
+      "description": "Checks the behavior of Ui Language Test."
+    },
+    "tests/unit/unit-handover.test.ts": {
+      "name": "Unit Handover.test tests",
+      "description": "Checks the behavior of Unit Handover Test."
+    },
+    "tests/unit/units-csv.test.ts": {
+      "name": "Units Csv.test tests",
+      "description": "Checks the behavior of Units Csv Test."
+    },
+    "tests/unit/user-erasure.test.ts": {
+      "name": "User Erasure.test tests",
+      "description": "Checks the behavior of User Erasure Test."
+    },
+    "tests/unit/vendor.test.ts": {
+      "name": "Vendor.test tests",
+      "description": "Checks the behavior of Vendor Test."
+    },
+    "tests/unit/vercel-build.test.ts": {
+      "name": "Vercel Build.test tests",
+      "description": "Checks the behavior of Vercel Build Test."
+    },
+    "tests/unit/visitor-code-status.test.ts": {
+      "name": "Visitor Code Status.test tests",
+      "description": "Checks the behavior of Visitor Code Status Test."
+    },
+    "tests/unit/visitor-guard-screen.test.tsx": {
+      "name": "Visitor Guard Screen.test tests",
+      "description": "Checks the behavior of Visitor Guard Screen Test."
+    },
+    "tests/unit/visitor-guest-pass-share.test.ts": {
+      "name": "Visitor Guest Pass Share.test tests",
+      "description": "Checks the behavior of Visitor Guest Pass Share Test."
+    },
+    "tests/unit/visitor-photo-upload.test.tsx": {
+      "name": "Visitor Photo Upload.test tests",
+      "description": "Checks the behavior of Visitor Photo Upload Test."
+    },
+    "tests/unit/web-analytics.test.ts": {
+      "name": "Web Analytics.test tests",
+      "description": "Checks the behavior of Web Analytics Test."
+    },
+    "tests/unit/website-enquiries.test.ts": {
+      "name": "Website Enquiries.test tests",
+      "description": "Checks the behavior of Website Enquiries Test."
+    },
+    "tests/unit/with-env.test.ts": {
+      "name": "With Env.test tests",
+      "description": "Checks the behavior of With Env Test."
+    },
+    "tests/unit/workspace-search.test.ts": {
+      "name": "Workspace Search.test tests",
+      "description": "Checks the behavior of Workspace Search Test."
+    },
+    "tests/unit/zoho-desk-support.test.ts": {
+      "name": "Zoho Desk Support.test tests",
+      "description": "Checks the behavior of Zoho Desk Support Test."
+    },
+    "tests/unit/zoho-refresh-token.test.ts": {
+      "name": "Zoho Refresh Token.test tests",
+      "description": "Checks the behavior of Zoho Refresh Token Test."
+    }
+  }
+}

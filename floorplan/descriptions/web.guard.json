@@ -1,0 +1,104 @@
+{
+  "files": {
+    "src/app/(guard)/actions.ts": {
+      "name": "(Guard) actions",
+      "description": "Identify a guard for shared gate accounts without exposing PINs."
+    },
+    "src/app/(guard)/error.tsx": {
+      "name": "Guard error state",
+      "description": "Keep unexpected guard failures inside the account language boundary."
+    },
+    "src/app/(guard)/guard/deliveries/actions.ts": {
+      "name": "Deliveries actions",
+      "description": "Keep guard delivery mutations behind the shared server-action boundary."
+    },
+    "src/app/(guard)/guard/deliveries/page.tsx": {
+      "name": "Deliveries page",
+      "description": "Keep the role route thin and delegate the domain screen to its module."
+    },
+    "src/app/(guard)/guard/directory/page.tsx": {
+      "name": "Directory page",
+      "description": "Guard-only vehicle lookup with no resident or contact details."
+    },
+    "src/app/(guard)/guard/duties/page.tsx": {
+      "name": "Duties page",
+      "description": "Show only the currently identified guard's unlocked P69 Duties."
+    },
+    "src/app/(guard)/guard/metering/loading.tsx": {
+      "name": "Metering loading state",
+      "description": "Keep metering navigation responsive without showing placeholder records."
+    },
+    "src/app/(guard)/guard/metering/page.tsx": {
+      "name": "Metering page",
+      "description": "Let guards find a meter and record its reading."
+    },
+    "src/app/(guard)/guard/page.tsx": {
+      "name": "Guard page",
+      "description": "Show a minimal gate home and the signed-in guard identity."
+    },
+    "src/app/(guard)/guard/parking/loading.tsx": {
+      "name": "Parking loading state",
+      "description": "Keep parking navigation responsive without showing placeholder records."
+    },
+    "src/app/(guard)/guard/parking/page.tsx": {
+      "name": "Parking page",
+      "description": "Let guards check visitor passes, look up slot holders and report wrong parking."
+    },
+    "src/app/(guard)/guard/patrol/actions.ts": {
+      "name": "Patrol actions",
+      "description": "Run guard patrol mutations through current-role operations and the shared action envelope."
+    },
+    "src/app/(guard)/guard/patrol/loading.tsx": {
+      "name": "Patrol loading state",
+      "description": "Keep patrol navigation responsive without showing placeholder records."
+    },
+    "src/app/(guard)/guard/patrol/page.tsx": {
+      "name": "Patrol page",
+      "description": "Show the guard's patrol round, checkpoint scanning, incident reporting and shift handover notes."
+    },
+    "src/app/(guard)/guard/rounds/page.tsx": {
+      "name": "Rounds page",
+      "description": "Show today's daily common-area checks for guards."
+    },
+    "src/app/(guard)/guard/sos/loading.tsx": {
+      "name": "Sos loading state",
+      "description": "Keep emergency navigation responsive without placeholder alerts."
+    },
+    "src/app/(guard)/guard/sos/page.tsx": {
+      "name": "Sos page",
+      "description": "Let guards raise an SOS from the gate and respond to open alerts."
+    },
+    "src/app/(guard)/guard/staff/actions.ts": {
+      "name": "Staff actions",
+      "description": "Record staff entry and exit through validated, audited server operations."
+    },
+    "src/app/(guard)/guard/staff/page.tsx": {
+      "name": "Staff page",
+      "description": "Show privacy-limited staff gate entry and exit controls."
+    },
+    "src/app/(guard)/guard/tenancy/loading.tsx": {
+      "name": "Tenancy loading state",
+      "description": "Keep the guard schedule responsive without exposing private loading placeholders."
+    },
+    "src/app/(guard)/guard/tenancy/page.tsx": {
+      "name": "Tenancy page",
+      "description": "Show guards the moving schedule without tenant selectors, identities or private files."
+    },
+    "src/app/(guard)/guard/visitors/actions.ts": {
+      "name": "Visitors actions",
+      "description": "Keep visitor guard actions behind the shared action error and logging boundary."
+    },
+    "src/app/(guard)/guard/visitors/page.tsx": {
+      "name": "Visitors page",
+      "description": "Keep the role route thin and delegate the domain screen to its module."
+    },
+    "src/app/(guard)/layout.tsx": {
+      "name": "Guard layout",
+      "description": "Guard route boundary with its action-home frame."
+    },
+    "src/app/(guard)/loading.tsx": {
+      "name": "Guard loading state",
+      "description": "Show a shared skeleton while guard route data loads."
+    }
+  }
+}

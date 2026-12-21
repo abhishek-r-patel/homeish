@@ -1,0 +1,116 @@
+{
+  "files": {
+    "src/core/developer/demo-operations.ts": {
+      "name": "Demo operations",
+      "description": "Developer-only reads and writes for this deployment's demo schedule."
+    },
+    "src/core/developer/environment-status.ts": {
+      "name": "Environment status",
+      "description": "Read-only checks for the four Homeish environments."
+    },
+    "src/core/developer/log-operations.ts": {
+      "name": "Log operations",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/developer/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/developer/schemas.ts": {
+      "name": "Developer schemas",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/developer/society-operations.ts": {
+      "name": "Society operations",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/developer/status.ts": {
+      "name": "Status",
+      "description": "Shared, client-safe society status values for validation and display."
+    },
+    "src/core/developer/support-operations.ts": {
+      "name": "Support operations",
+      "description": "Manage P65 support tickets, visibility and the global pause as MFA-verified developer work."
+    },
+    "src/core/developer/workspace-operations.ts": {
+      "name": "Workspace operations",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/modules/index.ts": {
+      "name": "Modules",
+      "description": "Single source of truth for module metadata, settings hooks, navigation and permissions."
+    },
+    "src/core/modules/module-disabled-page.tsx": {
+      "name": "Module disabled page",
+      "description": "Consistent fail-closed page for routes belonging to disabled modules."
+    },
+    "src/core/modules/module-types.ts": {
+      "name": "Module types",
+      "description": "Canonical module keys shared by the registry and authorization layer."
+    },
+    "src/core/modules/plans.ts": {
+      "name": "Plans",
+      "description": "Subscription plans (PRD D-105): which plan first includes each switchable module."
+    },
+    "src/core/modules/registry-engagement.ts": {
+      "name": "Registry engagement",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-governance.ts": {
+      "name": "Registry governance",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-operations.ts": {
+      "name": "Registry operations",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-platform.ts": {
+      "name": "Registry platform",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-resident.ts": {
+      "name": "Registry resident",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-shared.ts": {
+      "name": "Registry shared",
+      "description": "Share module registry contracts and always-available setting schemas."
+    },
+    "src/core/modules/setting-access.ts": {
+      "name": "Setting access",
+      "description": "Read effective per-society module setting ownership for admin screens."
+    },
+    "src/core/support/operations.ts": {
+      "name": "Operations",
+      "description": "Orchestrate P65 form, list, detail and on-behalf support operations."
+    },
+    "src/core/support/queries.ts": {
+      "name": "Queries",
+      "description": "Read P65 support state through schema-validated, permission-checked RPCs."
+    },
+    "src/core/support/schemas.ts": {
+      "name": "Support schemas",
+      "description": "Validate the P65 Zoho Desk adapter boundary without exposing provider data."
+    },
+    "src/core/support/support-schemas.ts": {
+      "name": "Support schemas",
+      "description": "Validate Homeish support forms, stored tickets and provider work before use."
+    },
+    "src/core/support/types.ts": {
+      "name": "Support types",
+      "description": "Share typed contracts for the P65 Zoho Desk adapter and its local fake."
+    },
+    "src/core/support/zoho-desk-fake.ts": {
+      "name": "Zoho desk fake",
+      "description": "Provide a deterministic in-memory Zoho Desk adapter for isolated local work."
+    },
+    "src/core/support/zoho-desk-http.ts": {
+      "name": "Zoho desk HTTP",
+      "description": "Bound and account Zoho Desk HTTP calls without exposing request or response content."
+    },
+    "src/core/support/zoho-desk.ts": {
+      "name": "Zoho desk",
+      "description": "Orchestrate validated, idempotent P65 Zoho Desk operations behind one server adapter."
+    }
+  }
+}

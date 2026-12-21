@@ -1,0 +1,69 @@
+{
+  "$schema": "floorplan/architecture@1",
+  "project": {
+    "name": "Homeish",
+    "summary": "Homeish helps housing societies manage residents, visitors, deliveries, billing and shared services. It is a single web app backed by Supabase, with role based screens and optional product modules.",
+    "entrypoints": ["src/app/layout.tsx", "src/app/page.tsx", "src/core/modules/index.ts"]
+  },
+  "include": ["code", "docs", "config", "asset", "data", "other", "generated", "lock"],
+  "ignore": [".archify/**"],
+  "nodes": [
+    { "id": "web", "label": "Homeish web app", "kind": "ui", "summary": "Provides the screens and server operations used by residents, guards, committees and staff.", "paths": ["src/app/**"] },
+    { "id": "web.routes", "label": "Role based screens", "kind": "ui", "parent": "web", "summary": "Organizes the app into sign in, resident, guard, admin, housekeeping and developer areas.", "paths": ["src/app/**"] },
+    { "id": "web.admin", "label": "Committee screens", "kind": "ui", "parent": "web.routes", "summary": "Lets committee members manage society records, services and day to day operations.", "paths": ["src/app/(admin)/**"] },
+    { "id": "web.resident", "label": "Resident screens", "kind": "ui", "parent": "web.routes", "summary": "Lets residents view society information and use services for their household.", "paths": ["src/app/(resident)/**"] },
+    { "id": "web.guard", "label": "Guard screens", "kind": "ui", "parent": "web.routes", "summary": "Supports guards with visitor, delivery and site duties.", "paths": ["src/app/(guard)/**"] },
+    { "id": "web.housekeeping", "label": "Housekeeping screens", "kind": "ui", "parent": "web.routes", "summary": "Supports housekeeping staff and supervisors with their daily work.", "paths": ["src/app/(housekeeping)/**"] },
+    { "id": "web.auth", "label": "Sign in screens", "kind": "ui", "parent": "web.routes", "summary": "Provides account access and sign in screens.", "paths": ["src/app/(auth)/**"] },
+    { "id": "web.fixtures", "label": "Screen previews", "kind": "ui", "parent": "web.routes", "summary": "Provides local preview pages for app screens.", "paths": ["src/app/fixtures/**"] },
+    { "id": "web.api", "label": "Server operations", "kind": "service", "parent": "web", "summary": "Handles requests from screens and connects them to shared services and product modules.", "paths": ["src/app/api/**"] },
+    { "id": "modules", "label": "Society features", "kind": "feature", "summary": "Holds the feature areas that societies can use, including visitors, deliveries, billing and service requests.", "paths": ["src/modules/**"] },
+    { "id": "modules.operations", "label": "Daily operations", "kind": "feature", "parent": "modules", "summary": "Covers visitors, deliveries, staff duties and housekeeping work.", "paths": ["src/modules/{visitor,delivery,guards,housekeeping,staff,patrol,duty}/**"] },
+    { "id": "modules.finance", "label": "Money and records", "kind": "feature", "parent": "modules", "summary": "Covers bills, expenses, vendors and society assets.", "paths": ["src/modules/{billing,expense,vendor,asset,major-works}/**"] },
+    { "id": "modules.community", "label": "Community life", "kind": "feature", "parent": "modules", "summary": "Covers resident communication, events, polls, meetings and shared spaces.", "paths": ["src/modules/{community,event,poll,meeting,notice,amenity,directory}/**"] },
+    { "id": "modules.property", "label": "Homes and services", "kind": "feature", "parent": "modules", "summary": "Covers household records, maintenance requests and home services.", "paths": ["src/modules/{tenancy,service-request,home-services,parking,structure}/**"] },
+    { "id": "modules.support", "label": "Documents and support", "kind": "feature", "parent": "modules", "summary": "Covers society documents, support, compliance and related records.", "paths": ["src/modules/{document,letters,compliance,support,analytics}/**"] },
+    { "id": "core", "label": "Shared platform", "kind": "library", "summary": "Provides shared access, permissions, database, notifications, logging and other platform services.", "paths": ["src/core/**"] },
+    { "id": "core.access", "label": "Access and permissions", "kind": "library", "parent": "core", "summary": "Controls sign in, role permissions and privileged operations.", "paths": ["src/core/{auth,permissions,privileged}/**"] },
+    { "id": "core.product", "label": "Feature controls", "kind": "library", "parent": "core", "summary": "Registers available features and shared product settings.", "paths": ["src/core/{modules,developer,support}/**"] },
+    { "id": "core.shared", "label": "Other shared services", "kind": "library", "parent": "core", "summary": "Provides shared language, logging, errors, notifications and common services.", "paths": ["src/core/**"], "exclude": ["src/core/{auth,permissions,privileged,modules,developer,support}/**"] },
+    { "id": "ui", "label": "Shared screen parts", "kind": "library", "summary": "Provides reusable controls and screen components used throughout the app.", "paths": ["src/components/**", "src/styles/**"] },
+    { "id": "lib", "label": "Shared helpers", "kind": "library", "summary": "Provides small shared functions used across the app.", "paths": ["src/lib/**"] },
+    { "id": "guides", "label": "Help centre content", "kind": "ui", "summary": "Provides written guides for residents, guards and society administrators.", "paths": ["docs/help-centre/**"] },
+    { "id": "documentation", "label": "Project documentation", "kind": "library", "summary": "Records the product requirements, design, technical choices and project guidance.", "paths": ["docs/**", "README.md"] },
+    { "id": "configuration", "label": "App configuration", "kind": "config", "summary": "Sets the tools and build options used to develop and run the app.", "paths": ["**/*.config.*", "package.json", "tsconfig.json", "vercel.json", ".github/**", ".vscode/**"] },
+    { "id": "repository_extras", "label": "Other project files", "kind": "library", "summary": "Contains project files that support the app but do not belong to a specific feature area.", "paths": ["**/*"] },
+    { "id": "database", "label": "Society data", "kind": "data", "summary": "Defines how society records are stored and keeps matching database types for the app.", "paths": ["supabase/**", "src/core/db/**"] },
+    { "id": "tests", "label": "Automated checks", "kind": "test", "summary": "Checks app behavior, database rules and key user journeys with automated tests.", "paths": ["tests/**"] },
+    { "id": "scripts", "label": "Project tools", "kind": "script", "summary": "Contains development, database, integrity and maintenance commands for the project.", "paths": ["scripts/**"] },
+    { "id": "supabase_service", "label": "Supabase", "kind": "external", "summary": "Stores society data and provides sign in and database access.", "packages": ["@supabase/supabase-js", "@supabase/ssr"], "hosts": ["*.supabase.co"] },
+    { "id": "push_service", "label": "Push notification services", "kind": "external", "summary": "Delivers browser and mobile push notifications to users.", "packages": ["web-push"], "hosts": ["fcm.googleapis.com", "push.services.mozilla.com"] },
+    { "id": "zoho", "label": "Zoho Desk", "kind": "external", "summary": "Connects Homeish support workflows with Zoho Desk.", "hosts": ["desk.zoho.in", "desk.zoho.com", "accounts.zoho.in"] },
+    { "id": "brevo", "label": "Brevo", "kind": "external", "summary": "Provides email delivery for app notifications.", "hosts": ["api.brevo.com"] }
+  ],
+  "edges": [
+    { "from": "web", "to": "supabase_service", "kind": "data", "label": "reads and writes society data" }
+  ],
+  "flows": [
+    { "id": "visitor-entry", "title": "Approve a visitor", "steps": [
+      { "node": "web.routes", "note": "A resident or guard opens the visitor screens." },
+      { "node": "modules", "note": "The visitor feature applies its rules and records the visit." },
+      { "node": "database", "note": "The visit is stored with society access rules." },
+      { "node": "supabase_service", "note": "Supabase provides the database and sign in services." }
+    ]},
+    { "id": "delivery-record", "title": "Record a delivery", "steps": [
+      { "node": "web.routes", "note": "A guard records an arriving parcel." },
+      { "node": "modules", "note": "The delivery feature manages its status and resident handoff." },
+      { "node": "core", "note": "Shared services support access checks and notifications." },
+      { "node": "database", "note": "The delivery record is saved." }
+    ]}
+  ],
+  "tour": [
+    { "node": "web", "title": "What Homeish is", "note": "Start with the web app that serves the different people in a society." },
+    { "node": "web.routes", "title": "Screens by role", "note": "The app separates resident, guard, committee, staff and developer areas." },
+    { "node": "modules", "title": "Society features", "note": "Features such as visitors and billing live in their own modules." },
+    { "node": "core", "title": "Shared platform services", "note": "These services provide common access, permissions and database behavior." },
+    { "node": "supabase_service", "title": "Where data lives", "note": "Supabase backs the app's sign in and data storage." },
+    { "node": "src/app/page.tsx", "title": "Start screen", "note": "Finish at the app's entry page." }
+  ]
+}

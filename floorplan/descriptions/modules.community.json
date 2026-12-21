@@ -1,0 +1,92 @@
+{
+  "files": {
+    "src/modules/amenity/accessibility-search.ts": {
+      "name": "Accessibility search",
+      "description": "Select bookable spaces that contain every requested accessibility feature."
+    },
+    "src/modules/amenity/components/availability-controls.tsx": {
+      "name": "Availability controls",
+      "description": "Manage unreserved P82 requests and one-shot Amenity availability watches."
+    },
+    "src/modules/amenity/components/capacity-controls.tsx": {
+      "name": "Capacity controls",
+      "description": "Configure P82 shared capacity, whole-space links, buffers and access features."
+    },
+    "src/modules/amenity/components/facility-operations.tsx": {
+      "name": "Facility operations",
+      "description": "Reserve equipment, record checks and settle P82 damage without exposing other flats' data."
+    },
+    "src/modules/amenity/components/programmes.tsx": {
+      "name": "Programmes",
+      "description": "Manage venue programmes, resident seats, make-ups, private statements and organiser money."
+    },
+    "src/modules/amenity/components/series-controls.tsx": {
+      "name": "Series controls",
+      "description": "Select, save and change an atomic P82 set of Amenity dates."
+    },
+    "src/modules/amenity/schemas/programmes.ts": {
+      "name": "Programmes",
+      "description": "Validate venue organisers, programmes, seats, attendance, statements and private receipts."
+    },
+    "src/modules/amenity/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate recurring exclusive amenity slots, fee snapshots and resident booking requests."
+    },
+    "src/modules/amenity/server/operations.ts": {
+      "name": "Operations",
+      "description": "Enforce amenity access and invoke atomic reservations, immutable charges and full credits."
+    },
+    "src/modules/amenity/server/programmes.ts": {
+      "name": "Programmes",
+      "description": "Authorise programme scheduling, participation, statements and separate organiser money."
+    },
+    "src/modules/amenity/venue-pricing.ts": {
+      "name": "Venue pricing",
+      "description": "Calculate venue amounts exactly with half-up paise rules and no student-level money."
+    },
+    "src/modules/directory/components/privacy-settings.tsx": {
+      "name": "Privacy settings",
+      "description": "Control resident vehicle browsing without changing exact guard lookup."
+    },
+    "src/modules/directory/components/visibility-preview.tsx": {
+      "name": "Visibility preview",
+      "description": "Preview exactly what neighbours can see before restoring selected protected fields."
+    },
+    "src/modules/directory/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate directory inputs and database rows at the server boundary."
+    },
+    "src/modules/directory/server/privacy-operations.ts": {
+      "name": "Privacy operations",
+      "description": "Apply a resident's own directory visibility choices."
+    },
+    "src/modules/directory/server/read-operations.ts": {
+      "name": "Read operations",
+      "description": "Read role-scoped resident, vehicle and emergency-contact directory records."
+    },
+    "src/modules/event/campaign-math.ts": {
+      "name": "Campaign math",
+      "description": "Keep campaign totals exact and exclude unpaid pledges and held deposits from cash."
+    },
+    "src/modules/event/components/campaign.tsx": {
+      "name": "Campaign",
+      "description": "Manage campaign drafts, audiences, volunteers, supplier commitments and shared venue reservations."
+    },
+    "src/modules/event/components/contribute.tsx": {
+      "name": "Contribute",
+      "description": "Let audience residents volunteer, pledge privately and submit payment or in-kind references."
+    },
+    "src/modules/event/components/utilisation.tsx": {
+      "name": "Utilisation",
+      "description": "Review campaign proof, bound Accounts links and publish immutable interim/final totals."
+    },
+    "src/modules/event/schemas/campaigns.ts": {
+      "name": "Campaigns",
+      "description": "Validate event campaigns, voluntary support, venue links, receipts and settlement."
+    },
+    "src/modules/event/server/campaigns.ts": {
+      "name": "Campaigns",
+      "description": "Authorise campaign planning, voluntary support, venue, Accounts and settlement operations."
+    }
+  }
+}

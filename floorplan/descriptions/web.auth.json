@@ -1,0 +1,44 @@
+{
+  "files": {
+    "src/app/(auth)/actions.ts": {
+      "name": "(Auth) actions",
+      "description": "Expose email-code auth through validated, request-scoped server actions."
+    },
+    "src/app/(auth)/developer/login/page.tsx": {
+      "name": "Login page",
+      "description": "Render the isolated S-05 developer password and MFA flow."
+    },
+    "src/app/(auth)/error.tsx": {
+      "name": "Auth error state",
+      "description": "Keep unexpected sign-in failures inside the separate device language boundary."
+    },
+    "src/app/(auth)/layout.tsx": {
+      "name": "Auth layout",
+      "description": "Unauthenticated routes share a centered authentication shell."
+    },
+    "src/app/(auth)/login/page.tsx": {
+      "name": "Login page",
+      "description": "Render the S-01/S-02 email-code sign-in flow."
+    },
+    "src/app/(auth)/register/actions.ts": {
+      "name": "Register actions",
+      "description": "Expose society-code lookup and registration submission through server actions."
+    },
+    "src/app/(auth)/register/page.tsx": {
+      "name": "Register page",
+      "description": "Render the S-04 society-code self-registration flow."
+    },
+    "src/app/(auth)/session-expired/page.tsx": {
+      "name": "Session expired page",
+      "description": "Return to a validated application route after sign-in."
+    },
+    "src/app/(auth)/session/loading.tsx": {
+      "name": "Session loading state",
+      "description": "Show a shared skeleton while sign-in session data loads."
+    },
+    "src/app/(auth)/session/page.tsx": {
+      "name": "Session page",
+      "description": "Resolve the authenticated user's active society before rendering a session."
+    }
+  }
+}

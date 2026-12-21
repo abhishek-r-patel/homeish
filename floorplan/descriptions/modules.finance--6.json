@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/major-works/schemas/scoring-validation.ts": {
+      "name": "Scoring validation",
+      "description": "Validate P50 quotes, criteria, scoring, choices and scenarios."
+    },
+    "src/modules/major-works/schemas/summary-validation.ts": {
+      "name": "Summary validation",
+      "description": "Validate P50 project summaries and role-specific list read models."
+    },
+    "src/modules/major-works/schemas/validation-primitives.ts": {
+      "name": "Validation primitives",
+      "description": "Share Major Works optional date, UUID, text, timestamp and money schemas."
+    },
+    "src/modules/major-works/server/audit-operations.ts": {
+      "name": "Audit operations",
+      "description": "Read and save P50 structural audits and file records."
+    },
+    "src/modules/major-works/server/commitments.ts": {
+      "name": "Commitments",
+      "description": "Record internal order commitments and return warning-only funding projections."
+    },
+    "src/modules/major-works/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share Major Works authorization and society request context."
+    },
+    "src/modules/major-works/server/project-operations.ts": {
+      "name": "Project operations",
+      "description": "Read and save P50 projects, statuses, budgets and spend tags."
+    },
+    "src/modules/major-works/server/proposal-consent-operations.ts": {
+      "name": "Proposal consent operations",
+      "description": "Read and save P50 consent records and polls."
+    },
+    "src/modules/major-works/server/proposal-lifecycle-operations.ts": {
+      "name": "Proposal lifecycle operations",
+      "description": "Read and save P50 proposals, stages and private files."
+    },
+    "src/modules/major-works/server/proposal-milestone-operations.ts": {
+      "name": "Proposal milestone operations",
+      "description": "Read and save P50 milestones and archived proposals."
+    },
+    "src/modules/major-works/server/quote-scoring-operations.ts": {
+      "name": "Quote scoring operations",
+      "description": "Read and save P50 quotes, criteria and scoring choices."
+    },
+    "src/modules/major-works/server/scenario-operations.ts": {
+      "name": "Scenario operations",
+      "description": "Read and save P50 what-if project scenarios."
+    },
+    "src/modules/major-works/server/summary-operations.ts": {
+      "name": "Summary operations",
+      "description": "Read the P50 society-wide repair summary."
+    },
+    "src/modules/vendor/components/agency-checks-register.tsx": {
+      "name": "Agency checks register",
+      "description": "Record and review monthly vendor staff-day checks."
+    },
+    "src/modules/vendor/components/bills-register.tsx": {
+      "name": "Bills register",
+      "description": "Record vendor bills and link or unlink cash-book payments."
+    },
+    "src/modules/vendor/components/contract-forms.tsx": {
+      "name": "Contract forms",
+      "description": "Edit, renew and terminate vendor contracts."
+    },
+    "src/modules/vendor/components/contracts-register.tsx": {
+      "name": "Contracts register",
+      "description": "Show vendor contracts and their renewal and termination controls."
+    },
+    "src/modules/vendor/components/file-controls.tsx": {
+      "name": "File controls",
+      "description": "Handle private vendor file uploads and short-lived download links."
+    },
+    "src/modules/vendor/components/invoice-splits.tsx": {
+      "name": "Invoice splits",
+      "description": "Preview and save complete invoice allocations, keeping payment matching unchanged."
+    },
+    "src/modules/vendor/components/order-lines.tsx": {
+      "name": "Order lines",
+      "description": "Edit fixed line sets, confirm them and keep receipt evidence beside each line."
+    },
+    "src/modules/vendor/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Localize purchase summaries while leaving vendor data and form values unchanged."
+    },
+    "src/modules/vendor/components/receipt-history.tsx": {
+      "name": "Receipt history",
+      "description": "Record goods receipt corrections and independently reviewed service evidence."
+    },
+    "src/modules/vendor/components/register-shared.tsx": {
+      "name": "Register shared",
+      "description": "Share vendor register layout, errors, helpers and summary values."
+    },
+    "src/modules/vendor/components/registers.tsx": {
+      "name": "Registers",
+      "description": "Compose the vendor contract, agency-check, work-order and bill registers."
+    },
+    "src/modules/vendor/components/request-detail.tsx": {
+      "name": "Request detail",
+      "description": "Show one purchase request with quotes, approvals and lifecycle actions."
+    },
+    "src/modules/vendor/components/request-forms.tsx": {
+      "name": "Request forms",
+      "description": "Edit quotes, quote-rule overrides and request decision reasons."
+    },
+    "src/modules/vendor/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load vendor screens through authorised operations and map failures to safe route states."
+    },
+    "src/modules/vendor/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Define vendor actions and shared route states for the admin screens."
+    },
+    "src/modules/vendor/components/supplier-review.tsx": {
+      "name": "Supplier review",
+      "description": "Show independent supplier ageing and evidence gaps from existing records."
+    },
+    "src/modules/vendor/components/vendor-detail.tsx": {
+      "name": "Vendor detail",
+      "description": "Show one vendor with its private documents, ratings and quotes to the admin and committee."
+    },
+    "src/modules/vendor/components/work-orders-register.tsx": {
+      "name": "Work orders register",
+      "description": "Issue and manage work orders created from approved purchase requests."
+    },
+    "src/modules/vendor/components/workspace-forms.tsx": {
+      "name": "Workspace forms",
+      "description": "Edit vendors, purchase requests and vendor approval settings."
+    },
+    "src/modules/vendor/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show the vendor directory, purchase requests and approval settings."
+    },
+    "src/modules/vendor/index.ts": {
+      "name": "Vendor",
+      "description": "Public vendor module exports."
+    },
+    "src/modules/vendor/schemas/common.ts": {
+      "name": "Common",
+      "description": "Define shared vendor validation constants and field schemas."
+    },
+    "src/modules/vendor/schemas/invoice-match.ts": {
+      "name": "Invoice match",
+      "description": "Validate complete, version-bound invoice allocations across one vendor's orders."
+    },
+    "src/modules/vendor/schemas/order-evidence.ts": {
+      "name": "Order evidence",
+      "description": "Validate fixed work-order line sets and exact itemisation totals."
+    },
+    "src/modules/vendor/schemas/receipt-evidence.ts": {
+      "name": "Receipt evidence",
+      "description": "Validate P74 goods receipt, return and reversal input."
+    },
+    "src/modules/vendor/schemas/register-common.ts": {
+      "name": "Register common",
+      "description": "Define shared validation fields for vendor contracts and registers."
+    },
+    "src/modules/vendor/schemas/register-inputs.ts": {
+      "name": "Register inputs",
+      "description": "Validate vendor contracts, staff checks, work orders and bill input."
+    }
+  }
+}

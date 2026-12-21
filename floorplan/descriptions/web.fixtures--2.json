@@ -1,0 +1,100 @@
+{
+  "files": {
+    "src/app/fixtures/metering/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Utility Metering screens with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/notice-billing-completion/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise notice and billing completion screens without hosted data."
+    },
+    "src/app/fixtures/notices/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise notice composing, drafts, scheduling, planning details and the board with synthetic in-memory data."
+    },
+    "src/app/fixtures/parking/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Parking screens with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/patrol/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Guard Patrol screens with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/place-switch-csv-import/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise multi-flat place switching and atomic CSV imports with synthetic data."
+    },
+    "src/app/fixtures/poll-election/page.tsx": {
+      "name": "Poll election page",
+      "description": "Exercise P46 official-election forms without database writes."
+    },
+    "src/app/fixtures/poll/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise poll screens with synthetic records and injected actions only."
+    },
+    "src/app/fixtures/public-homepage/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the public homepage and enquiry states without hosted data."
+    },
+    "src/app/fixtures/reports-updates-navigation/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise reports, updates, visibility and phone navigation with synthetic data."
+    },
+    "src/app/fixtures/role-previews/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Render role previews captured for the public website with synthetic data."
+    },
+    "src/app/fixtures/service-requests-admin/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the administrative category workflow with synthetic in-memory data."
+    },
+    "src/app/fixtures/service-requests/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the service request create, update and rating journey with synthetic data."
+    },
+    "src/app/fixtures/sos/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise SOS screens and the alert banner with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/staff/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise staff registration, administration and gate controls with synthetic data."
+    },
+    "src/app/fixtures/statement-import/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise P78 import, matching and close review states without financial writes."
+    },
+    "src/app/fixtures/support/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise P65 support forms and ticket states with synthetic data and no Zoho call."
+    },
+    "src/app/fixtures/tenancy/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise moving screens with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/theme/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise device-local appearance choices without account or hosted data."
+    },
+    "src/app/fixtures/toolkit/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise the P35 society profile, adoption and action-plan screens with synthetic records and injected actions."
+    },
+    "src/app/fixtures/unit-records/handover.fixture.tsx": {
+      "name": "Handover",
+      "description": "Exercise D-85 unit handover forms without hosted writes."
+    },
+    "src/app/fixtures/unit-records/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Render synthetic admin unit records for local browser coverage only."
+    },
+    "src/app/fixtures/vendor/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Vendors & Purchases screens with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/visitor-pass/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise guest-pass sharing with synthetic data and an in-memory audit."
+    }
+  }
+}

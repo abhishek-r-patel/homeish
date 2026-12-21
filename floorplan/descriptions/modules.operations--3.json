@@ -1,0 +1,128 @@
+{
+  "files": {
+    "src/modules/staff/server/attendance-operations.ts": {
+      "name": "Attendance operations",
+      "description": "Handle staff unit blocks, society shifts and guard entry records."
+    },
+    "src/modules/staff/server/cover-access.ts": {
+      "name": "Cover access",
+      "description": "Authorize P71A operations and share strict RPC error handling."
+    },
+    "src/modules/staff/server/household.ts": {
+      "name": "Household",
+      "description": "Run P71A household-period, visit history, gate error and verification operations."
+    },
+    "src/modules/staff/server/management-operations.ts": {
+      "name": "Management operations",
+      "description": "Read and manage staff profiles, registrations, settings and performance notes."
+    },
+    "src/modules/staff/server/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Share validated staff request context, private-photo guards and result types."
+    },
+    "src/modules/staff/server/queries.ts": {
+      "name": "Queries",
+      "description": "Read staff data through permission-checked, schema-validated RPCs."
+    },
+    "src/modules/staff/server/schedule.ts": {
+      "name": "Schedule",
+      "description": "Run P71A team, pattern, rota, cover and coverage operations."
+    },
+    "src/modules/staff/server/statements.ts": {
+      "name": "Statements",
+      "description": "Run P71A shift actual, dispute, month-close and agency comparison operations."
+    },
+    "src/modules/visitor/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Show server-action validation and status feedback beside visitor forms."
+    },
+    "src/modules/visitor/components/admin-screen.tsx": {
+      "name": "Admin screen",
+      "description": "Show the society visitor log, blacklist and module settings."
+    },
+    "src/modules/visitor/components/code-control.tsx": {
+      "name": "Code control",
+      "description": "Validate, scan and check in one pre-approved visitor code at the gate."
+    },
+    "src/modules/visitor/components/guard-screen.tsx": {
+      "name": "Guard screen",
+      "description": "Show the guard's active visitor workflow and short, touch-friendly actions."
+    },
+    "src/modules/visitor/components/guest-pass-share.tsx": {
+      "name": "Guest pass share",
+      "description": "Share or copy an active resident guest pass without claiming delivery."
+    },
+    "src/modules/visitor/components/permit-passes.tsx": {
+      "name": "Permit passes",
+      "description": "Prepare and display bounded one-worker renovation passes without bypassing gate controls."
+    },
+    "src/modules/visitor/components/photo-upload.tsx": {
+      "name": "Photo upload",
+      "description": "Upload one private visitor photo and expose its verified storage path."
+    },
+    "src/modules/visitor/components/qr-scanner.tsx": {
+      "name": "Qr scanner",
+      "description": "Scan visitor QR codes with the device camera when the browser supports it."
+    },
+    "src/modules/visitor/components/realtime-refresh.tsx": {
+      "name": "Realtime refresh",
+      "description": "Refresh visitor server views from Realtime, with a five-second fallback."
+    },
+    "src/modules/visitor/components/resident-approvals.tsx": {
+      "name": "Resident approvals",
+      "description": "Render resident pending and pre-approved visitor controls."
+    },
+    "src/modules/visitor/components/resident-frequent.tsx": {
+      "name": "Resident frequent",
+      "description": "Render saved frequent visitors and one-step pre-approval controls."
+    },
+    "src/modules/visitor/components/resident-history.tsx": {
+      "name": "Resident history",
+      "description": "Render resident pre-approval cards and visitor history."
+    },
+    "src/modules/visitor/guest-pass-share.ts": {
+      "name": "Guest pass share",
+      "description": "Build the localized text shown in a native share sheet or fallback link."
+    },
+    "src/modules/visitor/index.ts": {
+      "name": "Visitor",
+      "description": "Public Visitor module exports for server and UI callers."
+    },
+    "src/modules/visitor/schemas/visitor.ts": {
+      "name": "Visitor",
+      "description": "Visitor input schemas and domain read shapes shared by server workflows."
+    },
+    "src/modules/visitor/server/access-queries.ts": {
+      "name": "Access queries",
+      "description": "Read Visitor access, settings, entries and selectable units."
+    },
+    "src/modules/visitor/server/admin-operations.ts": {
+      "name": "Admin operations",
+      "description": "Manage Visitor blacklist entries and module settings."
+    },
+    "src/modules/visitor/server/approval-operations.ts": {
+      "name": "Approval operations",
+      "description": "Manage Visitor pre-approvals, shares and frequent-visitor workflows."
+    },
+    "src/modules/visitor/server/entry-operations.ts": {
+      "name": "Entry operations",
+      "description": "Run gate-entry, decision and check-in/out Visitor workflows."
+    },
+    "src/modules/visitor/server/gate-code-operations.ts": {
+      "name": "Gate code operations",
+      "description": "Validate and check in pre-approved Visitor codes at the gate."
+    },
+    "src/modules/visitor/server/operations.ts": {
+      "name": "Operations",
+      "description": "Visitor module server exports grouped by workflow."
+    },
+    "src/modules/visitor/server/service-helpers.ts": {
+      "name": "Service helpers",
+      "description": "Visitor authorization, validation and RPC helpers shared by its workflows."
+    },
+    "src/modules/visitor/visitor-code-status.ts": {
+      "name": "Visitor code status",
+      "description": "Distinguish visitor codes that are future-dated from codes that already expired."
+    }
+  }
+}

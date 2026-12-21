@@ -1,0 +1,84 @@
+{
+  "files": {
+    "src/core/away/operations.ts": {
+      "name": "Operations",
+      "description": "Save and read finite Away schedules through the household eligibility boundary."
+    },
+    "src/core/away/schedule.ts": {
+      "name": "Schedule",
+      "description": "Preview finite society-local recurrences and enforce the 90-day boundary."
+    },
+    "src/core/away/schemas.ts": {
+      "name": "Away schemas",
+      "description": "Validate finite Away schedules, caretakers, invitations and state changes."
+    },
+    "src/core/away/visits.ts": {
+      "name": "Visits",
+      "description": "Manage bounded caretakers and private single-use invitations for exact visits."
+    },
+    "src/core/gate-activity/corrections.ts": {
+      "name": "Corrections",
+      "description": "Append gate flags and independent admin decisions without changing source facts."
+    },
+    "src/core/gate-activity/operations.ts": {
+      "name": "Operations",
+      "description": "Read source-linked gate facts through the same-society eligibility boundary."
+    },
+    "src/core/gate-activity/reports.ts": {
+      "name": "Reports",
+      "description": "Produce current comparisons and a purpose-bound admin event report."
+    },
+    "src/core/gate-activity/schemas.ts": {
+      "name": "Gate activity schemas",
+      "description": "Validate bounded gate history, sharing, corrections and report inputs."
+    },
+    "src/core/gate-activity/sharing.ts": {
+      "name": "Sharing",
+      "description": "Create, list and revoke one current household's bounded history shares."
+    },
+    "src/core/schemas/household-eligibility.ts": {
+      "name": "Household eligibility",
+      "description": "Validate private adult declarations and dated owner-residence decisions."
+    },
+    "src/core/schemas/privacy-exit.ts": {
+      "name": "Privacy exit",
+      "description": "Validate aggregate storage, one-record holds, private cases and society-copy releases."
+    },
+    "src/core/toolkit/committee-downloads.ts": {
+      "name": "Committee downloads",
+      "description": "Load only currently authorised P81 files for one private handover release."
+    },
+    "src/core/toolkit/committee-inventory.ts": {
+      "name": "Committee inventory",
+      "description": "Build permission-filtered source choices for P81 handover inventory and releases."
+    },
+    "src/core/toolkit/committee-operations.ts": {
+      "name": "Committee operations",
+      "description": "Authorise P81 committee terms, handovers, decisions, custody and releases."
+    },
+    "src/core/toolkit/committee-receipt.ts": {
+      "name": "Committee receipt",
+      "description": "Render P81 handover receipts and release indexes as private, non-stored PDFs."
+    },
+    "src/core/toolkit/committee-review-operations.ts": {
+      "name": "Committee review operations",
+      "description": "Authorise P81 review, custody and expiring handover-release operations."
+    },
+    "src/core/toolkit/committee-schemas.ts": {
+      "name": "Committee schemas",
+      "description": "Validate P81 committee terms, handovers, review decisions and private releases."
+    },
+    "src/core/toolkit/committee-zip.ts": {
+      "name": "Committee zip",
+      "description": "Build and verify bounded P81 browser ZIP selections with lazy-loaded fflate."
+    },
+    "src/core/toolkit/household-eligibility.ts": {
+      "name": "Household eligibility",
+      "description": "Enforce shared adult and owner-residence eligibility at the Core boundary."
+    },
+    "src/core/toolkit/privacy-exit.ts": {
+      "name": "Privacy exit",
+      "description": "Authorise storage holds, privacy cases and society-copy exit operations."
+    }
+  }
+}

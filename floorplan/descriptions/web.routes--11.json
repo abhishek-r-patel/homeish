@@ -1,0 +1,130 @@
+{
+  "files": {
+    "src/app/fixtures/vendor/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise Vendors & Purchases screens with synthetic records and injected actions; never call hosted Auth or data."
+    },
+    "src/app/fixtures/visitor-pass/page.fixture.tsx": {
+      "name": "Page Fixture",
+      "description": "Exercise guest-pass sharing with synthetic data and an in-memory audit."
+    },
+    "src/app/help-centre/[section]/[article]/page.tsx": {
+      "name": "Article detail page",
+      "description": "Render one public article without treating its source markup as browser HTML."
+    },
+    "src/app/help-centre/layout.tsx": {
+      "name": "Help centre layout",
+      "description": "Share the public Help Centre frame and route enquiries to the right homepage."
+    },
+    "src/app/help-centre/page.tsx": {
+      "name": "Help centre page",
+      "description": "Browse all published Help Centre article titles and summaries by section."
+    },
+    "src/app/help/loading.tsx": {
+      "name": "Help loading state",
+      "description": "Show a shared skeleton while role-aware help data loads."
+    },
+    "src/app/help/page.tsx": {
+      "name": "Help page",
+      "description": "In-app help for every signed-in society role: articles and getting-started paths for enabled modules."
+    },
+    "src/app/icons/homeish-192.png/route.tsx": {
+      "name": "Homeish 192 route handler",
+      "description": "Generate the 192px PNG install icon from the shared brand mark."
+    },
+    "src/app/icons/homeish-512.png/route.tsx": {
+      "name": "Homeish 512 route handler",
+      "description": "Generate the 512px PNG install icon from the shared brand mark."
+    },
+    "src/app/layout.tsx": {
+      "name": "Layout",
+      "description": "Root document, metadata and global styles for all route groups."
+    },
+    "src/app/manifest.ts": {
+      "name": "Manifest",
+      "description": "PWA manifest for installable Homeish shells; no offline data caching is enabled."
+    },
+    "src/app/not-found.tsx": {
+      "name": "Not found",
+      "description": "Shared not-found page for stale links and unknown routes."
+    },
+    "src/app/notifications/actions.ts": {
+      "name": "Notifications actions",
+      "description": "Mutate only the current user's notification read state."
+    },
+    "src/app/notifications/layout.tsx": {
+      "name": "Notifications layout",
+      "description": "Frame the shared notifications inbox with the signed-in person's own role menus."
+    },
+    "src/app/notifications/page.tsx": {
+      "name": "Notifications page",
+      "description": "Render the signed-in user's notification inbox."
+    },
+    "src/app/notifications/shell-role.ts": {
+      "name": "Shell role",
+      "description": "Choose which role's menus frame the shared notifications inbox."
+    },
+    "src/app/page.tsx": {
+      "name": "App page",
+      "description": "Thin host-aware entry route for the website and environment entry screens."
+    },
+    "src/app/petty-cash/loading.tsx": {
+      "name": "Petty cash loading state",
+      "description": "Show a shared skeleton while petty-cash data loads."
+    },
+    "src/app/petty-cash/page.tsx": {
+      "name": "Petty cash page",
+      "description": "Petty cash for its custodian, admins and committee: book amount, counts and custody history."
+    },
+    "src/app/privacy/page.tsx": {
+      "name": "Privacy page",
+      "description": "Serve the privacy policy on public website, environment and active society hosts."
+    },
+    "src/app/profile/actions.ts": {
+      "name": "Profile actions",
+      "description": "Save the signed-in user's editable profile fields."
+    },
+    "src/app/profile/loading.tsx": {
+      "name": "Profile loading state",
+      "description": "Show a shared skeleton while profile data loads."
+    },
+    "src/app/profile/page.tsx": {
+      "name": "Profile page",
+      "description": "Account profile settings for the signed-in user."
+    },
+    "src/app/support/[id]/page.tsx": {
+      "name": "ID detail page",
+      "description": "Show one allowed support ticket and refresh its saved Zoho status when due."
+    },
+    "src/app/support/actions.ts": {
+      "name": "Support actions",
+      "description": "Expose the authenticated Homeish support create action without calling Zoho in the browser."
+    },
+    "src/app/support/page.tsx": {
+      "name": "Support page",
+      "description": "Collect a Homeish app-support ticket for any allowed signed-in society role."
+    },
+    "src/app/support/tickets/page.tsx": {
+      "name": "Tickets page",
+      "description": "List a person's support tickets and the society projection the developer permits."
+    },
+    "src/app/website-actions.ts": {
+      "name": "Website actions",
+      "description": "Expose the public P57 enquiry form through a validated Server Action."
+    },
+    "src/app/workspace-actions.ts": {
+      "name": "Workspace actions",
+      "description": "Expose authenticated P55 workspace search, pins and Getting started mutations."
+    }
+  },
+  "routes": {
+    "GET /icons/homeish-192.png": {
+      "name": "Get icons homeish 192",
+      "description": "Generate the 192px PNG install icon from the shared brand mark."
+    },
+    "GET /icons/homeish-512.png": {
+      "name": "Get icons homeish 512",
+      "description": "Generate the 512px PNG install icon from the shared brand mark."
+    }
+  }
+}

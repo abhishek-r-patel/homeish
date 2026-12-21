@@ -1,0 +1,60 @@
+{
+  "files": {
+    "src/modules/vendor/schemas/register-read-models.ts": {
+      "name": "Register read models",
+      "description": "Validate vendor contract, staff-check, work-order, bill and summary reads."
+    },
+    "src/modules/vendor/schemas/service-receipts.ts": {
+      "name": "Service receipts",
+      "description": "Validate independent service milestone submission and review."
+    },
+    "src/modules/vendor/schemas/supplier-review.ts": {
+      "name": "Supplier review",
+      "description": "Validate supplier ageing and fulfilment projections without a payment writer."
+    },
+    "src/modules/vendor/schemas/vendor-inputs.ts": {
+      "name": "Vendor inputs",
+      "description": "Validate vendor settings, vendors, documents and purchase-request input."
+    },
+    "src/modules/vendor/schemas/vendor-read-models.ts": {
+      "name": "Vendor read models",
+      "description": "Validate vendor workspace, detail and purchase-request database read models."
+    },
+    "src/modules/vendor/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private vendor upload tokens and audited, short-lived download links."
+    },
+    "src/modules/vendor/server/invoice-matching.ts": {
+      "name": "Invoice matching",
+      "description": "Preview and save complete invoice splits without changing bills or payments."
+    },
+    "src/modules/vendor/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise shared vendor reads used by vendor and cross-module callers."
+    },
+    "src/modules/vendor/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Format Vendors & Purchases values for screens without touching the database."
+    },
+    "src/modules/vendor/server/purchase-request-operations.ts": {
+      "name": "Purchase request operations",
+      "description": "Run purchase requests, quotes, approvals and expense-draft operations."
+    },
+    "src/modules/vendor/server/receipts.ts": {
+      "name": "Receipts",
+      "description": "Save and confirm fixed work-order evidence without changing approval or payment authority."
+    },
+    "src/modules/vendor/server/register-operations.ts": {
+      "name": "Register operations",
+      "description": "Run vendor contract, staff-check, work-order and bill register operations."
+    },
+    "src/modules/vendor/server/supplier-review.ts": {
+      "name": "Supplier review",
+      "description": "Read supplier settlement and evidence exceptions from existing records."
+    },
+    "src/modules/vendor/server/vendor-operations.ts": {
+      "name": "Vendor operations",
+      "description": "Run vendor records, settings, documents and ratings through audited operations."
+    }
+  }
+}

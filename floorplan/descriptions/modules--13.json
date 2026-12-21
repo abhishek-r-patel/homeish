@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/parking/components/resident-items.tsx": {
+      "name": "Resident items",
+      "description": "Show a resident's slots, linked vehicles, waitlist requests, visitor passes and wrong-parking reports."
+    },
+    "src/modules/parking/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Show a resident's slots, linked vehicles, waitlist requests, visitor passes and wrong-parking reports."
+    },
+    "src/modules/parking/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Parking screens through authorised operations and map failures to shared route states."
+    },
+    "src/modules/parking/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Parking route states, private photo upload and signed photo links."
+    },
+    "src/modules/parking/index.ts": {
+      "name": "Parking",
+      "description": "Public parking module exports."
+    },
+    "src/modules/parking/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Parking settings, form input and the database read models."
+    },
+    "src/modules/parking/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private parking photo paths and authorise signed views through the database."
+    },
+    "src/modules/parking/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Parking operations and validate their transactional database contracts."
+    },
+    "src/modules/parking/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Shared Parking labels, time formatting and pass-window helpers for screens and fixtures."
+    },
+    "src/modules/patrol/components/admin-forms.tsx": {
+      "name": "Admin forms",
+      "description": "Let administrators manage patrol checkpoints, schedules and incidents and review missed rounds; committee members read only."
+    },
+    "src/modules/patrol/components/admin-settings.tsx": {
+      "name": "Admin settings",
+      "description": "Render the Guard Patrol photo-retention setting."
+    },
+    "src/modules/patrol/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Let administrators manage patrol checkpoints, schedules and incidents and review missed rounds; committee members read only."
+    },
+    "src/modules/patrol/components/guard.tsx": {
+      "name": "Guard",
+      "description": "Let guards follow patrol rounds, scan checkpoints, report incidents and hand over shifts on a phone."
+    },
+    "src/modules/patrol/components/photo-controls.tsx": {
+      "name": "Photo controls",
+      "description": "Shared Guard Patrol route states, actions, private incident photo upload and signed photo links."
+    },
+    "src/modules/patrol/components/print-sheet.tsx": {
+      "name": "Print sheet",
+      "description": "Lay out one QR code per patrol checkpoint on a printable A4 sheet with the name and typed code underneath."
+    },
+    "src/modules/patrol/components/records.tsx": {
+      "name": "Records",
+      "description": "Render patrol incidents, handover notes and round progress for guard and administrator screens."
+    },
+    "src/modules/patrol/components/scanner.tsx": {
+      "name": "Scanner",
+      "description": "Record checkpoint visits by camera QR scan when supported, always with typed-code entry as a fallback."
+    },
+    "src/modules/patrol/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Patrol screens through authorised operations and map failures to shared route states."
+    },
+    "src/modules/patrol/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Guard Patrol route states, actions, private incident photo upload and signed photo links."
+    },
+    "src/modules/patrol/index.ts": {
+      "name": "Patrol",
+      "description": "Public patrol module exports."
+    },
+    "src/modules/patrol/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Guard Patrol settings, form input and the database read models."
+    },
+    "src/modules/patrol/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private patrol incident photo paths and authorise signed views through the database."
+    },
+    "src/modules/patrol/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Guard Patrol operations and validate their transactional database contracts."
+    },
+    "src/modules/patrol/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Human labels and formatting for Guard Patrol screens."
+    },
+    "src/modules/patrol/server/rounds.ts": {
+      "name": "Rounds",
+      "description": "Derive patrol round windows and missed checkpoints from schedules and scans."
+    },
+    "src/modules/poll/components/admin-date-time.tsx": {
+      "name": "Admin date time",
+      "description": "Capture poll scheduling dates and times as timezone-aware ISO values."
+    },
+    "src/modules/poll/components/admin-lifecycle.tsx": {
+      "name": "Admin lifecycle",
+      "description": "Render regular poll draft, schedule and active-voting administrator actions."
+    },
+    "src/modules/poll/components/admin-settings.tsx": {
+      "name": "Admin settings",
+      "description": "Render and save the society-wide regular poll voting setting."
+    },
+    "src/modules/poll/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Render the regular poll administration list, details and draft entry screen."
+    },
+    "src/modules/poll/components/advisory-response.tsx": {
+      "name": "Advisory response",
+      "description": "Draft, publish or withdraw a separate non-binding response after a public poll."
+    },
+    "src/modules/poll/components/editor-private-offices.tsx": {
+      "name": "Editor private offices",
+      "description": "Edit the offices and candidate rows for a private election draft."
+    },
+    "src/modules/poll/components/editor-public-options.tsx": {
+      "name": "Editor public options",
+      "description": "Edit the option list and selection mode for a public poll draft."
+    },
+    "src/modules/poll/components/editor.tsx": {
+      "name": "Editor",
+      "description": "Let administrators edit all mutable draft settings and ballot configuration."
+    },
+    "src/modules/poll/components/election-admin-actions.tsx": {
+      "name": "Election admin actions",
+      "description": "Render P46 election stage, cancellation and returning-officer actions."
+    },
+    "src/modules/poll/components/election-admin-detail.tsx": {
+      "name": "Election admin detail",
+      "description": "Manage the P46 owner voter list before nominations lock."
+    },
+    "src/modules/poll/components/election-admin-forms.tsx": {
+      "name": "Election admin forms",
+      "description": "Render P46 official-election settings, editor and lifecycle controls."
+    },
+    "src/modules/poll/components/election-admin-sources.tsx": {
+      "name": "Election admin sources",
+      "description": "Manage P46 advisory schedule, helpers, source links and linked costs."
+    },
+    "src/modules/poll/components/election-dispute.tsx": {
+      "name": "Election dispute",
+      "description": "Upload optional private evidence and raise a P46 voter dispute."
+    },
+    "src/modules/poll/components/election-officer-results.tsx": {
+      "name": "Election officer results",
+      "description": "Render P46 tie, multiple-win and dispute controls for the returning officer."
+    },
+    "src/modules/poll/components/election-officer.tsx": {
+      "name": "Election officer",
+      "description": "Render the election-only P46 returning-officer workspace controls."
+    }
+  }
+}

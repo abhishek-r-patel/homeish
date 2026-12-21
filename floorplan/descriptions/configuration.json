@@ -1,0 +1,28 @@
+{
+  "files": {
+    "eslint.config.mjs": {
+      "name": "Eslint",
+      "description": "ESLint configuration for strict application and test code."
+    },
+    "next.config.ts": {
+      "name": "Next",
+      "description": "Next.js configuration for the Homeish application."
+    },
+    "playwright.config.ts": {
+      "name": "Playwright",
+      "description": "Playwright configuration for browser smoke and accessibility checks."
+    },
+    "postcss.config.mjs": {
+      "name": "Postcss",
+      "description": "PostCSS setup for Tailwind CSS."
+    },
+    "vitest.config.ts": {
+      "name": "Vitest",
+      "description": "Vitest configuration for pure unit tests."
+    },
+    "vitest.integration.config.ts": {
+      "name": "Vitest integration",
+      "description": "Vitest configuration for database integration tests against a disposable local PostgreSQL server."
+    }
+  }
+}

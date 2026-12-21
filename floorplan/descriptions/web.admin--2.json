@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/app/(admin)/admin/compliance/actions.ts": {
+      "name": "Compliance actions",
+      "description": "Keep compliance register mutations behind the standard action boundary."
+    },
+    "src/app/(admin)/admin/compliance/page.tsx": {
+      "name": "Compliance page",
+      "description": "Manage or read the factual society compliance register."
+    },
+    "src/app/(admin)/admin/contact-log/actions.ts": {
+      "name": "Contact Log actions",
+      "description": "Create and update member contact log entries through audited P53 operations."
+    },
+    "src/app/(admin)/admin/contact-log/loading.tsx": {
+      "name": "Contact log loading state",
+      "description": "Keep contact log navigation responsive without showing placeholder records."
+    },
+    "src/app/(admin)/admin/contact-log/page.tsx": {
+      "name": "Contact log page",
+      "description": "Show the member contact log to admins and committee members."
+    },
+    "src/app/(admin)/admin/deliveries/actions.ts": {
+      "name": "Deliveries actions",
+      "description": "Save delivery module settings through the shared server-action boundary."
+    },
+    "src/app/(admin)/admin/deliveries/page.tsx": {
+      "name": "Deliveries page",
+      "description": "Keep the role route thin and delegate the domain screen to its module."
+    },
+    "src/app/(admin)/admin/directory/page.tsx": {
+      "name": "Directory page",
+      "description": "Manage the society directory as an administrator or review it as committee."
+    },
+    "src/app/(admin)/admin/documents/actions.ts": {
+      "name": "Documents actions",
+      "description": "Run admin document changes through audited operations and the shared action envelope."
+    },
+    "src/app/(admin)/admin/documents/case-actions.ts": {
+      "name": "Case actions",
+      "description": "Keep admin-only official case mutations behind the standard action boundary."
+    },
+    "src/app/(admin)/admin/documents/loading.tsx": {
+      "name": "Documents loading state",
+      "description": "Keep admin document navigation responsive without showing placeholder files."
+    },
+    "src/app/(admin)/admin/documents/page.tsx": {
+      "name": "Documents page",
+      "description": "Show admin document management or the committee's read-only view of every document."
+    },
+    "src/app/(admin)/admin/duties/page.tsx": {
+      "name": "Duties page",
+      "description": "Manage P69 Duties, schedules, assignments, exceptions and reviews."
+    },
+    "src/app/(admin)/admin/events/[eventId]/edit/page.tsx": {
+      "name": "Edit page",
+      "description": "Let administrators and committee members edit a draft or upcoming published event."
+    },
+    "src/app/(admin)/admin/events/[eventId]/page.tsx": {
+      "name": "Event ID detail page",
+      "description": "Show event details, totals, RSVPs and the publish, cancel and delete actions."
+    },
+    "src/app/(admin)/admin/events/error.tsx": {
+      "name": "Events error state",
+      "description": "Show a retry path when the events workspace cannot load."
+    },
+    "src/app/(admin)/admin/events/loading.tsx": {
+      "name": "Events loading state",
+      "description": "Keep the events workspace responsive while authorized data loads."
+    },
+    "src/app/(admin)/admin/events/new/page.tsx": {
+      "name": "New page",
+      "description": "Let administrators and committee members create an event draft."
+    },
+    "src/app/(admin)/admin/events/page.tsx": {
+      "name": "Events page",
+      "description": "Show the administrator and committee events workspace with a status filter."
+    },
+    "src/app/(admin)/admin/events/server-actions.ts": {
+      "name": "Server actions",
+      "description": "Expose authorized event-management operations to administrator and committee screens."
+    },
+    "src/app/(admin)/admin/expenses/agm-report/loading.tsx": {
+      "name": "Agm report loading state",
+      "description": "Keep Accounts navigation responsive while the AGM draft loads."
+    },
+    "src/app/(admin)/admin/expenses/agm-report/page.tsx": {
+      "name": "Agm report page",
+      "description": "Preview and edit the source-linked, non-statutory P41 AGM draft."
+    },
+    "src/app/(admin)/admin/expenses/audit/loading.tsx": {
+      "name": "Audit loading state",
+      "description": "Keep Accounts navigation responsive while the audit tracker loads."
+    },
+    "src/app/(admin)/admin/expenses/audit/page.tsx": {
+      "name": "Audit page",
+      "description": "Keep Accounts route metadata and entry point thin."
+    },
+    "src/app/(admin)/admin/expenses/budget/loading.tsx": {
+      "name": "Budget loading state",
+      "description": "Stream the P42.5 budget route while its data loads."
+    },
+    "src/app/(admin)/admin/expenses/budget/page.tsx": {
+      "name": "Budget page",
+      "description": "Keep the Society budget route metadata and entry point thin."
+    },
+    "src/app/(admin)/admin/expenses/funds/forecast/page.tsx": {
+      "name": "Forecast page",
+      "description": "Show the P40.9 estimate-only major-repair forecast and manage its inputs."
+    },
+    "src/app/(admin)/admin/expenses/funds/loading.tsx": {
+      "name": "Funds loading state",
+      "description": "Keep fund navigation responsive while the Accounts total and fund records load."
+    },
+    "src/app/(admin)/admin/expenses/funds/page.tsx": {
+      "name": "Funds page",
+      "description": "Keep the Society funds route metadata and entry point thin."
+    },
+    "src/app/(admin)/admin/expenses/page.tsx": {
+      "name": "Expenses page",
+      "description": "Keep Accounts route metadata and entry point thin."
+    },
+    "src/app/(admin)/admin/expenses/reconciliation/page.tsx": {
+      "name": "Reconciliation page",
+      "description": "Reconcile a bank account: statement items against book entries, never posting differences."
+    },
+    "src/app/(admin)/admin/expenses/reports/page.tsx": {
+      "name": "Reports page",
+      "description": "Summarize income and expenditure, export the books and close finished months."
+    },
+    "src/app/(admin)/admin/expenses/savings/page.tsx": {
+      "name": "Savings page",
+      "description": "Keep Accounts route metadata and entry point thin."
+    },
+    "src/app/(admin)/admin/expenses/setup/page.tsx": {
+      "name": "Setup page",
+      "description": "Let administrators manage accounts, categories, approval settings and petty cash."
+    },
+    "src/app/(admin)/admin/expenses/statements/loading.tsx": {
+      "name": "Statements loading state",
+      "description": "Keep Accounts navigation responsive while P41 statements load."
+    },
+    "src/app/(admin)/admin/expenses/statements/page.tsx": {
+      "name": "Statements page",
+      "description": "Keep Accounts route metadata and entry point thin."
+    },
+    "src/app/(admin)/admin/expenses/vendor-spend/page.tsx": {
+      "name": "Vendor spend page",
+      "description": "Keep Accounts route metadata and entry point thin."
+    },
+    "src/app/(admin)/admin/features/actions.ts": {
+      "name": "Features actions",
+      "description": "Submit P55 module requests from the admin-only feature list."
+    },
+    "src/app/(admin)/admin/features/page.tsx": {
+      "name": "Features page",
+      "description": "Show every Homeish module and let admins request only switched-off features."
+    },
+    "src/app/(admin)/admin/groups/[group]/page.tsx": {
+      "name": "Group detail page",
+      "description": "List one enabled, permitted admin topic and its actionable counts."
+    }
+  }
+}

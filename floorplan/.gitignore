@@ -1,0 +1,3 @@
+# Keep the reusable map, its descriptions, and architecture source shareable.
+# The raw scanner output is local working data.
+.cache/

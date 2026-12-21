@@ -1,0 +1,174 @@
+{
+  "files": {
+    "src/app/(admin)/admin/guards/actions.ts": {
+      "name": "Guards actions",
+      "description": "Validate and authorize gate and guard settings at the server-action boundary."
+    },
+    "src/app/(admin)/admin/guards/page.tsx": {
+      "name": "Guards page",
+      "description": "Render the society guard roster and gate identification settings."
+    },
+    "src/app/(admin)/admin/history/actions.ts": {
+      "name": "History actions",
+      "description": "Submit P59 settings undo through the standard server-action boundary."
+    },
+    "src/app/(admin)/admin/history/page.tsx": {
+      "name": "History page",
+      "description": "Show allow-listed, redacted change history for the active society."
+    },
+    "src/app/(admin)/admin/home-services/[providerId]/loading.tsx": {
+      "name": "Provider ID detail loading state",
+      "description": "Keep home-services navigation responsive without showing placeholder records."
+    },
+    "src/app/(admin)/admin/home-services/[providerId]/page.tsx": {
+      "name": "Provider ID detail page",
+      "description": "Show one provider to administrators and committee, including hidden comments and moderation."
+    },
+    "src/app/(admin)/admin/home-services/loading.tsx": {
+      "name": "Home services loading state",
+      "description": "Keep home-services navigation responsive without showing placeholder records."
+    },
+    "src/app/(admin)/admin/home-services/page.tsx": {
+      "name": "Home services page",
+      "description": "Show administrator home-services curation or the committee's view-and-suggest workspace."
+    },
+    "src/app/(admin)/admin/housekeeping/page.tsx": {
+      "name": "Housekeeping page",
+      "description": "Load the inventory workspace for administrators and read-only committee members."
+    },
+    "src/app/(admin)/admin/jobs/[jobId]/errors.csv/route.ts": {
+      "name": "Errors route handler",
+      "description": "Download the bounded row-error report from a completed CSV import job."
+    },
+    "src/app/(admin)/admin/jobs/[jobId]/page.tsx": {
+      "name": "Job ID detail page",
+      "description": "Show a finished or in-progress job and any bounded row-level errors."
+    },
+    "src/app/(admin)/admin/jobs/page.tsx": {
+      "name": "Jobs page",
+      "description": "List asynchronous and completed jobs for the active society."
+    },
+    "src/app/(admin)/admin/letters/page.tsx": {
+      "name": "Letters page",
+      "description": "Show the admin and committee letter maker with sources the viewer can already read."
+    },
+    "src/app/(admin)/admin/major-works/actions.ts": {
+      "name": "Major Works actions",
+      "description": "Run authorized P50 repair project, budget and spend mutations."
+    },
+    "src/app/(admin)/admin/major-works/audits/page.tsx": {
+      "name": "Audits page",
+      "description": "Show P50.1b structural audits, private reports and due-reminder state."
+    },
+    "src/app/(admin)/admin/major-works/page.tsx": {
+      "name": "Major works page",
+      "description": "Show P50.1 repair projects, approved budget sources and source-linked spend."
+    },
+    "src/app/(admin)/admin/major-works/projects/[projectId]/scenarios/page.tsx": {
+      "name": "Scenarios page",
+      "description": "Show P50.3 what-if-only funding scenarios without creating a levy or bill."
+    },
+    "src/app/(admin)/admin/major-works/projects/[projectId]/scoring/page.tsx": {
+      "name": "Scoring page",
+      "description": "Show P50.2 quote spread, criteria and privacy-safe private scoring."
+    },
+    "src/app/(admin)/admin/major-works/redevelopment/[proposalId]/page.tsx": {
+      "name": "Proposal ID detail page",
+      "description": "Show P50.5 per-unit consent and redevelopment milestones."
+    },
+    "src/app/(admin)/admin/major-works/redevelopment/page.tsx": {
+      "name": "Redevelopment page",
+      "description": "Show P50.4 developer offers side by side with private evidence and stages."
+    },
+    "src/app/(admin)/admin/major-works/summary/page.tsx": {
+      "name": "Summary page",
+      "description": "Show the P50.6 role-limited major-works summary without consent detail."
+    },
+    "src/app/(admin)/admin/meetings/[meetingId]/edit/page.tsx": {
+      "name": "Edit page",
+      "description": "Let administrators edit a draft or scheduled meeting while preserving its version."
+    },
+    "src/app/(admin)/admin/meetings/[meetingId]/page.tsx": {
+      "name": "Meeting ID detail page",
+      "description": "Show meeting details, lifecycle, attendance, resolutions, minutes and action items."
+    },
+    "src/app/(admin)/admin/meetings/actions/page.tsx": {
+      "name": "Actions page",
+      "description": "List the administrator's or committee member's own meeting action items."
+    },
+    "src/app/(admin)/admin/meetings/error.tsx": {
+      "name": "Meetings error state",
+      "description": "Show a retry path when the meetings workspace cannot load."
+    },
+    "src/app/(admin)/admin/meetings/loading.tsx": {
+      "name": "Meetings loading state",
+      "description": "Keep the meetings workspace responsive while authorized data loads."
+    },
+    "src/app/(admin)/admin/meetings/new/page.tsx": {
+      "name": "New page",
+      "description": "Let administrators create a meeting draft with agenda and invitees."
+    },
+    "src/app/(admin)/admin/meetings/page.tsx": {
+      "name": "Meetings page",
+      "description": "Show the administrator and committee meetings workspace with a status filter."
+    },
+    "src/app/(admin)/admin/meetings/server-actions.ts": {
+      "name": "Server actions",
+      "description": "Expose authorized meeting-management operations to administrator and committee screens."
+    },
+    "src/app/(admin)/admin/meetings/settings/page.tsx": {
+      "name": "Settings page",
+      "description": "Show the society's meeting notice, quorum and action-owner rules; administrators can change them."
+    },
+    "src/app/(admin)/admin/meetings/summary/page.tsx": {
+      "name": "Summary page",
+      "description": "Show the P43.5 meeting and committee summary to administrators and committee members."
+    },
+    "src/app/(admin)/admin/members/actions.ts": {
+      "name": "Members actions",
+      "description": "Authorize and validate member administration at the server-action boundary."
+    },
+    "src/app/(admin)/admin/members/page.tsx": {
+      "name": "Members page",
+      "description": "Society member directory and household occupancy management."
+    },
+    "src/app/(admin)/admin/members/template.csv/route.ts": {
+      "name": "Template route handler",
+      "description": "Provide the resident import columns without exposing society data."
+    },
+    "src/app/(admin)/admin/metering/loading.tsx": {
+      "name": "Metering loading state",
+      "description": "Keep metering navigation responsive without showing placeholder records."
+    },
+    "src/app/(admin)/admin/metering/page.tsx": {
+      "name": "Metering page",
+      "description": "Let administrators manage meters, rates, reading approvals, utility billing and usage reports."
+    },
+    "src/app/(admin)/admin/notices/[noticeId]/done/page.tsx": {
+      "name": "Done page",
+      "description": "Show the manager's refresh-safe notice publish or schedule result."
+    },
+    "src/app/(admin)/admin/notices/[noticeId]/edit/page.tsx": {
+      "name": "Edit page",
+      "description": "Edit a notice: published ones without notifying residents again, planned ones before posting."
+    },
+    "src/app/(admin)/admin/notices/[noticeId]/page.tsx": {
+      "name": "Notice ID detail page",
+      "description": "Manager view of one notice with its reach, read count and controls."
+    },
+    "src/app/(admin)/admin/notices/actions.ts": {
+      "name": "Notices actions",
+      "description": "Notice board mutations for administrators and committee members."
+    }
+  },
+  "routes": {
+    "GET /admin/jobs/[jobId]/errors.csv": {
+      "name": "Get jobs errors",
+      "description": "Download the bounded row-error report from a completed CSV import job."
+    },
+    "GET /admin/members/template.csv": {
+      "name": "Get members template",
+      "description": "Provide the resident import columns without exposing society data."
+    }
+  }
+}

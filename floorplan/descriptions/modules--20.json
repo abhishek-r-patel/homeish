@@ -1,0 +1,36 @@
+{
+  "files": {
+    "src/modules/visitor/server/access-queries.ts": {
+      "name": "Access queries",
+      "description": "Read Visitor access, settings, entries and selectable units."
+    },
+    "src/modules/visitor/server/admin-operations.ts": {
+      "name": "Admin operations",
+      "description": "Manage Visitor blacklist entries and module settings."
+    },
+    "src/modules/visitor/server/approval-operations.ts": {
+      "name": "Approval operations",
+      "description": "Manage Visitor pre-approvals, shares and frequent-visitor workflows."
+    },
+    "src/modules/visitor/server/entry-operations.ts": {
+      "name": "Entry operations",
+      "description": "Run gate-entry, decision and check-in/out Visitor workflows."
+    },
+    "src/modules/visitor/server/gate-code-operations.ts": {
+      "name": "Gate code operations",
+      "description": "Validate and check in pre-approved Visitor codes at the gate."
+    },
+    "src/modules/visitor/server/operations.ts": {
+      "name": "Operations",
+      "description": "Visitor module server exports grouped by workflow."
+    },
+    "src/modules/visitor/server/service-helpers.ts": {
+      "name": "Service helpers",
+      "description": "Visitor authorization, validation and RPC helpers shared by its workflows."
+    },
+    "src/modules/visitor/visitor-code-status.ts": {
+      "name": "Visitor code status",
+      "description": "Distinguish visitor codes that are future-dated from codes that already expired."
+    }
+  }
+}

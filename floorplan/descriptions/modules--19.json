@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/vendor/components/vendor-detail.tsx": {
+      "name": "Vendor detail",
+      "description": "Show one vendor with its private documents, ratings and quotes to the admin and committee."
+    },
+    "src/modules/vendor/components/work-orders-register.tsx": {
+      "name": "Work orders register",
+      "description": "Issue and manage work orders created from approved purchase requests."
+    },
+    "src/modules/vendor/components/workspace-forms.tsx": {
+      "name": "Workspace forms",
+      "description": "Edit vendors, purchase requests and vendor approval settings."
+    },
+    "src/modules/vendor/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show the vendor directory, purchase requests and approval settings."
+    },
+    "src/modules/vendor/index.ts": {
+      "name": "Vendor",
+      "description": "Public vendor module exports."
+    },
+    "src/modules/vendor/schemas/common.ts": {
+      "name": "Common",
+      "description": "Define shared vendor validation constants and field schemas."
+    },
+    "src/modules/vendor/schemas/invoice-match.ts": {
+      "name": "Invoice match",
+      "description": "Validate complete, version-bound invoice allocations across one vendor's orders."
+    },
+    "src/modules/vendor/schemas/order-evidence.ts": {
+      "name": "Order evidence",
+      "description": "Validate fixed work-order line sets and exact itemisation totals."
+    },
+    "src/modules/vendor/schemas/receipt-evidence.ts": {
+      "name": "Receipt evidence",
+      "description": "Validate P74 goods receipt, return and reversal input."
+    },
+    "src/modules/vendor/schemas/register-common.ts": {
+      "name": "Register common",
+      "description": "Define shared validation fields for vendor contracts and registers."
+    },
+    "src/modules/vendor/schemas/register-inputs.ts": {
+      "name": "Register inputs",
+      "description": "Validate vendor contracts, staff checks, work orders and bill input."
+    },
+    "src/modules/vendor/schemas/register-read-models.ts": {
+      "name": "Register read models",
+      "description": "Validate vendor contract, staff-check, work-order, bill and summary reads."
+    },
+    "src/modules/vendor/schemas/service-receipts.ts": {
+      "name": "Service receipts",
+      "description": "Validate independent service milestone submission and review."
+    },
+    "src/modules/vendor/schemas/supplier-review.ts": {
+      "name": "Supplier review",
+      "description": "Validate supplier ageing and fulfilment projections without a payment writer."
+    },
+    "src/modules/vendor/schemas/vendor-inputs.ts": {
+      "name": "Vendor inputs",
+      "description": "Validate vendor settings, vendors, documents and purchase-request input."
+    },
+    "src/modules/vendor/schemas/vendor-read-models.ts": {
+      "name": "Vendor read models",
+      "description": "Validate vendor workspace, detail and purchase-request database read models."
+    },
+    "src/modules/vendor/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private vendor upload tokens and audited, short-lived download links."
+    },
+    "src/modules/vendor/server/invoice-matching.ts": {
+      "name": "Invoice matching",
+      "description": "Preview and save complete invoice splits without changing bills or payments."
+    },
+    "src/modules/vendor/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise shared vendor reads used by vendor and cross-module callers."
+    },
+    "src/modules/vendor/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Format Vendors & Purchases values for screens without touching the database."
+    },
+    "src/modules/vendor/server/purchase-request-operations.ts": {
+      "name": "Purchase request operations",
+      "description": "Run purchase requests, quotes, approvals and expense-draft operations."
+    },
+    "src/modules/vendor/server/receipts.ts": {
+      "name": "Receipts",
+      "description": "Save and confirm fixed work-order evidence without changing approval or payment authority."
+    },
+    "src/modules/vendor/server/register-operations.ts": {
+      "name": "Register operations",
+      "description": "Run vendor contract, staff-check, work-order and bill register operations."
+    },
+    "src/modules/vendor/server/supplier-review.ts": {
+      "name": "Supplier review",
+      "description": "Read supplier settlement and evidence exceptions from existing records."
+    },
+    "src/modules/vendor/server/vendor-operations.ts": {
+      "name": "Vendor operations",
+      "description": "Run vendor records, settings, documents and ratings through audited operations."
+    },
+    "src/modules/visitor/components/action-form.tsx": {
+      "name": "Action form",
+      "description": "Show server-action validation and status feedback beside visitor forms."
+    },
+    "src/modules/visitor/components/admin-screen.tsx": {
+      "name": "Admin screen",
+      "description": "Show the society visitor log, blacklist and module settings."
+    },
+    "src/modules/visitor/components/code-control.tsx": {
+      "name": "Code control",
+      "description": "Validate, scan and check in one pre-approved visitor code at the gate."
+    },
+    "src/modules/visitor/components/guard-screen.tsx": {
+      "name": "Guard screen",
+      "description": "Show the guard's active visitor workflow and short, touch-friendly actions."
+    },
+    "src/modules/visitor/components/guest-pass-share.tsx": {
+      "name": "Guest pass share",
+      "description": "Share or copy an active resident guest pass without claiming delivery."
+    },
+    "src/modules/visitor/components/permit-passes.tsx": {
+      "name": "Permit passes",
+      "description": "Prepare and display bounded one-worker renovation passes without bypassing gate controls."
+    },
+    "src/modules/visitor/components/photo-upload.tsx": {
+      "name": "Photo upload",
+      "description": "Upload one private visitor photo and expose its verified storage path."
+    },
+    "src/modules/visitor/components/qr-scanner.tsx": {
+      "name": "Qr scanner",
+      "description": "Scan visitor QR codes with the device camera when the browser supports it."
+    },
+    "src/modules/visitor/components/realtime-refresh.tsx": {
+      "name": "Realtime refresh",
+      "description": "Refresh visitor server views from Realtime, with a five-second fallback."
+    },
+    "src/modules/visitor/components/resident-approvals.tsx": {
+      "name": "Resident approvals",
+      "description": "Render resident pending and pre-approved visitor controls."
+    },
+    "src/modules/visitor/components/resident-frequent.tsx": {
+      "name": "Resident frequent",
+      "description": "Render saved frequent visitors and one-step pre-approval controls."
+    },
+    "src/modules/visitor/components/resident-history.tsx": {
+      "name": "Resident history",
+      "description": "Render resident pre-approval cards and visitor history."
+    },
+    "src/modules/visitor/guest-pass-share.ts": {
+      "name": "Guest pass share",
+      "description": "Build the localized text shown in a native share sheet or fallback link."
+    },
+    "src/modules/visitor/index.ts": {
+      "name": "Visitor",
+      "description": "Public Visitor module exports for server and UI callers."
+    },
+    "src/modules/visitor/schemas/visitor.ts": {
+      "name": "Visitor",
+      "description": "Visitor input schemas and domain read shapes shared by server workflows."
+    }
+  }
+}

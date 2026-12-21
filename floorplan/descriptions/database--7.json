@@ -1,0 +1,184 @@
+{
+  "files": {
+    "supabase/migrations/20270102092500_notice_suggestion_workflow.sql": {
+      "name": "20270102092500 Notice Suggestion Workflow tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102093000_poll_advisory_responses.sql": {
+      "name": "20270102093000 Poll Advisory Responses tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102094000_sos_contact_checks.sql": {
+      "name": "20270102094000 Sos Contact Checks tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102095000_core_communication_followup.sql": {
+      "name": "20270102095000 Core Communication Followup tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270102100000_notice_communication_totals.sql": {
+      "name": "20270102100000 Notice Communication Totals tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103090000_amc_service_plans.sql": {
+      "name": "20270103090000 Amc Service Plans tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103090500_amc_service_stops.sql": {
+      "name": "20270103090500 Amc Service Stops tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103091000_amc_service_attempts.sql": {
+      "name": "20270103091000 Amc Service Attempts tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103091500_amc_service_attempts.sql": {
+      "name": "20270103091500 Amc Service Attempts tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103092000_amc_service_decisions.sql": {
+      "name": "20270103092000 Amc Service Decisions tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103092300_asset_incidents.sql": {
+      "name": "20270103092300 Asset Incidents tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103092500_asset_amc_history.sql": {
+      "name": "20270103092500 Asset Amc History tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103093000_amc_fulfilment.sql": {
+      "name": "20270103093000 Amc Fulfilment tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270103093500_amc_service_round_reads.sql": {
+      "name": "20270103093500 Amc Service Round Reads tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270104090000_vendor_order_lines.sql": {
+      "name": "20270104090000 Vendor Order Lines tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270104091000_vendor_receipt_events.sql": {
+      "name": "20270104091000 Vendor Receipt Events tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270104091500_vendor_service_receipts.sql": {
+      "name": "20270104091500 Vendor Service Receipts tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270104092000_vendor_invoice_splits.sql": {
+      "name": "20270104092000 Vendor Invoice Splits tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270104093000_vendor_match_reviews.sql": {
+      "name": "20270104093000 Vendor Match Reviews tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270104094000_vendor_supplier_review.sql": {
+      "name": "20270104094000 Vendor Supplier Review tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270104095000_expense_major_works_commitments.sql": {
+      "name": "20270104095000 Expense Major Works Commitments tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270104100000_expense_major_works_certificates.sql": {
+      "name": "20270104100000 Expense Major Works Certificates tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270105090000_service_request_repairs.sql": {
+      "name": "20270105090000 Service Request Repairs tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270105091000_service_request_repair_participants.sql": {
+      "name": "20270105091000 Service Request Repair Participants tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270105092000_service_request_repair_stages_visits.sql": {
+      "name": "20270105092000 Service Request Repair Stages Visits tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270105093000_service_request_repair_inventory.sql": {
+      "name": "20270105093000 Service Request Repair Inventory tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270105094000_service_request_repair_verification.sql": {
+      "name": "20270105094000 Service Request Repair Verification tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270105100000_service_request_repair_source_links.sql": {
+      "name": "20270105100000 Service Request Repair Source Links tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106090000_billing_payment_trace.sql": {
+      "name": "20270106090000 Billing Payment Trace tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106091000_billing_payment_events.sql": {
+      "name": "20270106091000 Billing Payment Events tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106092000_billing_payment_corrections.sql": {
+      "name": "20270106092000 Billing Payment Corrections tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106093000_billing_payment_book_effects.sql": {
+      "name": "20270106093000 Billing Payment Book Effects tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106094000_billing_corrected_payment_reports.sql": {
+      "name": "20270106094000 Billing Corrected Payment Reports tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106095000_billing_cheque_intake.sql": {
+      "name": "20270106095000 Billing Cheque Intake tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106100000_billing_cheque_coverage.sql": {
+      "name": "20270106100000 Billing Cheque Coverage tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106101000_billing_cheque_settlement.sql": {
+      "name": "20270106101000 Billing Cheque Settlement tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106102000_billing_cheque_charge_review.sql": {
+      "name": "20270106102000 Billing Cheque Charge Review tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270106103000_billing_waiver_review.sql": {
+      "name": "20270106103000 Billing Waiver Review tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107085000_billing_settings_guard_fix.sql": {
+      "name": "20270107085000 Billing Settings Guard Fix tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107090000_expense_maintenance_scenarios.sql": {
+      "name": "20270107090000 Expense Maintenance Scenarios tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107091000_expense_maintenance_allocations.sql": {
+      "name": "20270107091000 Expense Maintenance Allocations tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107092000_billing_maintenance_schedules.sql": {
+      "name": "20270107092000 Billing Maintenance Schedules tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107093000_billing_maintenance_communication.sql": {
+      "name": "20270107093000 Billing Maintenance Communication tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270107094000_billing_scheduled_charges.sql": {
+      "name": "20270107094000 Billing Scheduled Charges tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20270108090000_expense_statement_imports.sql": {
+      "name": "20270108090000 Expense Statement Imports tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "files": {
+    "src/app/(housekeeping)/error.tsx": {
+      "name": "Housekeeping error state",
+      "description": "Keep unexpected housekeeping failures inside the account language boundary."
+    },
+    "src/app/(housekeeping)/housekeeping/actions.ts": {
+      "name": "Housekeeping actions",
+      "description": "Authorize and validate inventory mutations from the admin and supervisor screens."
+    },
+    "src/app/(housekeeping)/housekeeping/duties/page.tsx": {
+      "name": "Duties page",
+      "description": "Show a housekeeping supervisor only their own and reviewable P69 Duties."
+    },
+    "src/app/(housekeeping)/housekeeping/page.tsx": {
+      "name": "Housekeeping page",
+      "description": "Load the permission-scoped inventory workspace for housekeeping supervisors."
+    },
+    "src/app/(housekeeping)/housekeeping/requests/new/page.tsx": {
+      "name": "New page",
+      "description": "Let housekeeping supervisors log a request reported by a resident or found on site."
+    },
+    "src/app/(housekeeping)/housekeeping/rounds/page.tsx": {
+      "name": "Rounds page",
+      "description": "Show today's daily common-area checks for housekeeping supervisors."
+    },
+    "src/app/(housekeeping)/housekeeping/staff/actions.ts": {
+      "name": "Staff actions",
+      "description": "Expose the same server-checked Staff operations to delegated supervisors."
+    },
+    "src/app/(housekeeping)/housekeeping/staff/page.tsx": {
+      "name": "Staff page",
+      "description": "Show the delegated staff schedule and attendance workspace."
+    },
+    "src/app/(housekeeping)/layout.tsx": {
+      "name": "Housekeeping layout",
+      "description": "Wrap housekeeping supervisor pages (inventory, request logging, daily checks) in one shell."
+    },
+    "src/app/(housekeeping)/loading.tsx": {
+      "name": "Housekeeping loading state",
+      "description": "Show a shared skeleton while housekeeping route data loads."
+    }
+  }
+}

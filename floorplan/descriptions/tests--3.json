@@ -1,0 +1,164 @@
+{
+  "files": {
+    "tests/integration/database-billing-setup.test.ts": {
+      "name": "Database Billing Setup.test tests",
+      "description": "Checks the behavior of Database Billing Setup Test."
+    },
+    "tests/integration/database-certificate-applications.test.ts": {
+      "name": "Database Certificate Applications.test tests",
+      "description": "Checks the behavior of Database Certificate Applications Test."
+    },
+    "tests/integration/database-cheques.test.ts": {
+      "name": "Database Cheques.test tests",
+      "description": "Checks the behavior of Database Cheques Test."
+    },
+    "tests/integration/database-close-reviews.test.ts": {
+      "name": "Database Close Reviews.test tests",
+      "description": "Checks the behavior of Database Close Reviews Test."
+    },
+    "tests/integration/database-communication.test.ts": {
+      "name": "Database Communication.test tests",
+      "description": "Checks the behavior of Database Communication Test."
+    },
+    "tests/integration/database-community-content.test.ts": {
+      "name": "Database Community Content.test tests",
+      "description": "Checks the behavior of Database Community Content Test."
+    },
+    "tests/integration/database-community-foundation.test.ts": {
+      "name": "Database Community Foundation.test tests",
+      "description": "Checks the behavior of Database Community Foundation Test."
+    },
+    "tests/integration/database-community-moderation.test.ts": {
+      "name": "Database Community Moderation.test tests",
+      "description": "Checks the behavior of Database Community Moderation Test."
+    },
+    "tests/integration/database-community-retention.test.ts": {
+      "name": "Database Community Retention.test tests",
+      "description": "Checks the behavior of Database Community Retention Test."
+    },
+    "tests/integration/database-compliance.test.ts": {
+      "name": "Database Compliance.test tests",
+      "description": "Checks the behavior of Database Compliance Test."
+    },
+    "tests/integration/database-core-toolkit.test.ts": {
+      "name": "Database Core Toolkit.test tests",
+      "description": "Checks the behavior of Database Core Toolkit Test."
+    },
+    "tests/integration/database-core.test.ts": {
+      "name": "Database Core.test tests",
+      "description": "Checks the behavior of Database Core Test."
+    },
+    "tests/integration/database-cross-society.test.ts": {
+      "name": "Database Cross Society.test tests",
+      "description": "Checks the behavior of Database Cross Society Test."
+    },
+    "tests/integration/database-daily-job-health.test.ts": {
+      "name": "Database Daily Job Health.test tests",
+      "description": "Checks the behavior of Database Daily Job Health Test."
+    },
+    "tests/integration/database-deliveries.test.ts": {
+      "name": "Database Deliveries.test tests",
+      "description": "Checks the behavior of Database Deliveries Test."
+    },
+    "tests/integration/database-delivery-counts.test.ts": {
+      "name": "Database Delivery Counts.test tests",
+      "description": "Checks the behavior of Database Delivery Counts Test."
+    },
+    "tests/integration/database-delivery-custody.test.ts": {
+      "name": "Database Delivery Custody.test tests",
+      "description": "Checks the behavior of Database Delivery Custody Test."
+    },
+    "tests/integration/database-delivery-exceptions.test.ts": {
+      "name": "Database Delivery Exceptions.test tests",
+      "description": "Checks the behavior of Database Delivery Exceptions Test."
+    },
+    "tests/integration/database-delivery-pickup.test.ts": {
+      "name": "Database Delivery Pickup.test tests",
+      "description": "Checks the behavior of Database Delivery Pickup Test."
+    },
+    "tests/integration/database-delivery-pre-announce.test.ts": {
+      "name": "Database Delivery Pre Announce.test tests",
+      "description": "Checks the behavior of Database Delivery Pre Announce Test."
+    },
+    "tests/integration/database-developer-account.test.ts": {
+      "name": "Database Developer Account.test tests",
+      "description": "Checks the behavior of Database Developer Account Test."
+    },
+    "tests/integration/database-developer-console.test.ts": {
+      "name": "Database Developer Console.test tests",
+      "description": "Checks the behavior of Database Developer Console Test."
+    },
+    "tests/integration/database-developer-mfa.test.ts": {
+      "name": "Database Developer Mfa.test tests",
+      "description": "Checks the behavior of Database Developer Mfa Test."
+    },
+    "tests/integration/database-directory.test.ts": {
+      "name": "Database Directory.test tests",
+      "description": "Checks the behavior of Database Directory Test."
+    },
+    "tests/integration/database-document-governance.test.ts": {
+      "name": "Database Document Governance.test tests",
+      "description": "Checks the behavior of Database Document Governance Test."
+    },
+    "tests/integration/database-document.test.ts": {
+      "name": "Database Document.test tests",
+      "description": "Checks the behavior of Database Document Test."
+    },
+    "tests/integration/database-duty-files.test.ts": {
+      "name": "Database Duty Files.test tests",
+      "description": "Checks the behavior of Database Duty Files Test."
+    },
+    "tests/integration/database-duty-schedule.test.ts": {
+      "name": "Database Duty Schedule.test tests",
+      "description": "Checks the behavior of Database Duty Schedule Test."
+    },
+    "tests/integration/database-duty-sources.test.ts": {
+      "name": "Database Duty Sources.test tests",
+      "description": "Checks the behavior of Database Duty Sources Test."
+    },
+    "tests/integration/database-duty-workflow.test.ts": {
+      "name": "Database Duty Workflow.test tests",
+      "description": "Checks the behavior of Database Duty Workflow Test."
+    },
+    "tests/integration/database-event-billing.test.ts": {
+      "name": "Database Event Billing.test tests",
+      "description": "Checks the behavior of Database Event Billing Test."
+    },
+    "tests/integration/database-event-foundation.test.ts": {
+      "name": "Database Event Foundation.test tests",
+      "description": "Checks the behavior of Database Event Foundation Test."
+    },
+    "tests/integration/database-event-lifecycle.test.ts": {
+      "name": "Database Event Lifecycle.test tests",
+      "description": "Checks the behavior of Database Event Lifecycle Test."
+    },
+    "tests/integration/database-event-rsvp.test.ts": {
+      "name": "Database Event Rsvp.test tests",
+      "description": "Checks the behavior of Database Event Rsvp Test."
+    },
+    "tests/integration/database-expense-budget.test.ts": {
+      "name": "Database Expense Budget.test tests",
+      "description": "Checks the behavior of Database Expense Budget Test."
+    },
+    "tests/integration/database-expense-p42.test.ts": {
+      "name": "Database Expense P42.test tests",
+      "description": "Checks the behavior of Database Expense P42 Test."
+    },
+    "tests/integration/database-expense-repair-forecast.test.ts": {
+      "name": "Database Expense Repair Forecast.test tests",
+      "description": "Checks the behavior of Database Expense Repair Forecast Test."
+    },
+    "tests/integration/database-expense-reports.test.ts": {
+      "name": "Database Expense Reports.test tests",
+      "description": "Checks the behavior of Database Expense Reports Test."
+    },
+    "tests/integration/database-expense.test.ts": {
+      "name": "Database Expense.test tests",
+      "description": "Checks the behavior of Database Expense Test."
+    },
+    "tests/integration/database-foundation.test.ts": {
+      "name": "Database Foundation.test tests",
+      "description": "Checks the behavior of Database Foundation Test."
+    }
+  }
+}

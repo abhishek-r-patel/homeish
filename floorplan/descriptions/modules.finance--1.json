@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/asset/components/asset-form.tsx": {
+      "name": "Asset form",
+      "description": "Create or edit an asset, with an optional read-only AMC contract link when AMC is on."
+    },
+    "src/modules/asset/components/categories.tsx": {
+      "name": "Categories",
+      "description": "Let admins add, rename and deactivate the society's asset categories; committee views them."
+    },
+    "src/modules/asset/components/detail.tsx": {
+      "name": "Detail",
+      "description": "Show one asset with its details, AMC link and combined maintenance history."
+    },
+    "src/modules/asset/components/incidents.tsx": {
+      "name": "Incidents",
+      "description": "Record and restore private asset interruptions without changing the asset status."
+    },
+    "src/modules/asset/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load Asset Register screens through authorised operations and map failures to safe route states."
+    },
+    "src/modules/asset/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Shared Asset Register route states, action wiring and small helpers."
+    },
+    "src/modules/asset/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show the society's asset register with search and filters to the admin and committee."
+    },
+    "src/modules/asset/index.ts": {
+      "name": "Asset",
+      "description": "Public asset module exports."
+    },
+    "src/modules/asset/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Asset Register settings, form input and the database read models."
+    },
+    "src/modules/asset/server/incidents.ts": {
+      "name": "Incidents",
+      "description": "Record private asset interruptions, restoration and optional evidence references."
+    },
+    "src/modules/asset/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise Asset Register operations and validate their transactional database contracts."
+    },
+    "src/modules/asset/server/presentation.ts": {
+      "name": "Presentation",
+      "description": "Format Asset Register values for screens without touching the database."
+    },
+    "src/modules/billing/components/action-state.tsx": {
+      "name": "Action state",
+      "description": "Run billing server actions with a single pending state and readable results."
+    },
+    "src/modules/billing/components/admin-list-sections.tsx": {
+      "name": "Admin list sections",
+      "description": "Render paginated Billing bill, payment and fine sections for admins."
+    },
+    "src/modules/billing/components/admin-report-section.tsx": {
+      "name": "Admin report section",
+      "description": "Render Billing collection reports and controlled CSV exports."
+    },
+    "src/modules/billing/components/admin-workspace.tsx": {
+      "name": "Admin workspace",
+      "description": "Admin billing workspace: bills, payment review, fines, reports and setup."
+    },
+    "src/modules/billing/components/bill-adjustments.tsx": {
+      "name": "Bill adjustments",
+      "description": "Adjust published bills through audited waiver and cancellation flows."
+    },
+    "src/modules/billing/components/bill-detail.tsx": {
+      "name": "Bill detail",
+      "description": "Show bill line items as a definition list with totals and a PDF download."
+    },
+    "src/modules/billing/components/bill-share.tsx": {
+      "name": "Bill share",
+      "description": "Start audited native, WhatsApp or email bill sharing without claiming delivery."
+    },
+    "src/modules/billing/components/cheque-review.tsx": {
+      "name": "Cheque review",
+      "description": "Show pending cheque evidence and the separate handover, deposit and bank steps."
+    },
+    "src/modules/billing/components/collection-efficiency.tsx": {
+      "name": "Collection efficiency",
+      "description": "Show read-only as-of Billing collection efficiency."
+    },
+    "src/modules/billing/components/collection-reports.tsx": {
+      "name": "Collection reports",
+      "description": "Show the P43.2 monthly collection report and the P43.3 admin-only dues follow-up list."
+    },
+    "src/modules/billing/components/estimate.tsx": {
+      "name": "Estimate",
+      "description": "Preview recurring charges without creating a unit or bill."
+    },
+    "src/modules/billing/components/generator-preview.tsx": {
+      "name": "Generator preview",
+      "description": "Render the exact Billing preview before the publish confirmation."
+    },
+    "src/modules/billing/components/generator-selection.tsx": {
+      "name": "Generator selection",
+      "description": "Render Billing generation period and unit/charge selection steps."
+    },
+    "src/modules/billing/components/generator.tsx": {
+      "name": "Generator",
+      "description": "Preview and confirm society bills without calculating money in the browser."
+    },
+    "src/modules/billing/components/interest-settings.tsx": {
+      "name": "Interest settings",
+      "description": "Gate and display append-only annual interest settings."
+    },
+    "src/modules/billing/components/maintenance-breakdown.tsx": {
+      "name": "Maintenance breakdown",
+      "description": "Explain only the current household's frozen maintenance calculation."
+    },
+    "src/modules/billing/components/pay-form.tsx": {
+      "name": "Pay form",
+      "description": "Resident UPI pay screen: society payee details plus payment-detail submission."
+    },
+    "src/modules/billing/components/payment-correction.tsx": {
+      "name": "Payment correction",
+      "description": "Preview and confirm one append-only correction without editing the receipt."
+    },
+    "src/modules/billing/components/payment-plans.tsx": {
+      "name": "Payment plans",
+      "description": "Track non-ledger payment plans without changing bill balances."
+    },
+    "src/modules/billing/components/payment-recording.tsx": {
+      "name": "Payment recording",
+      "description": "Record offline money and export Billing reports through admin actions."
+    },
+    "src/modules/billing/components/payment-review.tsx": {
+      "name": "Payment review",
+      "description": "Review resident-submitted payments before issuing confirmed receipts."
+    },
+    "src/modules/billing/components/payment-trace.tsx": {
+      "name": "Payment trace",
+      "description": "Show read-only receipt, credit and Accounts evidence for a unit payment."
+    },
+    "src/modules/billing/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Format billing interface values without changing English documents or stored amounts."
+    },
+    "src/modules/billing/components/qr-upload.tsx": {
+      "name": "Qr upload",
+      "description": "Upload one private society QR image with progress, retry and unused-file cleanup."
+    },
+    "src/modules/billing/components/recovery-actions.tsx": {
+      "name": "Recovery actions",
+      "description": "Record internal recovery follow-ups without sending messages or notices."
+    },
+    "src/modules/billing/components/resident-bills-screen.tsx": {
+      "name": "Resident bills screen",
+      "description": "Resident billing home: amount due, bills, unit ledger and receipts."
+    },
+    "src/modules/billing/components/resident-pay-screen.tsx": {
+      "name": "Resident pay screen",
+      "description": "Resident UPI payment screen with optional resubmission of a rejected payment."
+    },
+    "src/modules/billing/components/resident-total-card.tsx": {
+      "name": "Resident total card",
+      "description": "Show the resident's exact billing total on the one allowed Bills holo card."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "files": {
+    "docs/architecture-analysis/app.md": {
+      "name": "Architecture analysis app",
+      "description": "Supports the architecture analysis part of the app."
+    },
+    "docs/architecture-analysis/components.md": {
+      "name": "Components",
+      "description": "Supports the architecture analysis part of the app."
+    },
+    "docs/architecture-analysis/core.md": {
+      "name": "Core",
+      "description": "Supports the architecture analysis part of the app."
+    },
+    "docs/architecture-analysis/cross-cutting.md": {
+      "name": "Cross cutting",
+      "description": "Supports the architecture analysis part of the app."
+    },
+    "docs/architecture-analysis/modules.md": {
+      "name": "Modules",
+      "description": "Supports the architecture analysis part of the app."
+    },
+    "docs/architecture-analysis/public.md": {
+      "name": "Public",
+      "description": "Supports the architecture analysis part of the app."
+    },
+    "docs/architecture-analysis/scripts-and-entrypoints.md": {
+      "name": "Scripts and entrypoints",
+      "description": "Supports the architecture analysis part of the app."
+    },
+    "docs/audits/p90-operations.csv": {
+      "name": "P90 operations",
+      "description": "Supports the audits part of the app."
+    },
+    "docs/audits/p90-screens.csv": {
+      "name": "P90 screens",
+      "description": "Supports the audits part of the app."
+    },
+    "docs/proposals/homeish-marketing-alternative.html": {
+      "name": "Homeish marketing alternative",
+      "description": "Supports the proposals part of the app."
+    }
+  }
+}

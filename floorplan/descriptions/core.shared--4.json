@@ -1,0 +1,24 @@
+{
+  "files": {
+    "src/core/website/marketing-page.tsx": {
+      "name": "Marketing page",
+      "description": "Public P57 homepage: evidence-based modules, role previews and a private enquiry flow."
+    },
+    "src/core/website/privacy-page.tsx": {
+      "name": "Privacy page",
+      "description": "Public privacy policy, including the Google API user-data disclosure."
+    },
+    "src/core/website/society-entry.tsx": {
+      "name": "Society entry",
+      "description": "Open a society address without publishing a directory of real societies."
+    },
+    "src/core/website/society-home-page.tsx": {
+      "name": "Society home page",
+      "description": "Entry page for an active society host whose slug matches its database society."
+    },
+    "src/core/website/society-unavailable-page.tsx": {
+      "name": "Society unavailable page",
+      "description": "Placeholder for a reserved society that has not been onboarded yet."
+    }
+  }
+}

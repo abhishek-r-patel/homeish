@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/core/actions/server-action.ts": {
+      "name": "Server action",
+      "description": "Normalize expected and unexpected failures returned by server actions."
+    },
+    "src/core/audit/history.ts": {
+      "name": "History",
+      "description": "Read redacted society change history and perform guarded settings undo."
+    },
+    "src/core/auth/developer.ts": {
+      "name": "Developer",
+      "description": "Authenticate developer accounts with a password and an authenticator factor."
+    },
+    "src/core/auth/index.ts": {
+      "name": "Auth",
+      "description": "Handle email-code authentication without exposing privileged credentials."
+    },
+    "src/core/auth/return-path.ts": {
+      "name": "Return path",
+      "description": "Restrict post-auth navigation to local application routes."
+    },
+    "src/core/communication/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise P53 member contact log and communication dashboard operations and call their database contracts."
+    },
+    "src/core/communication/validation.ts": {
+      "name": "Validation",
+      "description": "Validate P53 member contact log input and read models, and the communication dashboard figures."
+    },
+    "src/core/config/env-schema.ts": {
+      "name": "Env schema",
+      "description": "Shared schemas for public and server-only environment configuration."
+    },
+    "src/core/config/host-routing.ts": {
+      "name": "Host routing",
+      "description": "Resolve explicit public hosts without treating a hostname as authorization."
+    },
+    "src/core/config/public-env.ts": {
+      "name": "Public env",
+      "description": "Validated public configuration safe to use in browser code."
+    },
+    "src/core/config/routing-env.ts": {
+      "name": "Routing env",
+      "description": "Validated routing configuration for the Next.js request proxy."
+    },
+    "src/core/config/runtime-env.ts": {
+      "name": "Runtime env",
+      "description": "Framework runtime facts kept in one build-safe configuration boundary."
+    },
+    "src/core/config/server-env.ts": {
+      "name": "Server env",
+      "description": "Validated server-only configuration; secrets are never returned to the browser."
+    },
+    "src/core/config/societies.ts": {
+      "name": "Societies",
+      "description": "Society host addresses."
+    },
+    "src/core/csv/asset-import.ts": {
+      "name": "Asset import",
+      "description": "Validate bulk-imported asset rows into server-safe records."
+    },
+    "src/core/csv/bulk-import-helpers.ts": {
+      "name": "Bulk import helpers",
+      "description": "Share CSV size, row and field validation helpers across bulk parsers."
+    },
+    "src/core/csv/bulk-import-operations.ts": {
+      "name": "Bulk import operations",
+      "description": "Authorize and run the shared P56 CSV preview and atomic save operations."
+    },
+    "src/core/csv/bulk-import-shared.ts": {
+      "name": "Bulk import shared",
+      "description": "Client-safe P56 CSV types, templates and bounds shared with the server parser."
+    },
+    "src/core/csv/bulk-import.ts": {
+      "name": "Bulk import",
+      "description": "Validate the six P56 CSV lists into server-safe, all-or-nothing import rows."
+    },
+    "src/core/csv/parse.ts": {
+      "name": "Parse",
+      "description": "Parse a small RFC-4180-style CSV document while rejecting malformed quoting."
+    },
+    "src/core/csv/serialize.ts": {
+      "name": "Serialize",
+      "description": "Serialize authorized report rows while neutralizing spreadsheet formulas."
+    },
+    "src/core/demo/notice.ts": {
+      "name": "Notice",
+      "description": "Decide whether the authenticated shell should show the host-locked demo notice."
+    },
+    "src/core/demo/reset.ts": {
+      "name": "Reset",
+      "description": "Atomic database reset plus durable, idempotent Storage cleanup for P61 demos."
+    },
+    "src/core/demo/try-as.ts": {
+      "name": "Try as",
+      "description": "Resolve and establish one-time sessions for the host-locked synthetic demo."
+    },
+    "src/core/developer/demo-operations.ts": {
+      "name": "Demo operations",
+      "description": "Developer-only reads and writes for this deployment's demo schedule."
+    },
+    "src/core/developer/environment-status.ts": {
+      "name": "Environment status",
+      "description": "Read-only checks for the four Homeish environments."
+    },
+    "src/core/developer/log-operations.ts": {
+      "name": "Log operations",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/developer/operation-context.ts": {
+      "name": "Operation context",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/developer/schemas.ts": {
+      "name": "Developer schemas",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/developer/society-operations.ts": {
+      "name": "Society operations",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/developer/status.ts": {
+      "name": "Status",
+      "description": "Shared, client-safe society status values for validation and display."
+    },
+    "src/core/developer/support-operations.ts": {
+      "name": "Support operations",
+      "description": "Manage P65 support tickets, visibility and the global pause as MFA-verified developer work."
+    },
+    "src/core/developer/workspace-operations.ts": {
+      "name": "Workspace operations",
+      "description": "Developer-only operations for society, module and operations consoles."
+    },
+    "src/core/duties/evidence.ts": {
+      "name": "Evidence",
+      "description": "Prepare, verify and authorise private Duty proof without exposing storage paths."
+    },
+    "src/core/duties/guard-access.ts": {
+      "name": "Guard access",
+      "description": "Unlock and relock P69 Duty access with the current identified shared guard."
+    },
+    "src/core/duties/operations.ts": {
+      "name": "Operations",
+      "description": "Authorise P69 Duty settings and eligible-person operations."
+    },
+    "src/core/duties/queries.ts": {
+      "name": "Queries",
+      "description": "Read and update Core Duty records through permission-checked database functions."
+    },
+    "src/core/duties/schemas.ts": {
+      "name": "Duties schemas",
+      "description": "Validate P69 Duty settings, people and database responses."
+    },
+    "src/core/duties/templates.ts": {
+      "name": "Templates",
+      "description": "Provide the 15 editable Duties starters without enrolling any society automatically."
+    },
+    "src/core/errors/app-error.ts": {
+      "name": "App error",
+      "description": "Typed application failures with only user-safe details in the response."
+    }
+  }
+}

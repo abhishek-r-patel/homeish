@@ -1,0 +1,164 @@
+{
+  "files": {
+    "tests/e2e/accessibility.spec.ts": {
+      "name": "Accessibility.spec tests",
+      "description": "Checks the behavior of Accessibility Spec."
+    },
+    "tests/e2e/admin-home.spec.ts": {
+      "name": "Admin Home.spec tests",
+      "description": "Checks the behavior of Admin Home Spec."
+    },
+    "tests/e2e/admin-reports.spec.ts": {
+      "name": "Admin Reports.spec tests",
+      "description": "Checks the behavior of Admin Reports Spec."
+    },
+    "tests/e2e/amc.spec.ts": {
+      "name": "Amc.spec tests",
+      "description": "Checks the behavior of Amc Spec."
+    },
+    "tests/e2e/amenity.spec.ts": {
+      "name": "Amenity.spec tests",
+      "description": "Checks the behavior of Amenity Spec."
+    },
+    "tests/e2e/analytics.spec.ts": {
+      "name": "Analytics.spec tests",
+      "description": "Checks the behavior of Analytics Spec."
+    },
+    "tests/e2e/app-shell.spec.ts": {
+      "name": "App Shell.spec tests",
+      "description": "Checks the behavior of App Shell Spec."
+    },
+    "tests/e2e/billing-payments.spec.ts": {
+      "name": "Billing Payments.spec tests",
+      "description": "Checks the behavior of Billing Payments Spec."
+    },
+    "tests/e2e/billing-setup.spec.ts": {
+      "name": "Billing Setup.spec tests",
+      "description": "Checks the behavior of Billing Setup Spec."
+    },
+    "tests/e2e/bills-holo.spec.ts": {
+      "name": "Bills Holo.spec tests",
+      "description": "Checks the behavior of Bills Holo Spec."
+    },
+    "tests/e2e/building-layout.spec.ts": {
+      "name": "Building Layout.spec tests",
+      "description": "Checks the behavior of Building Layout Spec."
+    },
+    "tests/e2e/calendar-requests-onboarding.spec.ts": {
+      "name": "Calendar Requests Onboarding.spec tests",
+      "description": "Checks the behavior of Calendar Requests Onboarding Spec."
+    },
+    "tests/e2e/certificate-applications.spec.ts": {
+      "name": "Certificate Applications.spec tests",
+      "description": "Checks the behavior of Certificate Applications Spec."
+    },
+    "tests/e2e/communication-followup.spec.ts": {
+      "name": "Communication Followup.spec tests",
+      "description": "Checks the behavior of Communication Followup Spec."
+    },
+    "tests/e2e/communication.spec.ts": {
+      "name": "Communication.spec tests",
+      "description": "Checks the behavior of Communication Spec."
+    },
+    "tests/e2e/community.spec.ts": {
+      "name": "Community.spec tests",
+      "description": "Checks the behavior of Community Spec."
+    },
+    "tests/e2e/compliance.spec.ts": {
+      "name": "Compliance.spec tests",
+      "description": "Checks the behavior of Compliance Spec."
+    },
+    "tests/e2e/delivery-custody.spec.ts": {
+      "name": "Delivery Custody.spec tests",
+      "description": "Checks the behavior of Delivery Custody Spec."
+    },
+    "tests/e2e/demo-data-controls.spec.ts": {
+      "name": "Demo Data Controls.spec tests",
+      "description": "Checks the behavior of Demo Data Controls Spec."
+    },
+    "tests/e2e/directory.spec.ts": {
+      "name": "Directory.spec tests",
+      "description": "Checks the behavior of Directory Spec."
+    },
+    "tests/e2e/document-governance.spec.ts": {
+      "name": "Document Governance.spec tests",
+      "description": "Checks the behavior of Document Governance Spec."
+    },
+    "tests/e2e/duties.spec.ts": {
+      "name": "Duties.spec tests",
+      "description": "Checks the behavior of Duties Spec."
+    },
+    "tests/e2e/event.spec.ts": {
+      "name": "Event.spec tests",
+      "description": "Checks the behavior of Event Spec."
+    },
+    "tests/e2e/expense.spec.ts": {
+      "name": "Expense.spec tests",
+      "description": "Checks the behavior of Expense Spec."
+    },
+    "tests/e2e/fixtures.ts": {
+      "name": "Fixtures tests",
+      "description": "Checks the behavior of Fixtures."
+    },
+    "tests/e2e/foundation.spec.ts": {
+      "name": "Foundation.spec tests",
+      "description": "Checks the behavior of Foundation Spec."
+    },
+    "tests/e2e/gate-contacts.spec.ts": {
+      "name": "Gate Contacts.spec tests",
+      "description": "Checks the behavior of Gate Contacts Spec."
+    },
+    "tests/e2e/help.spec.ts": {
+      "name": "Help.spec tests",
+      "description": "Checks the behavior of Help Spec."
+    },
+    "tests/e2e/history-undo-role-preview.spec.ts": {
+      "name": "History Undo Role Preview.spec tests",
+      "description": "Checks the behavior of History Undo Role Preview Spec."
+    },
+    "tests/e2e/homepage-day-story.spec.ts": {
+      "name": "Homepage Day Story.spec tests",
+      "description": "Checks the behavior of Homepage Day Story Spec."
+    },
+    "tests/e2e/housekeeping.spec.ts": {
+      "name": "Housekeeping.spec tests",
+      "description": "Checks the behavior of Housekeeping Spec."
+    },
+    "tests/e2e/inspection-rechecks.spec.ts": {
+      "name": "Inspection Rechecks.spec tests",
+      "description": "Checks the behavior of Inspection Rechecks Spec."
+    },
+    "tests/e2e/language.spec.ts": {
+      "name": "Language.spec tests",
+      "description": "Checks the behavior of Language Spec."
+    },
+    "tests/e2e/letters.spec.ts": {
+      "name": "Letters.spec tests",
+      "description": "Checks the behavior of Letters Spec."
+    },
+    "tests/e2e/major-works.spec.ts": {
+      "name": "Major Works.spec tests",
+      "description": "Checks the behavior of Major Works Spec."
+    },
+    "tests/e2e/meeting.spec.ts": {
+      "name": "Meeting.spec tests",
+      "description": "Checks the behavior of Meeting Spec."
+    },
+    "tests/e2e/notices.spec.ts": {
+      "name": "Notices.spec tests",
+      "description": "Checks the behavior of Notices Spec."
+    },
+    "tests/e2e/parking.spec.ts": {
+      "name": "Parking.spec tests",
+      "description": "Checks the behavior of Parking Spec."
+    },
+    "tests/e2e/place-switch-csv-import.spec.ts": {
+      "name": "Place Switch Csv Import.spec tests",
+      "description": "Checks the behavior of Place Switch Csv Import Spec."
+    },
+    "tests/e2e/poll.spec.ts": {
+      "name": "Poll.spec tests",
+      "description": "Checks the behavior of Poll Spec."
+    }
+  }
+}

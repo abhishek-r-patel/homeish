@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/meeting/schemas/input-validation.ts": {
+      "name": "Input validation",
+      "description": "Validate meeting planning, participation, resolution, minutes and action input."
+    },
+    "src/modules/meeting/schemas/result-validation.ts": {
+      "name": "Result validation",
+      "description": "Validate result envelopes returned by meeting write operations."
+    },
+    "src/modules/meeting/schemas/summary-validation.ts": {
+      "name": "Summary validation",
+      "description": "Validate the P43.5 meeting and committee summary read model (client-safe)."
+    },
+    "src/modules/meeting/schemas/template-validation.ts": {
+      "name": "Template validation",
+      "description": "Validate reusable agenda templates and their operation contracts."
+    },
+    "src/modules/meeting/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate Meetings & AGM settings, shared values and database read models."
+    },
+    "src/modules/meeting/server/action-operations.ts": {
+      "name": "Action operations",
+      "description": "Save meeting action items and record owner progress through authorized RPCs."
+    },
+    "src/modules/meeting/server/agenda.ts": {
+      "name": "Agenda",
+      "description": "Calculate advisory agenda-item times and keep estimates unknown after missing information."
+    },
+    "src/modules/meeting/server/attendance-operations.ts": {
+      "name": "Attendance operations",
+      "description": "Record administrator and resident meeting attendance through authorized RPCs."
+    },
+    "src/modules/meeting/server/document-copy.ts": {
+      "name": "Document copy",
+      "description": "Copy published meeting minutes into Documents as a PDF without ever failing the publish."
+    },
+    "src/modules/meeting/server/lifecycle-operations.ts": {
+      "name": "Lifecycle operations",
+      "description": "Apply meeting agenda-template and lifecycle changes through authorized RPCs."
+    },
+    "src/modules/meeting/server/minutes-operations.ts": {
+      "name": "Minutes operations",
+      "description": "Save and publish meeting minutes and manage optional Documents copies."
+    },
+    "src/modules/meeting/server/minutes-pdf.ts": {
+      "name": "Minutes PDF",
+      "description": "Render published meeting minutes as a paginated A4 PDF for the Documents copy."
+    },
+    "src/modules/meeting/server/operation-support.ts": {
+      "name": "Operation support",
+      "description": "Share authorization, RPC error mapping and push delivery for meeting operations."
+    },
+    "src/modules/meeting/server/operations.ts": {
+      "name": "Operations",
+      "description": "Load administrator and member meeting workspaces through authorized RPCs."
+    },
+    "src/modules/meeting/server/page-access.ts": {
+      "name": "Page access",
+      "description": "Rebuild current access before rendering a Meetings & AGM page."
+    },
+    "src/modules/meeting/server/quorum.ts": {
+      "name": "Quorum",
+      "description": "Pure quorum and notice-period helpers that mirror the database rules for on-screen previews."
+    },
+    "src/modules/meeting/server/resolution-operations.ts": {
+      "name": "Resolution operations",
+      "description": "Save meeting resolutions and link them to approved poll operations."
+    },
+    "src/modules/meeting/server/settings-operations.ts": {
+      "name": "Settings operations",
+      "description": "Read and update society-specific meeting notice and quorum settings."
+    },
+    "src/modules/meeting/server/summary-operations.ts": {
+      "name": "Summary operations",
+      "description": "Authorize and load the P43.5 meeting and committee summary for admins and committee members."
+    },
+    "src/modules/poll/components/admin-date-time.tsx": {
+      "name": "Admin date time",
+      "description": "Capture poll scheduling dates and times as timezone-aware ISO values."
+    },
+    "src/modules/poll/components/admin-lifecycle.tsx": {
+      "name": "Admin lifecycle",
+      "description": "Render regular poll draft, schedule and active-voting administrator actions."
+    },
+    "src/modules/poll/components/admin-settings.tsx": {
+      "name": "Admin settings",
+      "description": "Render and save the society-wide regular poll voting setting."
+    },
+    "src/modules/poll/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Render the regular poll administration list, details and draft entry screen."
+    },
+    "src/modules/poll/components/advisory-response.tsx": {
+      "name": "Advisory response",
+      "description": "Draft, publish or withdraw a separate non-binding response after a public poll."
+    },
+    "src/modules/poll/components/editor-private-offices.tsx": {
+      "name": "Editor private offices",
+      "description": "Edit the offices and candidate rows for a private election draft."
+    },
+    "src/modules/poll/components/editor-public-options.tsx": {
+      "name": "Editor public options",
+      "description": "Edit the option list and selection mode for a public poll draft."
+    },
+    "src/modules/poll/components/editor.tsx": {
+      "name": "Editor",
+      "description": "Let administrators edit all mutable draft settings and ballot configuration."
+    },
+    "src/modules/poll/components/election-admin-actions.tsx": {
+      "name": "Election admin actions",
+      "description": "Render P46 election stage, cancellation and returning-officer actions."
+    },
+    "src/modules/poll/components/election-admin-detail.tsx": {
+      "name": "Election admin detail",
+      "description": "Manage the P46 owner voter list before nominations lock."
+    },
+    "src/modules/poll/components/election-admin-forms.tsx": {
+      "name": "Election admin forms",
+      "description": "Render P46 official-election settings, editor and lifecycle controls."
+    },
+    "src/modules/poll/components/election-admin-sources.tsx": {
+      "name": "Election admin sources",
+      "description": "Manage P46 advisory schedule, helpers, source links and linked costs."
+    },
+    "src/modules/poll/components/election-dispute.tsx": {
+      "name": "Election dispute",
+      "description": "Upload optional private evidence and raise a P46 voter dispute."
+    },
+    "src/modules/poll/components/election-officer-results.tsx": {
+      "name": "Election officer results",
+      "description": "Render P46 tie, multiple-win and dispute controls for the returning officer."
+    },
+    "src/modules/poll/components/election-officer.tsx": {
+      "name": "Election officer",
+      "description": "Render the election-only P46 returning-officer workspace controls."
+    },
+    "src/modules/poll/components/election-outside-result.tsx": {
+      "name": "Election outside result",
+      "description": "Record a P46 election result created entirely outside the app."
+    },
+    "src/modules/poll/components/election-resident.tsx": {
+      "name": "Election resident",
+      "description": "Render P46 nomination, ballot and dispute controls for listed owners."
+    },
+    "src/modules/poll/components/resident-ballots.tsx": {
+      "name": "Resident ballots",
+      "description": "Render public and private unit ballots without exposing private choices."
+    },
+    "src/modules/poll/components/resident.tsx": {
+      "name": "Resident",
+      "description": "Show resident polls, own-unit ballots, results and representative choices."
+    },
+    "src/modules/poll/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share Polls & Voting status labels, result projections and route states."
+    },
+    "src/modules/poll/index.ts": {
+      "name": "Poll",
+      "description": "Public poll module exports."
+    }
+  }
+}

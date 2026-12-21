@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/expense/components/period-forms.tsx": {
+      "name": "Period forms",
+      "description": "Render expense settings and closed-period forms."
+    },
+    "src/modules/expense/components/reconciliation-controls.tsx": {
+      "name": "Reconciliation controls",
+      "description": "Render P39 bank reconciliation, petty-cash custodian and cash-count forms."
+    },
+    "src/modules/expense/components/repair-forecast.tsx": {
+      "name": "Repair forecast",
+      "description": "Render P40.9 repair forecast forms and archive controls."
+    },
+    "src/modules/expense/components/savings-evidence-forms.tsx": {
+      "name": "Savings evidence forms",
+      "description": "Render P42 savings evidence and permanent voids."
+    },
+    "src/modules/expense/components/savings-labels.ts": {
+      "name": "Savings labels",
+      "description": "Name P42 savings kinds and statuses consistently across list and detail views."
+    },
+    "src/modules/expense/components/savings-plan-forms.tsx": {
+      "name": "Savings plan forms",
+      "description": "Render P42 savings initiatives and status changes."
+    },
+    "src/modules/expense/components/savings-workspace.tsx": {
+      "name": "Savings workspace",
+      "description": "Load P42 savings data and compose list, totals and selected-detail sections."
+    },
+    "src/modules/expense/components/scenario-comparison.tsx": {
+      "name": "Scenario comparison",
+      "description": "Compare P77 maintenance recovery alternatives without changing Billing."
+    },
+    "src/modules/expense/components/statement-heads-section.tsx": {
+      "name": "Statement heads section",
+      "description": "Render P41 receipts, payments, monthly heads and category shares."
+    },
+    "src/modules/expense/components/statement-import.tsx": {
+      "name": "Statement import",
+      "description": "Review local CSV or selectable-text PDF statement rows before atomic confirmation."
+    },
+    "src/modules/expense/components/statement-matching.tsx": {
+      "name": "Statement matching",
+      "description": "Explain and confirm partial or grouped P78B statement allocations."
+    },
+    "src/modules/expense/components/statement-pdf.ts": {
+      "name": "Statement PDF",
+      "description": "Extract selectable text from a local PDF with a matching local PDF.js worker."
+    },
+    "src/modules/expense/components/statements-workspace.tsx": {
+      "name": "Statements workspace",
+      "description": "Load the P41 statement data and compose module-owned report sections."
+    },
+    "src/modules/expense/components/transfer-forms.tsx": {
+      "name": "Transfer forms",
+      "description": "Render own-account transfer and paired-reversal forms."
+    },
+    "src/modules/expense/components/vendor-spend-controls.tsx": {
+      "name": "Vendor spend controls",
+      "description": "Manage confirmed payee-to-vendor mappings from the P42 report."
+    },
+    "src/modules/expense/components/vendor-spend-workspace.tsx": {
+      "name": "Vendor spend workspace",
+      "description": "Load the P42 vendor-spend data and compose filters, rows and mappings."
+    },
+    "src/modules/expense/index.ts": {
+      "name": "Expense",
+      "description": "Public expense module exports."
+    },
+    "src/modules/expense/schemas/account-validation.ts": {
+      "name": "Account validation",
+      "description": "Validate P16 Accounts settings, accounts, categories and book mutations."
+    },
+    "src/modules/expense/schemas/audit-input-validation.ts": {
+      "name": "Audit input validation",
+      "description": "Validate P41 audit, query, objection and AGM draft inputs."
+    },
+    "src/modules/expense/schemas/book-read-validation.ts": {
+      "name": "Book read validation",
+      "description": "Validate P16 Accounts workspace, entry and report read models."
+    },
+    "src/modules/expense/schemas/budget-common-validation.ts": {
+      "name": "Budget common validation",
+      "description": "Share P42.5 budget dates, phasing, money-spread and primitive schemas."
+    },
+    "src/modules/expense/schemas/budget-input-validation.ts": {
+      "name": "Budget input validation",
+      "description": "Validate P42.5 budget drafts, approvals, changes and settings."
+    },
+    "src/modules/expense/schemas/budget-read-validation.ts": {
+      "name": "Budget read validation",
+      "description": "Validate P42.5 budget workspaces, copy previews and resident reports."
+    },
+    "src/modules/expense/schemas/close-review.ts": {
+      "name": "Close review",
+      "description": "Validate P78C close checks, reasoned reviews and resident releases."
+    },
+    "src/modules/expense/schemas/fund-activity-validation.ts": {
+      "name": "Fund activity validation",
+      "description": "Validate P40 fund activity, workspaces and allocation results."
+    },
+    "src/modules/expense/schemas/fund-deposit-validation.ts": {
+      "name": "Fund deposit validation",
+      "description": "Validate P40 transfers, fixed deposits, interest and Billing links."
+    },
+    "src/modules/expense/schemas/fund-input-validation.ts": {
+      "name": "Fund input validation",
+      "description": "Validate P40 fund setup, mapping and allocation corrections."
+    },
+    "src/modules/expense/schemas/fund-transfer-validation.ts": {
+      "name": "Fund transfer validation",
+      "description": "Validate P40 fund transfers, corpus records and receipt links."
+    },
+    "src/modules/expense/schemas/fund-work-validation.ts": {
+      "name": "Fund work validation",
+      "description": "Validate P40 sanctioned work, fund reports and reconciliation."
+    },
+    "src/modules/expense/schemas/reconciliation-validation.ts": {
+      "name": "Reconciliation validation",
+      "description": "Validate P40 statement reconciliation and petty-cash inputs and views."
+    },
+    "src/modules/expense/schemas/repair-forecast-validation.ts": {
+      "name": "Repair forecast validation",
+      "description": "Validate P40.9 repair forecast forms and database read models."
+    },
+    "src/modules/expense/schemas/report-validation.ts": {
+      "name": "Report validation",
+      "description": "Validate P41 statements, position, comparison, audit and AGM read models."
+    },
+    "src/modules/expense/schemas/scenario-validation.ts": {
+      "name": "Scenario validation",
+      "description": "Validate P77 maintenance comparisons and allocate integer increments exactly."
+    },
+    "src/modules/expense/schemas/statement-import.ts": {
+      "name": "Statement import",
+      "description": "Validate P78 local statement mappings, reviewed rows and strict import limits."
+    },
+    "src/modules/expense/schemas/validation-primitives.ts": {
+      "name": "Validation primitives",
+      "description": "Share typed string, date, rate and money primitives across Expense schemas."
+    },
+    "src/modules/expense/schemas/vendor-savings-validation.ts": {
+      "name": "Vendor savings validation",
+      "description": "Validate P42 category detail, vendor mapping and savings workflows."
+    },
+    "src/modules/expense/server/account-settings-operations.ts": {
+      "name": "Account settings operations",
+      "description": "Save P16 Accounts settings, setup, categories and reporting mappings."
+    },
+    "src/modules/expense/server/audit-operations.ts": {
+      "name": "Audit operations",
+      "description": "Save P41 audit, objection, AGM draft and reporting settings."
+    },
+    "src/modules/expense/server/book-csv-exports.ts": {
+      "name": "Book CSV exports",
+      "description": "Render P16/P41/P42 Accounts, statement, vendor and budget CSV exports."
+    },
+    "src/modules/expense/server/book-read-operations.ts": {
+      "name": "Book read operations",
+      "description": "Read P16 workspace, expense, report and P41/P42 display snapshots."
+    }
+  }
+}

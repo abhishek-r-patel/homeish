@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/modules/analytics/components/dashboard.tsx": {
+      "name": "Dashboard",
+      "description": "Render the committee analytics dashboard: range links, admin actions and one accessible card per metric."
+    },
+    "src/modules/analytics/components/metric-cards.tsx": {
+      "name": "Metric cards",
+      "description": "Render the committee analytics dashboard: range links, admin actions and one accessible card per metric."
+    },
+    "src/modules/analytics/components/report-period-links.tsx": {
+      "name": "Report period links",
+      "description": "Choose the 6-month, 12-month or financial-year period of a P43 report with plain links."
+    },
+    "src/modules/analytics/components/settings.tsx": {
+      "name": "Components settings",
+      "description": "Let an admin choose which committee analytics appear, grouped by module, with an optimistic version check."
+    },
+    "src/modules/analytics/components/shared.tsx": {
+      "name": "Shared",
+      "description": "Share analytics route states (no permission, archived society) across the dashboard and settings pages."
+    },
+    "src/modules/analytics/components/web.tsx": {
+      "name": "Web",
+      "description": "Mount Vercel Web Analytics only on the approved Beta public routes."
+    },
+    "src/modules/analytics/index.ts": {
+      "name": "Analytics",
+      "description": "Public analytics module exports."
+    },
+    "src/modules/analytics/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate the analytics dashboard and settings read models plus range and settings input (client-safe)."
+    },
+    "src/modules/analytics/server/catalogue.ts": {
+      "name": "Catalogue",
+      "description": "The closed committee analytics metric catalogue: labels, descriptions and module links for each metric."
+    },
+    "src/modules/analytics/server/export.ts": {
+      "name": "Export",
+      "description": "Render the live analytics dashboard as a formula-safe CSV and a paginated A4 PDF of small tables."
+    },
+    "src/modules/analytics/server/format.ts": {
+      "name": "Format",
+      "description": "Format committee analytics figures, months and ranges for screens and exports (pure, client-safe)."
+    },
+    "src/modules/analytics/server/operations.ts": {
+      "name": "Operations",
+      "description": "Authorize committee analytics reads, settings changes and admin exports, and validate their RPC contracts."
+    },
+    "src/modules/analytics/server/page-access.ts": {
+      "name": "Page access",
+      "description": "Rebuild current access before rendering an analytics page, turning refusals into page states."
+    },
+    "src/modules/analytics/server/report-period.ts": {
+      "name": "Report period",
+      "description": "Resolve the 6-month, 12-month and financial-year (April to March) report periods shared by P43 reports (client-safe)."
+    },
+    "src/modules/analytics/server/web.ts": {
+      "name": "Web",
+      "description": "Allow Vercel Web Analytics only on approved public Homeish routes."
+    },
+    "src/modules/compliance/components/data-cleanup.tsx": {
+      "name": "Data cleanup",
+      "description": "Configure permanent opt-in cleanup for completed register records and cases."
+    },
+    "src/modules/compliance/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Show factual compliance records with an accepted-risk acknowledgement gate."
+    },
+    "src/modules/compliance/index.ts": {
+      "name": "Compliance",
+      "description": "Public compliance module exports."
+    },
+    "src/modules/compliance/schemas/validation.ts": {
+      "name": "Validation",
+      "description": "Validate factual compliance records and opt-in cleanup rules."
+    },
+    "src/modules/compliance/server/operations.ts": {
+      "name": "Operations",
+      "description": "Enforce factual compliance and shared data-cleanup operations at the Core boundary."
+    },
+    "src/modules/document/components/admin.tsx": {
+      "name": "Admin",
+      "description": "Let admins manage folders, publish documents and maintain archived version history."
+    },
+    "src/modules/document/components/document-links.ts": {
+      "name": "Document links",
+      "description": "Share document pagination and workspace links between server and client."
+    },
+    "src/modules/document/components/document-list-panels.tsx": {
+      "name": "Document list panels",
+      "description": "Render document rows and the audited version-history panel."
+    },
+    "src/modules/document/components/files.tsx": {
+      "name": "Files",
+      "description": "Upload admin documents privately and open audited, short-lived document links."
+    },
+    "src/modules/document/components/form-dialog.tsx": {
+      "name": "Form dialog",
+      "description": "Open short document forms on demand and protect unfinished edits."
+    },
+    "src/modules/document/components/governance-form.tsx": {
+      "name": "Governance form",
+      "description": "Edit a single document-governance record with its evidence and private correction reason."
+    },
+    "src/modules/document/components/governance-presentation.ts": {
+      "name": "Governance presentation",
+      "description": "Share document-governance labels and links across its focused panels."
+    },
+    "src/modules/document/components/governance-records.tsx": {
+      "name": "Governance records",
+      "description": "Show governance summaries and the reasoned archive or restore control."
+    },
+    "src/modules/document/components/governance.tsx": {
+      "name": "Governance",
+      "description": "Manage factual document-governance records inside the existing Documents workspace."
+    },
+    "src/modules/document/components/official-cases.tsx": {
+      "name": "Official cases",
+      "description": "Manage factual official correspondence and its private-from-creation evidence."
+    },
+    "src/modules/document/components/presentation.ts": {
+      "name": "Presentation",
+      "description": "Localize document metadata without altering titles, files or generated documents."
+    },
+    "src/modules/document/components/server-pages.tsx": {
+      "name": "Server pages",
+      "description": "Load document screens through authorised operations and map failures to safe route states."
+    },
+    "src/modules/document/components/workspace-extensions.tsx": {
+      "name": "Workspace extensions",
+      "description": "Render optional governance, official-case and published-rule sections in Documents."
+    },
+    "src/modules/document/components/workspace-management.tsx": {
+      "name": "Workspace management",
+      "description": "Render the writable document publishing and folder-management panels."
+    },
+    "src/modules/document/components/workspace.tsx": {
+      "name": "Workspace",
+      "description": "Present society folders, unit documents, tenancy NOCs and admin history in one document workspace."
+    },
+    "src/modules/document/index.ts": {
+      "name": "Document",
+      "description": "Public document module exports."
+    },
+    "src/modules/document/schemas/document-validation.ts": {
+      "name": "Document validation",
+      "description": "Validate P19 document settings, paths, uploads, versions and read models."
+    },
+    "src/modules/document/schemas/governance-validation.ts": {
+      "name": "Governance validation",
+      "description": "Validate P43 compliance, official-case and house-rule governance records."
+    },
+    "src/modules/document/schemas/official-cases-validation.ts": {
+      "name": "Official cases validation",
+      "description": "Validate admin-only official case fields and eligible source links."
+    },
+    "src/modules/document/server/files.ts": {
+      "name": "Files",
+      "description": "Issue private document upload tokens and audited, short-lived download links."
+    }
+  }
+}

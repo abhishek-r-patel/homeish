@@ -1,0 +1,164 @@
+{
+  "files": {
+    "src/core/i18n/catalogs/hi-notice-followup.ts": {
+      "name": "Hi notice followup",
+      "description": "Hindi copy for versioned notices and resident acknowledgements."
+    },
+    "src/core/i18n/catalogs/hi-operations.ts": {
+      "name": "Hi operations",
+      "description": "Draft Hindi copy for operational screens, feedback and society analytics."
+    },
+    "src/core/i18n/catalogs/hi-order-checks.ts": {
+      "name": "Hi order checks",
+      "description": "Draft Hindi for order, receipt, invoice and internal project commitment states."
+    },
+    "src/core/i18n/catalogs/hi-resident.ts": {
+      "name": "Hi resident",
+      "description": "Hindi translations for resident-facing screens; expanded with P33 screen work."
+    },
+    "src/core/i18n/catalogs/hi-staff-cover.ts": {
+      "name": "Hi staff cover",
+      "description": "Hindi labels for P71A household helpers, shifts, statements and Staff alerts."
+    },
+    "src/core/i18n/catalogs/hi-toolkit.ts": {
+      "name": "Hi toolkit",
+      "description": "Hindi labels for the society profile, adoption tracker and committee action plans."
+    },
+    "src/core/i18n/catalogs/hi-ui.ts": {
+      "name": "Hi UI",
+      "description": "Hindi labels for fixed copy in generic shared UI controls."
+    },
+    "src/core/i18n/format.ts": {
+      "name": "Format",
+      "description": "Format visible numbers and dates without changing stored values or time zones."
+    },
+    "src/core/i18n/locale.ts": {
+      "name": "Locale",
+      "description": "Supported interface languages and the separate signed-out device preference."
+    },
+    "src/core/i18n/messages.ts": {
+      "name": "Messages",
+      "description": "Combine draft Hindi message sets for the client and static coverage tests."
+    },
+    "src/core/i18n/request-locale.ts": {
+      "name": "Request locale",
+      "description": "Resolve a request's account language or its separate signed-out device choice."
+    },
+    "src/core/jobs/daily.ts": {
+      "name": "Daily",
+      "description": "Run registered daily work per society or globally for the IST calendar day."
+    },
+    "src/core/jobs/operations.ts": {
+      "name": "Operations",
+      "description": "Tenant-scoped job history for the society administrator."
+    },
+    "src/core/logging/error-logger.ts": {
+      "name": "Error logger",
+      "description": "Persist unexpected errors best-effort and return a safe user reference ID."
+    },
+    "src/core/logging/index.ts": {
+      "name": "Logging",
+      "description": "Public exports for the shared logging utilities."
+    },
+    "src/core/logging/problem-label.ts": {
+      "name": "Problem label",
+      "description": "Build stable, safe problem labels from operation names and routes."
+    },
+    "src/core/logging/reference-id.ts": {
+      "name": "Reference ID",
+      "description": "Generate short, collision-resistant reference IDs safe to share with users."
+    },
+    "src/core/logging/scrub.ts": {
+      "name": "Scrub",
+      "description": "Remove secrets and personal data before errors or context reach any log sink."
+    },
+    "src/core/logging/sentry.ts": {
+      "name": "Sentry",
+      "description": "Initialize Sentry with scrubbed events and report only safe error context."
+    },
+    "src/core/modules/index.ts": {
+      "name": "Modules",
+      "description": "Single source of truth for module metadata, settings hooks, navigation and permissions."
+    },
+    "src/core/modules/module-disabled-page.tsx": {
+      "name": "Module disabled page",
+      "description": "Consistent fail-closed page for routes belonging to disabled modules."
+    },
+    "src/core/modules/module-types.ts": {
+      "name": "Module types",
+      "description": "Canonical module keys shared by the registry and authorization layer."
+    },
+    "src/core/modules/plans.ts": {
+      "name": "Plans",
+      "description": "Subscription plans (PRD D-105): which plan first includes each switchable module."
+    },
+    "src/core/modules/registry-engagement.ts": {
+      "name": "Registry engagement",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-governance.ts": {
+      "name": "Registry governance",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-operations.ts": {
+      "name": "Registry operations",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-platform.ts": {
+      "name": "Registry platform",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-resident.ts": {
+      "name": "Registry resident",
+      "description": "Define one cohesive group of module metadata for the central registry."
+    },
+    "src/core/modules/registry-shared.ts": {
+      "name": "Registry shared",
+      "description": "Share module registry contracts and always-available setting schemas."
+    },
+    "src/core/modules/setting-access.ts": {
+      "name": "Setting access",
+      "description": "Read effective per-society module setting ownership for admin screens."
+    },
+    "src/core/notifications/browser-client.ts": {
+      "name": "Browser client",
+      "description": "Reuse the cookie-backed Supabase client in notification browser components."
+    },
+    "src/core/notifications/email.ts": {
+      "name": "Email",
+      "description": "Best-effort Brevo delivery with a deployment quota and bounded retries."
+    },
+    "src/core/notifications/links.ts": {
+      "name": "Links",
+      "description": "Map notification entities to the in-app page that shows them."
+    },
+    "src/core/notifications/operations.ts": {
+      "name": "Operations",
+      "description": "Read and update notification records only through the signed-in user client."
+    },
+    "src/core/notifications/push.ts": {
+      "name": "Push",
+      "description": "Minimize Web Push data and apply retry/prune rules without exposing device keys."
+    },
+    "src/core/notifications/topic-settings.ts": {
+      "name": "Topic settings",
+      "description": "Read and update personal P71A Staff push preferences in the current society."
+    },
+    "src/core/permissions/authorize.ts": {
+      "name": "Authorize",
+      "description": "Apply API 2.5 checks in order; unregistered permissions deny by default."
+    },
+    "src/core/permissions/index.ts": {
+      "name": "Permissions",
+      "description": "Shared role types and fail-closed, per-module permission maps."
+    },
+    "src/core/privileged/amc.ts": {
+      "name": "Amc",
+      "description": "Deliver deduplicated AMC expiry reminders using the service-role job boundary."
+    },
+    "src/core/privileged/auth-code-challenges.ts": {
+      "name": "Auth code challenges",
+      "description": "Keep OTP challenge state inside service-role-only database functions."
+    }
+  }
+}

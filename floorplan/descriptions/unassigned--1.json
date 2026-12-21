@@ -1,0 +1,172 @@
+{
+  "files": {
+    "docs/help-centre/01-getting-started/01-what-is-homeish.html": {
+      "name": "01 what is homeish",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/02-sign-in-with-email-code.html": {
+      "name": "02 sign in with email code",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/03-first-time-invited.html": {
+      "name": "03 first time invited",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/04-request-access-join-code.html": {
+      "name": "04 request access join code",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/05-choose-switch-society.html": {
+      "name": "05 choose switch society",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/06-session-expired-sign-out.html": {
+      "name": "06 session expired sign out",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/07-update-profile-language.html": {
+      "name": "07 update profile language",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/08-notifications-inbox.html": {
+      "name": "08 notifications inbox",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/09-install-app-push-alerts.html": {
+      "name": "09 install app push alerts",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/10-help-and-support-tickets.html": {
+      "name": "10 help and support tickets",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/11-privacy-your-data.html": {
+      "name": "11 privacy your data",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/12-errors-not-available-offline.html": {
+      "name": "12 errors not available offline",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/13-troubleshooting.html": {
+      "name": "13 troubleshooting",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/01-getting-started/14-faq.html": {
+      "name": "14 faq",
+      "description": "Provides the 01 Getting Started capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/01-approve-visitors-at-gate.html": {
+      "name": "01 approve visitors at gate",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/02-pre-approve-guests-gate-code.html": {
+      "name": "02 pre approve guests gate code",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/03-view-bills-ledger-receipts.html": {
+      "name": "03 view bills ledger receipts",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/04-pay-maintenance-bill-upi.html": {
+      "name": "04 pay maintenance bill upi",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/05-raise-track-service-request.html": {
+      "name": "05 raise track service request",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/06-respond-to-deliveries.html": {
+      "name": "06 respond to deliveries",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/07-home-notices-notifications.html": {
+      "name": "07 home notices notifications",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/08-book-amenities.html": {
+      "name": "08 book amenities",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/09-household-family-approvers.html": {
+      "name": "09 household family approvers",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/10-domestic-staff-attendance.html": {
+      "name": "10 domestic staff attendance",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/11-polls-elections-voting.html": {
+      "name": "11 polls elections voting",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/12-community-groups-marketplace.html": {
+      "name": "12 community groups marketplace",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/13-events-meetings-calendar.html": {
+      "name": "13 events meetings calendar",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/14-directory-vehicles-emergency-contacts.html": {
+      "name": "14 directory vehicles emergency contacts",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/15-emergency-sos.html": {
+      "name": "15 emergency sos",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/16-parking-slots-visitor-passes.html": {
+      "name": "16 parking slots visitor passes",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/17-tenant-move-in-move-out.html": {
+      "name": "17 tenant move in move out",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/18-documents-budget-major-works.html": {
+      "name": "18 documents budget major works",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/19-meter-readings-home-services.html": {
+      "name": "19 meter readings home services",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/20-residents-troubleshooting.html": {
+      "name": "20 residents troubleshooting",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/02-residents/21-residents-faq.html": {
+      "name": "21 residents faq",
+      "description": "Provides the 02 Residents capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/01-log-visitor-at-gate.html": {
+      "name": "01 log visitor at gate",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/02-pre-approved-guest-code.html": {
+      "name": "02 pre approved guest code",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/03-log-delivery-at-gate.html": {
+      "name": "03 log delivery at gate",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/04-hand-over-uncollected-parcels.html": {
+      "name": "04 hand over uncollected parcels",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "docs/help-centre/03-guards/05-staff-entry-and-exit.html": {
+      "name": "05 staff entry and exit",
+      "description": "Provides the 03 Guards capability in this part of the app."
+    },
+    "public/pdfjs/pdf.worker.min.mjs": {
+      "name": "PDF worker",
+      "description": "Provides the Pdfjs capability in this part of the app."
+    },
+    "public/service-worker.js": {
+      "name": "Service worker",
+      "description": "Display only the minimized payload produced by the server-side sender."
+    }
+  }
+}

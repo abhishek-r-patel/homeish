@@ -1,0 +1,184 @@
+{
+  "files": {
+    "supabase/migrations/20261117130000_service_request_sla_escalation.sql": {
+      "name": "20261117130000 Service Request Sla Escalation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261117140000_core_retention_amc_links.sql": {
+      "name": "20261117140000 Core Retention Amc Links tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261118100000_core_register_poll_module.sql": {
+      "name": "20261118100000 Core Register Poll Module tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261118110000_poll_foundation.sql": {
+      "name": "20261118110000 Poll Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261118120000_poll_lifecycle_ballots.sql": {
+      "name": "20261118120000 Poll Lifecycle Ballots tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261118130000_poll_reads_retention.sql": {
+      "name": "20261118130000 Poll Reads Retention tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261119100000_core_register_meeting_module.sql": {
+      "name": "20261119100000 Core Register Meeting Module tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261119110000_meeting_foundation.sql": {
+      "name": "20261119110000 Meeting Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261119120000_meeting_lifecycle_attendance.sql": {
+      "name": "20261119120000 Meeting Lifecycle Attendance tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261119130000_meeting_minutes_actions_reads.sql": {
+      "name": "20261119130000 Meeting Minutes Actions Reads tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261120100000_core_analytics_foundation.sql": {
+      "name": "20261120100000 Core Analytics Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261120110000_core_analytics_operations_metrics.sql": {
+      "name": "20261120110000 Core Analytics Operations Metrics tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261120120000_core_analytics_community_metrics.sql": {
+      "name": "20261120120000 Core Analytics Community Metrics tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261121100000_core_register_event_module.sql": {
+      "name": "20261121100000 Core Register Event Module tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261121110000_event_foundation.sql": {
+      "name": "20261121110000 Event Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261121120000_event_lifecycle_rsvp.sql": {
+      "name": "20261121120000 Event Lifecycle Rsvp tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261121130000_event_reads_reminders.sql": {
+      "name": "20261121130000 Event Reads Reminders tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261122100000_core_register_community_module.sql": {
+      "name": "20261122100000 Core Register Community Module tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261122110000_community_foundation.sql": {
+      "name": "20261122110000 Community Foundation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261122120000_community_content.sql": {
+      "name": "20261122120000 Community Content tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261122130000_community_moderation_reads.sql": {
+      "name": "20261122130000 Community Moderation Reads tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261123100000_event_audience_withdraw.sql": {
+      "name": "20261123100000 Event Audience Withdraw tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261123110000_community_mute_settings_restore.sql": {
+      "name": "20261123110000 Community Mute Settings Restore tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261123120000_core_profile_language_preference.sql": {
+      "name": "20261123120000 Core Profile Language Preference tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261123130000_core_language_module.sql": {
+      "name": "20261123130000 Core Language Module tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261123140000_billing_payment_dates.sql": {
+      "name": "20261123140000 Billing Payment Dates tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124100000_staff_employment_notes.sql": {
+      "name": "20261124100000 Staff Employment Notes tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124110000_expense_vouchers_reconciliation.sql": {
+      "name": "20261124110000 Expense Vouchers Reconciliation tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124120000_service_request_helpdesk.sql": {
+      "name": "20261124120000 Service Request Helpdesk tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124130000_service_request_rounds.sql": {
+      "name": "20261124130000 Service Request Rounds tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124140000_vendor_p47_operations.sql": {
+      "name": "20261124140000 Vendor P47 Operations tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124150000_vendor_p47_vendor_details.sql": {
+      "name": "20261124150000 Vendor P47 Vendor Details tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124160000_billing_arrears_trackers.sql": {
+      "name": "20261124160000 Billing Arrears Trackers tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124170000_vendor_p47_registers.sql": {
+      "name": "20261124170000 Vendor P47 Registers tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124180000_core_p35_toolkit.sql": {
+      "name": "20261124180000 Core P35 Toolkit tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124190000_notice_p53_communication.sql": {
+      "name": "20261124190000 Notice P53 Communication tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124200000_core_action_task_removal.sql": {
+      "name": "20261124200000 Core Action Task Removal tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124210000_notice_planning_proposals.sql": {
+      "name": "20261124210000 Notice Planning Proposals tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124220000_notice_timed_scheduling.sql": {
+      "name": "20261124220000 Notice Timed Scheduling tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124230000_core_foreign_key_index_coverage.sql": {
+      "name": "20261124230000 Core Foreign Key Index Coverage tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261124233000_core_resident_home.sql": {
+      "name": "20261124233000 Core Resident Home tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261125100000_billing_p37_additions.sql": {
+      "name": "20261125100000 Billing P37 Additions tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261125110000_core_p36_unit_records.sql": {
+      "name": "20261125110000 Core P36 Unit Records tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261125120000_core_india_time.sql": {
+      "name": "20261125120000 Core India Time tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    },
+    "supabase/migrations/20261126090000_core_building_layout.sql": {
+      "name": "20261126090000 Core Building Layout tests",
+      "description": "Provides the Migrations capability in this part of the app."
+    }
+  }
+}
