@@ -537,6 +537,18 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
       1,
       crypto.randomUUID(),
     ]);
+    expect(
+      (
+        await dbError(
+          database.asSuperuser((client) =>
+            client.query(
+              'delete from public.gate_activity_corrections where id=$1',
+              [correction],
+            ),
+          ),
+        )
+      ).code,
+    ).toBe('42501');
     const to = new Date().toISOString().slice(0, 10);
     const from = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
     const reportRequest = crypto.randomUUID();
@@ -576,6 +588,18 @@ describe.skipIf(!hasDatabase)('gate activity database contracts', () => {
   });
 
   it('delivers an opted-in Monday link and prunes ordinary detail', async () => {
+    expect(
+      (
+        await dbError(
+          database.asSuperuser((client) =>
+            client.query(
+              'delete from public.gate_activity_events where society_id=$1',
+              [society],
+            ),
+          ),
+        )
+      ).code,
+    ).toBe('42501');
     await call('admin', 'gate_report_preference_save', [
       society,
       true,

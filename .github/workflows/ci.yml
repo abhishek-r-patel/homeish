@@ -55,6 +55,8 @@ jobs:
       - run: cp .env.example .env.local
       - run: npm run check
       - run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
 
   database-shard:
     name: database shard ${{ matrix.shard }}/4
