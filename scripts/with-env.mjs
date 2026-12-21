@@ -49,6 +49,7 @@ const databaseScripts = [
   'developer-account.mjs',
   'fresh-install.mjs',
   'testdb-backup.mjs',
+  'demo-reset.mjs',
 ];
 const scriptIndex = command[1] === '--use-system-ca' ? 2 : 1;
 const scriptPath = resolve(command[scriptIndex] ?? '');

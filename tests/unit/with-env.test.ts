@@ -169,6 +169,7 @@ it.each([
   ['developer-account.mjs', ['--use-system-ca'], ['create']],
   ['fresh-install.mjs', [], []],
   ['testdb-backup.mjs', [], []],
+  ['demo-reset.mjs', [], []],
   ['db.mjs', [], ['fresh-install']],
 ])('loads the CA for the supported %s command', (name, nodeOptions, args) => {
   prepareDatabaseTool(certificate);
