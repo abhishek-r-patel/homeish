@@ -4,7 +4,7 @@
 | ---------- | ------------------------------------------------------------------------------------------ |
 | Product    | Homeish (PRD D-01 approved 2026-11-09)                                                     |
 | Version    | 0.2 (living document)                                                                      |
-| Date       | 2026-12-19 (first draft 2026-11-09)                                                        |
+| Date       | 2026-12-21 (first draft 2026-11-09)                                                        |
 | Depends on | [PRD.md](./PRD.md) (scope, roles, requirements), [DESIGN.md](./DESIGN.md) (UX, components) |
 | Governs    | Stack, boundaries, data flow, security, testing, deployment                                |
 
@@ -710,6 +710,26 @@ Reuse P86 private case access; separate temporary and approved masks from case n
 ### 9.17 [P89 gate activity](./IMPLEMENTATION_PLAN.md#p89) — verified locally, not hosted
 
 Visitor, delivery and staff triggers append bounded facts in the source transaction → Core checks live household eligibility, a current bounded share or a current primary-tenant delegation → resident/admin timelines and comparisons. Corrections and report results are append-only. Identified guards can separately record “Left without entering.” Profile delegation grants only sharing authority to an off-site owner, never timeline access. Permission and source filters run before stable timestamp/ID paging. Existing chart controls render accessible category and identified-guard comparisons. Reports require an audited purpose and at most 31 local dates, and store exact rows for retry. One-year retention and opt-in Monday links remain independent of gate intake. No new provider, module-to-module import or scheduler is introduced.
+
+<a id="p90-history-flow"></a>
+
+### 9.18 [P90 Unified Change History](./IMPLEMENTATION_PLAN.md#p90) — proposed, not implemented
+
+[D-132: Unified Change History](./PRD.md#d-132) extends Core, not the optional module registry. Keep existing P59 and P89 callers working. No new provider, general-purpose event service, background queue or copy of each module's history.
+
+**Write:** validated operation → current session or verified job, society, module, role and record checks → lock and recheck affected version → commit change and required source event or audit evidence together → report the actual result. Do not mistake best-effort diagnostic logging for mandatory business evidence. Reuse durable source events (e.g. gate movement, request transition); fill confirmed gaps at the owning write boundary. An unavailable timeline is not a dependency of intake. On ambiguous completion read the existing operation result before retrying. For external effects use the source's durable intent, outcome and reconciliation path; never claim a remote action rolled back with SQL. An uncovered path blocks completeness, not an excuse to silently lose evidence.
+
+**Read:** role page → Core input validation and current authorisation → scoped database projections of existing histories and audit rows → deduplicate by proven source event → filter, group, count and page → localised safe descriptions. No cross-module UI imports, full-history downloads, browser-side privacy filtering or shared result cache. Enforce the chosen role surface even for an admin who is also a resident. Apply the same rules to details, filter choices, batch children and source links. Keep gate access and expiry in one shared database rule; developer summaries are a separate restricted projection. Recheck access on every request.
+
+**Boundaries:** use a history-only reader, not a change to the ordinary module guard. A module being off blocks live operations and links, not reading permitted past changes. Explicit resident hiding still excludes history on resident surfaces. Keep checks for the original record and audience even when the live module cannot be opened. If access cannot be established, withhold the event. A source outage is an error, not proof of denial.
+
+**Developer console:** one route, two projections. Society requires one selected society. Platform requires proven global scope or trusted developer-console origin, not a null society, actor's current role or a client flag. A targeted developer change has one durable identity in both projections. Never expose resident imports as a platform directory: show the authorised console operation, not unrelated activity of imported people. Use one private coverage register, independent of event expiry, for society, Platform and Profile dates.
+
+**Direct writes:** the [P90 inventory](./IMPLEMENTATION_PLAN.md#p90-inventory) includes block, unit and profile edits made directly through the table client, not only named database operations. Capture the committed difference at the write boundary, not a second best-effort call from the page. Account-only events must not flow into existing raw developer reads, platform activity or every society joined by that account. Review combined forms and bulk writers for duplicate events.
+
+**Sensitive exports:** prepare authorised output without releasing it → recheck authority and commit **Export prepared** → release bytes or link. Withhold output if evidence is unavailable. Reuse a preparation identity only for the same actor, scope, selection and output version. Changed contents require fresh preparation. A disconnected client is not proof of delivery or a reason to remove evidence.
+
+**Release:** extend storage before writers, verify writers before exposing readers, then compare old and new journeys on synthetic data. Keep old readers available for app rollback; repair forward without rewriting evidence. A failed source must surface as unavailable, not silently drop records. Apply NFR-2 with realistic society sizes, exact counts and selective indexes; measure before changing paging or storage strategy.
 
 ## 10. Data Flow (Key Journeys)
 

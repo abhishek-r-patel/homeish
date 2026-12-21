@@ -4,7 +4,7 @@
 | ------------------- | ------------------------------------------------------------- |
 | Product             | Homeish (PRD D-01 approved 2026-11-09)                        |
 | Version             | 0.2 (living document)                                         |
-| Date                | 2026-12-19 (first draft 2026-11-09)                           |
+| Date                | 2026-12-21 (first draft 2026-11-09)                           |
 | Source of truth for | Visual design, UX patterns, components, states, accessibility |
 | Depends on          | [PRD.md](./PRD.md) (features, roles, screen IDs, states)      |
 
@@ -806,6 +806,23 @@ Screens use PRD IDs. Layouts describe structure and priority, not pixel specs.
 - **Notification inbox (S-11):** list items grouped Today / Earlier; unread indicator dot plus visible text for assistive tech; tapping opens the deep link and marks read; "Mark all read" in header.
 - **Profile (S-12):** read-only facts (name, mobile, society, role, unit) and editable name/photo, font preference (Homeish fonts or device default) and account language (English or Hindi); for people with more than one place, a **Starting place** choice (last used on this device, the default, or a fixed place; CORE-35) and, for residents with several flats, "Show all my flats together" (CORE-36, P56); sign out at the bottom; "Help and support" with copyable session ID (11.5).
 - **Error / no-access / module-disabled (S-13):** full-region states per 9.3.
+
+<a id="p90-history-design"></a>
+
+#### Unified Change History — R-09, A-17 and D-06 (P90 design proposal only)
+
+[D-132: Unified Change History](./PRD.md#d-132) would replace the D-06 **Audit Logs** label and extend A-17 without changing existing URLs. Use **Change History** for navigation, headings, breadcrumbs, page titles and accessible names. Resident **My Home** lists **Gate Activity** (currently My Flat Activity) and **Change History** separately. Leave phone tabs unchanged. Admin: **Settings & Help**. Developer: **Operations**. Keep Error Logs, financial audits and gate-specific reporting distinct.
+
+- **Entry.** Default to the last 30 local dates. Respect the resident's place selection and label each flat in combined mode. Include personal events without a flat once, not once per flat.
+- **Developer.** One **Change History** menu item. Use two keyboard-accessible, linkable tabs with an announced active state: **Society Change History** (default, search and select one society, never preselect the first) and **Platform Change History** (Homeish-wide changes plus developer-console actions). Label each platform row “Homeish-wide” or with its target society; allow filtering by target society. A console action appears once per applicable tab. Clear previous rows, filters, suggestions, counts and expanded details when changing tab or society; discard late responses. Preserve the selected tab in paging, return links and browser history.
+- **Switched off versus hidden.** Keep permitted history and filters when the module is off. Show “Module switched off” instead of Open or Undo. If explicitly hidden from residents, omit the affected entries and choices from their view altogether. Never reveal a hidden count, including as a difference between filtered and unfiltered totals.
+- **Find.** Date presets (today, yesterday, 7/30 days, custom inclusive dates), module including Gate Activity, action and **More filters**. Separate **Changed by** from **Affected person**. Offer permitted names/roles, building, flat, common areas, record reference and manual/automated source. Combine filters; show active removable chips, Clear all, matching count and §6.13 paging. Choices come from the authorised scope, not the current result page. Reset to page one on changes.
+- **Read.** Group newest first by local day. A row says “Parking allocation changed · A-204”, person/role and time. Expand for exact time, changed fields only (“Parking bay: P12 → P18”), permitted reason, related correction and source link if still available. Use the new value for creation, the former value for removal, “Phone number changed” for a protected field and “Not recorded” for missing evidence. No raw JSON, internal identifiers or invented system actors. A batch expands to paged permitted children; a single visible child looks like a normal entry. A gate approval is not entry; receipt is not collection.
+- **Navigate.** Every applicable detail page, drawer or panel offers **View Change History** scoped to that record for authorised readers. Show the record filter, preserve the return path and restore focus. For an inaccessible or removed source, never offer a dead link. Keep eligible A-17 Undo with confirmation; never offer history editing, deletion or a new general export.
+- **Personal activity.** Under **Profile**, offer **View Change History** for every signed-in role, limited to that account's profile edits. Show “Phone number changed” without values or a flat label. Label shared gate entries “Shared gate account”, not a guard's name; explain that anyone using this login can see these changes. Residents also see their own event once in their combined timeline. Do not show an entry for changing language, font or pins. “Notice acknowledged” refers to a deliberate acknowledgement of that version, never merely opening the notice.
+- **Sensitive exports.** Say “Export prepared”, not “Downloaded”. If recording preparation fails, offer no file and explain: “We couldn't record this export, so no file was released. Try again.”
+- **Explain.** “Some changes before {date} may be missing. Private and expired activity is excluded.” Use the relevant society, Platform or Profile date. For combined resident results use the later of society and Profile; when any required date is unknown, say “Earlier changes may be missing.” Separate loading, no changes yet, no matches (clear filters), invalid dates, access lost, disabled source, unavailable (reference and retry), read-only and success states. Clear stale details immediately on permission loss; do not show an error as zero results.
+- **Presentation.** Compact stacked cards and expanded comparison rows, keyboard-operable disclosure with announced state, visible focus, 48px targets, readable enlarged text at 320px, light/dark and English/Hindi labels for actions, fields and enumerated values. Reuse existing controls. Do not translate user-entered names.
 
 ### 12.7 Staff management (P12)
 

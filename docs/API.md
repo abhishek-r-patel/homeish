@@ -4,7 +4,7 @@
 | ---------- | ---------------------------------------------------------------------------------------------------------------- |
 | Product    | Homeish (PRD D-01 approved 2026-11-09)                                                                           |
 | Version    | 0.2 (living document)                                                                                            |
-| Date       | 2026-12-19 (first draft 2026-11-09)                                                                              |
+| Date       | 2026-12-21 (first draft 2026-11-09)                                                                              |
 | Depends on | [PRD.md](./PRD.md), [ARCHITECTURE.md](./ARCHITECTURE.md), [DATABASE.md](./DATABASE.md), [DESIGN.md](./DESIGN.md) |
 | Covers     | Every way data moves: browser to server, server to database, and server to outside services                      |
 
@@ -1433,6 +1433,37 @@ Extend current Directory actions with `previewVisibility`, `requestProtection`, 
 `delegate`, `share` and `revoke` bind the verified owner or primary resident tenant, flat, named adult family recipient and eligible dates. In rentals a primary tenant grants or revokes an off-site owner's bounded authority; Profile grants no history reads. Recheck current authority, adult declaration, residence, tenancy, event eligibility and original occupancy start on every read. `totals` excludes family-shared history. Comparisons return category and identified-guard breakdowns for current/previous 7/30/90-day windows; `summaryPreference` and `export` require admin. Export is purpose-bound, accepts at most 31 local dates, stores the exact formula-safe CSV rows and returns the same audited result on retry.
 
 Gate and household actions use existing authenticated actions, scoped permissions, write limits, record versions and request IDs. Replays return the prior authorised outcome, changed payloads or stale reviews require refresh, and failed transactions leave no partial decision. Never report an unavailable source as empty.
+
+<a id="p90-history-operations"></a>
+
+### 5.55 [P90 Unified Change History](./PRD.md#d-132) — proposed, not available
+
+Keep `/admin/history`, `/developer/audit` and both Gate Activity routes. Propose `/history` for residents. Use internal server operations, not a new public HTTP endpoint. Leave P59 `audit_history_get`, `audit_history_access_get`, settings Undo and §5.54 operational access compatible.
+
+| Proposed operation | Contract                                                                                                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `history.list`     | Return `items`, §3.8 page metadata, nullable `coverageFrom` for the requested scope and an `asOf` upper bound. Each item is one permitted event or a group of matching permitted changes.        |
+| `history.detail`   | Re-authorise an opaque event reference in the same scope. Return only permitted comparison fields, reason, correction references and available record links. Never return a raw source object.   |
+| `history.choices`  | Bounded, paged permitted choices for filters, independent of the current result page. Developer society lookup must reach beyond the first 100 societies. No private identifiers as search text. |
+| `history.children` | Same scope, filters, time bound and access checks as the parent. Page the matching children only. A single permitted result is presented directly, without disclosing a larger operation.        |
+
+**Authority.** Derive the role surface from the server entry point and verify it in the database. Resident: proposed Core `history:own`, not `audit:read`; intersect the active society, selected eligible flats or own activity, source visibility now and entitlement at the event date. Admin/committee: `audit:read` plus P59 access check, committee switch and source restrictions. No committee society-wide gate feed. No new society grants to guard or housekeeping. Enforce scope for names, counts, links, related records and every expansion even after a role change.
+
+**Developer tabs.** `/developer/audit` defaults to `tab=society` for old links. **Society Change History** requires one authorised `societyId` before querying. **Platform Change History** requires explicit `tab=platform`; only proven global business events and trusted developer-console outcomes qualify. An optional target society narrows that set, never widens it to all activity in that society. No routine tenant events or gate feed on Platform. Check developer MFA on each call, including choices. Unknown tabs, conflicting scopes and unsupported filters fail validation. Use the same fact for a targeted console action in both tabs. Reject a switched tab's old event references unless independently authorised there. D-132 limits gate summaries in Society.
+
+**History-only availability.** Check explicit resident visibility for the selected surface even on dual-role accounts. For historical facts ignore only the present on/off flag, not any reader, membership, source or expiry rule. No live link or Undo while off. Hidden events contribute nothing to any response. Use the verified date for Society, Platform or Profile; for a request including both resident and account activity use the later date, or null if either is missing. Decide this from scope, not returned rows.
+
+**Personal subset.** Profile uses the same list and detail operations with a self-only scope for every signed-in role. Bind to the authenticated account, never a supplied user ID or society. This scope cannot select other people, flat records or society events. Include the same profile event once in the unfiltered resident timeline, not in flat-filtered, society, platform, person-search or bulk results. Return safe field labels, never previous or current profile values. Exclude display preferences even when submitted alongside an actual profile change. Do not merge a passive notice read into an explicit acknowledgement or count retries of the same acknowledgement twice.
+
+**Shared gate account.** A shift change, roster choice or PIN does not change the authenticated profile subject. Return shared account labels and times to that login only. Never infer a named editor from the current shift or expose an individual guard's history through it. Keep gate handler attribution separate.
+
+**Existing sensitive export routes.** For reports, bulk files, privacy packages and formal statements prepare authorised output before recording **Export prepared**. Recheck access and confirm durable evidence before returning any file bytes or usable download link. For a multi-file handover use the verified release manifest before first access; keep per-item access controls. Do not count a queued job or each file as another preparation. An individual bill, receipt, attachment or proof remains a read. On failure return the normal error response without a file. Resolve an uncertain result by operation identity before retrying. A transfer interruption does not turn preparation into a confirmed download.
+
+**Retries.** Preserve each existing operation's replay or conflict response (§3); require one committed effect and one fact, not a new success response. For exports bind the attempt to the actor, authorised scope, validated selection and exact output version or server-side fingerprint. Recheck access every time. A retry with different data is not the prepared output: refuse reuse and require a fresh preparation. A newly requested export counts separately even when identical.
+
+**Input.** Validate strict typed filters for local inclusive dates, building/unit or common area, module or Gate Activity, action, actor/role, affected person, record type/reference and origin. Resolve permitted selections server-side. Combine filters with AND; the unfiltered resident scope includes eligible personal events once. A specific flat filter excludes unlinked events. Convert dates to `[local midnight, next midnight)`; preserve existing exclusive `before` links. Reject invalid ranges, unknown values and incompatible scopes. Keep sensitive free text out of URLs and diagnostic logs.
+
+**Paging and errors.** Use 10/25/50/100, default 25. Count matching top-level items after access, deduplication and grouping. Order by occurrence time, source kind and stable event key, newest first; group position follows its newest permitted match. Bind subsequent pages to the initial recorded-time cutoff; refresh on filter/scope change. Always reapply expiry and permission changes even if counts shrink; never freeze grants. Follow §3.8 for large logs. Return validation, permission, disabled or unavailable states distinctly; never reveal whether a forbidden record exists. A query failure is not a successful empty page. No new write, download or general Undo operation on this surface.
 
 ### 6.1 The daily job (`/api/jobs/daily`)
 
