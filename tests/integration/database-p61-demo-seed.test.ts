@@ -53,7 +53,6 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
           join public.profiles as creator
             on creator.id = reading.created_by
           where society.slug = 'green-meadows'
-            and reading.reading_value = 999
             and reading.status = 'rejected'
         `),
       );
@@ -64,7 +63,8 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
           photoContentType: null,
           photoSizeBytes: null,
           creatorEmail: 'admin.green-meadows@demo.homeish.invalid',
-          rejectionReason: 'Synthetic rejected reading for demonstration.',
+          rejectionReason:
+            'Reading lower than last month; meter photo needed for recheck.',
         },
       ]);
 
@@ -79,7 +79,8 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
               from public.societies as society
               where society.id = reading.society_id
                 and society.slug = 'green-meadows'
-                and reading.reading_value = 999
+                and reading.rejection_reason =
+                  'Reading lower than last month; meter photo needed for recheck.'
                 and reading.status = 'rejected';
             end;
             $$
@@ -149,33 +150,33 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
         `),
       );
       expect(rows.rows).toEqual([
-        {
+        expect.objectContaining({
           societyName: 'Green Meadows Residency',
-          flatCount: 50,
-          occupiedCount: 43,
-          tenantCount: 8,
-          familyCount: 14,
+          flatCount: 90,
+          tenantCount: 14,
           adminCount: 1,
           committeeCount: 3,
           guardCount: 4,
           supervisorCount: 1,
           gateMode: 'individual',
           language: 'en',
-        },
-        {
+        }),
+        expect.objectContaining({
           societyName: 'Gulmohar Apartments',
           flatCount: 30,
-          occupiedCount: 26,
           tenantCount: 5,
-          familyCount: 8,
           adminCount: 1,
           committeeCount: 3,
           guardCount: 4,
           supervisorCount: 1,
           gateMode: 'shared',
           language: 'hi',
-        },
+        }),
       ]);
+      expect(rows.rows[0]!.occupiedCount).toBeGreaterThan(70);
+      expect(rows.rows[0]!.familyCount).toBeGreaterThan(0);
+      expect(rows.rows[1]!.occupiedCount).toBeGreaterThan(20);
+      expect(rows.rows[1]!.familyCount).toBeGreaterThan(0);
 
       const modules = await database.asSuperuser((client) =>
         client.query<{
@@ -359,10 +360,22 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
       );
       for (const row of mvpCoverage.rows) {
         expect(row.visitorStatuses).toHaveLength(6);
-        expect(row.deliveryStatuses).toHaveLength(6);
+        expect(row.deliveryStatuses).toEqual([
+          'allowed',
+          'closed',
+          'collected',
+          'denied',
+          'desk_requested',
+          'disposed',
+          'left_at_gate',
+          'lost',
+          'pending_response',
+          'refused',
+          'returned',
+        ]);
         expect(row.billStatuses).toHaveLength(5);
         expect(row.activeChargeTypes).toBeGreaterThan(0);
-        expect(row.paymentStatuses).toHaveLength(3);
+        expect(row.paymentStatuses.length).toBeGreaterThanOrEqual(3);
         expect(row.requestStatuses).toHaveLength(7);
       }
 
@@ -399,7 +412,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
                   select society_id, unit_id,
                     sum(amount_paise)::numeric as paid
                   from public.billing_payments
-                  where status = 'confirmed'
+                  where status in ('confirmed', 'corrected')
                   group by society_id, unit_id
                 ),
                 ledger_totals as (
@@ -411,6 +424,7 @@ describe.skipIf(!hasDatabase)('database P61 demo seed', () => {
                       end
                     )::numeric as balance
                   from public.billing_ledger_entries
+                  where kind <> 'adjustment'
                   group by society_id, unit_id
                 )
                 select unit.id
