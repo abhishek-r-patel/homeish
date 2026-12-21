@@ -20,19 +20,19 @@ entry smoke pass; the full owner UAT remains open.
 - **Privacy and Directory:** extend a 90-day hold once, reject day 181. Verify a multi-part export offline; a changed file blocks receipt. Use dated fixtures for an unanswered day-30 review and a failed private notice. Neither reveals a protected name.
 - **Gate history and Away:** find a record beyond the first 100. Compare gate/category charts with text and exclude shared dates from resident totals. Extend 90 continuous days only after another resident review; no renewed passes. With Directory off, claim a private invitation and confirm that hours appear only after the requesting household confirms the neighbour and flat. Let a helper prompt expire; original hours still apply.
 
-| Phase     | Synthetic example and expected result                                                                                                                                                                                                                                                |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| P81       | Replace a treasurer who also holds another post. Only the treasurer's management role follows the post through manual assignment. An invitation cannot replace confirmed admin access.                                                                                               |
-| P82       | Skip one of eight Saturdays, move a second and cancel a third. A stale move keeps the original booking. Only the cancelled date receives the applicable fee credit; deposits remain separate.                                                                                        |
-| P83       | Preview 197 valid readings and three errors. Nothing saves until corrected; confirm once, retry and see 200 records, not 400 or a bill.                                                                                                                                              |
-| P84       | Record a pledge, verified donation and mixed ticket payment. Only proven amounts count once. A reversal reopens review; committee totals omit donor details.                                                                                                                         |
-| P85       | With 8 residents in 12 seats, verify no outside guests by default. Set a limit of 2 in the fixture; reject a third guest. Confirm a deposit does not pay rent.                                                                                                                       |
-| P86       | Remove a nominee's role during a review: the open case becomes inaccessible. Separately obtain a self-service society copy, check omissions, other-admin notice and revoked download.                                                                                                |
-| P89.1a–1f | With Directory off, declare adulthood in Profile. Self-confirm residence at A-101; check notices, challenge and resolve. July evidence verified in December allows July onward; without it only from confirmation. B-202's tenant blocks owner-resident access, not Off-site status. |
-| P88       | Compare a protected flat, verified vacancy and an unregistered household. Check one hidden row, no search or vehicle disclosure, immediate protection and a paused removal during an objection.                                                                                      |
-| P89       | Deny a helper at A and admit at B. Check each flat sees only its outcome. Delegate sharing to an off-site owner without browsing rights, then withdraw during a read. Resolution of an owner dispute must not revive a share.                                                        |
+| Phase     | Synthetic example and expected result                                                                                                                                                                                                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P81       | Replace a treasurer who also holds another post. Only the treasurer's management role follows the post through manual assignment. An invitation cannot replace confirmed admin access.                                                                                                                        |
+| P82       | Skip one of eight Saturdays, move a second and cancel a third. A stale move keeps the original booking. Only the cancelled date receives the applicable fee credit; deposits remain separate.                                                                                                                 |
+| P83       | Preview 197 valid readings and three errors. Nothing saves until corrected; confirm once, retry and see 200 records, not 400 or a bill.                                                                                                                                                                       |
+| P84       | Record a pledge, verified donation and mixed ticket payment. Only proven amounts count once. A reversal reopens review; committee totals omit donor details.                                                                                                                                                  |
+| P85       | With 8 residents in 12 seats, verify no outside guests by default. Set a limit of 2 in the fixture; reject a third guest. Confirm a deposit does not pay rent.                                                                                                                                                |
+| P86       | Remove a nominee's role during a review: the open case becomes inaccessible. Separately obtain a self-service society copy, check omissions, other-admin notice and revoked download.                                                                                                                         |
+| P89.1a–1f | With Directory off, declare adulthood in Profile. Self-confirm residence at A-101; check notices, challenge and resolve. July evidence verified in December allows July onward; without it only from confirmation. B-202's tenant blocks owner-resident access, not Off-site status.                          |
+| P88       | Compare a protected flat, verified vacancy and an unregistered household. Check one hidden row, no search or vehicle disclosure, immediate protection and a paused removal during an objection.                                                                                                               |
+| P89       | Deny a helper at A and admit at B. Check each flat sees only its outcome. Delegate sharing to an off-site owner without browsing rights, then withdraw during a read. Resolution of an owner dispute must not revive a share.                                                                                 |
 | P87       | Review 45 + 45 touching days, then require a separate extension for day 91. Edit one or all future dates, claim a private neighbour invitation without seeing hours, and confirm a Keep/Block pass plus Wait/Return delivery. Return all active plans and check no permission revives after module re-enable. |
-| P87–P89   | Share with the only declared adult. A continuing adult declares later and can revoke. Withdraw the recipient's declaration and check adult-only listing, earlier access and caretaker permissions stop. Re-declaration restores no grants.                                           |
+| P87–P89   | Share with the only declared adult. A continuing adult declares later and can revoke. Withdraw the recipient's declaration and check adult-only listing, earlier access and caretaker permissions stop. Re-declaration restores no grants.                                                                    |
 
 ## Connected workflows: owner walkthrough on beta
 
@@ -138,11 +138,13 @@ enable a real society or remove synthetic files as part of this script.
 1. **Reset.** Open the beta developer portal and use **Reset now**, or run
    `scripts/demo-reset.mjs` through the testdb profile. Confirm the dialog and
    wait for the schedule card to show **succeeded**.
-2. **Primary society.** Use **Green Meadows Residency** in Bangalore for every
-   feature. It has 50 flats, English first and all released modules.
+2. **Primary society.** Use **Green Meadows Residency** in Bengaluru for every
+   feature. The local refreshed seed has 90 flats, English first and all
+   released modules. Beta/TestDB stays on the older seed until the refresh is
+   released.
 3. **Limited society.** Use **Gulmohar Apartments** in Pune for Hindi and the
    switched-off-module experience. It has 30 flats, Hindi first, Visitors,
-   Deliveries, Billing, Service requests and Language Support only.
+   Deliveries, Billing, Service Requests and Language Support only.
 4. **Roles.** Start on the demo picker and choose Admin, Committee member,
    Resident (owner), Tenant, Guard or Housekeeping supervisor. Use a
    separate browser profile or sign out before changing roles.
@@ -159,28 +161,28 @@ enable a real society or remove synthetic files as part of this script.
 
 ### Seeded role and record index
 
-| Use this for                | Seeded value                                                                   |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| Main resident/admin society | Green Meadows Residency, slug `green-meadows`                                  |
-| Hindi/limited society       | Gulmohar Apartments, slug `gulmohar`                                           |
-| Main flat                   | `A-01A`                                                                        |
-| Second flat                 | `A-01B`                                                                        |
-| Main resident               | `Demo Resident 1` / fixed **Resident (owner)** Try-as account                  |
-| Main tenant                 | fixed **Tenant** Try-as account                                                |
-| Individual gate accounts    | Demo Guard 1–4 in Green Meadows                                                |
-| Shared gate account         | Gulmohar Guard 1–4 picked by name                                              |
-| Visitor                     | `Demo Visitor 1–6` and pre-approved demo visitors                              |
-| Delivery                    | `Demo Delivery 10–15`                                                          |
-| Billing                     | `Demo Maintenance 1–5`, `DEMOUPI1–3`                                           |
-| Request                     | `Demo service request 1–7`                                                     |
-| Staff / stock               | `Demo Maintenance Worker`, `Demo Floor Cleaner`                                |
-| Notice / amenity            | `Demo water-tank maintenance`, `Demo Clubhouse`                                |
-| Billing books               | `Demo Operations Bank`, `Demo Repairs`                                         |
-| Private file                | `Demo private committee brief`                                                 |
-| Parking / meter / asset     | `Demo Car Slot 1`, `Demo Water Meter 1`, `Demo Lift Active`                    |
-| Poll / meeting / event      | `Demo poll <status>`, `Demo meeting <status>`, `Demo community event <status>` |
-| Community                   | `Demo Garden Group`, `Synthetic community post *`                              |
-| Major works                 | `Demo major work <status>`                                                     |
+| Use this for                | Seeded value                                                                |
+| --------------------------- | --------------------------------------------------------------------------- |
+| Main resident/admin society | Green Meadows Residency, slug `green-meadows`                               |
+| Hindi/limited society       | Gulmohar Apartments, slug `gulmohar`                                        |
+| Main flat                   | `A-302`                                                                     |
+| Second flat                 | `B-702`                                                                     |
+| Main resident               | Fixed **Resident (owner)** Try-as account for Green Meadows                 |
+| Main tenant                 | Fixed **Tenant** Try-as account for Green Meadows                           |
+| Individual gate accounts    | Four seeded guard accounts in Green Meadows                                 |
+| Shared gate account         | Choose one of Gulmohar's four seeded guard accounts                         |
+| Visitor                     | Guest, service-worker and pre-approved visitor records across gate outcomes |
+| Delivery                    | Parcel records across 11 delivery states, custody and collection actions    |
+| Billing                     | Dues, receipts, reversals, waivers, interest and reconciled ledgers         |
+| Requests                    | Service requests across all seven lifecycle states                          |
+| Staff / stock               | Staff rosters, duties, attendance, time off and housekeeping stock history  |
+| Notice / amenity            | Society notices, facility bookings, classes and amenity activity            |
+| Finance                     | Supplier invoices, bank statement matching, budgets and savings             |
+| Private file                | `Committee brief: lift modernisation tender, Towers A and B`                |
+| Parking / meter / asset     | Vehicle parking, water readings, common assets and maintenance incidents    |
+| Poll / meeting / event      | Polls, committee meetings and community events at varied lifecycle stages   |
+| Community                   | Resident groups, posts, replies and moderation decisions                    |
+| Major works                 | Lift and terrace projects, quotes, approvals, milestones and spend          |
 
 ## Core platform
 
