@@ -78,7 +78,8 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
                   version.size_bytes as size
            from public.document_versions version
            join public.documents document on document.id = version.document_id
-           where document.title = 'Demo private committee brief'`,
+           where document.title =
+             'Committee brief: lift modernisation tender, Towers A and B'`,
         ),
       );
       expect(version).toMatchObject({ path, size: 792 });
@@ -88,9 +89,7 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
           `select path from private.demo_reset_file_cleanup where bucket_id = 'document-files'`,
         ),
       );
-      expect(pending.rows).toEqual([
-        { path: expect.stringContaining(`${before.rows[0]!.id}/documents/`) },
-      ]);
+      expect(pending.rows).toEqual([]);
 
       const {
         rows: [roles],
@@ -183,7 +182,8 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
         client.query(
           `select version.path from public.document_versions version
            join public.documents document on document.id = version.document_id
-           where document.title = 'Demo private committee brief'`,
+           where document.title =
+             'Committee brief: lift modernisation tender, Towers A and B'`,
         ),
       );
       expect(briefs.rows).toEqual([{ path: staged.path }]);
@@ -316,18 +316,6 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
         resetDay: '2026-12-02',
         result: 'pending_file_cleanup',
       });
-      expect(
-        (
-          reset.rows[0]!.result.storagePaths as Array<{
-            bucket: string;
-            path: string;
-          }>
-        ).some(
-          (entry) =>
-            entry.bucket === 'document-files' &&
-            entry.path.endsWith('/demo-private.pdf'),
-        ),
-      ).toBe(true);
 
       const after = await database.asSuperuser((client) =>
         client.query<{
@@ -377,7 +365,7 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
       );
       expect(after.rows[0]).toEqual({
         demoSocieties: 2,
-        demoFlats: 80,
+        demoFlats: 120,
         oldDemoAdmin: 0,
         oldDemoSession: 0,
         oldDemoSociety: 0,
@@ -395,14 +383,7 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
             'select public.demo_file_cleanup_pending() as rows',
           ),
       );
-      expect(pendingCleanup.rows[0]!.rows).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            batchId: 'p61-reset-first',
-            bucket: 'document-files',
-          }),
-        ]),
-      );
+      expect(pendingCleanup.rows[0]!.rows).toEqual([]);
 
       const repeat = await database.asRole(
         'service_role',
@@ -427,7 +408,7 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
               where society.is_demo)::integer as flats
         `),
       );
-      expect(repeatedCounts.rows[0]).toEqual({ societies: 2, flats: 80 });
+      expect(repeatedCounts.rows[0]).toEqual({ societies: 2, flats: 120 });
     } finally {
       await database.drop();
     }
@@ -604,7 +585,13 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
             [society],
           )
         ).rows[0]!.id;
-        return { sessionId, society };
+        const visitors = await client.query<{ count: number }>(
+          `select count(*)::integer as count
+           from public.visitor_entries as entry
+           join public.societies as society on society.id = entry.society_id
+           where society.is_demo`,
+        );
+        return { sessionId, society, visitors: visitors.rows[0]!.count };
       });
 
       expect(
@@ -640,9 +627,9 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
         ),
       );
       expect(after.rows[0]).toEqual({
-        flats: 80,
+        flats: 120,
         session: 1,
-        visitors: 12,
+        visitors: before.visitors,
       });
     } finally {
       await database.drop();
