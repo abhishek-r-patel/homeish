@@ -42,8 +42,41 @@ export function createDemoDocumentClient(url, key) {
  * @param {ReturnType<typeof createDemoDocumentClient>} client
  * @param {{ requestTrace: string, resetDay: string }} input
  * @param {boolean} reset
+ * @param {(input: { requestTrace: string, resetDay: string, documentBatchId: string, reset: boolean }) => Promise<unknown>} [applyPrepared]
  */
-export async function applyDemoWithDocument(client, input, reset) {
+export async function applyDemoWithDocument(
+  client,
+  input,
+  reset,
+  applyPrepared = async ({
+    requestTrace,
+    resetDay,
+    documentBatchId,
+    reset,
+  }) => {
+    const applied = await client.rpc('demo_apply_prepared', {
+      p_reset_day: resetDay,
+      p_request_trace: requestTrace,
+      p_document_batch_id: documentBatchId,
+      p_reset: reset,
+    });
+    if (applied.error || !applied.data) {
+      const errorCode =
+        typeof applied.error?.code === 'string' && applied.error.code
+          ? ` (database error ${applied.error.code})`
+          : '';
+      const cancellationReason =
+        applied.error?.code === '57014' && applied.error.message
+          ? `: ${applied.error.message}`
+          : '';
+      throw new DemoDocumentError(
+        `Could not finish the demo seed or reset${errorCode}${cancellationReason}.`,
+        { cause: applied.error },
+      );
+    }
+    return applied.data;
+  },
+) {
   const pdf = await PDFDocument.create();
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -128,25 +161,10 @@ export async function applyDemoWithDocument(client, input, reset) {
     );
   }
 
-  const applied = await client.rpc('demo_apply_prepared', {
-    p_reset_day: input.resetDay,
-    p_request_trace: input.requestTrace,
-    p_document_batch_id: batchId,
-    p_reset: reset,
+  return applyPrepared({
+    requestTrace: input.requestTrace,
+    resetDay: input.resetDay,
+    documentBatchId: batchId,
+    reset,
   });
-  if (applied.error || !applied.data) {
-    const errorCode =
-      typeof applied.error?.code === 'string' && applied.error.code
-        ? ` (database error ${applied.error.code})`
-        : '';
-    const cancellationReason =
-      applied.error?.code === '57014' && applied.error.message
-        ? `: ${applied.error.message}`
-        : '';
-    throw new DemoDocumentError(
-      `Could not finish the demo seed or reset${errorCode}${cancellationReason}.`,
-      { cause: applied.error },
-    );
-  }
-  return applied.data;
 }

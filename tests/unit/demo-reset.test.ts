@@ -113,6 +113,28 @@ describe('P61 demo reset command', () => {
       );
     });
 
+    it('allows TestDB reset to apply through its direct transaction after upload', async () => {
+      const { client, fetch } = runWithStorageStatus(200);
+      const applyPrepared = vi.fn(async () => ({
+        result: 'pending_file_cleanup',
+      }));
+      await expect(
+        applyDemoWithDocument(client, input, true, applyPrepared),
+      ).resolves.toEqual({ result: 'pending_file_cleanup' });
+      expect(
+        fetch.mock.calls.map(([url]) => new URL(String(url)).pathname),
+      ).toEqual([
+        '/rest/v1/rpc/demo_document_prepare',
+        `/storage/v1/object/document-files/${path}`,
+      ]);
+      expect(applyPrepared).toHaveBeenCalledWith({
+        requestTrace: input.requestTrace,
+        resetDay: input.resetDay,
+        documentBatchId: 'demo-document-test',
+        reset: true,
+      });
+    });
+
     it('never calls the database apply when Storage rejects the upload', async () => {
       const { client, fetch } = runWithStorageStatus(503);
       await expect(applyDemoWithDocument(client, input, true)).rejects.toThrow(

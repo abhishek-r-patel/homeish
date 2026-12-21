@@ -6,8 +6,50 @@ import {
   hasDatabase,
   newAuthUser,
 } from './support/database';
+import { applyPreparedResetWithClient } from '../../scripts/demo-reset-postgres.mjs';
 
 describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
+  it('orders tenant tables child-first and excludes views', async () => {
+    const database = await createTestDatabase();
+    try {
+      const tables = await database.asSuperuser(async (client) => {
+        await client.query(`
+          create table public.p61_reset_order_parent (
+            society_id uuid not null,
+            id uuid not null,
+            primary key (society_id, id)
+          );
+          create table public.p61_reset_order_child (
+            society_id uuid not null,
+            id uuid not null,
+            parent_id uuid not null,
+            primary key (society_id, id),
+            foreign key (society_id, parent_id)
+              references public.p61_reset_order_parent (society_id, id)
+          );
+          create view public.p61_reset_order_view as
+            select society_id from public.p61_reset_order_parent;
+        `);
+        const result = await client.query<{ tableName: string }>(
+          `select table_name as "tableName"
+           from private.demo_reset_table_order()`,
+        );
+        return result.rows.map((row) => row.tableName);
+      });
+
+      expect(tables.indexOf('p61_reset_order_child')).toBeGreaterThanOrEqual(0);
+      expect(tables.indexOf('p61_reset_order_parent')).toBeGreaterThanOrEqual(
+        0,
+      );
+      expect(tables.indexOf('p61_reset_order_child')).toBeLessThan(
+        tables.indexOf('p61_reset_order_parent'),
+      );
+      expect(tables).not.toContain('p61_reset_order_view');
+    } finally {
+      await database.drop();
+    }
+  });
+
   it('requires the uploaded brief before replacing the demo and keeps it on the normal download path', async () => {
     const database = await createTestDatabase();
     try {
@@ -64,7 +106,16 @@ describe.skipIf(!hasDatabase)('database P61 demo reset', () => {
         ),
       );
       expect((await readPending()).rows[0]?.result).toEqual([]);
-      await apply();
+      const directApply = () =>
+        database.asSuperuser((client) =>
+          applyPreparedResetWithClient(
+            client,
+            { resetDay: '2026-12-02', requestTrace: trace },
+            batchId,
+            async () => false,
+          ),
+        );
+      await directApply();
       const {
         rows: [version],
       } = await database.asSuperuser((client) =>

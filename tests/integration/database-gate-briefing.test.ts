@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { createTestDatabase, hasDatabase } from './support/database';
 import { createDeliveryCustodyFixture } from './support/delivery-custody';
 
+// A fixed IST morning keeps both arrivals inside the briefing's same-day window.
+const briefingAt = '2030-06-15T10:00:00+05:30';
+
 describe.skipIf(!hasDatabase)('database gate briefing', () => {
   it('hides names and pass codes unless the verified guard has named access', async () => {
     const database = await createTestDatabase();
@@ -21,9 +24,10 @@ describe.skipIf(!hasDatabase)('database gate briefing', () => {
              valid_from, valid_to, code
            ) values (
              $1, $2, $3, 'Synthetic Guest',
-             now() - interval '5 minutes', now() + interval '1 hour', '012345'
+             $4::timestamptz - interval '5 minutes',
+             $4::timestamptz + interval '1 hour', '012345'
            )`,
-          [result.societyId, result.residentId, result.unitId],
+          [result.societyId, result.residentId, result.unitId, briefingAt],
         );
         await client.query(
           `insert into public.delivery_pre_announcements (
@@ -31,28 +35,39 @@ describe.skipIf(!hasDatabase)('database gate briefing', () => {
              expected_from, expected_to, client_request_id
            ) values (
              $1, $2, $3, 'Synthetic Platform',
-             now() + interval '2 hours', now() + interval '3 hours',
+             $4::timestamptz + interval '2 hours',
+             $4::timestamptz + interval '3 hours',
              gen_random_uuid()
            )`,
-          [result.societyId, result.residentId, result.unitId],
+          [result.societyId, result.residentId, result.unitId, briefingAt],
         );
         return result;
       });
       const countsOnly = await database.asRole('service_role', null, (client) =>
         client.query<{ result: { arrivals: unknown[]; counts: object } }>(
           `select public.gate_shift_briefing(
-               $1, $2, $3, false, now()
+               $1, $2, $3, false, $4::timestamptz
              ) as result`,
-          [fixture.guardId, fixture.societyId, fixture.guardRosterId],
+          [
+            fixture.guardId,
+            fixture.societyId,
+            fixture.guardRosterId,
+            briefingAt,
+          ],
         ),
       );
       expect(countsOnly.rows[0]?.result.arrivals).toEqual([]);
       const named = await database.asRole('service_role', null, (client) =>
         client.query<{ result: { arrivals: { name: string }[] } }>(
           `select public.gate_shift_briefing(
-               $1, $2, $3, true, now()
+               $1, $2, $3, true, $4::timestamptz
              ) as result`,
-          [fixture.guardId, fixture.societyId, fixture.guardRosterId],
+          [
+            fixture.guardId,
+            fixture.societyId,
+            fixture.guardRosterId,
+            briefingAt,
+          ],
         ),
       );
       expect(
