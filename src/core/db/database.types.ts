@@ -4565,6 +4565,7 @@ export type Database = {
       };
       away_helper_requests: {
         Row: {
+          allow_expires_at: string | null;
           consumed_at: string | null;
           expires_at: string;
           guard_id: string;
@@ -4581,6 +4582,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          allow_expires_at?: string | null;
           consumed_at?: string | null;
           expires_at?: string;
           guard_id: string;
@@ -4596,6 +4598,7 @@ export type Database = {
           visit_id: string;
         };
         Update: {
+          allow_expires_at?: string | null;
           consumed_at?: string | null;
           expires_at?: string;
           guard_id?: string;
@@ -4650,43 +4653,83 @@ export type Database = {
       };
       away_invitations: {
         Row: {
+          client_request_id: string | null;
+          confirmed_at: string | null;
+          confirmed_by: string | null;
           created_at: string;
           created_by: string;
+          ends_at: string | null;
           expires_at: string;
           id: string;
+          invitation_kind: string;
+          period_id: string | null;
           recipient_membership_id: string | null;
           request_id: string;
+          schedule_id: string | null;
           society_id: string;
+          starts_at: string | null;
+          state_changed_at: string;
           status: string;
           token_hash: string;
-          visit_id: string;
+          unit_id: string | null;
+          version: number;
+          visit_id: string | null;
         };
         ComputedFields: never;
         Insert: {
+          client_request_id?: string | null;
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
           created_at?: string;
           created_by: string;
+          ends_at?: string | null;
           expires_at: string;
           id?: string;
+          invitation_kind?: string;
+          period_id?: string | null;
           recipient_membership_id?: string | null;
           request_id: string;
+          schedule_id?: string | null;
           society_id: string;
+          starts_at?: string | null;
+          state_changed_at?: string;
           status?: string;
           token_hash: string;
-          visit_id: string;
+          unit_id?: string | null;
+          version?: number;
+          visit_id?: string | null;
         };
         Update: {
+          client_request_id?: string | null;
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
           created_at?: string;
           created_by?: string;
+          ends_at?: string | null;
           expires_at?: string;
           id?: string;
+          invitation_kind?: string;
+          period_id?: string | null;
           recipient_membership_id?: string | null;
           request_id?: string;
+          schedule_id?: string | null;
           society_id?: string;
+          starts_at?: string | null;
+          state_changed_at?: string;
           status?: string;
           token_hash?: string;
-          visit_id?: string;
+          unit_id?: string | null;
+          version?: number;
+          visit_id?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'away_invitation_period_fkey';
+            columns: ['society_id', 'period_id'];
+            isOneToOne: false;
+            referencedRelation: 'away_periods';
+            referencedColumns: ['society_id', 'id'];
+          },
           {
             foreignKeyName: 'away_invitation_recipient_fkey';
             columns: ['society_id', 'recipient_membership_id'];
@@ -4695,11 +4738,32 @@ export type Database = {
             referencedColumns: ['society_id', 'id'];
           },
           {
+            foreignKeyName: 'away_invitation_schedule_fkey';
+            columns: ['society_id', 'schedule_id'];
+            isOneToOne: false;
+            referencedRelation: 'away_schedules';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'away_invitation_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
             foreignKeyName: 'away_invitation_visit_fkey';
             columns: ['society_id', 'visit_id'];
             isOneToOne: false;
             referencedRelation: 'away_visits';
             referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'away_invitations_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
           {
             foreignKeyName: 'away_invitations_created_by_fkey';
@@ -4717,6 +4781,7 @@ export type Database = {
           schedule_id: string;
           society_id: string;
           starts_at: string;
+          state_changed_at: string;
           status: string;
           unit_id: string;
           version: number;
@@ -4728,6 +4793,7 @@ export type Database = {
           schedule_id: string;
           society_id: string;
           starts_at: string;
+          state_changed_at?: string;
           status?: string;
           unit_id: string;
           version?: number;
@@ -4738,6 +4804,7 @@ export type Database = {
           schedule_id?: string;
           society_id?: string;
           starts_at?: string;
+          state_changed_at?: string;
           status?: string;
           unit_id?: string;
           version?: number;
@@ -4759,6 +4826,77 @@ export type Database = {
           },
         ];
       };
+      away_schedule_reviews: {
+        Row: {
+          client_request_id: string;
+          confirmed_nobody_home: boolean;
+          id: string;
+          periods: NonNullable<Json>;
+          preview_fingerprint: string;
+          request_id: string;
+          review_purpose: string;
+          reviewed_at: string;
+          reviewed_by: string;
+          schedule_id: string;
+          society_id: string;
+          source_versions: NonNullable<Json>;
+          unit_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_request_id: string;
+          confirmed_nobody_home: boolean;
+          id?: string;
+          periods: NonNullable<Json>;
+          preview_fingerprint: string;
+          request_id: string;
+          review_purpose: string;
+          reviewed_at?: string;
+          reviewed_by: string;
+          schedule_id: string;
+          society_id: string;
+          source_versions?: NonNullable<Json>;
+          unit_id: string;
+        };
+        Update: {
+          client_request_id?: string;
+          confirmed_nobody_home?: boolean;
+          id?: string;
+          periods?: NonNullable<Json>;
+          preview_fingerprint?: string;
+          request_id?: string;
+          review_purpose?: string;
+          reviewed_at?: string;
+          reviewed_by?: string;
+          schedule_id?: string;
+          society_id?: string;
+          source_versions?: NonNullable<Json>;
+          unit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'away_schedule_review_schedule_fkey';
+            columns: ['society_id', 'schedule_id'];
+            isOneToOne: false;
+            referencedRelation: 'away_schedules';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'away_schedule_review_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'away_schedule_reviews_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       away_schedules: {
         Row: {
           cancelled_at: string | null;
@@ -4766,6 +4904,7 @@ export type Database = {
           client_request_id: string;
           created_at: string;
           created_by: string;
+          drafted_at: string | null;
           ended_at: string | null;
           id: string;
           original_membership_ids: string[];
@@ -4783,6 +4922,7 @@ export type Database = {
           client_request_id: string;
           created_at?: string;
           created_by: string;
+          drafted_at?: string | null;
           ended_at?: string | null;
           id?: string;
           original_membership_ids: string[];
@@ -4799,6 +4939,7 @@ export type Database = {
           client_request_id?: string;
           created_at?: string;
           created_by?: string;
+          drafted_at?: string | null;
           ended_at?: string | null;
           id?: string;
           original_membership_ids?: string[];
@@ -4883,12 +5024,92 @@ export type Database = {
           },
         ];
       };
+      away_source_decisions: {
+        Row: {
+          active: boolean;
+          client_request_id: string;
+          created_at: string;
+          decision: string;
+          ends_at: string;
+          id: string;
+          request_id: string;
+          reviewed_by: string;
+          schedule_id: string;
+          society_id: string;
+          source_id: string | null;
+          source_kind: string;
+          starts_at: string;
+          unit_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          client_request_id: string;
+          created_at?: string;
+          decision: string;
+          ends_at: string;
+          id?: string;
+          request_id: string;
+          reviewed_by: string;
+          schedule_id: string;
+          society_id: string;
+          source_id?: string | null;
+          source_kind: string;
+          starts_at: string;
+          unit_id: string;
+          version?: number;
+        };
+        Update: {
+          active?: boolean;
+          client_request_id?: string;
+          created_at?: string;
+          decision?: string;
+          ends_at?: string;
+          id?: string;
+          request_id?: string;
+          reviewed_by?: string;
+          schedule_id?: string;
+          society_id?: string;
+          source_id?: string | null;
+          source_kind?: string;
+          starts_at?: string;
+          unit_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'away_source_decision_schedule_fkey';
+            columns: ['society_id', 'schedule_id'];
+            isOneToOne: false;
+            referencedRelation: 'away_schedules';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'away_source_decision_unit_fkey';
+            columns: ['society_id', 'unit_id'];
+            isOneToOne: false;
+            referencedRelation: 'units';
+            referencedColumns: ['society_id', 'id'];
+          },
+          {
+            foreignKeyName: 'away_source_decisions_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       away_visits: {
         Row: {
+          agreement_confirmed: boolean;
+          batch_client_request_id: string | null;
           client_request_id: string;
           consumed_at: string | null;
           created_at: string;
           created_by: string;
+          early_minutes: number;
           ends_at: string;
           id: string;
           period_id: string;
@@ -4910,10 +5131,13 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          agreement_confirmed?: boolean;
+          batch_client_request_id?: string | null;
           client_request_id: string;
           consumed_at?: string | null;
           created_at?: string;
           created_by: string;
+          early_minutes?: number;
           ends_at: string;
           id?: string;
           period_id: string;
@@ -4934,10 +5158,13 @@ export type Database = {
           visit_kind: string;
         };
         Update: {
+          agreement_confirmed?: boolean;
+          batch_client_request_id?: string | null;
           client_request_id?: string;
           consumed_at?: string | null;
           created_at?: string;
           created_by?: string;
+          early_minutes?: number;
           ends_at?: string;
           id?: string;
           period_id?: string;
@@ -40875,6 +41102,70 @@ export type Database = {
         Args: { p_period_key: string; p_request_id: string };
         Returns: Json;
       };
+      away_delivery_decide: {
+        Args: {
+          p_decision: string;
+          p_entry_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: {
+          client_request_id: string;
+          collected_at: string | null;
+          collected_by: string | null;
+          collected_choice: string | null;
+          collector_name: string | null;
+          company: string;
+          created_at: string;
+          created_by: string;
+          current_desk_id: string | null;
+          current_shelf_id: string | null;
+          custody_format_version: number | null;
+          custody_version: number;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_source: string | null;
+          delivery_person: string | null;
+          delivery_type: string;
+          handled_by_guard_id: string;
+          helper_window_ends_at: string | null;
+          id: string;
+          override_reason: string | null;
+          photo_path: string | null;
+          physical_reference: string | null;
+          received_at: string | null;
+          received_condition: string | null;
+          receiving_guard_id: string | null;
+          refusal_reason: string | null;
+          reminder_sent_at: string | null;
+          respond_by: string | null;
+          society_id: string;
+          status: string;
+          unit_id: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'delivery_entries';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      away_flat_return: {
+        Args: {
+          p_preview_fingerprint: string;
+          p_request_id: string;
+          p_skip_future: boolean;
+          p_society_id: string;
+          p_unit_id: string;
+        };
+        Returns: undefined;
+      };
+      away_flat_return_review: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
       away_helper_request_once: {
         Args: {
           p_guard_id: string;
@@ -40910,9 +41201,65 @@ export type Database = {
         };
         Returns: string;
       };
+      away_neighbour_invitation_claim: {
+        Args: {
+          p_request_id: string;
+          p_society_id: string;
+          p_token_hash: string;
+        };
+        Returns: string;
+      };
+      away_neighbour_invitation_confirm: {
+        Args: {
+          p_expected_version: number;
+          p_invitation_id: string;
+          p_request_id: string;
+          p_society_id: string;
+        };
+        Returns: string;
+      };
+      away_neighbour_invitation_issue: {
+        Args: {
+          p_client_request_id: string;
+          p_ends_at: string;
+          p_period_id: string;
+          p_request_id: string;
+          p_schedule_id: string;
+          p_society_id: string;
+          p_starts_at: string;
+          p_token_hash: string;
+        };
+        Returns: string;
+      };
+      away_neighbour_invitations_get: {
+        Args: { p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
       away_pending_requests_get: {
         Args: { p_society_id: string };
         Returns: Json;
+      };
+      away_schedule_edit_review: {
+        Args: {
+          p_period_ids: string[];
+          p_periods: Json;
+          p_schedule_id: string;
+          p_society_id: string;
+        };
+        Returns: Json;
+      };
+      away_schedule_edit_reviewed: {
+        Args: {
+          p_client_request_id: string;
+          p_expected_version: number;
+          p_period_ids: string[];
+          p_periods: Json;
+          p_preview_fingerprint: string;
+          p_request_id: string;
+          p_schedule_id: string;
+          p_society_id: string;
+        };
+        Returns: undefined;
       };
       away_schedule_return: {
         Args: {
@@ -40924,6 +41271,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      away_schedule_review: {
+        Args: { p_periods: Json; p_society_id: string; p_unit_id: string };
+        Returns: Json;
+      };
       away_schedule_save: {
         Args: {
           p_client_request_id: string;
@@ -40931,6 +41282,21 @@ export type Database = {
           p_repeat_kind: string;
           p_request_id: string;
           p_society_id: string;
+          p_unit_id: string;
+        };
+        Returns: string;
+      };
+      away_schedule_save_reviewed: {
+        Args: {
+          p_client_request_id: string;
+          p_nobody_home_confirmed: boolean;
+          p_periods: Json;
+          p_preview_fingerprint: string;
+          p_repeat_kind: string;
+          p_request_id: string;
+          p_review_purpose: string;
+          p_society_id: string;
+          p_source_decisions?: Json;
           p_unit_id: string;
         };
         Returns: string;
@@ -40948,6 +41314,20 @@ export type Database = {
           p_society_id: string;
         };
         Returns: number;
+      };
+      away_visit_batch_save: {
+        Args: {
+          p_batch_client_request_id: string;
+          p_preapproval_id: string;
+          p_request_id: string;
+          p_schedule_id: string;
+          p_society_id: string;
+          p_target_membership_id: string;
+          p_target_staff_id: string;
+          p_visit_kind: string;
+          p_windows: Json;
+        };
+        Returns: Json;
       };
       away_visit_candidates_get: {
         Args: { p_society_id: string; p_unit_id: string };
@@ -40983,6 +41363,7 @@ export type Database = {
       };
       away_visit_save: {
         Args: {
+          p_agreement_confirmed?: boolean;
           p_client_request_id: string;
           p_ends_at: string;
           p_period_id: string;
