@@ -206,10 +206,9 @@ logins and Storage objects are removed. If physical Storage deletion fails after
 the transaction commits, `resume-files` retries the durable queue. Do not use
 this transition for `homeish-demo` or live.
 
-Current beta seed: Green Meadows Residency has 50 flats and 27 enabled
-modules; Gulmohar Apartments has 30 flats and 6 enabled modules. The fixed
-demo account set contains 114 reserved profiles/Auth users. The initial
-cleanup completed once and will refuse a second run.
+The initial cleanup completed once and will refuse a second run. For the
+current seed, expected flat counts and release checks, see the
+[standard release sequence](./DEPLOYMENT.md#22-standard-release-sequence).
 
 - **Where the demo lives.**
   - The beta demo uses the demo-labelled societies in `homeish-testdb` and is
