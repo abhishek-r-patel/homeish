@@ -6,7 +6,7 @@ Use synthetic data only. Record each step as Pass, Fail (with the reference ID
 or a screenshot) or Not run. Hosted six-role Auth smoke and the Admin/Resident
 entry smoke pass; the full owner UAT remains open.
 
-[P69–P80 are on beta/TestDB](./IMPLEMENTATION_PLAN.md#overview-connected), not on production. P67 acceptance does not cover these additions. P81–P86 and P88–P89 are verified locally; P87 still has [outstanding workflows and checks](./IMPLEMENTATION_PLAN.md#completion). Do not start owner beta walkthroughs until separately hosted.
+[P69–P80 are on beta/TestDB](./IMPLEMENTATION_PLAN.md#overview-connected), not on production. P67 acceptance does not cover these additions. P81–P89 are verified locally; no connected workflow completion row remains open. Do not start owner beta walkthroughs until separately hosted.
 
 ## Future connected workflows
 
@@ -31,7 +31,7 @@ entry smoke pass; the full owner UAT remains open.
 | P89.1a–1f | With Directory off, declare adulthood in Profile. Self-confirm residence at A-101; check notices, challenge and resolve. July evidence verified in December allows July onward; without it only from confirmation. B-202's tenant blocks owner-resident access, not Off-site status. |
 | P88       | Compare a protected flat, verified vacancy and an unregistered household. Check one hidden row, no search or vehicle disclosure, immediate protection and a paused removal during an objection.                                                                                      |
 | P89       | Deny a helper at A and admit at B. Check each flat sees only its outcome. Delegate sharing to an off-site owner without browsing rights, then withdraw during a read. Resolution of an owner dispute must not revive a share.                                                        |
-| P87       | Check one-use helper admission, then return early during overlapping trips. Confirm the next repeat, revoked exceptions, continued checkout and no travel details in gate history.                                                                                                   |
+| P87       | Review 45 + 45 touching days, then require a separate extension for day 91. Edit one or all future dates, claim a private neighbour invitation without seeing hours, and confirm a Keep/Block pass plus Wait/Return delivery. Return all active plans and check no permission revives after module re-enable. |
 | P87–P89   | Share with the only declared adult. A continuing adult declares later and can revoke. Withdraw the recipient's declaration and check adult-only listing, earlier access and caretaker permissions stop. Re-declaration restores no grants.                                           |
 
 ## Connected workflows: owner walkthrough on beta

@@ -1203,7 +1203,7 @@ New customer support tickets start only in the signed-in Homeish app. The public
 
 ### Connected workflows: beta availability and proposed extensions
 
-P69–P80 are on beta/TestDB, not released to `main` or production. Society activation, signed-in checks and owner acceptance are separate. P81–P86 and P88–P89 are verified locally, not hosted; P87 retains its pending completion slice. The [completion handoff](./IMPLEMENTATION_PLAN.md#completion) distinguishes missing behaviour from missing evidence. Planning or local verification does not confer hosted or payment authority.
+P69–P80 are on beta/TestDB, not released to `main` or production. Society activation, signed-in checks and owner acceptance are separate. P81–P89 are verified locally, not hosted; connected completion has no pending slice. The [completion handoff](./IMPLEMENTATION_PLAN.md#completion) distinguishes missing behaviour from missing evidence. Planning or local verification does not confer hosted or payment authority.
 
 <a id="prd-important-communications"></a>
 
@@ -2469,7 +2469,7 @@ Choose whole batch (all remaining dates must fit) or drop-in. Optional one trial
 
 **<a id="d-127"></a>D-127 — Optional browser alerts (Approved 2026-12-19).** **Replaces:** [D-98: Competitor quick wins](#d-98) only where “phone push” also implied existing Web Push. Keep optional Web Push on supported browsers, including supported iPhones after home-screen installation. Delivery is best effort, subject to device permission and existing topic and audience rules. The inbox remains available without push. Demo restrictions and D-41's in-app/Realtime-only SOS delivery are unchanged. Native-app push infrastructure and additional providers remain deferred. No new channel or provider is authorised.
 
-**<a id="d-128"></a>D-128 — [P87 Away Mode](./IMPLEMENTATION_PLAN.md#p87) (local build, completion pending; not hosted, 2026-12-19).** Plan one temporary rule for an empty flat covering helpers, visitors and deliveries, including recurring absences and named temporary caretakers. This is separate from [P71](#d-110). Scheduling does not confer visitor approval or another resident's rights.
+**<a id="d-128"></a>D-128 — [P87 Away Mode](./IMPLEMENTATION_PLAN.md#p87) (verified locally; not hosted or owner-accepted).** Plan one temporary rule for an empty flat covering helpers, visitors and deliveries, including recurring absences and named temporary caretakers. This is separate from [P71](#d-110). Scheduling does not confer visitor approval or another resident's rights.
 
 **Household control.** Any active resident of that flat may confirm nobody will be home, schedule or start now, change, cancel or return early. Notify all active household members. Use exact society-local times and a required end. Preview hand-picked, weekly, alternate-week and monthly dates (day number, ordinal weekday or weekend) up to one year ahead. Show skipped dates such as 31 April, never shift them. No automatic renewal. Edit one or all future trips without rewriting history.
 
