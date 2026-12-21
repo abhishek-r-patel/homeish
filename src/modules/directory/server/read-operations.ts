@@ -17,6 +17,7 @@ import {
   directoryProtectionSchema,
   directoryVehicleSettingSchema,
   directoryOccupancySchema,
+  directoryVisibilityPreviewSchema,
 } from '../schemas/validation';
 import {
   directoryEmergencyContactPageSchema,
@@ -69,6 +70,22 @@ export async function getDirectoryProtections() {
     { p_society_id: societyId },
     z.array(directoryProtectionSchema),
     'Could not load Directory protections.',
+  );
+}
+
+export async function getDirectoryVisibilityPreview(unitId: unknown) {
+  const { context, societyId } = await getDirectoryContext(
+    'directory:manage_household',
+  );
+  return callModuleRpc(
+    context,
+    'directory_visibility_preview',
+    {
+      p_society_id: societyId,
+      p_unit_id: parseModuleInput(z.uuid(), unitId),
+    },
+    directoryVisibilityPreviewSchema,
+    'Could not load the neighbour Directory preview.',
   );
 }
 

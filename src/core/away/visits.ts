@@ -9,6 +9,7 @@ import {
   awayInvitationInputSchema,
   awayVisitInputSchema,
   awayVisitRespondInputSchema,
+  awayVisitPrivacyConfirmInputSchema,
   awayVisitRevokeInputSchema,
   awayVisitSchema,
   awayVisitCandidatesSchema,
@@ -94,6 +95,29 @@ export async function respondAwayVisit(input: unknown, requestId: string) {
     },
     z.null(),
     'The visit reply changed.',
+  );
+}
+
+export async function confirmAwayVisitPrivacy(
+  input: unknown,
+  requestId: string,
+) {
+  const access = await awayContext('away:own', requestId, true);
+  const confirmation = parseModuleInput(
+    awayVisitPrivacyConfirmInputSchema,
+    input,
+  );
+  await callModuleRpc(
+    access.context,
+    'away_visit_privacy_confirm',
+    {
+      p_society_id: access.societyId,
+      p_visit_id: confirmation.visitId,
+      p_expected_version: confirmation.expectedVersion,
+      p_request_id: access.context.requestId,
+    },
+    z.null(),
+    'The private neighbour confirmation changed.',
   );
 }
 

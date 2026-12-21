@@ -77,6 +77,44 @@ export const directoryProtectionRenewInputSchema = z
   })
   .strict();
 
+export const directoryVisibilityRestoreInputSchema = z
+  .object({
+    unitId: uuid,
+    protectionIds: z.array(uuid).min(1).max(10),
+    previewFingerprint: z.string().regex(/^[0-9a-f]{32}$/),
+    clientRequestId: uuid,
+  })
+  .strict()
+  .refine(
+    ({ protectionIds }) => new Set(protectionIds).size === protectionIds.length,
+    'Choose each protected field only once.',
+  );
+
+export const directoryVisibilityPreviewSchema = z
+  .object({
+    unitId: uuid,
+    unitNumber: z.string(),
+    flat: directoryFlatSchema,
+    contacts: z.literal('Not shared'),
+    vehicles: z.array(
+      z.object({
+        registrationNumber: z.string(),
+        vehicleType: z.enum(['car', 'two_wheeler', 'other']),
+      }),
+    ),
+    protections: z.array(
+      z.object({
+        id: uuid,
+        scopeKind: z.enum(['identity', 'relationship', 'vehicle']),
+        reviewOn: z.iso.date(),
+        canRestore: z.boolean(),
+      }),
+    ),
+    occupancyStale: z.boolean(),
+    fingerprint: z.string().regex(/^[0-9a-f]{32}$/),
+  })
+  .strict();
+
 export const directoryOccupancyInputSchema = z
   .object({
     unitId: uuid,
@@ -235,6 +273,9 @@ export const directoryEmergencyContactIdInputSchema = z
 export type DirectoryResident = z.infer<typeof directoryResidentSchema>;
 export type DirectoryFlat = z.infer<typeof directoryFlatSchema>;
 export type DirectoryProtection = z.infer<typeof directoryProtectionSchema>;
+export type DirectoryVisibilityPreview = z.infer<
+  typeof directoryVisibilityPreviewSchema
+>;
 export type DirectoryVisibility = z.infer<typeof directoryVisibilitySchema>;
 export type DirectoryHousehold = z.infer<typeof directoryHouseholdSchema>;
 export type DirectoryPage<T> = {

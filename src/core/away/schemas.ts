@@ -99,6 +99,7 @@ export const awayVisitSchema = z
       'revoked',
       'expired',
     ]),
+    privacyConfirmationRequired: z.boolean(),
     version: version.refine((value) => value > 0),
   })
   .strict();
@@ -157,6 +158,13 @@ export const awayVisitRespondInputSchema = z
     visitId: uuid,
     accept: z.boolean(),
     expectedVersion: version.refine((value) => value > 0),
+  })
+  .strict();
+
+export const awayVisitPrivacyConfirmInputSchema = z
+  .object({
+    visitId: uuid,
+    expectedVersion: version,
   })
   .strict();
 

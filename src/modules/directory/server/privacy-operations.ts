@@ -12,6 +12,7 @@ import {
   directoryOccupancyInputSchema,
   directoryVehicleSettingSchema,
   directoryProtectionRenewInputSchema,
+  directoryVisibilityRestoreInputSchema,
 } from '../schemas/validation';
 import { getDirectoryContext } from './operation-context';
 
@@ -163,5 +164,31 @@ export async function renewDirectoryProtection(
     },
     z.null(),
     'The annual Directory protection review changed.',
+  );
+}
+
+export async function restoreDirectoryVisibility(
+  input: unknown,
+  requestId: string,
+) {
+  const { context, societyId } = await getDirectoryContext(
+    'directory:manage_household',
+    true,
+    requestId,
+  );
+  const values = parseModuleInput(directoryVisibilityRestoreInputSchema, input);
+  await callModuleRpc(
+    context,
+    'directory_visibility_restore',
+    {
+      p_society_id: societyId,
+      p_unit_id: values.unitId,
+      p_protection_ids: values.protectionIds,
+      p_preview_fingerprint: values.previewFingerprint,
+      p_client_request_id: values.clientRequestId,
+      p_request_id: context.requestId,
+    },
+    z.null(),
+    'The selected Directory fields were not restored. Refresh the neighbour preview.',
   );
 }
