@@ -98,7 +98,7 @@ when every shard passes.
    Core ownership or occupancy write.
 
    **P81–P89 are not hosted.** P81–P86 local verification is complete;
-   P89, P88 and P87 completion remains. Earlier focused passes are not a release gate.
+   P88 and P89 are verified locally. Only P87 completion remains; earlier focused passes are not a release gate.
    Reproduce the [reported shared checks](./IMPLEMENTATION_PLAN.md#completion)
    on disposable PostgreSQL, complete affected workflows and record the
    [phase exit checks](./IMPLEMENTATION_PLAN.md#completion-close). Do not

@@ -1203,7 +1203,7 @@ New customer support tickets start only in the signed-in Homeish app. The public
 
 ### Connected workflows: beta availability and proposed extensions
 
-P69–P80 are on beta/TestDB, not released to `main` or production. Society activation, signed-in checks and owner acceptance are separate. P81–P86 and P89 are verified locally, not hosted; P88 and P87 retain pending completion slices. The [completion handoff](./IMPLEMENTATION_PLAN.md#completion) distinguishes missing behaviour from missing evidence. Planning or local verification does not confer hosted or payment authority.
+P69–P80 are on beta/TestDB, not released to `main` or production. Society activation, signed-in checks and owner acceptance are separate. P81–P86 and P88–P89 are verified locally, not hosted; P87 retains its pending completion slice. The [completion handoff](./IMPLEMENTATION_PLAN.md#completion) distinguishes missing behaviour from missing evidence. Planning or local verification does not confer hosted or payment authority.
 
 <a id="prd-important-communications"></a>
 
@@ -2501,7 +2501,7 @@ Choose whole batch (all remaining dates must fit) or drop-in. Optional one trial
 
 **Cleanup.** Remove private dates, invitations and exceptions 30 days after each trip ends or is cancelled. Warn before deleting unreconfirmed drafts after 30 days. Keep minimal action evidence one year, not a travel history. Existing gate records retain their own rules.
 
-**<a id="d-129"></a>D-129 — [P88 Society directory privacy](./IMPLEMENTATION_PLAN.md#p88) (local build, completion pending; not hosted).** Changes DIR-2, DIR-3, DIR-6, D-46 and D-47 on rollout; existing hosted rules still apply. Within the society show every active residential flat number and eligible adult names with Owner, Tenant or Family member labels by default. List verified non-resident owners separately, never as occupants. No children, family ties beyond those labels, Away details or caretaker assignments. Show unaffected people normally and one `***` row per flat for all protected identities, without counts or labels. For a protected relationship alone show the name with `***` in the relationship field. Never infer vacancy from missing names.
+**<a id="d-129"></a>D-129 — [P88 Society directory privacy](./IMPLEMENTATION_PLAN.md#p88) (verified locally; not hosted or owner-accepted).** Changes DIR-2, DIR-3, DIR-6, D-46 and D-47 on rollout; existing hosted rules still apply. Within the society show every active residential flat number and eligible adult names with Owner, Tenant or Family member labels by default. List verified non-resident owners separately, never as occupants. No children, family ties beyond those labels, Away details or caretaker assignments. Show unaffected people normally and one `***` row per flat for all protected identities, without counts or labels. For a protected relationship alone show the name with `***` in the relationship field. Never infer vacancy from missing names.
 
 **Occupancy labels.** Show Vacant only after explicit admin confirmation that nobody lives there. Clear immediately on contradictory occupancy evidence. Show Occupied · not registered for confirmed occupancy with no registered occupants, Occupied · no public listing for registered occupants without publishable names, and Not verified for unresolved or conflicting records. Protected identities use `***` rather than disclosing the reason. A non-resident owner is separate. A locked door, CORE-31 follow-up, absent registration or Away schedule never proves vacancy. No change to billing or access.
 
