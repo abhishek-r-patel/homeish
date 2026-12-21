@@ -1,12 +1,12 @@
-// Verify uncertain TestDB resets preserve their lock and result history.
+// Verify uncertain hosted resets preserve their lock and result history.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   applyDemoWithDocument: vi.fn(),
   createDemoDocumentClient: vi.fn(),
   applyPreparedResetWithClient: vi.fn(),
-  createTestDbResetClient: vi.fn(),
-  hasCommittedTestDbReset: vi.fn(),
+  createHostedResetClient: vi.fn(),
+  hasCommittedHostedReset: vi.fn(),
 }));
 
 vi.mock('../../src/core/privileged/demo-document.mjs', () => ({
@@ -17,8 +17,8 @@ vi.mock('../../src/core/privileged/demo-document.mjs', () => ({
 
 vi.mock('../../scripts/demo-reset-postgres.mjs', () => ({
   applyPreparedResetWithClient: mocks.applyPreparedResetWithClient,
-  createTestDbResetClient: mocks.createTestDbResetClient,
-  hasCommittedTestDbReset: mocks.hasCommittedTestDbReset,
+  createHostedResetClient: mocks.createHostedResetClient,
+  hasCommittedHostedReset: mocks.hasCommittedHostedReset,
   DemoResetOutcomeUnknownError: class extends Error {},
   DemoResetPostgresError: class extends Error {},
 }));
@@ -67,11 +67,11 @@ function createApiClient(lockError: { message: string } | null = null) {
 
 afterEach(() => vi.resetAllMocks());
 
-describe('TestDB reset outcome handling', () => {
+describe('hosted reset outcome handling', () => {
   it('keeps the lock and does not record failure when commit status is unknown', async () => {
     const { apiClient, rpc } = createApiClient();
     mocks.createDemoDocumentClient.mockReturnValue(apiClient);
-    mocks.hasCommittedTestDbReset.mockResolvedValue(false);
+    mocks.hasCommittedHostedReset.mockResolvedValue(false);
     mocks.applyDemoWithDocument.mockRejectedValue(
       new DemoResetOutcomeUnknownError('outcome unknown'),
     );
@@ -94,7 +94,7 @@ describe('TestDB reset outcome handling', () => {
       message: 'another reset is running',
     });
     mocks.createDemoDocumentClient.mockReturnValue(apiClient);
-    mocks.hasCommittedTestDbReset.mockResolvedValue(false);
+    mocks.hasCommittedHostedReset.mockResolvedValue(false);
 
     await expect(applyDemoReset(target, input, environment)).rejects.toThrow(
       'Demo reset lock failed',
@@ -112,10 +112,10 @@ describe('TestDB reset outcome handling', () => {
   it('blocks reuse of a trace that already has a committed reset audit', async () => {
     const { apiClient, rpc } = createApiClient();
     mocks.createDemoDocumentClient.mockReturnValue(apiClient);
-    mocks.hasCommittedTestDbReset.mockResolvedValue(true);
+    mocks.hasCommittedHostedReset.mockResolvedValue(true);
 
     await expect(applyDemoReset(target, input, environment)).rejects.toThrow(
-      'already has a committed TestDB reset',
+      'already has a committed homeish-testdb reset',
     );
     expect(rpc).not.toHaveBeenCalledWith(
       'demo_reset_lock_acquire',

@@ -230,7 +230,13 @@ cleanup completed once and will refuse a second run.
   `node scripts/demo-reset.mjs` through an allowed environment profile. The
   command is a dry run by default; add `--apply` only after reviewing the named
   target and reset date. Local and testdb are accepted. Hosted demo requires
-  `--confirm-demo`. Live and unknown databases are refused.
+  `--confirm-demo`. Live and unknown databases are refused. For testdb and the
+  hosted demo the command applies the reset through one direct PostgreSQL
+  transaction (pinned CA, project-matched database URL) with a 5-minute
+  statement limit; a timeout rolls back and keeps the old data. On networks that
+  inspect secure traffic, run it as `node --use-system-ca scripts/demo-reset.mjs`.
+  The scheduled `/api/jobs/demo-reset` call still uses the database function
+  route and its shorter limit.
 - **What a reset does.** It deletes every demo society's records and files,
   including normally permanent ones (DATABASE DBD-6), and signs out all demo
   sessions. It then rebuilds both societies with dates counted from the reset

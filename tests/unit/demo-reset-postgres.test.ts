@@ -1,11 +1,11 @@
-// Verify the TestDB-only transaction guard and ambiguous-commit handling.
+// Verify the hosted demo transaction guard and ambiguous-commit handling.
 import { describe, expect, it, vi } from 'vitest';
 import {
   applyPreparedResetWithClient,
   DemoResetOutcomeUnknownError,
   DemoResetPostgresError,
   hasCommittedResetWithClient,
-  testDbResetConnectionOptions,
+  hostedResetConnectionOptions,
 } from '../../scripts/demo-reset-postgres.mjs';
 
 const certificate = `-----BEGIN CERTIFICATE-----
@@ -46,9 +46,9 @@ function createClient(
   };
 }
 
-describe('TestDB reset connection guard', () => {
+describe('hosted reset connection guard', () => {
   it('pins the API and session-mode database target and verifies the CA', () => {
-    const options = testDbResetConnectionOptions(
+    const options = hostedResetConnectionOptions(
       apiUrl,
       databaseUrl,
       certificate,
@@ -73,6 +73,11 @@ describe('TestDB reset connection guard', () => {
       databaseUrl,
     ],
     [
+      'demo API with the TestDB database',
+      'https://iauusmylbymplqtheinp.supabase.co',
+      databaseUrl,
+    ],
+    [
       'database project mismatch',
       apiUrl,
       'postgresql://postgres.otherref:password@aws-0-ap-south-1.pooler.supabase.com:5432/postgres',
@@ -84,10 +89,10 @@ describe('TestDB reset connection guard', () => {
     ],
   ])('refuses %s without exposing credentials', (_name, api, database) => {
     expect(() =>
-      testDbResetConnectionOptions(api, database, certificate),
+      hostedResetConnectionOptions(api, database, certificate),
     ).toThrow(DemoResetPostgresError);
     try {
-      testDbResetConnectionOptions(api, database, certificate);
+      hostedResetConnectionOptions(api, database, certificate);
     } catch (error) {
       if (error instanceof Error) {
         expect(error.message).not.toContain('synthetic-password');
@@ -96,12 +101,21 @@ describe('TestDB reset connection guard', () => {
     }
   });
 
+  it('pins the homeish-demo session pooler when the API is the demo project', () => {
+    const options = hostedResetConnectionOptions(
+      'https://iauusmylbymplqtheinp.supabase.co',
+      databaseUrl.replaceAll('oqyagsabodaueghtrocv', 'iauusmylbymplqtheinp'),
+      certificate,
+    );
+    expect(options.user).toBe('postgres.iauusmylbymplqtheinp');
+  });
+
   it('refuses missing, invalid or weakened TLS settings', () => {
-    expect(() => testDbResetConnectionOptions(apiUrl, databaseUrl, '')).toThrow(
+    expect(() => hostedResetConnectionOptions(apiUrl, databaseUrl, '')).toThrow(
       'CA certificate is required',
     );
     expect(() =>
-      testDbResetConnectionOptions(
+      hostedResetConnectionOptions(
         apiUrl,
         databaseUrl.replace('sslmode=verify-full', 'sslmode=require'),
         certificate,
@@ -112,7 +126,7 @@ describe('TestDB reset connection guard', () => {
   it('refuses libpq query parameters that could override the pinned target', () => {
     for (const override of ['host=localhost', 'port=6543', 'user=postgres']) {
       expect(() =>
-        testDbResetConnectionOptions(
+        hostedResetConnectionOptions(
           apiUrl,
           `${databaseUrl}&${override}`,
           certificate,
@@ -122,7 +136,7 @@ describe('TestDB reset connection guard', () => {
   });
 });
 
-describe('TestDB reset transaction', () => {
+describe('hosted reset transaction', () => {
   it('checks prior commits by parameterized trace on the privileged database connection', async () => {
     const client = createClient(async () => ({
       rows: [{ committed: true }],
@@ -163,7 +177,7 @@ describe('TestDB reset transaction', () => {
       'SELECT public.demo_apply_prepared($1, $2, $3, true) AS result',
       'COMMIT',
     ]);
-    expect(client.query.mock.calls[2]?.[1]).toEqual(['120s']);
+    expect(client.query.mock.calls[2]?.[1]).toEqual(['300s']);
     expect(client.query.mock.calls[3]?.[1]).toEqual([
       JSON.stringify({ role: 'service_role' }),
     ]);

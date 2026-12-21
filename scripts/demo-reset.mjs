@@ -14,8 +14,8 @@ import {
 } from './demo-seed.mjs';
 import {
   applyPreparedResetWithClient,
-  createTestDbResetClient,
-  hasCommittedTestDbReset,
+  createHostedResetClient,
+  hasCommittedHostedReset,
   DemoResetOutcomeUnknownError,
   DemoResetPostgresError,
 } from './demo-reset-postgres.mjs';
@@ -79,9 +79,9 @@ export async function applyDemoReset(target, input, environment = process.env) {
   if (!serviceRoleKey) {
     throw new DemoSeedError('SUPABASE_SERVICE_ROLE_KEY is not set.');
   }
-  if (target.kind === 'testdb') {
+  if (target.kind !== 'local') {
     if (
-      await hasCommittedTestDbReset(
+      await hasCommittedHostedReset(
         target.url.origin,
         environment.SUPABASE_DB_URL,
         environment.SUPABASE_DB_CA_CERT,
@@ -89,7 +89,7 @@ export async function applyDemoReset(target, input, environment = process.env) {
       )
     ) {
       throw new DemoSeedError(
-        'This request trace already has a committed TestDB reset. Check its result and use a new trace for another reset.',
+        `This request trace already has a committed ${target.label} reset. Check its result and use a new trace for another reset.`,
       );
     }
   }
@@ -122,9 +122,9 @@ export async function applyDemoReset(target, input, environment = process.env) {
       client,
       input,
       true,
-      target.kind === 'testdb'
+      target.kind !== 'local'
         ? async ({ requestTrace, resetDay, documentBatchId }) => {
-            const database = createTestDbResetClient(
+            const database = createHostedResetClient(
               target.url.origin,
               environment.SUPABASE_DB_URL,
               environment.SUPABASE_DB_CA_CERT,
@@ -138,7 +138,7 @@ export async function applyDemoReset(target, input, environment = process.env) {
                 { requestTrace, resetDay },
                 documentBatchId,
                 (trace) =>
-                  hasCommittedTestDbReset(
+                  hasCommittedHostedReset(
                     target.url.origin,
                     environment.SUPABASE_DB_URL,
                     environment.SUPABASE_DB_CA_CERT,
@@ -150,7 +150,7 @@ export async function applyDemoReset(target, input, environment = process.env) {
                 error instanceof DemoResetPostgresError
                   ? error
                   : new DemoResetPostgresError(
-                      'The TestDB PostgreSQL reset connection failed.',
+                      `The ${target.label} PostgreSQL reset connection failed.`,
                       { cause: error },
                     );
             }
@@ -158,7 +158,7 @@ export async function applyDemoReset(target, input, environment = process.env) {
               await database.end();
             } catch {
               console.warn(
-                'The TestDB PostgreSQL connection did not close cleanly; check the reset outcome before retrying.',
+                `The ${target.label} PostgreSQL connection did not close cleanly; check the reset outcome before retrying.`,
               );
             }
             if (operationError) throw operationError;

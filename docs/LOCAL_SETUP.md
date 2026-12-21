@@ -37,9 +37,10 @@ the repository root. The local `certificates` folder is ignored by Git.
 Store only public CA certificates there, never private keys or passwords.
 
 The TestDB profile runner automatically loads this named file for integrity
-checks, developer-account tooling, fresh installs and TestDB backups. It
-checks that the certificate is a valid, unexpired CA and that the database
-URL targets TestDB. The file takes precedence over `SUPABASE_DB_CA_CERT`,
+checks, developer-account tooling, fresh installs, demo resets and TestDB backups.
+The demo profile loads `certificates\supabase-homeish-demo.crt` the same way.
+It checks that the certificate is a valid, unexpired CA and that the database
+URL targets that profile's project. The file takes precedence over `SUPABASE_DB_CA_CERT`,
 so there is no need to paste certificate text into `.env.testdb.local`.
 If the file is absent, an existing `SUPABASE_DB_CA_CERT` value remains
 supported and is validated. Missing or invalid certificates stop these
@@ -58,7 +59,7 @@ or grant approval for hosted changes.
 | `homeish-demo`   | `iauusmylbymplqtheinp` | Synthetic showcase data only; public demo (P61)                    | Active                                                                                    |
 | `homeish-live`   | `yhwadldjeyirkgbmoctb` | All onboarded societies — real data; changes only via CI           | Active                                                                                    |
 
-All are in South Asia (Mumbai). If active-project rotation is needed, resume a paused project before 14 Dec 2027 (AD-14). Demo-profile database commands need Supabase's root certificate; pass `--ca-cert certificates\supabase-homeish-testdb.crt` (the same Supabase root serves every project) or set `SUPABASE_DB_CA_CERT` in `.env.demo.local`.
+All are in South Asia (Mumbai). If active-project rotation is needed, resume a paused project before 14 Dec 2027 (AD-14). Demo-profile database commands need Supabase's root certificate; save it as `certificates\supabase-homeish-demo.crt` (the same Supabase root serves every project) or set `SUPABASE_DB_CA_CERT` in `.env.demo.local`.
 
 ## 4. Sign the CLI in and link testdb (once per machine)
 

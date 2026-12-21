@@ -440,7 +440,7 @@ describe('tenancy renewals', () => {
       null,
       (client) =>
         client.query<{ bucket: string; path: string }>(
-          `select * from public.tenancy_retention_files_list(current_date)`,
+          `select * from public.tenancy_retention_files_list((now() at time zone 'Asia/Kolkata')::date)`,
         ),
       { commit: true },
     );
@@ -459,9 +459,10 @@ describe('tenancy renewals', () => {
       'service_role',
       null,
       (client) =>
-        client.query('select public.tenancy_retention_run(current_date,$1)', [
-          crypto.randomUUID(),
-        ]),
+        client.query(
+          `select public.tenancy_retention_run((now() at time zone 'Asia/Kolkata')::date,$1)`,
+          [crypto.randomUUID()],
+        ),
       { commit: true },
     );
     const deleted = await database.asSuperuser(
