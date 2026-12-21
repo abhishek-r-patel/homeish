@@ -113,7 +113,7 @@ describe('P61 demo reset command', () => {
       );
     });
 
-    it('allows TestDB reset to apply through its direct transaction after upload', async () => {
+    it('allows a hosted reset to apply through its direct transaction after upload', async () => {
       const { client, fetch } = runWithStorageStatus(200);
       const applyPrepared = vi.fn(async () => ({
         result: 'pending_file_cleanup',

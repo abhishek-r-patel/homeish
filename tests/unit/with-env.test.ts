@@ -139,6 +139,7 @@ function prepareDatabaseTool(
   certificateText?: string,
   settings = '',
   databaseUrl = 'postgresql://postgres.oqyagsabodaueghtrocv@aws-0-ap-south-1.pooler.supabase.com/postgres',
+  profile = 'testdb',
 ) {
   mkdirSync(join(directory, 'scripts'));
   writeFileSync(
@@ -146,13 +147,13 @@ function prepareDatabaseTool(
     'console.log(JSON.stringify({ ca: process.env.SUPABASE_DB_CA_CERT }));',
   );
   writeFileSync(
-    join(directory, '.env.testdb.local'),
+    join(directory, `.env.${profile}.local`),
     `ALPHA=a\nBETA=b\nSUPABASE_DB_URL=${databaseUrl}\n${settings}`,
   );
   if (certificateText !== undefined) {
     mkdirSync(join(directory, 'certificates'));
     writeFileSync(
-      join(directory, 'certificates', 'supabase-homeish-testdb.crt'),
+      join(directory, 'certificates', `supabase-homeish-${profile}.crt`),
       certificateText,
     );
   }
@@ -233,11 +234,11 @@ it.each([
 
 it('does not read or trust the folder for unrelated commands or other profiles', () => {
   prepareDatabaseTool('invalid');
-  writeFileSync(join(directory, '.env.demo.local'), 'ALPHA=a\nBETA=b\n');
+  writeFileSync(join(directory, '.env.local-pg.local'), 'ALPHA=a\nBETA=b\n');
   expect(run('testdb', 'node', 'print.mjs').status).toBe(0);
-  const demo = run('demo', 'node', join('scripts', 'integrity-check.mjs'));
-  expect(demo.status).toBe(0);
-  expect(demo.stdout).toContain('{"ca":""}');
+  const other = run('local-pg', 'node', join('scripts', 'integrity-check.mjs'));
+  expect(other.status).toBe(0);
+  expect(other.stdout).toContain('{"ca":""}');
 });
 
 it('refuses to load the TestDB CA for a different database target', () => {
@@ -246,4 +247,20 @@ it('refuses to load the TestDB CA for a different database target', () => {
   expect(result.status).toBe(1);
   expect(result.stderr).toContain('another database');
   expect(result.stdout).not.toContain('{"ca"');
+});
+
+it('loads the demo CA only for the pinned homeish-demo database', () => {
+  const demoUrl =
+    'postgresql://postgres.iauusmylbymplqtheinp@aws-0-ap-south-1.pooler.supabase.com/postgres';
+  prepareDatabaseTool(certificate, '', demoUrl, 'demo');
+  const loaded = run('demo', 'node', join('scripts', 'integrity-check.mjs'));
+  expect(loaded.status).toBe(0);
+  expect(loaded.stdout).toContain(JSON.stringify({ ca: certificate }));
+  writeFileSync(
+    join(directory, '.env.demo.local'),
+    'ALPHA=a\nBETA=b\nSUPABASE_DB_URL=postgresql://postgres.oqyagsabodaueghtrocv@aws-0-ap-south-1.pooler.supabase.com/postgres\n',
+  );
+  const refused = run('demo', 'node', join('scripts', 'integrity-check.mjs'));
+  expect(refused.status).toBe(1);
+  expect(refused.stderr).toContain('another database');
 });
