@@ -36,6 +36,24 @@ vi.mock('../../src/core/duties/operations', () => ({
     settings: { enabled: false },
   }),
 }));
+vi.mock('../../src/modules/amenity/server/operations', () => ({
+  getAmenityDamageCases: async () => [],
+  getAmenityEquipment: async () => [],
+  getAmenityReservations: async () => [],
+  getStandaloneAmenityEquipmentHires: async () => [],
+}));
+vi.mock('../../src/modules/amenity/components/facility-operations', () => ({
+  AmenityFacilityOperations: () => null,
+}));
+vi.mock('../../src/modules/metering/server/resources', () => ({
+  getMeteringResourceWorkspace: vi.fn(),
+}));
+vi.mock('../../src/modules/metering/components/resource-log', () => ({
+  MeteringResourceLog: () => null,
+}));
+vi.mock('../../src/modules/metering/components/seasonal', () => ({
+  MeteringSeasonal: () => null,
+}));
 
 import HousekeepingPage from '../../src/app/(housekeeping)/housekeeping/page';
 

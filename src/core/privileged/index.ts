@@ -89,7 +89,19 @@ export { downloadDutyProofPrivileged } from './duty-files';
 export { runDutiesDailyTaskPrivileged } from './duties';
 export { sendNotificationPushesForRequest } from './notification-delivery';
 export { runStaffFollowupDailyTaskPrivileged } from './staff-followup';
+export { runCommitteeFollowupDailyTaskPrivileged } from './committee';
 export { runEventRemindersPrivileged } from './event';
+export { runMeteringSeasonalRemindersPrivileged } from './metering';
+export {
+  runGateRetentionPrivileged,
+  runGateWeeklySummaryPrivileged,
+} from './gate-activity';
+export { runDirectoryFollowupsPrivileged } from './directory';
+export { runAwayDailyPrivileged } from './away';
+export {
+  runPrivacyFollowupsPrivileged,
+  runStorageInventoryPrivileged,
+} from './storage-inventory';
 export {
   runNoticeAcknowledgementFollowupPrivileged,
   runNoticeScheduledPublishPrivileged,

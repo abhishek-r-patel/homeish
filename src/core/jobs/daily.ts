@@ -23,6 +23,13 @@ import {
   runPollRetentionPrivileged,
   runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged,
+  runMeteringSeasonalRemindersPrivileged,
+  runGateRetentionPrivileged,
+  runGateWeeklySummaryPrivileged,
+  runDirectoryFollowupsPrivileged,
+  runAwayDailyPrivileged,
+  runPrivacyFollowupsPrivileged,
+  runStorageInventoryPrivileged,
   runNoticeScheduledPublishPrivileged,
   runNoticeAcknowledgementFollowupPrivileged,
   runDocumentExpiryRemindersPrivileged,
@@ -31,6 +38,7 @@ import {
   runSupportDailyTaskPrivileged,
   runDutiesDailyTaskPrivileged,
   runStaffFollowupDailyTaskPrivileged,
+  runCommitteeFollowupDailyTaskPrivileged,
   runDeliveryCustodyDailyTaskPrivileged,
   type BillingDailyTask,
 } from '../privileged';
@@ -68,6 +76,12 @@ function billingTask(name: BillingDailyTask): DailySocietyJobTask {
 
 // Late fees run before reminders so reminder totals include the new charge.
 export const dailyJobTasks: readonly DailyJobTask[] = [
+  {
+    name: 'core.committee_followups',
+    run: async (societyId, periodKey) => {
+      await runCommitteeFollowupDailyTaskPrivileged(societyId, periodKey);
+    },
+  },
   {
     name: 'staff.followup',
     run: async (societyId, periodKey) => {
@@ -206,6 +220,30 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     },
   },
   {
+    name: 'metering.seasonal_followups',
+    run: async (societyId, periodKey) => {
+      await runMeteringSeasonalRemindersPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'core.privacy_followups',
+    run: async (societyId, periodKey) => {
+      await runPrivacyFollowupsPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'gate.weekly_summary',
+    run: async (societyId, periodKey) => {
+      await runGateWeeklySummaryPrivileged(societyId, periodKey);
+    },
+  },
+  {
+    name: 'directory.followups',
+    run: async (societyId, periodKey) => {
+      await runDirectoryFollowupsPrivileged(societyId, periodKey);
+    },
+  },
+  {
     name: 'notice.scheduled_publish',
     run: async (societyId: string, periodKey: string) => {
       await runNoticeScheduledPublishPrivileged(societyId, periodKey);
@@ -236,6 +274,29 @@ export const dailyJobTasks: readonly DailyJobTask[] = [
     scope: 'global',
     run: async (periodKey) => {
       await runRetentionPrivileged(periodKey);
+    },
+  },
+  {
+    name: 'storage.inventory',
+    scope: 'global',
+    run: async (periodKey) => {
+      if (periodKey.endsWith('-01')) {
+        await runStorageInventoryPrivileged(periodKey);
+      }
+    },
+  },
+  {
+    name: 'gate.retention',
+    scope: 'global',
+    run: async (periodKey) => {
+      await runGateRetentionPrivileged(periodKey);
+    },
+  },
+  {
+    name: 'away.daily',
+    scope: 'global',
+    run: async (periodKey) => {
+      await runAwayDailyPrivileged(periodKey);
     },
   },
 ];

@@ -1,5 +1,7 @@
 # Homeish toolkit gap review
 
+**Historical comparison, not a build queue.** The planning snapshots below predate later releases and the P63 module moves. Source paths and line references describe the reviewed revision, not the current tree. For current locations use the [code map](../AGENTS.md#current-code-map); for delivered work, exceptions and remaining gates use the [implementation plan](./IMPLEMENTATION_PLAN.md#toolkit-review-decisions). In particular, the original D-84–D-89 planning labels below are not outstanding implementation requests.
+
 **D-84 status update:** The deposit terms are now selected for planning as recorded in the decision dashboard below; older “open” wording in historical summaries is superseded. Coding remains separately gated.
 
 **D-85–D-89 status update (2026-11-23, proposed):** Items previously left blocked or future are now planned: GAP-M03-07 handover with the P26 metering handoff (P36.7a–b, D-85); GAP-M01-04 and the M20 compliance items (P43.4) and GAP-M04-05/GAP-M20-04 official case log (P44.5) on an accepted-risk route with optional data cleanup (D-86); GAP-M10-05 full reconciliation and fund targets (P40.8b–c, D-87); GAP-M08-07 bill email and user-started sharing with D-06 unchanged (P37.5, D-88); and GAP-M09-01 interest (P38.1, D-89), with accountant review strongly recommended. Older "blocked" wording for these items in the cards below is superseded; coding remains separately gated.

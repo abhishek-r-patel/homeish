@@ -526,7 +526,11 @@ describe('certificate applications and renovation permits', () => {
         (
           await client.query<{ value: Array<{ code: string }> }>(
             `select public.tenancy_permit_passes_prepare(
-               $1,$2,current_date,array[$3]::uuid[],3,$4,$5
+               $1,$2,
+               current_date + CASE
+                 WHEN extract(isodow from current_date) = 7 THEN 1 ELSE 0
+               END,
+               array[$3]::uuid[],3,$4,$5
              ) as value`,
             [
               societyId,

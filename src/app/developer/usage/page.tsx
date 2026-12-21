@@ -5,6 +5,8 @@ import { Card } from '@/components/ui/record-display';
 import { getDeveloperUsageOverview } from '@/core/developer/workspace-operations';
 import { createRequestId } from '@/core/errors';
 import { logUnexpectedError } from '@/core/logging/error-logger';
+import { getDeveloperStorageSummary } from '@/core/toolkit/privacy-exit';
+import { DeveloperStorageCapacity } from '@/components/developer/storage-capacity';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,8 +17,12 @@ export const metadata = {
 
 export default async function DeveloperUsagePage() {
   let rows;
+  let storage;
   try {
-    rows = await getDeveloperUsageOverview();
+    [rows, storage] = await Promise.all([
+      getDeveloperUsageOverview(),
+      getDeveloperStorageSummary(),
+    ]);
   } catch (error) {
     await logUnexpectedError(error, {
       requestId: createRequestId(),
@@ -43,6 +49,7 @@ export default async function DeveloperUsagePage() {
       <Card title="Societies">
         <DeveloperUsageTable rows={rows} />
       </Card>
+      {storage ? <DeveloperStorageCapacity summary={storage} /> : null}
     </section>
   );
 }

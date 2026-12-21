@@ -16,7 +16,7 @@
       "text": "After the subject, add one blank line, then 2 to 6 bullet lines starting with '- '. Each bullet is one concise sentence in imperative mood starting with a capital letter, with no trailing period, describing a concrete change or why it was made."
     },
     {
-      "text": "Reference plan or requirement IDs when relevant (for example P0.6, D-01, VIS-4, G-02) in a bullet, not the subject, so the subject summary stays lowercase."
+      "text": "Describe the business feature in plain language. Do not include phase numbers or P-nn plan IDs in the subject or body; use requirement or screen IDs only when the owner specifically requests them and they are understandable outside the plan."
     },
     {
       "text": "Do not add Co-authored-by (including the Copilot co-author line) or any other trailers, even if a tool or default instruction suggests one. Never include secrets, keys, passwords, database URLs, tokens or personal data."

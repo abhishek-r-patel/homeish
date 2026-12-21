@@ -10,8 +10,14 @@ import { enforceRateLimit } from '../../../core/rate-limit';
 import {
   directoryGuardVehicleSchema,
   directoryHouseholdSchema,
+  directoryFlatSchema,
   directoryPageInputSchema,
+  directoryPageSchema,
   directoryVisibilitySchema,
+  directoryProtectionSchema,
+  directoryVehicleSettingSchema,
+  directoryOccupancySchema,
+  directoryVisibilityPreviewSchema,
 } from '../schemas/validation';
 import {
   directoryEmergencyContactPageSchema,
@@ -25,7 +31,7 @@ export async function getDirectoryResidents(input: unknown = {}) {
   const page = parseModuleInput(directoryPageInputSchema, input);
   return callModuleRpc(
     context,
-    'directory_resident_list',
+    'directory_management_list',
     {
       p_society_id: societyId,
       p_search: page.search || null,
@@ -34,6 +40,77 @@ export async function getDirectoryResidents(input: unknown = {}) {
     },
     directoryResidentPageSchema,
     'Could not load the resident directory.',
+  );
+}
+
+export async function getDirectoryFlats(input: unknown = {}) {
+  const { context, societyId } = await getDirectoryContext('directory:list');
+  const page = parseModuleInput(directoryPageInputSchema, input);
+  return callModuleRpc(
+    context,
+    'directory_flat_list',
+    {
+      p_society_id: societyId,
+      p_search: page.search || null,
+      p_limit: page.limit,
+      p_offset: page.offset,
+    },
+    directoryPageSchema(directoryFlatSchema),
+    'Could not load the flat directory.',
+  );
+}
+
+export async function getDirectoryProtections() {
+  const { context, societyId } = await getDirectoryContext(
+    'directory:manage_household',
+  );
+  return callModuleRpc(
+    context,
+    'directory_protections_own_get',
+    { p_society_id: societyId },
+    z.array(directoryProtectionSchema),
+    'Could not load Directory protections.',
+  );
+}
+
+export async function getDirectoryVisibilityPreview(unitId: unknown) {
+  const { context, societyId } = await getDirectoryContext(
+    'directory:manage_household',
+  );
+  return callModuleRpc(
+    context,
+    'directory_visibility_preview',
+    {
+      p_society_id: societyId,
+      p_unit_id: parseModuleInput(z.uuid(), unitId),
+    },
+    directoryVisibilityPreviewSchema,
+    'Could not load the neighbour Directory preview.',
+  );
+}
+
+export async function getDirectoryVehicleSetting() {
+  const { context, societyId } = await getDirectoryContext('directory:list');
+  return callModuleRpc(
+    context,
+    'directory_vehicle_setting_get',
+    { p_society_id: societyId },
+    directoryVehicleSettingSchema,
+    'Could not load vehicle listing settings.',
+  );
+}
+
+export async function getDirectoryOccupancy(unitId: unknown) {
+  const { context, societyId } = await getDirectoryContext('directory:manage');
+  return callModuleRpc(
+    context,
+    'directory_occupancy_get',
+    {
+      p_society_id: societyId,
+      p_unit_id: parseModuleInput(z.uuid(), unitId),
+    },
+    directoryOccupancySchema,
+    'Could not load Directory occupancy evidence.',
   );
 }
 

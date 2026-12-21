@@ -25,11 +25,19 @@ const mocks = vi.hoisted(() => ({
   runPollRetentionPrivileged: vi.fn(),
   runMeetingActionRemindersPrivileged: vi.fn(),
   runEventRemindersPrivileged: vi.fn(),
+  runMeteringSeasonalRemindersPrivileged: vi.fn(),
+  runPrivacyFollowupsPrivileged: vi.fn(),
+  runStorageInventoryPrivileged: vi.fn(),
+  runGateRetentionPrivileged: vi.fn(),
+  runGateWeeklySummaryPrivileged: vi.fn(),
+  runDirectoryFollowupsPrivileged: vi.fn(),
+  runAwayDailyPrivileged: vi.fn(),
   runNoticeScheduledPublishPrivileged: vi.fn(),
   runDocumentExpiryRemindersPrivileged: vi.fn(),
   runSupportDailyTaskPrivileged: vi.fn(),
   runDutiesDailyTaskPrivileged: vi.fn(),
   runDeliveryCustodyDailyTaskPrivileged: vi.fn(),
+  runCommitteeFollowupDailyTaskPrivileged: vi.fn(),
 }));
 
 vi.mock('../../src/core/logging/error-logger', () => ({
@@ -64,6 +72,14 @@ vi.mock('../../src/core/privileged', () => ({
   runMeetingActionRemindersPrivileged:
     mocks.runMeetingActionRemindersPrivileged,
   runEventRemindersPrivileged: mocks.runEventRemindersPrivileged,
+  runMeteringSeasonalRemindersPrivileged:
+    mocks.runMeteringSeasonalRemindersPrivileged,
+  runPrivacyFollowupsPrivileged: mocks.runPrivacyFollowupsPrivileged,
+  runStorageInventoryPrivileged: mocks.runStorageInventoryPrivileged,
+  runGateRetentionPrivileged: mocks.runGateRetentionPrivileged,
+  runGateWeeklySummaryPrivileged: mocks.runGateWeeklySummaryPrivileged,
+  runDirectoryFollowupsPrivileged: mocks.runDirectoryFollowupsPrivileged,
+  runAwayDailyPrivileged: mocks.runAwayDailyPrivileged,
   runNoticeScheduledPublishPrivileged:
     mocks.runNoticeScheduledPublishPrivileged,
   runDocumentExpiryRemindersPrivileged:
@@ -72,6 +88,8 @@ vi.mock('../../src/core/privileged', () => ({
   runDutiesDailyTaskPrivileged: mocks.runDutiesDailyTaskPrivileged,
   runDeliveryCustodyDailyTaskPrivileged:
     mocks.runDeliveryCustodyDailyTaskPrivileged,
+  runCommitteeFollowupDailyTaskPrivileged:
+    mocks.runCommitteeFollowupDailyTaskPrivileged,
 }));
 
 import {
@@ -98,6 +116,19 @@ describe('daily jobs', () => {
     );
     expect(dailyPeriodKey(new Date('2026-11-10T18:29:00.000Z'))).toBe(
       '2026-11-10',
+    );
+  });
+
+  it('runs aggregate storage only on the first day of a month', async () => {
+    const task = dailyJobTasks.find(({ name }) => name === 'storage.inventory');
+    if (!task || task.scope !== 'global') {
+      throw new Error('Missing global storage inventory task.');
+    }
+    await task.run('2026-11-10');
+    await task.run('2026-12-01');
+    expect(mocks.runStorageInventoryPrivileged).toHaveBeenCalledTimes(1);
+    expect(mocks.runStorageInventoryPrivileged).toHaveBeenCalledWith(
+      '2026-12-01',
     );
   });
 
@@ -230,6 +261,7 @@ describe('daily jobs', () => {
     mocks.claimDailyJobRun.mockResolvedValue(true);
     mocks.runBillingDailyTaskPrivileged.mockResolvedValue(undefined);
     expect(dailyJobTasks.map(({ name }) => name)).toEqual([
+      'core.committee_followups',
       'staff.followup',
       'delivery.custody',
       'core.duties',
@@ -257,11 +289,18 @@ describe('daily jobs', () => {
       'poll.reconcile',
       'meeting.action_reminders',
       'event.reminders',
+      'metering.seasonal_followups',
+      'core.privacy_followups',
+      'gate.weekly_summary',
+      'directory.followups',
       'notice.scheduled_publish',
       'notice.acknowledgement_followup',
       'support.tickets',
       'poll.retention',
       'housekeeping.retention',
+      'storage.inventory',
+      'gate.retention',
+      'away.daily',
     ]);
 
     await runDailyJobs({ now: new Date('2026-11-10T00:00:00.000Z') });

@@ -8,6 +8,7 @@ import {
 import { AdoptionScreen } from '@/components/toolkit/adoption';
 import { ToolkitRouteState } from '@/components/toolkit/shared';
 import { SocietyProfileScreen } from '@/components/toolkit/society-profile';
+import { CommitteeWorkspace } from '@/components/toolkit/committee-workspace';
 import { Banner } from '@/components/ui/feedback';
 import type { ModuleFormAction } from '@/components/ui/module-action-form';
 import { SelectInput } from '@/components/ui/select-input';
@@ -36,6 +37,13 @@ import {
 } from '@/core/toolkit/profile-validation';
 import { useState } from 'react';
 import { z } from 'zod';
+import type {
+  CommitteeCustodyChecks,
+  CommitteeRegisterView,
+  CommitteeSettingsView,
+  CommitteeTransferList,
+  CommitteeTransferView,
+} from '@/core/toolkit/committee-schemas';
 
 const TODAY = '2026-11-20';
 const PLAN_START = '2026-11-02';
@@ -48,7 +56,13 @@ const MEETING_ACTION = 'e0d55fc3-0751-4b79-86c1-5b3e25942392';
 
 const roleSchema = z.enum(['admin', 'committee', 'resident']);
 type FixtureRole = z.infer<typeof roleSchema>;
-const screenSchema = z.enum(['profile', 'adoption', 'plans', 'my_tasks']);
+const screenSchema = z.enum([
+  'profile',
+  'adoption',
+  'plans',
+  'my_tasks',
+  'committee',
+]);
 type FixtureScreen = z.infer<typeof screenSchema>;
 const scenarioSchema = z.enum([
   'normal',
@@ -64,7 +78,192 @@ const TITLES: Record<FixtureScreen, string> = {
   adoption: 'Adoption Tracker',
   plans: 'Action Plans',
   my_tasks: 'My Tasks',
+  committee: 'Committee Continuity',
 };
+
+function committeeFixture(role: FixtureRole, scenario: Scenario) {
+  const canManage = role === 'admin' && scenario !== 'empty';
+  const termId = 'a1111111-1111-4111-8111-111111111111';
+  const appointmentId = 'a2222222-2222-4222-8222-222222222222';
+  const incomingPartyId = 'a3333333-3333-4333-8333-333333333333';
+  const transferId = 'a4444444-4444-4444-8444-444444444444';
+  const sectionId = 'a5555555-5555-4555-8555-555555555555';
+  const register: CommitteeRegisterView = {
+    can_manage: canManage,
+    terms:
+      scenario === 'empty'
+        ? []
+        : [
+            {
+              id: termId,
+              title: '2026-27 Committee',
+              starts_on: '2026-07-01',
+              ends_on: '2027-06-30',
+              status: 'active',
+              authority_kind: 'declared_election',
+              authority_reference: 'AGM minutes, item 6',
+              note: null,
+              version: 1,
+              created_at: '2026-07-01T10:00:00.000Z',
+              updated_at: '2026-07-01T10:00:00.000Z',
+              appointments: [
+                {
+                  id: appointmentId,
+                  term_id: termId,
+                  post_name: 'Treasurer',
+                  holder_membership_id: canManage ? CHAIR : TREASURER,
+                  holder_name: canManage ? 'Asha Kulkarni' : 'Ravi Shah',
+                  management_role: 'admin',
+                  state: 'active',
+                  authority_kind: 'term',
+                  authority_reference: 'AGM minutes, item 6',
+                  starts_on: '2026-07-01',
+                  ends_on: null,
+                  overlap_review_on: null,
+                  access_confirmed_at: '2026-07-01T10:00:00.000Z',
+                  note: null,
+                  version: 1,
+                  updated_at: '2026-07-01T10:00:00.000Z',
+                },
+              ],
+            },
+          ],
+  };
+  const transfers: CommitteeTransferList = {
+    can_manage: canManage,
+    items:
+      scenario === 'empty'
+        ? []
+        : [
+            {
+              id: transferId,
+              term_id: termId,
+              title: 'Treasurer handover',
+              cutoff_on: '2026-09-30',
+              status: 'circulated',
+              version: 5,
+              inventory_version: 3,
+              inventory_prepared_at: '2026-10-01T10:00:00.000Z',
+              open_gaps: 1,
+              party_roles: [
+                {
+                  membership_id: canManage ? CHAIR : TREASURER,
+                  party_role: 'incoming',
+                  post_name: 'Treasurer',
+                },
+              ],
+            },
+          ],
+  };
+  const selected: CommitteeTransferView | null =
+    scenario === 'empty'
+      ? null
+      : {
+          id: transferId,
+          term_id: termId,
+          title: 'Treasurer handover',
+          cutoff_on: '2026-09-30',
+          status: 'circulated',
+          inventory_version: 3,
+          inventory_prepared_at: '2026-10-01T10:00:00.000Z',
+          version: 5,
+          can_manage: canManage,
+          parties: [
+            {
+              id: incomingPartyId,
+              appointment_id: appointmentId,
+              membership_id: canManage ? CHAIR : TREASURER,
+              party_role: 'incoming',
+              member_name: canManage ? 'Asha Kulkarni' : 'Ravi Shah',
+              post_name: 'Treasurer',
+              management_role: 'admin',
+              access_confirmed_at: '2026-10-01T10:00:00.000Z',
+              acknowledged_at: null,
+              is_current_user: true,
+            },
+          ],
+          sections: [
+            {
+              id: sectionId,
+              section_key: 'finance',
+              title: 'Books and money',
+              responsible_membership_id: canManage ? CHAIR : TREASURER,
+              responsible_name: canManage ? 'Asha Kulkarni' : 'Ravi Shah',
+              safe_summary: { covered: 'April to September' },
+              state: 'offered',
+              version: 2,
+              items: [
+                {
+                  id: 'a6666666-6666-4666-8666-666666666666',
+                  source_kind: 'expense',
+                  source_id: 'close-v4',
+                  safe_title: 'Reviewed Accounts ledger',
+                  safe_summary: { status: 'closed' },
+                  source_version: 'close-v4',
+                  availability: 'available',
+                  omission_reason: null,
+                  version: 1,
+                },
+              ],
+            },
+          ],
+          replies: [],
+          gaps: [
+            {
+              id: 'a7777777-7777-4777-8777-777777777777',
+              section_id: sectionId,
+              owner_membership_id: canManage ? CHAIR : TREASURER,
+              reason: 'Recover the signed contract reference',
+              due_on: '2026-10-07',
+              status: 'open',
+              resolution_kind: null,
+              resolution_note: null,
+              resolved_at: null,
+              version: 1,
+            },
+          ],
+        };
+  const settings: CommitteeSettingsView = {
+    require_independent_review: true,
+    version: 2,
+    pending_reviews:
+      scenario === 'empty'
+        ? []
+        : [
+            {
+              id: 'a8888888-8888-4888-8888-888888888888',
+              kind: 'release',
+              target_id: 'a9999999-9999-4999-8999-999999999999',
+              requested_value: null,
+              reason: 'Release the verified receipt and index',
+              initiated_by: 'a0000000-0000-4000-8000-000000000000',
+              created_at: '2026-10-02T10:00:00.000Z',
+            },
+          ],
+    can_manage: canManage,
+  };
+  const custody: CommitteeCustodyChecks =
+    scenario === 'empty'
+      ? []
+      : [
+          {
+            id: 'b1111111-1111-4111-8111-111111111111',
+            appointment_id: appointmentId,
+            transfer_id: transferId,
+            post_name: 'Treasurer',
+            holder_name: canManage ? 'Asha Kulkarni' : 'Ravi Shah',
+            period_key: '2026-Q4',
+            item_scope: 'combined',
+            checked_on: '2026-10-01',
+            due_on: '2026-10-01',
+            status: 'pending',
+            finding: null,
+            version: 1,
+            recorded_at: null,
+          },
+        ];
+  return { register, transfers, selected, settings, custody };
+}
 
 function stub(
   schema: z.ZodType,
@@ -361,6 +560,7 @@ export default function ToolkitFixturePage() {
   const [scenario, setScenario] = useState<Scenario>('normal');
   const [removedTaskIds, setRemovedTaskIds] = useState<string[]>([]);
   const planView = plans(screen === 'my_tasks' ? 'resident' : role, scenario);
+  const committee = committeeFixture(role, scenario);
   const visiblePlans = {
     ...planView,
     plans: planView.plans.map((plan) => ({
@@ -385,6 +585,51 @@ export default function ToolkitFixturePage() {
     scenario === 'loading' || scenario === 'error' || scenario === 'denied'
       ? scenario
       : null;
+  const committeeAction: ModuleFormAction = async (formData) => {
+    const raw = JSON.parse(String(formData.get('input') ?? '{}')) as Record<
+      string,
+      unknown
+    >;
+    if (raw.appointmentId) {
+      return {
+        ok: true,
+        message: `Committee appointment ${String(raw.appointmentId)} v${String(raw.expectedVersion)} updated.`,
+      };
+    }
+    if (raw.termId && raw.title && raw.startsOn && !raw.appointmentId) {
+      return {
+        ok: true,
+        message: `Committee term ${String(raw.termId)} v${String(raw.expectedVersion)} updated.`,
+      };
+    }
+    if (raw.gapId && raw.ownerMembershipId) {
+      return {
+        ok: true,
+        message: `Committee gap ${String(raw.gapId)} reassigned.`,
+      };
+    }
+    return {
+      ok: true,
+      message: 'Committee action saved (synthetic, nothing saved)',
+    };
+  };
+  const previewAction: ModuleFormAction = async () => ({
+    ok: true,
+    message: 'Committee review change previewed.',
+    data: {
+      current_value: true,
+      requested_value: false,
+      requires_confirmation: true,
+      affected_transfers: [
+        {
+          transfer_id: 'a4444444-4444-4444-8444-444444444444',
+          version: 5,
+        },
+      ],
+      affected_count: 1,
+      version: 2,
+    },
+  });
 
   return (
     <>
@@ -474,6 +719,94 @@ export default function ToolkitFixturePage() {
             showArchived
             archivedHref="/fixtures/toolkit"
             activeHref="/fixtures/toolkit"
+          />
+        ) : screen === 'committee' ? (
+          <CommitteeWorkspace
+            actions={{
+              register: {
+                saveTerm: committeeAction,
+                saveAppointment: committeeAction,
+                openTransfer: committeeAction,
+              },
+              handover: {
+                saveSection: committeeAction,
+                saveItem: committeeAction,
+                prepare: committeeAction,
+                circulate: committeeAction,
+                reply: committeeAction,
+                openGap: committeeAction,
+                reassignGap: committeeAction,
+                resolveGap: committeeAction,
+                confirmAccess: committeeAction,
+                complete: committeeAction,
+                issueReceipt: committeeAction,
+              },
+              review: {
+                previewSetting: previewAction,
+                saveSetting: committeeAction,
+                decide: committeeAction,
+                recordCustody: committeeAction,
+              },
+              downloads: {
+                prepare: committeeAction,
+                start: committeeAction,
+                revoke: committeeAction,
+              },
+            }}
+            custody={committee.custody}
+            documents={[]}
+            meetingActions={MEETING_ACTIONS}
+            members={MEMBERS}
+            receipts={
+              scenario === 'empty'
+                ? []
+                : [
+                    {
+                      id: 'c1111111-1111-4111-8111-111111111111',
+                      receipt_number: 'HO/2026-2027/0001',
+                      issued_at: '2026-10-01T10:00:00.000Z',
+                    },
+                  ]
+            }
+            register={committee.register}
+            releases={
+              scenario === 'empty'
+                ? []
+                : [
+                    {
+                      id: 'c2222222-2222-4222-8222-222222222222',
+                      receipt_id: 'c1111111-1111-4111-8111-111111111111',
+                      status: 'preview',
+                      selected_files: 2,
+                      selected_bytes: 0,
+                      expires_at: null,
+                      version: 2,
+                      recipient_party_id:
+                        'a3333333-3333-4333-8333-333333333333',
+                      items: [
+                        {
+                          id: 'c3333333-3333-4333-8333-333333333333',
+                          item_kind: 'receipt_pdf',
+                          file_name: 'handover-receipt.pdf',
+                          content_type: 'application/pdf',
+                          size_bytes: 0,
+                          position: 1,
+                        },
+                        {
+                          id: 'c4444444-4444-4444-8444-444444444444',
+                          item_kind: 'index_pdf',
+                          file_name: 'handover-index.pdf',
+                          content_type: 'application/pdf',
+                          size_bytes: 0,
+                          position: 2,
+                        },
+                      ],
+                    },
+                  ]
+            }
+            selected={committee.selected}
+            settings={committee.settings}
+            transfers={committee.transfers}
           />
         ) : (
           <MyTasksView key={`${role}-${scenario}`} view={visiblePlans} />

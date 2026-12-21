@@ -5,7 +5,8 @@
 <p>Treasurers, admins and committee members preparing monthly or yearly accounts. Admins make changes; committee members can view.</p>
 
 <h2>Bank reconciliation</h2>
-<p>Reconciliation checks that each line on your bank statement matches an entry in Homeish's books. It is done by hand — there is no statement file import.</p>
+<p>Reconciliation explains bank movements using entries already in the books. Start with the correct bank account.</p>
+<h3>Manual entry and direct matching</h3>
 <ol>
 <li>Open <strong>Accounts</strong> and go to <strong>Reconciliation</strong>.</li>
 <li>Press <strong>Add Statement Item</strong> and enter the <strong>Statement Date</strong>, whether it is <strong>Money In (Credit)</strong> or <strong>Money Out (Debit)</strong>, the <strong>Amount</strong>, <strong>Reference</strong> and <strong>Party</strong>.</li>
@@ -13,6 +14,13 @@
 <li>If you added an item by mistake, press <strong>Cancel Item</strong> and give a reason.</li>
 </ol>
 <p>Items show as <strong>Unmatched</strong>, <strong>Matched</strong> or <strong>Cancelled</strong>. Unmatched items older than 30 days are flagged so they get looked at.</p>
+
+<h3>If you see statement import and allocations (Beta)</h3>
+<ol>
+<li>Preview a CSV or a PDF with selectable text. A scanned image is not enough. Check the columns, dates, money in and out, balances, duplicates and any excluded lines. Use manual entry if the file cannot be read.</li>
+<li>Confirm only the reviewed lines. Adding them to the statement does not post money, pay a bill or mark anything reconciled.</li>
+<li>Compare the lines and book entries. For example, one deposit of 1,000 can match existing receipts of 600 and 400. Confirm each allocation and check the remaining amounts on both sides. Suggestions are not matches.</li>
+</ol>
 
 <h2>Reports and closing a month</h2>
 <ol>
@@ -45,6 +53,6 @@
 
 <h2>Having trouble?</h2>
 <ul>
-<li><strong>No Match button appears.</strong> No unmatched book entry has exactly the same amount and direction. Check whether the expense or income has been recorded, and with the right amount.</li>
+<li><strong>No direct match?</strong> Check the account, direction, amount and remaining balance. If allocations are available, check for a split payment. Never create a duplicate entry to force a match.</li>
 <li><strong>A report total looks wrong.</strong> Check for expenses still <strong>Awaiting Approval</strong> — they aren't posted until approved.</li>
 </ul>

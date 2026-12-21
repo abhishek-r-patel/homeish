@@ -22,6 +22,7 @@ describe('reports hub', () => {
     expect(committee).toContain('billing-reports');
     expect(committee).not.toContain('dues-follow-up');
     expect(getAllowedReports(['admin'], new Set<ModuleKey>(['core']))).toEqual([
+      expect.objectContaining({ id: 'gate-activity-report' }),
       expect.objectContaining({ id: 'analytics-export' }),
     ]);
   });

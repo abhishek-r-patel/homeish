@@ -7,8 +7,18 @@ export const metadata = {
 export default async function AmenitiesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string; month?: string }>;
+  searchParams: Promise<{
+    date?: string;
+    month?: string;
+    accessibility?: string | string[];
+  }>;
 }) {
   const query = await searchParams;
-  return <AmenityWorkspace date={query.date} month={query.month} />;
+  return (
+    <AmenityWorkspace
+      accessibilityFeatures={query.accessibility}
+      date={query.date}
+      month={query.month}
+    />
+  );
 }

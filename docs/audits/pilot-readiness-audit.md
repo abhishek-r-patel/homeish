@@ -1,5 +1,7 @@
 # Pilot Readiness Audit
 
+**Historical snapshot.** Findings below describe 2026-11-14, not today's deployment or launch approval. See [current environments](../DEPLOYMENT.md#1-environments), [backup and restore requirements](../OPERATIONS.md#database-backups-and-restore) and [D-127: Optional browser alerts](../PRD.md#d-127). A running production site does not establish readiness for real society data.
+
 **Status:** Phase 1 repository audit  
 **Date:** 2026-11-14  
 **Scope:** Repository evidence only. No application behavior, database schema, hosted settings, or external services were changed.

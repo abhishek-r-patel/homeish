@@ -122,6 +122,7 @@ describe('module registry', () => {
       '/admin',
       '/admin/analytics',
       '/admin/reports',
+      '/admin/gate-activity',
       '/admin/communication',
       '/admin/structure',
       '/admin/members',
@@ -226,6 +227,8 @@ describe('module registry', () => {
     expect(nav.map(({ href }) => href)).toEqual([
       '/home',
       '/household',
+      '/gate-activity',
+      '/away',
       '/action-plans',
       '/help',
       '/calendar',
@@ -239,6 +242,8 @@ describe('module registry', () => {
     ).toEqual([
       '/home',
       '/household',
+      '/gate-activity',
+      '/away',
       '/action-plans',
       '/help',
       '/calendar',

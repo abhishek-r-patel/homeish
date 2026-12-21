@@ -2,19 +2,25 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { runServerAction } from '@/core/actions/server-action';
+import {
+  readModuleActionInput,
+  runServerAction,
+} from '@/core/actions/server-action';
 import { ValidationError } from '@/core/errors';
 import {
   getDirectoryEmergencyContacts,
   getDirectoryMyHouseholds,
   getDirectoryMyPreferences,
   getDirectoryResidents,
+  getDirectoryFlats,
   getDirectoryVehicles,
+  getDirectoryVisibilityPreview,
   lookupDirectoryVehicle,
 } from '@/modules/directory/server/read-operations';
 import type {
   DirectoryPage,
   DirectoryResident,
+  DirectoryFlat,
 } from '@/modules/directory/schemas/validation';
 import {
   deactivateDirectoryEmergencyContact,
@@ -23,7 +29,14 @@ import {
   saveDirectoryVehicle,
   verifyDirectoryVehicle,
 } from '@/modules/directory/server/write-operations';
-import { setDirectoryVisibility } from '@/modules/directory/server/privacy-operations';
+import {
+  objectToDirectoryRemoval,
+  requestDirectoryProtection,
+  renewDirectoryProtection,
+  restoreDirectoryVisibility,
+  saveDirectoryVehicleSetting,
+  setDirectoryVisibility,
+} from '@/modules/directory/server/privacy-operations';
 
 function value(formData: FormData, key: string) {
   const result = formData.get(key);
@@ -45,9 +58,22 @@ export async function getDirectoryResidentsPageAction(input: unknown) {
   );
 }
 
+export async function getDirectoryFlatsPageAction(input: unknown) {
+  return runServerAction<DirectoryPage<DirectoryFlat>>(
+    'directory.flat.list',
+    async () => ({ data: await getDirectoryFlats(input) }),
+  );
+}
+
 export async function getDirectoryVehiclesPageAction(input: unknown) {
   return runServerAction('directory.vehicle.list', async () => ({
     data: await getDirectoryVehicles(input),
+  }));
+}
+
+export async function getDirectoryVisibilityPreviewAction(input: unknown) {
+  return runServerAction('directory.visibility.preview', async () => ({
+    data: await getDirectoryVisibilityPreview(input),
   }));
 }
 
@@ -102,6 +128,57 @@ export async function setDirectoryVisibilityAction(formData: FormData) {
     );
     revalidatePath('/directory');
     return 'Directory visibility saved.';
+  });
+}
+
+export async function requestDirectoryProtectionAction(formData: FormData) {
+  return runServerAction('directory.protection.open', async (requestId) => ({
+    data: await requestDirectoryProtection(
+      readModuleActionInput(formData),
+      requestId,
+    ),
+    message: 'Directory protection applied while the private review opens.',
+  }));
+}
+
+export async function objectToDirectoryRemovalAction(formData: FormData) {
+  return runServerAction('directory.protection.object', async (requestId) => ({
+    data: await objectToDirectoryRemoval(
+      readModuleActionInput(formData),
+      requestId,
+    ),
+    message: 'Directory removal paused for private review.',
+  }));
+}
+
+export async function renewDirectoryProtectionAction(formData: FormData) {
+  return runServerAction('directory.protection.renew', async (requestId) => {
+    await renewDirectoryProtection(readModuleActionInput(formData), requestId);
+    revalidatePath('/directory');
+    return 'Directory protection kept for another year.';
+  });
+}
+
+export async function restoreDirectoryVisibilityAction(formData: FormData) {
+  return runServerAction('directory.visibility.restore', async (requestId) => {
+    await restoreDirectoryVisibility(
+      readModuleActionInput(formData),
+      requestId,
+    );
+    revalidatePath('/directory');
+    revalidatePath('/profile');
+    return 'Selected Directory fields restored.';
+  });
+}
+
+export async function saveDirectoryVehicleSettingAction(formData: FormData) {
+  return runServerAction('directory.vehicle.setting', async (requestId) => {
+    await saveDirectoryVehicleSetting(
+      readModuleActionInput(formData),
+      requestId,
+    );
+    revalidatePath('/admin/directory');
+    return 'Verified vehicle listing setting saved.';
   });
 }
 

@@ -2,7 +2,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { runServerAction } from '@/core/actions/server-action';
+import {
+  readModuleActionInput,
+  runServerAction,
+} from '@/core/actions/server-action';
 import {
   createBlock,
   createUnit,
@@ -28,6 +31,8 @@ import {
   saveUnitHandoverItems,
   saveUnitHandoverTemplate,
 } from '@/modules/structure/server/handover-operations';
+import { decideOwnerResidence } from '@/core/toolkit/household-eligibility';
+import { saveDirectoryOccupancy } from '@/modules/directory/server/privacy-operations';
 
 export async function saveBuildingLayoutAction(
   blockId: string | null,
@@ -68,6 +73,31 @@ export async function saveUnitRecordAction(
     await saveUnitRecord(unitId, clientRequestId, payload, requestId);
     revalidatePath(`/admin/structure/units/${unitId}`);
     return 'Unit record saved.';
+  });
+}
+
+export async function decideOwnerResidenceAction(
+  unitId: string,
+  formData: FormData,
+) {
+  return runServerAction(
+    'structure.ownerResidence.decide',
+    async (requestId) => {
+      await decideOwnerResidence(readModuleActionInput(formData), requestId);
+      revalidatePath(`/admin/structure/units/${unitId}`);
+      return 'Owner-residence decision saved and notices sent.';
+    },
+  );
+}
+
+export async function saveDirectoryOccupancyAction(
+  unitId: string,
+  formData: FormData,
+) {
+  return runServerAction('directory.occupancy.save', async (requestId) => {
+    await saveDirectoryOccupancy(readModuleActionInput(formData), requestId);
+    revalidatePath(`/admin/structure/units/${unitId}`);
+    return 'Directory occupancy evidence saved.';
   });
 }
 

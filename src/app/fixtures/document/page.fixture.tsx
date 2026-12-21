@@ -1,6 +1,6 @@
 // Exercise document screens with synthetic folders, versions and injected actions; never call hosted data.
 'use client';
-import { Suspense, useState } from 'react';
+import { Suspense, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { publicEnvironment } from '@/core/config/public-env';
 import type { ServerActionResult } from '@/core/actions/server-action';
@@ -268,6 +268,7 @@ function DocumentFixture() {
     },
   ]);
   const [remindersEnabled, setRemindersEnabled] = useState(false);
+  const downloadFailureUsed = useRef(false);
 
   const items = documents.map((document) => ({
     ...document,
@@ -351,14 +352,26 @@ function DocumentFixture() {
     : null;
 
   const actions: DocumentActions = {
-    download: async () => ({
-      ok: true,
-      data: {
-        signedUrl: `${STORAGE_BASE}/storage/v1/object/sign/document-files/${SOCIETY_ID}/documents/${crypto.randomUUID()}.pdf?token=fixture`,
-        expiresIn: 300,
-        fileName: 'fixture.pdf',
-      },
-    }),
+    download: async () => {
+      const failOnce =
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('downloadFailure') ===
+          'once';
+      if (failOnce && !downloadFailureUsed.current) {
+        downloadFailureUsed.current = true;
+        return failure(
+          'The private file is unavailable. Nothing changed; retry.',
+        );
+      }
+      return {
+        ok: true,
+        data: {
+          signedUrl: `${STORAGE_BASE}/storage/v1/object/sign/document-files/${SOCIETY_ID}/documents/${crypto.randomUUID()}.pdf?token=fixture`,
+          expiresIn: 300,
+          fileName: 'fixture.pdf',
+        },
+      };
+    },
     prepareUpload: async (form) => {
       const parsed = documentUploadInputSchema.safeParse(input(form));
       if (!parsed.success)

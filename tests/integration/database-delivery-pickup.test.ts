@@ -60,6 +60,24 @@ describe.skipIf(!hasDatabase)('database delivery pickup', () => {
       );
       const number = household.rows[0]?.result.pickupNumber;
       expect(number).toMatch(/^[0-9]{6}$/);
+      const replaced = await database.asRole(
+        'authenticated',
+        { sub: fixture.residentId },
+        (client) =>
+          client.query<{
+            result: { pickupNumber: string; generation: number };
+          }>(
+            `select public.delivery_replace_number(
+               $1, 'pickup-replace'
+             ) as result`,
+            [entryId],
+          ),
+        { commit: true },
+      );
+      const replacement = replaced.rows[0]?.result;
+      expect(replacement?.pickupNumber).toMatch(/^[0-9]{6}$/);
+      expect(replacement?.pickupNumber).not.toBe(number);
+      expect(replacement?.generation).toBe(2);
       const foreign = await dbError(
         database.asRole(
           'authenticated',
@@ -71,27 +89,34 @@ describe.skipIf(!hasDatabase)('database delivery pickup', () => {
         ),
       );
       expect(foreign.code).toBe('P0002');
-      const verified = await database.asRole(
-        'service_role',
-        null,
-        (client) =>
-          client.query<{ result: { handle: string } }>(
-            `select public.delivery_verify_pickup(
-               $1, $2, $3, $4, $5, $6, $7, $8
-             ) as result`,
-            [
-              fixture.guardId,
-              fixture.guardRosterId,
-              'a'.repeat(64),
-              fixture.societyId,
-              fixture.deskId,
-              fixture.unitId,
-              number,
-              entryId,
-            ],
-          ),
-        { commit: true },
-      );
+      const verifyNumber = (candidate: string | undefined) =>
+        database.asRole(
+          'service_role',
+          null,
+          (client) =>
+            client.query<{
+              result: { valid: boolean; handle?: string };
+            }>(
+              `select public.delivery_verify_pickup(
+                 $1, $2, $3, $4, $5, $6, $7, $8
+               ) as result`,
+              [
+                fixture.guardId,
+                fixture.guardRosterId,
+                'a'.repeat(64),
+                fixture.societyId,
+                fixture.deskId,
+                fixture.unitId,
+                candidate,
+                entryId,
+              ],
+            ),
+          { commit: true },
+        );
+      const stale = await verifyNumber(number);
+      expect(stale.rows[0]?.result.valid).toBe(false);
+      const verified = await verifyNumber(replacement?.pickupNumber);
+      expect(verified.rows[0]?.result.valid).toBe(true);
       const handle = verified.rows[0]?.result.handle;
       if (!handle) throw new Error('Pickup verification handle was missing.');
       const check = await database.asSuperuser((client) =>
