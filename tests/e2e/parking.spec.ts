@@ -37,6 +37,8 @@ test('parking summaries remain aggregate-only and conditions are versioned', asy
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+    // Next.js can stream the document title after the fixture body.
+    await expect(page).toHaveTitle('Homeish');
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });
