@@ -1,5 +1,6 @@
 // Verify linked reversals, replacement allocation and immutable originals.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { runIntegrityChecks } from '../../scripts/integrity-check.mjs';
 import {
   createTestDatabase,
   hasDatabase,
@@ -169,6 +170,10 @@ describe.skipIf(!hasDatabase)('database payment corrections', () => {
       amount_paise: '100000',
       paid_paise: '100000',
     });
+    const integrity = await database.asSuperuser(runIntegrityChecks);
+    expect(
+      integrity.find(({ name }) => name === 'unit-ledger-balance'),
+    ).toEqual({ name: 'unit-ledger-balance', violations: 0 });
   });
 
   it('rejects a second or stale correction', async () => {
