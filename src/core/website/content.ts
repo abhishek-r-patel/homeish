@@ -29,12 +29,14 @@ import {
 import {
   getPlanAddedModules,
   isModuleInPlan,
+  MODULE_PLAN,
   PLAN_AUDIENCE,
   PLAN_FOCUS,
   PLAN_KEYS,
   PLAN_NAMES,
   PLAN_STORY,
 } from '../modules/plans';
+import { featureDescriptions } from './feature-descriptions';
 
 // Hindi is listed once in the plans description rather than as a Basic feature.
 const plans = PLAN_KEYS.map((planKey, index) => {
@@ -69,14 +71,16 @@ const moduleGroups = getRoleNavigationGroups(['admin'], MODULE_KEYS)
       ...new Map(
         group.items
           // Core Platform is always on, so it is not listed as a feature.
-          .filter((item) => item.moduleKey !== 'core')
-          .map((item) => {
-            const moduleKey = item.moduleKey;
+          .map((item) => item.moduleKey)
+          .filter((moduleKey) => moduleKey !== 'core')
+          .map((moduleKey) => {
             return [
               moduleKey,
               {
                 key: moduleKey,
                 name: MODULE_REGISTRY[moduleKey].name,
+                ...featureDescriptions[moduleKey],
+                includedFrom: PLAN_NAMES[MODULE_PLAN[moduleKey]],
               },
             ];
           }),
@@ -85,30 +89,30 @@ const moduleGroups = getRoleNavigationGroups(['admin'], MODULE_KEYS)
   }))
   .filter((group) => group.modules.length > 0);
 
-const moduleCount = MODULE_KEYS.length - 1;
+const moduleCount = MODULE_KEYS.filter((key) => key !== 'core').length;
 
 // Shared by the hero pair and the gallery so both always show the same capture and wording.
 const residentHomeSlide = {
   title: 'Resident Home',
   description:
-    'Dues, visitors and deliveries that need a response, with quick actions close by.',
+    'Check the balance for your flat and respond to a waiting visitor or parcel.',
   frame: 'phone',
   image: { dark: galleryResidentHomeDark, light: galleryResidentHome },
-  alt: 'Resident Home screen on a phone showing ₹12,500 due, one visitor and two deliveries waiting for a response.',
+  alt: 'Resident Home screen for flat A-101 with ₹12,500 overdue, one visitor and two deliveries awaiting a response.',
 } as const;
 
 const adminDashboardSlide = {
   title: 'Admin Dashboard',
   description:
-    'Today’s visitors, open requests and collections, with grouped navigation for every feature.',
+    'Check today’s visitors, open repairs and collections, then pick up the next setup step.',
   frame: 'desktop',
   image: { dark: galleryAdminHomeDark, light: galleryAdminHome },
-  alt: 'Administrator dashboard on a laptop with visitor, request and collection figures beside the grouped sidebar.',
+  alt: 'Administrator dashboard showing 12 visitors, seven open requests, collections and a half-complete setup checklist.',
 } as const;
 
 export const websiteContent = {
   metadataDescription:
-    'Homeish brings society records, daily work and resident communication into one installable web app. Explore its features, sample previews and guided setup.',
+    'Explore Homeish housing society management software for visitor entry, maintenance bills, repairs, staff and amenities. Compare plans and try the demo.',
   navigation: [
     { href: '#features', label: 'Features' },
     { href: '#roles', label: 'For Every Person' },
@@ -128,12 +132,12 @@ export const websiteContent = {
   eyebrow: 'For societies and their managing committees',
   headline: 'A clearer day for your committee. A calmer day for everyone.',
   introduction:
-    'Keep society records, daily work and resident communication in one simple place, with the features your society chooses.',
+    'Your society can plan staff shifts, check payments and follow repairs. Residents can approve guests, see what they owe and track requests in the same app.',
   facts: [
-    `${moduleCount} society features to choose from`,
-    'The right view for every person',
-    'Features chosen for your society',
-    'Works on a phone or laptop browser',
+    `${moduleCount} feature areas`,
+    'Separate views for five society roles',
+    'English and Hindi support',
+    'Works in a phone or laptop browser',
     'UPI payments go directly to the society',
   ],
   demo: {
@@ -146,24 +150,24 @@ export const websiteContent = {
     enquiryAction: 'Send an Enquiry',
   },
   heroCaption:
-    'What the committee sees on a laptop, and what a resident sees on a phone.',
+    'An administrator’s dashboard and a resident’s phone, using fictional records.',
   heroPreview: { admin: adminDashboardSlide, resident: residentHomeSlide },
-  boundariesTitle: 'Clear Boundaries from the Start.',
+  boundariesTitle: 'Who Can See What?',
   boundaries: [
     {
       name: 'Separate Society Spaces',
       description:
-        'Each society keeps its own records, settings and selected features.',
+        'Each society has its own records and settings. If you belong to more than one society, switch to the right one before you start.',
     },
     {
-      name: 'Access Shaped by Responsibility',
+      name: 'At the Gate',
       description:
-        'Residents, guards, committee members, administrators and housekeeping supervisors see only the work meant for them.',
+        'Guards can check a vehicle without browsing the resident directory. Residents can review recorded gate activity for their own flat, not their neighbours’ flats.',
     },
     {
-      name: 'Examples Using Fictional Data',
+      name: 'Inside the Society',
       description:
-        'Public screenshots use invented data. No real resident names, contacts, vehicles or society directory are published.',
+        'Residents can send a private suggestion to administrators and committee members. Other residents cannot read it. An administrator can publish a separate, anonymous update.',
     },
   ],
   problemsTitle: 'Problems Homeish Solves.',
@@ -178,74 +182,102 @@ export const websiteContent = {
   problems: [
     {
       before: 'Paper visitor registers',
-      after: 'Visitor records stay linked to the right home.',
+      after: 'Guards check guest passes and record arrivals.',
       moduleKey: 'visitor',
     },
     {
       before: 'Chasing dues on WhatsApp',
-      after: 'Bills and payment checks stay together in Billing.',
+      after: 'Residents see their balance and due date.',
       moduleKey: 'billing',
     },
     {
-      before: 'Lost complaints',
-      after: 'Service requests stay visible from report to resolution.',
+      before: 'Repairs marked done too soon',
+      after: 'A separate check can flag work that needs another visit.',
       moduleKey: 'service_request',
     },
     {
       before: 'Missed delivery handovers',
-      after: 'Gate staff record parcels and residents can respond.',
+      after: 'Guards log arrivals and record parcel handovers.',
       moduleKey: 'delivery',
     },
     {
-      before: 'Scattered notices',
-      after: 'Residents find selected society notices in one notice board.',
+      before: 'Important notices lost in chat',
+      after: 'Residents can acknowledge the latest notice.',
       moduleKey: 'notice',
     },
   ],
   featuresTitle: 'Features Grouped Around Everyday Society Work.',
   featuresDescription:
-    'These features are available for beta testing. Go-live checks are separate, and each society uses only the features selected for it.',
+    'Open a feature to see how it works. Your society chooses which features to switch on. Go-live checks are separate.',
+  sharedTitle: 'Shared Society Tools',
+  sharedDescription:
+    'Every plan starts with records for buildings, flats and members. Committees can follow action plans and hand over responsibilities when a new committee takes over.',
+  optionalDescription:
+    'With Duties enabled, managers can assign recurring work, arrange cover and review completion. With Away Mode enabled, residents can set temporary rules for visitors, helpers and deliveries.',
   moduleGroups,
+  includedFromLabel: 'Included from',
+  requiresLabel: 'Requires',
+  workflowsTitle: 'How the Work Gets Done',
+  workflows: [
+    {
+      title: 'A Leak in the Stairwell',
+      description:
+        'A resident reports the leak. An administrator assigns the repair. An administrator or housekeeping supervisor who wasn’t responsible for the repair checks it. The resident can then flag anything still wrong.',
+      requires: MODULE_REGISTRY.service_request.name,
+    },
+    {
+      title: 'A Payment to Match',
+      description:
+        'A resident pays the society by UPI and shares the reference. The administrator checks the payment against the bank account, then confirms it or explains why it was rejected.',
+      requires: MODULE_REGISTRY.billing.name,
+    },
+    {
+      title: 'A Contract Due for Renewal',
+      description:
+        'With contract reminders linked to Duties, an approaching expiry creates a task. The assigned person checks the service record. The committee can then decide whether to renew.',
+      requires: `${MODULE_REGISTRY.amc.name} + Duties with the expiry rule enabled`,
+    },
+  ],
   peopleTitle: 'One App. The Right View for Every Person.',
   peopleDescription:
     'Choose a person to see the screens they use. Names and figures are fictional, and this is not a connected demo.',
   dayTitle: 'One Day In Your Society.',
   dayDescription:
-    'Five small moments, from the morning gate to the evening notice board.',
+    'Follow one day at Green Meadows, a fictional society using these features.',
   day: [
     {
       time: '8:00 AM',
-      title: 'A Guest Is Expected',
+      title: 'A Shift Needs Cover',
       description:
-        'The resident approves the visitor, and the guard sees the right arrival at the gate.',
-      moduleKey: 'visitor',
+        'An administrator spots a gap in the morning rota and assigns a replacement. The original absence stays on record.',
+      moduleKey: 'staff',
     },
     {
       time: '11:30 AM',
-      title: 'A Parcel Is Recorded',
+      title: 'A Parcel Arrives',
       description:
-        'The delivery stays traceable until the resident responds and the gate closes the handover.',
+        'The guard records a parcel for A-101. With parcel custody enabled, the gate desk keeps a record until collection.',
       moduleKey: 'delivery',
     },
     {
       time: '2:00 PM',
-      title: 'A Bill Is Ready',
+      title: 'A Resident Joins a Class',
       description:
-        'The resident sees the society bill and submits payment details for the society administrator to check.',
-      moduleKey: 'billing',
+        'A resident checks the clubhouse timetable and enrols in a yoga class with a free place.',
+      moduleKey: 'amenity',
     },
     {
       time: '5:00 PM',
-      title: 'A Request Is Resolved',
+      title: 'A Round Is Checked',
       description:
-        'The repair moves from reported work to a clear resolved state without a separate chase thread.',
-      moduleKey: 'service_request',
+        'The guard scans the last checkpoint. A missed stop on the route is flagged for review.',
+      moduleKey: 'patrol',
     },
     {
       time: '7:00 PM',
-      title: 'A Notice Is Read',
+      title: 'A Water Shutoff Is Announced',
       description:
-        'The chosen audience can open the notice and managers can see the aggregate read count.',
+        'Residents acknowledge tomorrow’s water shutoff notice. The administrator can see who still needs a reminder.',
       moduleKey: 'notice',
     },
   ],
@@ -266,7 +298,7 @@ export const websiteContent = {
       key: 'resident',
       label: 'Residents',
       description:
-        'See your own bills, notices, bookings, visitors and requests with flat-aware navigation.',
+        'Choose your flat to check dues, approve a guest or follow a repair.',
       slides: [
         residentHomeSlide,
         {
@@ -308,7 +340,7 @@ export const websiteContent = {
       key: 'admin',
       label: 'Admins',
       description:
-        'Manage bills, requests, people and everyday follow-through from one organized workspace.',
+        'Check collections, review payment references and send notices to the right homes.',
       slides: [
         adminDashboardSlide,
         {
@@ -341,15 +373,15 @@ export const websiteContent = {
       key: 'guard',
       label: 'Guards',
       description:
-        'Keep gate actions first, with big visitor and delivery controls and no unrelated society data.',
+        'Keep gate actions first, from visitor and vehicle checks to parcel handovers and rounds.',
       slides: [
         {
           title: 'Gate Desk',
           description:
-            'Log visitors and deliveries, start rounds and check vehicles from large buttons.',
+            'Log a visitor or delivery, check a vehicle and see when the next round starts.',
           frame: 'phone',
           image: { dark: guardPreviewDark, light: guardPreview },
-          alt: 'Guard dashboard with visitor, delivery, round and vehicle actions.',
+          alt: 'Gate desk with visitor and delivery requests, vehicle checks and the next Tower A round.',
         },
       ],
     },
@@ -357,15 +389,15 @@ export const websiteContent = {
       key: 'committee',
       label: 'Committee',
       description:
-        'Review society work, meetings and reports with clear read-only limits where required.',
+        'Follow collections and repairs, review meeting minutes and plan the next steps.',
       slides: [
         {
           title: 'Committee Workspace',
           description:
-            'Society figures, quick actions and upcoming meetings and dues in one view.',
+            'Compare collections with outstanding dues and see which minutes and repairs need review.',
           frame: 'desktop',
           image: { dark: committeePreviewDark, light: committeePreview },
-          alt: 'Committee dashboard with society figures, quick actions and upcoming work.',
+          alt: 'Committee workspace showing monthly collections, meeting minutes to review and open repairs.',
         },
       ],
     },
@@ -373,18 +405,18 @@ export const websiteContent = {
       key: 'housekeeping',
       label: 'Housekeeping',
       description:
-        'Record stock, log issues and follow daily work without seeing unrelated society areas.',
+        'Track supplies, plan inspections and check completed repairs before signing off.',
       slides: [
         {
           title: 'Today’s Work',
           description:
-            'Record stock, log issues and open the requests that need attention today.',
+            'Spot low supplies, recheck a repair and see the next inspection and shift.',
           frame: 'desktop',
           image: {
             dark: housekeepingPreviewDark,
             light: housekeepingPreview,
           },
-          alt: 'Housekeeping dashboard with inventory, request and daily-check actions.',
+          alt: 'Housekeeping dashboard showing low floor cleaner stock, a lobby repair to recheck and the afternoon shift.',
         },
       ],
     },
@@ -396,12 +428,12 @@ export const websiteContent = {
     {
       name: 'Set Up the Society',
       description:
-        'The Homeish team works with your committee to understand the society, flats and required features.',
+        'The Homeish team sets up your society and can import your list of flats and residents in bulk.',
     },
     {
       name: 'Switch on the Agreed Tools',
       description:
-        'Your committee and the Homeish team agree a plan, any add-ons and the settings needed.',
+        'Your committee chooses a plan and any add-ons. The Homeish team switches on the agreed features and settings.',
     },
     {
       name: 'Complete the Administrator Checklist',
@@ -411,7 +443,7 @@ export const websiteContent = {
   ],
   plansTitle: 'Plans That Grow With Your Society.',
   plansDescription:
-    'Each plan includes everything in the plans before it, and Hindi comes with every plan. Talk to us about which plan suits your society.',
+    'Each plan adds to the one before it. Hindi comes with every plan. Need one feature from a higher plan? Ask for it as an add-on. Your society and the Homeish team agree what to switch on during setup.',
   plans,
   planAudienceLabel: 'Best for',
   planComparisonTitle: 'Compare Plans Feature by Feature',
@@ -441,12 +473,17 @@ export const websiteContent = {
     {
       question: 'Can we use Homeish for our society today?',
       answer:
-        'Not yet through open sign-up. Homeish is currently in beta, and testing, guided setup and go-live checks remain separate steps.',
+        'Homeish is in beta. You can try the demo now. New societies need guided setup and go-live checks with the Homeish team. There is no open sign-up.',
     },
     {
       question: 'What can I try in the demo?',
       answer:
-        'Choose Green Meadows for English and every feature, or Gulmohar for Hindi and the core features. Try any of six roles; the data is made up and resets on a schedule.',
+        'Choose Green Meadows for a wider set of features in English or Gulmohar for a smaller set in Hindi. Try any of six roles. The records are fictional and reset on a schedule.',
+    },
+    {
+      question: 'Can we bring our existing flat and resident records?',
+      answer:
+        'Yes. The Homeish team can help import flats and residents in bulk during setup. Agree which records to bring over before the move.',
     },
     {
       question: 'Does Homeish collect maintenance payments?',
@@ -464,6 +501,21 @@ export const websiteContent = {
         'Society administrators can change everyday settings. Broader setup choices are agreed with the Homeish team because requirements can differ between societies.',
     },
     {
+      question: 'Can residents use Homeish in Hindi?',
+      answer:
+        'Hindi comes with every plan. Once your society enables it, you can choose English or Hindi for the app. Homeish does not translate messages written by residents.',
+    },
+    {
+      question: 'Can I manage visits while I am away?',
+      answer:
+        'If your society enables Away Mode, you can schedule temporary rules for guests, helpers and deliveries and name a caretaker. This does not give them your account or automatically approve visitors.',
+    },
+    {
+      question: 'What happens when our committee changes?',
+      answer:
+        'Administrators organise the handover. Named members can confirm their sections and flag missing items. The new committee still needs its own access. No one needs to share a password.',
+    },
+    {
       question: 'Who can see an enquiry?',
       answer:
         'Only authorized Homeish team members can view or delete public enquiries. The form does not expose them to societies, residents or administrators.',
@@ -479,6 +531,6 @@ export const websiteContent = {
     'Tell us about your society. Enter an email address or phone number so the Homeish team can reply.',
   closingTitle: 'Less Chasing. More Clarity.',
   closingDescription:
-    'Built to help every part of a society keep work moving, with clear limits and no claims about work that is not available yet.',
+    'Try a resident’s view, then switch to the committee to see the same society from the other side.',
   tagline: 'A little more like home.',
 } as const;

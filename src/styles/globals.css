@@ -299,6 +299,13 @@
   }
 }
 
+/* The rounded disclosure and hero frames clip outlines outside their controls. */
+.marketing-page-main summary:focus-visible,
+.marketing-page-main figure button:focus-visible {
+  border-radius: var(--radius-lg);
+  outline-offset: calc(-1 * var(--spacing-space-1));
+}
+
 .marketing-page-main > section {
   animation: marketing-section-rise var(--duration-motion-slow) ease-out both;
 }

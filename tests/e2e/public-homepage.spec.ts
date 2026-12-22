@@ -13,9 +13,7 @@ test('shows the refreshed homepage and saves a public enquiry accessibly', async
       name: 'A clearer day for your committee. A calmer day for everyone.',
     }),
   ).toBeVisible();
-  await expect(
-    page.getByText('26 society features to choose from'),
-  ).toBeVisible();
+  await expect(page.getByText('26 feature areas')).toBeVisible();
   await expect(
     page.getByText(
       'Homeish is currently in beta. New societies join through guided setup while testing and go-live checks continue.',
@@ -105,6 +103,84 @@ test('shows the refreshed homepage and saves a public enquiry accessibly', async
   await expect(page.getByLabel('Your Name (required)')).toHaveValue('');
   await expect(page.getByLabel('Plan You’re Interested In')).toHaveValue('');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('opens feature details by keyboard and distinguishes optional settings from plans', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/fixtures/public-homepage');
+  await page.getByRole('link', { name: 'Features', exact: true }).click();
+  const catalogue = page.locator('#features');
+  await expect(catalogue.getByRole('heading', { level: 2 })).toBeInViewport();
+  await expect(catalogue).toContainText('With Away Mode enabled');
+  const delivery = catalogue
+    .locator('details')
+    .filter({ hasText: 'Delivery Management' });
+  const summary = delivery.locator('summary');
+  await expect(summary).toContainText(
+    'Follow a parcel from arrival to collection.',
+  );
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(summary).toBeFocused();
+  const focusFits = await summary.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return (
+      parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth) <= 0
+    );
+  });
+  expect(focusFits, 'The disclosure clips any outline outside its border').toBe(
+    true,
+  );
+  await page.keyboard.press('Enter');
+  await expect(delivery.getByText(/switch on parcel custody/)).toBeVisible();
+  await expect(delivery.getByText('Included from: Basic')).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await page.keyboard.press('Space');
+  await expect(delivery.getByText('Included from: Basic')).toBeHidden();
+  await expect(summary).toBeFocused();
+});
+
+test('decodes each role’s fictional screens in both themes', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/fixtures/public-homepage');
+  const gallery = page.getByRole('region', { name: 'Homeish Screens' });
+  const sources = new Set<string>();
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') {
+      await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+    }
+    for (const role of [
+      'Residents',
+      'Admins',
+      'Guards',
+      'Committee',
+      'Housekeeping',
+    ]) {
+      await gallery.getByRole('button', { name: role, exact: true }).click();
+      const previews = gallery.getByRole('img');
+      await expect(previews).toHaveCount(
+        ['Residents', 'Admins'].includes(role) ? 4 : 1,
+      );
+      for (const preview of await previews.all()) {
+        await preview.scrollIntoViewIfNeeded();
+        await expect(preview).toHaveAttribute('data-preview-theme', theme);
+        await expect(preview).toHaveAttribute('alt', /\S/);
+        sources.add(
+          await preview.evaluate(async (image: HTMLImageElement) => {
+            await image.decode();
+            return image.currentSrc;
+          }),
+        );
+      }
+    }
+  }
+  expect(sources.size).toBe(22);
 });
 
 test('uses one Holo facts card, the shared Beta chip and matching themed previews', async ({
