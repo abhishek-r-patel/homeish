@@ -65,13 +65,13 @@ export function MarketingPage({
   return (
     <>
       <a
-        className="sr-only z-10 rounded-md bg-surface p-space-4 text-brand focus:not-sr-only focus:fixed focus:top-space-4 focus:left-space-4"
+        className="sr-only z-30 rounded-md bg-surface p-space-4 text-brand focus:not-sr-only focus:fixed focus:top-space-4 focus:left-space-4"
         href="#main"
       >
         {copy.labels.skip}
       </a>
-      <header className="sticky top-0 z-20 border-b border-rule bg-surface/90 shadow-card backdrop-blur-xl">
-        <div className="mx-auto flex max-w-content-marketing flex-wrap items-center justify-between gap-space-5 px-space-5 py-space-5">
+      <header className="top-0 z-20 border-b border-rule bg-surface/90 shadow-card backdrop-blur-xl xl:sticky">
+        <div className="mx-auto flex max-w-content-marketing flex-wrap items-center justify-between gap-x-space-4 gap-y-space-1 px-space-4 py-space-2 medium:px-space-5">
           <div className="flex items-center gap-space-3">
             <Link className="inline-flex min-h-12 items-center" href="/">
               <Brand subtitle={copy.tagline} />
@@ -80,11 +80,11 @@ export function MarketingPage({
           </div>
           <nav
             aria-label={copy.labels.navigation}
-            className="flex flex-wrap gap-x-space-5 gap-y-space-2"
+            className="flex flex-wrap gap-x-space-4 medium:gap-x-space-5"
           >
             {copy.navigation.map((item) => (
               <a
-                className="inline-flex min-h-12 items-center"
+                className="inline-flex min-h-12 min-w-12 items-center"
                 href={item.href}
                 key={item.href}
               >
@@ -94,7 +94,7 @@ export function MarketingPage({
           </nav>
           <nav
             aria-label={copy.labels.societyNavigation}
-            className="flex flex-wrap items-center gap-space-5 text-brand"
+            className="flex flex-wrap items-center gap-x-space-2 text-brand medium:gap-x-space-5"
           >
             <a
               className="inline-flex min-h-12 items-center underline underline-offset-4"
@@ -109,10 +109,14 @@ export function MarketingPage({
           </nav>
         </div>
       </header>
-      <main className="marketing-page-main" id="main" tabIndex={-1}>
+      <main
+        className="marketing-page-main xl:[&_:focus]:scroll-mt-24 xl:[&>section[id]]:scroll-mt-space-8"
+        id="main"
+        tabIndex={-1}
+      >
         <section
           aria-labelledby="intro-title"
-          className="mx-auto grid max-w-content-marketing gap-space-7 px-space-5 py-space-8 expanded:grid-cols-2"
+          className="mx-auto grid max-w-content-marketing gap-space-7 px-space-5 py-space-6 medium:py-space-8 expanded:grid-cols-2"
         >
           <div className="min-w-0">
             <p className="mb-space-5 text-caption font-semibold uppercase tracking-widest text-ink-muted">
@@ -244,7 +248,7 @@ export function MarketingPage({
         </section>
         <section
           aria-labelledby="features-title"
-          className="mx-auto max-w-content-marketing scroll-mt-space-5 px-space-5 py-space-8"
+          className="mx-auto max-w-content-marketing scroll-mt-space-5 px-space-4 py-space-6 medium:px-space-5 medium:py-space-8"
           id="features"
         >
           <h2 className="text-display font-bold" id="features-title">
@@ -253,24 +257,65 @@ export function MarketingPage({
           <p className="mt-space-4 max-w-content-default text-ink-muted">
             {copy.featuresDescription}
           </p>
-          <div className="mt-space-7 grid gap-space-6 expanded:grid-cols-2">
+          <div className="mt-space-6 rounded-lg border border-rule bg-surface p-space-5">
+            <h3 className="text-heading font-semibold">{copy.sharedTitle}</h3>
+            <div className="mt-space-3 grid gap-space-4 text-ink-muted expanded:grid-cols-2">
+              <p>{copy.sharedDescription}</p>
+              <p>{copy.optionalDescription}</p>
+            </div>
+          </div>
+          <div className="mt-space-6 grid gap-space-6">
             {copy.moduleGroups.map((group) => (
-              <article
-                className="rounded-lg border border-rule bg-surface p-space-5 shadow-card transition duration-motion-base ease-out hover:-translate-y-0.5 hover:border-brand/40"
-                key={group.name}
-              >
+              <article key={group.name}>
                 <h3 className="text-heading font-semibold">{group.name}</h3>
-                <ul className="mt-space-4 grid gap-space-2 text-body">
+                <ul className="mt-space-3 grid items-start gap-space-3 text-body expanded:grid-cols-2">
                   {group.modules.map((module) => (
-                    <li
-                      className="flex items-center gap-space-3 border-t border-rule pt-space-2"
-                      key={module.key}
-                    >
-                      <ModuleIconTile moduleKey={module.key} size="sm" />
-                      {module.name}
+                    <li key={module.key}>
+                      <Accordion
+                        title={
+                          <span className="flex items-start gap-space-2 medium:gap-space-3">
+                            <ModuleIconTile moduleKey={module.key} size="sm" />
+                            <span className="grid gap-space-1">
+                              <span>{module.name}</span>
+                              <span className="text-body text-ink-muted">
+                                {module.benefit}
+                              </span>
+                            </span>
+                          </span>
+                        }
+                      >
+                        <p>{module.detail}</p>
+                        <p className="mt-space-3 text-body-strong">
+                          {copy.includedFromLabel}: {module.includedFrom}
+                        </p>
+                      </Accordion>
                     </li>
                   ))}
                 </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section
+          aria-labelledby="workflows-title"
+          className="mx-auto max-w-content-marketing px-space-5 pb-space-8"
+        >
+          <h2 className="text-display font-bold" id="workflows-title">
+            {copy.workflowsTitle}
+          </h2>
+          <div className="mt-space-6 grid gap-space-6 expanded:grid-cols-3">
+            {copy.workflows.map((example) => (
+              <article
+                className="border-t border-rule pt-space-4"
+                key={example.title}
+              >
+                <h3 className="text-heading font-semibold">{example.title}</h3>
+                <p className="mt-space-3 text-ink-muted">
+                  {example.description}
+                </p>
+                <p className="mt-space-4 text-body-strong">
+                  {copy.requiresLabel}: {example.requires}
+                </p>
               </article>
             ))}
           </div>

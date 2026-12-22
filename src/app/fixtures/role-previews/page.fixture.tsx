@@ -23,6 +23,10 @@ const modules: ModuleKey[] = [
   'service_request',
   'housekeeping',
   'notice',
+  'parking',
+  'patrol',
+  'staff',
+  'meeting',
 ];
 
 function Preview() {
@@ -75,16 +79,36 @@ function Preview() {
                 moduleKey: 'housekeeping' as const,
               },
               {
-                label: 'Open Requests',
+                label: 'Daily Checks',
                 moduleKey: 'service_request' as const,
               },
             ]
-          : [
-              { label: 'Post a Notice', moduleKey: 'notice' as const },
-              { label: 'Review Payments', moduleKey: 'billing' as const },
-              { label: 'Generate Bills', moduleKey: 'billing' as const },
-              { label: 'Add Expense', moduleKey: 'expense' as const },
-            ];
+          : role === 'committee'
+            ? [
+                { label: 'Reports', moduleKey: 'core' as const },
+                { label: 'Meetings', moduleKey: 'meeting' as const },
+                { label: 'Notices', moduleKey: 'notice' as const },
+                { label: 'Requests', moduleKey: 'service_request' as const },
+              ]
+            : [
+                { label: 'Post a Notice', moduleKey: 'notice' as const },
+                { label: 'Review Payments', moduleKey: 'billing' as const },
+                { label: 'Generate Bills', moduleKey: 'billing' as const },
+                { label: 'Add Expense', moduleKey: 'expense' as const },
+              ];
+
+  const attention =
+    role === 'housekeeping'
+      ? ['Floor cleaner is low', 'Lobby repair needs a recheck']
+      : role === 'committee'
+        ? ['Review meeting minutes', 'Check open repair requests']
+        : ['2 visitor requests waiting', '3 deliveries need a response'];
+  const upcoming =
+    role === 'guard'
+      ? ['Tower A round · 11:00 AM', 'Shift handover · 2:00 PM']
+      : role === 'housekeeping'
+        ? ['Lobby inspection · 11:30 AM', 'Afternoon shift · 2:00 PM']
+        : ['Monthly meeting · 28 Nov', 'Bill due · 10 Dec'];
 
   return (
     <Shell
@@ -105,8 +129,8 @@ function Preview() {
           <div className="grid grid-cols-2 gap-space-3 expanded:grid-cols-4">
             <StatTile label="Visitors Today" value="12" />
             <StatTile label="Open Requests" value="7" />
-            <StatTile label="Collected This Month" value="₹4.5L" />
-            <StatTile label="Outstanding" value="₹1.2L" />
+            <StatTile label="Collected This Month" value="₹4,50,000.00" />
+            <StatTile label="Outstanding" value="₹12,500.00" />
           </div>
         ) : null}
         <Card title="Quick Actions">
@@ -123,26 +147,23 @@ function Preview() {
           </div>
         </Card>
         <div className="grid gap-space-4 expanded:grid-cols-2">
-          <Card title="Needs Attention">
-            <ul className="grid gap-space-2 text-body">
-              <li className="rounded-md border border-rule p-space-3">
-                2 visitor requests waiting
-              </li>
-              <li className="rounded-md border border-rule p-space-3">
-                3 deliveries need a response
-              </li>
-            </ul>
-          </Card>
-          <Card title="Coming Up">
-            <ul className="grid gap-space-2 text-body">
-              <li className="rounded-md border border-rule p-space-3">
-                Monthly meeting · 28 Nov
-              </li>
-              <li className="rounded-md border border-rule p-space-3">
-                Bill due · 10 Dec
-              </li>
-            </ul>
-          </Card>
+          {[
+            { title: 'Needs Attention', items: attention },
+            { title: 'Coming Up', items: upcoming },
+          ].map((card) => (
+            <Card key={card.title} title={card.title}>
+              <ul className="grid gap-space-2 text-body">
+                {card.items.map((item) => (
+                  <li
+                    className="rounded-md border border-rule p-space-3"
+                    key={item}
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          ))}
         </div>
       </section>
     </Shell>
