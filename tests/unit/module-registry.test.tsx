@@ -284,6 +284,20 @@ describe('module registry', () => {
     expect(getRoleNavigationGroups(['admin'], [])).not.toEqual([]);
   });
 
+  it('groups emergency access with gate security without moving resident help', () => {
+    for (const role of ['admin', 'committee'] as const) {
+      const emergency = getRoleNavigation([role], ['sos']).find(
+        (item) => item.href === '/admin/sos',
+      );
+      expect(emergency?.topic).toBe('Gate & Security');
+    }
+    expect(
+      getRoleNavigation(['resident'], ['sos']).find(
+        (item) => item.href === '/sos',
+      )?.topic,
+    ).toBe('Get Help');
+  });
+
   it('exposes enabled directory routes for each permitted role', () => {
     expect(
       getRoleNavigation(['resident'], ['directory'])

@@ -151,7 +151,7 @@ const ADMIN_TOPIC_BY_HREF: Readonly<Record<string, NavigationTopic>> = {
   '/admin/staff': 'Gate & Security',
   '/admin/patrol': 'Gate & Security',
   '/admin/parking': 'Gate & Security',
-  '/sos': 'Gate & Security',
+  '/admin/sos': 'Gate & Security',
   '/admin/billing': 'Money',
   '/admin/expenses': 'Money',
   '/admin/vendors': 'Money',
