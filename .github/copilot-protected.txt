@@ -16,6 +16,7 @@ scripts/set-db-password.ps1
 scripts/create-society.mjs
 scripts/developer-account.mjs
 scripts/backup-*.mjs
+scripts/supabase-switch.mjs
 
 # Service-role access stays isolated and requires deliberate review.
 src/core/privileged/**

@@ -2,13 +2,16 @@
 
 _A little more like home._
 
-Homeish is a multi-tenant society-management web app. Its approved foundation is a single Next.js App Router application with TypeScript, Tailwind CSS and Supabase.
+Homeish is a society-management web app for residents, guards, housekeeping supervisors, society administrators and committee members. One Next.js application serves multiple societies, with separate data and permissions for each. The stack is TypeScript, Tailwind CSS and Supabase.
 
-## Product scope and roadmap
+## Current state — 22 December 2026
 
-The [product requirements](docs/PRD.md#prd-mvp) distinguish approved scope from proposals. [Implementation plan §1.4](docs/IMPLEMENTATION_PLAN.md#overview-connected) tracks the connected workflows: P69–P80 are on beta/TestDB, not `main`; P81–P89 have local builds with incomplete verification and are not hosted. The [completion handoff](docs/IMPLEMENTATION_PLAN.md#completion) covers remaining journeys and checks, including older test gaps. Duties is opt-in, parcel custody requires society cutover, and P71 extends existing modules. Owner acceptance, production promotion and society enablement are separate decisions.
+- **Released:** `main` and `beta` contain the same application code after PR #56. The [21 connected workflows](docs/IMPLEMENTATION_PLAN.md#overview-connected) (P69–P89) cover daily operations, repairs, finance, household changes, facilities, privacy, Away Mode and Gate Activity. Release does not turn on every feature: Duties is opt-in and parcel custody needs a society-by-society switch.
+- **Availability:** the last confirmed switch paused `homeish-live` and restored `homeish-testdb`. Production database-backed features are unavailable while live is paused. Beta and the beta demo use TestDB; the public demo uses its own database. See [deployment and database status](docs/DEPLOYMENT.md#1-environments) for dated checks, not a real-time uptime guarantee.
+- **Still open:** [owner walkthroughs](docs/UAT_SCRIPT.md#future-connected-workflows) for the connected workflows, operational checks and [first-society readiness](docs/IMPLEMENTATION_PLAN.md#current-next-steps). Earlier module acceptance does not cover these additions.
+- **Proposed, not built:** [Unified Change History (P90)](docs/IMPLEMENTATION_PLAN.md#p90). Today, authorised admins and eligible committee members have society Change History; residents have Gate Activity and individual module histories. There is no single all-module history for every role.
 
-Homeish supports onboarding with its own CSV templates. [Migration tools for competing apps](docs/roadmap/deferred-features.md#competitor-migration) are deferred.
+See the [product requirements](docs/PRD.md#prd-mvp) for scope and the [implementation plan](docs/IMPLEMENTATION_PLAN.md#how-to-read-this-plan) for released, accepted and deferred work. Homeish supports onboarding with its own CSV templates. [Migration tools for competing apps](docs/roadmap/deferred-features.md#competitor-migration) are deferred.
 
 ## Requirements
 
@@ -29,7 +32,7 @@ Line endings are normalised to LF by `.gitattributes`, so formatting checks beha
 
 ### Database-specific environment profiles
 
-Settings for each database live in their own ignored file named `.env.<profile>.local`: `.env.testdb.local` for `homeish-testdb`, `.env.demo.local` for `homeish-demo` and `.env.live.local` for `homeish-live`. The live file exists only as the source for filling GitHub/Vercel secrets later (owner decision, AD-14); it cannot be used to run anything locally. Project URLs, keys and generated app secrets are filled from Supabase automatically; values for paused projects stay `pending-resume-...` until each is resumed. Never paste values into chat or commit them. Set a database password without showing it on screen:
+Use separate ignored files for each database: `.env.testdb.local` for `homeish-testdb` and `.env.demo.local` for `homeish-demo`. Copy the names from `.env.example` and configure each profile separately. `.env.live.local` is only a source for filling GitHub/Vercel secrets (AD-14); the profile loader refuses `live`. Never paste values into chat or commit them. Set a database password without showing it on screen:
 
 ```powershell
 ./scripts/set-db-password.ps1 testdb   # hidden prompt; also demo or live
@@ -37,7 +40,9 @@ npm run dev:testdb                     # app against homeish-testdb
 npm run env -- testdb <command...>     # any other command with that profile
 ```
 
-`scripts/with-env.mjs` loads the profile before the command starts, so its values take precedence over `.env.local`. It refuses the `live` profile, and refuses to run if the file is missing or does not list every variable in `.env.example` (it names the missing variables, never values), so a profile is never silently completed from another database's settings. Plain `npm run dev` keeps using `.env.local` with placeholders.
+`scripts/with-env.mjs` loads the profile before the command starts, so its values take precedence over `.env.local`. It refuses missing profiles or missing variable names from `.env.example`. Plain `npm run dev` uses the normal Next.js environment, including `.env.local`.
+
+**Local tool, not part of PR #56:** the [Supabase switch](docs/LOCAL_SETUP.md#3-supabase-projects) manages availability for `live`, `testdb` and `demo` using a separate project-scoped token. `npm run supabase:switch` prompts for a plan and defaults to cancelling. It does not migrate or seed a database.
 
 ## Website, society addresses and beta
 
@@ -52,17 +57,15 @@ Approved hosting topology (PRD D-97 and ARCHITECTURE AD-15). The Vercel team is 
 | `maplewood-homeish.vercel.app` | `homeish`      | `main`     | Reserved; disabled pending onboarding           |
 | `<slug>-homeish.vercel.app`    | `homeish`      | `main`     | Future society addresses, claimed at onboarding |
 
-Vercel refused nested free addresses, so P61 uses these flat names. Both demo addresses are attached to their projects. `maplewood-homeish.vercel.app` stays reserved and disabled until onboarding is approved. See [Deployment](docs/DEPLOYMENT.md#1-environments).
-
 `APP_DEPLOYMENT=shared` serves the website and society hosts; `APP_DEPLOYMENT=demo` serves the public demo; `APP_DEPLOYMENT=beta` serves beta and the beta demo. `APP_BASE_DOMAIN` defaults to `homeish.vercel.app`. Unknown society hosts return 404, never another society or the public demo. Provider-supplied deployment aliases resolve only to their own project's surface. Hostnames select a screen, not an authenticated society or permission.
 
-The demo uses two labelled synthetic societies: Green Meadows Residency (50 flats, English, 27 enabled modules) and Gulmohar Apartments (30 flats, Hindi, the MVP modules plus Language Support). The host-locked **Try as** flow was smoke-tested on beta for all six roles; database resets revoke demo sessions and rebuild the data. The public demo is open; full owner acceptance testing remains separate.
+Both demos use two synthetic societies: Green Meadows Residency (90 flats, English first, 27 enabled modules) and Gulmohar Apartments (30 flats, Hindi first, 6 enabled modules including Core and Language Support). The **Try as** flow was smoke-tested on beta for all six roles. Each demo reset revokes its own demo sessions and rebuilds its records. See [seed coverage and known limits](docs/DATABASE.md#143-seed-data-non-production-only).
 
 The homepage uses one **Try demo** entry at each call to action. Visitors choose a society and role on the demo host. The demo uses the real app with synthetic data, shows a reset banner, and resets only its labelled database.
 
 **Tenancy:** [P18](docs/IMPLEMENTATION_PLAN.md#p18) released the disabled-by-default move workflow, private proofs/NOC and Core occupancy integration. The development-only `/fixtures/tenancy` uses synthetic records and in-memory file transport by default; it is not present in production.
 
-**Tenancy on beta:** [P79](docs/IMPLEMENTATION_PLAN.md#p79) adds move checks, follow-ups, handover acknowledgements, record-only transfers and same-occupancy renewals. [P80](docs/IMPLEMENTATION_PLAN.md#p80) adds private certificate applications, renovation permits, individual worker passes, inspections, disputes and external deposit evidence. Neither automatically changes ownership, occupancy or payments, exposes prior household history or bypasses gate checks.
+**Released tenancy extensions:** [P79](docs/IMPLEMENTATION_PLAN.md#p79) adds move checks, follow-ups, handover acknowledgements, record-only transfers and same-occupancy renewals. [P80](docs/IMPLEMENTATION_PLAN.md#p80) adds private certificate applications, renovation permits, individual worker passes, inspections, disputes and external deposit evidence. Neither automatically changes ownership, occupancy or payments, exposes prior household history or bypasses gate checks.
 
 For local beta, stop the shared dev server, set `$env:APP_DEPLOYMENT='beta'` and run `npm run dev`; visit http://beta.localhost:3000. Remove that variable to return to the shared site. Do not run both dev modes against the same Next.js output directory.
 
@@ -72,23 +75,14 @@ Open a pull request from the feature branch into `beta`, wait for the required c
 
 `demo-homeish` also builds `main`, with `APP_DEPLOYMENT=demo` and its own synthetic database. Do not attach more society hosts before onboarding, copy another app's credentials into Homeish, or reset a production database as part of demo setup.
 
-### Hosting setup and resume approval (historical, 2026-11-09)
-
-- Implementation and documentation are committed and pushed to `main` and `beta` in the same GitHub repository.
-- The GitHub repository is `abhishek-r-patel/homeish`. Vercel projects `homeish` and `beta-homeish` are connected to it, with Production branches `main` and `beta` respectively, Next.js preset and Node.js 24 at setup (both projects were set to Node.js 26.x on 2026-11-18, matching `package.json` engines).
-- `homeish.vercel.app` is attached to `homeish` and `beta-homeish.vercel.app` to `beta-homeish`. The originally requested product address belonged to another Vercel project, which led to the Homeish name (PRD D-01).
-- Earlier pushes created scaffold deployments under the previous name; the owner temporarily paused both projects. The owner subsequently approved resuming both projects, committing/pushing this configuration, and publishing the current feature branch through `beta` and then `main`. Release-branch Git deployments are now enabled in repository configuration. No demo/beta nested domains or real society hosts have been attached.
-- Each project has its own scaffold-only environment configuration; no backend, SMTP or real society credentials are connected. `APP_BASE_DOMAIN` is `homeish.vercel.app` in both projects. The planned canonical beta URL is `https://beta.homeish.vercel.app`; use the attached `https://beta-homeish.vercel.app` address for current hosted testing. Verify deployment success, HTTPS and host isolation after merging. Attaching additional domains and activating societies remain separate work.
-- Local verification passed: formatting, lint, type checking, 33 unit tests, four browser tests (including automated accessibility and the exact 15-minute reset), and production build. This is not hosted verification, manual assistive-technology testing or launch approval.
-- Hosted smoke check on 2026-11-09: `https://homeish.vercel.app` served the public marketing page and `https://beta-homeish.vercel.app` served the beta scaffold over HTTPS. This does not verify database connectivity, real society workflows or production readiness.
-
 ### Off-site backup setup
 
 Google Drive replaces the disabled R2 backup implementation. Follow the
 [phone-friendly Google API setup guide](docs/GOOGLE_DRIVE_BACKUP_SETUP.md) for
 owner authorization, then the [backup/restore runbook](docs/OPERATIONS.md#database-backups-and-restore).
-Automation remains disabled until credentials, an encrypted backup, and a restore
-drill are verified. No Google account password is used.
+The encrypted TestDB backup and restore drill passed. Scheduled production
+backups remain disabled pending separate setup and verification. No Google
+account password is used.
 
 ## Checks
 
@@ -99,7 +93,7 @@ npm run e2e
 npm run build
 ```
 
-`npm run check` runs formatting, lint, strict type checking, unit tests, source-header checks, a public-environment-name check, the migration naming check and the privileged-import check. `npm run test:integration:local` applies all migrations to a throwaway local PostgreSQL 17 server and runs the database integration tests (see [Local setup](docs/LOCAL_SETUP.md)). GitHub Actions runs static checks and build, database integration tests on a disposable `postgres:17` service, and browser tests as parallel jobs; it also scans repository history with Gitleaks, and CodeQL scans the code for vulnerabilities on pushes, pull requests and weekly. Other database commands (`npm run db:list`, `db:push`, `db:types`, `db:types:check`, `db:new`) are listed in [Local setup](docs/LOCAL_SETUP.md). Playwright runs the browser smoke and accessibility check. The disabled-society control assertions are scoped to the page's main content so framework development tools do not count as society controls.
+`npm run check` runs formatting, lint, strict type checking, unit tests and checks for source headers, naming, public environment names, migration names and privileged imports. `npm run test:integration:local` applies all migrations to a throwaway local PostgreSQL 17 server and runs the database integration tests (see [Local setup](docs/LOCAL_SETUP.md)). GitHub Actions runs static checks and build, database integration tests on a disposable `postgres:17` service, and browser tests as parallel jobs; it also scans repository history with Gitleaks, and CodeQL scans the code for vulnerabilities on pushes, pull requests and weekly. Other database commands (`npm run db:list`, `db:push`, `db:types`, `db:types:check`, `db:new`) are listed in [Local setup](docs/LOCAL_SETUP.md). Playwright runs the browser smoke and accessibility check. The disabled-society control assertions are scoped to the page's main content so framework development tools do not count as society controls.
 
 ## Project structure
 
@@ -109,7 +103,8 @@ npm run build
 - `src/components/`: shared UI and domain UI not moved into modules
 - `src/components/ui/`: shared design-system controls
 - `src/styles/`: Tailwind theme and global tokens
-- `public/`: Homeish logo and later PWA assets
+- `public/`: fonts, branding and website previews
+- `scripts/`: local checks, project switching and guarded operational tools
 - `supabase/`: CLI config, migrations and synthetic seed data
 - `src/core/db/`: generated database types (`npm run db:types`)
 - `tests/`: unit, database integration and browser tests
@@ -117,9 +112,7 @@ npm run build
 
 ## Dependencies
 
-Runtime foundations: Next.js 16.4.6, React 19.3.1, Tailwind CSS 4.3.5, Supabase SSR 0.12.7, Supabase JS 2.119.0, Sentry 11.14.0, Zod 4.6.7, and self-hosted Nunito and Quicksand 5.3.0. Development foundations: TypeScript 7.0.2, ESLint 10.15.0, Prettier 3.10.1, Vitest 5.1.0, Playwright 1.65.1, axe 4.14.0 and Supabase CLI 3.2.0. `package-lock.json` records exact transitive versions.
-
-Use `package.json` and `package-lock.json` as the dependency source of truth, rather than the original foundation snapshot above. Core services, database schema and product modules are implemented; their local, released and acceptance status is recorded in [the implementation plan](docs/IMPLEMENTATION_PLAN.md).
+Use [package.json](package.json) for runtime requirements, scripts and dependencies, and [package-lock.json](package-lock.json) for exact installed versions.
 
 TypeScript follows Microsoft's side-by-side setup for the 7.0 transition: `@typescript/native` is TypeScript 7 and provides the `tsc` command used by `npm run typecheck`, while the `typescript` name points to Microsoft's `@typescript/typescript6` compatibility package because ESLint's TypeScript support and the source-scanning unit test still need the TypeScript 6 programming interface. Keep both type checks clean (`npm run typecheck` and `npx tsc6 --noEmit`). Remove the split once those tools support TypeScript 7.
 
@@ -135,5 +128,6 @@ TypeScript follows Microsoft's side-by-side setup for the 7.0 transition: `@type
 - [Toolkit gap review](docs/toolkit-gap-review.md) — supporting evidence; approved decisions remain in the implementation plan
 - [Local setup](docs/LOCAL_SETUP.md)
 - [Deployment](docs/DEPLOYMENT.md)
+- [Operations and recovery](docs/OPERATIONS.md)
 - [Accessibility manual checklist](docs/ACCESSIBILITY_CHECKLIST.md)
 - [UAT script](docs/UAT_SCRIPT.md)

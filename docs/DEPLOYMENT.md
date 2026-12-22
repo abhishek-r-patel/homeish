@@ -18,6 +18,18 @@ See the [implementation plan](./IMPLEMENTATION_PLAN.md#overview-connected) for p
 | Beta demo   | `beta-homeish` | `beta`     | `homeish-testdb`                       | `staging`             | `beta`           | Synthetic, resettable        |
 | Public demo | `demo-homeish` | `main`     | `homeish-demo`                         | `staging`             | `demo`           | Synthetic, resettable        |
 
+### Last verified state — 2026-12-22
+
+**Release:** PR #54 merged, but both `main` deployments failed to build. PR #56 shipped the fix. Both the production and public demo deployments then passed health checks, and the committed app files on `main`, `beta` and `feature-build-2` matched at that point. Later, PR #57 delivered the homepage refresh to beta; it has not been promoted to `main`. The subsequent laptop switch changes are separate.
+
+**Databases:** TestDB, demo and live matched all 384 migrations through `20270123110000` and passed 13 integrity checks. TestDB and demo were refreshed with [synthetic data](./DATABASE.md#143-seed-data-non-production-only); live received migrations only. No release or health check implies owner acceptance or permission to activate a society.
+
+**Availability after the release:** the owner subsequently requested a switch. `homeish-live` was confirmed paused, so production database-backed features are offline while it stays paused. `homeish-testdb` was confirmed active and healthy; database, API, Auth and beta `/api/health` passed. `homeish-demo` was not part of that switch; its last checks were at the public demo refresh. These are dated observations, not live monitoring. Only the earlier two-project switch was used for this operation. The expanded three-project tool has local test coverage, not a hosted trial.
+
+Before relying on an environment, check Supabase or preview a plan with the [local switch](./LOCAL_SETUP.md#3-supabase-projects). For example, `npm run supabase:switch -- --resume testdb` prints all three statuses without changing them. Project availability, schema migrations, deployments and demo resets are separate operations.
+
+### Earlier rollout evidence
+
 **Public demo opened 2026-12-08 (P61.10, owner approved):** `homeish-live` received P65 through Live Migrate, `homeish-demo` was migrated and reset to fresh synthetic data, and `demo-homeish` builds `main` with the demo's own keys. `NEXT_PUBLIC_APP_ENV` is `staging` on the demo so its errors are never tagged as production, and its Sentry DSNs point to the separate `demo-homeish` Sentry project.
 
 **Beta/TestDB evidence.** P69–P71 reached beta through PR #44 on 2026-12-18. TestDB was unavailable at merge; the owner resumed it and approved 31 forward migrations. Types matched at that point. This was an exception, not the release sequence. P72–P80 followed through PR #45: all required checks passed, 292/292 migration versions matched, the 13 integrity checks reported no violations and beta health passed. PR #46 recorded the status. This does not establish a later hosted type comparison, signed-in walkthrough, owner acceptance or production release.
@@ -100,23 +112,21 @@ when every shard passes.
    the original move and ownership controls. Never replace that rollback with a
    Core ownership or occupancy write.
 
-   **P81–P89 are not hosted.** P81–P86 local verification is complete;
-   P81–P89 completion is verified locally. No hosted migration, owner acceptance or promotion is implied; earlier focused passes are not a release gate.
-   Reproduce the [reported shared checks](./IMPLEMENTATION_PLAN.md#completion)
-   on disposable PostgreSQL, complete affected workflows and record the
-   [phase exit checks](./IMPLEMENTATION_PLAN.md#completion-close). Do not
-   infer permission for a hosted migration from a local result.
+   **Released workflows P81–P89:** use these regression and recovery checks
+   when changing the affected areas. The [shared checks](./IMPLEMENTATION_PLAN.md#completion)
+   use disposable PostgreSQL. Record the [phase exit checks](./IMPLEMENTATION_PLAN.md#completion-close)
+   separately from owner walkthroughs and operational monitoring. Do not replay
+   already-applied migrations or infer approval for new hosted changes.
 
-   **P81 local verification complete, not hosted:** apply the [five original migrations](./IMPLEMENTATION_PLAN.md#p81),
-   the committee review fix and the later gap-reassignment migration in order before readers, review
+   **P81 committee succession:** the [five original migrations](./IMPLEMENTATION_PLAN.md#p81),
+   the committee review fix and the later gap-reassignment migration must precede readers, review
    controls, writes, reminders and downloads. Verify the
    default-off review switch, both reviewer paths, manual access removal and
    ZIP failure with individual retry. Local disposable PostgreSQL and focused
-   browser checks passed. Beta/TestDB, hosted migration and owner UAT remain
-   separate. On failure pause affected writes/downloads and preserve revocation,
+   browser checks passed. On failure pause affected writes/downloads and preserve revocation,
    live source checks, history and manual role controls.
 
-   **P82 local verification complete, not hosted:** its migrations backfill existing reservations and route every booking
+   **P82 shared facilities:** its migrations backfill existing reservations and route every booking
    through shared locks before enabling opt-in shared capacity or hire. Verify
    concurrent last-seat, explicit household replacement consent at the original
    fee and deposit, approval and replan recovery. Pause new requests on
@@ -126,45 +136,41 @@ when every shard passes.
    accessibility search, affected linked/standalone stock, explicit
    replacement decisions, repeated incidents and the final-item race.
 
-   **P83 local verification complete, not hosted:** verify role-scoped entry, 500-row
+   **P83 utilities:** verify role-scoped entry, 500-row
    imports and seasonal reminders on disposable data before enabling any write
    path. Stop new imports and follow-ups on failure; preserve reviewed readings,
-   existing utility billing and all evidence. The four additive migrations are
-   not applied to beta/TestDB by the local build. Focused disposable
+   existing utility billing and all evidence. Focused disposable
    PostgreSQL and isolated-port browser checks cover exact direct/review/import
    transitions, one notice per breach, reset baselines, assignment loss and
    dated unsaved supply scenarios.
 
-   **P84 local verification complete, not hosted:** verify the P82 programme reservation,
+   **P84 campaigns:** verify the P82 programme reservation,
    historical RSVP credits and Accounts fund boundaries before accepting campaign
    money. If necessary stop new collections and publication; keep refunds, source
-   history, published statements and existing RSVP rights. No P84 migration is
-   applied to beta/TestDB by the local build. Focused disposable PostgreSQL and
+   history, published statements and existing RSVP rights. Focused disposable PostgreSQL and
    isolated-port browser checks cover sponsorship consent, recognition
    withdrawal, Accounts-off retry, private acknowledgement, receipt races,
    ticket caps and reversal reopening.
 
-   **P85 local verification complete, not hosted:** require the P82 reservation,
+   **P85 classes and venue hire:** require the P82 reservation,
    stock and alert contracts. Disposable PostgreSQL covers suspension, session
    changes, duplicate receipt links, reversal after statement adjustment and
    superseded disputes; focused browser checks cover manager-only lifecycle,
    preview, receipt and dispute controls. Pause new enrolment or statements on
-   error, retaining credits, existing sessions and paid history. Six programme
-   migrations and the private statement endpoint are not hosted by the local
-   build.
+   error, retaining credits, existing sessions and paid history.
 
-   **P86 local verification complete, not hosted:** inventory/preview and P81
+   **P86 storage, privacy and exit:** inventory/preview and P81
    archive handling remain prerequisites for society packages. Disposable
    PostgreSQL covers two-society isolation, concurrent holds, threshold
    deduplication, stale inventory, replayed receipts and byte-bounded releases;
    focused browser checks cover resident/admin journeys. On failure stop affected
    releases or unsafe removal claims. Never revert to cleanup that ignores
-   active holds. No P86 migration is hosted by the local build.
+   active holds.
 
    Verify P86 self-service downloads with fresh admin authentication, accurate
    cutoff, other-admin notices, source and finished ZIP limits and revoked access.
 
-   **P88 local build, not hosted:** the private case component
+   **P88 directory privacy:** the private case component
    (P86.10–10c) can precede unrelated exports. Before P88 verify nominee isolation
    and [P89.1a–1f](./IMPLEMENTATION_PLAN.md#p89-residence) without Directory or
    gate reports. Never infer existing declarations or owner residence. Check
@@ -174,14 +180,14 @@ when every shard passes.
    client protections before enabling P88 views across enabled directories.
    On failure suspend affected listings, never restore wider contact access.
 
-   **P89 local verification complete, not hosted:** disposable PostgreSQL and
+   **P89 gate activity:** disposable PostgreSQL and
    focused browser checks cover self-confirmation, adult and occupancy
    invalidation, primary-tenant delegation, 101-row stable paging, local 7/30/90
    comparisons, category/guard breakdowns and immutable 31-day CSV replay.
    Before hosted release compare synthetic source counts and unknown movements.
    Pause broken reporting or sharing without stopping ordinary gate operations.
 
-   **P87 local build, not hosted:** deploy checks before controls, initially off.
+   **P87 Away Mode:** deploy checks before controls, initially off.
    Verify linked visitor/helper admission, parcel desk policy, reviewed extensions, overlapping trips,
    occupancy changes, disabled services and exact gate boundaries without the
    daily job. Stop new scheduling on faults, preserve active restrictions,
@@ -321,7 +327,10 @@ Stage 1. Do not reset twice if Stage 1 already loaded and verified the fix.
    profiles shows every repository migration applied and none extra) and
    demo integrity (`node scripts/with-env.mjs demo node scripts/integrity-check.mjs`).
 4. **Stop for owner confirmation** before the live migration. If `homeish-live`
-   is paused, wait for the owner to resume it in Supabase and confirm (AD-14).
+   is paused, wait for the owner to resume it in Supabase, or preview
+   `npm run supabase:switch -- --resume live`. If a slot is needed, explicitly
+   select which other project to pause. Apply only after owner approval and
+   confirm live is healthy ([LOCAL_SETUP §3](./LOCAL_SETUP.md#3-supabase-projects), AD-14).
 5. Verify the production backup (§3 live column). Apply pending migrations to
    `homeish-live` only through **Live Migrate** in GitHub Actions from the
    verified `beta` branch, never from a laptop.
@@ -720,8 +729,8 @@ Do these in order. Each needs the owner; nothing here is automated. The [feature
 
 ## 8. P77 future-rate rollout
 
-P77 is on beta/TestDB. Apply the five forward P77 migrations before the
-matching code in a separately approved production rollout. Keep the
+P77 is released. Its five migrations are included in the [verified database versions](#1-environments).
+For a new installation, apply the migrations before deploying the matching code. Keep the
 old Billing calculation callable while readers are compatible. Enable nothing
 automatically: administrators must still save a comparison, record outside
 approval, prepare exact future mappings, record full communication coverage and

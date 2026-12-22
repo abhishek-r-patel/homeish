@@ -4,7 +4,7 @@
 | ---------- | ---------------------------------------------------------------------------------------------------------------- |
 | Product    | Homeish (PRD D-01 approved 2026-11-09)                                                                           |
 | Version    | 0.2 (living document)                                                                                            |
-| Date       | 2026-12-21 (first draft 2026-11-09)                                                                              |
+| Date       | 2026-12-22 (first draft 2026-11-09)                                                                              |
 | Depends on | [PRD.md](./PRD.md), [ARCHITECTURE.md](./ARCHITECTURE.md), [DATABASE.md](./DATABASE.md), [DESIGN.md](./DESIGN.md) |
 | Covers     | Every way data moves: browser to server, server to database, and server to outside services                      |
 
@@ -58,7 +58,7 @@ The shared `/notifications` page and its role-aware layout redirect to `/login` 
 
 For `signin`, the server checks `public.has_signin_access(email)` through the service-role boundary; that function returns only a boolean and is not callable by clients. After code verification, the authenticated session calls `public.claim_memberships()` to activate and link eligible invitations before loading the request context. Both eligible and ineligible addresses receive the same request-code response; provisioning or delivery failures are logged without changing that response. Malformed input and rate limits remain explicit errors.
 
-**P61 "Try as" demo sign-in — deployed on beta/TestDB and hosted-smoke verified (PRD D-97, DEMO-4):**
+**P61 "Try as" demo sign-in — beta and public demo (PRD D-97, DEMO-4):**
 
 - **`demo.tryAs` (role, society):** `role` is one of `admin`, `committee`, `resident_owner`, `tenant`, `guard` or `housekeeping_supervisor`; `society` is one of the two demo societies, defaulting to Green Meadows Residency.
 - **Where it works:** only on the two demo addresses, `demo-homeish.vercel.app` and `demo-beta-homeish.vercel.app` (ARCHITECTURE AD-15). Anywhere else, including the beta address, it returns `NOT_FOUND`.
@@ -69,7 +69,7 @@ For `signin`, the server checks `public.has_signin_access(email)` through the se
 - **Audit:** each call writes a platform audit row (role, society, time; no network address).
 - **Other sign-in:** email-code sign-in for demo accounts is not offered. Their addresses cannot receive mail.
 
-**P61.3 internal demo reset operations — deployed on beta/TestDB:** the service-role-only
+**P61.3 internal demo reset operations — beta and public demo:** the service-role-only
 `demo_reset_plan`, `demo_reset_apply`, `demo_file_cleanup_pending` and
 `demo_file_cleanup_complete` RPCs inspect and replace labelled demo data only.
 `demo_reset_apply(reset_day, request_trace)` validates reserved-account scope,
@@ -543,9 +543,11 @@ Bookings currently confirm immediately. There is no booking horizon, daily unit 
 
 ### 5.14 Resident & vehicle directory (`directory`, P17)
 
-The database provides `directory_resident_list`, `directory_my_preferences`, `directory_my_households`, `directory_set_visibility`, `directory_vehicle_list`, `directory_vehicle_save`, `directory_vehicle_verify`, `directory_vehicle_deactivate`, `directory_emergency_contact_save`, `directory_emergency_contact_deactivate`, `directory_emergency_contacts_list` and `directory_guard_vehicle_lookup`. All require an enabled module and the appropriate active role; writes require a writable society and are audited. Guard lookup returns only verified vehicle type and unit number and uses the standard `otherWritesUserMinute` authenticated-action rate limit. Direct access to directory tables is revoked. `src/modules/directory/server/` wraps database operations with module/role authorization, input validation, response-schema validation and safe database-error translation; `src/app/directory/actions.ts` exposes validated read and mutation actions.
+The database provides `directory_flat_list`, `directory_management_list`, `directory_my_preferences`, `directory_my_households`, `directory_set_visibility`, `directory_vehicle_list`, `directory_vehicle_save`, `directory_vehicle_verify`, `directory_vehicle_deactivate`, `directory_emergency_contact_save`, `directory_emergency_contact_deactivate`, `directory_emergency_contacts_list` and `directory_guard_vehicle_lookup`. All require an enabled module and the appropriate active role; writes require a writable society and are audited. Guard lookup returns only verified vehicle type and unit number and uses the standard `otherWritesUserMinute` authenticated-action rate limit. Direct access to directory tables is revoked. `src/modules/directory/server/` wraps database operations with module/role authorization, input validation, response-schema validation and safe database-error translation; `src/app/directory/actions.ts` exposes validated read and mutation actions.
 
-The server operations are `getDirectoryResidents` (admin/committee full directory, including opted-out names/phones; residents see only entries whose name is visible), `getDirectoryVehicles` (admin/committee society-wide; residents' current household records), `getDirectoryMyPreferences` / `getDirectoryMyHouseholds` (resident's own active membership), `setDirectoryVisibility` (resident's own visibility choices only), `saveDirectoryVehicle` / `deactivateDirectoryVehicle` (resident's own records or admin), `verifyDirectoryVehicle` (admin only), `saveDirectoryEmergencyContact` / `deactivateDirectoryEmergencyContact` (resident's own records or admin), `getDirectoryEmergencyContacts` (own active household, admin and committee; never guards) and `lookupDirectoryVehicle` (guard; verified result, no phone or name). Co-occupants may read household records but cannot edit another person's records; committee access is read-only.
+`getDirectoryFlats` returns the resident view, with private fields masked before search and paging. `getDirectoryResidents` returns management rows for admins and committee members; only admins receive phone numbers. `getDirectoryEmergencyContacts` permits only the active household or an admin, not committee or guard by role. See [P88 privacy rules](./PRD.md#d-129) and §5.53.
+
+`getDirectoryVehicles` covers society-wide management and residents' own household records. `getDirectoryMyPreferences` and `getDirectoryMyHouseholds` use the caller's active membership. `setDirectoryVisibility` cannot enable phone sharing. `saveDirectoryVehicle`, `deactivateDirectoryVehicle`, `saveDirectoryEmergencyContact` and `deactivateDirectoryEmergencyContact` allow the resident's own records or an admin; `verifyDirectoryVehicle` is admin-only. `lookupDirectoryVehicle` is the guard lookup. Co-occupants cannot edit another person's records; committee access is read-only.
 
 Directory lists return `{ items, total, limit, offset }`. Limits are 1–100 (default 25), offsets are non-negative PostgreSQL integers, and filtering/counting/paging happen in the database before fetching. Resident search accepts at most 120 characters and matches only visible names and unit numbers, never phones or hidden units. The resident route `/directory` combines the browser with visibility, vehicle and emergency-contact self-service. Search submission and page-size changes reset to page one; clearing search reloads the unfiltered first page. The shared UI offers 10/25/50/100 rows and explicit read-error recovery. `/admin/directory` provides admin management and committee read-only review; its target selectors use the current bounded resident search page rather than an unbounded Core member download. `/guard/directory` provides exact-registration lookup. Navigation and page/action access require the enabled module and permitted role. Disabled and denied states are distinct from empty results; unexpected initial reads reach the shared reporting/retry boundary.
 
@@ -1084,7 +1086,7 @@ synthetic scenarios and does not call production services.
 
 ## 6. HTTP Routes
 
-**Private handover download, implemented locally:** [P81](./PRD.md#d-121) uses `GET /api/committee/handover?releaseId=<opaque UUID>&itemId=<opaque UUID>`. The signed-in named recipient passes a fresh release, expiry, role and source check per item. It is private and no-store, with the standard error envelope. The P86 privacy route is implemented locally at §5.51. The local Away and gate activity pages use authenticated actions, not public APIs.
+**Private handover download:** [P81](./PRD.md#d-121) uses `GET /api/committee/handover?releaseId=<opaque UUID>&itemId=<opaque UUID>`. The signed-in named recipient passes a fresh release, expiry, role and source check per item. It is private and no-store, with the standard error envelope. See §5.51 for the P86 privacy route. The Away and gate activity pages use authenticated actions, not public APIs.
 
 **P71 beta routes:** [P71A private CSV downloads](#api-staff-cover) provide `GET /api/staff/visits` for residents and `GET /api/staff/statement` for admins on beta. Activation and owner UAT remain separate.
 
@@ -1183,9 +1185,9 @@ The tracked source is `docs/help-centre/`. Each article starts with `<!-- title:
 
 <a id="api-duties"></a>
 
-### 5.34 Core Duties (P69; [D-108: planning choices](./PRD.md#d-108), on beta/TestDB)
+### 5.34 Core Duties (P69; [D-108: planning choices](./PRD.md#d-108), released)
 
-The beta implementation uses caller-session operations, §2.5 checks, §3 envelopes, §4 retry rules and §10 limits. Mutations use `clientRequestId` and an expected version for existing records. Unlock/lock and each file view require fresh authority and never replay a saved secret or successful download. Inputs are strict at both boundaries. No names, PINs, file locations, notes or tokens are placed in URLs, traces or error text. The matching schema is on TestDB; per-society activation and owner UAT remain separate.
+The implementation uses caller-session operations, §2.5 checks, §3 envelopes, §4 retry rules and §10 limits. Mutations use `clientRequestId` and an expected version for existing records. Unlock/lock and each file view require fresh authority and never replay a saved secret or successful download. Inputs are strict at both boundaries. No names, PINs, file locations, notes or tokens are placed in URLs, traces or error text. The matching schema is on TestDB; per-society activation and owner UAT remain separate.
 
 | Operation                          | Caller and input → result                                                                                                                                                                                                                                                                                                                                                                               |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1209,7 +1211,7 @@ The beta implementation uses caller-session operations, §2.5 checks, §3 envelo
 
 <a id="api-custody"></a>
 
-### 5.35 Gate and parcel custody (P70, on beta/TestDB)
+### 5.35 Gate and parcel custody (P70, released)
 
 [D-109: Gate and parcel planning choices](./PRD.md#d-109) changes §5.6 after an admin activates custody for a society. The operations below are implemented on beta and their schema is on TestDB, but they remain off until per-society activation. No second delivery API, public endpoint or SMS provider exists. All reads use current society and role. Writes require a writable society, enabled source, strict input, version for existing rows and request identity. Authorisation is repeated before replay; the server supplies guard, clock and actor.
 
@@ -1239,9 +1241,9 @@ The beta implementation uses caller-session operations, §2.5 checks, §3 envelo
 
 <a id="api-staff-cover"></a>
 
-### 5.36 Staff cover and inspection follow-up (P71, on beta/TestDB)
+### 5.36 Staff cover and inspection follow-up (P71, released)
 
-[D-110: Staff cover planning choices](./PRD.md#d-110) extends Staff, agency comparison and the existing notification inbox. P71A and P71B are implemented on beta/TestDB; P71B adds inspection operations, inspection alerts and the optional Duties interaction. Use the §3 envelope, strict validated inputs, current society, enabled and visible sources, caller identity, current occupancy or delegation and writable state for business changes. Derive actor, local calendar and scope on the server. Browser mutations use the existing request identifier and server-action envelope; mutable period and correction records use current versions.
+[D-110: Staff cover planning choices](./PRD.md#d-110) extends Staff, agency comparison and the existing notification inbox. P71A and P71B are released; P71B adds inspection operations, inspection alerts and the optional Duties interaction. Use the §3 envelope, strict validated inputs, current society, enabled and visible sources, caller identity, current occupancy or delegation and writable state for business changes. Derive actor, local calendar and scope on the server. Browser mutations use the existing request identifier and server-action envelope; mutable period and correction records use current versions.
 
 | Operations                                                                                                                                | Access and result                                                                                                                                                                                                                                                                                                                                                                                          |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1359,9 +1361,9 @@ Use existing pages, actions, export endpoint and private file flow. Apply [data 
 
 **Failures across all three.** Use existing write, upload and export limits. `VALIDATION_FAILED` identifies the safe field or row; `NOT_FOUND` hides private/foreign objects; `FORBIDDEN` and `MODULE_DISABLED` deny lost authority; `CONFLICT/stale_version` requires new preview and `CONFLICT/invalid_state` explains a blocked decision. Roll back related writes together. On timeout check the saved outcome before retrying. Failed required reads are not zero or clearance. Show the reference ID for unexpected errors; do not log statement contents, passwords, evidence or pass codes.
 
-### 5.46 [P81 committee continuity](./PRD.md#d-121) — verified locally, not hosted
+### 5.46 [P81 committee continuity](./PRD.md#d-121) — released
 
-**Reading §§5.46–5.54:** these are required operation contracts, not hosted release evidence. P81–P89 are verified locally; no connected phase contract remains planned. Edits must submit the existing term or appointment ID and revision, not a new-record request. Sponsorship, session changes, receipt links, disputes and hold extensions require authorised callers and a fresh read after saving.
+**Reading §§5.46–5.54:** these are the released P81–P89 operation contracts. See [the implementation plan](./IMPLEMENTATION_PLAN.md#overview-connected) for acceptance status. Edits must submit the existing term or appointment ID and revision, not a new-record request. Sponsorship, session changes, receipt links, disputes and hold extensions require authorised callers and a fresh read after saving.
 
 Core `committee:read` (admin, committee; assignments and source visibility apply), `committee:manage` (admin), `committee:respond` (named active admin or committee) and `committee:review` (eligible independent admin only). Existing role edits remain separate. Use existing read, write and export rate limits, strict schemas and standard errors above. On mutations require request ID and expected revision; return saved state, version and permitted next actions. No public access.
 
@@ -1369,31 +1371,31 @@ Core `committee:read` (admin, committee; assignments and source visibility apply
 - Admin `previewReviewChange` returns affected counts and revision set for the requested state. `applyReviewChange` requires reason and exact confirmed impact if nonempty. Lock and recompute; on change reject stale input and refresh, never mutate on cancellation. Notify admins once after saving. `prepareRelease`, `release`, `revoke` bind admin preview, required independent approval, recipient and frozen item versions. `GET /api/committee/handover` takes opaque release and item IDs, returns only authorised private non-cacheable PDF or original. Recheck recipient, source, release, expiry and version; no credentials or personal names in URLs. Missing private items use hidden not-found; stale work needs renewed preview.
 - The lazy browser ZIP verifies extracted bytes before saving. Bound both input and output to 25 files and 25,000,000 bytes.
 
-### 5.47 [P82 shared facilities](./PRD.md#d-122) — verified locally, not hosted
+### 5.47 [P82 shared facilities](./PRD.md#d-122) — released
 
 **Replacement flow:** missing or damaged stock creates one active work item per affected linked or standalone source and notifies eligible bookers once. Admin `offerEquipmentReplacement` binds the affected source, quantity, interval, original fee/deposit and exact revisions; it does not hold the proposed stock. Only the current booking household can accept, request replan or cancel. Acceptance locks the source, booking, replacement item and live stock, preserves the original price/deposit and returns refreshed availability on conflict. Cancellation closes related work and credits linked or standalone equipment fees without creating an external refund.
 
 On existing Amenity actions, `requestBundleCreate` accepts up to five same-transaction room/date items without a hold and `requestApprovalPreview` returns exact availability, rules changes and competing request IDs. Approval reserves the complete set with fresh locks; rejection creates exact one-shot watches with the original party size. `watchAvailability` takes that party size and checks capacity, guest cap, buffers, lead, household limits and eligibility. Admin `amenity:manage` controls guest caps, closures, assignments, requests and damage dispute resolution. Planned closure saves only after a fresh zero-conflict recheck; emergency blocks related spaces immediately. `recordCondition`, equipment movement and damage report use admin or `amenity:inspect` for the explicitly assigned active supervisor only. Linked and standalone hire enforce stock and money in one transaction. Household damage disputes require a reasoned admin resolution before settlement. Existing read/write/upload limits, replay protection and atomic rollback apply.
 
-### 5.48 [P83 resource operations](./PRD.md#d-123) — verified locally, not hosted
+### 5.48 [P83 resource operations](./PRD.md#d-123) — released
 
 Confirmed writes, including reviewed submissions, imports and corrections, evaluate the final reviewed set in a deferred database transition before rounding or notifying. Persisted comparison state notifies current admins only on entry into a breach. Manual comparison remains silent; retries, reads and continued breaches do not send again; correction/resolution followed by a later breach does.
 
 Extend existing Metering actions. `metering:resources:manage` (admin) configures sources, assignments and tolerance, confirms or returns submissions, previews/commits corrected CSV and verifies findings. `metering:resources:submit` permits assigned identified guards/supervisors only within their scope; admin may record a direct confirmed entry. `metering:resources:read` returns reviewed summaries to admin/committee and assigned resource work to identified guards/supervisors. Inputs are strict source, interval, kind, unit, quantity, evidence, expected version and UUID request identity. CSV preview returns row/field issues and no original file; confirmation accepts 1–500 rows, rechecks live history and returns one committed count. The same request returns the earlier import after timeout rather than duplicating rows. Forecast responses expose coverage, assumptions, daily rates and scenarios, never billing input. Existing read/write limits and stale-conflict rules apply. P83 has no financial writer or route.
 
-### 5.49 [P84 campaigns](./PRD.md#d-124) — verified locally, not hosted
+### 5.49 [P84 campaigns](./PRD.md#d-124) — released
 
 Event actions `event:campaign:manage` (admin) save terms, assign volunteers, verify references, create or link Accounts receipts, reserve/release P82 venues, link spend/refunds, decide surplus and publish immutable interim/final totals. `event:campaign:own` (audience resident) opts into volunteer work, saves or withdraws unpaid pledges, submits external references and revokes recognition. `event:campaign:summary` returns assigned work and aggregate totals to committee and own/private plus released audience-safe values to residents. Mutations require exact paise, current revision and replay-safe request IDs. Cash remains `Awaiting verification` until an admin matches a bounded Accounts share; pledges, in-kind support and flat balances never become confirmed campaign cash. Stale, closed, inaccessible, reversed or duplicate sources fail atomically.
 
 Sponsorship submission is admin-only and recognition starts off. The submitter or admin can withdraw future recognition without changing verified money. Contribution review locks the Accounts receipt, bounds linked event payments by the household's remaining RSVP charge and acknowledges the private result without issuing a tax certificate. A receipt reversal preserves the prior allocation in append-only reversal history, removes it from totals and reopens the contribution for review.
 
-### 5.50 [P85 venue programmes](./PRD.md#d-125) — verified locally, not hosted
+### 5.50 [P85 venue programmes](./PRD.md#d-125) — released
 
 `amenity:programme:manage` (admin) saves organisers, dated agreements, batches, P82-backed sessions, attendance, one-use make-ups, private aggregate sales, disputes and versioned monthly statements. It also previews affected agreement/session state, moves or cancels sessions, previews then issues statements, links bounded Accounts receipts and resolves disputes. `amenity:programme:enrol` (resident) accepts own-home batch/drop-in seats, guardian confirmation, trials and opt-in alerts; it never creates an organiser/trainer account. `amenity:programme:read` serves admin/committee/private-own views. Every session locks every selected room/equipment set and seat capacity before write; guest counts are checked against the admin cap (default zero). Accounts linkage is replay-safe and requires an unreversed receipt and remaining amount. Dispute acceptance creates a new statement version and keeps receipt allocation on that live version. `GET /api/amenity/venue-statement/[statementId]` returns one private no-store PDF for the authenticated admin. Standard version/replay/export limits apply.
 
 Validate organiser guest counts against both the society cap (zero means none) and the session's remaining capacity, including concurrent resident enrolments. Reject the whole change on conflict.
 
-### 5.51 [P86 privacy and exit](./PRD.md#d-126) — verified locally, not hosted
+### 5.51 [P86 privacy and exit](./PRD.md#d-126) — released
 
 The one-record hold extension is bounded from its original start, and private downloads are partitioned by both count and bytes. A failed source recheck makes the request incomplete; finished ZIP overhead is also bounded. Unchanged verified parts alone are resumable.
 
@@ -1404,13 +1406,13 @@ Core `privacy:own` (signed-in personal account, own case only), `privacy:manage`
 - `exit.request`, `prepareInventory`, `recheckInventory`, `replaceCustodian`, `release`, `revoke`, `receipt` and `drill` use the current active admin custodian, cutoff, bounded source/version/checksum items and explicit encrypted-destination acknowledgement. Failed rechecks invalidate release readiness. Custodian replacement revokes prior live releases. `GET /api/privacy/download?releaseId=<uuid>&part=<n>` returns one private, no-store ZIP of at most 25 files and 25 MB in source and finished bytes after the live authority lookup; it rejects stale bytes/checksums, missing files, expiry and revocation. A verified receipt is replay-safe and requires every file checksum.
 - `contactConsent` remains separate from Directory visibility and the normal exit scope. No export action closes a society, deletes a source or triggers erasure.
 
-### Shared [P89.1a–1f household eligibility](./PRD.md#d-131) for §§5.52–5.54 — verified locally, not hosted
+### Shared [P89.1a–1f household eligibility](./PRD.md#d-131) for §§5.52–5.54 — released
 
 Core actions, independent of Directory and gate reporting. `household.declareAdult` and `household.withdrawAdult` change only the signed-in member's own 18+ declaration. Withdrawal immediately invalidates adult-only listing, earlier family access and caretaker permissions. Never restore grants on re-declaration. Return current revocable grants to eligible adults, including later declarants, not the underlying events.
 
 `residence.submit` accepts a linked owner’s own flat and reported status; `reviewList` returns unresolved links to current society admins only. `confirm` accepts direct or submitted decisions from an admin, including their own residence, with effective dates and a reference for earlier evidence. Privately notify other admins and affected current occupants on self-confirmation. `flag` lets affected occupants report an error. A challenge or reported move-out immediately pauses affected rights and dependent grants. Admin `resolve` requires evidence, decision and notices; never restore sharing. Any active tenancy blocks owner-resident access, not verified off-site status. Without a primary resident tenant deny rental sharing and delegation. Return permitted status, revision and next action, not a household history or evidence to neighbours. Apply the same scoped read/write limits, version, replay and error rules as below.
 
-### 5.52 [P87 Away Mode](./PRD.md#d-128) — verified locally, not hosted
+### 5.52 [P87 Away Mode](./PRD.md#d-128) — released
 
 **Pending controls:** revalidate a separate resident confirmation for each extension of at most 90 days, without renewing access. A private neighbour claim must not return hours before the requesting household confirms the signed-in neighbour and flat. Visit acceptance is a separate decision. Do not reuse the outside-pass response for this path.
 
@@ -1420,13 +1422,13 @@ Private `/away`. `away.schedule.review` accepts a flat and exact local-derived p
 
 `away.invite`, `claim`, `confirmNeighbour`, `respond`, `withdraw` and `revoke` check person, flat, purpose, validity and window version. Single-use private claim requires sign-in, no date disclosure before confirmation, no raw invitation in logs. Use existing VIS-5, SRQ-26 and VIS-13 issue and cancellation checks. Identified guard `requestHelperOnce` requires only a timing failure; `answerHelper` accepts the first eligible response within three minutes. Revalidate the unused five-minute grant at actual entry. Current delivery and staff operations recheck D-128 independently of reminders.
 
-### 5.53 [P88 directory privacy](./PRD.md#d-129) — verified locally, not hosted
+### 5.53 [P88 directory privacy](./PRD.md#d-129) — released
 
 Resident `directory.flatList` returns one masked row per active flat after eligibility, adult declaration and private protections are applied. Protected names become one `***` marker and identifiers/counts are not returned; phone and email are excluded. `directory.protect`, `object` and `renew` bind one linked flat/scope to a P86 private case, while admin `occupancy` records dated evidence only. Vehicle browsing is admin-configured; exact guard lookup remains operational. All actions use bounded versions and replay-safe request IDs.
 
 Extend current Directory actions with `previewVisibility`, `requestProtection`, `renew`, `object` and `restore`. Derive eligible flats server-side using shared checks, not a second adult declaration. Return grouped flat rows and distinct flat total using existing page limits. Omit hidden values and identifiers, returning a single protected marker. Admin `confirmOccupancy` updates only dated directory evidence. `setVehicleListing` defaults on; off permits verified exact lookup only. A protected match discloses no flat. Reject older phone-sharing writes. Management view checks admin versus committee independently of the resident list. Emergency contacts require active household or admin. `directory_visibility_preview` is limited to a caller-owned linked flat and returns the masked people, vehicles and `Not shared` contact state plus a fresh fingerprint; `directory_visibility_restore` accepts only selected restorable scopes with that fingerprint and a replay-safe client request. `away_visit_privacy_confirm` belongs to the affected household and only clears the pause on a still-current pending declared-adult neighbour visit. Candidate and save RPCs filter Directory identity/flat visibility before selection; Amenity reads apply the same field-specific check before projection.
 
-### 5.54 [P89 gate activity](./PRD.md#d-130) — verified locally, not hosted
+### 5.54 [P89 gate activity](./PRD.md#d-130) — released
 
 `gateActivity.list` and `detail` serve `/gate-activity` and `/admin/gate-activity` with distinct own-flat and admin audiences, bounded pages and stable time/ID ordering. `recordMovement` requires an identified guard. `flag` requires an affected resident or identified guard; `resolve` appends an eligible admin decision. Preserve originals. Return unknown for missing physical evidence, never infer it from approval.
 
@@ -1491,7 +1493,7 @@ Runs once a day (the free scheduler tier allows only one run per day and may sta
 
 A task failure is logged (error log + Sentry) and does not stop the other tasks; the next day's run retries unfinished work because tasks are idempotent.
 
-The off-site database backup runs separately from this route, only on `main` with `GOOGLE_DRIVE_BACKUPS_ENABLED=true`. It uses `SUPABASE_DB_URL`, OAuth `drive.file` credentials, a private app-created folder, and a separate encryption key from GitHub Actions configuration. Matching encrypted archives are retained for 30 days, with pruning only after remote size/checksum verification. It does not use or require the Supabase service-role key. Owner setup and the first verified backup/restore remain pending; see [the Google Drive guide](GOOGLE_DRIVE_BACKUP_SETUP.md).
+The off-site database backup runs separately from this route, only on `main` with `GOOGLE_DRIVE_BACKUPS_ENABLED=true`. It uses `SUPABASE_DB_URL`, OAuth `drive.file` credentials, a private app-created folder, and a separate encryption key from GitHub Actions configuration. Matching encrypted archives are retained for 30 days, with pruning only after remote size/checksum verification. It does not use or require the Supabase service-role key. The [TestDB restore drill](./OPERATIONS.md#database-backups-and-restore) passed; scheduled production backups remain disabled. See [the Google Drive guide](GOOGLE_DRIVE_BACKUP_SETUP.md).
 
 ### 6.2 File upload flow
 

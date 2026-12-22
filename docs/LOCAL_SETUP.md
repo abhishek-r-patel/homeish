@@ -56,10 +56,29 @@ or grant approval for hosted changes.
 | Project          | Ref                    | Use                                                                | State                                                                                     |
 | ---------------- | ---------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | `homeish-testdb` | `oqyagsabodaueghtrocv` | Development, approved manual Auth checks, staging/beta (synthetic) | [Beta/TestDB release evidence](./DEPLOYMENT.md#1-environments); never for automated tests |
-| `homeish-demo`   | `iauusmylbymplqtheinp` | Synthetic showcase data only; public demo (P61)                    | Active                                                                                    |
-| `homeish-live`   | `yhwadldjeyirkgbmoctb` | All onboarded societies — real data; changes only via CI           | Active                                                                                    |
+| `homeish-demo`   | `iauusmylbymplqtheinp` | Synthetic showcase data only; public demo (P61)                    | [Last public demo check](./DEPLOYMENT.md#1-environments); independent of beta             |
+| `homeish-live`   | `yhwadldjeyirkgbmoctb` | All onboarded societies — real data; changes only via CI           | [Last production check and pause](./DEPLOYMENT.md#1-environments); never a test target    |
 
-All are in South Asia (Mumbai). If active-project rotation is needed, resume a paused project before 14 Dec 2027 (AD-14). Demo-profile database commands need Supabase's root certificate; save it as `certificates\supabase-homeish-demo.crt` (the same Supabase root serves every project) or set `SUPABASE_DB_CA_CERT` in `.env.demo.local`.
+All are in South Asia (Mumbai). If active-project rotation is needed, resume a paused project before 14 Dec 2027 (AD-14).
+
+Run `npm run supabase:switch` in a terminal to choose which projects to pause and which to resume. Use `live`, `testdb` and `demo` in comma-separated lists, or `all` on its own. Leave either list blank for no action. The script previews the plan and defaults to cancelling. If the plan pauses live, it asks you to type `homeish-live` before continuing.
+
+Flags preview the plan without changing anything. Repeat the command with `--apply` only after approval. Pausing an active live project with flags also requires `--confirm-live`.
+
+```powershell
+npm run supabase:switch -- --pause all
+npm run supabase:switch -- --resume demo,testdb
+npm run supabase:switch -- --pause testdb,demo --resume live
+npm run supabase:switch -- --pause live --resume testdb,demo
+```
+
+Only selected projects change. Pauses run in parallel; the script waits for them to finish and rechecks capacity before sending resume requests in parallel. Each selected resume waits for the database, API, Auth and the matching Homeish health endpoint. `MAX_ACTIVE_PROJECTS` in [the switch script](../scripts/supabase-switch.mjs) defaults to `2`. Change it if your plan permits more active Homeish projects. Supabase still enforces the actual quota, which can be affected by other projects or concurrent operations. Preview again after a failure to see which actions took effect; the script does not automatically retry pause or resume requests or undo successful actions.
+
+An active database can still have an unhealthy app after a long pause: Homeish also checks that its daily jobs have completed recently. A failed app health check does not mean Supabase failed to restore the project.
+
+Use a project-scoped Supabase personal access token for the three Homeish projects with **Project settings: Read and write**. Supply it as `SUPABASE_ACCESS_TOKEN` in the shell or the git-ignored `.env.supabase.local`; never paste it into chat. The script manages project availability only, never database data. Pausing live takes production offline, so use it only while no society depends on live. Pausing demo takes the public demo offline; pausing testdb interrupts beta, beta demo and connected development.
+
+Demo-profile database commands need Supabase's root certificate; save it as `certificates\supabase-homeish-demo.crt` (the same Supabase root serves every project) or set `SUPABASE_DB_CA_CERT` in `.env.demo.local`.
 
 ## 4. Sign the CLI in and link testdb (once per machine)
 
@@ -108,12 +127,12 @@ Database commands load `.env.testdb.local` and run against the address in it. To
 
 **P61 demo data commands (PRD D-97; IMPLEMENTATION_PLAN P61.2–P61.3):**
 
-- **Seed:** `node scripts/with-env.mjs testdb node scripts/demo-seed.mjs` creates Green Meadows Residency (50 flats) and Gulmohar Apartments (30 flats).
+- **Seed:** `node scripts/with-env.mjs testdb node scripts/demo-seed.mjs` plans to create Green Meadows Residency (90 flats) and Gulmohar Apartments (30 flats).
 - **Reset:** `node scripts/with-env.mjs testdb node scripts/demo-reset.mjs` deletes and rebuilds only demo-labelled data.
 - **Where they run:** both accept only a throwaway local database, `testdb` or `demo`. They refuse live or any unknown address.
 - **Dry run:** both print a plan first and change data only with `--apply`. The public demo additionally requires `--confirm-demo`.
 - **Private demo PDF (P61.9):** applying either command requires the matching migration and a running Supabase Storage service. The PostgreSQL-only tests exercise the database side with a Storage catalog stand-in.
-- **Current state:** the owner-approved TestDB transition, migrations and seed are complete. Both commands remain destructive hosted data changes and are used only with the current approval and target guards.
+- **Current state:** TestDB and the public demo received the refreshed seed on 2026-12-22. See [seed coverage and known limits](./DATABASE.md#143-seed-data-non-production-only). Running either command with `--apply` on a hosted project requires fresh owner approval and the target guards.
 
 ### Database integration tests
 
