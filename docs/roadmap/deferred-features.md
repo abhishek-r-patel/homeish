@@ -31,7 +31,7 @@ The approved expansion modules (PRD D-38, Section 5.10; IMPLEMENTATION_PLAN P16â
 
 **Status: deferred by the owner â€” [D-107: Competitor-specific migration](../PRD.md#d-107).** Do not schedule a switching wizard, ADDA, Mygate or NoBrokerHood import presets, vendor-specific column mapping, migration comparisons or batch rollback tooling. Reconsider only on an explicit owner request. The reference proposals (including Qwen IMP-01) are not build instructions.
 
-This does not change [P56's existing Homeish CSV templates](../IMPLEMENTATION_PLAN.md#p56-3), validation, previews, all-or-nothing imports or opening-dues lock. [P78 bank-statement entry assistance](../IMPLEMENTATION_PLAN.md#p78) is on beta/TestDB for Accounts reconciliation, not competitor migration. Ordinary onboarding, society exports, backup recovery and database migrations are separate concerns. See [the feature expansion overview](../IMPLEMENTATION_PLAN.md#overview-connected).
+This does not change [P56's existing Homeish CSV templates](../IMPLEMENTATION_PLAN.md#p56-3), validation, previews, all-or-nothing imports or opening-dues lock. [P78 bank-statement entry assistance](../IMPLEMENTATION_PLAN.md#p78) was released for Accounts reconciliation, not competitor migration. Ordinary onboarding, society exports, backup recovery and database migrations are separate concerns. See [the feature expansion overview](../IMPLEMENTATION_PLAN.md#overview-connected).
 
 ### Regional interface languages
 
